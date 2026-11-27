@@ -279,13 +279,15 @@ def _build_chat_sidebar_session(request, pk, params):
     from server.models.queries.query import Query, QueryStatus
     from server.models.sessions.session import SessionModel
     from server.models.tasks.agent_task_call import AgentTaskCall
-    from webui.features.chats.sidebar import SESSION_TREE_MAX_DEPTH
+    from webui.features.chats.sidebar import SESSION_TREE_MAX_DEPTH, with_chat_turn_count
 
     session = (
-        SessionModel.objects.select_related(
-            "latest_session_version__agent",
-            "latest_session_version__workspace",
-            "parent_project",
+        with_chat_turn_count(
+            SessionModel.objects.select_related(
+                "latest_session_version__agent",
+                "latest_session_version__workspace",
+                "parent_project",
+            )
         )
         .get(pk=pk)
     )
@@ -322,6 +324,7 @@ def _build_chat_sidebar_session(request, pk, params):
     }
     keys = [
         f"SessionModel:{pk}",
+        f"Message.session:{pk}",
         f"Query.session:{pk}",
         f"AgentTaskCall.session:{pk}",
         f"SessionModel.parent_session:{pk}@is_archived:{'true' if archived else 'false'}",

@@ -80,7 +80,7 @@
                         </span>
                         <span class="webui-list-row-meta">
                             {{ s.message_count }} message{{ s.message_count|pluralize }}
-                            · {{ s.turn_count }} turn{{ s.turn_count|pluralize }}
+                            · {{ s.chat_turn_count }} turn{{ s.chat_turn_count|pluralize }}
                             {% if s.latest_session_version.agent %} · {{ s.latest_session_version.agent.name }}{% endif %}
                             {% if s.parent_project %} · {{ s.parent_project.name }}{% endif %}
                             · {{ s.last_active_at|reltime }}

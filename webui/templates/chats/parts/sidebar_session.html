@@ -16,7 +16,7 @@
                 <span class="session-time">{{ s.last_active_at|reltime }}</span>
             </span>
             <span class="session-meta">
-                {{ s.turn_count }} turn{{ s.turn_count|pluralize }}
+                {{ s.chat_turn_count }} turn{{ s.chat_turn_count|pluralize }}
                 {% if s.latest_session_version.agent %} · {{ s.latest_session_version.agent.name }}{% endif %}
                 {% if s.is_paused %} · ⏸ paused{% endif %}
             </span>

@@ -122,7 +122,7 @@ File: `server/models/sessions/session.py`
 |---|---|---|
 | `name` | `CharField(255)` | Session name |
 | `group_key` | `CharField(255, indexed)` | Non-unique grouping key; convention `domain:task`, e.g. `wiki:timeline-daily`. Not part of session identity and not inherited by forks/spawns unless passed explicitly |
-| `turn_count` | `IntegerField(default=0)` | User message count |
+| `turn_count` | `IntegerField(default=0)` | Agent-loop steps in the *current* inbound message; reset on each new user message and on stop/edit. Not a lifetime conversation count — UI sidebar/dashboard derive turns from `USER_CHAT` messages instead |
 | `unattended_turn_count` | `IntegerField(default=0)` | Auto-turn count |
 | `is_active` | `BooleanField(default=True)` | Set False when a subsession calls `final_result` or is stopped; any new user message reactivates it |
 | `last_active_at` | `DateTimeField(null=True)` | Last activity (message arrival / final_result) — drives sidebar + `list_subsessions` recency |

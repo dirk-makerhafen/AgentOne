@@ -14,7 +14,7 @@ from server.models.workitems.work_item import WorkItem
 from server.models.workspace import WorkspaceModel
 from webui.core.assistants import assistant_overview_context
 from webui.core.layout import render_page
-from webui.features.chats.sidebar import sidebar_sessions
+from webui.features.chats.sidebar import sidebar_sessions, with_chat_turn_count
 
 
 def dashboard(request):
@@ -57,10 +57,12 @@ def chats(request):
     show_archived = request.GET.get("archived") == "1"
     query = (request.GET.get("q") or "").strip()
     qs = (
-        SessionModel.objects.filter(
-            parent_session__isnull=True,
-            session_type=SessionType.SESSION,
-            is_archived=show_archived,
+        with_chat_turn_count(
+            SessionModel.objects.filter(
+                parent_session__isnull=True,
+                session_type=SessionType.SESSION,
+                is_archived=show_archived,
+            )
         )
         .select_related("latest_session_version__agent", "parent_project")
         .annotate(

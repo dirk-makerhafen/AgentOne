@@ -474,6 +474,28 @@ def test_sidebar_htmx_render_inlines_its_rows(client):
     assert 'hx-trigger="load, intersect once"' not in body
 
 
+def test_sidebar_session_counts_user_turns_not_agent_loop_steps(client):
+    """The sidebar count must come from the message chain, not the resettable counter."""
+    from server.models.enums.message_enums import MessageRole, MessageType
+    from server.models.message import Message
+    from server.models.sessions.session import SessionModel
+
+    _agent, _version, session, sv, _message = _chat_session("sidebar-turns")
+    SessionModel.objects.filter(pk=session.pk).update(turn_count=0)
+    for _ in range(2):
+        Message.objects.create(
+            role=MessageRole.USER,
+            message_type=MessageType.USER_CHAT,
+            session=session,
+            session_version=sv,
+        )
+
+    body = _get(client, "chat-sidebar-session", session.pk).content.decode()
+    assert "2 turns" in body
+    # The count is message-derived, so new messages must refetch this row.
+    assert "sse:Message.session:" in body
+
+
 # ---------------------------------------------------------------------------
 # query detail (lazily loaded chat query card)
 # ---------------------------------------------------------------------------

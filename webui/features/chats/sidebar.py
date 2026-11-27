@@ -5,9 +5,10 @@ from __future__ import annotations
 import logging
 from datetime import timedelta
 
-from django.db.models import Q
+from django.db.models import Count, Q
 from django.utils import timezone
 
+from server.models.enums.message_enums import MessageType
 from server.models.enums.session_enums import SessionType
 from server.models.sessions.session import SessionModel
 
@@ -26,13 +27,31 @@ _CHILD_SESSION_TYPES = (
 )
 
 
+def with_chat_turn_count(queryset):
+    """Annotate a lifetime turn count based on the user messages in the chain.
+
+    ``SessionModel.turn_count`` is the agent-loop counter for the *current*
+    inbound message: it is reset when a new user message arrives and on
+    stop/edit, so it is not a usable conversation-length signal.
+    """
+    return queryset.annotate(
+        chat_turn_count=Count(
+            "related_messages",
+            filter=Q(related_messages__message_type=MessageType.USER_CHAT),
+            distinct=True,
+        )
+    )
+
+
 def sidebar_sessions(limit: int = SIDEBAR_LIMIT) -> list[SessionModel]:
     """Top-level user conversations, pinned first."""
     return list(
-        SessionModel.objects.filter(
-            parent_session__isnull=True,
-            is_archived=False,
-            session_type=SessionType.SESSION,
+        with_chat_turn_count(
+            SessionModel.objects.filter(
+                parent_session__isnull=True,
+                is_archived=False,
+                session_type=SessionType.SESSION,
+            )
         )
         .select_related(
             "latest_session_version__agent",
