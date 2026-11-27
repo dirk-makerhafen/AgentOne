@@ -754,6 +754,9 @@ guardrail-allowed; other sessions' folders are always denied.
 - Uses `litellm.completion()` for all provider calls
 - Handles provider routing, fallback, streaming
 - Returns structured `AgentTaskRunResult`
+- `LITELLM_LOCAL_MODEL_COST_MAP=True` is forced in `config/settings.py` and in
+  the lazy LiteLLM loader: the remote model cost map is never downloaded.
+  AgentOne records token counts, not spend, so the bundled map is sufficient.
 
 ### 10.4 Camoufox Browser
 

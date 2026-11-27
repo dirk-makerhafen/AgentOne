@@ -93,7 +93,7 @@ install sync excludes it automatically.
 
 ## Reload (`run_reload_all`)
 
-1. Global scope from staging-or-local root → install repo.
+1. Global scope from the local `.agentone/` tree → install repo
 2. User scope (`~/.agentone/...`) into the global namespace.
 3. DB loop: every `Project` row → `load_scope_dir(agentone_dir)`; every
     `WorkspaceModel` with `agentone_dir` → load under its `parent_project`.

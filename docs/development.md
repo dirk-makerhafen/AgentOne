@@ -567,10 +567,12 @@ sources:
 
 **Merge semantics:**
 
-1. On every `reload_all`, upstream repos are cloned/fetched into `~/.agentone/var/cache/upstream/`
-2. A staging directory is built — upstream content first, then local `.agentone/` files overlay on top
-3. **Local files always win** on path conflicts
-4. The merged staging directory becomes the install repo's source root — version tracking (git tree SHAs) works identically for upstream and local files
+`reload_all` is strictly offline and never clones, fetches, or pulls an upstream
+repo. It reads only the local `<folder>/.agentone/` tree; provider, model and
+free-tier data comes only from `.agentone/providers/`, `.agentone/models/` and
+`.agentone/free/`. `registry.sources.sync_upstream_sources()` remains available
+for explicit source refreshes, but reload does not call it and does not build a
+staging directory. Local files are therefore the only source of manifests.
 
 **Server update:**
 

@@ -14,11 +14,10 @@ from registry.loader.load_project_folder import (
 )
 from registry.loader.load_providers import load_providers_dir
 from registry.loader.load_providers_json import load_providers_json
-from registry.loader.load_reporting import describe_exception, format_load_error, load_error
+from registry.loader.load_reporting import describe_exception, format_load_error
 from registry.loader.load_skill_manifest import load_skill_manifest
 from registry.loader.load_scripts_manifest import load_scripts_manifest
 from registry.loader.utils import find_agent_md_files
-from registry.sources.manager import sync_upstream_sources
 from runtime.paths import (
     agentone_home,
     central_projects_base,
@@ -92,13 +91,13 @@ def run_reload_all(folder: str) -> ReloadResult:
         "providers": 0,
     }
 
-    # Merge upstream sources (if configured) into a staging directory.
-    # The effective root points at the staging dir when upstreams exist,
-    # otherwise it stays at agentone_path.
-    try:
-        effective_root = sync_upstream_sources(agentone_path, details=details)
-    except Exception as e:
-        raise load_error("Upstream source sync", path=agentone_path, exc=e) from e
+    # Reload is strictly offline: everything is read from the local
+    # ``<folder>/.agentone/`` tree. Upstream sources are not cloned/fetched
+    # here (use ``registry.sources.sync_upstream_sources()`` explicitly for
+    # that), and provider / model data comes only from the local
+    # ``providers/``, ``models/`` and ``free/`` directories — never from a
+    # remote lookup or an agent.
+    effective_root = agentone_path
 
     # Sync global sources into install repo
     global_install = InstallRepo.for_global(source_root=effective_root)

@@ -6,6 +6,7 @@ Uses LiteLLM for unified API across providers.
 from __future__ import annotations
 
 import json
+import os
 import time
 import traceback
 from typing import Any
@@ -16,7 +17,6 @@ from runtime.tool_argument_utils import normalize_tool_arguments
 from server.models.settings import AgentToolCallSyntax
 from server.models.queries.query import Query, QueryStatus
 from server.models.queries.response import Response, ResponseStatus
-import litellm
 from runtime.rate_limiter import RateLimitChecker, RateLimitError
 from runtime.llm_errors import (
     ModelUnavailableError,
@@ -27,15 +27,44 @@ from runtime.power import battery_gate_blocked
 from runtime.query_failures import record_query_failure
 import re
 import logging
-# Drop unsupported params (e.g. reasoning_effort on models without thinking)
-# instead of erroring, so the same request works across providers.
-litellm.drop_params = True
 logger = logging.getLogger(__name__)
-litellm_logger = logging.getLogger("LiteLLM")
-litellm_logger.setLevel(logging.ERROR)
-litellm_logger.propagate = False  # Ve
-litellm.logging = False
-litellm.suppress_debug_info = True
+
+
+class _LazyLiteLLM:
+    """Import LiteLLM only when an LLM call is actually made.
+
+    ``reload_all`` imports this file to read the ``call_llm`` signature, and
+    LiteLLM downloads its model cost map during ``import litellm``. Keeping
+    the import lazy means manifest loading never touches the network; the
+    forced local-only flag also skips that download at runtime. Missing
+    attributes resolve to the real module; writes stay on the proxy so
+    patching ``call_llm.litellm`` works without mutating the global module.
+    """
+
+    _module = None
+
+    def _load(self):
+        if self._module is None:
+            # Also set here in case this module is loaded outside Django
+            # (e.g. by path in a tool test): never fetch the cost map.
+            os.environ["LITELLM_LOCAL_MODEL_COST_MAP"] = "True"
+            import litellm as real  # pylint: disable=import-outside-toplevel
+            # Drop unsupported params (e.g. reasoning_effort on models without
+            # thinking) instead of erroring across providers.
+            real.drop_params = True
+            real.logging = False
+            real.suppress_debug_info = True
+            litellm_logger = logging.getLogger("LiteLLM")
+            litellm_logger.setLevel(logging.ERROR)
+            litellm_logger.propagate = False
+            self._module = real
+        return self._module
+
+    def __getattr__(self, name):
+        return getattr(self._load(), name)
+
+
+litellm = _LazyLiteLLM()
 
 
 def _is_provider_rate_limit(exc) -> bool:

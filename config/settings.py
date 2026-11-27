@@ -16,6 +16,12 @@ if os.name == "nt":
     except ImportError:  # pragma: no cover - Windows only
         pass
 
+# LiteLLM downloads its model cost map from GitHub at import time. AgentOne
+# does not use cost data (no spend tracking — responses only record token
+# counts), so keep it on the bundled copy and avoid a network round-trip on
+# every CLI/worker startup. Remove this line if cost tracking is ever added.
+os.environ["LITELLM_LOCAL_MODEL_COST_MAP"] = "True"
+
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AGENTONE_ROOT = os.path.join(BASE_DIR, ".agentone")
 
