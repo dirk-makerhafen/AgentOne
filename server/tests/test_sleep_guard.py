@@ -4,6 +4,7 @@ Pure decision logic (``desired_state``) is exercised with mocks; the
 DB-backed recent-activity query uses Django ``TestCase``; ``manage_sleep_guard``
 reconciliation is tested with everything below subprocess-level replaced.
 """
+# pylint: disable=protected-access
 from __future__ import annotations
 
 import tempfile
@@ -12,7 +13,7 @@ from datetime import timedelta
 from pathlib import Path
 from unittest import mock
 
-from django.test import TestCase
+from django.test import SimpleTestCase, TestCase
 from django.utils import timezone
 
 from runtime import sleep_guard
@@ -199,3 +200,86 @@ class ManageSleepGuardTest(TestCase):
         result, spawn, _ = self._run(has_recent=True, active=False, overrides={"darwin": False})
         self.assertEqual(result["state"], "off")
         spawn.assert_not_called()
+
+    def test_start_failure_is_exposed_as_detail(self):
+        result, _, _ = self._run(
+            has_recent=True,
+            active=False,
+            overrides={"spawn_ok": False},
+        )
+        self.assertEqual(result["state"], "start_failed")
+        self.assertIn("spawn failed", result["detail"])
+        self.assertIsNone(result["pid"])
+
+
+class _FakeCaffeinate:
+    """Minimal Popen stand-in for spawn-verification tests."""
+
+    def __init__(self, pid=4242, exit_code=None, stderr=""):
+        self.pid = pid
+        self.exit_code = exit_code
+        self.stderr_text = stderr
+        self.terminated = False
+
+    def poll(self):
+        return self.exit_code
+
+    def communicate(self, timeout=None):  # pylint: disable=unused-argument
+        return "", self.stderr_text
+
+    def terminate(self):
+        self.terminated = True
+
+    def wait(self, timeout=None):  # pylint: disable=unused-argument
+        return self.exit_code
+
+
+class SpawnCaffeinateTest(SimpleTestCase):
+    """A successful Popen is not a successful guard."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.pidfile = Path(self._tmp.name) / "sleep_guard.pid"
+
+    def _spawn(self, proc, holds_assertion=True):
+        with ExitStack() as stack:
+            stack.enter_context(mock.patch("runtime.sleep_guard.PID_FILE", self.pidfile))
+            stack.enter_context(mock.patch("runtime.sleep_guard._SPAWN_SETTLE_SECONDS", 0))
+            stack.enter_context(mock.patch("runtime.sleep_guard.shutil.which", return_value="/usr/bin/caffeinate"))
+            popen = stack.enter_context(mock.patch("runtime.sleep_guard.subprocess.Popen", return_value=proc))
+            stack.enter_context(mock.patch("runtime.sleep_guard._holds_sleep_assertion", return_value=holds_assertion))
+            stack.enter_context(mock.patch("runtime.sleep_guard._LAST_SPAWN", {"error": ""}))
+            ok = sleep_guard._spawn_caffeinate()
+            error = sleep_guard._LAST_SPAWN["error"]
+        return ok, error, popen
+
+    def test_assertion_failure_is_reported_and_pid_not_written(self):
+        proc = _FakeCaffeinate(exit_code=1, stderr="Failed to create PreventUserIdleSystemSleep assertion\n")
+        ok, error, popen = self._spawn(proc)
+        self.assertFalse(ok)
+        self.assertIn("Failed to create PreventUserIdleSystemSleep assertion", error)
+        self.assertFalse(self.pidfile.exists())
+        self.assertEqual(popen.call_args.args[0], ["/usr/bin/caffeinate", "-i"])
+
+    def test_live_process_without_assertion_is_rejected(self):
+        proc = _FakeCaffeinate()
+        ok, error, _ = self._spawn(proc, holds_assertion=False)
+        self.assertFalse(ok)
+        self.assertIn("registered no sleep assertion", error)
+        self.assertTrue(proc.terminated)
+        self.assertFalse(self.pidfile.exists())
+
+    def test_verified_spawn_writes_pid(self):
+        proc = _FakeCaffeinate()
+        ok, error, _ = self._spawn(proc, holds_assertion=True)
+        self.assertTrue(ok)
+        self.assertEqual(error, "")
+        self.assertEqual(self.pidfile.read_text().strip(), "4242")
+
+    def test_status_sidecar_reports_failure_to_other_processes(self):
+        with mock.patch("runtime.sleep_guard.PID_FILE", self.pidfile):
+            sleep_guard._write_status("start_failed", "macOS refused the assertion")
+            self.assertEqual(sleep_guard.last_guard_error(), "macOS refused the assertion")
+            sleep_guard._write_status("running")
+            self.assertEqual(sleep_guard.last_guard_error(), "")

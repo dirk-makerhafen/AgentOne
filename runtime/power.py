@@ -150,9 +150,11 @@ def power_state_summary() -> dict:
     blocked, reason = battery_gate_blocked(_LOCAL_MODEL_STUB)
 
     guard_active = False
+    guard_error = ""
     try:
-        from runtime.sleep_guard import guard_is_active
+        from runtime.sleep_guard import guard_is_active, last_guard_error
         guard_active = guard_is_active()
+        guard_error = last_guard_error()
     except Exception:
         pass
 
@@ -162,6 +164,8 @@ def power_state_summary() -> dict:
         sleep_state = "disabled"
     elif guard_active:
         sleep_state = "active"
+    elif guard_error:
+        sleep_state = "error"
     elif caffeinate_allowed():
         sleep_state = "ready"
     else:
@@ -172,6 +176,7 @@ def power_state_summary() -> dict:
         "source": source,
         "sleep_state": sleep_state,
         "guard_active": guard_active,
+        "guard_error": guard_error,
         "paused": blocked,
         "pause_reason": reason,
         "min_caffeinate_pct": get_min_battery_pct_for_caffeinate(),

@@ -141,6 +141,7 @@ class PowerStateSummaryTest(SimpleTestCase):
             mock.patch("runtime.power.get_pause_local_ai_below_battery_pct", return_value=15),
             mock.patch("runtime.power.get_sleep_guard_release_delay_minutes", return_value=5),
             mock.patch("runtime.sleep_guard.guard_is_active", return_value=False),
+            mock.patch("runtime.sleep_guard.last_guard_error", return_value=""),
         ]
 
     @mock.patch("runtime.power.sys.platform", "darwin")
@@ -207,6 +208,21 @@ class PowerStateSummaryTest(SimpleTestCase):
                 summary = power_state_summary()
         self.assertEqual(summary["sleep_state"], "active")
         self.assertTrue(summary["guard_active"])
+
+    @mock.patch("runtime.power.sys.platform", "darwin")
+    def test_spawn_failure_reports_error_state(self):
+        """A rejected caffeinate assertion is visible in the UI summary."""
+        message = "Failed to create PreventUserIdleSystemSleep assertion"
+        settings = list(self.base_settings()[:5]) + [
+            mock.patch("runtime.sleep_guard.last_guard_error", return_value=message),
+        ]
+        with mock.patch("runtime.power.power_status",
+                        return_value=PowerStatus(on_ac=True, battery_percent=100)):
+            with self._enter(settings):
+                summary = power_state_summary()
+        self.assertEqual(summary["sleep_state"], "error")
+        self.assertEqual(summary["guard_error"], message)
+        self.assertFalse(summary["guard_active"])
 
     def _enter(self, mocks):
         from contextlib import ExitStack

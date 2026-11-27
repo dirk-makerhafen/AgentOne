@@ -2,9 +2,10 @@
 Sleep-guard reconciliation task, split out of ``recovery_scheduler`` /
 ``tick_scheduler``.
 
-Keeps a single ``caffeinate -dimsu`` running while local models have been
-used within the ``sleep_guard_release_delay_minutes`` grace window and power
-conditions allow it.  Runs once per minute — Celery prefork makes per-call
+Keeps a single ``caffeinate -i`` running while local models have been used
+within the ``sleep_guard_release_delay_minutes`` grace window and power
+conditions allow it.  ``-i`` blocks idle sleep only, so lid close and manual
+Sleep still work.  Runs once per minute — Celery prefork makes per-call
 worker-local state unreliable, so the guard is owned by this scheduler.
 
 The actual guard logic (pidfile management, process spawning) lives in
@@ -24,7 +25,9 @@ def sleep_guard_scheduler() -> None:
     try:
         from runtime.sleep_guard import manage_sleep_guard
         result = manage_sleep_guard()
-        if result["state"] != "off":
+        if result["state"] == "start_failed":
+            print(f"[sleep-guard] start_failed — {result['reason']}: {result['detail']}")
+        elif result["state"] != "off":
             print(f"[sleep-guard] {result['state']} — {result['reason']}")
     except Exception as e:
         print(f"[sleep-guard] error managing sleep guard: {e}")

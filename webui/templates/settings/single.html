@@ -105,7 +105,7 @@
                     {% if power %}
                     <div class="webui-muted-note" style="margin-bottom:10px">
                         Live: battery {{ power.battery_percent|default:"—" }}% · {{ power.source }} ·
-                        sleep prevention: {{ power.sleep_state }} · local AI: {% if power.paused %}paused ({{ power.pause_reason }}){% else %}OK{% endif %}
+                        sleep prevention: {{ power.sleep_state }}{% if power.guard_error %} ({{ power.guard_error|truncatechars:160 }}){% endif %} · local AI: {% if power.paused %}paused ({{ power.pause_reason }}){% else %}OK{% endif %}
                     </div>
                     {% endif %}
                     <div class="insights-row">

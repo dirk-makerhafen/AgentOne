@@ -31,7 +31,7 @@ from runtime.paths import (
 
 MANIFEST_DIRS = ("agents", "skills", "scripts", "cronjobs", "dashboard", "memory")
 SECRET_FILES = ("django_secret_key", "agent_server_secret_key")
-USER_REPO_LEAKS = (".DS_Store", "config.yaml", "sleep_guard.pid", *SECRET_FILES)
+USER_REPO_LEAKS = (".DS_Store", "config.yaml", "sleep_guard.pid", "sleep_guard.status", *SECRET_FILES)
 SCOPE_REPO_LEAKS = (
     ".DS_Store", "memory", "dashboard", "sessions", "var",
     "install", "runtime", "browser", "upstream", "staging", "terminals",
@@ -61,6 +61,7 @@ class Command(BaseCommand):
         self._move(home / "browser", var_base() / "browser")
         self._move(home / "terminals", var_base() / "log" / "terminals")
         self._move(home / "sleep_guard.pid", var_base() / "run" / "sleep_guard.pid")
+        self._move(home / "sleep_guard.status", var_base() / "run" / "sleep_guard.status")
         self._migrate_install()
         self._migrate_scope_dirs()
         self._clean_install_repos()

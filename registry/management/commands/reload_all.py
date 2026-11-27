@@ -281,7 +281,7 @@ def _load_user_scope(details: list, errors: list, counts: Dict[str, int],
         user_install.sync(excludes=[
             # Current layout (everything except the user manifest dirs).
             "var", "secrets", "projects", "workspaces", "memory",
-            "config.yaml", "sleep_guard.pid", ".DS_Store",
+            "config.yaml", "sleep_guard.pid", "sleep_guard.status", ".DS_Store",
             # Pre-var/ leftovers, cleaned out of the repo after migration.
             "install", "runtime", "sessions", "browser", "upstream",
             "staging", "terminals",
