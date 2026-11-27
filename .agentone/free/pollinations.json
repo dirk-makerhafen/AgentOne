@@ -15,7 +15,15 @@
     {
       "model": "sana",
       "model_name": "DreamShaper 8 LCM (Pollinations, legacy sana alias)",
-      "provider_model_id": "sana"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "sana",
+      "source_ids": [
+        "pollinations-docs",
+        "pollinations-models",
+        "awesome-free-ai"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
@@ -42,7 +50,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 0,
+  "reviewed_count": 1,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -51,5 +59,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "needs_followup": 1
+  }
 }

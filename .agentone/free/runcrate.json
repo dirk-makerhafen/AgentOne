@@ -1,37 +1,89 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "awesome-free-llm-apis"
+    ],
+    "status": "verified",
+    "value": "https://api.runcrate.ai/v1",
+    "verified": "2026-11-26"
+  },
   "candidate_count": 5,
   "candidates": [
     {
+      "conditions": "5 open models free with GitHub sign-in",
       "model": "deepseek-v4-1-flash",
       "model_name": "deepseek-ai/DeepSeek-V4.1-Flash",
-      "provider_model_id": "deepseek-ai/DeepSeek-V4.1-Flash"
+      "notes": "GitHub auth required",
+      "provider_model_id": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "source_ids": [
+        "awesome-free-llm-apis"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     },
     {
+      "conditions": "5 open models free with GitHub sign-in",
       "model": "glm-5-3",
       "model_name": "zai-org/GLM-5.3",
-      "provider_model_id": "zai-org/GLM-5.3"
+      "notes": "GitHub auth required",
+      "provider_model_id": "zai-org/GLM-5.3",
+      "source_ids": [
+        "awesome-free-llm-apis"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     },
     {
+      "conditions": "5 open models free with GitHub sign-in",
       "model": "glm-5-3-flash",
       "model_name": "zai-org/GLM-5.3-Flash",
-      "provider_model_id": "zai-org/GLM-5.3-Flash"
+      "notes": "GitHub auth required",
+      "provider_model_id": "zai-org/GLM-5.3-Flash",
+      "source_ids": [
+        "awesome-free-llm-apis"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     },
     {
+      "conditions": "5 open models free with GitHub sign-in",
       "model": "gpt-oss-120b",
       "model_name": "openai/gpt-oss-120b",
-      "provider_model_id": "openai/gpt-oss-120b"
+      "notes": "GitHub auth required",
+      "provider_model_id": "openai/gpt-oss-120b",
+      "source_ids": [
+        "awesome-free-llm-apis"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     },
     {
+      "conditions": "5 open models free with GitHub sign-in",
       "model": "qwen3-8-flash",
       "model_name": "Qwen/Qwen3.8-Flash",
-      "provider_model_id": "Qwen/Qwen3.8-Flash"
+      "notes": "GitHub auth required",
+      "provider_model_id": "Qwen/Qwen3.8-Flash",
+      "source_ids": [
+        "awesome-free-llm-apis"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
   "name": "Runcrate",
   "provider": "runcrate",
-  "reviewed_count": 0,
+  "review_sources": [
+    {
+      "accessed": "2026-11-26",
+      "id": "awesome-free-llm-apis",
+      "title": "Awesome Free LLM APIs - Runcrate",
+      "url": "https://github.com/best-of-ml/awesome-free-llm-apis"
+    }
+  ],
+  "reviewed_at": "2026-11-26",
+  "reviewed_count": 5,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -40,5 +92,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "free": 5
+  }
 }

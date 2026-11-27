@@ -1,32 +1,72 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "freellmapi-catalog"
+    ],
+    "status": "unverifiable",
+    "value": "https://api.clod.com/v1"
+  },
   "candidate_count": 4,
   "candidates": [
     {
       "model": "gemma-4-31b-it",
       "model_name": "Gemma 4 31B IT (CLōD)",
-      "provider_model_id": "Gemma 4 31B IT"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "Gemma 4 31B IT",
+      "source_ids": [
+        "freellmapi-catalog"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "model": "gpt-oss-120b",
       "model_name": "GPT OSS 120B (CLōD)",
-      "provider_model_id": "GPT OSS 120B"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "GPT OSS 120B",
+      "source_ids": [
+        "freellmapi-catalog"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "model": "gpt-oss-20b",
       "model_name": "GPT OSS 20B (CLōD)",
-      "provider_model_id": "GPT OSS 20B"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "GPT OSS 20B",
+      "source_ids": [
+        "freellmapi-catalog"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "model": "qwen-3-5-9b",
       "model_name": "Qwen 3.5 9B (CLōD)",
-      "provider_model_id": "Qwen 3.5 9B"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "Qwen 3.5 9B",
+      "source_ids": [
+        "freellmapi-catalog"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
   "name": "clod",
   "provider": "clod",
-  "reviewed_count": 0,
+  "review_sources": [
+    {
+      "accessed": "2026-11-26",
+      "id": "freellmapi-catalog",
+      "title": "CLōD API",
+      "url": "https://freellmapi.com"
+    }
+  ],
+  "reviewed_at": "2026-11-26",
+  "reviewed_count": 4,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -35,5 +75,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "needs_followup": 4
+  }
 }

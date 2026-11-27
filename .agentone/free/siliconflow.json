@@ -1,22 +1,67 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "siliconflow-pricing"
+    ],
+    "status": "verified",
+    "value": "https://api.siliconflow.cn/v1",
+    "verified": "2026-11-26"
+  },
   "candidate_count": 2,
   "candidates": [
     {
+      "conditions": "Free tier with 2 models; identity verification required",
       "model": "hunyuan-mt-7b",
       "model_name": "tencent/Hunyuan-MT-7B",
-      "provider_model_id": "tencent/Hunyuan-MT-7B"
+      "notes": "Free models include hunyuan-mt-7b, xing4-0-29b",
+      "provider_model_id": "tencent/Hunyuan-MT-7B",
+      "source_ids": [
+        "awesome-free-llm-apis",
+        "siliconflow-pricing"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     },
     {
+      "conditions": "Free tier with 2 models; identity verification required",
       "model": "xing4-0-29b",
       "model_name": "XingChenAGI/Xing4.0-29B",
-      "provider_model_id": "XingChenAGI/Xing4.0-29B"
+      "notes": "Free models include hunyuan-mt-7b, xing4-0-29b",
+      "provider_model_id": "XingChenAGI/Xing4.0-29B",
+      "source_ids": [
+        "awesome-free-llm-apis",
+        "siliconflow-pricing"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
+  "limits": {
+    "rpd": 10000,
+    "rpm": 60,
+    "tpd": 500000,
+    "tpm": 40000
+  },
   "name": "SiliconFlow",
   "provider": "siliconflow",
-  "reviewed_count": 0,
+  "review_sources": [
+    {
+      "accessed": "2026-11-26",
+      "id": "awesome-free-llm-apis",
+      "title": "Awesome Free LLM APIs - SiliconFlow",
+      "url": "https://github.com/best-of-ml/awesome-free-llm-apis"
+    },
+    {
+      "accessed": "2026-11-26",
+      "id": "siliconflow-pricing",
+      "title": "SiliconFlow Pricing",
+      "url": "https://siliconflow.cn/pricing"
+    }
+  ],
+  "reviewed_at": "2026-11-26",
+  "reviewed_count": 2,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -25,5 +70,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "free": 2
+  }
 }

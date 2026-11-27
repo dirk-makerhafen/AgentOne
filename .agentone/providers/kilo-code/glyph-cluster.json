@@ -1,6 +1,7 @@
 {
   "_generated_by": "registry.catalog",
   "aliases": [
+    "Glyph Cluster",
     "stealth/glyph-cluster"
   ],
   "candidate_evidence": {
@@ -25,27 +26,36 @@
       "stealth/glyph-cluster"
     ]
   },
-  "canonical_id": "stealth/glyph-cluster",
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
-  "context_label": "256K",
+  "catalog_enabled": true,
+  "catalog_intelligence_rank": 50,
+  "catalog_quirks": [
+    {
+      "body": "Routes anonymously — the catalog ships a keyless sentinel row and calls work with no account or key.",
+      "severity": "info",
+      "slug": "keyless-anonymous",
+      "title": "No API key required"
+    }
+  ],
+  "catalog_size_label": "Gateway",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-11-27T20:37:28Z",
   "context_window": 256000,
   "leaderboard_rank_estimated": "~400",
-  "max_output_label": "256K",
-  "max_output_tokens": 256000,
-  "modality_label": "Text (code)",
   "model": "glyph-cluster",
-  "name": "stealth/glyph-cluster",
+  "name": "Glyph Cluster",
+  "premium_since": "2026-10-27T12:30:16.926Z",
   "provider": "kilo-code",
   "provider_model_id": "stealth/glyph-cluster",
   "provider_model_ids": [
     "stealth/glyph-cluster"
   ],
-  "rate_limit_label": "200 req/hr",
+  "quota_label": "Zero-price keyless routes; renewable rate limit, not monthly dollar credits. Shared account allowance, not a separate grant per model.",
   "sources": [
     {
-      "provider": "Kilo Code",
+      "provider": "kilo",
       "raw_id": "stealth/glyph-cluster",
-      "source": "awesome-free-llm-apis"
+      "source": "freellmapi-catalog"
     }
-  ]
+  ],
+  "tool_call": false
 }

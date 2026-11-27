@@ -1,32 +1,81 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "awesome-free-llm-apis"
+    ],
+    "status": "verified",
+    "value": "https://api.axforge.ai/v1",
+    "verified": "2026-11-26"
+  },
   "candidate_count": 4,
   "candidates": [
     {
+      "conditions": "3M tokens/30 days free; account required",
       "model": "glm-5-3-flash",
       "model_name": "glm-5.3-flash",
-      "provider_model_id": "glm-5.3-flash"
+      "notes": "Free tier with token limit",
+      "provider_model_id": "glm-5.3-flash",
+      "source_ids": [
+        "awesome-free-llm-apis"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     },
     {
+      "conditions": "3M tokens/30 days free; account required",
       "model": "mimo-v2-6-flash",
       "model_name": "mimo-v2.6-flash",
-      "provider_model_id": "mimo-v2.6-flash"
+      "notes": "Free tier with token limit",
+      "provider_model_id": "mimo-v2.6-flash",
+      "source_ids": [
+        "awesome-free-llm-apis"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     },
     {
+      "conditions": "3M tokens/30 days free; account required",
       "model": "qwen3-8-27b",
       "model_name": "qwen3.8-27b",
-      "provider_model_id": "qwen3.8-27b"
+      "notes": "Free tier with token limit",
+      "provider_model_id": "qwen3.8-27b",
+      "source_ids": [
+        "awesome-free-llm-apis"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     },
     {
+      "conditions": "3M tokens/30 days free; account required",
       "model": "qwen3-8-flash-next",
       "model_name": "qwen3.8-flash-next",
-      "provider_model_id": "qwen3.8-flash-next"
+      "notes": "Free tier with token limit",
+      "provider_model_id": "qwen3.8-flash-next",
+      "source_ids": [
+        "awesome-free-llm-apis"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
+  "limits": {
+    "requests_per_month": 3000000,
+    "tpm": 3000000
+  },
   "name": "AxForge",
   "provider": "axforge",
-  "reviewed_count": 0,
+  "review_sources": [
+    {
+      "accessed": "2026-11-26",
+      "id": "awesome-free-llm-apis",
+      "title": "Awesome Free LLM APIs - AxForge",
+      "url": "https://github.com/best-of-ml/awesome-free-llm-apis"
+    }
+  ],
+  "reviewed_at": "2026-11-26",
+  "reviewed_count": 4,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -35,5 +84,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "free": 4
+  }
 }

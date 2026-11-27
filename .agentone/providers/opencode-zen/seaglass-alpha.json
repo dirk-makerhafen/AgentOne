@@ -1,8 +1,8 @@
 {
   "_generated_by": "registry.catalog",
   "aliases": [
-    "Tidepool Alpha Free",
-    "tidepool-alpha-free"
+    "Seaglass Alpha Free",
+    "seaglass-alpha-free"
   ],
   "api": {
     "chat-completions": {
@@ -44,7 +44,7 @@
       "supported": true
     }
   },
-  "catalog_updated_at": "2026-11-24T07:12:05Z",
+  "catalog_updated_at": "2026-11-27T20:38:30Z",
   "context_window": 1048576,
   "cost": {
     "text": {
@@ -59,11 +59,10 @@
       }
     }
   },
-  "created": 1795504314,
+  "created": 1795811906,
   "description": "Stealth reasoning model, free for a limited time",
   "generated_from": "free-candidates",
-  "last_updated": "2026-11-18",
-  "leaderboard_rank_estimated": "~510",
+  "last_updated": "2026-11-26",
   "limit": {
     "context": 1048576,
     "output": 131072
@@ -77,14 +76,14 @@
       "text"
     ]
   },
-  "model": "tidepool-alpha",
-  "name": "Tidepool Alpha Free",
+  "model": "seaglass-alpha",
+  "name": "Seaglass Alpha Free",
   "object": "model",
   "open_weights": false,
   "owned_by": "opencode",
   "provider": "opencode-zen",
   "provider_model_ids": [
-    "tidepool-alpha-free"
+    "seaglass-alpha-free"
   ],
   "raw": {
     "opencode-live-models": [
@@ -138,10 +137,10 @@
             }
           }
         },
-        "created": 1795504301,
+        "created": 1795811899,
         "description": "Stealth reasoning model, free for a limited time",
-        "id": "tidepool-alpha-free",
-        "last_updated": "2026-11-18",
+        "id": "seaglass-alpha-free",
+        "last_updated": "2026-11-26",
         "limit": {
           "context": 1048576,
           "output": 131072
@@ -154,12 +153,12 @@
             "text"
           ]
         },
-        "name": "Tidepool Alpha Free",
+        "name": "Seaglass Alpha Free",
         "object": "model",
         "open_weights": false,
         "owned_by": "opencode",
         "recommended_api": "chat-completions",
-        "release_date": "2026-11-18",
+        "release_date": "2026-11-26",
         "type": "chat"
       }
     ],
@@ -214,10 +213,10 @@
             }
           }
         },
-        "created": 1795504314,
+        "created": 1795811906,
         "description": "Stealth reasoning model, free for a limited time",
-        "id": "tidepool-alpha-free",
-        "last_updated": "2026-11-18",
+        "id": "seaglass-alpha-free",
+        "last_updated": "2026-11-26",
         "limit": {
           "context": 1048576,
           "output": 131072
@@ -230,12 +229,12 @@
             "text"
           ]
         },
-        "name": "Tidepool Alpha Free",
+        "name": "Seaglass Alpha Free",
         "object": "model",
         "open_weights": false,
         "owned_by": "opencode",
         "recommended_api": "chat-completions",
-        "release_date": "2026-11-18",
+        "release_date": "2026-11-26",
         "type": "chat"
       }
     ]
@@ -255,16 +254,16 @@
     }
   ],
   "recommended_api": "chat-completions",
-  "release_date": "2026-11-18",
+  "release_date": "2026-11-26",
   "sources": [
     {
       "provider": "opencode-zen",
-      "raw_id": "tidepool-alpha-free",
+      "raw_id": "seaglass-alpha-free",
       "source": "opencode-live-models"
     },
     {
       "provider": "opencode-zen",
-      "raw_id": "tidepool-alpha-free",
+      "raw_id": "seaglass-alpha-free",
       "source": "provider-models-api"
     }
   ],
@@ -272,6 +271,6 @@
   "tool_call": true,
   "type": "chat",
   "variants": [
-    "tidepool-alpha-free"
+    "seaglass-alpha-free"
   ]
 }

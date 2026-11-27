@@ -5,9 +5,9 @@
   ],
   "api_base": "https://api.speechify.ai/v1",
   "api_base_source": "provider-doc",
-  "catalog_updated_at": "2026-11-24T03:40:45Z",
+  "catalog_updated_at": "2026-11-27T20:38:30Z",
   "generated_from": "free-candidates",
-  "model_count": 2,
+  "model_count": 3,
   "name": "speechify",
   "slug": "speechify",
   "sources": [
@@ -19,6 +19,11 @@
     {
       "provider": "speechify",
       "raw_id": "simba-3.2",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "speechify",
+      "raw_id": "simba-3.5",
       "source": "freellmapi-catalog"
     },
     {

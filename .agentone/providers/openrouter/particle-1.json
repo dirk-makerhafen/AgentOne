@@ -20,7 +20,7 @@
     "tokenizer": "Other"
   },
   "canonical_slug": "particle-ai/particle-1-20261027",
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "catalog_updated_at": "2026-11-27T20:38:30Z",
   "context_length": 1048576,
   "created": 1793207893,
   "description": "Particle-1 is a token-efficient agentic coding model from Particle AI, post-trained on DeepSeek V4.1 Flash. It is suited for software engineering work such as terminal workflows, codebase changes, and data...",
@@ -123,7 +123,7 @@
         "top_provider": {
           "context_length": 1048576,
           "is_moderated": false,
-          "max_completion_tokens": 131072
+          "max_completion_tokens": 943718
         }
       }
     ]
@@ -173,7 +173,7 @@
   "top_provider": {
     "context_length": 1048576,
     "is_moderated": false,
-    "max_completion_tokens": 131072
+    "max_completion_tokens": 943718
   },
   "variants": [
     "particle-ai/particle-1:free"

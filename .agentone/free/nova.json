@@ -1,22 +1,51 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "opencode-models-api"
+    ],
+    "status": "verified",
+    "value": "https://api.nova.ai/v1",
+    "verified": "2026-11-26"
+  },
   "candidate_count": 2,
   "candidates": [
     {
       "model": "nova-2-lite",
       "model_name": "Nova 2 Lite",
-      "provider_model_id": "nova-2-lite-v1"
+      "notes": "Nova coding plan",
+      "provider_model_id": "nova-2-lite-v1",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     },
     {
       "model": "nova-2-pro",
       "model_name": "Nova 2 Pro",
-      "provider_model_id": "nova-2-pro-v1"
+      "notes": "Nova coding plan",
+      "provider_model_id": "nova-2-pro-v1",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
   "name": "Nova",
   "provider": "nova",
-  "reviewed_count": 0,
+  "review_sources": [
+    {
+      "accessed": "2026-11-26",
+      "id": "opencode-models-api",
+      "title": "Nova Models",
+      "url": "https://nova.ai"
+    }
+  ],
+  "reviewed_at": "2026-11-26",
+  "reviewed_count": 2,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -25,5 +54,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "rejected": 2
+  }
 }

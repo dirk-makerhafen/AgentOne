@@ -1,5 +1,12 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "freellmapi-catalog"
+    ],
+    "status": "unverifiable",
+    "value": "https://api.gonkabroker.com/v1"
+  },
   "candidate_count": 4,
   "candidates": [
     {
@@ -8,7 +15,13 @@
       },
       "model": "bge-m3",
       "model_name": "BAAI/bge-m3",
-      "provider_model_id": "BAAI/bge-m3"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "BAAI/bge-m3",
+      "source_ids": [
+        "free-tier-candidates"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "limits": {
@@ -16,7 +29,13 @@
       },
       "model": "deepseek-v4-flash",
       "model_name": "deepseek-ai/DeepSeek-V4-Flash-0731",
-      "provider_model_id": "deepseek-ai/DeepSeek-V4-Flash-0731"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+      "source_ids": [
+        "free-tier-candidates"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "limits": {
@@ -24,7 +43,13 @@
       },
       "model": "glm-5-3-flash",
       "model_name": "zai-org/GLM-5.3-Flash",
-      "provider_model_id": "zai-org/GLM-5.3-Flash"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "zai-org/GLM-5.3-Flash",
+      "source_ids": [
+        "free-tier-candidates"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "limits": {
@@ -32,13 +57,28 @@
       },
       "model": "minimax-m2-7",
       "model_name": "MiniMaxAI/MiniMax-M2.7",
-      "provider_model_id": "MiniMaxAI/MiniMax-M2.7"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "MiniMaxAI/MiniMax-M2.7",
+      "source_ids": [
+        "free-tier-candidates"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
   "name": "Gonka Broker",
   "provider": "gonka-broker",
-  "reviewed_count": 0,
+  "review_sources": [
+    {
+      "accessed": "2026-11-26",
+      "id": "free-tier-candidates",
+      "title": "Gonka Broker candidate entry",
+      "url": "https://gonkabroker.com"
+    }
+  ],
+  "reviewed_at": "2026-11-26",
+  "reviewed_count": 4,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -47,5 +87,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "needs_followup": 4
+  }
 }

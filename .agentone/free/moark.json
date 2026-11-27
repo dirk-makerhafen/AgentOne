@@ -1,17 +1,40 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "opencode-models-api"
+    ],
+    "status": "verified",
+    "value": "https://api.moark.ai/v1",
+    "verified": "2026-11-26"
+  },
   "candidate_count": 1,
   "candidates": [
     {
       "model": "atria-dawn",
       "model_name": "atria-dawn",
-      "provider_model_id": "Atria-Dawn-Free"
+      "notes": "Moark coding plan",
+      "provider_model_id": "Atria-Dawn-Free",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
   "name": "Moark",
   "provider": "moark",
-  "reviewed_count": 0,
+  "review_sources": [
+    {
+      "accessed": "2026-11-26",
+      "id": "opencode-models-api",
+      "title": "Moark Models",
+      "url": "https://moark.ai"
+    }
+  ],
+  "reviewed_at": "2026-11-26",
+  "reviewed_count": 1,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -20,5 +43,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "rejected": 1
+  }
 }

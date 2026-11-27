@@ -6,11 +6,11 @@
   "api_base": "https://api.electronhub.ai/v1",
   "api_base_source": "provider-doc",
   "api_key_url": "https://app.electronhub.ai",
-  "catalog_updated_at": "2026-11-24T03:40:45Z",
+  "catalog_updated_at": "2026-11-27T20:38:30Z",
   "description": "Unified OpenAI- and Anthropic-compatible API gateway to 550+ models across 60+ providers. Free tier needs no card and renews $0.25 of weekly credits (5 req/min) plus up to 200 daily requests on :free models (Neutrinos); :free aliases additionally require phone verification. Pro and Ultimate models require credits or a paid plan.",
   "doc": "https://docs.electronhub.ai",
   "generated_from": "free-candidates",
-  "model_count": 74,
+  "model_count": 77,
   "name": "electronhub",
   "research_sources": [
     "https://www.electronhub.ai/",
@@ -54,6 +54,11 @@
     {
       "provider": "electronhub",
       "raw_id": "devstral-2512",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
+      "raw_id": "flux-2-flex",
       "source": "freellmapi-catalog"
     },
     {
@@ -268,6 +273,11 @@
     },
     {
       "provider": "electronhub",
+      "raw_id": "minimax-m3.1-flash",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
       "raw_id": "ministral-14b-2512",
       "source": "freellmapi-catalog"
     },
@@ -394,6 +404,11 @@
     {
       "provider": "electronhub",
       "raw_id": "qwen3.8-flash-next",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
+      "raw_id": "realvisxl-5.0",
       "source": "freellmapi-catalog"
     },
     {

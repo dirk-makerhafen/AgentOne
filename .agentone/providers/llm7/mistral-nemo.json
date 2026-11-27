@@ -81,14 +81,11 @@
   ],
   "catalog_size_label": "Small",
   "catalog_speed_rank": 6,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
-  "context_label": "128K",
+  "catalog_updated_at": "2026-11-27T20:37:28Z",
   "context_window": 128000,
   "developer": "Mistral AI",
   "leaderboard_id": "mistral-nemo-instruct",
   "leaderboard_rank": 572,
-  "max_output_label": "—",
-  "modality_label": "Text",
   "model": "mistral-nemo",
   "name": "Mistral Nemo Instruct 2407 (LLM7)",
   "premium_since": "2026-08-01T10:40:27.000Z",
@@ -98,18 +95,12 @@
     "mistral-Nemo-Instruct-2407"
   ],
   "quota_label": "Free tier: 100,000 tokens/24h shared",
-  "rate_limit_label": "Not published",
   "slug": "mistral-nemo",
   "sources": [
     {
       "provider": "llm7",
       "raw_id": "mistral-Nemo-Instruct-2407",
       "source": "freellmapi-catalog"
-    },
-    {
-      "provider": "LLM7.io",
-      "raw_id": "mistral-Nemo-Instruct-2407",
-      "source": "awesome-free-llm-apis"
     }
   ],
   "tool_call": true,

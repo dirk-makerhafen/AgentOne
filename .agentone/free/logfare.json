@@ -1,22 +1,50 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "freellmapi-catalog"
+    ],
+    "status": "unverifiable",
+    "value": "https://api.logfare.com/v1"
+  },
   "candidate_count": 2,
   "candidates": [
     {
       "model": "auto",
       "model_name": "Logfare Auto (Logfare)",
-      "provider_model_id": "logfare/auto"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "logfare/auto",
+      "source_ids": [
+        "freellmapi-catalog"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "model": "gemma-4-26b",
       "model_name": "Gemma 4 26B (Logfare)",
-      "provider_model_id": "gemma-4-26b"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "gemma-4-26b",
+      "source_ids": [
+        "freellmapi-catalog"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
   "name": "logfare",
   "provider": "logfare",
-  "reviewed_count": 0,
+  "review_sources": [
+    {
+      "accessed": "2026-11-26",
+      "id": "freellmapi-catalog",
+      "title": "Logfare API",
+      "url": "https://freellmapi.com"
+    }
+  ],
+  "reviewed_at": "2026-11-26",
+  "reviewed_count": 2,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -25,5 +53,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "needs_followup": 2
+  }
 }

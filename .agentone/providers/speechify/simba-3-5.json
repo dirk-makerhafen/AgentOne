@@ -1,0 +1,90 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Speechify Simba 3.5",
+    "simba-3.5"
+  ],
+  "api_bases": [
+    "https://api.speechify.ai/v1"
+  ],
+  "catalog_enabled": true,
+  "catalog_intelligence_rank": 50,
+  "catalog_quirks": [
+    {
+      "body": "500K characters/month until Nov 21, 2026; 333K/month thereafter, shared workspace allowance. Shared account allowance, not a separate grant per model. Inference tested 2026-10-27; provider response identity is not independent proof of underlying weights. Source: https://speechify.ai/pricing",
+      "severity": "info",
+      "slug": "speechify-oct27-simba-3-5",
+      "title": "Shared renewable free allowance"
+    }
+  ],
+  "catalog_size_label": "Audio",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-11-27T20:38:30Z",
+  "generated_from": "free-candidates",
+  "model": "simba-3-5",
+  "name": "Speechify Simba 3.5",
+  "provider": "speechify",
+  "provider_model_ids": [
+    "simba-3.5"
+  ],
+  "quota_label": "500K characters/month until Nov 21, 2026; 333K/month thereafter, shared workspace allowance. Shared account allowance, not a separate grant per model.",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": null,
+        "displayName": "Speechify Simba 3.5",
+        "enabled": true,
+        "intelligenceRank": 50,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "mediaNote": "500K characters/month until Nov 21, 2026; 333K/month thereafter, shared workspace allowance. Shared account allowance, not a separate grant per model.",
+        "modality": "audio",
+        "modelId": "simba-3.5",
+        "monthlyTokenBudget": "500K characters/month until Nov 21, 2026; 333K/month thereafter, shared workspace allowance. Shared account allowance, not a separate grant per model.",
+        "platform": "speechify",
+        "premiumSince": "2026-10-27T12:30:16.926Z",
+        "quirks": [
+          {
+            "body": "500K characters/month until Nov 21, 2026; 333K/month thereafter, shared workspace allowance. Shared account allowance, not a separate grant per model. Inference tested 2026-10-27; provider response identity is not independent proof of underlying weights. Source: https://speechify.ai/pricing",
+            "severity": "info",
+            "slug": "speechify-oct27-simba-3-5",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "Speechify Free includes 500,000 characters per month shared across TTS models, with no card required. Free usage pauses when exhausted. Characters are not tokens and are not a grant per model. Both Simba 3.0 and Simba 3.2 generated valid MP3 audio. Use the native TTS adapter; these are not chat models. API version 2026-09-08, default tested voice alec. See https://speechify.ai/pricing and the workspace allowance.",
+            "severity": "info",
+            "slug": "speechify-shared-monthly-characters",
+            "title": "Monthly free text-to-speech characters"
+          }
+        ],
+        "sizeLabel": "Audio",
+        "speedRank": 10,
+        "supportsTools": false,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "speechify",
+      "raw_id": "simba-3.5",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "speechify",
+      "raw_id": "https://speechify.ai",
+      "source": "provider-docs"
+    }
+  ],
+  "tool_call": false,
+  "variants": [
+    "simba-3.5"
+  ]
+}

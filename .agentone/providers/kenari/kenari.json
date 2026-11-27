@@ -1,0 +1,48 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "kenari"
+  ],
+  "catalog_updated_at": "2026-11-27T20:38:30Z",
+  "generated_from": "free-candidates",
+  "model_count": 7,
+  "name": "kenari",
+  "slug": "kenari",
+  "sources": [
+    {
+      "provider": "kenari",
+      "raw_id": "flint-v1-0:free",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "kenari",
+      "raw_id": "glm-4-7-flash:free",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "kenari",
+      "raw_id": "laguna-xs-2-1:free",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "kenari",
+      "raw_id": "nemotron-3-5-super-vl:free",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "kenari",
+      "raw_id": "nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "kenari",
+      "raw_id": "nemotron-3-ultra-550b-a55b:free",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "kenari",
+      "raw_id": "solar-mini4:free",
+      "source": "freellmapi-catalog"
+    }
+  ]
+}

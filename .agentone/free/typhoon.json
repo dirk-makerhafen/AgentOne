@@ -1,17 +1,39 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "freellmapi-catalog"
+    ],
+    "status": "unverifiable",
+    "value": "https://api.typhoon.com/v1"
+  },
   "candidate_count": 1,
   "candidates": [
     {
       "model": "typhoon-v2-5-30b-a3b",
       "model_name": "Typhoon 2.5 30B A3B Instruct",
-      "provider_model_id": "typhoon-v2.5-30b-a3b-instruct"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "typhoon-v2.5-30b-a3b-instruct",
+      "source_ids": [
+        "freellmapi-catalog"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
   "name": "typhoon",
   "provider": "typhoon",
-  "reviewed_count": 0,
+  "review_sources": [
+    {
+      "accessed": "2026-11-26",
+      "id": "freellmapi-catalog",
+      "title": "Typhoon API",
+      "url": "https://freellmapi.com"
+    }
+  ],
+  "reviewed_at": "2026-11-26",
+  "reviewed_count": 1,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -20,5 +42,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "needs_followup": 1
+  }
 }

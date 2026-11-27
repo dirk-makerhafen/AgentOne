@@ -1,0 +1,74 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Nemotron 3 Ultra 550B A55B (Kenari Free)",
+    "nemotron-3-ultra-550b-a55b:free"
+  ],
+  "catalog_enabled": true,
+  "catalog_intelligence_rank": 50,
+  "catalog_quirks": [
+    {
+      "body": "50 successful requests/day shared, 5 RPM; zero balance and no subscription verified. Shared account allowance, not a separate grant per model. Text inference passed on 2026-10-25; untested vision/tools are not enabled. Returned model IDs do not independently authenticate weights. Source: https://kenari.id/en/docs/free-models",
+      "severity": "info",
+      "slug": "kenari-oct25-nemotron-3-ultra-550b-a55b-free",
+      "title": "Shared renewable free allowance"
+    }
+  ],
+  "catalog_size_label": "Gateway",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-11-27T20:38:30Z",
+  "context_window": 1000000,
+  "generated_from": "free-candidates",
+  "model": "nemotron-3-ultra-550b-a55b",
+  "name": "Nemotron 3 Ultra 550B A55B (Kenari Free)",
+  "provider": "kenari",
+  "provider_model_ids": [
+    "nemotron-3-ultra-550b-a55b:free"
+  ],
+  "quota_label": "50 successful requests/day shared, 5 RPM; zero balance and no subscription verified",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": 1000000,
+        "displayName": "Nemotron 3 Ultra 550B A55B (Kenari Free)",
+        "enabled": true,
+        "intelligenceRank": 50,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "modelId": "nemotron-3-ultra-550b-a55b:free",
+        "monthlyTokenBudget": "50 successful requests/day shared, 5 RPM; zero balance and no subscription verified",
+        "platform": "kenari",
+        "premiumSince": "2026-10-25T16:25:54.224Z",
+        "quirks": [
+          {
+            "body": "50 successful requests/day shared, 5 RPM; zero balance and no subscription verified. Shared account allowance, not a separate grant per model. Text inference passed on 2026-10-25; untested vision/tools are not enabled. Returned model IDs do not independently authenticate weights. Source: https://kenari.id/en/docs/free-models",
+            "severity": "info",
+            "slug": "kenari-oct25-nemotron-3-ultra-550b-a55b-free",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "quirks_resolved": [],
+        "sizeLabel": "Gateway",
+        "speedRank": 10,
+        "supportsTools": false,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "kenari",
+      "raw_id": "nemotron-3-ultra-550b-a55b:free",
+      "source": "freellmapi-catalog"
+    }
+  ],
+  "tool_call": false,
+  "variants": [
+    "nemotron-3-ultra-550b-a55b:free"
+  ]
+}

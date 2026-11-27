@@ -321,8 +321,7 @@
   ],
   "generated_from": "free-reviews",
   "limits": {
-    "rph": 200,
-    "rph_ip": 200
+    "rph": 200
   },
   "name": "Kilo Gateway",
   "provider": "kilo-code",

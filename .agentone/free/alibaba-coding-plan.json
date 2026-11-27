@@ -1,52 +1,117 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "opencode-models-api"
+    ],
+    "status": "verified",
+    "value": "https://dashscope.aliyuncs.com/api/v1",
+    "verified": "2026-11-26"
+  },
   "candidate_count": 8,
   "candidates": [
     {
       "model": "glm-4-7",
       "model_name": "GLM-4.7",
-      "provider_model_id": "glm-4.7"
+      "notes": "Alibaba coding plan",
+      "provider_model_id": "glm-4.7",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     },
     {
       "model": "glm-5",
       "model_name": "GLM-5",
-      "provider_model_id": "glm-5"
+      "notes": "Alibaba coding plan",
+      "provider_model_id": "glm-5",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     },
     {
       "model": "kimi-k2-5",
       "model_name": "Kimi K2.5",
-      "provider_model_id": "kimi-k2.5"
+      "notes": "Alibaba coding plan",
+      "provider_model_id": "kimi-k2.5",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     },
     {
       "model": "minimax-m2-5",
       "model_name": "MiniMax-M2.5",
-      "provider_model_id": "MiniMax-M2.5"
+      "notes": "Alibaba coding plan",
+      "provider_model_id": "MiniMax-M2.5",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     },
     {
       "model": "qwen3-5-plus",
       "model_name": "Qwen3.5 Plus",
-      "provider_model_id": "qwen3.5-plus"
+      "notes": "Alibaba coding plan",
+      "provider_model_id": "qwen3.5-plus",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     },
     {
       "model": "qwen3-coder-next",
       "model_name": "Qwen3 Coder Next",
-      "provider_model_id": "qwen3-coder-next"
+      "notes": "Alibaba coding plan",
+      "provider_model_id": "qwen3-coder-next",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     },
     {
       "model": "qwen3-coder-plus",
       "model_name": "Qwen3 Coder Plus",
-      "provider_model_id": "qwen3-coder-plus"
+      "notes": "Alibaba coding plan",
+      "provider_model_id": "qwen3-coder-plus",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     },
     {
       "model": "qwen3-max",
       "model_name": "Qwen3 Max",
-      "provider_model_id": "qwen3-max-2026-01-23"
+      "notes": "Alibaba coding plan",
+      "provider_model_id": "qwen3-max-2026-01-23",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
   "name": "Alibaba Coding Plan",
   "provider": "alibaba-coding-plan",
-  "reviewed_count": 0,
+  "review_sources": [
+    {
+      "accessed": "2026-11-26",
+      "id": "opencode-models-api",
+      "title": "Alibaba Coding Plan Models",
+      "url": "https://alibabacloud.com"
+    }
+  ],
+  "reviewed_at": "2026-11-26",
+  "reviewed_count": 8,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -55,5 +120,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "rejected": 8
+  }
 }

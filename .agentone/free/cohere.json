@@ -274,8 +274,7 @@
   "generated_from": "free-reviews",
   "limits": {
     "requests_per_month": 1000,
-    "rph": 20,
-    "rph_ip": 20
+    "rph": 20
   },
   "name": "Cohere",
   "provider": "cohere",

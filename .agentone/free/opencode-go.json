@@ -1,32 +1,73 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "opencode-models-api"
+    ],
+    "status": "verified",
+    "value": "https://api.opencode.ai/v1",
+    "verified": "2026-11-26"
+  },
   "candidate_count": 4,
   "candidates": [
     {
       "model": "beam",
       "model_name": "beam",
-      "provider_model_id": "beam-free"
+      "notes": "OpenCode Go coding plan",
+      "provider_model_id": "beam-free",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     },
     {
       "model": "hungerg",
       "model_name": "hungerg",
-      "provider_model_id": "hungerg-free"
+      "notes": "OpenCode Go coding plan",
+      "provider_model_id": "hungerg-free",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     },
     {
       "model": "hy4-flash",
       "model_name": "hy4-flash",
-      "provider_model_id": "hy4-flash-free"
+      "notes": "OpenCode Go coding plan",
+      "provider_model_id": "hy4-flash-free",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     },
     {
       "model": "iceman-contributor",
       "model_name": "iceman-contributor",
-      "provider_model_id": "iceman-contributor-free"
+      "notes": "OpenCode Go coding plan",
+      "provider_model_id": "iceman-contributor-free",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
   "name": "OpenCode Go",
   "provider": "opencode-go",
-  "reviewed_count": 0,
+  "review_sources": [
+    {
+      "accessed": "2026-11-26",
+      "id": "opencode-models-api",
+      "title": "OpenCode Go Models",
+      "url": "https://opencode.ai"
+    }
+  ],
+  "reviewed_at": "2026-11-26",
+  "reviewed_count": 4,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -35,5 +76,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "rejected": 4
+  }
 }

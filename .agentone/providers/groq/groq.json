@@ -20,8 +20,8 @@
       "title": "Renewable free access"
     }
   ],
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "catalog_version": "2026.11.23.4b4737",
+  "catalog_updated_at": "2026-11-27T20:37:28Z",
+  "catalog_version": "2026.11.27",
   "category": "inference_provider",
   "country": "US",
   "description": "Free tier, no credit card. Ultra-fast LPU inference.",

@@ -1,32 +1,73 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "opencode-models-api"
+    ],
+    "status": "verified",
+    "value": "https://api.qiniu.ai/v1",
+    "verified": "2026-11-26"
+  },
   "candidate_count": 4,
   "candidates": [
     {
       "model": "conatus",
       "model_name": "conatus",
-      "provider_model_id": "qiniu/conatus-free"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "qiniu/conatus-free",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "model": "glm-4-5-air",
       "model_name": "GLM 4.5 Air",
-      "provider_model_id": "glm-4.5-air"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "glm-4.5-air",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "model": "kimi-k3",
       "model_name": "kimi-k3",
-      "provider_model_id": "moonshotai/kimi-k3-free"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "moonshotai/kimi-k3-free",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "model": "nemotron-3-ultra-550b-a55b0",
       "model_name": "nemotron-3-ultra-550b-a55b0",
-      "provider_model_id": "nvidia/nemotron-3-ultra-550b-a55b0-free"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "nvidia/nemotron-3-ultra-550b-a55b0-free",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
   "name": "Qiniu",
   "provider": "qiniu-ai",
-  "reviewed_count": 0,
+  "review_sources": [
+    {
+      "accessed": "2026-11-26",
+      "id": "opencode-models-api",
+      "title": "Qiniu AI Models API",
+      "url": "https://qiniu.ai"
+    }
+  ],
+  "reviewed_at": "2026-11-26",
+  "reviewed_count": 4,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -35,5 +76,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "needs_followup": 4
+  }
 }

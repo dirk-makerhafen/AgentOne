@@ -1,5 +1,12 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "freellmapi-catalog"
+    ],
+    "status": "unverifiable",
+    "value": "https://api.xkiro.com/v1"
+  },
   "candidate_count": 9,
   "candidates": [
     {
@@ -8,7 +15,13 @@
       },
       "model": "codestral",
       "model_name": "Codestral (xKiro)",
-      "provider_model_id": "mistralai/codestral-2508"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "mistralai/codestral-2508",
+      "source_ids": [
+        "freellmapi-catalog"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "limits": {
@@ -16,7 +29,13 @@
       },
       "model": "devstral-medium",
       "model_name": "Devstral 2 (xKiro)",
-      "provider_model_id": "mistralai/devstral-medium"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "mistralai/devstral-medium",
+      "source_ids": [
+        "freellmapi-catalog"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "limits": {
@@ -24,7 +43,13 @@
       },
       "model": "ministral-14b",
       "model_name": "Ministral 3 14B (xKiro)",
-      "provider_model_id": "mistralai/ministral-14b"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "mistralai/ministral-14b",
+      "source_ids": [
+        "freellmapi-catalog"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "limits": {
@@ -32,7 +57,13 @@
       },
       "model": "ministral-3b",
       "model_name": "Ministral 3 3B (xKiro)",
-      "provider_model_id": "mistralai/ministral-3b"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "mistralai/ministral-3b",
+      "source_ids": [
+        "freellmapi-catalog"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "limits": {
@@ -40,7 +71,13 @@
       },
       "model": "ministral-8b",
       "model_name": "Ministral 3 8B (xKiro)",
-      "provider_model_id": "mistralai/ministral-8b"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "mistralai/ministral-8b",
+      "source_ids": [
+        "freellmapi-catalog"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "limits": {
@@ -48,7 +85,13 @@
       },
       "model": "mistral-large",
       "model_name": "Mistral Large 3 (xKiro)",
-      "provider_model_id": "mistralai/mistral-large-2512"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "mistralai/mistral-large-2512",
+      "source_ids": [
+        "freellmapi-catalog"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "limits": {
@@ -56,7 +99,13 @@
       },
       "model": "mistral-medium-3-5",
       "model_name": "Mistral Medium 3.5 (xKiro)",
-      "provider_model_id": "mistralai/mistral-medium-3.5"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "mistralai/mistral-medium-3.5",
+      "source_ids": [
+        "freellmapi-catalog"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "limits": {
@@ -64,7 +113,13 @@
       },
       "model": "mistral-small",
       "model_name": "Mistral Small 4 (xKiro)",
-      "provider_model_id": "mistralai/mistral-small-2603"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "mistralai/mistral-small-2603",
+      "source_ids": [
+        "freellmapi-catalog"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "limits": {
@@ -72,13 +127,28 @@
       },
       "model": "sensenova-6-8-flash-lite",
       "model_name": "SenseNova 6.8 Flash-Lite (xKiro)",
-      "provider_model_id": "sensenova/sensenova-6.8-flash-lite"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "sensenova/sensenova-6.8-flash-lite",
+      "source_ids": [
+        "freellmapi-catalog"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
   "name": "xkiro",
   "provider": "xkiro",
-  "reviewed_count": 0,
+  "review_sources": [
+    {
+      "accessed": "2026-11-26",
+      "id": "freellmapi-catalog",
+      "title": "xKiro API",
+      "url": "https://freellmapi.com"
+    }
+  ],
+  "reviewed_at": "2026-11-26",
+  "reviewed_count": 9,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -87,5 +157,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "needs_followup": 9
+  }
 }

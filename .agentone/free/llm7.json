@@ -1,47 +1,92 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "awesome-free-llm-apis"
+    ],
+    "status": "verified",
+    "value": "https://api.llm7.io/v1",
+    "verified": "2026-11-26"
+  },
   "candidate_count": 4,
   "candidates": [
     {
+      "conditions": "Free turbo models; no key/account required",
       "limits": {
         "rpm": 40,
         "tpd": 100000
       },
       "model": "codestral",
       "model_name": "Codestral (LLM7)",
-      "provider_model_id": "codestral-latest"
+      "notes": "No authentication needed",
+      "provider_model_id": "codestral-latest",
+      "source_ids": [
+        "awesome-free-llm-apis"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     },
     {
+      "conditions": "Free turbo models; no key/account required",
       "limits": {
         "rpm": 40,
         "tpd": 100000
       },
       "model": "default",
       "model_name": "Default (LLM7)",
-      "provider_model_id": "default"
+      "notes": "No authentication needed",
+      "provider_model_id": "default",
+      "source_ids": [
+        "awesome-free-llm-apis"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     },
     {
+      "conditions": "Free turbo models; no key/account required",
       "limits": {
         "tpd": 100000
       },
       "model": "gpt-oss",
       "model_name": "gpt-oss:20b (LLM7)",
-      "provider_model_id": "gpt-oss:20b"
+      "notes": "No authentication needed",
+      "provider_model_id": "gpt-oss:20b",
+      "source_ids": [
+        "awesome-free-llm-apis"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     },
     {
+      "conditions": "Free turbo models; no key/account required",
       "limits": {
         "rpm": 40,
         "tpd": 100000
       },
       "model": "mistral-nemo",
       "model_name": "Mistral Nemo Instruct 2407 (LLM7)",
-      "provider_model_id": "mistral-Nemo-Instruct-2407"
+      "notes": "No authentication needed",
+      "provider_model_id": "mistral-Nemo-Instruct-2407",
+      "source_ids": [
+        "awesome-free-llm-apis"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
   "name": "LLM7.io",
   "provider": "llm7",
-  "reviewed_count": 0,
+  "review_sources": [
+    {
+      "accessed": "2026-11-26",
+      "id": "awesome-free-llm-apis",
+      "title": "Awesome Free LLM APIs - LLM7",
+      "url": "https://github.com/best-of-ml/awesome-free-llm-apis"
+    }
+  ],
+  "reviewed_at": "2026-11-26",
+  "reviewed_count": 4,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -50,5 +95,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "free": 4
+  }
 }

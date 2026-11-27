@@ -1,68 +1,150 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "requesty-docs"
+    ],
+    "status": "verified",
+    "value": "https://router.requesty.ai/v1",
+    "verified": "2026-11-26"
+  },
   "candidate_count": 7,
   "candidates": [
     {
+      "conditions": "200 requests/day free tier; account required",
       "limits": {
         "rpd": 200
       },
       "model": "gemma-4-31b-it",
       "model_name": "Gemma 4 31B (Requesty)",
-      "provider_model_id": "google/gemma-4-31b-it"
+      "notes": "Router-based free tier",
+      "provider_model_id": "google/gemma-4-31b-it",
+      "source_ids": [
+        "requesty-free-models",
+        "requesty-docs"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     },
     {
+      "conditions": "200 requests/day free tier; account required",
       "limits": {
         "rpd": 200
       },
       "model": "leanstral-1-5",
       "model_name": "Leanstral 1.5 (Requesty)",
-      "provider_model_id": "mistral/leanstral-1-5"
+      "notes": "Router-based free tier",
+      "provider_model_id": "mistral/leanstral-1-5",
+      "source_ids": [
+        "requesty-free-models",
+        "requesty-docs"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     },
     {
+      "conditions": "200 requests/day free tier; account required",
       "limits": {
         "rpd": 200
       },
       "model": "ling-3-1-flash",
       "model_name": "Ling 3.1 Flash (Requesty)",
-      "provider_model_id": "novita/ling-3.1-flash"
+      "notes": "Router-based free tier",
+      "provider_model_id": "novita/ling-3.1-flash",
+      "source_ids": [
+        "requesty-free-models",
+        "requesty-docs"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     },
     {
+      "conditions": "200 requests/day free tier; account required",
       "limits": {
         "rpd": 200
       },
       "model": "muse-glimmer-30b",
       "model_name": "Muse Glimmer 30B (Requesty)",
-      "provider_model_id": "nvidia/muse-glimmer-30b"
+      "notes": "Router-based free tier",
+      "provider_model_id": "nvidia/muse-glimmer-30b",
+      "source_ids": [
+        "requesty-free-models",
+        "requesty-docs"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     },
     {
+      "conditions": "200 requests/day free tier; account required",
       "limits": {
         "rpd": 200
       },
       "model": "nemotron-3-5-lightning-30b-a3b",
       "model_name": "Nemotron 3.5 Lightning 30B (Requesty)",
-      "provider_model_id": "nvidia/nemotron-3.5-lightning-30b-a3b"
+      "notes": "Router-based free tier",
+      "provider_model_id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "source_ids": [
+        "requesty-free-models",
+        "requesty-docs"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     },
     {
+      "conditions": "200 requests/day free tier; account required",
       "limits": {
         "rpd": 200
       },
       "model": "nemotron-3-nano-omni-30b-a3b",
       "model_name": "Nemotron 3 Nano Omni Reasoning (Requesty)",
-      "provider_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+      "notes": "Router-based free tier",
+      "provider_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "source_ids": [
+        "requesty-free-models",
+        "requesty-docs"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     },
     {
+      "conditions": "200 requests/day free tier; account required",
       "limits": {
         "rpd": 200
       },
       "model": "nemotron-3-ultra-550b-a55b",
       "model_name": "Nemotron 3 Ultra 550B (Requesty)",
-      "provider_model_id": "nvidia/nemotron-3-ultra-550b-a55b"
+      "notes": "Router-based free tier",
+      "provider_model_id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "source_ids": [
+        "requesty-free-models",
+        "requesty-docs"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
+  "limits": {
+    "rpd": 200
+  },
   "name": "Requesty",
   "provider": "requesty",
-  "reviewed_count": 0,
+  "review_sources": [
+    {
+      "accessed": "2026-11-26",
+      "id": "requesty-free-models",
+      "title": "Requesty Free Models",
+      "url": "https://www.requesty.ai/free-models"
+    },
+    {
+      "accessed": "2026-11-26",
+      "id": "requesty-docs",
+      "title": "Requesty Documentation",
+      "url": "https://www.requesty.ai"
+    }
+  ],
+  "reviewed_at": "2026-11-26",
+  "reviewed_count": 7,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -71,5 +153,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "free": 7
+  }
 }

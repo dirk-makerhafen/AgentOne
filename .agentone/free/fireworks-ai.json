@@ -1,17 +1,53 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "fireworks-docs"
+    ],
+    "status": "verified",
+    "value": "https://api.fireworks.ai/v1",
+    "verified": "2026-11-26"
+  },
   "candidate_count": 1,
   "candidates": [
     {
+      "conditions": "Limited free tier (10 RPM, 1K RPD); most models paid",
+      "gate": "Most models require paid plan",
       "model": "kimi-k2p5",
       "model_name": "Kimi K2.5",
-      "provider_model_id": "accounts/fireworks/models/kimi-k2p5"
+      "notes": "Free tier exists but limited",
+      "provider_model_id": "accounts/fireworks/models/kimi-k2p5",
+      "source_ids": [
+        "fireworks-pricing",
+        "fireworks-docs"
+      ],
+      "verdict": "payment_gated",
+      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
+  "limits": {
+    "rpd": 1000,
+    "rpm": 10
+  },
   "name": "Fireworks AI",
   "provider": "fireworks-ai",
-  "reviewed_count": 0,
+  "review_sources": [
+    {
+      "accessed": "2026-11-26",
+      "id": "fireworks-pricing",
+      "title": "Fireworks AI Pricing",
+      "url": "https://fireworks.ai/pricing"
+    },
+    {
+      "accessed": "2026-11-26",
+      "id": "fireworks-docs",
+      "title": "Fireworks AI Documentation",
+      "url": "https://fireworks.ai"
+    }
+  ],
+  "reviewed_at": "2026-11-26",
+  "reviewed_count": 1,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -20,5 +56,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "payment_gated": 1
+  }
 }

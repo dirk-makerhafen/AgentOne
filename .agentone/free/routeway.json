@@ -11,34 +11,76 @@
   "candidate_count": 7,
   "candidates": [
     {
+      "conditions": "Routeway free tier; no payment required",
       "model": "gemma-4-26b-a4b-it-chimerax",
       "model_name": "Gemma 4 26B A4B IT chimerax (Routeway free)",
-      "provider_model_id": "gemma-4-26b-a4b-it-chimerax:free"
+      "notes": "Free model on Routeway",
+      "provider_model_id": "gemma-4-26b-a4b-it-chimerax:free",
+      "source_ids": [
+        "routeway-info"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     },
     {
+      "conditions": "Routeway free tier; no payment required",
       "model": "gemma-4-26b-a4b-it-darksoul",
       "model_name": "Gemma 4 26B A4B IT darksoul (Routeway free)",
-      "provider_model_id": "gemma-4-26b-a4b-it-darksoul:free"
+      "notes": "Free model on Routeway",
+      "provider_model_id": "gemma-4-26b-a4b-it-darksoul:free",
+      "source_ids": [
+        "routeway-info"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     },
     {
+      "conditions": "Routeway free tier; no payment required",
       "model": "gemma-4-26b-a4b-it-luminous",
       "model_name": "Gemma 4 26B A4B IT luminous (Routeway free)",
-      "provider_model_id": "gemma-4-26b-a4b-it-luminous:free"
+      "notes": "Free model on Routeway",
+      "provider_model_id": "gemma-4-26b-a4b-it-luminous:free",
+      "source_ids": [
+        "routeway-info"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     },
     {
+      "conditions": "Routeway free tier; no payment required",
       "model": "gemma-4-26b-a4b-it-meromero",
       "model_name": "Gemma 4 26B A4B IT meromero (Routeway free)",
-      "provider_model_id": "gemma-4-26b-a4b-it-meromero:free"
+      "notes": "Free model on Routeway",
+      "provider_model_id": "gemma-4-26b-a4b-it-meromero:free",
+      "source_ids": [
+        "routeway-info"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     },
     {
+      "conditions": "Routeway free tier; no payment required",
       "model": "gemma-4-26b-a4b-it-moonlight",
       "model_name": "Gemma 4 26B A4B IT moonlight (Routeway free)",
-      "provider_model_id": "gemma-4-26b-a4b-it-moonlight:free"
+      "notes": "Free model on Routeway",
+      "provider_model_id": "gemma-4-26b-a4b-it-moonlight:free",
+      "source_ids": [
+        "routeway-info"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     },
     {
+      "conditions": "Routeway free tier; no payment required",
       "model": "gemma-4-26b-a4b-it-musica",
       "model_name": "Gemma 4 26B A4B IT musica (Routeway free)",
-      "provider_model_id": "gemma-4-26b-a4b-it-musica:free"
+      "notes": "Free model on Routeway",
+      "provider_model_id": "gemma-4-26b-a4b-it-musica:free",
+      "source_ids": [
+        "routeway-info"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
     },
     {
       "conditions": "Free model with :free suffix. 200 requests/day, 20 RPM, 1 concurrent, shared low-priority queue.",
@@ -72,7 +114,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 1,
+  "reviewed_count": 7,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -83,6 +125,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 1
+    "free": 7
   }
 }

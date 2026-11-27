@@ -39,7 +39,7 @@
     "top_k": true,
     "top_p": true
   },
-  "catalog_updated_at": "2026-11-24T07:12:05Z",
+  "catalog_updated_at": "2026-11-27T20:38:30Z",
   "cost": {
     "text": {
       "input": {
@@ -53,7 +53,7 @@
       }
     }
   },
-  "created": 1795504314,
+  "created": 1795811906,
   "description": "Tencent's lower-cost Hy4 tier for everyday agent and productivity tasks, with image understanding and a 1M-token context window.",
   "family": "hy-flash-free",
   "generated_from": "free-candidates",
@@ -86,7 +86,7 @@
   },
   "model": "hy4-flash",
   "object": "model",
-  "open_weights": false,
+  "open_weights": true,
   "owned_by": "opencode",
   "provider": "opencode-go",
   "provider_model_ids": [
@@ -140,7 +140,7 @@
             }
           }
         },
-        "created": 1795504314,
+        "created": 1795811906,
         "description": "Tencent's lower-cost Hy4 tier for everyday agent and productivity tasks, with image understanding and a 1M-token context window.",
         "family": "hy-flash-free",
         "go": {
@@ -171,7 +171,7 @@
         },
         "name": "Hy4 flash Free",
         "object": "model",
-        "open_weights": false,
+        "open_weights": true,
         "owned_by": "opencode",
         "recommended_api": "chat-completions",
         "release_date": "2026-11-16",

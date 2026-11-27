@@ -21,8 +21,8 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "catalog_version": "2026.11.23.4b4737",
+  "catalog_updated_at": "2026-11-27T20:37:28Z",
+  "catalog_version": "2026.11.27",
   "category": "inference_provider",
   "country": "GB",
   "description": "API gateway whose `turbo` models answer with no key and no account. LLM7 no longer documents this free access or its limits, so it can end without notice.",

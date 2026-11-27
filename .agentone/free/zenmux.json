@@ -1,37 +1,84 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "opencode-models-api"
+    ],
+    "status": "verified",
+    "value": "https://api.zenmux.ai/v1",
+    "verified": "2026-11-26"
+  },
   "candidate_count": 5,
   "candidates": [
     {
       "model": "glm-4-6v-flash",
       "model_name": "GLM 4.6V FlashX",
-      "provider_model_id": "z-ai/glm-4.6v-flash"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "z-ai/glm-4.6v-flash",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "model": "glm-4-7-flash",
       "model_name": "GLM 4.7 Flash (Free)",
-      "provider_model_id": "z-ai/glm-4.7-flash-free"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "z-ai/glm-4.7-flash-free",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "model": "kat-coder-pro",
       "model_name": "KAT-Coder-Pro-V1",
-      "provider_model_id": "kuaishou/kat-coder-pro-v1"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "kuaishou/kat-coder-pro-v1",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "model": "mimo-v2-flash",
       "model_name": "MiMo-V2-Flash",
-      "provider_model_id": "xiaomi/mimo-v2-flash"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "xiaomi/mimo-v2-flash",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "model": "step-3-5-flash",
       "model_name": "Step 3.5 Flash",
-      "provider_model_id": "stepfun/step-3.5-flash"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "stepfun/step-3.5-flash",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
   "name": "ZenMux",
   "provider": "zenmux",
-  "reviewed_count": 0,
+  "review_sources": [
+    {
+      "accessed": "2026-11-26",
+      "id": "opencode-models-api",
+      "title": "Zenmux Models API",
+      "url": "https://zenmux.ai"
+    }
+  ],
+  "reviewed_at": "2026-11-26",
+  "reviewed_count": 5,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -40,5 +87,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "needs_followup": 5
+  }
 }

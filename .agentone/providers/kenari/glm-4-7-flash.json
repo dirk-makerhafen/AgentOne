@@ -1,0 +1,74 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GLM 4.7 Flash (Kenari Free)",
+    "glm-4-7-flash:free"
+  ],
+  "catalog_enabled": true,
+  "catalog_intelligence_rank": 50,
+  "catalog_quirks": [
+    {
+      "body": "Rp 0 with zero account balance, subject to daily and per-minute quotas. Shared account allowance, not a separate grant per model. Inference tested 2026-10-27; provider response identity is not independent proof of underlying weights. Source: https://kenari.id/en/docs/free-models",
+      "severity": "info",
+      "slug": "kenari-oct27-glm-4-7-flash-free",
+      "title": "Shared renewable free allowance"
+    }
+  ],
+  "catalog_size_label": "Gateway",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-11-27T20:38:30Z",
+  "context_window": 200000,
+  "generated_from": "free-candidates",
+  "model": "glm-4-7-flash",
+  "name": "GLM 4.7 Flash (Kenari Free)",
+  "provider": "kenari",
+  "provider_model_ids": [
+    "glm-4-7-flash:free"
+  ],
+  "quota_label": "Rp 0 with zero account balance, subject to daily and per-minute quotas. Shared account allowance, not a separate grant per model.",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": 200000,
+        "displayName": "GLM 4.7 Flash (Kenari Free)",
+        "enabled": true,
+        "intelligenceRank": 50,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "modelId": "glm-4-7-flash:free",
+        "monthlyTokenBudget": "Rp 0 with zero account balance, subject to daily and per-minute quotas. Shared account allowance, not a separate grant per model.",
+        "platform": "kenari",
+        "premiumSince": "2026-10-27T12:30:16.926Z",
+        "quirks": [
+          {
+            "body": "Rp 0 with zero account balance, subject to daily and per-minute quotas. Shared account allowance, not a separate grant per model. Inference tested 2026-10-27; provider response identity is not independent proof of underlying weights. Source: https://kenari.id/en/docs/free-models",
+            "severity": "info",
+            "slug": "kenari-oct27-glm-4-7-flash-free",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "quirks_resolved": [],
+        "sizeLabel": "Gateway",
+        "speedRank": 10,
+        "supportsTools": false,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "kenari",
+      "raw_id": "glm-4-7-flash:free",
+      "source": "freellmapi-catalog"
+    }
+  ],
+  "tool_call": false,
+  "variants": [
+    "glm-4-7-flash:free"
+  ]
+}

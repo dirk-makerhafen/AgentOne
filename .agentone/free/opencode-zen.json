@@ -277,8 +277,7 @@
   ],
   "generated_from": "free-reviews",
   "limits": {
-    "rph": 500,
-    "rph_ip": 500
+    "rph": 500
   },
   "name": "OpenCode Zen",
   "provider": "opencode-zen",

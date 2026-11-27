@@ -1,0 +1,463 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "DeepSeek V4.1 Flash 1017 (free)",
+    "deepseek-v4.1-flash-1017:free"
+  ],
+  "api_bases": [
+    "https://api.vultrinference.com/v1/models"
+  ],
+  "catalog_updated_at": "2026-11-27T20:38:30Z",
+  "created": 1795671912,
+  "datacenters": [
+    {
+      "country_code": "US",
+      "region": "atl"
+    }
+  ],
+  "description": "Mixture-of-experts model with a 1M-token context, reasoning, and tool calling.",
+  "generated_from": "free-candidates",
+  "hugging_face_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "input_modalities": [
+    {
+      "supported_inputs": {
+        "max_context_length": {
+          "unit": "token",
+          "value": 1048576
+        }
+      },
+      "type": "text"
+    },
+    {
+      "supported_inputs": {
+        "formats": {
+          "type": "enum",
+          "values": [
+            "image/png",
+            "image/jpeg",
+            "image/webp",
+            "image/gif"
+          ]
+        },
+        "max_content_size_bytes": {
+          "unit": "byte",
+          "value": 20971520
+        },
+        "sources": {
+          "type": "enum",
+          "values": [
+            "url",
+            "base64"
+          ]
+        }
+      },
+      "type": "image"
+    },
+    {
+      "supported_inputs": {
+        "formats": {
+          "type": "enum",
+          "values": [
+            "application/pdf",
+            "text/plain",
+            "text/markdown",
+            "text/html",
+            "text/csv",
+            "application/json"
+          ]
+        },
+        "max_content_size_bytes": {
+          "unit": "byte",
+          "value": 104857600
+        },
+        "sources": {
+          "type": "enum",
+          "values": [
+            "url",
+            "base64"
+          ]
+        }
+      },
+      "type": "file"
+    }
+  ],
+  "model": "deepseek-v4-1-flash",
+  "output_modalities": [
+    {
+      "max_length": {
+        "unit": "token",
+        "value": 1048576
+      },
+      "streaming": true,
+      "supported_parameters": {
+        "continue_final_message": {
+          "type": "boolean"
+        },
+        "frequency_penalty": {
+          "max": 2,
+          "min": -2,
+          "type": "range"
+        },
+        "logprobs": {
+          "type": "boolean"
+        },
+        "max_tokens": {
+          "max": 1048576,
+          "min": 1,
+          "type": "integer",
+          "unit": "token"
+        },
+        "n": {
+          "min": 1,
+          "type": "integer"
+        },
+        "presence_penalty": {
+          "max": 2,
+          "min": -2,
+          "type": "range"
+        },
+        "reasoning": {
+          "properties": {
+            "effort": {
+              "type": "enum",
+              "values": [
+                "ultra",
+                "max",
+                "xhigh",
+                "high",
+                "medium",
+                "low",
+                "minimal"
+              ]
+            },
+            "max_tokens": {
+              "min": 1,
+              "type": "integer",
+              "unit": "token"
+            }
+          },
+          "type": "object"
+        },
+        "reasoning_effort": {
+          "type": "enum",
+          "values": [
+            "ultra",
+            "max",
+            "xhigh",
+            "high",
+            "medium",
+            "low",
+            "minimal"
+          ]
+        },
+        "repetition_penalty": {
+          "max": 2,
+          "min": 0.01,
+          "type": "range"
+        },
+        "response_format": {
+          "properties": {
+            "type": {
+              "type": "enum",
+              "values": [
+                "text",
+                "json_object",
+                "json_schema"
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "stop": {
+          "items": {
+            "type": "unknown"
+          },
+          "max_items": 4,
+          "type": "array"
+        },
+        "structured_outputs": {
+          "type": "boolean"
+        },
+        "temperature": {
+          "max": 2,
+          "min": 0,
+          "type": "range"
+        },
+        "tools": {
+          "type": "boolean"
+        },
+        "top_k": {
+          "min": 0,
+          "type": "integer"
+        },
+        "top_logprobs": {
+          "max": 20,
+          "min": 0,
+          "type": "integer"
+        },
+        "top_p": {
+          "max": 1,
+          "min": 0,
+          "type": "range"
+        }
+      },
+      "type": "text"
+    }
+  ],
+  "provider": "vultr",
+  "provider_model_ids": [
+    "deepseek-v4.1-flash-1017:free"
+  ],
+  "quantization": "mxfp4",
+  "raw": {
+    "provider-models-api": [
+      {
+        "created": 1795671912,
+        "datacenters": [
+          {
+            "country_code": "US",
+            "region": "atl"
+          }
+        ],
+        "description": "Mixture-of-experts model with a 1M-token context, reasoning, and tool calling.",
+        "hugging_face_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "id": "deepseek-v4.1-flash-1017:free",
+        "input_modalities": [
+          {
+            "supported_inputs": {
+              "max_context_length": {
+                "unit": "token",
+                "value": 1048576
+              }
+            },
+            "type": "text"
+          },
+          {
+            "supported_inputs": {
+              "formats": {
+                "type": "enum",
+                "values": [
+                  "image/png",
+                  "image/jpeg",
+                  "image/webp",
+                  "image/gif"
+                ]
+              },
+              "max_content_size_bytes": {
+                "unit": "byte",
+                "value": 20971520
+              },
+              "sources": {
+                "type": "enum",
+                "values": [
+                  "url",
+                  "base64"
+                ]
+              }
+            },
+            "type": "image"
+          },
+          {
+            "supported_inputs": {
+              "formats": {
+                "type": "enum",
+                "values": [
+                  "application/pdf",
+                  "text/plain",
+                  "text/markdown",
+                  "text/html",
+                  "text/csv",
+                  "application/json"
+                ]
+              },
+              "max_content_size_bytes": {
+                "unit": "byte",
+                "value": 104857600
+              },
+              "sources": {
+                "type": "enum",
+                "values": [
+                  "url",
+                  "base64"
+                ]
+              }
+            },
+            "type": "file"
+          }
+        ],
+        "name": "DeepSeek V4.1 Flash 1017 (free)",
+        "output_modalities": [
+          {
+            "max_length": {
+              "unit": "token",
+              "value": 1048576
+            },
+            "streaming": true,
+            "supported_parameters": {
+              "continue_final_message": {
+                "type": "boolean"
+              },
+              "frequency_penalty": {
+                "max": 2,
+                "min": -2,
+                "type": "range"
+              },
+              "logprobs": {
+                "type": "boolean"
+              },
+              "max_tokens": {
+                "max": 1048576,
+                "min": 1,
+                "type": "integer",
+                "unit": "token"
+              },
+              "n": {
+                "min": 1,
+                "type": "integer"
+              },
+              "presence_penalty": {
+                "max": 2,
+                "min": -2,
+                "type": "range"
+              },
+              "reasoning": {
+                "properties": {
+                  "effort": {
+                    "type": "enum",
+                    "values": [
+                      "ultra",
+                      "max",
+                      "xhigh",
+                      "high",
+                      "medium",
+                      "low",
+                      "minimal"
+                    ]
+                  },
+                  "max_tokens": {
+                    "min": 1,
+                    "type": "integer",
+                    "unit": "token"
+                  }
+                },
+                "type": "object"
+              },
+              "reasoning_effort": {
+                "type": "enum",
+                "values": [
+                  "ultra",
+                  "max",
+                  "xhigh",
+                  "high",
+                  "medium",
+                  "low",
+                  "minimal"
+                ]
+              },
+              "repetition_penalty": {
+                "max": 2,
+                "min": 0.01,
+                "type": "range"
+              },
+              "response_format": {
+                "properties": {
+                  "type": {
+                    "type": "enum",
+                    "values": [
+                      "text",
+                      "json_object",
+                      "json_schema"
+                    ]
+                  }
+                },
+                "type": "object"
+              },
+              "seed": {
+                "type": "integer"
+              },
+              "stop": {
+                "items": {
+                  "type": "unknown"
+                },
+                "max_items": 4,
+                "type": "array"
+              },
+              "structured_outputs": {
+                "type": "boolean"
+              },
+              "temperature": {
+                "max": 2,
+                "min": 0,
+                "type": "range"
+              },
+              "tools": {
+                "type": "boolean"
+              },
+              "top_k": {
+                "min": 0,
+                "type": "integer"
+              },
+              "top_logprobs": {
+                "max": 20,
+                "min": 0,
+                "type": "integer"
+              },
+              "top_p": {
+                "max": 1,
+                "min": 0,
+                "type": "range"
+              }
+            },
+            "type": "text"
+          }
+        ],
+        "quantization": "mxfp4",
+        "reasoning": {
+          "default_effort": null,
+          "default_enabled": null,
+          "mandatory": false,
+          "supported_efforts": [
+            "ultra",
+            "max",
+            "xhigh",
+            "high",
+            "medium",
+            "low",
+            "minimal"
+          ],
+          "supports_max_tokens": true
+        },
+        "schema_version": "2.4"
+      }
+    ]
+  },
+  "reasoning": {
+    "default_effort": null,
+    "default_enabled": null,
+    "mandatory": false,
+    "supported_efforts": [
+      "ultra",
+      "max",
+      "xhigh",
+      "high",
+      "medium",
+      "low",
+      "minimal"
+    ],
+    "supports_max_tokens": true
+  },
+  "schema_version": "2.4",
+  "sources": [
+    {
+      "provider": "vultr",
+      "raw_id": "deepseek-v4.1-flash-1017:free",
+      "source": "provider-models-api"
+    }
+  ],
+  "variants": [
+    "deepseek-v4.1-flash-1017:free"
+  ]
+}

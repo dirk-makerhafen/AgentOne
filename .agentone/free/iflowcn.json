@@ -1,37 +1,94 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "opencode-models-api"
+    ],
+    "status": "verified",
+    "value": "https://api.iflowcn.com/v1",
+    "verified": "2026-11-26"
+  },
   "candidate_count": 5,
   "candidates": [
     {
+      "conditions": "Free tier exists but requires payment card",
+      "gate": "Payment card required",
       "model": "deepseek-r1",
       "model_name": "DeepSeek-R1",
-      "provider_model_id": "deepseek-r1"
+      "notes": "CC required for free tier",
+      "provider_model_id": "deepseek-r1",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "payment_gated",
+      "verified": "2026-11-27"
     },
     {
+      "conditions": "Free tier exists but requires payment card",
+      "gate": "Payment card required",
       "model": "glm-4-6",
       "model_name": "GLM-4.6",
-      "provider_model_id": "glm-4.6"
+      "notes": "CC required for free tier",
+      "provider_model_id": "glm-4.6",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "payment_gated",
+      "verified": "2026-11-27"
     },
     {
+      "conditions": "Free tier exists but requires payment card",
+      "gate": "Payment card required",
       "model": "qwen3-coder-plus",
       "model_name": "Qwen3-Coder-Plus",
-      "provider_model_id": "qwen3-coder-plus"
+      "notes": "CC required for free tier",
+      "provider_model_id": "qwen3-coder-plus",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "payment_gated",
+      "verified": "2026-11-27"
     },
     {
+      "conditions": "Free tier exists but requires payment card",
+      "gate": "Payment card required",
       "model": "qwen3-max",
       "model_name": "Qwen3-Max",
-      "provider_model_id": "qwen3-max"
+      "notes": "CC required for free tier",
+      "provider_model_id": "qwen3-max",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "payment_gated",
+      "verified": "2026-11-27"
     },
     {
+      "conditions": "Free tier exists but requires payment card",
+      "gate": "Payment card required",
       "model": "qwen3-vl-plus",
       "model_name": "Qwen3-VL-Plus",
-      "provider_model_id": "qwen3-vl-plus"
+      "notes": "CC required for free tier",
+      "provider_model_id": "qwen3-vl-plus",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "payment_gated",
+      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
   "name": "iFlow",
   "provider": "iflowcn",
-  "reviewed_count": 0,
+  "review_sources": [
+    {
+      "accessed": "2026-11-26",
+      "id": "opencode-models-api",
+      "title": "iFlowCN Models API",
+      "url": "https://iflowcn.com"
+    }
+  ],
+  "reviewed_at": "2026-11-26",
+  "reviewed_count": 5,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -40,5 +97,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "payment_gated": 5
+  }
 }

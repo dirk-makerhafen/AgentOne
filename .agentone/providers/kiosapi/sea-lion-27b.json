@@ -1,0 +1,73 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemma SEA-LION v4 27B (KiosAPI)",
+    "aisingapore/sea-lion-27b"
+  ],
+  "catalog_enabled": true,
+  "catalog_intelligence_rank": 50,
+  "catalog_quirks": [
+    {
+      "body": "50 requests/day shared free allowance, no top-up. Shared account allowance, not a separate grant per model. Inference tested 2026-10-27; provider response identity is not independent proof of underlying weights. Source: https://kiosapi.id/docs",
+      "severity": "info",
+      "slug": "kiosapi-oct27-aisingapore-sea-lion-27b",
+      "title": "Shared renewable free allowance"
+    }
+  ],
+  "catalog_size_label": "Gateway",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-11-27T20:38:30Z",
+  "generated_from": "free-candidates",
+  "model": "sea-lion-27b",
+  "name": "Gemma SEA-LION v4 27B (KiosAPI)",
+  "provider": "kiosapi",
+  "provider_model_ids": [
+    "aisingapore/sea-lion-27b"
+  ],
+  "quota_label": "50 requests/day shared free allowance, no top-up. Shared account allowance, not a separate grant per model.",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": null,
+        "displayName": "Gemma SEA-LION v4 27B (KiosAPI)",
+        "enabled": true,
+        "intelligenceRank": 50,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "modelId": "aisingapore/sea-lion-27b",
+        "monthlyTokenBudget": "50 requests/day shared free allowance, no top-up. Shared account allowance, not a separate grant per model.",
+        "platform": "kiosapi",
+        "premiumSince": "2026-10-27T12:30:16.926Z",
+        "quirks": [
+          {
+            "body": "50 requests/day shared free allowance, no top-up. Shared account allowance, not a separate grant per model. Inference tested 2026-10-27; provider response identity is not independent proof of underlying weights. Source: https://kiosapi.id/docs",
+            "severity": "info",
+            "slug": "kiosapi-oct27-aisingapore-sea-lion-27b",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "quirks_resolved": [],
+        "sizeLabel": "Gateway",
+        "speedRank": 10,
+        "supportsTools": false,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "kiosapi",
+      "raw_id": "aisingapore/sea-lion-27b",
+      "source": "freellmapi-catalog"
+    }
+  ],
+  "tool_call": false,
+  "variants": [
+    "aisingapore/sea-lion-27b"
+  ]
+}

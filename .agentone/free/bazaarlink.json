@@ -1,5 +1,12 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "freellmapi-catalog"
+    ],
+    "status": "unverifiable",
+    "value": "https://api.bazaarlink.com/v1"
+  },
   "candidate_count": 3,
   "candidates": [
     {
@@ -9,7 +16,13 @@
       },
       "model": "auto",
       "model_name": "BazaarLink Auto (free router)",
-      "provider_model_id": "auto:free"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "auto:free",
+      "source_ids": [
+        "freellmapi-catalog"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "limits": {
@@ -18,7 +31,13 @@
       },
       "model": "deepseek-v4-flash-0731free",
       "model_name": "DeepSeek V4 Flash (BazaarLink free)",
-      "provider_model_id": "deepseek/deepseek-v4-flash-0731free:free"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "deepseek/deepseek-v4-flash-0731free:free",
+      "source_ids": [
+        "freellmapi-catalog"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "limits": {
@@ -27,13 +46,28 @@
       },
       "model": "qwen3-7-flash",
       "model_name": "Qwen3.7 Flash (BazaarLink free)",
-      "provider_model_id": "qwen/qwen3.7-flash:free"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "qwen/qwen3.7-flash:free",
+      "source_ids": [
+        "freellmapi-catalog"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
   "name": "bazaarlink",
   "provider": "bazaarlink",
-  "reviewed_count": 0,
+  "review_sources": [
+    {
+      "accessed": "2026-11-26",
+      "id": "freellmapi-catalog",
+      "title": "BazaarLink API",
+      "url": "https://freellmapi.com"
+    }
+  ],
+  "reviewed_at": "2026-11-26",
+  "reviewed_count": 3,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -42,5 +76,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "needs_followup": 3
+  }
 }

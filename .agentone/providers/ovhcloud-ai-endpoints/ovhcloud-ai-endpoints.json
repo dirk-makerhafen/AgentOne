@@ -70,8 +70,8 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "catalog_version": "2026.11.23.4b4737",
+  "catalog_updated_at": "2026-11-27T20:37:28Z",
+  "catalog_version": "2026.11.27",
   "category": "inference_provider",
   "country": "FR",
   "description": "Free anonymous tier (no API key, no signup): 2 RPM per IP per model. 20+ open-weight models hosted in EU. OpenAI SDK-compatible.",

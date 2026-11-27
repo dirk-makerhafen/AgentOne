@@ -1,0 +1,81 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "DeepSeek V3.2",
+    "free/deepseek-v3.2"
+  ],
+  "api_bases": [
+    "https://blazeai.boxu.dev/api"
+  ],
+  "catalog_enabled": true,
+  "catalog_intelligence_rank": 50,
+  "catalog_quirks": [
+    {
+      "body": "Free-plan routes under recurring provider rate/quota limits; Discord verification required. Shared account allowance, not a separate grant per model. Inference tested 2026-10-27; provider response identity is not independent proof of underlying weights. Source: https://blazeapi.org/pricing",
+      "severity": "info",
+      "slug": "blaze-oct27-free-deepseek-v3-2",
+      "title": "Shared renewable free allowance"
+    }
+  ],
+  "catalog_size_label": "Gateway",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-11-27T20:38:30Z",
+  "generated_from": "free-candidates",
+  "model": "deepseek",
+  "name": "DeepSeek V3.2",
+  "provider": "blaze",
+  "provider_model_ids": [
+    "free/deepseek-v3.2"
+  ],
+  "quota_label": "Free-plan routes under recurring provider rate/quota limits; Discord verification required. Shared account allowance, not a separate grant per model.",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": null,
+        "displayName": "DeepSeek V3.2",
+        "enabled": true,
+        "intelligenceRank": 50,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "modelId": "free/deepseek-v3.2",
+        "monthlyTokenBudget": "Free-plan routes under recurring provider rate/quota limits; Discord verification required. Shared account allowance, not a separate grant per model.",
+        "platform": "blaze",
+        "premiumSince": "2026-10-27T12:30:16.926Z",
+        "quirks": [
+          {
+            "body": "Free-plan routes under recurring provider rate/quota limits; Discord verification required. Shared account allowance, not a separate grant per model. Inference tested 2026-10-27; provider response identity is not independent proof of underlying weights. Source: https://blazeapi.org/pricing",
+            "severity": "info",
+            "slug": "blaze-oct27-free-deepseek-v3-2",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "quirks_resolved": [],
+        "sizeLabel": "Gateway",
+        "speedRank": 10,
+        "supportsTools": false,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "blaze",
+      "raw_id": "free/deepseek-v3.2",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "blaze",
+      "raw_id": "https://api.tsukiai.org/",
+      "source": "provider-docs"
+    }
+  ],
+  "tool_call": false,
+  "variants": [
+    "free/deepseek-v3.2"
+  ]
+}

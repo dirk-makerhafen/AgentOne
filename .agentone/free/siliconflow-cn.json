@@ -1,37 +1,88 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "awesome-free-llm-apis"
+    ],
+    "status": "verified",
+    "value": "https://api.siliconflow.cn/v1",
+    "verified": "2026-11-26"
+  },
   "candidate_count": 5,
   "candidates": [
     {
+      "conditions": "Permanently free on SiliconFlow CN platform. Identity verification required.",
       "model": "deepseek-ocr",
       "model_name": "deepseek-ai/DeepSeek-OCR",
-      "provider_model_id": "deepseek-ai/DeepSeek-OCR"
+      "provider_model_id": "deepseek-ai/DeepSeek-OCR",
+      "source_ids": [
+        "awesome-free-llm-apis"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-26"
     },
     {
+      "conditions": "Permanently free on SiliconFlow CN platform. Identity verification required.",
       "model": "hunyuan-mt-7b",
       "model_name": "tencent/Hunyuan-MT-7B",
-      "provider_model_id": "tencent/Hunyuan-MT-7B"
+      "provider_model_id": "tencent/Hunyuan-MT-7B",
+      "source_ids": [
+        "awesome-free-llm-apis"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-26"
     },
     {
+      "conditions": "Permanently free on SiliconFlow CN platform. Identity verification required.",
       "model": "paddleocr-vl",
       "model_name": "PaddlePaddle/PaddleOCR-VL",
-      "provider_model_id": "PaddlePaddle/PaddleOCR-VL"
+      "provider_model_id": "PaddlePaddle/PaddleOCR-VL",
+      "source_ids": [
+        "awesome-free-llm-apis"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-26"
     },
     {
+      "conditions": "Permanently free on SiliconFlow CN platform. Identity verification required.",
       "model": "paddleocr-vl-1-5",
       "model_name": "PaddlePaddle/PaddleOCR-VL-1.5",
-      "provider_model_id": "PaddlePaddle/PaddleOCR-VL-1.5"
+      "provider_model_id": "PaddlePaddle/PaddleOCR-VL-1.5",
+      "source_ids": [
+        "awesome-free-llm-apis"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-26"
     },
     {
+      "conditions": "Permanently free on SiliconFlow CN platform. Identity verification required.",
       "model": "qwen3-5-4b",
       "model_name": "Qwen/Qwen3.5-4B",
-      "provider_model_id": "Qwen/Qwen3.5-4B"
+      "provider_model_id": "Qwen/Qwen3.5-4B",
+      "source_ids": [
+        "awesome-free-llm-apis"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-26"
     }
   ],
   "generated_from": "free-reviews",
+  "limits": {
+    "rpd": 10000,
+    "rpm": 60
+  },
   "name": "SiliconFlow (China)",
   "provider": "siliconflow-cn",
-  "reviewed_count": 0,
+  "review_sources": [
+    {
+      "accessed": "2026-11-26",
+      "id": "awesome-free-llm-apis",
+      "title": "Awesome Free LLM APIs - SiliconFlow",
+      "url": "https://github.com/best-of-ml/awesome-free-llm-apis"
+    }
+  ],
+  "reviewed_at": "2026-11-26",
+  "reviewed_count": 5,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -40,5 +91,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "free": 5
+  }
 }

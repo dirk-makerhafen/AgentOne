@@ -1,0 +1,509 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen 3.8 Flash Next (free)",
+    "qwen3.8-flash-next:free"
+  ],
+  "api_bases": [
+    "https://api.vultrinference.com/v1/models"
+  ],
+  "catalog_updated_at": "2026-11-27T20:38:30Z",
+  "created": 1795747077,
+  "datacenters": [
+    {
+      "country_code": "US",
+      "region": "atl"
+    }
+  ],
+  "description": "Fast multimodal model with a 262K-token context, reasoning, and tool calling.",
+  "generated_from": "free-candidates",
+  "hugging_face_id": "Qwen/Qwen3.8-Flash-Next-FP8",
+  "input_modalities": [
+    {
+      "supported_inputs": {
+        "max_context_length": {
+          "unit": "token",
+          "value": 262144
+        }
+      },
+      "type": "text"
+    },
+    {
+      "supported_inputs": {
+        "formats": {
+          "type": "enum",
+          "values": [
+            "image/png",
+            "image/jpeg",
+            "image/webp",
+            "image/gif"
+          ]
+        },
+        "max_content_size_bytes": {
+          "unit": "byte",
+          "value": 20971520
+        },
+        "sources": {
+          "type": "enum",
+          "values": [
+            "url",
+            "base64"
+          ]
+        }
+      },
+      "type": "image"
+    },
+    {
+      "supported_inputs": {
+        "formats": {
+          "type": "enum",
+          "values": [
+            "application/pdf",
+            "text/plain",
+            "text/markdown",
+            "text/html",
+            "text/csv",
+            "application/json"
+          ]
+        },
+        "max_content_size_bytes": {
+          "unit": "byte",
+          "value": 104857600
+        },
+        "sources": {
+          "type": "enum",
+          "values": [
+            "url",
+            "base64"
+          ]
+        }
+      },
+      "type": "file"
+    },
+    {
+      "supported_inputs": {
+        "formats": {
+          "type": "enum",
+          "values": [
+            "video/mp4",
+            "video/webm"
+          ]
+        },
+        "max_content_size_bytes": {
+          "unit": "byte",
+          "value": 52428800
+        },
+        "sources": {
+          "type": "enum",
+          "values": [
+            "url",
+            "base64"
+          ]
+        }
+      },
+      "type": "video"
+    }
+  ],
+  "model": "qwen3-8-flash-next",
+  "output_modalities": [
+    {
+      "max_length": {
+        "unit": "token",
+        "value": 262144
+      },
+      "streaming": true,
+      "supported_parameters": {
+        "continue_final_message": {
+          "type": "boolean"
+        },
+        "frequency_penalty": {
+          "max": 2,
+          "min": -2,
+          "type": "range"
+        },
+        "logprobs": {
+          "type": "boolean"
+        },
+        "max_tokens": {
+          "max": 262144,
+          "min": 1,
+          "type": "integer",
+          "unit": "token"
+        },
+        "n": {
+          "min": 1,
+          "type": "integer"
+        },
+        "presence_penalty": {
+          "max": 2,
+          "min": -2,
+          "type": "range"
+        },
+        "reasoning": {
+          "properties": {
+            "effort": {
+              "type": "enum",
+              "values": [
+                "ultra",
+                "max",
+                "xhigh",
+                "high",
+                "medium",
+                "low",
+                "minimal"
+              ]
+            },
+            "max_tokens": {
+              "min": 1,
+              "type": "integer",
+              "unit": "token"
+            }
+          },
+          "type": "object"
+        },
+        "reasoning_effort": {
+          "type": "enum",
+          "values": [
+            "ultra",
+            "max",
+            "xhigh",
+            "high",
+            "medium",
+            "low",
+            "minimal"
+          ]
+        },
+        "repetition_penalty": {
+          "max": 2,
+          "min": 0.01,
+          "type": "range"
+        },
+        "response_format": {
+          "properties": {
+            "type": {
+              "type": "enum",
+              "values": [
+                "text",
+                "json_object",
+                "json_schema"
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "stop": {
+          "items": {
+            "type": "unknown"
+          },
+          "max_items": 4,
+          "type": "array"
+        },
+        "structured_outputs": {
+          "type": "boolean"
+        },
+        "temperature": {
+          "max": 2,
+          "min": 0,
+          "type": "range"
+        },
+        "tools": {
+          "type": "boolean"
+        },
+        "top_k": {
+          "min": 0,
+          "type": "integer"
+        },
+        "top_logprobs": {
+          "max": 20,
+          "min": 0,
+          "type": "integer"
+        },
+        "top_p": {
+          "max": 1,
+          "min": 0,
+          "type": "range"
+        }
+      },
+      "type": "text"
+    }
+  ],
+  "provider": "vultr",
+  "provider_model_ids": [
+    "qwen3.8-flash-next:free"
+  ],
+  "quantization": "fp8",
+  "raw": {
+    "provider-models-api": [
+      {
+        "created": 1795747077,
+        "datacenters": [
+          {
+            "country_code": "US",
+            "region": "atl"
+          }
+        ],
+        "description": "Fast multimodal model with a 262K-token context, reasoning, and tool calling.",
+        "hugging_face_id": "Qwen/Qwen3.8-Flash-Next-FP8",
+        "id": "qwen3.8-flash-next:free",
+        "input_modalities": [
+          {
+            "supported_inputs": {
+              "max_context_length": {
+                "unit": "token",
+                "value": 262144
+              }
+            },
+            "type": "text"
+          },
+          {
+            "supported_inputs": {
+              "formats": {
+                "type": "enum",
+                "values": [
+                  "image/png",
+                  "image/jpeg",
+                  "image/webp",
+                  "image/gif"
+                ]
+              },
+              "max_content_size_bytes": {
+                "unit": "byte",
+                "value": 20971520
+              },
+              "sources": {
+                "type": "enum",
+                "values": [
+                  "url",
+                  "base64"
+                ]
+              }
+            },
+            "type": "image"
+          },
+          {
+            "supported_inputs": {
+              "formats": {
+                "type": "enum",
+                "values": [
+                  "application/pdf",
+                  "text/plain",
+                  "text/markdown",
+                  "text/html",
+                  "text/csv",
+                  "application/json"
+                ]
+              },
+              "max_content_size_bytes": {
+                "unit": "byte",
+                "value": 104857600
+              },
+              "sources": {
+                "type": "enum",
+                "values": [
+                  "url",
+                  "base64"
+                ]
+              }
+            },
+            "type": "file"
+          },
+          {
+            "supported_inputs": {
+              "formats": {
+                "type": "enum",
+                "values": [
+                  "video/mp4",
+                  "video/webm"
+                ]
+              },
+              "max_content_size_bytes": {
+                "unit": "byte",
+                "value": 52428800
+              },
+              "sources": {
+                "type": "enum",
+                "values": [
+                  "url",
+                  "base64"
+                ]
+              }
+            },
+            "type": "video"
+          }
+        ],
+        "name": "Qwen 3.8 Flash Next (free)",
+        "output_modalities": [
+          {
+            "max_length": {
+              "unit": "token",
+              "value": 262144
+            },
+            "streaming": true,
+            "supported_parameters": {
+              "continue_final_message": {
+                "type": "boolean"
+              },
+              "frequency_penalty": {
+                "max": 2,
+                "min": -2,
+                "type": "range"
+              },
+              "logprobs": {
+                "type": "boolean"
+              },
+              "max_tokens": {
+                "max": 262144,
+                "min": 1,
+                "type": "integer",
+                "unit": "token"
+              },
+              "n": {
+                "min": 1,
+                "type": "integer"
+              },
+              "presence_penalty": {
+                "max": 2,
+                "min": -2,
+                "type": "range"
+              },
+              "reasoning": {
+                "properties": {
+                  "effort": {
+                    "type": "enum",
+                    "values": [
+                      "ultra",
+                      "max",
+                      "xhigh",
+                      "high",
+                      "medium",
+                      "low",
+                      "minimal"
+                    ]
+                  },
+                  "max_tokens": {
+                    "min": 1,
+                    "type": "integer",
+                    "unit": "token"
+                  }
+                },
+                "type": "object"
+              },
+              "reasoning_effort": {
+                "type": "enum",
+                "values": [
+                  "ultra",
+                  "max",
+                  "xhigh",
+                  "high",
+                  "medium",
+                  "low",
+                  "minimal"
+                ]
+              },
+              "repetition_penalty": {
+                "max": 2,
+                "min": 0.01,
+                "type": "range"
+              },
+              "response_format": {
+                "properties": {
+                  "type": {
+                    "type": "enum",
+                    "values": [
+                      "text",
+                      "json_object",
+                      "json_schema"
+                    ]
+                  }
+                },
+                "type": "object"
+              },
+              "seed": {
+                "type": "integer"
+              },
+              "stop": {
+                "items": {
+                  "type": "unknown"
+                },
+                "max_items": 4,
+                "type": "array"
+              },
+              "structured_outputs": {
+                "type": "boolean"
+              },
+              "temperature": {
+                "max": 2,
+                "min": 0,
+                "type": "range"
+              },
+              "tools": {
+                "type": "boolean"
+              },
+              "top_k": {
+                "min": 0,
+                "type": "integer"
+              },
+              "top_logprobs": {
+                "max": 20,
+                "min": 0,
+                "type": "integer"
+              },
+              "top_p": {
+                "max": 1,
+                "min": 0,
+                "type": "range"
+              }
+            },
+            "type": "text"
+          }
+        ],
+        "quantization": "fp8",
+        "reasoning": {
+          "default_effort": null,
+          "default_enabled": null,
+          "mandatory": false,
+          "supported_efforts": [
+            "ultra",
+            "max",
+            "xhigh",
+            "high",
+            "medium",
+            "low",
+            "minimal"
+          ],
+          "supports_max_tokens": true
+        },
+        "schema_version": "2.4"
+      }
+    ]
+  },
+  "reasoning": {
+    "default_effort": null,
+    "default_enabled": null,
+    "mandatory": false,
+    "supported_efforts": [
+      "ultra",
+      "max",
+      "xhigh",
+      "high",
+      "medium",
+      "low",
+      "minimal"
+    ],
+    "supports_max_tokens": true
+  },
+  "schema_version": "2.4",
+  "sources": [
+    {
+      "provider": "vultr",
+      "raw_id": "qwen3.8-flash-next:free",
+      "source": "provider-models-api"
+    }
+  ],
+  "variants": [
+    "qwen3.8-flash-next:free"
+  ]
+}

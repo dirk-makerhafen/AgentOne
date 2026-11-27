@@ -1,22 +1,50 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "freellmapi-catalog"
+    ],
+    "status": "unverifiable",
+    "value": "https://api.plugsky.com/v1"
+  },
   "candidate_count": 2,
   "candidates": [
     {
       "model": "plugsky-lite",
       "model_name": "Plugsky Lite",
-      "provider_model_id": "plugsky-lite"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "plugsky-lite",
+      "source_ids": [
+        "freellmapi-catalog"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "model": "plugsky-micro",
       "model_name": "Plugsky Micro",
-      "provider_model_id": "plugsky-micro"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "plugsky-micro",
+      "source_ids": [
+        "freellmapi-catalog"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
   "name": "plugsky",
   "provider": "plugsky",
-  "reviewed_count": 0,
+  "review_sources": [
+    {
+      "accessed": "2026-11-26",
+      "id": "freellmapi-catalog",
+      "title": "Plugsky API",
+      "url": "https://freellmapi.com"
+    }
+  ],
+  "reviewed_at": "2026-11-26",
+  "reviewed_count": 2,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -25,5 +53,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "needs_followup": 2
+  }
 }

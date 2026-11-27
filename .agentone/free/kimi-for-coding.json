@@ -1,22 +1,51 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "opencode-models-api"
+    ],
+    "status": "verified",
+    "value": "https://api.moonshot.cn/v1",
+    "verified": "2026-11-26"
+  },
   "candidate_count": 2,
   "candidates": [
     {
       "model": "k2p5",
       "model_name": "Kimi K2.5",
-      "provider_model_id": "k2p5"
+      "notes": "Kimi coding plan",
+      "provider_model_id": "k2p5",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     },
     {
       "model": "kimi-k2",
       "model_name": "Kimi K2 Thinking",
-      "provider_model_id": "kimi-k2-thinking"
+      "notes": "Kimi coding plan",
+      "provider_model_id": "kimi-k2-thinking",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
   "name": "Kimi For Coding",
   "provider": "kimi-for-coding",
-  "reviewed_count": 0,
+  "review_sources": [
+    {
+      "accessed": "2026-11-26",
+      "id": "opencode-models-api",
+      "title": "Kimi Coding Models",
+      "url": "https://kimi.moonshot.cn"
+    }
+  ],
+  "reviewed_at": "2026-11-26",
+  "reviewed_count": 2,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -25,5 +54,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "rejected": 2
+  }
 }

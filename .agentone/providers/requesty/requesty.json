@@ -32,13 +32,13 @@
       "title": "Requires non-greedy sampling"
     }
   ],
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "catalog_version": "2026.11.23.4b4737",
+  "catalog_updated_at": "2026-11-27T20:37:28Z",
+  "catalog_version": "2026.11.27",
   "doc": "https://requesty.ai/solution/llm-routing/models",
   "env": [
     "REQUESTY_API_KEY"
   ],
-  "model_count": 40,
+  "model_count": 38,
   "name": "Requesty",
   "npm": "@ai-sdk/openai-compatible",
   "slug": "requesty",

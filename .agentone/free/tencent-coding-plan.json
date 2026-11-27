@@ -1,47 +1,106 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "opencode-models-api"
+    ],
+    "status": "verified",
+    "value": "https://api.tencent.com/v1",
+    "verified": "2026-11-26"
+  },
   "candidate_count": 7,
   "candidates": [
     {
       "model": "glm-5",
       "model_name": "GLM-5",
-      "provider_model_id": "glm-5"
+      "notes": "Tencent coding plan",
+      "provider_model_id": "glm-5",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     },
     {
       "model": "hunyuan-2-0",
       "model_name": "Tencent HY 2.0 Think",
-      "provider_model_id": "hunyuan-2.0-thinking"
+      "notes": "Tencent coding plan",
+      "provider_model_id": "hunyuan-2.0-thinking",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     },
     {
       "model": "hunyuan-t1",
       "model_name": "Hunyuan-T1",
-      "provider_model_id": "hunyuan-t1"
+      "notes": "Tencent coding plan",
+      "provider_model_id": "hunyuan-t1",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     },
     {
       "model": "hunyuan-turbos",
       "model_name": "Hunyuan-TurboS",
-      "provider_model_id": "hunyuan-turbos"
+      "notes": "Tencent coding plan",
+      "provider_model_id": "hunyuan-turbos",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     },
     {
       "model": "kimi-k2-5",
       "model_name": "Kimi-K2.5",
-      "provider_model_id": "kimi-k2.5"
+      "notes": "Tencent coding plan",
+      "provider_model_id": "kimi-k2.5",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     },
     {
       "model": "minimax-m2-5",
       "model_name": "MiniMax-M2.5",
-      "provider_model_id": "minimax-m2.5"
+      "notes": "Tencent coding plan",
+      "provider_model_id": "minimax-m2.5",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     },
     {
       "model": "tc-code",
       "model_name": "Auto",
-      "provider_model_id": "tc-code-latest"
+      "notes": "Tencent coding plan",
+      "provider_model_id": "tc-code-latest",
+      "source_ids": [
+        "opencode-models-api"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
   "name": "Tencent Coding Plan (China)",
   "provider": "tencent-coding-plan",
-  "reviewed_count": 0,
+  "review_sources": [
+    {
+      "accessed": "2026-11-26",
+      "id": "opencode-models-api",
+      "title": "Tencent Coding Plan Models",
+      "url": "https://tencent.com"
+    }
+  ],
+  "reviewed_at": "2026-11-26",
+  "reviewed_count": 7,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -50,5 +109,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "rejected": 7
+  }
 }

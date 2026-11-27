@@ -1,17 +1,47 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "novita-docs"
+    ],
+    "status": "verified",
+    "value": "https://api.novita.ai/openai/v1",
+    "verified": "2026-11-26"
+  },
   "candidate_count": 1,
   "candidates": [
     {
       "model": "kat-coder",
       "model_name": "KAT-Coder-Pro V1(Free)",
-      "provider_model_id": "kwaipilot/kat-coder"
+      "notes": "Requires credits",
+      "provider_model_id": "kwaipilot/kat-coder",
+      "source_ids": [
+        "novita-docs",
+        "novita-pricing"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
   "name": "NovitaAI",
   "provider": "novita-ai",
-  "reviewed_count": 0,
+  "review_sources": [
+    {
+      "accessed": "2026-11-26",
+      "id": "novita-docs",
+      "title": "Novita AI Quickstart",
+      "url": "https://docs.novita.ai/guides/quickstart"
+    },
+    {
+      "accessed": "2026-11-26",
+      "id": "novita-pricing",
+      "title": "Novita AI Pricing",
+      "url": "https://novita.ai"
+    }
+  ],
+  "reviewed_at": "2026-11-26",
+  "reviewed_count": 1,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -20,5 +50,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "rejected": 1
+  }
 }

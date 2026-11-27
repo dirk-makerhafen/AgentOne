@@ -1,0 +1,28 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "kiosapi"
+  ],
+  "catalog_updated_at": "2026-11-27T20:38:30Z",
+  "generated_from": "free-candidates",
+  "model_count": 3,
+  "name": "kiosapi",
+  "slug": "kiosapi",
+  "sources": [
+    {
+      "provider": "kiosapi",
+      "raw_id": "aisingapore/sea-lion-27b",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "kiosapi",
+      "raw_id": "google/gemma-4-26b",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "kiosapi",
+      "raw_id": "zai/glm-4.7-flash",
+      "source": "freellmapi-catalog"
+    }
+  ]
+}

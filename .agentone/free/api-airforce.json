@@ -221,8 +221,7 @@
   ],
   "generated_from": "free-reviews",
   "limits": {
-    "rph": 60,
-    "rph_ip": 60
+    "rph": 60
   },
   "name": "api-airforce",
   "provider": "api-airforce",

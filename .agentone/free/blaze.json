@@ -1,5 +1,12 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "freellmapi-catalog"
+    ],
+    "status": "unverifiable",
+    "value": "https://api.blaze.com/v1"
+  },
   "candidate_count": 3,
   "candidates": [
     {
@@ -8,7 +15,13 @@
       },
       "model": "glm-5-3-flash",
       "model_name": "GLM 5.3 Flash (BlazeAPI)",
-      "provider_model_id": "free/glm-5.3-flash"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "free/glm-5.3-flash",
+      "source_ids": [
+        "freellmapi-catalog"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "limits": {
@@ -16,7 +29,13 @@
       },
       "model": "qwen3-8-27b",
       "model_name": "Qwen3.8 27B (BlazeAPI)",
-      "provider_model_id": "free/qwen3.8-27b"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "free/qwen3.8-27b",
+      "source_ids": [
+        "freellmapi-catalog"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     },
     {
       "limits": {
@@ -24,13 +43,28 @@
       },
       "model": "qwen3-8-flash-next",
       "model_name": "Qwen3.8 Flash Next (BlazeAPI)",
-      "provider_model_id": "free/qwen3.8-flash-next"
+      "notes": "Cannot determine free tier status",
+      "provider_model_id": "free/qwen3.8-flash-next",
+      "source_ids": [
+        "freellmapi-catalog"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
   "name": "blaze",
   "provider": "blaze",
-  "reviewed_count": 0,
+  "review_sources": [
+    {
+      "accessed": "2026-11-26",
+      "id": "freellmapi-catalog",
+      "title": "BlazeAPI",
+      "url": "https://freellmapi.com"
+    }
+  ],
+  "reviewed_at": "2026-11-26",
+  "reviewed_count": 3,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -39,5 +73,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "needs_followup": 3
+  }
 }

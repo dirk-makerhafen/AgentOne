@@ -1,27 +1,71 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "lmstudio-docs"
+    ],
+    "status": "verified",
+    "value": "https://api.lmstudio.ai/v1",
+    "verified": "2026-11-26"
+  },
   "candidate_count": 3,
   "candidates": [
     {
       "model": "gpt-oss-20b",
       "model_name": "GPT OSS 20B",
-      "provider_model_id": "openai/gpt-oss-20b"
+      "notes": "Not a true free API tier",
+      "provider_model_id": "openai/gpt-oss-20b",
+      "source_ids": [
+        "lmstudio-docs",
+        "lmstudio-pricing"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     },
     {
       "model": "qwen3-30b-a3b",
       "model_name": "Qwen3 30B A3B 2507",
-      "provider_model_id": "qwen/qwen3-30b-a3b-2507"
+      "notes": "Not a true free API tier",
+      "provider_model_id": "qwen/qwen3-30b-a3b-2507",
+      "source_ids": [
+        "lmstudio-docs",
+        "lmstudio-pricing"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     },
     {
       "model": "qwen3-coder-30b",
       "model_name": "Qwen3 Coder 30B",
-      "provider_model_id": "qwen/qwen3-coder-30b"
+      "notes": "Not a true free API tier",
+      "provider_model_id": "qwen/qwen3-coder-30b",
+      "source_ids": [
+        "lmstudio-docs",
+        "lmstudio-pricing"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
   "name": "LMStudio",
   "provider": "lmstudio",
-  "reviewed_count": 0,
+  "review_sources": [
+    {
+      "accessed": "2026-11-26",
+      "id": "lmstudio-docs",
+      "title": "LM Studio Documentation",
+      "url": "https://lmstudio.ai"
+    },
+    {
+      "accessed": "2026-11-26",
+      "id": "lmstudio-pricing",
+      "title": "LM Studio Pricing",
+      "url": "https://lmstudio.ai/pricing"
+    }
+  ],
+  "reviewed_at": "2026-11-26",
+  "reviewed_count": 3,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -30,5 +74,8 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ]
+  ],
+  "verdicts": {
+    "rejected": 3
+  }
 }
