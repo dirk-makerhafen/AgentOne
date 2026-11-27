@@ -5,10 +5,27 @@ from __future__ import annotations
 from typing import Any, Callable
 
 from celery import shared_task
+from django.db import OperationalError, close_old_connections
 
 
-@shared_task
+def _is_db_gone_away(exc: BaseException) -> bool:
+    """Return True for stale/dropped MySQL connection errors worth retrying."""
+    markers = ("2006", "2013", "server has gone away", "lost connection to mysql server")
+    if isinstance(exc, OperationalError):
+        msg = str(exc).lower()
+        if any(m in msg for m in markers):
+            return True
+        orig = getattr(exc, "__cause__", None)
+        if orig is not None:
+            orig_msg = str(orig).lower()
+            if any(m in orig_msg for m in markers):
+                return True
+    return False
+
+
+@shared_task(bind=True, max_retries=3)
 def _celery_run(
+    self,
     classname: str,
     fname: str,
     parent_ctx_id: int | None,
@@ -25,20 +42,27 @@ def _celery_run(
     parent_ctx = None
 
     print("_celery_run", classname, fname, parent_ctx_id)
-    if parent_ctx_id:
-        parent_ctx = AgentTaskRun.objects.get(pk=parent_ctx_id)
+    try:
+        if parent_ctx_id:
+            parent_ctx = AgentTaskRun.objects.get(pk=parent_ctx_id)
 
-    with ContextTracker(parent_ctx):
-        if classname == "AgentTaskCall":
-            _class = AgentTaskCall
-        elif classname == "AgentTaskRun":
-            _class = AgentTaskRun
-        elif classname == "CallScheduler":
-            _class = CallScheduler
-        elif classname == "RunScheduler":
-            _class = RunScheduler
-        f = getattr(_class, fname)
-        f(*args, **kwargs)
+        with ContextTracker(parent_ctx):
+            if classname == "AgentTaskCall":
+                _class = AgentTaskCall
+            elif classname == "AgentTaskRun":
+                _class = AgentTaskRun
+            elif classname == "CallScheduler":
+                _class = CallScheduler
+            elif classname == "RunScheduler":
+                _class = RunScheduler
+            f = getattr(_class, fname)
+            f(*args, **kwargs)
+    except OperationalError as exc:
+        if _is_db_gone_away(exc):
+            close_old_connections()
+            countdown = min(2 ** self.request.retries, 8)
+            raise self.retry(exc=exc, countdown=countdown)
+        raise
 
 
 

@@ -1,7 +1,7 @@
 import os
 
 from celery import Celery
-from celery.signals import task_prerun, worker_process_init
+from celery.signals import task_postrun, task_prerun, worker_process_init
 
 # Set the default Django settings module for the 'celery' program.
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
@@ -34,6 +34,18 @@ def _close_stale_db_connections(**_kwargs):
     wait_timeout, causing intermittent "OperationalError: (2006, 'Server has
     gone away')" on the first query of a task. close_old_connections() drops
     unusable/obsolete connections while respecting CONN_MAX_AGE.
+    """
+    from django.db import close_old_connections
+
+    close_old_connections()
+
+
+@task_postrun.connect
+def _close_db_connections_after_task(**_kwargs):
+    """Release DB connections after each task.
+
+    Prevents workers from holding connections idle across tasks, reducing the
+    chance MySQL closes them server-side before the next task_prerun cleanup.
     """
     from django.db import close_old_connections
 
