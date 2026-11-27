@@ -42,6 +42,8 @@ Uncomment and change only what you need.
 #         'NAME': 'AgentOne_v3',
 #         'USER': 'root',
 #         'PASSWORD': 'your-password',
+#         'CONN_MAX_AGE': 60,          # reuse connections; Celery cleans stale ones before tasks
+#         'CONN_HEALTH_CHECKS': True,  # detect dropped MySQL connections before reuse
 #         'OPTIONS': {
 #             'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
 #         },
