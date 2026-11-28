@@ -9,13 +9,13 @@ given, ask for it.
 
 ## Read
 
-- `~/.agentone/var/cache/free-tier/candidates/<PROVIDER>.json` — generated candidates.
-- `~/.agentone/var/cache/free-tier/reviews/<PROVIDER>.json` — the review under audit.
+- `docs/free-tier-verification/var/free-tier/candidates/<PROVIDER>.json` — generated candidates.
+- `docs/free-tier-verification/var/free-tier/reviews/<PROVIDER>.json` — the review under audit.
 - `.agentone/providers/<PROVIDER>/<model>.json` for each referenced candidate.
 
 ## Fix only
 
-`~/.agentone/var/cache/free-tier/reviews/<PROVIDER>.json`
+`docs/free-tier-verification/var/free-tier/reviews/<PROVIDER>.json`
 
 Never edit the reviewed dataset in `.agentone/free/`, model files, the generated
 fields of the provider file, or `docs/free-tier-research/`.

@@ -1,9 +1,10 @@
 """Fetch and cache the three upstream catalog sources.
 
-The cache is re-syncable state, so it lives in the machine-wide var/cache
-tree (``runtime.paths.cache_base()``), not in the checkout.  Every fetch is
-written atomically and checked before a rebuild starts: a failed download
-never leaves a half-updated source file behind.
+The cache is re-syncable state, so it lives in the research var tree inside
+the checkout (``docs/free-tier-verification/var/provider-catalog``, via
+``runtime.paths.provider_catalog_cache_dir()``) where agents can inspect it.
+Every fetch is written atomically and checked before a rebuild starts: a
+failed download never leaves a half-updated source file behind.
 """
 
 from __future__ import annotations
@@ -20,7 +21,7 @@ from urllib.parse import urlparse
 
 import requests
 
-from runtime.paths import cache_base
+from runtime.paths import provider_catalog_cache_dir
 
 try:  # optional: only needed to verify the signed FreeLLMAPI feed
     from cryptography.hazmat.primitives import serialization
@@ -88,7 +89,7 @@ class SourceBundle:
 
 def cache_dir() -> Path:
     """Directory holding the raw upstream payloads."""
-    return cache_base() / "provider-catalog"
+    return provider_catalog_cache_dir()
 
 
 def write_json(path: Path, data: Any) -> None:

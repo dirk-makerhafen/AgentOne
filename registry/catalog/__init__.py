@@ -8,8 +8,10 @@ JSON dataset under ``.agentone/providers/`` and ``.agentone/models/``:
 * ``opencode-models-api``   — detailed model metadata (capabilities, costs,
   release/update dates, reasoning options)
 
-Raw downloads are cached in ``~/.agentone/var/cache/provider-catalog/`` so
-rebuilds are fast and reproducible; use ``--offline`` to rebuild from cache.
+Raw downloads are cached in
+``docs/free-tier-verification/var/provider-catalog/`` so rebuilds are fast,
+reproducible and visible to agents working in the checkout; use ``--offline``
+to rebuild from cache.
 The generated dataset is loaded into the DB by
 :mod:`registry.loader.load_providers_json` (called from ``reload_all``).
 """

@@ -2,24 +2,24 @@
 
 Validate the providers reviewed in this batch before integration. Fix only
 curated fields in provider files and files under
-`~/.agentone/var/cache/free-tier/reviews/`.
+`docs/free-tier-verification/var/free-tier/reviews/`.
 
 Work from the repository root. If the batch provider list is not given, use every
 review file changed in the current work, or ask for the list.
 
 ## Read
 
-- `~/.agentone/var/cache/free-tier/candidates/index.json`
-- `~/.agentone/var/cache/free-tier/candidates/<provider>.json` for each provider in the batch
+- `docs/free-tier-verification/var/free-tier/candidates/index.json`
+- `docs/free-tier-verification/var/free-tier/candidates/<provider>.json` for each provider in the batch
 - `.agentone/providers/<provider>/<provider>.json`
-- `~/.agentone/var/cache/free-tier/reviews/<provider>.json`
+- `docs/free-tier-verification/var/free-tier/reviews/<provider>.json`
 
 ## Fix only
 
 - Allowlisted curated keys in `.agentone/providers/<provider>/<provider>.json`:
   `description`, `setup_instructions`, `url`, `api_key_url`,
   `default_api_key`, `doc`, `litellm_prefix`, `wire`, `research_sources`.
-- Files under `~/.agentone/var/cache/free-tier/reviews/`.
+- Files under `docs/free-tier-verification/var/free-tier/reviews/`.
 
 Never edit generated fields, model files, the reviewed dataset in
 `.agentone/free/`, or `docs/free-tier-research/`.
@@ -33,7 +33,7 @@ Never edit generated fields, model files, the reviewed dataset in
    `name`, `reviewed_at`, `sources`, `api_base`, optional `limits`, and
    `models` keyed by candidate `model`.
 3. Reviewed `model` values match the generated
-   `~/.agentone/var/cache/free-tier/candidates/<provider>.json` exactly: no
+   `docs/free-tier-verification/var/free-tier/candidates/<provider>.json` exactly: no
    missing, extra or misspelled keys.
 4. Every `source_ids` value resolves to a top-level `sources` id.
 5. Every `provider_model_id` matches the generated candidate and appears in the

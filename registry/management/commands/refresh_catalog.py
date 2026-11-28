@@ -42,7 +42,7 @@ class Command(BaseCommand):
             "--cache-dir",
             type=Path,
             default=None,
-            help="raw source cache directory (default: ~/.agentone/var/cache/provider-catalog)",
+            help="raw source cache directory (default: docs/free-tier-verification/var/provider-catalog)",
         )
 
     def handle(self, *args: Any, **options: Any) -> None:

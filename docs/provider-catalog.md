@@ -28,12 +28,14 @@ venv/bin/python manage.py merge_free_reviews --root .agentone  # write reviewed 
 Options: `--root` (manifest root, default `agentone_root()`), `--cache-dir`
 (raw upstream payloads), `--candidates-dir` (generated leads), `--no-prune`.
 
-Raw payloads are cached in `~/.agentone/var/cache/provider-catalog/` and
-generated leads plus curated reviews in `~/.agentone/var/cache/free-tier/`
-(re-creatable state, see [folders.md](folders.md)). The cache manifest records the URL, fetch
-time and status of each source; a failed download leaves the last cached
-payload in place and is reported as a warning. The FreeLLMAPI feed is signature
--verified and must remain the public `monthly` tier.
+Raw payloads are cached in
+`docs/free-tier-verification/var/provider-catalog/` and generated leads plus
+curated reviews in `docs/free-tier-verification/var/free-tier/` (re-creatable
+state inside the checkout, Git-ignored; see [folders.md](folders.md)). The cache
+manifest records the URL, fetch time and status of each source; a failed
+download leaves the last cached payload in place and is reported as a warning.
+The FreeLLMAPI feed is signature-verified and must remain the public `monthly`
+tier.
 
 Sources:
 
@@ -58,7 +60,7 @@ Sources:
     ├── index.json                       # reviewed counts + provider index
     └── <provider>.json                  # candidates with verdict/conditions
 
-~/.agentone/var/cache/free-tier/         # dev inputs (re-creatable, not versioned)
+docs/free-tier-verification/var/free-tier/  # dev inputs (re-creatable, Git-ignored)
 ├── candidates/
 │   ├── index.json                       # source/count/provider index
 │   └── <provider>.json                  # one provider's free-offering leads
@@ -187,7 +189,7 @@ does not rewrite the dataset or churn timestamps.
 
 `registry/catalog/free.py` + `venv/bin/python manage.py refresh_free` write a
 deterministic set of files under
-`~/.agentone/var/cache/free-tier/candidates/`: a small `index.json` plus one
+`docs/free-tier-verification/var/free-tier/candidates/`: a small `index.json` plus one
 `<provider>.json` per provider. It is **extraction only**: no `free` verdict
 and no `conditions` are derived. Part 2 (agent-driven verification) consumes
 these files provider by provider; part 3 tests the result.
@@ -209,7 +211,7 @@ Sources used:
   free-text `rateLimit` is also parsed into numeric quotas.
 - `provider-models-api` — a best-effort `GET {api_base}/models` pass over the
   generated providers. Payloads are cached under
-  `~/.agentone/var/cache/provider-catalog/model-lists/` with a manifest; only
+  `docs/free-tier-verification/var/provider-catalog/model-lists/` with a manifest; only
   IDs carrying a free marker are added. Auth failures are recorded, not fatal,
   and `--offline` replays the cache.
 
@@ -278,7 +280,7 @@ Copy/paste task files for those passes are in
 [`docs/free-tier-verification/`](free-tier-verification/README.md).
 `02-provider-metadata.md` enriches allowlisted curated fields on provider JSON
 files; `03-verify-free-tier.md` writes free-tier verdicts to
-`~/.agentone/var/cache/free-tier/reviews/<provider>.json`. Neither task edits
+`docs/free-tier-verification/var/free-tier/reviews/<provider>.json`. Neither task edits
 generated model files or the reviewed dataset in `.agentone/free/`.
 
 The curated reviews are merged by a deterministic, human-run command:
@@ -318,7 +320,7 @@ re-reviewed yet.
 `venv/bin/python manage.py sync_model_ranks --root .agentone` downloads the
 current LMArena ratings and ZeroEval benchmark scores, folds in the legacy
 snapshot so older models keep a rank, and rebuilds a deterministic
-`leaderboard.csv` under `~/.agentone/var/cache/free-tier/leaderboard/`. It maps
+`leaderboard.csv` under `docs/free-tier-verification/var/free-tier/leaderboard/`. It maps
 leaderboard IDs onto canonical model slugs (exact, normalized, then provider
 aliases) and writes `leaderboard_id` plus `leaderboard_rank` onto every provider
 record for a matched model. Rank fields are curated overlays: catalog regeneration

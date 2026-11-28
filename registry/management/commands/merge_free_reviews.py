@@ -34,13 +34,13 @@ class Command(BaseCommand):
             "--candidates-dir",
             type=Path,
             default=None,
-            help="generated candidate directory (default: ~/.agentone/var/cache/free-tier/candidates)",
+            help="generated candidate directory (default: docs/free-tier-verification/var/free-tier/candidates)",
         )
         parser.add_argument(
             "--reviews-dir",
             type=Path,
             default=None,
-            help="curated review directory (default: ~/.agentone/var/cache/free-tier/reviews)",
+            help="curated review directory (default: docs/free-tier-verification/var/free-tier/reviews)",
         )
         parser.add_argument(
             "--output-dir",

@@ -7,18 +7,18 @@ Work from the repository root.
 
 ## Read
 
-- `~/.agentone/var/cache/free-tier/candidates/index.json`
-- `~/.agentone/var/cache/free-tier/reviews/` (may not exist; if it does not,
+- `docs/free-tier-verification/var/free-tier/candidates/index.json`
+- `docs/free-tier-verification/var/free-tier/reviews/` (may not exist; if it does not,
   no provider has a review yet)
 - for each provider, `.agentone/providers/<provider>/<provider>.json`
 
 ## What the data means
 
-- `~/.agentone/var/cache/free-tier/candidates/index.json` is generated and lists
+- `docs/free-tier-verification/var/free-tier/candidates/index.json` is generated and lists
   every provider with free candidates.
-- `~/.agentone/var/cache/free-tier/candidates/<provider>.json` holds candidates
+- `docs/free-tier-verification/var/free-tier/candidates/<provider>.json` holds candidates
   as `model`, `model_name`, `provider_model_id` and optional `limits`.
-- `~/.agentone/var/cache/free-tier/reviews/<provider>.json` is the curated
+- `docs/free-tier-verification/var/free-tier/reviews/<provider>.json` is the curated
   verdict file when it exists.
 - `.agentone/providers/<provider>/<provider>.json` is the generated provider
   record. These keys may be agent-curated:
@@ -31,7 +31,7 @@ Never edit generated files in this task.
 
 1. Read the index. For every provider note its slug, name and
    `candidate_count`.
-2. Note whether `~/.agentone/var/cache/free-tier/reviews/<provider>.json`
+2. Note whether `docs/free-tier-verification/var/free-tier/reviews/<provider>.json`
    exists and, if so, its `reviewed_at` date. A review older than 30 days is
    stale.
 3. Open the provider file and note whether it is missing any of

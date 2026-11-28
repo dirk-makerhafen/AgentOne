@@ -1,7 +1,8 @@
 """Validate curated free-tier reviews and build the final free dataset.
 
-Generated leads and curated verdicts are re-creatable dev inputs in the global
-``~/.agentone/var/cache/free-tier/`` cache (``candidates/`` and ``reviews/``).
+Generated leads and curated verdicts are re-creatable dev inputs in the
+checkout's ``docs/free-tier-verification/var/free-tier/`` cache
+(``candidates/`` and ``reviews/``).
 This module checks the reviews and writes a deterministic, self-contained
 ``<root>/free/`` dataset.  It never edits the generated inputs and never invents
 a verdict: invalid reviews are reported, not guessed at.

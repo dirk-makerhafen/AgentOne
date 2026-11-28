@@ -9,16 +9,16 @@ Work from the repository root. Set `PROVIDER` to the provider slug, for example
 
 ## Read
 
-- `~/.agentone/var/cache/free-tier/candidates/<PROVIDER>.json` — generated
+- `docs/free-tier-verification/var/free-tier/candidates/<PROVIDER>.json` — generated
   candidates. Each has `model`, `model_name`, `provider_model_id` and optional
   `limits`.
 - `.agentone/providers/<PROVIDER>/<PROVIDER>.json` — provider record (may have
   curated metadata).
 - `.agentone/providers/<PROVIDER>/<model>.json` for every candidate `model`.
-- `~/.agentone/var/cache/free-tier/reviews/<PROVIDER>.json` if it already
+- `docs/free-tier-verification/var/free-tier/reviews/<PROVIDER>.json` if it already
   exists; update it, do not duplicate it.
 
-Write only `~/.agentone/var/cache/free-tier/reviews/<PROVIDER>.json`. This file
+Write only `docs/free-tier-verification/var/free-tier/reviews/<PROVIDER>.json`. This file
 is curated and must not contain `_generated_by`. Never edit the reviewed dataset
 in `.agentone/free/`, any model file, the generated fields of the provider file,
 or `docs/free-tier-research/`.
@@ -90,7 +90,7 @@ the provider needs a different ID, record the exact string and explain it in
 
 ## Review file schema
 
-`~/.agentone/var/cache/free-tier/reviews/<provider>.json`:
+`docs/free-tier-verification/var/free-tier/reviews/<provider>.json`:
 
 ```json
 {
@@ -150,7 +150,7 @@ the provider needs a different ID, record the exact string and explain it in
 Rules:
 
 - `models` keys are exactly the `model` values from
-  `~/.agentone/var/cache/free-tier/candidates/<provider>.json`. One entry per
+  `docs/free-tier-verification/var/free-tier/candidates/<provider>.json`. One entry per
   candidate, no extras.
 - `verdict` is one of `free`, `payment_gated`, `rejected`, `needs_followup`.
 - `free` and `payment_gated` entries need `provider_model_id`, `conditions`,

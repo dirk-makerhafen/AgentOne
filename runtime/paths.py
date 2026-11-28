@@ -41,6 +41,12 @@ content-addressed by tree SHA, and referenced by DB rows::
 ``project.md`` / ``projects.yaml`` / ``workspace.md`` files are deprecated:
 metadata lives in the DB. Loaders warn-and-ignore leftovers.
 
+The provider/model research caches are the exception to the machine-wide
+layout: they live in ``<repo>/docs/free-tier-verification/var/`` (see
+:func:`free_tier_var_dir`) so agents working in the AgentOne source tree can
+read and edit the candidates and reviews directly.  They stay re-creatable
+and are ignored by Git.
+
 All location decisions live here.  Do not recompute ``~/.agentone/...`` paths
 elsewhere; use :class:`ScopeRef` for per-scope paths.
 """
@@ -129,14 +135,44 @@ def cache_base() -> Path:
     return var_base() / "cache"
 
 
-def free_tier_cache_dir() -> Path:
-    """Return ``~/.agentone/var/cache/free-tier``.
+def repo_root() -> Path:
+    """Return the repository checkout root (the parent of ``runtime/``).
 
-    Generated free-offering leads and curated verification reviews are
-    re-creatable dev inputs, so they live in the global cache instead of the
-    versioned manifest root. The final reviewed dataset is ``<root>/free``.
+    Unlike :func:`agentone_root` this is pure path computation from this
+    module's location; it does not depend on Django settings or env overrides.
     """
-    return cache_base() / "free-tier"
+    return Path(__file__).resolve().parent.parent
+
+
+def free_tier_var_dir() -> Path:
+    """Return ``<repo>/docs/free-tier-verification/var``.
+
+    Verification tasks are copy/pasted into agent chats that work in the
+    AgentOne source tree, so the dev inputs must be reachable from the
+    checkout rather than from ``~/.agentone/var/cache``. The tree is still
+    re-creatable and Git-ignored; only the merged dataset (``<root>/free``)
+    is versioned.
+    """
+    return repo_root() / "docs" / "free-tier-verification" / "var"
+
+
+def free_tier_cache_dir() -> Path:
+    """Return ``<repo>/docs/free-tier-verification/var/free-tier``.
+
+    Holds generated free-offering leads (``candidates/``), curated verdicts
+    (``reviews/``) and leaderboard inputs/output (``leaderboard/``). The final
+    reviewed dataset is ``<root>/free``.
+    """
+    return free_tier_var_dir() / "free-tier"
+
+
+def provider_catalog_cache_dir() -> Path:
+    """Return ``<repo>/docs/free-tier-verification/var/provider-catalog``.
+
+    Raw upstream catalog payloads and provider ``/models`` snapshots, kept
+    beside the free-tier inputs they feed. Re-syncable and Git-ignored.
+    """
+    return free_tier_var_dir() / "provider-catalog"
 
 
 def runtime_base() -> Path:

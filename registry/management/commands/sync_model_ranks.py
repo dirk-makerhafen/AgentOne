@@ -41,7 +41,7 @@ class Command(BaseCommand):
             "--cache-dir",
             type=Path,
             default=None,
-            help="leaderboard cache directory (default: ~/.agentone/var/cache/free-tier/leaderboard)",
+            help="leaderboard cache directory (default: docs/free-tier-verification/var/free-tier/leaderboard)",
         )
         parser.add_argument(
             "--ranks-file",

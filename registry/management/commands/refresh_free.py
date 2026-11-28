@@ -46,13 +46,13 @@ class Command(BaseCommand):
             "--cache-dir",
             type=Path,
             default=None,
-            help="raw source cache directory (default: ~/.agentone/var/cache/provider-catalog)",
+            help="raw source cache directory (default: docs/free-tier-verification/var/provider-catalog)",
         )
         parser.add_argument(
             "--candidates-dir",
             type=Path,
             default=None,
-            help="generated candidate directory (default: ~/.agentone/var/cache/free-tier/candidates)",
+            help="generated candidate directory (default: docs/free-tier-verification/var/free-tier/candidates)",
         )
         parser.add_argument(
             "--skip-model-lists",
