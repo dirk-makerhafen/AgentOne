@@ -20,5 +20,17 @@
       "raw_id": "Qwen3.8-Flash-Next",
       "source": "freellmapi-catalog"
     }
+  ],
+  "description": "AMD Radeon Cloud's Token Factory provides free, always-on access to hosted LLMs via an OpenAI-compatible API. Users sign up for the AMD AI Developer Program, obtain an API key from the Token Factory console, and can call models like DeepSeek-V4-Flash and Qwen3.8-Flash-Next without running their own GPU instance.",
+  "setup_instructions": "1. Register for the AMD AI Developer Program at https://developer.amd.com.cn/. 2. Sign in to the Radeon Cloud console at https://developer.amd.com.cn/radeon/ and open Token Factory. 3. Copy your API key (rc-...) from the 'Your API key' card. 4. Use the key with any OpenAI-compatible client pointing base_url to https://developer.amd.com.cn/radeon/api/v1.",
+  "url": "https://developer.amd.com.cn/radeon/",
+  "api_key_url": "https://developer.amd.com.cn/radeon/tokenfactory",
+  "doc": "https://amd-aim.github.io/radeon-cloud-docs/api/overview/",
+  "research_sources": [
+    "https://amd-aim.github.io/radeon-cloud-docs/api/overview/",
+    "https://amd-aim.github.io/radeon-cloud-docs/api/authentication/",
+    "https://amd-aim.github.io/radeon-cloud-docs/quickstart/",
+    "https://amd-aim.github.io/radeon-cloud-docs/walkthroughs/token-factory/",
+    "https://amd-aim.github.io/radeon-cloud-docs/guides/developer-program/"
   ]
 }

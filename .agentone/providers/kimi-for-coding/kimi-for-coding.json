@@ -15,11 +15,22 @@
   "name": "Kimi For Coding",
   "npm": "@ai-sdk/anthropic",
   "slug": "kimi-for-coding",
+  "api_key_url": "https://www.kimi.com/code/console",
+  "description": "Kimi For Coding is an AI programming service by Moonshot AI, included in Kimi membership benefits. It provides OpenAI- and Anthropic-compatible APIs (base URL https://api.kimi.com/coding/v1) for code reading, file editing, and command execution through third-party development tools. API keys are managed via the Kimi Code Console and require an active Kimi membership tier (Andante or above).",
+  "research_sources": [
+    "https://www.kimi.com/code/docs/en/",
+    "https://www.kimi.com/code/docs/en/third-party-tools/opencode.html",
+    "https://www.kimi.com/code/docs/en/third-party-tools/claude-code.html",
+    "https://platform.kimi.ai/docs/api/overview",
+    "https://docs.litellm.ai/docs/providers/moonshot"
+  ],
+  "setup_instructions": "1. Subscribe to a Kimi membership tier (Andante or above) at https://www.kimi.com/membership/pricing. 2. Create an API key at the Kimi Code Console (https://www.kimi.com/code/console). 3. Set the KIMI_API_KEY environment variable to your key. 4. Configure your tool with base URL https://api.kimi.com/coding/v1 (OpenAI-compatible) or https://api.kimi.com/coding/ (Anthropic-compatible).",
   "sources": [
     {
       "provider": "kimi-for-coding",
       "raw_id": "kimi-for-coding",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://www.kimi.com/code"
 }

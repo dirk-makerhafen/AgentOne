@@ -19,5 +19,16 @@
       "raw_id": "logfare/auto",
       "source": "freellmapi-catalog"
     }
+  ],
+  "description": "Logfare is a free LLM inference API operated by Solexsis Research LLC that provides OpenAI-compatible endpoints with access to frontier models. Users create a free account via Discord verification to get an API key instantly, with fair-use limits and no credit card required. The API supports chat completions, Anthropic Messages, OpenAI Responses, images, audio, embeddings, and video generation at https://logfare.ai/v1.",
+  "setup_instructions": "1. Join the Logfare Discord server at https://discord.gg/QvuwEPNzDj\n2. Register at https://logfare.ai/register with Discord verification\n3. Copy your API key from the confirmation screen or your dashboard at https://logfare.ai/dashboard\n4. Point any OpenAI-compatible client at https://logfare.ai/v1 with your API key",
+  "url": "https://logfare.ai/",
+  "api_key_url": "https://logfare.ai/register",
+  "doc": "https://logfare.ai/docs",
+  "research_sources": [
+    "https://logfare.ai/",
+    "https://logfare.ai/docs",
+    "https://logfare.ai/register",
+    "https://docs.litellm.ai/docs/providers"
   ]
 }

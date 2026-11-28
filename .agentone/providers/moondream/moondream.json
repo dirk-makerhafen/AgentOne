@@ -3,11 +3,24 @@
   "aliases": [
     "moondream"
   ],
+  "api_key_url": "https://moondream.ai/c/cloud/api-keys",
   "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "description": "Moondream is an open-weight family of Vision Language Models (VLMs) built for powerful, efficient visual reasoning. The Cloud API offers hosted inference with an OpenAI-compatible chat endpoint and skill-specific endpoints (query, detect, point, caption, segment) at $0.30 per 1M input tokens, with $5 in free credits added monthly on the free plan.",
+  "doc": "https://docs.moondream.ai/api/",
   "generated_from": "free-candidates",
   "model_count": 2,
   "name": "moondream",
+  "setup_instructions": "1. Create a free account at https://moondream.ai/login. 2. Generate an API key at https://moondream.ai/c/cloud/api-keys. 3. Use the OpenAI-compatible endpoint at https://api.moondream.ai/v1 with your key as a Bearer token, or use the Moondream Python SDK (pip install moondream) with api_key='YOUR_API_KEY'.",
   "slug": "moondream",
+  "url": "https://moondream.ai",
+  "research_sources": [
+    "https://moondream.ai/",
+    "https://moondream.ai/cloud",
+    "https://moondream.ai/pricing",
+    "https://docs.moondream.ai/api/",
+    "https://docs.moondream.ai/openai",
+    "https://docs.moondream.ai/quickstart"
+  ],
   "sources": [
     {
       "provider": "moondream",

@@ -4,6 +4,18 @@
     "Alibaba (China)",
     "alibaba-cn"
   ],
+  "api_key_url": "https://modelstudio.console.alibabacloud.com/ap-southeast-1/settings/api-key",
+  "description": "Alibaba Cloud Model Studio (DashScope) provides an OpenAI-compatible API for Qwen language models, vision models, and multimodal models. Access is pay-as-you-go with no mandatory subscription — create an API key in the Model Studio console and start calling models immediately.",
+  "litellm_prefix": "dashscope",
+  "research_sources": [
+    "https://www.alibabacloud.com/help/en/model-studio/what-is-model-studio",
+    "https://www.alibabacloud.com/help/en/model-studio/get-api-key",
+    "https://www.alibabacloud.com/help/en/model-studio/base-url",
+    "https://www.alibabacloud.com/help/en/model-studio/qwen-api-via-dashscope",
+    "https://docs.litellm.ai/docs/providers/dashscope"
+  ],
+  "setup_instructions": "1. Create an Alibaba Cloud account at https://www.alibabacloud.com and sign in. 2. Open the Model Studio console at https://modelstudio.console.alibabacloud.com/ and select your region. 3. Go to the API Key page, click Create API Key, copy the key immediately (it is shown only once). 4. Set the DASHSCOPE_API_KEY environment variable and point your OpenAI-compatible client at https://dashscope.aliyuncs.com/compatible-mode/v1.",
+  "url": "https://modelstudio.console.alibabacloud.com/",
   "api_base": "https://dashscope.aliyuncs.com/compatible-mode/v1",
   "catalog_updated_at": "2026-11-24T06:07:27Z",
   "doc": "https://www.alibabacloud.com/help/en/model-studio/models",

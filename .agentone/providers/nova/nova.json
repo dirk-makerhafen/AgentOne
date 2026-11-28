@@ -6,13 +6,16 @@
   ],
   "api_base": "https://api.nova.amazon.com/v1",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "description": "Amazon Nova is a portfolio of frontier AI foundation models by AWS that deliver industry-leading price performance across text, image, video, and speech modalities. Models are accessed via the Amazon Bedrock API and support OpenAI-compatible endpoints including /chat/completions and /v1/responses.",
   "doc": "https://nova.amazon.com/dev/documentation",
   "env": [
     "NOVA_API_KEY"
   ],
+  "litellm_prefix": "amazon_nova",
   "model_count": 2,
   "name": "Nova",
   "npm": "@ai-sdk/openai-compatible",
+  "setup_instructions": "1. Sign up for an AWS account at https://aws.amazon.com/console/ 2. Create an IAM user with programmatic access at https://console.aws.amazon.com/iam/ 3. Attach the AmazonBedrockFullAccess managed policy to your IAM user 4. Request access to Amazon Nova models in the Bedrock console 5. Generate an API key at https://nova.amazon.com/dev/documentation 6. Set the NOVA_API_KEY environment variable",
   "slug": "nova",
   "sources": [
     {
@@ -20,5 +23,14 @@
       "raw_id": "nova",
       "source": "opencode-models-api"
     }
+  ],
+  "url": "https://aws.amazon.com/nova/",
+  "research_sources": [
+    "https://aws.amazon.com/nova/",
+    "https://nova.amazon.com/dev",
+    "https://nova.amazon.com/dev/documentation",
+    "https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html",
+    "https://docs.aws.amazon.com/nova/latest/userguide/getting-started-api.html",
+    "https://docs.litellm.ai/docs/providers/amazon_nova"
   ]
 }
