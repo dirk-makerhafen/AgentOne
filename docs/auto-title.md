@@ -58,10 +58,14 @@ clears `name_is_auto` as usual.
 
 `.agentone/scripts/core/auto_title_session.py` calls `Session.fork()` with:
 
-- the **same agent, agent version, settings, workspace and model** as the
-  parent — no `aimodel` override. This is deliberate: it preserves the cached
-  prompt prefix (KV cache) instead of paying for a cold prompt on a different
-  model;
+- the **same agent, agent version, settings and workspace** as the parent,
+  plus its currently effective model. The child gets an explicit
+  `aimodel=parent.aimodel` override because
+  forks inherit immutable session settings but *not* the parent's mutable
+  `SessionRoute` binding; pinning the currently effective offering keeps the
+  fork on the parent's model after failover/key switches. It also preserves the
+  cached prompt prefix (KV cache) instead of paying for a cold prompt on a
+  different model;
 - `anchor=<first user message>` so the fork sees the real conversation up to
   that point;
 - `session_type=SUBTASK_HOOK` and `group_key="internal:auto-title"` so it is

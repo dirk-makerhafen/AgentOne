@@ -106,6 +106,7 @@ class AutoTitleForkTest(TestCase):
         parent = MagicMock()
         parent.model.pk = self.session.pk
         parent.name = "AgentOne-chat"
+        parent.aimodel = object()
         parent.fork.return_value = child
         ingest = MagicMock()
         parent.get_task.return_value = ingest
@@ -120,10 +121,28 @@ class AutoTitleForkTest(TestCase):
         self.assertEqual(kwargs["auto_compact_idle_seconds"], 0)
         self.assertEqual(kwargs["tool_call_allowlist"], ["final_result"])
         self.assertEqual(kwargs["max_turns"], 2)
-        # No model override: the fork inherits the parent's aimodel and tools.
-        self.assertNotIn("aimodel", kwargs)
+        # Forks do not inherit the mutable SessionRoute binding: pin the
+        # parent's currently effective model explicitly.
+        self.assertIs(kwargs["aimodel"], parent.aimodel)
         self.assertEqual(ingest.delay.call_args.kwargs["expected_name"], "AgentOne-chat")
         self.assertEqual(ingest.delay.call_args.kwargs["child_session_pk"], 99)
+
+    def test_fork_without_parent_model_keeps_inherited_defaults(self):
+        mod = _load("auto_title_session")
+        anchor = self._anchor("Refactor the billing webhook retry logic")
+        child = MagicMock()
+        child.model.pk = 99
+        child.add_user_message.return_value = "child-call"
+        parent = MagicMock()
+        parent.model.pk = self.session.pk
+        parent.name = "AgentOne-chat"
+        parent.aimodel = None
+        parent.fork.return_value = child
+        parent.get_task.return_value = MagicMock()
+
+        mod.auto_title_session(parent, anchor_message=anchor, expected_name="AgentOne-chat")
+
+        self.assertNotIn("aimodel", parent.fork.call_args.kwargs)
 
     @override_settings(AGENTONE_AUTO_TITLE_ENABLED=False)
     def test_force_bypasses_kill_switch(self):

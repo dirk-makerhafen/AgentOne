@@ -5,6 +5,11 @@ advertised tools, history grafted at the first user message, then a short
 SYSTEM_NOTICE chain whose only allowed output is ``final_result``.  Keeping the
 parent's model, settings and tool list is deliberate — it preserves the
 cacheable prompt prefix (KV cache) instead of paying for a fresh cold prompt.
+
+The fork inherits the parent's immutable session settings but *not* its mutable
+``SessionRoute`` binding, and ``Session.aimodel`` prefers the route.  Pin the
+child explicitly to the parent's currently effective offering so failover/key
+switches do not silently retitle on a different model.
 """
 
 from __future__ import annotations
@@ -110,7 +115,7 @@ def auto_title_session(
         return None
     source = source[:2000]
 
-    child = _session.fork(
+    fork_kwargs: dict[str, Any] = dict(
         name=f"p{_session.model.pk}:auto-title:{datetime.now().strftime('%Y.%m.%d-%H:%M:%S')}",
         description=f"Auto-title fork for {_session.name}",
         session_type=SessionType.SUBTASK_HOOK,
@@ -123,6 +128,18 @@ def auto_title_session(
         tool_call_allowlist=["final_result"],
         max_turns=2,
     )
+    # A fork does not inherit the parent's mutable route binding, so relying on
+    # settings inheritance alone can pick another offering (or the user's
+    # default model).  Pin the *currently effective* model instead.  If no
+    # model resolves at all, leave the override out and keep the old behaviour.
+    try:
+        parent_model = _session.aimodel
+    except Exception:  # pylint: disable=broad-exception-caught
+        parent_model = None
+    if parent_model is not None:
+        fork_kwargs["aimodel"] = parent_model
+
+    child = _session.fork(**fork_kwargs)
 
     title_result = child.add_user_message(
         [
