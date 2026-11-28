@@ -81,7 +81,7 @@ Every navigation target must also render as a real page (deep link, reload, new 
 - Ordinary navigation: `<a href="..." hx-get="..." hx-push-url="true">`. Boosted responses use the minimal `webui/hx_base.html` shell; full loads use `webui/base.html`.
 - Chat/volatile routes set `hx-history="false"` so back/forward refetches live content instead of restoring a stale snapshot.
 - Component swaps are `outerHTML` on the wrapper. Do not use `hx-select`/`hx-target="main"` partial swaps for in-section sidebar or navigation flows; they bypass the boosted-shell/component contract.
-- The keep-alive workaround in `app.js` is required: in `htmx:beforeSwap` it removes the swap target's `id` for preserved outerHTML swaps and restores it in `htmx:afterSwap` only if the node was not replaced. Without it, placeholder→loaded transitions and SSE self-refetches disappear. Do not remove it or rely on native preserve behaviour for self-swaps.
+- The keep-alive workaround in `app.js` is required: in `htmx:beforeSwap` it removes the swap target's `id` for **every** outerHTML swap, then restores it on `htmx:afterSwap` and `htmx:afterRequest` (204/cancelled swaps have no `afterSwap`) only if the original node is still connected. Without it, placeholder→loaded transitions, SSE self-refetches, and refetches of children inlined by a thread reset disappear. Do not remove it or rely on native preserve behaviour for self-swaps; `detail.fragment` is not available on `htmx:beforeSwap` in htmx 2.0.11.
 - Placeholders must keep `hx-trigger="load, intersect once"`, `hx-get`, `hx-preserve`, and their landmark id. `ensureComponentPlaceholders` is a fallback, not permission to break those attributes.
 - A keyless/immutable wrapper gets the inert `hx-trigger="agentone:none"` from the core, because htmx otherwise defaults an `hx-get` element to `click` and a bubbled child click would replace it with stale state.
 - CSRF is sent by the `htmx:configRequest` listener from the `<meta>` tag. Do not hand-roll token headers per form.
@@ -159,7 +159,7 @@ Copy this into a review pass. Every box should be checked with evidence (a code 
 - [ ] Mutations are normal POSTs returning the next component state; CSRF comes from the global listener.
 - [ ] No `hx-select`/`hx-target="main"` partial swap in a sidebar/navigation flow.
 - [ ] Lazy disclosures use `toggle once`, target an inner detail element, are idempotent, and keep open state across a thread swap.
-- [ ] The `app.js` preserve/self-swap workaround is intact; I did not remove IDs or bypass `beforeSwap`/`afterSwap`.
+- [ ] The `app.js` preserve/self-swap workaround is intact; I did not remove IDs or bypass `beforeSwap`/`afterSwap`/`afterRequest`.
 - [ ] Static URLs use `{% static_v %}`.
 
 ### D. SSE and observables

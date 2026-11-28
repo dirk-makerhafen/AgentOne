@@ -339,6 +339,16 @@
     // target's id from the preserve lookup for the duration of the swap;
     // descendants keep their ids so parent swaps can still preserve loaded
     // children inside the replaced region.
+    function restoreSwapTargetId(evt) {
+        var target = evt.detail && evt.detail.target;
+        // Restore the id when the swap was skipped/failed (a 204 has no
+        // afterSwap).  After a successful outerHTML swap the original node is
+        // detached, so this is harmless there too.
+        if (target && target._hxOrigId && !target.id && target.isConnected) {
+            target.id = target._hxOrigId;
+        }
+    }
+
     document.addEventListener('htmx:beforeSwap', function (evt) {
         var detail = evt.detail || {};
         var target = detail.target;
@@ -356,6 +366,10 @@
             detail.shouldSwap = false;
             return;
         }
+        // A 204 (or any cancelled swap) never reaches afterSwap, so leave the
+        // id alone.  restoreSwapTargetId also covers listeners that cancel
+        // after this one.
+        if (detail.shouldSwap === false) return;
         if (!target || !target.id || !target.getAttribute) return;
         var swap = detail.swapOverride
             || (target.getAttribute('hx-swap') || target.getAttribute('data-hx-swap'))
@@ -363,40 +377,18 @@
             || 'innerHTML';
         swap = String(swap).split(/\s+/)[0].toLowerCase();
         if (swap.indexOf('outer') === -1) return;
-        // A child inlined by a parent render=htmx swap deliberately loses
-        // hx-preserve, but its own component response still emits a preserved
-        // root with the same id.  The fragment-side preserve pass does not care
-        // that the live target lacks the attribute: it still pantries the live
-        // element by id, and the freshly rendered summary disappears.  Check the
-        // incoming fragment as well as the live target.
-        var fragment = detail.fragment;
-        var responsePreservesTarget = false;
-        if (fragment && fragment.querySelectorAll) {
-            var preserved = fragment.querySelectorAll('[hx-preserve], [data-hx-preserve]');
-            for (var i = 0; i < preserved.length; i += 1) {
-                var preservedId = preserved[i].getAttribute('id') || preserved[i].getAttribute('data-id');
-                if (preservedId === target.id) {
-                    responsePreservesTarget = true;
-                    break;
-                }
-            }
-        }
-        // Only relevant when the response is expected to preserve this element's id.
-        if (!target.hasAttribute('hx-preserve') && !target.hasAttribute('data-hx-preserve')
-                && !responsePreservesTarget) return;
+        // htmx 2.0.11 parses the response only after beforeSwap and does not
+        // expose that fragment on this event.  We cannot ask whether the
+        // response preserves this id: a child inlined by a parent render=htmx
+        // swap loses hx-preserve, but its own component response restores it.
+        // Hide the target id for every outerHTML swap instead.  Descendants
+        // keep their ids, so parent swaps still preserve loaded children.
         target._hxOrigId = target.id;
         target.removeAttribute('id');
     });
 
-    document.addEventListener('htmx:afterSwap', function (evt) {
-        var target = evt.detail && evt.detail.target;
-        // If the swap failed to replace the target, restore its id so future
-        // requests/preserves still work.  After a successful outerHTML swap the
-        // original node is detached and this is harmless.
-        if (target && target._hxOrigId && !target.id && target.isConnected) {
-            target.id = target._hxOrigId;
-        }
-    });
+    document.addEventListener('htmx:afterSwap', restoreSwapTargetId);
+    document.addEventListener('htmx:afterRequest', restoreSwapTargetId);
 
     // ── Providers settings: keep <details> open across HTMX swaps/reloads ──
     function providersCardEl() {

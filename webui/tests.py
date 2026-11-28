@@ -886,25 +886,27 @@ def test_stale_swap_target_cannot_pantry_live_component():
     assert "if (target && target.isConnected === false) {\n            detail.shouldSwap = false;" in js
 
 
-def test_preserved_response_id_hides_unpreserved_swap_target():
-    """An inlined child loses ``hx-preserve``, its own response does not.
+def test_outerhtml_swap_workaround_covers_unpreserved_children_and_204():
+    """The preserve workaround cannot depend on attributes or ``detail.fragment``.
 
-    A thread ``sse:reset`` re-renders ``chat-tool-summary`` as an inline child
-    without ``hx-preserve``.  Its later SSE self-refetch returns a standalone
-    component wrapper that *is* preserved and carries the same id.  htmx's
-    fragment-side preserve pass would pantry the live target anyway and leave
-    the tool card's ``<summary>`` blank.  The ``beforeSwap`` guard must inspect
-    the incoming fragment, not only the target's attributes.
+    An inlined ``chat-tool-summary`` loses ``hx-preserve``, but its own SSE
+    response is a preserved component root.  htmx 2.0.11 parses that response
+    only after ``beforeSwap`` and does not expose the fragment there, so the
+    target id must be hidden for every outerHTML swap.  A 204 skips
+    ``afterSwap``, so the id must also be restored on ``afterRequest``.
     """
     from pathlib import Path
 
     from django.contrib.staticfiles import finders
 
     js = Path(finders.find("webui/app.js")).read_text(encoding="utf-8")
-    assert "var fragment = detail.fragment;" in js
-    assert "var preserved = fragment.querySelectorAll('[hx-preserve], [data-hx-preserve]');" in js
-    assert "if (preservedId === target.id) {" in js
-    assert "&& !responsePreservesTarget) return;" in js
+    assert "if (detail.shouldSwap === false) return;" in js
+    assert "if (swap.indexOf('outer') === -1) return;" in js
+    assert "target._hxOrigId = target.id;\n        target.removeAttribute('id');" in js
+    assert "function restoreSwapTargetId(evt) {" in js
+    assert "document.addEventListener('htmx:afterSwap', restoreSwapTargetId);" in js
+    assert "document.addEventListener('htmx:afterRequest', restoreSwapTargetId);" in js
+    assert "var fragment = detail.fragment;" not in js
 
 
 @pytest.mark.django_db

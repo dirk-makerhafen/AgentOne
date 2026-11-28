@@ -20,7 +20,7 @@
 
 ## Key implementation notes (non-obvious)
 
-- htmx 2 preserve behavior can interfere with self-swaps of preserved targets; `webui/static/webui/app.js` contains a workaround in `htmx:beforeSwap`/`htmx:afterSwap`. Do not remove it without understanding the pitfall described in [`htmx-sse.md`](htmx-sse.md) and [`observables-migration.md`](observables-migration.md).
+- htmx 2 preserve behavior can interfere with self-swaps of preserved targets; `webui/static/webui/app.js` contains a workaround in `htmx:beforeSwap`/`htmx:afterSwap`/`htmx:afterRequest`. Do not remove it without understanding the pitfall described in [`htmx-sse.md`](htmx-sse.md) and [`observables-migration.md`](observables-migration.md).
 - `render_page()` uses boosted/base templates depending on `HX-Request`; chat pages typically opt out of htmx history caching where noted in code.
 - Terminal/log streaming remains special-cased where needed (Channels/WebSocket behavior is documented in feature code and related docs).
 
