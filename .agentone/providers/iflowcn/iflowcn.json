@@ -6,13 +6,25 @@
   ],
   "api_base": "https://apis.iflow.cn/v1",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "api_key_url": "https://platform.iflow.cn/profile?tab=apiKey",
+  "description": "iFlow (心流) is an AI assistant platform by Alibaba that provides an OpenAI-compatible chat API at apis.iflow.cn/v1 and a dedicated Search API (web search, image search, web fetch) at platform.iflow.cn. New users receive 100 free credits on registration with a pay-as-you-go pricing model and no monthly fees.",
   "doc": "https://platform.iflow.cn/en/docs",
   "env": [
     "IFLOW_API_KEY"
   ],
+  "litellm_prefix": "openai",
   "model_count": 8,
   "name": "iFlow",
   "npm": "@ai-sdk/openai-compatible",
+  "research_sources": [
+    "https://platform.iflow.cn/en/",
+    "https://platform.iflow.cn/en/docs/",
+    "https://platform.iflow.cn/en/docs/api-reference",
+    "https://platform.iflow.cn/en/docs/credits",
+    "https://platform.iflow.cn/en/pricingPage/",
+    "https://www.iflow.cn/"
+  ],
+  "setup_instructions": "1. Sign up at https://platform.iflow.cn and log in. 2. Visit https://platform.iflow.cn/profile?tab=apiKey to generate your API key. 3. Set the IFLOW_API_KEY environment variable or pass it as Bearer token. 4. Use the OpenAI-compatible chat endpoint at https://apis.iflow.cn/v1 or the Search API at https://platform.iflow.cn.",
   "slug": "iflowcn",
   "sources": [
     {
@@ -20,5 +32,6 @@
       "raw_id": "iflowcn",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://platform.iflow.cn"
 }

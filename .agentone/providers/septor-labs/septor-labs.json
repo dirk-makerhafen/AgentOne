@@ -4,11 +4,24 @@
     "septor",
     "septor-labs"
   ],
+  "api_key_url": "https://septorlabs.com/dashboard",
   "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "description": "Septor Labs is an OpenAI-compatible API gateway offering access to 196+ models across open-weight, frontier, and agent categories behind a single /v1 endpoint. New users receive $1 in free credits on signup (no card required), with free models available at 50 requests/day and 250K tokens/day.",
+  "doc": "https://septorlabs.com/docs/api-reference",
   "generated_from": "free-candidates",
   "model_count": 5,
   "name": "septor-labs",
+  "setup_instructions": "1. Sign up at https://septorlabs.com/register to get $1 in free credits (no card required). 2. Create an API key at https://septorlabs.com/dashboard (navigate to API Keys). 3. Set your base URL to https://api.septorlabs.com and use the key as a Bearer token in the Authorization header. 4. Any OpenAI-compatible SDK works out of the box.",
   "slug": "septor-labs",
+  "url": "https://septorlabs.com",
+  "research_sources": [
+    "https://septorlabs.com/",
+    "https://septorlabs.com/docs/quickstart",
+    "https://septorlabs.com/docs/authentication",
+    "https://septorlabs.com/docs/pricing",
+    "https://septorlabs.com/docs/api-reference",
+    "https://septorlabs.com/vs/litellm"
+  ],
   "sources": [
     {
       "provider": "septor",

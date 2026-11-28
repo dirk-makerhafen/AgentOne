@@ -3,11 +3,22 @@
   "aliases": [
     "routeway"
   ],
-  "catalog_updated_at": "2026-11-27T20:38:30Z",
-  "generated_from": "free-candidates",
-  "model_count": 6,
+  "api_base": "https://api.routeway.ai/v1",
+  "api_key_url": "https://routeway.ai/dashboard/keys",
+  "catalog_name": "Routeway",
+  "catalog_quirks": [],
+  "description": "Routeway is a unified, OpenAI-compatible API gateway providing access to 200+ LLMs including DeepSeek, Claude, Gemini, and GPT models. It offers a free starter tier with 200 requests per day and shared low-priority queue access to experimental models.",
+  "doc": "https://docs.routeway.ai/api-reference/overview",
+  "litellm_prefix": "routeway/",
   "name": "routeway",
+  "setup_instructions": "1. Sign up at https://routeway.ai/dashboard and create an API key at https://routeway.ai/dashboard/keys. 2. Set your base URL to https://api.routeway.ai/v1 and use your key as the bearer token. 3. Any OpenAI-compatible SDK works out of the box — just swap the base URL and API key.",
   "slug": "routeway",
+  "url": "https://routeway.ai",
+  "research_sources": [
+    "https://routeway.ai/",
+    "https://docs.routeway.ai/api-reference/overview",
+    "https://docs.routeway.ai/getting-started/introduction"
+  ],
   "sources": [
     {
       "provider": "routeway",

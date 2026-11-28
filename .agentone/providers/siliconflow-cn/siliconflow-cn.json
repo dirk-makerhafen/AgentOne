@@ -5,14 +5,23 @@
     "siliconflow-cn"
   ],
   "api_base": "https://api.siliconflow.cn/v1",
+  "api_key_url": "https://cloud.siliconflow.cn/account/ak",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "doc": "https://cloud.siliconflow.com/models",
+  "description": "SiliconFlow (China) provides an OpenAI-compatible API for 100+ large language models. The platform offers free access to select models with no credit card required; API keys are obtained from the console.",
+  "doc": "https://docs.siliconflow.cn/en/userguide/quickstart",
   "env": [
     "SILICONFLOW_CN_API_KEY"
   ],
   "model_count": 61,
   "name": "SiliconFlow (China)",
   "npm": "@ai-sdk/openai-compatible",
+  "research_sources": [
+    "https://www.siliconflow.cn/",
+    "https://cloud.siliconflow.cn/",
+    "https://docs.siliconflow.cn/en/userguide/quickstart",
+    "https://docs.siliconflow.cn/en/userguide/guides/prefix"
+  ],
+  "setup_instructions": "1. Create an account at https://cloud.siliconflow.cn/ (phone or WeChat login). 2. Generate an API key at https://cloud.siliconflow.cn/account/ak. 3. Set the SILICONFLOW_CN_API_KEY environment variable and point an OpenAI-compatible client at https://api.siliconflow.cn/v1.",
   "slug": "siliconflow-cn",
   "sources": [
     {
@@ -20,5 +29,6 @@
       "raw_id": "siliconflow-cn",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://www.siliconflow.cn/"
 }

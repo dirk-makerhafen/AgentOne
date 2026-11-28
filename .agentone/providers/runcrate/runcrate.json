@@ -20,5 +20,10 @@
       "source": "awesome-free-llm-apis"
     }
   ],
+  "api_key_url": "https://www.runcrate.ai/dashboard/api-keys",
+  "default_api_key": null,
+  "doc": "https://www.runcrate.ai/docs/models/authentication",
+  "litellm_prefix": "runcrate",
+  "setup_instructions": "1. Sign up at https://www.runcrate.ai/auth/signup (GitHub, Google, Discord, or email/password). 2. Navigate to Dashboard → Keys → API Keys tab and click 'Create API Key' to generate a key (format: rc_live_xxxxxxxxxxxxxxxx); copy it immediately — it is shown only once. 3. Set the environment variable: export RUNCRATE_API_KEY=rc_live_YOUR_KEY. 4. Send requests to https://api.runcrate.ai/v1 using the OpenAI SDK or curl with Authorization: Bearer $RUNCRATE_API_KEY.",
   "url": "https://www.runcrate.ai/dashboard/api-keys"
 }

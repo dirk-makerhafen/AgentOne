@@ -5,9 +5,18 @@
     "sealion"
   ],
   "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "description": "SEA-LION is a family of open-source, multilingual language models by AI Singapore, purpose-built for Southeast Asian languages and cultures. The API provides access to models including Gemma, Llama, Qwen, and Nemotron SEA-LION variants via an OpenAI-compatible endpoint.",
+  "api_key_url": "https://playground.sea-lion.ai/key-manager",
+  "doc": "https://docs.sea-lion.ai/guides/inferencing/api",
   "generated_from": "free-candidates",
   "model_count": 6,
   "name": "sea-lion",
+  "research_sources": [
+    "https://sea-lion.ai/",
+    "https://docs.sea-lion.ai/guides/inferencing/api",
+    "https://playground.sea-lion.ai/"
+  ],
+  "setup_instructions": "1. Sign in to the SEA-LION Playground at https://playground.sea-lion.ai/ using your Google account. 2. Navigate to the API Key Manager by clicking 'API Key' in the side menu or 'Launch Key Manager' on the dashboard. 3. Click 'Create New Trial API Key' and copy the generated key.",
   "slug": "sea-lion",
   "sources": [
     {
@@ -40,5 +49,6 @@
       "raw_id": "aisingapore/SEA-Guard",
       "source": "freellmapi-catalog"
     }
-  ]
+  ],
+  "url": "https://sea-lion.ai/"
 }

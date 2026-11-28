@@ -5,6 +5,7 @@
     "requesty"
   ],
   "api_base": "https://router.requesty.ai/v1",
+  "api_key_url": "https://app.requesty.ai/sign-up",
   "catalog_name": "Requesty",
   "catalog_quirks": [
     {
@@ -34,13 +35,21 @@
   ],
   "catalog_updated_at": "2026-11-27T23:44:42Z",
   "catalog_version": "2026.11.27.f1ccff",
-  "doc": "https://requesty.ai/solution/llm-routing/models",
+  "description": "Requesty is an AI gateway and LLM router providing access to 600+ models through a single OpenAI-compatible API endpoint. It offers automatic routing, failover, caching, and governance with free access to select models (200 requests/day, no credit card required). A 5% fee applies on credit top-ups for paid model usage.",
+  "doc": "https://docs.requesty.ai/api-reference/overview",
   "env": [
     "REQUESTY_API_KEY"
   ],
   "model_count": 38,
   "name": "Requesty",
   "npm": "@ai-sdk/openai-compatible",
+  "research_sources": [
+    "https://requesty.ai",
+    "https://docs.requesty.ai/quickstart",
+    "https://docs.requesty.ai/api-reference/overview",
+    "https://docs.requesty.ai/features/key-management-api"
+  ],
+  "setup_instructions": "1. Sign up at https://app.requesty.ai/sign-up. 2. Create an API key on the API Keys page in the dashboard. 3. Export the key as REQUESTY_API_KEY=\"sk-...\". 4. Point your OpenAI-compatible SDK at https://router.requesty.ai/v1 with your key.",
   "slug": "requesty",
   "sources": [
     {
@@ -53,5 +62,6 @@
       "raw_id": "requesty",
       "source": "freellmapi-catalog"
     }
-  ]
+  ],
+  "url": "https://requesty.ai"
 }
