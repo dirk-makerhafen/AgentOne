@@ -67,7 +67,9 @@
   "catalog_version": "2026.11.27.f1ccff",
   "category": "inference_provider",
   "country": "US",
+  "api_key_url": "https://app.kilo.ai/profile",
   "description": "Free models with no credit card and no API key required. `kilo-auto/free` auto-router dynamically routes to models in the free pool.",
+  "setup_instructions": "1. Sign up at https://app.kilo.ai (email, Google, GitHub, Apple, Discord, LinkedIn, or SSO) 2. Go to https://app.kilo.ai/profile and copy your API key from the bottom of the page 3. Set the KILO_API_KEY environment variable to your key 4. Send requests to https://ai-gateway.kilo.ai/api/v1 using any OpenAI-compatible client (e.g. OpenAI SDK, Vercel AI SDK, or cURL with Authorization: Bearer header)",
   "doc": "https://kilo.ai",
   "env": [
     "KILO_API_KEY"

@@ -1,0 +1,100 @@
+{
+  "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "blaze-source-0"
+    ],
+    "status": "verified",
+    "value": "https://blazeai.boxu.dev/api/v1",
+    "verified": "2026-11-28"
+  },
+  "candidate_count": 3,
+  "candidates": [
+    {
+      "conditions": "Free tier access",
+      "limits": {
+        "tpd": 200000
+      },
+      "model": "glm-5-3-flash",
+      "model_name": "GLM 5.3 Flash (BlazeAPI)",
+      "provider_model_id": "free/glm-5.3-flash",
+      "source_ids": [
+        "blaze-source-0",
+        "blaze-source-1",
+        "blaze-source-2"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "minimax-m3-1-flash",
+      "model_name": "MiniMax M3.1 Flash",
+      "provider_model_id": "free/minimax-m3.1-flash",
+      "source_ids": [
+        "blaze-source-0",
+        "blaze-source-1",
+        "blaze-source-2"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "limits": {
+        "tpd": 200000
+      },
+      "model": "qwen3-8-27b",
+      "model_name": "Qwen3.8 27B (BlazeAPI)",
+      "provider_model_id": "free/qwen3.8-27b",
+      "source_ids": [
+        "blaze-source-0",
+        "blaze-source-1",
+        "blaze-source-2"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    }
+  ],
+  "generated_from": "free-reviews",
+  "limits": {
+    "rpd": 1000,
+    "rpm": 10
+  },
+  "name": "blaze",
+  "provider": "blaze",
+  "review_sources": [
+    {
+      "accessed": "2026-11-28",
+      "id": "blaze-source-0",
+      "title": "blazeapi.org",
+      "url": "https://blazeapi.org/docs.html"
+    },
+    {
+      "accessed": "2026-11-28",
+      "id": "blaze-source-1",
+      "title": "blazeai.boxu.dev",
+      "url": "https://blazeai.boxu.dev/api/v1/models"
+    },
+    {
+      "accessed": "2026-11-28",
+      "id": "blaze-source-2",
+      "title": "blazeai.boxu.dev",
+      "url": "https://blazeai.boxu.dev/"
+    }
+  ],
+  "reviewed_at": "2026-11-28",
+  "reviewed_count": 3,
+  "schema_version": 1,
+  "sources": [
+    "awesome-free-llm-apis",
+    "freellmapi-catalog",
+    "opencode-live-models",
+    "opencode-models-api",
+    "provider-docs",
+    "provider-models-api"
+  ],
+  "verdicts": {
+    "free": 3
+  }
+}

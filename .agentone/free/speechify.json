@@ -1,0 +1,93 @@
+{
+  "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "speechify-source-0"
+    ],
+    "status": "verified",
+    "value": "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/ai/v1",
+    "verified": "2026-11-28"
+  },
+  "candidate_count": 3,
+  "candidates": [
+    {
+      "conditions": "Free tier access",
+      "model": "simba-3-0",
+      "model_name": "Simba 3.0 (Speechify)",
+      "provider_model_id": "simba-3.0",
+      "source_ids": [
+        "speechify-source-0",
+        "speechify-source-1",
+        "speechify-source-2"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "simba-3-2",
+      "model_name": "Simba 3.2 (Speechify)",
+      "provider_model_id": "simba-3.2",
+      "source_ids": [
+        "speechify-source-0",
+        "speechify-source-1",
+        "speechify-source-2"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "limits": {
+        "requests_per_month": 333000
+      },
+      "model": "simba-3-5",
+      "model_name": "Speechify Simba 3.5",
+      "provider_model_id": "simba-3.5",
+      "source_ids": [
+        "speechify-source-0",
+        "speechify-source-1",
+        "speechify-source-2"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    }
+  ],
+  "generated_from": "free-reviews",
+  "name": "speechify",
+  "provider": "speechify",
+  "review_sources": [
+    {
+      "accessed": "2026-11-28",
+      "id": "speechify-source-0",
+      "title": "speechify.ai",
+      "url": "https://speechify.ai/pricing"
+    },
+    {
+      "accessed": "2026-11-28",
+      "id": "speechify-source-1",
+      "title": "speechify.ai",
+      "url": "https://speechify.ai/models"
+    },
+    {
+      "accessed": "2026-11-28",
+      "id": "speechify-source-2",
+      "title": "docs.speechify.ai",
+      "url": "https://docs.speechify.ai"
+    }
+  ],
+  "reviewed_at": "2026-11-28",
+  "reviewed_count": 3,
+  "schema_version": 1,
+  "sources": [
+    "awesome-free-llm-apis",
+    "freellmapi-catalog",
+    "opencode-live-models",
+    "opencode-models-api",
+    "provider-docs",
+    "provider-models-api"
+  ],
+  "verdicts": {
+    "free": 3
+  }
+}

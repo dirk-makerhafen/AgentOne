@@ -6,13 +6,23 @@
   ],
   "api_base": "https://api.githubcopilot.com",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "description": "GitHub Copilot is an AI-powered coding assistant offering code completions, chat, and agentic coding workflows. It provides a free tier (Copilot Free) with limited access to select models, with paid plans starting at $10/month (Copilot Pro). The API at https://api.githubcopilot.com is OpenAI-compatible.",
   "doc": "https://docs.github.com/en/copilot",
   "env": [
     "GITHUB_TOKEN"
   ],
+  "litellm_prefix": "github_copilot",
   "model_count": 24,
   "name": "GitHub Copilot",
   "npm": "@ai-sdk/openai-compatible",
+  "research_sources": [
+    "https://docs.github.com/en/copilot",
+    "https://docs.github.com/en/copilot/get-started/plans",
+    "https://docs.github.com/en/rest/copilot",
+    "https://docs.litellm.ai/docs/providers/github_copilot",
+    "https://github.com/features/copilot"
+  ],
+  "setup_instructions": "1. Sign in to GitHub and enable Copilot (free or paid) at https://github.com/settings/copilot. 2. Create a personal access token with the 'copilot' scope at https://github.com/settings/tokens. 3. Set the GITHUB_TOKEN environment variable to that token. 4. Point an OpenAI-compatible client at https://api.githubcopilot.com.",
   "slug": "github-copilot",
   "sources": [
     {
@@ -20,5 +30,6 @@
       "raw_id": "github-copilot",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://github.com/features/copilot"
 }

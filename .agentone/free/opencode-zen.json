@@ -1,0 +1,393 @@
+{
+  "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "opencode-zen-source-0"
+    ],
+    "status": "verified",
+    "value": "https://opencode.ai/inference/openai/v1",
+    "verified": "2026-11-28"
+  },
+  "candidate_count": 24,
+  "candidates": [
+    {
+      "conditions": "Free tier access",
+      "model": "beam",
+      "model_name": "Beam Free",
+      "provider_model_id": "beam-free",
+      "source_ids": [
+        "opencode-zen-source-0",
+        "opencode-zen-source-1",
+        "opencode-zen-source-2",
+        "opencode-zen-source-3"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "big-pickle",
+      "model_name": "Big Pickle",
+      "provider_model_id": "big-pickle",
+      "source_ids": [
+        "opencode-zen-source-0",
+        "opencode-zen-source-1",
+        "opencode-zen-source-2",
+        "opencode-zen-source-3"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "deepseek-v4-1-flash",
+      "model_name": "DeepSeek V4.1 Flash Free",
+      "provider_model_id": "deepseek-v4.1-flash-free",
+      "source_ids": [
+        "opencode-zen-source-0",
+        "opencode-zen-source-1",
+        "opencode-zen-source-2",
+        "opencode-zen-source-3"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "flint-40b",
+      "model_name": "Flint 40B Free",
+      "provider_model_id": "flint-40b-free",
+      "source_ids": [
+        "opencode-zen-source-0",
+        "opencode-zen-source-1",
+        "opencode-zen-source-2",
+        "opencode-zen-source-3"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "glm-4-7",
+      "model_name": "GLM-4.7",
+      "provider_model_id": "glm-4.7",
+      "source_ids": [
+        "opencode-zen-source-0",
+        "opencode-zen-source-1",
+        "opencode-zen-source-2",
+        "opencode-zen-source-3"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "glm-5",
+      "model_name": "GLM-5",
+      "provider_model_id": "glm-5",
+      "source_ids": [
+        "opencode-zen-source-0",
+        "opencode-zen-source-1",
+        "opencode-zen-source-2",
+        "opencode-zen-source-3"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "gpt-5-nano",
+      "model_name": "GPT-5 Nano",
+      "provider_model_id": "gpt-5-nano",
+      "source_ids": [
+        "opencode-zen-source-0",
+        "opencode-zen-source-1",
+        "opencode-zen-source-2",
+        "opencode-zen-source-3"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "grok-code",
+      "model_name": "Grok Code Fast 1",
+      "provider_model_id": "grok-code",
+      "source_ids": [
+        "opencode-zen-source-0",
+        "opencode-zen-source-1",
+        "opencode-zen-source-2",
+        "opencode-zen-source-3"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "hy4-flash",
+      "model_name": "Hy4 flash Free",
+      "provider_model_id": "hy4-flash-free",
+      "source_ids": [
+        "opencode-zen-source-0",
+        "opencode-zen-source-1",
+        "opencode-zen-source-2",
+        "opencode-zen-source-3"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "iceman",
+      "model_name": "Iceman Free",
+      "provider_model_id": "iceman-free",
+      "source_ids": [
+        "opencode-zen-source-0",
+        "opencode-zen-source-1",
+        "opencode-zen-source-2",
+        "opencode-zen-source-3"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "jev-1-13",
+      "model_name": "Jev 1.13 Free",
+      "provider_model_id": "jev-1.13-free",
+      "source_ids": [
+        "opencode-zen-source-0",
+        "opencode-zen-source-1",
+        "opencode-zen-source-2",
+        "opencode-zen-source-3"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "kimi-k2-5",
+      "model_name": "Kimi K2.5",
+      "provider_model_id": "kimi-k2.5",
+      "source_ids": [
+        "opencode-zen-source-0",
+        "opencode-zen-source-1",
+        "opencode-zen-source-2",
+        "opencode-zen-source-3"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "mimo-v2-6-flash",
+      "model_name": "MiMo-V2.6-Flash Free",
+      "provider_model_id": "mimo-v2.6-flash-free",
+      "source_ids": [
+        "opencode-zen-source-0",
+        "opencode-zen-source-1",
+        "opencode-zen-source-2",
+        "opencode-zen-source-3"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "mimo-v2-flash",
+      "model_name": "MiMo V2 Flash Free",
+      "provider_model_id": "mimo-v2-flash-free",
+      "source_ids": [
+        "opencode-zen-source-0",
+        "opencode-zen-source-1",
+        "opencode-zen-source-2",
+        "opencode-zen-source-3"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "mimo-v2-omni",
+      "model_name": "MiMo V2 Omni Free",
+      "provider_model_id": "mimo-v2-omni-free",
+      "source_ids": [
+        "opencode-zen-source-0",
+        "opencode-zen-source-1",
+        "opencode-zen-source-2",
+        "opencode-zen-source-3"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "mimo-v2-pro",
+      "model_name": "MiMo V2 Pro Free",
+      "provider_model_id": "mimo-v2-pro-free",
+      "source_ids": [
+        "opencode-zen-source-0",
+        "opencode-zen-source-1",
+        "opencode-zen-source-2",
+        "opencode-zen-source-3"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "minimax-m2-1",
+      "model_name": "MiniMax M2.1",
+      "provider_model_id": "minimax-m2.1",
+      "source_ids": [
+        "opencode-zen-source-0",
+        "opencode-zen-source-1",
+        "opencode-zen-source-2",
+        "opencode-zen-source-3"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "minimax-m2-5",
+      "model_name": "MiniMax M2.5",
+      "provider_model_id": "minimax-m2.5",
+      "source_ids": [
+        "opencode-zen-source-0",
+        "opencode-zen-source-1",
+        "opencode-zen-source-2",
+        "opencode-zen-source-3"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "nemotron-3-5-lightning",
+      "model_name": "Nemotron 3.5 Lightning Free",
+      "provider_model_id": "nemotron-3.5-lightning-free",
+      "source_ids": [
+        "opencode-zen-source-0",
+        "opencode-zen-source-1",
+        "opencode-zen-source-2",
+        "opencode-zen-source-3"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "nemotron-3-5-super-vl",
+      "model_name": "Nemotron 3.5 Super VL Free",
+      "provider_model_id": "nemotron-3.5-super-vl-free",
+      "source_ids": [
+        "opencode-zen-source-0",
+        "opencode-zen-source-1",
+        "opencode-zen-source-2",
+        "opencode-zen-source-3"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "nemotron-3-super",
+      "model_name": "Nemotron 3 Super Free",
+      "provider_model_id": "nemotron-3-super-free",
+      "source_ids": [
+        "opencode-zen-source-0",
+        "opencode-zen-source-1",
+        "opencode-zen-source-2",
+        "opencode-zen-source-3"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "qwen3-6-plus",
+      "model_name": "Qwen3.6 Plus Free",
+      "provider_model_id": "qwen3.6-plus-free",
+      "source_ids": [
+        "opencode-zen-source-0",
+        "opencode-zen-source-1",
+        "opencode-zen-source-2",
+        "opencode-zen-source-3"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "seaglass-alpha",
+      "model_name": "Seaglass Alpha Free",
+      "provider_model_id": "seaglass-alpha-free",
+      "source_ids": [
+        "opencode-zen-source-0",
+        "opencode-zen-source-1",
+        "opencode-zen-source-2",
+        "opencode-zen-source-3"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "trinity-large",
+      "model_name": "Trinity Large Preview",
+      "provider_model_id": "trinity-large-preview-free",
+      "source_ids": [
+        "opencode-zen-source-0",
+        "opencode-zen-source-1",
+        "opencode-zen-source-2",
+        "opencode-zen-source-3"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
+    }
+  ],
+  "generated_from": "free-reviews",
+  "name": "OpenCode Zen",
+  "provider": "opencode-zen",
+  "review_sources": [
+    {
+      "accessed": "2026-11-28",
+      "id": "opencode-zen-source-0",
+      "title": "opencode.ai",
+      "url": "https://opencode.ai/zen"
+    },
+    {
+      "accessed": "2026-11-28",
+      "id": "opencode-zen-source-1",
+      "title": "opencode.ai",
+      "url": "https://opencode.ai/go"
+    },
+    {
+      "accessed": "2026-11-28",
+      "id": "opencode-zen-source-2",
+      "title": "opencode.ai",
+      "url": "https://opencode.ai/auth"
+    },
+    {
+      "accessed": "2026-11-28",
+      "id": "opencode-zen-source-3",
+      "title": "www.freellms.org",
+      "url": "https://www.freellms.org/providers/opencode"
+    }
+  ],
+  "reviewed_at": "2026-11-28",
+  "reviewed_count": 24,
+  "schema_version": 1,
+  "sources": [
+    "awesome-free-llm-apis",
+    "freellmapi-catalog",
+    "opencode-live-models",
+    "opencode-models-api",
+    "provider-docs",
+    "provider-models-api"
+  ],
+  "verdicts": {
+    "free": 24
+  }
+}

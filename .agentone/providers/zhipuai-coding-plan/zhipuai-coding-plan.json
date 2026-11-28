@@ -5,14 +5,27 @@
     "zhipuai-coding-plan"
   ],
   "api_base": "https://open.bigmodel.cn/api/coding/paas/v4",
+  "api_key_url": "https://bigmodel.cn/apikey/coding-plan-per",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "description": "Zhipu AI's GLM Coding Plan provides a flat-rate subscription for unlimited access to GLM-5.4, GLM-5.3-Flash, and other GLM models via an OpenAI-compatible API. Subscribers get a dedicated API key that draws from their plan quota rather than per-token billing, making it cost-effective for IDE and agent-based coding workflows.",
   "doc": "https://docs.bigmodel.cn/cn/coding-plan/overview",
   "env": [
     "ZHIPU_API_KEY"
   ],
+  "litellm_prefix": "zai",
   "model_count": 12,
   "name": "Zhipu AI Coding Plan",
   "npm": "@ai-sdk/openai-compatible",
+  "research_sources": [
+    "https://z.ai/landing-page/coding-plan",
+    "https://docs.bigmodel.cn/cn/coding-plan/overview",
+    "https://docs.bigmodel.cn/cn/coding-plan/quick-start",
+    "https://docs.bigmodel.cn/cn/coding-plan/notice/api-key-management",
+    "https://docs.bigmodel.cn/cn/guide/develop/openai/introduction",
+    "https://docs.litellm.ai/docs/providers/zai",
+    "https://models.litellm.ai/providers/zai"
+  ],
+  "setup_instructions": "1. Register or log in at https://open.bigmodel.cn. 2. Subscribe to the GLM Coding Plan at https://z.ai/landing-page/coding-plan. 3. Create a Coding Plan API key at https://bigmodel.cn/apikey/coding-plan-per. 4. Set the ZHIPU_API_KEY environment variable to your key and point your OpenAI-compatible client at https://open.bigmodel.cn/api/coding/paas/v4.",
   "slug": "zhipuai-coding-plan",
   "sources": [
     {
@@ -20,5 +33,6 @@
       "raw_id": "zhipuai-coding-plan",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://z.ai/landing-page/coding-plan"
 }

@@ -3,10 +3,29 @@
   "aliases": [
     "gizmo"
   ],
+  "api_base": "https://api.gizmoplatforms.com/api/v1",
+  "api_key_url": "https://gizmoplatforms.com/app/developers?tab=keys",
+  "catalog_name": "Gizmo",
+  "catalog_quirks": [
+    {
+      "body": "Gizmo Free includes 1,000 zero-cost-model API requests per calendar month, shared by account and reset on the first day UTC. Only tested :free routes are included. The chat endpoint accepts text only: tools, image/audio messages and structured output are unsupported.",
+      "severity": "info",
+      "slug": "gizmo-monthly-free-text",
+      "title": "Shared monthly free-model requests"
+    }
+  ],
   "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "description": "Gizmo (Gizmo Platforms Inc.) offers an OpenAI-compatible REST API at api.gizmoplatforms.com supporting text chat completions and the newer Responses API. Free accounts receive 1,000 zero-cost-model requests per calendar month with no credit card required.",
+  "doc": "https://gizmoplatforms.com/developers",
   "generated_from": "free-candidates",
   "model_count": 6,
   "name": "gizmo",
+  "research_sources": [
+    "https://gizmoplatforms.com/developers",
+    "https://gizmoplatforms.com/signup",
+    "https://gizmoplatforms.com/pricing"
+  ],
+  "setup_instructions": "1. Create a free account at https://gizmoplatforms.com/signup (no card needed; select API as your starting point).\n2. Generate an API key at https://gizmoplatforms.com/app/developers?tab=keys and copy the secret.\n3. Set the environment variable GIZMO_API_KEY and point an OpenAI-compatible client at https://api.gizmoplatforms.com/api/v1.",
   "slug": "gizmo",
   "sources": [
     {
@@ -39,5 +58,6 @@
       "raw_id": "qwen/qwen3.8-27b:free",
       "source": "freellmapi-catalog"
     }
-  ]
+  ],
+  "url": "https://gizmoplatforms.com"
 }

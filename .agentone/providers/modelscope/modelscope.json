@@ -19,10 +19,12 @@
   "category": "inference_provider",
   "country": "CN",
   "description": "Free API-Inference for registered users. Requires Alibaba Cloud account binding + real-name verification.",
+  "api_key_url": "https://modelscope.cn/my/myaccesstoken",
   "doc": "https://modelscope.cn/docs/model-service/API-Inference/intro",
   "env": [
     "MODELSCOPE_API_KEY"
   ],
+  "setup_instructions": "1. Sign up at https://modelscope.cn (requires phone number; Chinese number recommended). 2. Go to https://modelscope.cn/my/myaccesstoken and create an access token. 3. Set the MODELSCOPE_API_KEY environment variable to your token value. 4. Send requests to https://api-inference.modelscope.cn/v1/chat/completions with Authorization: Bearer $MODELSCOPE_API_KEY (OpenAI-compatible endpoint).",
   "flag": "🇨🇳",
   "footnote_ref": 6,
   "model_count": 14,

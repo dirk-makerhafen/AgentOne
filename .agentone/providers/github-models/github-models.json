@@ -5,14 +5,27 @@
     "github-models"
   ],
   "api_base": "https://models.github.ai/inference",
+  "api_key_url": "https://github.com/settings/tokens",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "doc": "https://docs.github.com/en/github-models",
+  "description": "GitHub Models was an OpenAI-compatible inference API that provided free access to a curated catalog of top AI models (from OpenAI, Meta, Microsoft, Cohere, and others) via a REST endpoint at models.github.ai. It offered a playground UI, programmatic API, CLI extension, and GitHub Actions integration, with a free tier that later expanded to pay-as-you-go billing and bring-your-own-key (BYOK). The service was fully retired on July 30, 2026.",
+  "doc": "https://docs.github.com/en/rest/models",
   "env": [
     "GITHUB_TOKEN"
   ],
+  "litellm_prefix": "github",
   "model_count": 14,
   "name": "GitHub Models",
   "npm": "@ai-sdk/openai-compatible",
+  "research_sources": [
+    "https://docs.github.com/en/github-models",
+    "https://docs.github.com/en/rest/models",
+    "https://docs.litellm.ai/docs/providers/github",
+    "https://github.com/marketplace/models",
+    "https://github.blog/changelog/2024-10-29-github-models-is-now-available-in-public-preview/",
+    "https://github.blog/changelog/2025-05-15-github-models-api-now-available/",
+    "https://github.blog/changelog/2025-06-24-github-models-now-supports-moving-beyond-free-limits/"
+  ],
+  "setup_instructions": "1. Generate a fine-grained personal access token at https://github.com/settings/tokens with appropriate scopes.\n2. Set the GITHUB_TOKEN environment variable to your token.\n3. Send POST requests to https://models.github.ai/inference/chat/completions with an OpenAI-compatible payload, or access the model catalog at https://github.com/marketplace/models.",
   "slug": "github-models",
   "sources": [
     {
@@ -20,5 +33,6 @@
       "raw_id": "github-models",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://github.com/marketplace/models"
 }

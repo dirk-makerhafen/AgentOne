@@ -50,6 +50,7 @@
   "model_count": 35,
   "name": "Google",
   "npm": "@ai-sdk/google",
+  "setup_instructions": "1. Sign up at https://aistudio.google.com (free, Google account required).\n2. Generate an API key at https://aistudio.google.com/app/apikey.\n3. Set the GEMINI_API_KEY environment variable to your key.\n4. Use the gemini/ prefix with LiteLLM or the Google AI SDK (pip install google-genai) to send requests to https://generativelanguage.googleapis.com.",
   "slug": "google-gemini",
   "sources": [
     {

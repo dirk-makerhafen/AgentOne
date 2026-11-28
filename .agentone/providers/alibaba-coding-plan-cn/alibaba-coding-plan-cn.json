@@ -5,14 +5,18 @@
     "alibaba-coding-plan-cn"
   ],
   "api_base": "https://coding.dashscope.aliyuncs.com/v1",
+  "api_key_url": "https://modelstudio.console.aliyun.com/subscription/coding-plan",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "description": "A fixed-fee monthly subscription (Pro Plan at $50/month) that provides access to Qwen, GLM, Kimi, and MiniMax models via an OpenAI-compatible API endpoint for use in AI coding tools. API keys use the sk-sp- prefix and are distinct from the standard pay-as-you-go DashScope keys.",
   "doc": "https://help.aliyun.com/zh/model-studio/coding-plan",
   "env": [
     "ALIBABA_CODING_PLAN_API_KEY"
   ],
+  "litellm_prefix": "openai",
   "model_count": 8,
   "name": "Alibaba Coding Plan (China)",
   "npm": "@ai-sdk/openai-compatible",
+  "setup_instructions": "1. Subscribe at https://common-buy.aliyun.com/coding-plan/ (China console) or https://common-buy-intl.alibabacloud.com/coding-plan/ (international). 2. Obtain your Coding Plan API Key (sk-sp-xxxxx) from the console at https://modelstudio.console.aliyun.com/subscription/coding-plan. 3. Configure your AI tool with base URL https://coding.dashscope.aliyuncs.com/v1 and the plan API key.",
   "slug": "alibaba-coding-plan-cn",
   "sources": [
     {
@@ -20,5 +24,14 @@
       "raw_id": "alibaba-coding-plan-cn",
       "source": "opencode-models-api"
     }
+  ],
+  "url": "https://modelstudio.console.aliyun.com/",
+  "research_sources": [
+    "https://www.alibabacloud.com/help/en/model-studio/coding-plan",
+    "https://help.aliyun.com/zh/model-studio/coding-plan",
+    "https://www.alibabacloud.com/help/en/model-studio/get-api-key",
+    "https://docs.litellm.ai/docs/providers/dashscope",
+    "https://docs.litellm.ai/docs/providers/qwencloud",
+    "https://docs.litellm.ai/docs/providers/openai_compatible"
   ]
 }

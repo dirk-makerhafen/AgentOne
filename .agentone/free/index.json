@@ -1,13 +1,13 @@
 {
   "_generated_by": "registry.catalog",
   "counts": {
-    "candidates": 639,
-    "free": 219,
+    "candidates": 812,
+    "free": 392,
     "needs_followup": 67,
     "payment_gated": 69,
-    "providers": 80,
+    "providers": 86,
     "rejected": 284,
-    "reviewed": 639,
+    "reviewed": 812,
     "unreviewed": 0
   },
   "generated_from": "free-reviews",
@@ -135,6 +135,16 @@
       }
     },
     {
+      "candidate_count": 3,
+      "file": "blaze.json",
+      "name": "blaze",
+      "provider": "blaze",
+      "reviewed_count": 3,
+      "verdicts": {
+        "free": 3
+      }
+    },
+    {
       "candidate_count": 4,
       "file": "blockrun.json",
       "name": "blockrun",
@@ -165,6 +175,16 @@
       }
     },
     {
+      "candidate_count": 31,
+      "file": "cloudflare-workers-ai.json",
+      "name": "Cloudflare Workers AI",
+      "provider": "cloudflare-workers-ai",
+      "reviewed_count": 31,
+      "verdicts": {
+        "free": 31
+      }
+    },
+    {
       "candidate_count": 16,
       "file": "cohere.json",
       "name": "Cohere",
@@ -192,6 +212,16 @@
       "reviewed_count": 13,
       "verdicts": {
         "free": 13
+      }
+    },
+    {
+      "candidate_count": 77,
+      "file": "electronhub.json",
+      "name": "electronhub",
+      "provider": "electronhub",
+      "reviewed_count": 77,
+      "verdicts": {
+        "free": 77
       }
     },
     {
@@ -317,6 +347,16 @@
       }
     },
     {
+      "candidate_count": 37,
+      "file": "inferbase.json",
+      "name": "inferbase",
+      "provider": "inferbase",
+      "reviewed_count": 37,
+      "verdicts": {
+        "free": 37
+      }
+    },
+    {
       "candidate_count": 1,
       "file": "jiekou.json",
       "name": "Jiekou.AI",
@@ -387,13 +427,13 @@
       }
     },
     {
-      "candidate_count": 4,
+      "candidate_count": 2,
       "file": "llm7.json",
       "name": "LLM7.io",
       "provider": "llm7",
-      "reviewed_count": 4,
+      "reviewed_count": 2,
       "verdicts": {
-        "free": 4
+        "free": 2
       }
     },
     {
@@ -558,6 +598,16 @@
       }
     },
     {
+      "candidate_count": 24,
+      "file": "opencode-zen.json",
+      "name": "OpenCode Zen",
+      "provider": "opencode-zen",
+      "reviewed_count": 24,
+      "verdicts": {
+        "free": 24
+      }
+    },
+    {
       "candidate_count": 46,
       "file": "openrouter.json",
       "name": "OpenRouter",
@@ -707,6 +757,16 @@
       "reviewed_count": 2,
       "verdicts": {
         "needs_followup": 2
+      }
+    },
+    {
+      "candidate_count": 3,
+      "file": "speechify.json",
+      "name": "speechify",
+      "provider": "speechify",
+      "reviewed_count": 3,
+      "verdicts": {
+        "free": 3
       }
     },
     {

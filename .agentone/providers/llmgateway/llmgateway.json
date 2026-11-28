@@ -5,14 +5,17 @@
     "llmgateway"
   ],
   "api_base": "https://api.llmgateway.io/v1",
+  "api_key_url": "https://llmgateway.io/dashboard",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "doc": "https://llmgateway.io/docs",
+  "description": "LLM Gateway is an open-source API gateway that provides a single OpenAI-compatible endpoint for 250+ models across 40+ providers. Users can start with a free account (no credit card required) and access models with zero-cost options subject to rate limits, or pay per-token at provider rates with a flat 5% platform fee on credits.",
+  "doc": "https://docs.llmgateway.io",
   "env": [
     "LLMGATEWAY_API_KEY"
   ],
   "model_count": 142,
   "name": "LLM Gateway",
   "npm": "@ai-sdk/openai-compatible",
+  "setup_instructions": "1. Sign up for a free account at https://llmgateway.io/signup (GitHub, Google, or email). 2. Log in to the dashboard at https://llmgateway.io/dashboard, create a new Project, and copy the API key. 3. Export the key as an environment variable: export LLM_GATEWAY_API_KEY=\"llmgtwy_...\" 4. Send requests to https://api.llmgateway.io/v1 with Bearer authentication.",
   "slug": "llmgateway",
   "sources": [
     {
@@ -20,5 +23,15 @@
       "raw_id": "llmgateway",
       "source": "opencode-models-api"
     }
+  ],
+  "url": "https://llmgateway.io",
+  "research_sources": [
+    "https://llmgateway.io/",
+    "https://llmgateway.io/signup",
+    "https://llmgateway.io/pricing",
+    "https://llmgateway.io/developers",
+    "https://docs.llmgateway.io/overview",
+    "https://docs.llmgateway.io/quick-start",
+    "https://docs.llmgateway.io/features/api-keys"
   ]
 }

@@ -4,10 +4,21 @@
     "airforce",
     "api-airforce"
   ],
+  "api_key_url": "https://api.airforce/dashboard/",
   "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "description": "Api.Airforce is a unified AI API gateway offering OpenAI-compatible and Anthropic-compatible endpoints behind a single base URL (https://api.airforce/v1). It provides access to 770+ AI models including GPT, Claude, Gemini, DeepSeek, Mistral, and more, with a free tier (1 RPM, 1000 requests/day) and pay-as-you-go pricing from $9.99/month.",
+  "doc": "https://api.airforce/docs/",
   "generated_from": "free-candidates",
   "model_count": 13,
   "name": "api-airforce",
+  "research_sources": [
+    "https://api.airforce/",
+    "https://api.airforce/openai-compatible-api/",
+    "https://api.airforce/docs/",
+    "https://api.airforce/docs/quickstart/",
+    "https://api.airforce/docs/authentication/"
+  ],
+  "setup_instructions": "1. Create a free account at https://api.airforce/signup/ (no email or credit card required). 2. Sign in and get your API key from the Dashboard at https://api.airforce/dashboard/ (keys are prefixed with sk-air-). 3. Point your OpenAI-compatible client at https://api.airforce/v1 with the Bearer token Authorization header.",
   "slug": "api-airforce",
   "sources": [
     {
@@ -110,5 +121,6 @@
       "raw_id": "voxtral-small-latest",
       "source": "freellmapi-catalog"
     }
-  ]
+  ],
+  "url": "https://api.airforce/"
 }

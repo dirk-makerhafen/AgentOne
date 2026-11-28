@@ -10,6 +10,17 @@
   "model_count": 3,
   "name": "blaze",
   "slug": "blaze",
+  "description": "BlazeAPI is an API gateway offering Claude, GPT, Gemini and other models at reduced prices. The standing free tier provides 0 tokens and no model access; paid plans start at $5/mo (2M tokens/day). The legacy free.blazeapi.org service (300 requests/day, Discord signup) is shutting down August 1, 2026. The models listed in the free-candidates feed are from that legacy service and may no longer be available.",
+  "setup_instructions": "1. Create an account at https://blazeapi.org/signup (Discord or email).\n2. Generate an API key from the dashboard at https://blazeapi.org/dashboard.\n3. Point an OpenAI-compatible client at https://blazeapi.org/v1 with your `blaze-...` API key.\n4. For Anthropic-compatible requests, use https://api.blazeapi.org/paid/v1.",
+  "url": "https://blazeapi.org",
+  "api_key_url": "https://blazeapi.org/dashboard",
+  "doc": "https://blazeapi.org/docs.html",
+  "research_sources": [
+    "https://blazeapi.org/docs.html",
+    "https://blazeapi.org/pricing.html",
+    "https://free.blazeapi.org/",
+    "https://blazeai.boxu.dev/"
+  ],
   "sources": [
     {
       "provider": "blaze",

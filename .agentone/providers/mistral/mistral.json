@@ -36,7 +36,21 @@
   "catalog_updated_at": "2026-11-27T23:44:42Z",
   "catalog_version": "2026.11.27.f1ccff",
   "developer": "Mistral AI",
-  "doc": "https://docs.mistral.ai/getting-started/models/",
+  "api_key_url": "https://console.mistral.ai/api-keys",
+  "description": "Mistral AI provides frontier open-weight and proprietary language models via an OpenAI-compatible REST API at api.mistral.ai/v1. The API supports chat completions, embeddings, audio, and batch processing. Free-tier access is available through the Mistral Free plan with shared monthly usage limits per account.",
+  "doc": "https://docs.mistral.ai/api",
+  "litellm_prefix": "mistral/",
+  "research_sources": [
+    "https://mistral.ai/",
+    "https://docs.mistral.ai/getting-started/models/",
+    "https://docs.mistral.ai/api",
+    "https://docs.mistral.ai/inference/quickstarts/send-your-first-request",
+    "https://docs.mistral.ai/getting-started/quickstarts/studio/activate-and-generate-api-key",
+    "https://console.mistral.ai/",
+    "https://docs.litellm.ai/docs/providers/mistral"
+  ],
+  "setup_instructions": "1. Create a free account at https://console.mistral.ai 2. Generate an API key at https://console.mistral.ai/api-keys 3. Set the MISTRAL_API_KEY environment variable 4. Send requests to https://api.mistral.ai/v1 (OpenAI-compatible)",
+  "url": "https://mistral.ai/",
   "env": [
     "MISTRAL_API_KEY"
   ],

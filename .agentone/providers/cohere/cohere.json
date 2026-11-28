@@ -57,5 +57,7 @@
       "source": "awesome-free-llm-apis"
     }
   ],
+  "litellm_prefix": "cohere_chat/",
+  "setup_instructions": "1. Sign up at https://dashboard.cohere.com/ 2. Generate an API key at https://dashboard.cohere.com/api-keys 3. Set the COHERE_API_KEY environment variable 4. Call the API at https://api.cohere.com/v2 (native) or https://api.cohere.ai/compatibility/v1 (OpenAI-compatible SDK)",
   "url": "https://dashboard.cohere.com/api-keys"
 }

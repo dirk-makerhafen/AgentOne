@@ -5,14 +5,29 @@
     "minimax-cn-coding-plan"
   ],
   "api_base": "https://api.minimaxi.com/anthropic/v1",
+  "api_key_url": "https://platform.minimax.io/console/plan",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "doc": "https://platform.minimaxi.com/docs/coding-plan/intro",
+  "description": "MiniMax's M Plan subscription providing access to flagship models (M3.1 Flash, M3) through their Anthropic-compatible API, enabling coding agents to use frontier multimodal models with up to 1M context window and tunable thinking depth.",
+  "doc": "https://platform.minimax.io/docs/coding-plan/intro",
   "env": [
     "MINIMAX_API_KEY"
   ],
+  "litellm_prefix": "minimax",
   "model_count": 6,
   "name": "MiniMax Coding Plan (minimaxi.com)",
   "npm": "@ai-sdk/anthropic",
+  "research_sources": [
+    "https://platform.minimax.io/docs/coding-plan/intro",
+    "https://platform.minimax.io/docs/api-reference/api-overview",
+    "https://platform.minimax.io/docs/api-reference/text-anthropic-api",
+    "https://platform.minimax.io/docs/api-reference/text-openai-api",
+    "https://platform.minimax.io/docs/m-plan/intro",
+    "https://platform.minimax.io/docs/m-plan/minimax-code",
+    "https://platform.minimax.io/console/plan",
+    "https://docs.litellm.ai/docs/providers/minimax",
+    "https://minimax.io"
+  ],
+  "setup_instructions": "1. Subscribe to the M Plan at https://www.minimax.io/m-plan\n2. Retrieve your API key from https://platform.minimax.io/console/plan\n3. Set the MINIMAX_API_KEY environment variable and point your Anthropic SDK (recommended) or OpenAI SDK to https://api.minimaxi.com/anthropic/v1",
   "slug": "minimax-cn-coding-plan",
   "sources": [
     {
@@ -20,5 +35,6 @@
       "raw_id": "minimax-cn-coding-plan",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://minimax.io"
 }
