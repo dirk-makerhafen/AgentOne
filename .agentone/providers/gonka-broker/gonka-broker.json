@@ -7,9 +7,18 @@
   "catalog_updated_at": "2026-11-24T03:40:43Z",
   "category": "inference_provider",
   "country": "US",
+  "api_key_url": "https://docs.gonkabroker.com/getting-started/create-api-key/",
   "description": "Permanent free tier, no credit card required; phone verification required. ~1M tokens/month (shared, varies by model), resets monthly. Model lineup rotates with network governance — live list at /v1/models.",
+  "doc": "https://docs.gonkabroker.com",
   "flag": "🇺🇸",
   "footnote_ref": 14,
+  "research_sources": [
+    "https://gonkabroker.com/gonka-api/",
+    "https://docs.gonkabroker.com/getting-started/quickstart/",
+    "https://docs.gonkabroker.com/getting-started/create-api-key/",
+    "https://docs.gonkabroker.com/reference/api-compatibility/"
+  ],
+  "setup_instructions": "1. Sign up at https://app.gonkabroker.com/signup with email or Google account. 2. Verify your email by clicking the link in your inbox. 3. Sign in at https://app.gonkabroker.com, go to the API Keys tab, and click Create Key. 4. Name your key and copy the secret key (starts with gnk-prx-); it is shown only once. 5. Use the key with base URL https://proxy.gonkabroker.com/v1 in any OpenAI-compatible client.",
   "model_count": 4,
   "name": "Gonka Broker",
   "slug": "gonka-broker",

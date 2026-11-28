@@ -5,14 +5,18 @@
     "zenmux"
   ],
   "api_base": "https://zenmux.ai/api/v1",
+  "api_key_url": "https://zenmux.ai/platform/pay-as-you-go",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "description": "ZenMux is a unified AI API gateway operated by AI Force Singapore Pte. Ltd. that provides OpenAI-compatible (plus Anthropic and Google Vertex AI) access to 100+ models from providers including OpenAI, Anthropic, Google, and others through a single API key and base URL. It offers pay-as-you-go and subscription billing, built-in insurance compensation for poor outputs, and automatic provider failover for reliability.",
   "doc": "https://docs.zenmux.ai",
   "env": [
     "ZENMUX_API_KEY"
   ],
+  "litellm_prefix": "zenmux",
   "model_count": 73,
   "name": "ZenMux",
   "npm": "@ai-sdk/openai-compatible",
+  "setup_instructions": "1. Sign in at https://zenmux.ai/login (email, GitHub, or Google). 2. Choose Pay As You Go at https://zenmux.ai/platform/pay-as-you-go or a subscription at https://zenmux.ai/pricing/subscription. 3. Create an API key on the Pay As You Go management page. 4. Use the key with base_url https://zenmux.ai/api/v1 in any OpenAI-compatible SDK.",
   "slug": "zenmux",
   "sources": [
     {
@@ -20,5 +24,12 @@
       "raw_id": "zenmux",
       "source": "opencode-models-api"
     }
+  ],
+  "url": "https://zenmux.ai/",
+  "research_sources": [
+    "https://zenmux.ai/",
+    "https://zenmux.ai/docs/guide/quickstart.html",
+    "https://zenmux.ai/docs/api/overview.html",
+    "https://docs.zenmux.ai"
   ]
 }
