@@ -5,14 +5,26 @@
     "cortecs"
   ],
   "api_base": "https://api.cortecs.ai/v1",
+  "api_key_url": "https://cortecs.ai/console/credentials",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "doc": "https://api.cortecs.ai/v1/models",
+  "description": "Cortecs is a European AI gateway and LLM router based in Vienna that provides a unified, GDPR-compliant API to access 150+ models from major providers including OpenAI, Anthropic, Google, and Mistral. It operates as a sovereign cloud with ISO 27001 certification, charging a flat 5% service fee on pay-as-you-go usage with no subscription required.",
+  "doc": "https://docs.cortecs.ai/api",
   "env": [
     "CORTECS_API_KEY"
   ],
   "model_count": 25,
   "name": "Cortecs",
   "npm": "@ai-sdk/openai-compatible",
+  "research_sources": [
+    "https://cortecs.ai/",
+    "https://docs.cortecs.ai/",
+    "https://docs.cortecs.ai/api",
+    "https://docs.cortecs.ai/api/api-compatibility",
+    "https://docs.cortecs.ai/admin-quickstart",
+    "https://docs.cortecs.ai/member-quickstart",
+    "https://cortecs.ai/pricing"
+  ],
+  "setup_instructions": "1. Register at https://cortecs.ai and log in to your account. 2. Navigate to Console > Credentials at https://cortecs.ai/console/credentials and create an API key. 3. Top up your project balance via Console > Billing. 4. Connect your tool using base URL https://api.cortecs.ai/v1 and your API key as a Bearer token.",
   "slug": "cortecs",
   "sources": [
     {
@@ -20,5 +32,6 @@
       "raw_id": "cortecs",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://cortecs.ai/"
 }

@@ -5,14 +5,24 @@
     "opencode-go"
   ],
   "api_base": "https://opencode.ai/zen/go/v1",
+  "api_key_url": "https://app.opencode.ai/settings/api-keys",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "description": "OpenCode Go is a subscription-based API service from OpenCode (by Anomaly) that provides reliable access to popular open coding models through OpenAI-compatible endpoints. Plans start at $10/month (Go) and include generous usage limits for models like DeepSeek, Kimi, GLM, and others.",
   "doc": "https://opencode.ai/docs/zen",
   "env": [
     "OPENCODE_API_KEY"
   ],
+  "litellm_prefix": "opencode_go",
   "model_count": 4,
   "name": "OpenCode Go",
   "npm": "@ai-sdk/openai-compatible",
+  "research_sources": [
+    "https://opencode.ai/docs/console/go",
+    "https://opencode.ai/docs/api",
+    "https://opencode.ai/console",
+    "https://docs.litellm.ai/docs/providers/opencode_go"
+  ],
+  "setup_instructions": "1. Sign in or create an account at https://opencode.ai/console. 2. Subscribe to a Go plan (Go, Go Plus, or Go Teams) and add billing details. 3. Copy your API key from https://app.opencode.ai/settings/api-keys. 4. Run /connect in the OpenCode TUI, select OpenCode Go, and paste your API key.",
   "slug": "opencode-go",
   "sources": [
     {
@@ -20,5 +30,6 @@
       "raw_id": "opencode-go",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://opencode.ai/console"
 }

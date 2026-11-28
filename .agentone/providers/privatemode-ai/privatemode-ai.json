@@ -5,8 +5,10 @@
     "privatemode-ai"
   ],
   "api_base": "http://localhost:8080/v1",
+  "api_key_url": "https://portal.privatemode.ai/sign-in/create",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "doc": "https://docs.privatemode.ai/api/overview",
+  "description": "Privatemode AI is a confidential computing platform that provides an OpenAI-compatible API with end-to-end encryption. New organizations receive a one-time free budget of 5 million tokens, with usage-based pricing thereafter.",
+  "doc": "https://docs.privatemode.ai/getting-started/api/",
   "env": [
     "PRIVATEMODE_API_KEY",
     "PRIVATEMODE_ENDPOINT"
@@ -14,6 +16,7 @@
   "model_count": 4,
   "name": "Privatemode AI",
   "npm": "@ai-sdk/openai-compatible",
+  "setup_instructions": "1. Sign up at https://portal.privatemode.ai/sign-in/create and create an organization. 2. Generate an API key from the portal's API keys page. 3. Run the Docker proxy with your API key (docker run -p 127.0.0.1:8080:8080 ghcr.io/edgelesssys/privatemode/privatemode-proxy:latest --api-key <your-key>) or install the JS/TS SDK (npm i privatemode-ai).",
   "slug": "privatemode-ai",
   "sources": [
     {
@@ -21,5 +24,14 @@
       "raw_id": "privatemode-ai",
       "source": "opencode-models-api"
     }
+  ],
+  "url": "https://www.privatemode.ai/",
+  "research_sources": [
+    "https://www.privatemode.ai/",
+    "https://www.privatemode.ai/pricing",
+    "https://www.privatemode.ai/integrations/litellm",
+    "https://docs.privatemode.ai/getting-started/api/",
+    "https://docs.privatemode.ai/reference/",
+    "https://docs.privatemode.ai/portal/api-keys/"
   ]
 }

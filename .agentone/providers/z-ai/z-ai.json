@@ -55,5 +55,8 @@
       "source": "awesome-free-llm-apis"
     }
   ],
-  "url": "https://open.bigmodel.cn/usercenter/apikeys"
+  "url": "https://z.ai/",
+  "api_key_url": "https://bigmodel.cn/usercenter/proj-mgmt/apikeys",
+  "litellm_prefix": "zai",
+  "setup_instructions": "1. Visit https://open.bigmodel.cn and register/login\n2. Go to https://bigmodel.cn/usercenter/proj-mgmt/apikeys and create an API Key\n3. Set environment variable: export ZAI_API_KEY=your-key\n4. Make OpenAI-compatible requests to https://open.bigmodel.cn/api/paas/v4/chat/completions"
 }

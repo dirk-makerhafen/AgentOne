@@ -5,10 +5,14 @@
   ],
   "api_base": "https://api.router9.com/v1",
   "api_base_source": "provider-doc",
+  "api_key_url": "https://www.router9.com/connect/keys",
   "catalog_updated_at": "2026-11-24T03:40:45Z",
+  "description": "Router9 is a subscription-based AI platform that provides access to leading models (GPT, Claude, Gemini, DeepSeek, Qwen, and more) through a single OpenAI-compatible API. It offers per-key budgets, rate limits, and audit logs, supporting chat completions, image generation, video generation, and audio tools under one plan.",
+  "doc": "https://www.router9.com/docs/quickstart",
   "generated_from": "free-candidates",
   "model_count": 4,
   "name": "router9",
+  "setup_instructions": "1. Sign up at https://www.router9.com/login with your email address and wait for admin approval. 2. Open Studio's settings at https://www.router9.com/settings/plan to activate a Free-tier Token Plan. 3. Go to https://www.router9.com/connect/keys to create an API key (format: sk-r9k-...). 4. Point any OpenAI-compatible client at https://api.router9.com/v1 with your key, using provider-prefixed model IDs like anthropic/claude-opus-5.",
   "slug": "router9",
   "sources": [
     {
@@ -36,5 +40,15 @@
       "raw_id": "https://www.router9.com/docs/quickstart",
       "source": "provider-docs"
     }
+  ],
+  "url": "https://www.router9.com/",
+  "research_sources": [
+    "https://www.router9.com/",
+    "https://www.router9.com/docs",
+    "https://www.router9.com/docs/quickstart",
+    "https://www.router9.com/docs/api-reference/chat-completions",
+    "https://www.router9.com/docs/api-reference/authentication",
+    "https://www.router9.com/docs/api-reference/models",
+    "https://www.router9.com/docs/integrations"
   ]
 }
