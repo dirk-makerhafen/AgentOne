@@ -26,8 +26,8 @@
       "title": "Evaluation-only free access"
     }
   ],
-  "catalog_updated_at": "2026-11-27T20:37:28Z",
-  "catalog_version": "2026.11.27",
+  "catalog_updated_at": "2026-11-27T23:44:42Z",
+  "catalog_version": "2026.11.27.f1ccff",
   "category": "provider_api",
   "country": "CA",
   "description": "Free \"Trial\" API key, no credit card. 1,000 API calls/month. Non-commercial use only.",

@@ -8,7 +8,7 @@
     "value": "https://api.routeway.ai/v1",
     "verified": "2026-11-26"
   },
-  "candidate_count": 7,
+  "candidate_count": 6,
   "candidates": [
     {
       "conditions": "Routeway free tier; no payment required",
@@ -81,21 +81,6 @@
       ],
       "verdict": "free",
       "verified": "2026-11-27"
-    },
-    {
-      "conditions": "Free model with :free suffix. 200 requests/day, 20 RPM, 1 concurrent, shared low-priority queue.",
-      "limits": {
-        "rpd": 200,
-        "rpm": 5
-      },
-      "model": "muse-glimmer-30b",
-      "model_name": "Muse Glimmer 30B (Routeway free)",
-      "provider_model_id": "muse-glimmer-30b:free",
-      "source_ids": [
-        "routeway-info"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-26"
     }
   ],
   "generated_from": "free-reviews",
@@ -114,7 +99,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 7,
+  "reviewed_count": 6,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -125,6 +110,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 7
+    "free": 6
   }
 }

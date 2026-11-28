@@ -9,7 +9,7 @@
     "value": "https://integrate.api.nvidia.com/v1",
     "verified": "2026-11-24"
   },
-  "candidate_count": 58,
+  "candidate_count": 56,
   "candidates": [
     {
       "model": "cosmos-nemotron-34b",
@@ -136,23 +136,6 @@
         "models-live"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
-    },
-    {
-      "conditions": "NVIDIA NIM hosted free trial/prototyping tier; free NVIDIA account + API key, no credit card required; subject to account credits and rate limits",
-      "limits": {
-        "rpm": 40
-      },
-      "model": "gemma-4-31b-it",
-      "model_name": "Gemma 4 31B (NV)",
-      "notes": "Exact ID present in public /v1/models response.",
-      "provider_model_id": "google/gemma-4-31b-it",
-      "source_ids": [
-        "catalog",
-        "models-live",
-        "quickstart"
-      ],
-      "verdict": "free",
       "verified": "2026-11-24"
     },
     {
@@ -444,23 +427,6 @@
       "verified": "2026-11-24"
     },
     {
-      "conditions": "NVIDIA NIM hosted free trial/prototyping tier; free NVIDIA account + API key, no credit card required; subject to account credits and rate limits",
-      "limits": {
-        "rpm": 40
-      },
-      "model": "muse-glimmer-30b",
-      "model_name": "Muse Glimmer 30B (NV)",
-      "notes": "Exact ID present in public /v1/models response.",
-      "provider_model_id": "meta/muse-glimmer-30b",
-      "source_ids": [
-        "catalog",
-        "models-live",
-        "quickstart"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-24"
-    },
-    {
       "model": "nemoretriever-ocr",
       "model_name": "NeMo Retriever OCR v1",
       "provider_model_id": "nvidia/nemoretriever-ocr-v1",
@@ -734,7 +700,7 @@
     }
   ],
   "reviewed_at": "2026-11-24",
-  "reviewed_count": 58,
+  "reviewed_count": 56,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -745,7 +711,7 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 16,
+    "free": 14,
     "rejected": 42
   }
 }

@@ -314,6 +314,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | gemma-4-31b-it | 139 |
 | gemma-4-e4b-uncensored-hauhaucs-aggressive | ~360 |
 | free-gemma-4-e4b | ~350 |
+| sea-lion-27b |  |
 | gemma-sea-lion-v4-27b-it | ~390 |
 | gemma-2-2b-it | 656 |
 | gemma-4-31b-aura-large | ~150 |
@@ -508,17 +509,15 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | l3-lunaris-8b | ~650 |
 | l3-8b-stheno-v3-2-q5-k-m | ~655 |
 | l3-3-70b-loki | ~320 |
+| laguna-xs-2-1 | 352 |
 | laguna-s-2-1 | 146 |
-| leanstral-1-5 | ~650 |
 | lfm-2-5-2-6b | 398 |
 | lfm-3-1-7b | ~350 |
 | lfm-2-2-6b | ~410 |
 | lfm-2-24b-a2b | ~290 |
 | lfm2-8b-a1b | ~380 |
 | lfm-2-5-1-2b | ~640 |
-| ling-3-1-flash | ~65 |
 | ling-1t | ~50 |
-| ling-3-2-flash | ~70 |
 | ling-3-0-flash-sante | ~180 |
 | ling-3-0-flash-vl | ~200 |
 | ling-flash-2-0 | 463 |
@@ -731,13 +730,13 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | phi-4-mini | 550 |
 | phi-4-multimodal | 592 |
 | phoenix-1-0 | ~350 |
+| phonellm-mini-alpha-2 |  |
 | smart-turn | ~720 |
 | pixtral-12b | 585 |
 | pixtral-large | 301 |
 | plamo-embedding-1b | ~700 |
 | plugsky-lite | ~480 |
 | plugsky-micro | ~580 |
-| laguna-xs-2-1 | 352 |
 | pythia-70m-deduped-f16-gguf | ~750 |
 | qvq-max | ~180 |
 | qwen2-5-32b | ~330 |
@@ -852,6 +851,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | qwq-32b-arliai-rpr | ~400 |
 | qwq-plus | ~310 |
 | ray2 | ~450 |
+| realvisxl-5-0 |  |
 | reflection-beam-1-0-501b-a23b | 60 |
 | relace-apply-3 | ~480 |
 | relace-search | ~530 |
@@ -869,6 +869,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | sarvan-medium | ~350 |
 | sarvam-105b | 192 |
 | sea-guard | ~660 |
+| seaglass-alpha |  |
 | seed-1-6 | ~220 |
 | seed-1-6-flash | ~280 |
 | seed-1-8 | 168 |
@@ -883,6 +884,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | simba-3-2 | ~470 |
 | skyfall-31b | ~510 |
 | r1v4-lite | ~480 |
+| solar-mini4 | 290 |
 | solar-pro-3 | ~230 |
 | solar-mini | ~400 |
 | solar-pro2 | ~300 |
@@ -894,6 +896,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | sora-2 | ~350 |
 | sora-2-pro | ~310 |
 | sorcererlm-8x22b | ~655 |
+| simba-3-5 |  |
 | spotlight | ~500 |
 | step-1 | ~610 |
 | step-2 | ~520 |
@@ -909,7 +912,6 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | thea-rp-3b-25r | ~660 |
 | thedrummer-behemoth-128b-v3-q4-k-m | ~390 |
 | skyfall-36b | ~500 |
-| tidepool-alpha | ~510 |
 | tiny-aya-earth | ~700 |
 | tiny-aya-fire | ~700 |
 | tiny-aya-global | ~690 |

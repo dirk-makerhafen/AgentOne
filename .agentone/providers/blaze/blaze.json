@@ -5,17 +5,12 @@
   ],
   "api_base": "https://blazeai.boxu.dev/api",
   "api_base_source": "provider-doc",
-  "catalog_updated_at": "2026-11-27T20:38:30Z",
+  "catalog_updated_at": "2026-11-27T23:44:57Z",
   "generated_from": "free-candidates",
-  "model_count": 5,
+  "model_count": 3,
   "name": "blaze",
   "slug": "blaze",
   "sources": [
-    {
-      "provider": "blaze",
-      "raw_id": "free/deepseek-v3.2",
-      "source": "freellmapi-catalog"
-    },
     {
       "provider": "blaze",
       "raw_id": "free/glm-5.3-flash",
@@ -29,11 +24,6 @@
     {
       "provider": "blaze",
       "raw_id": "free/qwen3.8-27b",
-      "source": "freellmapi-catalog"
-    },
-    {
-      "provider": "blaze",
-      "raw_id": "free/qwen3.8-flash-next",
       "source": "freellmapi-catalog"
     },
     {

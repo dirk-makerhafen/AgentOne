@@ -8,7 +8,7 @@
     "value": "https://router.requesty.ai/v1",
     "verified": "2026-11-26"
   },
-  "candidate_count": 7,
+  "candidate_count": 5,
   "candidates": [
     {
       "conditions": "200 requests/day free tier; account required",
@@ -19,38 +19,6 @@
       "model_name": "Gemma 4 31B (Requesty)",
       "notes": "Router-based free tier",
       "provider_model_id": "google/gemma-4-31b-it",
-      "source_ids": [
-        "requesty-free-models",
-        "requesty-docs"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-27"
-    },
-    {
-      "conditions": "200 requests/day free tier; account required",
-      "limits": {
-        "rpd": 200
-      },
-      "model": "leanstral-1-5",
-      "model_name": "Leanstral 1.5 (Requesty)",
-      "notes": "Router-based free tier",
-      "provider_model_id": "mistral/leanstral-1-5",
-      "source_ids": [
-        "requesty-free-models",
-        "requesty-docs"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-27"
-    },
-    {
-      "conditions": "200 requests/day free tier; account required",
-      "limits": {
-        "rpd": 200
-      },
-      "model": "ling-3-1-flash",
-      "model_name": "Ling 3.1 Flash (Requesty)",
-      "notes": "Router-based free tier",
-      "provider_model_id": "novita/ling-3.1-flash",
       "source_ids": [
         "requesty-free-models",
         "requesty-docs"
@@ -144,7 +112,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 7,
+  "reviewed_count": 5,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -155,6 +123,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 7
+    "free": 5
   }
 }

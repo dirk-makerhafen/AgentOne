@@ -32,8 +32,8 @@
       "title": "Requires non-greedy sampling"
     }
   ],
-  "catalog_updated_at": "2026-11-27T20:37:28Z",
-  "catalog_version": "2026.11.27",
+  "catalog_updated_at": "2026-11-27T23:44:42Z",
+  "catalog_version": "2026.11.27.f1ccff",
   "doc": "https://requesty.ai/solution/llm-routing/models",
   "env": [
     "REQUESTY_API_KEY"

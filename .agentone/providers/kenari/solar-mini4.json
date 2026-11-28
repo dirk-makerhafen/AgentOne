@@ -19,6 +19,8 @@
   "catalog_updated_at": "2026-11-27T20:38:30Z",
   "context_window": 524288,
   "generated_from": "free-candidates",
+  "leaderboard_id": "solar-mini4",
+  "leaderboard_rank": 290,
   "model": "solar-mini4",
   "name": "Solar Mini4 (Kenari Free)",
   "provider": "kenari",

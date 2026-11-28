@@ -9,7 +9,7 @@
     "value": "https://api.kilo.ai/api/gateway",
     "verified": "2026-11-26"
   },
-  "candidate_count": 25,
+  "candidate_count": 23,
   "candidates": [
     {
       "conditions": "Keyless anonymous access; no account or API key required. Auto-router dynamically routes to models in the free pool.",
@@ -51,17 +51,6 @@
       "model": "corethink",
       "model_name": "CoreThink (free)",
       "provider_model_id": "corethink:free",
-      "source_ids": [
-        "kilo-api-models"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-26"
-    },
-    {
-      "conditions": "Keyless anonymous access; no account or API key required.",
-      "model": "dots-3-note",
-      "model_name": "dots-3-note",
-      "provider_model_id": "dots-studio/dots-3-note-preview:free",
       "source_ids": [
         "kilo-api-models"
       ],
@@ -124,7 +113,7 @@
         "rph": 200
       },
       "model": "glyph-cluster",
-      "model_name": "stealth/glyph-cluster",
+      "model_name": "Glyph Cluster",
       "provider_model_id": "stealth/glyph-cluster",
       "source_ids": [
         "kilo-api-models"
@@ -172,17 +161,6 @@
       "provider_model_id": "liquid/lfm-3-1.7b:free",
       "source_ids": [
         "kilo-gateway-docs",
-        "kilo-api-models"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-26"
-    },
-    {
-      "conditions": "Keyless anonymous access; no account or API key required.",
-      "model": "ling-3-2-flash",
-      "model_name": "ling-3-2-flash",
-      "provider_model_id": "inclusionai/ling-3.2-flash:free",
-      "source_ids": [
         "kilo-api-models"
       ],
       "verdict": "free",
@@ -346,7 +324,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 25,
+  "reviewed_count": 23,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -357,6 +335,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 25
+    "free": 23
   }
 }

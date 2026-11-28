@@ -1,13 +1,13 @@
 {
   "_generated_by": "registry.catalog",
   "counts": {
-    "candidates": 815,
-    "free": 377,
-    "needs_followup": 79,
-    "payment_gated": 74,
-    "providers": 84,
-    "rejected": 285,
-    "reviewed": 815,
+    "candidates": 639,
+    "free": 219,
+    "needs_followup": 67,
+    "payment_gated": 69,
+    "providers": 80,
+    "rejected": 284,
+    "reviewed": 639,
     "unreviewed": 0
   },
   "generated_from": "free-reviews",
@@ -44,13 +44,13 @@
       }
     },
     {
-      "candidate_count": 43,
+      "candidate_count": 42,
       "file": "aihubmix.json",
       "name": "AIHubMix",
       "provider": "aihubmix",
-      "reviewed_count": 43,
+      "reviewed_count": 42,
       "verdicts": {
-        "payment_gated": 36,
+        "payment_gated": 35,
         "rejected": 7
       }
     },
@@ -135,16 +135,6 @@
       }
     },
     {
-      "candidate_count": 3,
-      "file": "blaze.json",
-      "name": "blaze",
-      "provider": "blaze",
-      "reviewed_count": 3,
-      "verdicts": {
-        "needs_followup": 3
-      }
-    },
-    {
       "candidate_count": 4,
       "file": "blockrun.json",
       "name": "blockrun",
@@ -175,17 +165,6 @@
       }
     },
     {
-      "candidate_count": 30,
-      "file": "cloudflare-workers-ai.json",
-      "name": "Cloudflare Workers AI",
-      "provider": "cloudflare-workers-ai",
-      "reviewed_count": 30,
-      "verdicts": {
-        "free": 29,
-        "rejected": 1
-      }
-    },
-    {
       "candidate_count": 16,
       "file": "cohere.json",
       "name": "Cohere",
@@ -213,16 +192,6 @@
       "reviewed_count": 13,
       "verdicts": {
         "free": 13
-      }
-    },
-    {
-      "candidate_count": 74,
-      "file": "electronhub.json",
-      "name": "electronhub",
-      "provider": "electronhub",
-      "reviewed_count": 74,
-      "verdicts": {
-        "free": 74
       }
     },
     {
@@ -348,27 +317,6 @@
       }
     },
     {
-      "candidate_count": 36,
-      "file": "inferbase.json",
-      "name": "inferbase",
-      "provider": "inferbase",
-      "reviewed_count": 36,
-      "verdicts": {
-        "free": 32,
-        "payment_gated": 4
-      }
-    },
-    {
-      "candidate_count": 1,
-      "file": "iteracompute.json",
-      "name": "iteracompute",
-      "provider": "iteracompute",
-      "reviewed_count": 1,
-      "verdicts": {
-        "needs_followup": 1
-      }
-    },
-    {
       "candidate_count": 1,
       "file": "jiekou.json",
       "name": "Jiekou.AI",
@@ -379,13 +327,23 @@
       }
     },
     {
-      "candidate_count": 25,
+      "candidate_count": 7,
+      "file": "kenari.json",
+      "name": "kenari",
+      "provider": "kenari",
+      "reviewed_count": 7,
+      "verdicts": {
+        "free": 7
+      }
+    },
+    {
+      "candidate_count": 23,
       "file": "kilo-code.json",
       "name": "Kilo Gateway",
       "provider": "kilo-code",
-      "reviewed_count": 25,
+      "reviewed_count": 23,
       "verdicts": {
-        "free": 25
+        "free": 23
       }
     },
     {
@@ -396,6 +354,16 @@
       "reviewed_count": 2,
       "verdicts": {
         "rejected": 2
+      }
+    },
+    {
+      "candidate_count": 3,
+      "file": "kiosapi.json",
+      "name": "kiosapi",
+      "provider": "kiosapi",
+      "reviewed_count": 3,
+      "verdicts": {
+        "free": 3
       }
     },
     {
@@ -569,13 +537,13 @@
       }
     },
     {
-      "candidate_count": 58,
+      "candidate_count": 56,
       "file": "nvidia-nim.json",
       "name": "Nvidia",
       "provider": "nvidia-nim",
-      "reviewed_count": 58,
+      "reviewed_count": 56,
       "verdicts": {
-        "free": 16,
+        "free": 14,
         "rejected": 42
       }
     },
@@ -590,23 +558,13 @@
       }
     },
     {
-      "candidate_count": 24,
-      "file": "opencode-zen.json",
-      "name": "OpenCode Zen",
-      "provider": "opencode-zen",
-      "reviewed_count": 24,
-      "verdicts": {
-        "free": 24
-      }
-    },
-    {
-      "candidate_count": 48,
+      "candidate_count": 46,
       "file": "openrouter.json",
       "name": "OpenRouter",
       "provider": "openrouter",
-      "reviewed_count": 48,
+      "reviewed_count": 46,
       "verdicts": {
-        "free": 13,
+        "free": 11,
         "rejected": 35
       }
     },
@@ -661,13 +619,13 @@
       }
     },
     {
-      "candidate_count": 7,
+      "candidate_count": 5,
       "file": "requesty.json",
       "name": "Requesty",
       "provider": "requesty",
-      "reviewed_count": 7,
+      "reviewed_count": 5,
       "verdicts": {
-        "free": 7
+        "free": 5
       }
     },
     {
@@ -682,13 +640,13 @@
       }
     },
     {
-      "candidate_count": 7,
+      "candidate_count": 6,
       "file": "routeway.json",
       "name": "routeway",
       "provider": "routeway",
-      "reviewed_count": 7,
+      "reviewed_count": 6,
       "verdicts": {
-        "free": 7
+        "free": 6
       }
     },
     {
@@ -752,16 +710,6 @@
       }
     },
     {
-      "candidate_count": 2,
-      "file": "speechify.json",
-      "name": "speechify",
-      "provider": "speechify",
-      "reviewed_count": 2,
-      "verdicts": {
-        "rejected": 2
-      }
-    },
-    {
       "candidate_count": 7,
       "file": "tencent-coding-plan.json",
       "name": "Tencent Coding Plan (China)",
@@ -802,6 +750,16 @@
       }
     },
     {
+      "candidate_count": 2,
+      "file": "vultr.json",
+      "name": "Vultr",
+      "provider": "vultr",
+      "reviewed_count": 2,
+      "verdicts": {
+        "rejected": 2
+      }
+    },
+    {
       "candidate_count": 11,
       "file": "waterfall.json",
       "name": "waterfall",
@@ -812,13 +770,13 @@
       }
     },
     {
-      "candidate_count": 9,
+      "candidate_count": 1,
       "file": "xkiro.json",
       "name": "xkiro",
       "provider": "xkiro",
-      "reviewed_count": 9,
+      "reviewed_count": 1,
       "verdicts": {
-        "needs_followup": 9
+        "needs_followup": 1
       }
     },
     {

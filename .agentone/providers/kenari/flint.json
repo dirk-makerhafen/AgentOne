@@ -19,6 +19,7 @@
   "catalog_updated_at": "2026-11-27T20:38:30Z",
   "context_window": 262144,
   "generated_from": "free-candidates",
+  "leaderboard_rank_estimated": "~420",
   "model": "flint",
   "name": "Flint v1.0 (Kenari Free)",
   "provider": "kenari",

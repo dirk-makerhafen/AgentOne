@@ -1,0 +1,81 @@
+{
+  "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "kiosapi-docs"
+    ],
+    "status": "verified",
+    "value": "https://api.kiosapi.com/v1",
+    "verified": "2026-11-27"
+  },
+  "candidate_count": 3,
+  "candidates": [
+    {
+      "conditions": "Free model with Telegram verification; account required",
+      "limits": {
+        "rpd": 50
+      },
+      "model": "gemma-4-26b",
+      "model_name": "Gemma 4 26B A4B (KiosAPI)",
+      "provider_model_id": "google/gemma-4-26b",
+      "source_ids": [
+        "kiosapi-docs"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
+    },
+    {
+      "conditions": "Free model with Telegram verification; account required",
+      "limits": {
+        "rpd": 50
+      },
+      "model": "glm-4-7-flash",
+      "model_name": "GLM 4.7 Flash (KiosAPI)",
+      "provider_model_id": "zai/glm-4.7-flash",
+      "source_ids": [
+        "kiosapi-docs"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
+    },
+    {
+      "conditions": "Free model with Telegram verification; account required",
+      "limits": {
+        "rpd": 50
+      },
+      "model": "sea-lion-27b",
+      "model_name": "Gemma SEA-LION v4 27B (KiosAPI)",
+      "provider_model_id": "aisingapore/sea-lion-27b",
+      "source_ids": [
+        "kiosapi-docs"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
+    }
+  ],
+  "generated_from": "free-reviews",
+  "name": "kiosapi",
+  "provider": "kiosapi",
+  "review_sources": [
+    {
+      "accessed": "2026-11-27",
+      "id": "kiosapi-docs",
+      "title": "KiosAPI Free Models and Telegram Verification",
+      "url": "https://docs.kiosapi.com/getting-started/free-models"
+    }
+  ],
+  "reviewed_at": "2026-11-27",
+  "reviewed_count": 3,
+  "schema_version": 1,
+  "sources": [
+    "awesome-free-llm-apis",
+    "freellmapi-catalog",
+    "opencode-live-models",
+    "opencode-models-api",
+    "provider-docs",
+    "provider-models-api"
+  ],
+  "verdicts": {
+    "free": 3
+  }
+}

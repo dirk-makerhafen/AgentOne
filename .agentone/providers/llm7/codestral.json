@@ -1,7 +1,6 @@
 {
   "_generated_by": "registry.catalog",
   "aliases": [
-    "Codestral (LLM7)",
     "codestral-latest"
   ],
   "candidate_evidence": {
@@ -75,35 +74,25 @@
       "codestral-latest"
     ]
   },
-  "catalog_enabled": true,
-  "catalog_intelligence_rank": 99,
-  "catalog_quirks": [
-    {
-      "body": "Routes anonymously — the catalog ships a keyless sentinel row and calls work with no account or key.",
-      "severity": "info",
-      "slug": "keyless-anonymous",
-      "title": "No API key required"
-    }
-  ],
-  "catalog_size_label": "Small",
-  "catalog_speed_rank": 8,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
+  "catalog_updated_at": "2026-11-27T23:44:42Z",
+  "context_label": "32K",
   "context_window": 32000,
   "leaderboard_rank_estimated": "~330",
+  "max_output_label": "—",
+  "modality_label": "Text",
   "model": "codestral",
-  "name": "Codestral (LLM7)",
+  "name": "codestral-latest",
   "provider": "llm7",
   "provider_model_id": "codestral-latest",
   "provider_model_ids": [
     "codestral-latest"
   ],
-  "quota_label": "Free tier: 100,000 tokens/24h shared",
+  "rate_limit_label": "Not published",
   "sources": [
     {
-      "provider": "llm7",
+      "provider": "LLM7.io",
       "raw_id": "codestral-latest",
-      "source": "freellmapi-catalog"
+      "source": "awesome-free-llm-apis"
     }
-  ],
-  "tool_call": true
+  ]
 }

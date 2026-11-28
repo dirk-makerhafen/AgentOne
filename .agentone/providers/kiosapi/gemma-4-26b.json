@@ -18,6 +18,7 @@
   "catalog_speed_rank": 10,
   "catalog_updated_at": "2026-11-27T20:38:30Z",
   "generated_from": "free-candidates",
+  "leaderboard_rank": 198,
   "model": "gemma-4-26b",
   "name": "Gemma 4 26B A4B (KiosAPI)",
   "provider": "kiosapi",

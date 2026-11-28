@@ -9,7 +9,7 @@
     "value": "https://openrouter.ai/api/v1",
     "verified": "2026-11-24"
   },
-  "candidate_count": 48,
+  "candidate_count": 46,
   "candidates": [
     {
       "model": "deepseek",
@@ -39,19 +39,6 @@
         "models-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
-    },
-    {
-      "conditions": "Free tier; OpenRouter account + API key; no card required; subject to account-wide free-model caps (20 RPM, 50 RPD; 1000 RPD after a lifetime purchase of at least 10 credits)",
-      "model": "dots-3-note",
-      "model_name": "dots-3-note",
-      "provider_model_id": "dots-studio/dots-3-note-preview:free",
-      "source_ids": [
-        "models-api",
-        "limits",
-        "free-variant"
-      ],
-      "verdict": "free",
       "verified": "2026-11-24"
     },
     {
@@ -275,19 +262,6 @@
       "model": "lfm-3-1-7b",
       "model_name": "lfm-3-1-7b",
       "provider_model_id": "liquid/lfm-3-1.7b:free",
-      "source_ids": [
-        "models-api",
-        "limits",
-        "free-variant"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-24"
-    },
-    {
-      "conditions": "Free tier; OpenRouter account + API key; no card required; subject to account-wide free-model caps (20 RPM, 50 RPD; 1000 RPD after a lifetime purchase of at least 10 credits)",
-      "model": "ling-3-2-flash",
-      "model_name": "ling-3-2-flash",
-      "provider_model_id": "inclusionai/ling-3.2-flash:free",
       "source_ids": [
         "models-api",
         "limits",
@@ -592,7 +566,7 @@
     }
   ],
   "reviewed_at": "2026-11-24",
-  "reviewed_count": 48,
+  "reviewed_count": 46,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -603,7 +577,7 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 13,
+    "free": 11,
     "rejected": 35
   }
 }

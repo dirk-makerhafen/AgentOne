@@ -7,120 +7,8 @@
     "status": "unverifiable",
     "value": "https://api.xkiro.com/v1"
   },
-  "candidate_count": 9,
+  "candidate_count": 1,
   "candidates": [
-    {
-      "limits": {
-        "tpd": 500000
-      },
-      "model": "codestral",
-      "model_name": "Codestral (xKiro)",
-      "notes": "Cannot determine free tier status",
-      "provider_model_id": "mistralai/codestral-2508",
-      "source_ids": [
-        "freellmapi-catalog"
-      ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
-    },
-    {
-      "limits": {
-        "tpd": 500000
-      },
-      "model": "devstral-medium",
-      "model_name": "Devstral 2 (xKiro)",
-      "notes": "Cannot determine free tier status",
-      "provider_model_id": "mistralai/devstral-medium",
-      "source_ids": [
-        "freellmapi-catalog"
-      ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
-    },
-    {
-      "limits": {
-        "tpd": 500000
-      },
-      "model": "ministral-14b",
-      "model_name": "Ministral 3 14B (xKiro)",
-      "notes": "Cannot determine free tier status",
-      "provider_model_id": "mistralai/ministral-14b",
-      "source_ids": [
-        "freellmapi-catalog"
-      ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
-    },
-    {
-      "limits": {
-        "tpd": 500000
-      },
-      "model": "ministral-3b",
-      "model_name": "Ministral 3 3B (xKiro)",
-      "notes": "Cannot determine free tier status",
-      "provider_model_id": "mistralai/ministral-3b",
-      "source_ids": [
-        "freellmapi-catalog"
-      ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
-    },
-    {
-      "limits": {
-        "tpd": 500000
-      },
-      "model": "ministral-8b",
-      "model_name": "Ministral 3 8B (xKiro)",
-      "notes": "Cannot determine free tier status",
-      "provider_model_id": "mistralai/ministral-8b",
-      "source_ids": [
-        "freellmapi-catalog"
-      ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
-    },
-    {
-      "limits": {
-        "tpd": 500000
-      },
-      "model": "mistral-large",
-      "model_name": "Mistral Large 3 (xKiro)",
-      "notes": "Cannot determine free tier status",
-      "provider_model_id": "mistralai/mistral-large-2512",
-      "source_ids": [
-        "freellmapi-catalog"
-      ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
-    },
-    {
-      "limits": {
-        "tpd": 500000
-      },
-      "model": "mistral-medium-3-5",
-      "model_name": "Mistral Medium 3.5 (xKiro)",
-      "notes": "Cannot determine free tier status",
-      "provider_model_id": "mistralai/mistral-medium-3.5",
-      "source_ids": [
-        "freellmapi-catalog"
-      ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
-    },
-    {
-      "limits": {
-        "tpd": 500000
-      },
-      "model": "mistral-small",
-      "model_name": "Mistral Small 4 (xKiro)",
-      "notes": "Cannot determine free tier status",
-      "provider_model_id": "mistralai/mistral-small-2603",
-      "source_ids": [
-        "freellmapi-catalog"
-      ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
-    },
     {
       "limits": {
         "tpd": 500000
@@ -148,7 +36,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 9,
+  "reviewed_count": 1,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -159,6 +47,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "needs_followup": 9
+    "needs_followup": 1
   }
 }

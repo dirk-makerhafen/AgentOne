@@ -1,0 +1,67 @@
+{
+  "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "vultr-docs"
+    ],
+    "status": "verified",
+    "value": "https://api.vultrinference.com/v1",
+    "verified": "2026-11-27"
+  },
+  "candidate_count": 2,
+  "candidates": [
+    {
+      "model": "deepseek-v4-1-flash",
+      "model_name": "deepseek-v4-1-flash",
+      "provider_model_id": "deepseek-v4.1-flash-1017:free",
+      "source_ids": [
+        "vultr-docs",
+        "vultr-overview"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
+    },
+    {
+      "model": "qwen3-8-flash-next",
+      "model_name": "qwen3-8-flash-next",
+      "provider_model_id": "qwen3.8-flash-next:free",
+      "source_ids": [
+        "vultr-docs",
+        "vultr-overview"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-27"
+    }
+  ],
+  "generated_from": "free-reviews",
+  "name": "Vultr",
+  "provider": "vultr",
+  "review_sources": [
+    {
+      "accessed": "2026-11-27",
+      "id": "vultr-docs",
+      "title": "Vultr Serverless Inference Models and Pricing",
+      "url": "https://api.vultrinference.com/docs/models"
+    },
+    {
+      "accessed": "2026-11-27",
+      "id": "vultr-overview",
+      "title": "Vultr Serverless Inference Overview",
+      "url": "https://docs.vultr.com/product-overviews/serverless-inference"
+    }
+  ],
+  "reviewed_at": "2026-11-27",
+  "reviewed_count": 2,
+  "schema_version": 1,
+  "sources": [
+    "awesome-free-llm-apis",
+    "freellmapi-catalog",
+    "opencode-live-models",
+    "opencode-models-api",
+    "provider-docs",
+    "provider-models-api"
+  ],
+  "verdicts": {
+    "rejected": 2
+  }
+}

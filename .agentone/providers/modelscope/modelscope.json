@@ -14,8 +14,8 @@
       "title": "Requires Alibaba Cloud (China) account binding"
     }
   ],
-  "catalog_updated_at": "2026-11-27T20:37:28Z",
-  "catalog_version": "2026.11.27",
+  "catalog_updated_at": "2026-11-27T23:44:42Z",
+  "catalog_version": "2026.11.27.f1ccff",
   "category": "inference_provider",
   "country": "CN",
   "description": "Free API-Inference for registered users. Requires Alibaba Cloud account binding + real-name verification.",

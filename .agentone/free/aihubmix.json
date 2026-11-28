@@ -9,7 +9,7 @@
     "value": "https://aihubmix.com/v1",
     "verified": "2026-11-24"
   },
-  "candidate_count": 43,
+  "candidate_count": 42,
   "candidates": [
     {
       "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
@@ -423,22 +423,6 @@
       "verified": "2026-11-24"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
-      "limits": {
-        "rpd": 100,
-        "rpm": 10
-      },
-      "model": "ling-3-2-flash",
-      "model_name": "ling-3-2-flash",
-      "provider_model_id": "ling-3.2-flash-free",
-      "source_ids": [
-        "free-models"
-      ],
-      "verdict": "payment_gated",
-      "verified": "2026-11-24"
-    },
-    {
       "model": "llama-3-1-405b",
       "model_name": "llama-3-1-405b",
       "provider_model_id": "meta-llama/llama-3.1-405b-instruct:free",
@@ -700,7 +684,7 @@
     }
   ],
   "reviewed_at": "2026-11-24",
-  "reviewed_count": 43,
+  "reviewed_count": 42,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -711,7 +695,7 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "payment_gated": 36,
+    "payment_gated": 35,
     "rejected": 7
   }
 }

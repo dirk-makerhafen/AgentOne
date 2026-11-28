@@ -19,6 +19,7 @@
   "catalog_updated_at": "2026-11-27T20:38:30Z",
   "context_window": 256000,
   "generated_from": "free-candidates",
+  "leaderboard_rank_estimated": "~370",
   "model": "nemotron-3-nano-omni-30b-a3b",
   "name": "Nemotron 3 Nano Omni 30B A3B Reasoning (Kenari Free)",
   "provider": "kenari",

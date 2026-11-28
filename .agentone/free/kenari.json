@@ -1,0 +1,144 @@
+{
+  "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "kenari-docs"
+    ],
+    "status": "verified",
+    "value": "https://api.kenari.id/v1",
+    "verified": "2026-11-27"
+  },
+  "candidate_count": 7,
+  "candidates": [
+    {
+      "conditions": "Free tier with 50 requests/day and 5 RPM; account required, no card",
+      "limits": {
+        "rpm": 5
+      },
+      "model": "flint",
+      "model_name": "Flint v1.0 (Kenari Free)",
+      "provider_model_id": "flint-v1-0:free",
+      "source_ids": [
+        "kenari-pricing"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
+    },
+    {
+      "conditions": "Free tier with 50 requests/day and 5 RPM; account required, no card",
+      "model": "glm-4-7-flash",
+      "model_name": "GLM 4.7 Flash (Kenari Free)",
+      "provider_model_id": "glm-4-7-flash:free",
+      "source_ids": [
+        "kenari-pricing"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
+    },
+    {
+      "conditions": "Free tier with 50 requests/day and 5 RPM; account required, no card",
+      "limits": {
+        "rpm": 5
+      },
+      "model": "laguna-xs-2-1",
+      "model_name": "Laguna XS 2.1 (Kenari Free)",
+      "provider_model_id": "laguna-xs-2-1:free",
+      "source_ids": [
+        "kenari-pricing"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
+    },
+    {
+      "conditions": "Free tier with 50 requests/day and 5 RPM; account required, no card",
+      "limits": {
+        "rpm": 5
+      },
+      "model": "nemotron-3-5-super-vl",
+      "model_name": "Nemotron 3.5 Super VL (Kenari Free)",
+      "provider_model_id": "nemotron-3-5-super-vl:free",
+      "source_ids": [
+        "kenari-pricing"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
+    },
+    {
+      "conditions": "Free tier with 50 requests/day and 5 RPM; account required, no card",
+      "limits": {
+        "rpm": 5
+      },
+      "model": "nemotron-3-nano-omni-30b-a3b",
+      "model_name": "Nemotron 3 Nano Omni 30B A3B Reasoning (Kenari Free)",
+      "provider_model_id": "nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "source_ids": [
+        "kenari-pricing"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
+    },
+    {
+      "conditions": "Free tier with 50 requests/day and 5 RPM; account required, no card",
+      "limits": {
+        "rpm": 5
+      },
+      "model": "nemotron-3-ultra-550b-a55b",
+      "model_name": "Nemotron 3 Ultra 550B A55B (Kenari Free)",
+      "provider_model_id": "nemotron-3-ultra-550b-a55b:free",
+      "source_ids": [
+        "kenari-pricing"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
+    },
+    {
+      "conditions": "Free tier with 50 requests/day and 5 RPM; account required, no card",
+      "limits": {
+        "rpm": 5
+      },
+      "model": "solar-mini4",
+      "model_name": "Solar Mini4 (Kenari Free)",
+      "provider_model_id": "solar-mini4:free",
+      "source_ids": [
+        "kenari-pricing"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-27"
+    }
+  ],
+  "generated_from": "free-reviews",
+  "limits": {
+    "rpd": 50,
+    "rpm": 5
+  },
+  "name": "kenari",
+  "provider": "kenari",
+  "review_sources": [
+    {
+      "accessed": "2026-11-27",
+      "id": "kenari-docs",
+      "title": "Kenari Models and Pricing",
+      "url": "https://kenari.id/en/docs/models"
+    },
+    {
+      "accessed": "2026-11-27",
+      "id": "kenari-pricing",
+      "title": "Kenari Public Pricing API",
+      "url": "https://kenari.id/api/public/pricing"
+    }
+  ],
+  "reviewed_at": "2026-11-27",
+  "reviewed_count": 7,
+  "schema_version": 1,
+  "sources": [
+    "awesome-free-llm-apis",
+    "freellmapi-catalog",
+    "opencode-live-models",
+    "opencode-models-api",
+    "provider-docs",
+    "provider-models-api"
+  ],
+  "verdicts": {
+    "free": 7
+  }
+}

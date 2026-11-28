@@ -1,8 +1,7 @@
 {
   "_generated_by": "registry.catalog",
   "aliases": [
-    "gpt-oss:20b",
-    "gpt-oss:20b (LLM7)"
+    "gpt-oss:20b"
   ],
   "candidate_evidence": {
     "api_bases": [
@@ -76,36 +75,25 @@
       "gpt-oss:20b"
     ]
   },
-  "catalog_enabled": true,
-  "catalog_intelligence_rank": 50,
-  "catalog_quirks": [
-    {
-      "body": "Routes anonymously — the catalog ships a keyless sentinel row and calls work with no account or key.",
-      "severity": "info",
-      "slug": "keyless-anonymous",
-      "title": "No API key required"
-    }
-  ],
-  "catalog_size_label": "Gateway",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-24T04:00:00Z",
+  "catalog_updated_at": "2026-11-27T23:44:42Z",
+  "context_label": "128K",
   "context_window": 128000,
   "leaderboard_rank_estimated": "~260",
+  "max_output_label": "—",
+  "modality_label": "Text",
   "model": "gpt-oss",
-  "name": "gpt-oss:20b (LLM7)",
-  "premium_since": "2026-10-13T07:55:51.889Z",
+  "name": "gpt-oss:20b",
   "provider": "llm7",
   "provider_model_id": "gpt-oss:20b",
   "provider_model_ids": [
     "gpt-oss:20b"
   ],
-  "quota_label": "Free tier: 100,000 tokens/24h shared",
+  "rate_limit_label": "Not published",
   "sources": [
     {
-      "provider": "llm7",
+      "provider": "LLM7.io",
       "raw_id": "gpt-oss:20b",
-      "source": "freellmapi-catalog"
+      "source": "awesome-free-llm-apis"
     }
-  ],
-  "tool_call": false
+  ]
 }

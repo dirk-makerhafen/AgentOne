@@ -81,6 +81,8 @@
       "type": "file"
     }
   ],
+  "leaderboard_id": "deepseek-v4-1-flash",
+  "leaderboard_rank": 37,
   "model": "deepseek-v4-1-flash",
   "output_modalities": [
     {

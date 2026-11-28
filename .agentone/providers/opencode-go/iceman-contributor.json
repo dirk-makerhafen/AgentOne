@@ -31,7 +31,7 @@
       "supported": true
     }
   },
-  "catalog_updated_at": "2026-11-27T20:38:30Z",
+  "catalog_updated_at": "2026-11-27T23:44:57Z",
   "cost": {
     "text": {
       "input": {
@@ -45,7 +45,7 @@
       }
     }
   },
-  "created": 1795811906,
+  "created": 1795823094,
   "description": "Stealth model, free for a limited time",
   "generated_from": "free-candidates",
   "go": {
@@ -117,7 +117,7 @@
             }
           }
         },
-        "created": 1795811906,
+        "created": 1795823094,
         "description": "Stealth model, free for a limited time",
         "go": {
           "featured": false,
