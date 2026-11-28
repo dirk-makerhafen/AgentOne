@@ -115,7 +115,8 @@ class SessionBootstrapTest(TestCase):
         self.assertEqual(created[0].role, MessageRole.USER)
         self.assertEqual(created[1].role, MessageRole.USER)
         for message in created:
-            self.assertTrue(message.pin_to_context)
+            self.assertEqual(message.message_type, MessageType.BOOTSTRAP)
+            self.assertFalse(message.pin_to_context)
         # Chain order: agent bootstrap, guidance, trigger.
         trigger.refresh_from_db()
         self.assertEqual(trigger.prev_message.pk, created[1].pk)
@@ -204,7 +205,7 @@ class SessionBootstrapTest(TestCase):
         self.assertEqual(created, [])
         self.assertFalse(
             Message.objects.filter(
-                session=self.sv.session, pin_to_context=True
+                session=self.sv.session, message_type=MessageType.BOOTSTRAP
             ).exists()
         )
 

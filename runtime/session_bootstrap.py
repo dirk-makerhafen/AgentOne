@@ -200,7 +200,6 @@ def ensure_session_bootstrap(session: Any, trigger: Any) -> list[Any]:
             session_version=sv,
             role=role,
             message_type=MessageType.BOOTSTRAP,
-            pin_to_context=True,
             prev_message=anchor_prev if not created else created[-1],
         )
         message.add_part(

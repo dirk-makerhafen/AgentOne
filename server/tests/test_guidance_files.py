@@ -24,6 +24,7 @@ from runtime.guidance_files import (
     validate_autoload_block,
 )
 from runtime.workspace_access import _ActionPolicy as ActionPolicy, _WorkspaceAccessPolicy as WorkspaceAccessPolicy
+from server.models.enums.message_enums import MessageType
 from server.tests.helpers import AgentMdTestMixin
 
 CORE_SCRIPTS = os.path.join(
@@ -586,17 +587,17 @@ class GuidanceFileSessionTest(TestCase):
         self.assertIn("## AGENTS.md\nroot rules", text)
         self.assertIn("Workspace guidance files", text)
         self.assertIn("sub/AGENTS.md", text)
-        # One-time bootstrap: guidance now lives in session history (pinned),
-        # not as per-turn QueryMessage injections.
+        # One-time bootstrap: guidance now lives in session history as
+        # BOOTSTRAP messages, not as per-turn QueryMessage injections.
         bootstraps = Message.objects.filter(
-            session=self.sv.session, pin_to_context=True
+            session=self.sv.session, message_type=MessageType.BOOTSTRAP
         )
         self.assertEqual(bootstraps.count(), 1)
         self.assertTrue(
             all(
                 qm.source_message is not None
                 for qm in query.related_query_messages.filter(
-                    source_message__pin_to_context=True
+                    source_message__message_type=MessageType.BOOTSTRAP
                 )
             )
         )
@@ -618,7 +619,7 @@ class GuidanceFileSessionTest(TestCase):
         query2 = build_llm_context(self.runtime, trigger2)
         self.assertEqual(
             Message.objects.filter(
-                session=self.sv.session, pin_to_context=True
+                session=self.sv.session, message_type=MessageType.BOOTSTRAP
             ).count(),
             1,
         )

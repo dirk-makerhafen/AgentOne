@@ -88,6 +88,10 @@ class Message(BaseModel):
     def save(self, *args: Any, **kwargs: Any) -> Any:
         """Ensure ``pin_to_context`` and ``hide_from_context`` are not both
         ``True`` (pin wins)."""
+        if self.message_type == MessageType.BOOTSTRAP:
+            # Bootstrap messages are identified by type; pin_to_context is
+            # legacy/no-op for them and must not be required for rescue.
+            self.pin_to_context = False
         if self.role == MessageRole.INFO or self.message_type == MessageType.INFO:
             # INFO messages are UI-only (e.g. "compaction started"): never
             # sent to the LLM, but still rendered in the chat chain.

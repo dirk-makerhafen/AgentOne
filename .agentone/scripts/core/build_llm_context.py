@@ -119,15 +119,16 @@ def build_llm_context(_session: Session, message: Message, **kwargs: Any) -> Que
         # so skip it and keep walking.  Per-session fork points also handle
         # nested forks: each cross into another session establishes a fresh
         # cutoff from that level's anchor message.
-        # Extended phase: when same-session pin_to_context messages exist, keep
-        # walking past max_history_messages to collect them (the one-time
-        # bootstrap lives at the start of the segment and slides outside the
-        # window in long pre-compaction histories).  Pinned bytes are frozen,
-        # so the prefix stays cache-hot while guidance is never silently
-        # dropped.  Chain order (not pk order) decides positions: bootstraps
-        # are spliced at the front after creation, so their pks are newer
-        # than their position.  Without pins the walk stays window-bounded as
-        # before.  Must never break context assembly.
+        # Extended phase: when BOOTSTRAP messages exist in this session or any
+        # ancestor session reachable through fork anchors, keep walking past
+        # max_history_messages to collect them (the one-time bootstrap lives
+        # at the start of the segment and slides outside the window in long
+        # pre-compaction histories).  Bootstrap bytes are frozen, so the
+        # prefix stays cache-hot while guidance is never silently dropped.
+        # Chain order (not pk order) decides positions: bootstraps are
+        # spliced at the front after creation, so their pks are newer than
+        # their position.  Without bootstraps the walk stays window-bounded
+        # as before.  Must never break context assembly.
         messages: list[Message] = []
         pinned_beyond_window: list[Message] = []
         fork_points: dict[int, int] = {}
@@ -138,10 +139,24 @@ def build_llm_context(_session: Session, message: Message, **kwargs: Any) -> Que
         except Exception:
             _window = 1
         try:
+            ancestor_session_ids: set[int] = {sv.session.pk}
+            _pid = sv.session.parent_session_id
+            _seen_pids: set[int] = set()
+            while _pid and _pid not in _seen_pids:
+                _seen_pids.add(_pid)
+                ancestor_session_ids.add(_pid)
+                _pid = (
+                    type(sv.session)
+                    .objects.filter(pk=_pid)
+                    .values_list("parent_session_id", flat=True)
+                    .first()
+                )
             _has_pins = Message.objects.filter(
-                session_id=sv.session.pk, pin_to_context=True
+                session_id__in=ancestor_session_ids,
+                message_type=MessageType.BOOTSTRAP,
             ).exists()
         except Exception:
+            ancestor_session_ids = {sv.session.pk}
             _has_pins = False
         while current:
             session_id = current.session_id
@@ -169,8 +184,8 @@ def build_llm_context(_session: Session, message: Message, **kwargs: Any) -> Que
                         messages.append(current)
                     elif (
                         _has_pins
-                        and current.pin_to_context
-                        and getattr(current, "session_id", None) == sv.session.pk
+                        and current.message_type == MessageType.BOOTSTRAP
+                        and getattr(current, "session_id", None) in ancestor_session_ids
                     ):
                         pinned_beyond_window.append(current)
                     if is_boundary:
