@@ -924,6 +924,76 @@ class CallScheduler:
             return False
 
     @staticmethod
+    def _is_llm_task(taskcall: AgentTaskCall) -> bool:
+        """Whether *taskcall* is the regular LLM pipeline entry point.
+
+        Only ``call_llm`` is gated here: ``call_llm_direct`` resolves its own
+        ephemeral model from call arguments, so the caller's bound model is not
+        a reliable pre-dispatch prediction.
+        """
+        name = getattr(getattr(taskcall, "task_definition", None), "name", None)
+        if name:
+            return name == "call_llm"
+        if not taskcall.task_instance_id:
+            return False
+        try:
+            return (
+                taskcall.task_instance.task_definition_version.task_definition.name
+                == "call_llm"
+            )
+        except Exception:  # pylint: disable=broad-exception-caught
+            return False
+
+    @staticmethod
+    def _llm_route_has_capacity(taskcall: AgentTaskCall) -> bool:
+        """Whether any candidate on the call's route has a free parallel slot.
+
+        This is the pre-dispatch counterpart to the authoritative check inside
+        ``call_llm``.  It only parks calls whose *entire* candidate chain is
+        known to be parallel-capped; anything ambiguous (no candidates, route
+        resolution errors, mixed failure reasons) is allowed through so the
+        real error or failover still happens.
+        """
+        try:
+            from runtime.rate_limiter import RateLimitChecker
+            from runtime.routing import (
+                PIN_OFFERING,
+                PIN_OFFERING_KEY,
+                build_chain,
+                resolve_intent,
+            )
+            from runtime.session.session import Session as RuntimeSession
+
+            session = RuntimeSession(
+                session_model=taskcall.session,
+                pinned_session_version=taskcall.session_version,
+            )
+            intent = resolve_intent(session)
+
+            # Provider-pinned routes may carry an explicit key.  Checking the
+            # current offering's aggregate capacity would let a busy sibling
+            # key hide the pinned key's own cap, so go straight to the chain.
+            if intent.pin not in (PIN_OFFERING, PIN_OFFERING_KEY):
+                current = session.aimodel
+                if current is not None and RateLimitChecker.has_parallel_capacity(
+                    current
+                ):
+                    return True
+
+            chain = list(build_chain(session, intent))
+            if not chain:
+                return True
+            return any(
+                RateLimitChecker.has_parallel_capacity(
+                    candidate.offering, api_key=candidate.api_key
+                )
+                for candidate in chain
+            )
+        except Exception:  # pylint: disable=broad-exception-caught
+            # Never turn a preflight bug into a stuck queue.
+            return True
+
+    @staticmethod
     def start_new_taskrun(task_call_id: int) -> None:
         """
         Transition the call to ``ACTIVE_QUEUED`` and create a new
@@ -932,6 +1002,12 @@ class CallScheduler:
         Soft-pause gate: when the owning session is paused, new runs are
         never created — the call stays parked in ``WAITING_QUEUE`` until
         resume.  Already-running taskruns are untouched (they finish).
+
+        Parallel-cap gate: a ``call_llm`` call whose whole route is already at
+        a known provider/model ``parallel_calls`` cap stays in
+        ``WAITING_QUEUE`` instead of creating a run that would immediately be
+        marked ``RATE_LIMITED``.  ``_release_queued_calls`` retries it on the
+        next scheduler tick.
         """
         from server.models.tasks.agent_task_run import AgentTaskRun as _ATR
         from server.models.enums.task_enums import TaskRunStatus as _TRS
@@ -941,6 +1017,11 @@ class CallScheduler:
 
         if CallScheduler._session_is_paused(taskcall.session_id):
             return  # Stay in WAITING_QUEUE — resume releases later
+
+        if CallScheduler._is_llm_task(taskcall) and not CallScheduler._llm_route_has_capacity(
+            taskcall
+        ):
+            return  # Stay in WAITING_QUEUE — parallel capacity is exhausted
 
         # Enforce per-TaskInstance parallel run limit.
         limit = taskcall.limit_per_instance_parallel_runs

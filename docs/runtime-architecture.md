@@ -590,6 +590,17 @@ AgentOne uses a **multi-layered rate limiting** approach:
 Normal → RATE_LIMITED → WAITING_RATELIMIT (call) → WAITING_QUEUE → ACTIVE_QUEUED → ...
 ```
 
+**Pre-dispatch parallel gate.** Before creating a run,
+`CallScheduler.start_new_taskrun()` calls
+`RateLimitChecker.has_parallel_capacity()` over the route's candidate chain.
+If every candidate is at a provider/model `parallel_calls` cap, the call stays
+in `WAITING_QUEUE` and `tick_scheduler._release_queued_calls()` retries it on
+the next 10s tick. This avoids creating a run that would immediately become
+`RATE_LIMITED`. The gate is deliberately narrow: mixed reasons (auth, cooldown,
+RPM) still dispatch so `call_llm` can fail over or surface the real error, and
+the in-run `RateLimitChecker.check()` remains the authoritative safety net for
+races and provider-issued 429s.
+
 When `AgentTaskRun.apply()` returns `status=RATE_LIMITED`:
 
 1. The run is marked `RATE_LIMITED` (terminal for this run)

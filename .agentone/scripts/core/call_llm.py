@@ -747,11 +747,14 @@ def call_llm(_session: Session, query: Query) -> Response:
         )
 
     except RateLimitError as exc:
-        info = classify_llm_error(exc)
+        # This is a runtime capacity/parking signal, not a provider exception.
+        # classify_llm_error() only recognises HTTP/litellm 429s, so routing it
+        # through there recorded error_type="unknown" and the UI rendered
+        # "unknown: Rate limited: ...".
         record_query_failure(
             query,
-            info.kind,
-            info.message or str(exc) or "Provider rate limit",
+            "rate_limit",
+            exc.reason or str(exc) or "Provider rate limit",
             status=QueryStatus.RATE_LIMITED,
         )
         raise

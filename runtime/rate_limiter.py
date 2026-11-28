@@ -11,6 +11,17 @@ if TYPE_CHECKING:
     from server.models.providers.ai_model_offering import AiModelOffering as AiModel
 
 
+def _only_parallel_reasons(reason: str) -> bool:
+    """True when every ``;``-joined blocking reason is a parallel-call cap.
+
+    Provider aggregation joins per-key reasons (``parallel_calls:1/1;
+    parallel_calls:2/2``); a key can also be blocked for a cooldown or auth
+    error.  Only the purely parallel case is safe to park before dispatch.
+    """
+    parts = [part for part in (reason or "").split(";") if part]
+    return bool(parts) and all(part.startswith("parallel_calls:") for part in parts)
+
+
 class RateLimitError(Exception):
     """Raised by RateLimitChecker.check() when no capacity is available.
 
@@ -147,6 +158,36 @@ class RateLimitChecker:
                 raise ModelUnavailableError("provider:auth_error")
             raise RateLimitError("no_key_available: all keys are rate-limited or disabled")
         return RateLimitResult(selected_key=key)
+
+    @staticmethod
+    def has_parallel_capacity(
+        aimodel: "AiModel",
+        *,
+        api_key: "ApiKey | None" = None,
+    ) -> bool:
+        """Cheap pre-dispatch check for deterministic parallel-call caps.
+
+        Unlike :meth:`check`, this only answers the question a scheduler can
+        answer *before* creating a run: is a provider/model parallel slot
+        known to be full?  It deliberately ignores cooldowns, health gates,
+        RPM/token windows and key stickiness — those need the route intent and
+        belong to the authoritative in-run :meth:`check`.
+
+        Returns ``False`` only when every blocking reason is a
+        ``parallel_calls`` cap.  Mixed reasons (e.g. one key capped and another
+        auth-failed) return ``True`` so ``call_llm`` can surface the real
+        failure or fail over instead of leaving the call queued forever.
+        """
+        provider = getattr(aimodel, "api_provider", None)
+        if provider is not None and getattr(provider, "limit_parallel_calls", 0) > 0:
+            limited, reason = provider.is_rate_limited(apikey=api_key)
+            if limited and _only_parallel_reasons(reason):
+                return False
+        if getattr(aimodel, "limit_parallel_calls", 0) > 0:
+            limited, reason = aimodel.is_rate_limited()
+            if limited and _only_parallel_reasons(reason):
+                return False
+        return True
 
     @staticmethod
     def _key_wait_seconds(key: "ApiKey") -> float:

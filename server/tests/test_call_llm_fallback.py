@@ -776,6 +776,28 @@ class StreamCloseTest(TestCase):
         inner.close.assert_called_once_with()
         self.assertIsNone(stream.completion_stream)
 
+    def test_runtime_rate_limit_records_rate_limit_kind(self):
+        """The runtime RateLimitError must not be persisted as ``unknown``."""
+        mod = _load_call_llm()
+        session = SimpleNamespace(aimodel=object(), tool_call_syntax=None, allowedTools=[])
+        query = mock.MagicMock()
+        with mock.patch.object(mod, "battery_gate_blocked", return_value=(False, "")), \
+             mock.patch.object(
+                 mod,
+                 "_call_with_fallback",
+                 side_effect=RateLimitError("provider:parallel_calls:9/9"),
+             ), \
+             mock.patch.object(mod, "record_query_failure") as record:
+            with self.assertRaises(RateLimitError):
+                mod.call_llm(session, query)
+
+        record.assert_called_once()
+        args, kwargs = record.call_args
+        self.assertEqual(args[0], query)
+        self.assertEqual(args[1], "rate_limit")
+        self.assertEqual(args[2], "provider:parallel_calls:9/9")
+        self.assertEqual(kwargs["status"], QueryStatus.RATE_LIMITED)
+
     def test_exception_stream_closed(self):
         """A mid-stream hard failure must still close the stream."""
         from litellm.exceptions import APIConnectionError

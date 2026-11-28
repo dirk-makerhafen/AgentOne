@@ -12,14 +12,18 @@ helpers used broken ORM joins.  This file proves:
 """
 from __future__ import annotations
 
+from unittest import mock
+
 from django.test import TestCase
 
 from runtime.session.session import Session
 from runtime.rate_limiter import RateLimitChecker, RateLimitError
+from runtime.tasks.call_scheduler import CallScheduler
 
 from server.models.agents.agent import AgentModel
 from server.models.agents.agent_version import AgentVersionModel
-from server.models.enums.task_enums import TaskRunStatus
+from server.models.enums.provider_enums import HealthStatus
+from server.models.enums.task_enums import TaskCallStatus, TaskCallStatusDetail, TaskRunStatus
 from server.models.providers.api_key import ApiKey
 from server.models.providers.api_provider import ApiProvider
 from server.models.providers.ai_model_offering import AiModelOffering as AiModel
@@ -30,6 +34,7 @@ from server.models.sessions.session_version import SessionVersionModel
 from server.models.settings import SettingsModel
 from server.models.tasks.agent_task_call import AgentTaskCall
 from server.models.tasks.agent_task_run import AgentTaskRun
+from server.models.tasks.task_definition import TaskDefinition
 
 
 # pylint: disable=too-many-instance-attributes, duplicate-code, protected-access
@@ -209,6 +214,105 @@ class ProviderGateTest(TestCase):
         result = RateLimitChecker.check(self.model)
         self.assertIsNotNone(result.selected_key)
         self.assertEqual(result.selected_key.api_provider_id, self.provider.pk)
+
+    def test_has_parallel_capacity_is_per_key_and_aggregates(self):
+        """Pre-dispatch capacity follows the same per-key semantics as check()."""
+        self.provider.limit_parallel_calls = 1
+        self.provider.save()
+        sv = self._pinned_to(self.model)
+        Query.objects.create(
+            session=self.session, session_version=sv, apikey=self.key_a, status="ACTIVE"
+        )
+
+        # Key A is full, key B is free: the route still has capacity.
+        self.assertFalse(
+            RateLimitChecker.has_parallel_capacity(self.model, api_key=self.key_a)
+        )
+        self.assertTrue(
+            RateLimitChecker.has_parallel_capacity(self.model, api_key=self.key_b)
+        )
+        self.assertTrue(RateLimitChecker.has_parallel_capacity(self.model))
+
+        # Both keys full: no dispatch capacity.
+        Query.objects.create(
+            session=self.session, session_version=sv, apikey=self.key_b, status="ACTIVE"
+        )
+        self.assertFalse(RateLimitChecker.has_parallel_capacity(self.model))
+
+        Query.objects.update(status="SUCCESS")
+        self.assertTrue(RateLimitChecker.has_parallel_capacity(self.model))
+
+    def test_has_parallel_capacity_ignores_non_parallel_reasons(self):
+        """A mixed auth/parallel block must reach call_llm, not park forever."""
+        self.provider.limit_parallel_calls = 1
+        self.provider.save()
+        sv = self._pinned_to(self.model)
+        Query.objects.create(
+            session=self.session, session_version=sv, apikey=self.key_a, status="ACTIVE"
+        )
+        self.key_b.status = HealthStatus.AUTH_ERROR
+        self.key_b.save()
+
+        # key A is parallel-capped, key B is auth-blocked: no pure parallel
+        # reason, so the call must reach call_llm instead of parking forever.
+        self.assertTrue(RateLimitChecker.has_parallel_capacity(self.model))
+
+    def _queued_llm_call(self, session_version, name="call_llm"):
+        task_definition = TaskDefinition.objects.create(name=name)
+        return AgentTaskCall.objects.create(
+            session=self.session,
+            session_version=session_version,
+            task_definition=task_definition,
+            requires_approval=False,
+            max_subtask_errors=0,
+            max_subtask_error_rate=0,
+            limit_subtask_parallel_runs=0,
+            limit_per_instance_parallel_runs=0,
+            max_retries=0,
+            retry_delay=0,
+            retry_requires_approval=False,
+            status=TaskCallStatus.WAITING,
+            status_detail=TaskCallStatusDetail.WAITING_QUEUE,
+        )
+
+    def test_start_new_taskrun_parks_call_while_parallel_cap_is_full(self):
+        """A known-full provider cap keeps the call queued instead of dispatching."""
+        self.provider.limit_parallel_calls = 1
+        self.provider.save()
+        sv = self._pinned_to(self.model)
+        Query.objects.create(
+            session=self.session, session_version=sv, apikey=self.key_a, status="ACTIVE"
+        )
+        Query.objects.create(
+            session=self.session, session_version=sv, apikey=self.key_b, status="ACTIVE"
+        )
+        call = self._queued_llm_call(sv)
+
+        with mock.patch.object(CallScheduler, "_pick_up_and_create_run") as pickup:
+            CallScheduler.start_new_taskrun(call.pk)
+
+        pickup.assert_not_called()
+        call.refresh_from_db()
+        self.assertEqual(call.status_detail, TaskCallStatusDetail.WAITING_QUEUE)
+
+        # Capacity returns: the next scheduler attempt dispatches normally.
+        Query.objects.update(status="SUCCESS")
+        with mock.patch.object(
+            CallScheduler, "_pick_up_and_create_run", return_value=None
+        ) as pickup:
+            CallScheduler.start_new_taskrun(call.pk)
+        pickup.assert_called_once_with(call.pk)
+
+    def test_start_new_taskrun_does_not_gate_non_llm_tasks(self):
+        """Pure-Python tasks never pay for the LLM preflight check."""
+        call = self._queued_llm_call(self._pinned_to(self.model), name="python")
+
+        with mock.patch.object(
+            CallScheduler, "_pick_up_and_create_run", return_value=None
+        ) as pickup:
+            CallScheduler.start_new_taskrun(call.pk)
+
+        pickup.assert_called_once_with(call.pk)
 
     # ------------------------------------------------------------------ rpm
 

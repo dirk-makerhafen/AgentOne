@@ -115,7 +115,9 @@ Three tiers checked in order (fail-fast):
 2. **Model level** — `limit_request_per_day/min`, `limit_tokens_per_day/min`, `limit_parallel_calls` on `AiModel`
 3. **API key level** — `limit_request_per_day/min`, `limit_tokens_per_day/min` on `ApiKey`
 
-`RateLimitChecker` in `runtime/rate_limiter.py` uses Redis counters with TTLs for rolling windows and a semaphore pattern for parallel call limits.
+`RateLimitChecker` in `runtime/rate_limiter.py` counts live `Query`/`AgentTaskRun` rows for parallel slots and uses rolling-window queries for request/token caps. Provider parallel caps are per API key; a keyless provider is counted provider-wide.
+
+Known-before-dispatch parallel caps are checked once more by `CallScheduler.start_new_taskrun()` (`RateLimitChecker.has_parallel_capacity`) over the route's candidate chain. If every candidate is parallel-capped, the call stays in `WAITING_QUEUE` and the 10s scheduler tick retries it. `WAITING_RATELIMIT` remains for capacity exhaustion discovered *inside* a run (provider 429, cooldown, battery gate).
 
 ## Data flows (streams / ordered sets)
 

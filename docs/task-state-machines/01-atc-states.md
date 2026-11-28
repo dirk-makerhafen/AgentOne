@@ -15,7 +15,7 @@ NEW → WAITING → ACTIVE → HALTED → ENDED
 | `NEW` | NEW | Freshly created, not yet processed |
 | `WAITING_DEPENDENCY` | WAITING | Waiting for argument-reference ATCs to finish |
 | `WAITING_RETRY` | WAITING | Delayed before retry (`dont_start_before` in the future) |
-| `WAITING_QUEUE` | WAITING | Queued for execution, awaiting scheduler |
+| `WAITING_QUEUE` | WAITING | Queued for execution, awaiting scheduler (also used when a known `parallel_calls` cap is full) |
 | `WAITING_SUBTASKS_OR_HOOKS` | WAITING | Run succeeded but after-run hooks still executing; also used for CHAIN waiting for sub-calls |
 | `WAITING_RATELIMIT` | WAITING | Run hit LLM rate limit; waiting for capacity |
 | `ACTIVE_QUEUED` | ACTIVE | Scheduler picked it up, about to create a TaskRun |
