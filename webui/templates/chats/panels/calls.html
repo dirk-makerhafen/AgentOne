@@ -15,6 +15,13 @@ the child chat instead of another indentation level. {% endcomment %}
         <button class="webui-action-btn" type="button" title="Refresh"
                 hx-get="{% url 'webui:chat_panel_tab' session.pk 'calls' %}{% if show_framework %}?show_framework=1{% endif %}"
                 hx-target="#chat-panel-body" hx-swap="innerHTML">Refresh</button>
+        <button class="webui-action-btn" type="button"
+                aria-pressed="{% if show_framework %}true{% else %}false{% endif %}"
+                title="{% if show_framework %}Hide framework steps{% else %}Show internal framework calls too{% endif %}"
+                hx-get="{% url 'webui:chat_panel_body' session.pk 'calls' %}{% if not show_framework %}?show_framework=1{% endif %}"
+                hx-target="#chat-panel-body" hx-swap="outerHTML">
+            {% if show_framework %}Hide framework{% else %}Show framework{% endif %}{% if hidden_framework and not show_framework %} ({{ hidden_framework }}){% endif %}
+        </button>
     </div>
 
     {% if running_rows %}
@@ -41,21 +48,5 @@ the child chat instead of another indentation level. {% endcomment %}
 
     {% if truncated %}
     <div class="webui-flow-truncated">List capped for display — open a call to inspect its own sub-tasks.</div>
-    {% endif %}
-
-    {% if hidden_framework %}
-    <a class="webui-calls-more"
-       href="{% url 'webui:chat' session.pk %}?panel=calls&amp;show_framework=1"
-       hx-get="{% url 'webui:chat_panel_body' session.pk 'calls' %}?show_framework=1"
-       hx-target="#chat-panel-body" hx-swap="outerHTML">
-        Show {{ hidden_framework }} framework step{{ hidden_framework|pluralize }}
-    </a>
-    {% elif show_framework %}
-    <a class="webui-calls-more"
-       href="{% url 'webui:chat' session.pk %}?panel=calls"
-       hx-get="{% url 'webui:chat_panel_body' session.pk 'calls' %}"
-       hx-target="#chat-panel-body" hx-swap="outerHTML">
-        Hide framework steps
-    </a>
     {% endif %}
 </div>

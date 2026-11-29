@@ -1072,8 +1072,32 @@ def subcall_counts(call: Any) -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 
 
-def _visible_calls(session: Any, limit: int) -> list[Any]:
-    """User-facing calls linked to chat messages, newest window first."""
+def _visible_calls(
+    session: Any,
+    limit: int,
+    *,
+    include_framework: bool = False,
+) -> list[Any]:
+    """Calls to use as roots for the right-bar panel, newest window first.
+
+    The default view roots the graph at user-facing calls linked to chat
+    messages.  With ``include_framework`` the roots are the session's own
+    calls, with live (non-ended) rows taking priority: a parked framework
+    chain must still be reachable when dozens of newer finished calls exist.
+    """
+    if include_framework:
+        rows = AgentTaskCall.objects.filter(session=session).select_related(
+            "task_definition",
+            "task_definition_version__task_definition",
+            "session__latest_session_version__agent",
+        )
+        live = list(rows.exclude(status=TaskCallStatus.ENDED).order_by("-pk")[:limit])
+        remaining = max(0, limit - len(live))
+        ended = list(
+            rows.filter(status=TaskCallStatus.ENDED).order_by("-pk")[:remaining]
+        )
+        return sorted([*live, *ended], key=lambda call: call.pk)
+
     parts = (
         MessagePart.objects.filter(
             message__session=session,
@@ -1245,7 +1269,7 @@ def build_calls_panel(
     cross-session children become a single subsession row with a link to the
     child chat.
     """
-    visible = _visible_calls(session, limit)
+    visible = _visible_calls(session, limit, include_framework=show_framework)
     if not visible:
         # A framework-only/cron session still deserves an activity view.
         visible = list(

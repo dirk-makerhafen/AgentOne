@@ -1937,7 +1937,7 @@ class Session:
         self.model.atomic_update(**fields)
 
     def _has_active_call(self) -> bool:
-        """Return True if there is any non-ended call for this session.
+        """Return True if the session has blocking, non-ended work.
 
         Queue/merge admission ("one live turn per session") must account for
         tool and subagent work too, not just ingest/turn calls: a previous
