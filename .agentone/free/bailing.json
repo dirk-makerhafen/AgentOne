@@ -1,0 +1,92 @@
+{
+  "_generated_by": "registry.catalog",
+  "api_base": {
+    "notes": "Provider file lists https://api.tbox.cn/api/llm/v1/chat/completions but official docs use https://api.ant-ling.com/v1/ as the OpenAI-compatible endpoint",
+    "source_ids": [
+      "ant-ling-prerequisites"
+    ],
+    "status": "verified",
+    "value": "https://api.ant-ling.com/v1/",
+    "verified": "2026-11-29"
+  },
+  "candidate_count": 2,
+  "candidates": [
+    {
+      "conditions": "Paid service only. Requires Alipay account registration, API key creation, and account top-up. All models have explicit pricing (¥2.00/¥6.00 per million tokens for comparable Ling-3.x models). No free tier documented.",
+      "gate": "Account top-up required; no free tier or free tokens available",
+      "model": "ling-1t",
+      "model_name": "Ling-1T",
+      "provider_model_id": "Ling-1T",
+      "source_ids": [
+        "ant-ling-prerequisites",
+        "ant-ling-pricing"
+      ],
+      "verdict": "payment_gated",
+      "verified": "2026-11-29"
+    },
+    {
+      "conditions": "Paid service only. Requires Alipay account registration, API key creation, and account top-up. No free tier documented.",
+      "gate": "Account top-up required; no free tier or free tokens available",
+      "model": "ring-1t",
+      "model_name": "Ring-1T",
+      "provider_model_id": "Ring-1T",
+      "source_ids": [
+        "ant-ling-prerequisites",
+        "ant-ling-pricing"
+      ],
+      "verdict": "payment_gated",
+      "verified": "2026-11-29"
+    }
+  ],
+  "generated_from": "free-reviews",
+  "limits": {
+    "rps": 2
+  },
+  "name": "bailing",
+  "provider": "bailing",
+  "review_sources": [
+    {
+      "accessed": "2026-11-29",
+      "id": "ant-ling-docs",
+      "title": "Ant Ling — Official Documentation",
+      "url": "https://developer.ant-ling.com/zh-CN/docs"
+    },
+    {
+      "accessed": "2026-11-29",
+      "id": "ant-ling-prerequisites",
+      "title": "Ant Ling — Prerequisites (准备工作)",
+      "url": "https://developer.ant-ling.com/zh-CN/docs/getting-started/prerequisites/"
+    },
+    {
+      "accessed": "2026-11-29",
+      "id": "ant-ling-pricing",
+      "title": "Ant Ling — Pricing (定价)",
+      "url": "https://developer.ant-ling.com/zh-CN/docs/models/price/"
+    },
+    {
+      "accessed": "2026-11-29",
+      "id": "ant-ling-rate-limits",
+      "title": "Ant Ling — Rate Limits (调用限制)",
+      "url": "https://developer.ant-ling.com/zh-CN/docs/api-reference/api-guide/queries-per-second/"
+    },
+    {
+      "accessed": "2026-11-29",
+      "id": "models-dev-bailing",
+      "title": "Bailing models, pricing, and API docs | Models.dev",
+      "url": "https://models.dev/providers/bailing/"
+    },
+    {
+      "accessed": "2026-11-29",
+      "id": "opencode-issue-4676",
+      "title": "FEATURE: 1 billion free tokens from bailing llm — GitHub Issue",
+      "url": "https://github.com/anomalyco/opencode/issues/4676"
+    }
+  ],
+  "reviewed_at": "2026-11-29",
+  "reviewed_count": 2,
+  "schema_version": 1,
+  "sources": [],
+  "verdicts": {
+    "payment_gated": 2
+  }
+}

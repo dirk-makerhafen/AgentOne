@@ -7,6 +7,7 @@
   "api_base": "https://api.anthropic.com/v1",
   "api_base_source": "sdk-default",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "description": "Anthropic builds safe and reliable AI systems. Their Claude models (Opus, Sonnet, Haiku, Fable, Mythos) are available via the Claude API. All models are pay-as-you-go with no free tier; new users receive one-time signup credits to test the API.",
   "developer": "Anthropic",
   "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
   "env": [
@@ -15,6 +16,7 @@
   "model_count": 11,
   "name": "Anthropic",
   "npm": "@ai-sdk/anthropic",
+  "setup_instructions": "1. Create an account at https://console.anthropic.com/. 2. Generate an API key from the console settings. 3. Set the ANTHROPIC_API_KEY environment variable. 4. All models are pay-as-you-go; a payment method is required. New accounts receive a one-time credit for testing.",
   "slug": "anthropic",
   "sources": [
     {
@@ -22,5 +24,6 @@
       "raw_id": "anthropic",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://www.anthropic.com"
 }

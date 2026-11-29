@@ -14,6 +14,9 @@
   "name": "302.AI",
   "npm": "@ai-sdk/openai-compatible",
   "slug": "302ai",
+  "description": "302.AI is a Chinese enterprise-grade AI resource platform offering pay-as-you-go API access to 2000+ models from major providers (OpenAI, Anthropic, Google, Meta, etc.). All models are priced per token with no free tier. The API is OpenAI-compatible and requires a registered account with API key authentication. Account balance never expires.",
+  "setup_instructions": "1. Register at https://302.ai or https://studio.302.ai\n2. Navigate to the management console and generate an API key\n3. Set the environment variable: export 302AI_API_KEY=your_key_here\n4. Use the OpenAI-compatible endpoint: https://api.302.ai/v1\n5. Recharge account balance at https://302.ai/charge (balance never expires)",
+  "url": "https://302.ai",
   "sources": [
     {
       "provider": "302ai",

@@ -1,13 +1,13 @@
 {
   "_generated_by": "registry.catalog",
   "counts": {
-    "candidates": 812,
+    "candidates": 814,
     "free": 392,
     "needs_followup": 67,
-    "payment_gated": 69,
-    "providers": 86,
+    "payment_gated": 71,
+    "providers": 87,
     "rejected": 284,
-    "reviewed": 812,
+    "reviewed": 814,
     "unreviewed": 0
   },
   "generated_from": "free-reviews",
@@ -122,6 +122,16 @@
       "reviewed_count": 4,
       "verdicts": {
         "free": 4
+      }
+    },
+    {
+      "candidate_count": 2,
+      "file": "bailing.json",
+      "name": "bailing",
+      "provider": "bailing",
+      "reviewed_count": 2,
+      "verdicts": {
+        "payment_gated": 2
       }
     },
     {

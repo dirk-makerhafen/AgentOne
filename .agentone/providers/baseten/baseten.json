@@ -6,6 +6,7 @@
   ],
   "api_base": "https://inference.baseten.co/v1",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "description": "Baseten is a platform for AI inference, training, and execution. It offers Model APIs that serve frontier models via an OpenAI-compatible endpoint with pay-as-you-go pricing. The free Basic plan has $0 monthly cost with no minimum spend — you only pay per token. Supports reasoning, vision, audio, and decision models.",
   "doc": "https://docs.baseten.co/development/model-apis/overview",
   "env": [
     "BASETEN_API_KEY"
@@ -13,6 +14,7 @@
   "model_count": 9,
   "name": "Baseten",
   "npm": "@ai-sdk/openai-compatible",
+  "setup_instructions": "1. Sign up at https://app.baseten.co/signup\n2. Create an API key at https://app.baseten.co/settings/api_keys\n3. Set the BASETEN_API_KEY environment variable to your key\n4. Use the OpenAI-compatible endpoint at https://inference.baseten.co/v1",
   "slug": "baseten",
   "sources": [
     {
@@ -20,5 +22,6 @@
       "raw_id": "baseten",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://www.baseten.co"
 }
