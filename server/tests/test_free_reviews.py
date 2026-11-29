@@ -325,3 +325,96 @@ def test_merge_free_reviews_command_defaults_to_root_free(tmp_path):
     assert (tmp_path / "free" / "groq.json").exists()
     assert (tmp_path / "free" / "index.json").exists()
     assert "Reviewed free dataset" in stdout.getvalue()
+
+
+def test_merge_free_reviews_prune_stale_removes_stale_entries_and_files(tmp_path):
+    base = _base_document(
+        [
+            _candidate("gpt-oss-120b", "openai/gpt-oss-120b"),
+            _candidate("mismatched", "expected/id"),
+        ]
+    )
+    review = _review(
+        models={
+            "gpt-oss-120b": _free_entry(),
+            "retired-model": _free_entry("retired/id"),
+            "mismatched": _free_entry("wrong/id"),
+        }
+    )
+    _setup(tmp_path, base, review)
+    _write(tmp_path / "reviews" / "other.json", _review(provider="other", models={}))
+    stdout = StringIO()
+
+    call_command(
+        "merge_free_reviews",
+        root=tmp_path,
+        candidates_dir=tmp_path / "candidates",
+        reviews_dir=tmp_path / "reviews",
+        output_dir=tmp_path / "free",
+        prune_stale=True,
+        stdout=stdout,
+    )
+
+    cleaned = json.loads((tmp_path / "reviews" / "groq.json").read_text(encoding="utf-8"))
+    assert set(cleaned["models"]) == {"gpt-oss-120b"}
+    assert cleaned["provider"] == "groq"
+    assert cleaned["api_base"]["value"] == "https://api.groq.com/openai/v1"
+    assert not (tmp_path / "reviews" / "other.json").exists()
+    assert "2 entries removed, 1 files updated, 1 files removed" in stdout.getvalue()
+    assert "unknown-model" not in stdout.getvalue()
+    assert "provider-model-id-mismatch" not in stdout.getvalue()
+
+
+def test_merge_free_reviews_prune_stale_dry_run_leaves_reviews_untouched(tmp_path):
+    base = _base_document([_candidate("gpt-oss-120b", "openai/gpt-oss-120b")])
+    review = _review(
+        models={
+            "gpt-oss-120b": _free_entry(),
+            "retired-model": _free_entry("retired/id"),
+        }
+    )
+    _setup(tmp_path, base, review)
+    before = (tmp_path / "reviews" / "groq.json").read_text(encoding="utf-8")
+    stdout = StringIO()
+
+    call_command(
+        "merge_free_reviews",
+        root=tmp_path,
+        candidates_dir=tmp_path / "candidates",
+        reviews_dir=tmp_path / "reviews",
+        output_dir=tmp_path / "free",
+        prune_stale=True,
+        dry_run=True,
+        stdout=stdout,
+    )
+
+    assert (tmp_path / "reviews" / "groq.json").read_text(encoding="utf-8") == before
+    assert "1 entries removed, 1 files updated, 0 files removed" in stdout.getvalue()
+    assert "dry run: no files changed" in stdout.getvalue()
+
+
+def test_merge_free_reviews_prune_stale_satisfies_strict_mode(tmp_path):
+    base = _base_document([_candidate("gpt-oss-120b", "openai/gpt-oss-120b")])
+    review = _review(
+        models={
+            "gpt-oss-120b": _free_entry(),
+            "retired-model": _free_entry("retired/id"),
+        }
+    )
+    _setup(tmp_path, base, review)
+    output = tmp_path / "free"
+
+    call_command(
+        "merge_free_reviews",
+        root=tmp_path,
+        candidates_dir=tmp_path / "candidates",
+        reviews_dir=tmp_path / "reviews",
+        output_dir=output,
+        prune_stale=True,
+        strict=True,
+        stdout=StringIO(),
+    )
+
+    cleaned = json.loads((tmp_path / "reviews" / "groq.json").read_text(encoding="utf-8"))
+    assert set(cleaned["models"]) == {"gpt-oss-120b"}
+    assert (output / "groq.json").exists()

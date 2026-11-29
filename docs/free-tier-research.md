@@ -124,9 +124,11 @@ venv/bin/python manage.py sync_model_ranks --root .agentone     # adjacent rank 
 `merge_free_reviews` rebuilds `.agentone/free/` from `candidates/` plus
 `reviews/`. Never edit that directory by hand. Errors block the write;
 unreviewed candidates are warnings. Use `--dry-run` to validate without
-writing and `--strict` to make warnings fatal. `--candidates-dir`,
-`--reviews-dir` and `--output-dir` override the defaults (handy for isolated
-test runs).
+writing and `--strict` to make warnings fatal. `--prune-stale` removes review
+entries whose model no longer exists (or whose provider-model-id changed) and
+review files whose provider has no generated candidates; combine it with
+`--dry-run` to preview the cleanup. `--candidates-dir`, `--reviews-dir` and
+`--output-dir` override the defaults (handy for isolated test runs).
 
 `sync_model_ranks` downloads LMArena/ZeroEval data into the same Git-ignored
 cache and maintains the editable [`docs/model-ranks.md`](model-ranks.md) table.

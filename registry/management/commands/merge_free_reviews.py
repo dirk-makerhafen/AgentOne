@@ -12,7 +12,9 @@ from registry.catalog.reviews import (
     FREE_DIR,
     REVIEWS_DIR,
     collect_reviews,
+    prune_stale_reviews,
     sync_merged,
+    without_stale_issues,
 )
 from runtime.paths import agentone_root, free_tier_cache_dir
 
@@ -20,8 +22,8 @@ from runtime.paths import agentone_root, free_tier_cache_dir
 class Command(BaseCommand):
     help = (
         "Validate cached free-tier reviews and write the reviewed dataset to "
-        "<root>/free/. Stale reviews are warned and ignored. Never edits the "
-        "generated inputs or the DB."
+        "<root>/free/. Stale reviews are warned and ignored unless --prune-stale "
+        "is given. Never edits the generated inputs or the DB."
     )
 
     def add_arguments(self, parser: Any) -> None:
@@ -59,6 +61,14 @@ class Command(BaseCommand):
             action="store_true",
             help="treat validation warnings as errors",
         )
+        parser.add_argument(
+            "--prune-stale",
+            action="store_true",
+            help=(
+                "remove stale model entries from review files (and review files "
+                "whose provider has no generated candidates)"
+            ),
+        )
 
     def handle(self, *args: Any, **options: Any) -> None:
         root = Path(options["root"]) if options["root"] else agentone_root()
@@ -70,6 +80,21 @@ class Command(BaseCommand):
         output_dir = Path(options["output_dir"]) if options["output_dir"] else root / FREE_DIR
 
         result = collect_reviews(root, free_dir=candidates_dir, reviews_dir=reviews_dir)
+        prune_summary: dict[str, Any] | None = None
+        if options["prune_stale"]:
+            prune_summary = prune_stale_reviews(
+                reviews_dir,
+                result.issues,
+                dry_run=options["dry_run"],
+            )
+            result = without_stale_issues(result)
+            if not options["dry_run"] and (
+                prune_summary["files_removed"] or prune_summary["files_updated"]
+            ):
+                result = without_stale_issues(
+                    collect_reviews(root, free_dir=candidates_dir, reviews_dir=reviews_dir)
+                )
+
         for issue in result.issues:
             self.stdout.write(issue.format())
 
@@ -84,6 +109,18 @@ class Command(BaseCommand):
             f"unreviewed: {counts.get('unreviewed', 0)}\n"
             f"  errors: {len(result.errors)}  warnings: {len(result.warnings)}"
         )
+        if prune_summary:
+            self.stdout.write(
+                f"Stale review cleanup: {prune_summary['entries_removed']} entries removed, "
+                f"{prune_summary['files_updated']} files updated, "
+                f"{prune_summary['files_removed']} files removed"
+            )
+            examples = [
+                *prune_summary["entry_examples"],
+                *(f"{name} (file)" for name in prune_summary["removed_examples"]),
+            ][:20]
+            if examples:
+                self.stdout.write(f"  examples: {', '.join(examples)}")
 
         if result.errors:
             raise CommandError(f"{len(result.errors)} review error(s); nothing written")

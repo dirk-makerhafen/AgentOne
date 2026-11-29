@@ -8,7 +8,8 @@ This module checks the reviews and writes a deterministic, self-contained
 a verdict: invalid reviews are reported, not guessed at.  Reviews whose provider,
 model or provider-model-id no longer exists in the generated candidates are
 stale; they are reported as warnings and ignored, so a catalog refresh does not
-block the merge.
+block the merge.  The management command's opt-in ``--prune-stale`` flag can
+delete those stale entries from the cached review files.
 
 The final dataset is rebuilt from scratch on every run, so deleting or changing
 a review always removes the old verdict.  Output is byte-stable and idempotent.
@@ -47,6 +48,9 @@ _LIMIT_KEY = re.compile(
 _MONEY_HINTS = ("cost", "price", "credit", "budget", "currency", "usd", "eur", "money", "$")
 _ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _STALE_DAYS = 365
+_STALE_MODEL_ISSUE_CODES = {"unknown-model", "provider-model-id-mismatch"}
+_STALE_PROVIDER_ISSUE_CODES = {"unknown-provider"}
+_STALE_ISSUE_CODES = _STALE_MODEL_ISSUE_CODES | _STALE_PROVIDER_ISSUE_CODES
 
 _REVIEW_FIELDS = {
     "schema_version",
@@ -475,6 +479,82 @@ def validate_review(  # pylint: disable=too-many-locals
         _add(issues, "warning", "unreviewed-candidate", "candidate has no review entry", provider, model)
 
     return source_map, {**review, "models": active_models}
+
+
+def without_stale_issues(result: MergeResult) -> MergeResult:
+    """Hide stale-review warnings that prune-stale removes or ignores."""
+    return MergeResult(
+        documents=result.documents,
+        index=result.index,
+        issues=[issue for issue in result.issues if issue.code not in _STALE_ISSUE_CODES],
+        counts=result.counts,
+    )
+
+
+def prune_stale_reviews(  # pylint: disable=too-many-locals
+    reviews_dir: Path,
+    issues: list[Issue],
+    *,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Delete stale model entries and whole stale provider reviews from the cache.
+
+    Only entries already reported by ``collect_reviews`` as stale are removed;
+    malformed or otherwise invalid review content is left for a human to fix.
+    """
+    reviews_dir = Path(reviews_dir)
+    stale_models: dict[str, set[str]] = {}
+    for issue in issues:
+        if issue.code in _STALE_MODEL_ISSUE_CODES and issue.model:
+            stale_models.setdefault(issue.provider, set()).add(issue.model)
+    stale_providers = {
+        issue.provider for issue in issues if issue.code in _STALE_PROVIDER_ISSUE_CODES
+    }
+
+    files_removed: list[str] = []
+    files_updated: list[str] = []
+    entry_examples: list[str] = []
+    entries_removed = 0
+
+    if reviews_dir.is_dir():
+        for path in sorted(reviews_dir.glob("*.json")):
+            try:
+                payload = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if not isinstance(payload, dict):
+                continue
+            provider = str(payload.get("provider") or path.stem)
+            if provider in stale_providers:
+                if not dry_run:
+                    path.unlink()
+                files_removed.append(path.name)
+                continue
+
+            stale = stale_models.get(provider) or set()
+            models = payload.get("models")
+            if not stale or not isinstance(models, dict):
+                continue
+            removed = [key for key in models if key in stale]
+            if not removed:
+                continue
+            for key in removed:
+                del models[key]
+                entry_examples.append(f"{provider}.{key}")
+            entries_removed += len(removed)
+            if not dry_run:
+                path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            files_updated.append(path.name)
+
+    return {
+        "files_removed": len(files_removed),
+        "files_updated": len(files_updated),
+        "entries_removed": entries_removed,
+        "entry_examples": entry_examples[:20],
+        "removed_examples": files_removed[:20],
+        "updated_examples": files_updated[:20],
+        "dry_run": dry_run,
+    }
 
 
 def _merged_candidate(

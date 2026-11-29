@@ -311,8 +311,10 @@ dataset from `candidates/` plus `reviews/` in the free-tier cache. Errors block
 writing; warnings (unreviewed candidates, unknown keys, stale dates) are
 reported and can be promoted with `--strict`. `--dry-run` validates without
 writing. The dataset is rebuilt from scratch, so a deleted review removes its
-verdict on the next run. It never touches the database. `refresh_free` only
-refreshes the cached candidates; it never overwrites the reviewed dataset.
+verdict on the next run. `--prune-stale` removes stale review entries (and
+whole review files with no generated provider) from the cache; `--dry-run`
+reports what would be removed. It never touches the database. `refresh_free`
+only refreshes the cached candidates; it never overwrites the reviewed dataset.
 
 `reload_all` loads the generated JSON dataset into the database through
 `registry/loader/load_providers_json.py`. It reads each

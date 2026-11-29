@@ -76,8 +76,10 @@ Command-written:
   candidates and stale reviews (a provider, model or provider-model-id that no
   longer exists in the generated candidates) are warnings and are ignored, so a
   catalog refresh cannot block the merge. The command never touches the database.
-  `--candidates-dir`, `--reviews-dir` and `--output-dir` override those defaults
-  (useful for isolated test runs).
+  `--prune-stale` opts in to deleting stale model entries (and whole review files
+  whose provider has no generated candidates) from `reviews/`; `--dry-run`
+  previews that cleanup without writing. `--candidates-dir`, `--reviews-dir` and
+  `--output-dir` override those defaults (useful for isolated test runs).
 
 The old `docs/free-tier-research/` tree is gone; see
 [`../free-tier-research.md`](../free-tier-research.md) for the current workflow.
