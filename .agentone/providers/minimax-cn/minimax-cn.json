@@ -5,20 +5,64 @@
     "minimax-cn"
   ],
   "api_base": "https://api.minimaxi.com/anthropic/v1",
+  "api_key_url": "https://solutions.minimaxi.com/",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "default_api_key": "MINIMAX_API_KEY",
+  "description": "MiniMax CN is the Mainland China region of MiniMax, offering Anthropic-compatible and OpenAI-compatible API access to its text, image, video, and speech generation models on a pay-as-you-go basis.",
   "doc": "https://platform.minimaxi.com/docs/guides/quickstart",
   "env": [
     "MINIMAX_API_KEY"
   ],
+  "litellm_prefix": "minimax",
   "model_count": 6,
   "name": "MiniMax (minimaxi.com)",
   "npm": "@ai-sdk/anthropic",
+  "setup_instructions": "1. Create an account at https://account.minimaxi.com/. 2. Generate an API key at https://solutions.minimaxi.com/. 3. Set the MINIMAX_API_KEY environment variable. 4. Use the Anthropic-compatible API base https://api.minimaxi.com/anthropic/v1 (or OpenAI-compatible at https://api.minimaxi.com/v1). LiteLLM prefix: minimax.",
   "slug": "minimax-cn",
+  "url": "https://www.minimax.cn",
+  "wire": "MiniMax CN (minimaxi.com) is the Mainland China deployment of MiniMax's API platform. It uses the same Anthropic-compatible protocol as the international version but with a China-specific API base (api.minimaxi.com). API keys from the international platform (api.minimax.io) do not work on the China endpoint and vice versa.",
   "sources": [
     {
       "provider": "minimax-cn",
       "raw_id": "minimax-cn",
       "source": "opencode-models-api"
+    }
+  ],
+  "research_sources": [
+    {
+      "id": "minimaxi-platform",
+      "title": "MiniMax Developer Platform",
+      "url": "https://platform.minimaxi.com/"
+    },
+    {
+      "id": "minimaxi-console",
+      "title": "MiniMax API Console",
+      "url": "https://solutions.minimaxi.com/"
+    },
+    {
+      "id": "minimaxi-quickstart",
+      "title": "MiniMax Quickstart Guide",
+      "url": "https://platform.minimaxi.com/docs/guides/quickstart"
+    },
+    {
+      "id": "minimaxi-api-overview",
+      "title": "MiniMax API Overview",
+      "url": "https://platform.minimaxi.com/docs/api-reference/api-overview"
+    },
+    {
+      "id": "minimaxi-pricing",
+      "title": "MiniMax Pricing Overview",
+      "url": "https://platform.minimaxi.com/docs/pricing/overview"
+    },
+    {
+      "id": "litellm-minimax",
+      "title": "LiteLLM MiniMax Provider Docs",
+      "url": "https://docs.litellm.ai/docs/providers/minimax"
+    },
+    {
+      "id": "minimax-regions",
+      "title": "MiniMax API Key: Base URLs, Regions & Authentication",
+      "url": "https://minimax-ai.chat/docs/minimax-api-key-base-url/"
     }
   ]
 }

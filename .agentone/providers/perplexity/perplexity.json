@@ -6,14 +6,27 @@
   ],
   "api_base": "https://api.perplexity.ai",
   "api_base_source": "sdk-default",
+  "api_key_url": "https://console.perplexity.ai/project/keys",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "description": "Perplexity offers a suite of APIs including the Orchestrator API (frontier and open-weight models in OpenAI/Anthropic format), the Agent API (web-grounded answers with built-in citations), the Search API (ranked web results as JSON), and supporting APIs for embeddings, decisions, and monitoring. All APIs use pay-as-you-go pricing with no free tier; projects require API credits before use.",
   "doc": "https://docs.perplexity.ai",
   "env": [
     "PERPLEXITY_API_KEY"
   ],
+  "litellm_prefix": "perplexity",
   "model_count": 4,
   "name": "Perplexity",
   "npm": "@ai-sdk/perplexity",
+  "research_sources": [
+    "https://www.perplexity.ai",
+    "https://console.perplexity.ai",
+    "https://docs.perplexity.ai",
+    "https://docs.perplexity.ai/docs/getting-started/quickstart",
+    "https://docs.perplexity.ai/docs/getting-started/pricing",
+    "https://docs.perplexity.ai/docs/admin/api-key-management",
+    "https://docs.litellm.ai/docs/providers/perplexity"
+  ],
+  "setup_instructions": "1. Create an account at https://console.perplexity.ai (no card required for sign-up).\n2. Create a project in the API Console at https://console.perplexity.ai/project/settings.\n3. Generate an API key under API Keys (https://console.perplexity.ai/project/keys).\n4. Add API credits via Billing (https://console.perplexity.ai/project/billing) before making requests.\n5. Set the PERPLEXITY_API_KEY environment variable and point your OpenAI-compatible client at https://api.perplexity.ai.",
   "slug": "perplexity",
   "sources": [
     {
@@ -21,5 +34,6 @@
       "raw_id": "perplexity",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://www.perplexity.ai"
 }

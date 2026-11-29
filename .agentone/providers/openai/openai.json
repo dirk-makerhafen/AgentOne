@@ -7,12 +7,23 @@
   "api_base": "https://api.openai.com/v1",
   "api_base_source": "sdk-default",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "developer": "OpenAI",
+  "default_api_key": "sk-...",
+  "description": "OpenAI provides a pay-as-you-go API for its frontier models including GPT-6.2, GPT-5.5, and o-series reasoning models. No free tier exists for the API itself; usage is billed per token. ChatGPT Pro and Business subscribers receive monthly API credits as a subscription benefit.",
   "doc": "https://platform.openai.com/docs/models",
   "env": [
     "OPENAI_API_KEY"
   ],
+  "litellm_prefix": "openai",
   "model_count": 28,
+  "research_sources": [
+    "https://openai.com/api/",
+    "https://openai.com/api/pricing/",
+    "https://platform.openai.com/docs/quickstart",
+    "https://platform.openai.com/docs/models",
+    "https://developers.openai.com/api/docs/guides/chatgpt-api-credits"
+  ],
+  "setup_instructions": "1. Create an account at https://platform.openai.com/ (email or Google/Apple sign-in).\n2. Generate an API key at https://platform.openai.com/api-keys (Dashboard -> API Keys).\n3. Set the OPENAI_API_KEY environment variable to your key starting with `sk-...`.\n4. Point an OpenAI-compatible client at https://api.openai.com/v1.",
+  "url": "https://openai.com",
   "name": "OpenAI",
   "npm": "@ai-sdk/openai",
   "slug": "openai",

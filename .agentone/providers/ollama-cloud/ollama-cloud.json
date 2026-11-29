@@ -5,14 +5,18 @@
     "ollama-cloud"
   ],
   "api_base": "https://ollama.com/v1",
+  "api_key_url": "https://ollama.com/settings/keys",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "description": "Ollama Cloud provides pay-as-you-go access to 26+ open-source models via an OpenAI-compatible API at https://ollama.com/v1. No subscription required — create a free account and pay only for tokens consumed. The pay-as-you-go plan includes 3 concurrent requests at no monthly cost.",
   "doc": "https://docs.ollama.com/cloud",
   "env": [
     "OLLAMA_API_KEY"
   ],
+  "litellm_prefix": "ollama",
   "model_count": 26,
   "name": "Ollama Cloud",
   "npm": "@ai-sdk/openai-compatible",
+  "setup_instructions": "1. Create a free account at https://ollama.com/signup (no credit card required).\n2. Generate an API key at https://ollama.com/settings/keys.\n3. Set the OLLAMA_API_KEY environment variable to your key.\n4. Point an OpenAI-compatible client at https://ollama.com/v1.",
   "slug": "ollama-cloud",
   "sources": [
     {
@@ -20,5 +24,15 @@
       "raw_id": "ollama-cloud",
       "source": "opencode-models-api"
     }
+  ],
+  "url": "https://ollama.com",
+  "research_sources": [
+    "https://ollama.com/pricing",
+    "https://ollama.com/signup",
+    "https://ollama.com/settings/keys",
+    "https://docs.ollama.com/cloud",
+    "https://docs.ollama.com/cloud/api",
+    "https://docs.ollama.com/cloud/usage",
+    "https://docs.ollama.com/api/openai-compatibility"
   ]
 }

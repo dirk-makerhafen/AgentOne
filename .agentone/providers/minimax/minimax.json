@@ -5,14 +5,24 @@
     "minimax"
   ],
   "api_base": "https://api.minimax.io/anthropic/v1",
+  "api_key_url": "https://platform.minimax.io/user-center/basic-information/interface-key",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "description": "MiniMax offers pay-as-you-go access to its flagship M3.1 Flash language model and multimodal models (text, video, image, speech) via an Anthropic-compatible API. No free tier is available; usage requires a paid API key or M Plan subscription.",
   "doc": "https://platform.minimax.io/docs/guides/quickstart",
   "env": [
     "MINIMAX_API_KEY"
   ],
+  "litellm_prefix": "minimax",
   "model_count": 6,
   "name": "MiniMax (minimax.io)",
   "npm": "@ai-sdk/anthropic",
+  "research_sources": [
+    "https://platform.minimax.io/docs/guides/quickstart",
+    "https://platform.minimax.io/docs/pricing/overview",
+    "https://platform.minimax.io/docs/m-plan/intro",
+    "https://docs.litellm.ai/docs/providers/minimax"
+  ],
+  "setup_instructions": "1. Register or log in at https://platform.minimax.io/login?source=platform_docs.\n2. Create an API key at https://platform.minimax.io/user-center/basic-information/interface-key.\n3. Top up your balance at https://platform.minimax.io/user-center/payment/balance if needed.\n4. Point an OpenAI-compatible client at https://api.minimax.io/anthropic/v1 with your API key.",
   "slug": "minimax",
   "sources": [
     {
@@ -20,5 +30,6 @@
       "raw_id": "minimax",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://minimax.io"
 }
