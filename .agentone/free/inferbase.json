@@ -8,7 +8,7 @@
     "value": "https://api.inferbase.ai/v1",
     "verified": "2026-11-28"
   },
-  "candidate_count": 37,
+  "candidate_count": 38,
   "candidates": [
     {
       "conditions": "Free tier access",
@@ -298,6 +298,15 @@
       ],
       "verdict": "free",
       "verified": "2026-11-28"
+    },
+    {
+      "limits": {
+        "requests_per_month": 5000,
+        "rpm": 10
+      },
+      "model": "microsoft-phi-4",
+      "model_name": "Phi 4",
+      "provider_model_id": "microsoft-phi-4"
     },
     {
       "conditions": "Free tier access",
@@ -606,21 +615,13 @@
       "verified": "2026-11-28"
     },
     {
-      "conditions": "Free tier access",
       "limits": {
-        "requests_per_month": 5000
+        "requests_per_month": 5000,
+        "rpm": 10
       },
       "model": "qwen3-vl-30b-a3b",
-      "model_name": "Qwen 3 VL 30B A3B Instruct (fp8) (Inferbase)",
-      "provider_model_id": "qwen3-vl-30b-a3b-instruct:fp8",
-      "source_ids": [
-        "inferbase-source-0",
-        "inferbase-source-1",
-        "inferbase-source-2",
-        "inferbase-source-3"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "model_name": "Qwen 3 VL 30B A3B Instruct",
+      "provider_model_id": "qwen3-vl-30b-a3b-instruct"
     },
     {
       "conditions": "Free tier access",
@@ -670,7 +671,7 @@
     }
   ],
   "reviewed_at": "2026-11-28",
-  "reviewed_count": 37,
+  "reviewed_count": 36,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -681,6 +682,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 37
+    "free": 36
   }
 }

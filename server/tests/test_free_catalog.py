@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from datetime import date
 
 from registry.catalog.build import build_dataset
 from registry.catalog.cards import DOC_SOURCE, SOURCE as SOURCE_CARDS, load_api_bases
@@ -213,6 +214,30 @@ def test_build_free_dataset_extracts_all_extractable_facts():
         assert "free" not in candidate
         assert "conditions" not in candidate
         assert candidate["sources"]
+
+
+def test_free_candidates_respect_knowledge_and_age_cutoffs():
+    bundle = _bundle()
+    live = bundle.opencode_live["data"][0]
+    live["release_date"] = "2026-06-01"
+    live["knowledge"] = "2024-10"
+
+    kept = build_free_dataset(bundle, {}, today=date(2026, 11, 29))
+    assert kept["counts"]["candidates"] == 4
+    assert ("opencode-zen", "deepseek-v4-1-flash") not in {
+        (item["provider"], item["slug"]) for item in kept["candidates"]
+    }
+
+    disabled = build_free_dataset(
+        bundle,
+        {},
+        knowledge_cutoff=0,
+        today=date(2026, 11, 29),
+    )
+    assert disabled["counts"]["candidates"] == 5
+    assert ("opencode-zen", "deepseek-v4-1-flash") in {
+        (item["provider"], item["slug"]) for item in disabled["candidates"]
+    }
 
 
 def test_freellmapi_budget_and_null_limits_are_normalized():

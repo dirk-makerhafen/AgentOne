@@ -21,15 +21,20 @@ import copy
 import json
 import re
 from collections import defaultdict
+from datetime import date
 from typing import Any, Iterable
 
 from registry.catalog.build import (
     AWESOME,
     FREELLMAPI,
-    MODEL_CUTOFF_YEAR,
     OPENCODE,
 )
 from registry.catalog.cards import DOC_SOURCE, SOURCE as SOURCE_CARDS
+from registry.catalog.dates import (
+    DEFAULT_AGE_CUTOFF_MONTHS,
+    DEFAULT_KNOWLEDGE_CUTOFF_MONTHS,
+    too_old,
+)
 from registry.catalog.normalize import (
     GENERATED_BY,
     FREE_MODEL_SOURCE,
@@ -57,7 +62,6 @@ SOURCE_ORDER = (
 )
 
 _FREE_MARKER = re.compile(r"(?i)(?:^|[-_:./])free(?:$|[-_:./])")
-_YEAR_PREFIX = re.compile(r"^(\d{4})")
 
 
 def free_markers(*values: Any) -> list[str]:
@@ -481,21 +485,23 @@ def _ingest_provider_models(
                 candidate["api_bases"].add(str(meta["url"]))
 
 
-def _too_old(facts: dict[str, Any]) -> bool:
-    years: list[int] = []
-    for key in ("release_date", "last_updated"):
-        match = _YEAR_PREFIX.match(str(facts.get(key) or ""))
-        if match:
-            years.append(int(match.group(1)))
-    return bool(years) and max(years) < MODEL_CUTOFF_YEAR
-
-
-def _finalize_candidate(candidate: dict[str, Any]) -> dict[str, Any] | None:
+def _finalize_candidate(  # pylint: disable=too-many-arguments
+    candidate: dict[str, Any],
+    *,
+    age_cutoff: int | None = DEFAULT_AGE_CUTOFF_MONTHS,
+    knowledge_cutoff: int | None = DEFAULT_KNOWLEDGE_CUTOFF_MONTHS,
+    today: date | None = None,
+) -> dict[str, Any] | None:
     facts: dict[str, Any] = {}
     for source in FACT_PRIORITY:
         for key, value in (candidate["_facts"].get(source) or {}).items():
             facts.setdefault(key, value)
-    if _too_old(facts):
+    if too_old(
+        facts,
+        age_cutoff=age_cutoff,
+        knowledge_cutoff=knowledge_cutoff,
+        today=today,
+    ):
         return None
 
     # Quotas describe the free offering, not the model itself: they stay on the
@@ -902,6 +908,10 @@ def prepare_free_output(
 def build_free_dataset(
     bundle: Any,
     providers: dict[str, dict] | None = None,
+    *,
+    age_cutoff: int | None = DEFAULT_AGE_CUTOFF_MONTHS,
+    knowledge_cutoff: int | None = DEFAULT_KNOWLEDGE_CUTOFF_MONTHS,
+    today: date | None = None,
 ) -> dict[str, Any]:
     """Return the deterministic free-offering candidate document."""
     candidates: dict[tuple[str, str], dict[str, Any]] = {}
@@ -915,7 +925,14 @@ def build_free_dataset(
     finalized = [
         record
         for key in sorted(candidates)
-        if (record := _finalize_candidate(candidates[key])) is not None
+        if (
+            record := _finalize_candidate(
+                candidates[key],
+                age_cutoff=age_cutoff,
+                knowledge_cutoff=knowledge_cutoff,
+                today=today,
+            )
+        ) is not None
     ]
 
     candidate_counts: dict[str, int] = {}

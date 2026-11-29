@@ -8,35 +8,13 @@
     "value": "https://api.privatemode.ai/v1",
     "verified": "2026-11-26"
   },
-  "candidate_count": 4,
+  "candidate_count": 2,
   "candidates": [
-    {
-      "model": "gemma-3-27b",
-      "model_name": "Gemma 3 27B",
-      "notes": "PrivateMode AI coding plan",
-      "provider_model_id": "gemma-3-27b",
-      "source_ids": [
-        "opencode-models-api"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-11-27"
-    },
     {
       "model": "gpt-oss-120b",
       "model_name": "gpt-oss-120b",
       "notes": "PrivateMode AI coding plan",
       "provider_model_id": "gpt-oss-120b",
-      "source_ids": [
-        "opencode-models-api"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-11-27"
-    },
-    {
-      "model": "qwen3-coder-30b-a3b",
-      "model_name": "Qwen3-Coder 30B-A3B",
-      "notes": "PrivateMode AI coding plan",
-      "provider_model_id": "qwen3-coder-30b-a3b",
       "source_ids": [
         "opencode-models-api"
       ],
@@ -67,7 +45,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 4,
+  "reviewed_count": 2,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -78,6 +56,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "rejected": 4
+    "rejected": 2
   }
 }

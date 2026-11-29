@@ -9,15 +9,20 @@ no global ``models/`` output.
 This is a pure transform: no network, no database, no filesystem writes.  For a
 new record, source priority is fixed in ``normalize.SOURCE_PRIORITY``.  This
 step deliberately does *not* decide whether anything is free; raw costs, quota
-labels and limits are kept for a later verification pass.  Models whose newest
-known release/update date predates ``MODEL_CUTOFF_YEAR`` are removed.
+labels and limits are kept for a later verification pass.  Models whose age or
+knowledge date is older than the configured calendar-month cutoffs are removed.
 """
 
 from __future__ import annotations
 
-import re
+from datetime import date
 from typing import Any
 
+from registry.catalog.dates import (
+    DEFAULT_AGE_CUTOFF_MONTHS,
+    DEFAULT_KNOWLEDGE_CUTOFF_MONTHS,
+    too_old,
+)
 from registry.catalog.normalize import (
     GENERATED_BY,
     SDK_DEFAULT_API_BASES,
@@ -35,10 +40,6 @@ from registry.catalog.versions import consolidate_versions, model_base
 AWESOME = "awesome-free-llm-apis"
 FREELLMAPI = "freellmapi-catalog"
 OPENCODE = "opencode-models-api"
-
-# Models whose newest known date predates this year are too old to keep.
-MODEL_CUTOFF_YEAR = 2025
-_YEAR_PREFIX = re.compile(r"^(\d{4})")
 
 
 def _source_ref(source: str, provider: Any, raw_id: Any) -> dict[str, str]:
@@ -342,15 +343,19 @@ def _prune_unusable_providers(
 def _prune_old_models(
     providers: dict[str, dict],
     models: dict[tuple[str, str], dict],
+    *,
+    age_cutoff: int | None = DEFAULT_AGE_CUTOFF_MONTHS,
+    knowledge_cutoff: int | None = DEFAULT_KNOWLEDGE_CUTOFF_MONTHS,
+    today: date | None = None,
 ) -> None:
-    """Drop models whose newest known release/update year predates the cutoff."""
+    """Drop models whose age or knowledge date is older than the cutoffs."""
     for key, record in list(models.items()):
-        years = []
-        for field in ("release_date", "last_updated"):
-            match = _YEAR_PREFIX.match(str(record.get(field) or ""))
-            if match:
-                years.append(int(match.group(1)))
-        if years and max(years) < MODEL_CUTOFF_YEAR:
+        if too_old(
+            record,
+            age_cutoff=age_cutoff,
+            knowledge_cutoff=knowledge_cutoff,
+            today=today,
+        ):
             models.pop(key)
 
     used_providers = {provider_slug for provider_slug, _ in models}
@@ -359,11 +364,18 @@ def _prune_old_models(
             providers.pop(slug)
 
 
-def build_dataset(bundle: SourceBundle) -> tuple[dict[str, dict], dict[tuple[str, str], dict]]:
+def build_dataset(  # pylint: disable=too-many-arguments
+    bundle: SourceBundle,
+    *,
+    age_cutoff: int | None = DEFAULT_AGE_CUTOFF_MONTHS,
+    knowledge_cutoff: int | None = DEFAULT_KNOWLEDGE_CUTOFF_MONTHS,
+    today: date | None = None,
+) -> tuple[dict[str, dict], dict[tuple[str, str], dict]]:
     """Return ``(providers, provider_local_models)`` keyed by canonical IDs.
 
     OpenCode supplies the base set; the free-LLM catalogs only add what it
     misses.  Records are pure source facts; no free-tier verdict is computed.
+    Cutoffs are calendar months; ``0``/``None`` disables one of them.
     """
     providers: dict[str, dict] = {}
     models: dict[tuple[str, str], dict] = {}
@@ -388,7 +400,13 @@ def build_dataset(bundle: SourceBundle) -> tuple[dict[str, dict], dict[tuple[str
     consolidate_versions(models)
 
     _prune_unusable_providers(providers, models)
-    _prune_old_models(providers, models)
+    _prune_old_models(
+        providers,
+        models,
+        age_cutoff=age_cutoff,
+        knowledge_cutoff=knowledge_cutoff,
+        today=today,
+    )
 
     for provider_slug, _ in models:
         providers[provider_slug].setdefault("model_count", 0)

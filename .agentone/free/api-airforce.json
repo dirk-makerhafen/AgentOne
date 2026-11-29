@@ -8,7 +8,7 @@
     "value": "https://api.airforce/v1",
     "verified": "2026-11-26"
   },
-  "candidate_count": 13,
+  "candidate_count": 12,
   "candidates": [
     {
       "conditions": "Free plan: 1 request/min, 1000 requests/day, access to basic models. API key required from account signup. Paid plans from $9.99/month unlock all models and higher limits.",
@@ -176,22 +176,6 @@
         "rpd": 1000,
         "rpm": 1
       },
-      "model": "rnj-1",
-      "model_name": "rnj-1 (Api.Airforce)",
-      "provider_model_id": "rnj-1",
-      "source_ids": [
-        "airforce-pricing",
-        "freeinference"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-26"
-    },
-    {
-      "conditions": "Free plan: 1 request/min, 1000 requests/day, access to basic models. API key required from account signup. Paid plans from $9.99/month unlock all models and higher limits.",
-      "limits": {
-        "rpd": 1000,
-        "rpm": 1
-      },
       "model": "unmoderated-gpt",
       "model_name": "unmoderated-gpt (Api.Airforce)",
       "provider_model_id": "unmoderated-gpt",
@@ -240,7 +224,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 13,
+  "reviewed_count": 12,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -251,6 +235,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 13
+    "free": 12
   }
 }

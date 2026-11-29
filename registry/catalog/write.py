@@ -73,7 +73,12 @@ def dataset_paths(
     for (provider_slug, model_slug), record in models.items():
         path = root / "providers" / provider_slug / f"{model_slug}.json"
         if path in expected:
-            raise ValueError(f"Catalog filename collision: {path}")
+            # A model slug can equal its provider slug (e.g. morph/morph).
+            # Keep both records instead of letting the model overwrite the
+            # provider file the loader reads first.
+            path = path.with_name(f"{model_slug}.model.json")
+            if path in expected:
+                raise ValueError(f"Catalog filename collision: {path}")
         expected[path] = record
     return expected
 

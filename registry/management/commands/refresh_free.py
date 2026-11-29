@@ -12,6 +12,7 @@ from django.core.management.base import BaseCommand, CommandError
 
 from registry.catalog.build import build_dataset
 from registry.catalog.cards import load_api_bases
+from registry.catalog.dates import DEFAULT_AGE_CUTOFF_MONTHS, DEFAULT_KNOWLEDGE_CUTOFF_MONTHS
 from registry.catalog.free import build_free_dataset, prepare_free_output
 from registry.catalog.reviews import CANDIDATES_DIR
 from registry.catalog.sources import cache_dir, fetch_provider_model_lists, fetch_sources
@@ -59,6 +60,26 @@ class Command(BaseCommand):
             action="store_true",
             help="do not query provider /models endpoints (use cached payloads in offline mode)",
         )
+        parser.add_argument(
+            "--age-cutoff",
+            type=int,
+            default=DEFAULT_AGE_CUTOFF_MONTHS,
+            metavar="MONTHS",
+            help=(
+                f"drop models whose newest release/update date is older than this many "
+                f"calendar months (default: {DEFAULT_AGE_CUTOFF_MONTHS}; 0 disables)"
+            ),
+        )
+        parser.add_argument(
+            "--knowledge-cutoff",
+            type=int,
+            default=DEFAULT_KNOWLEDGE_CUTOFF_MONTHS,
+            metavar="MONTHS",
+            help=(
+                f"drop models whose knowledge date is older than this many calendar months "
+                f"(default: {DEFAULT_KNOWLEDGE_CUTOFF_MONTHS}; 0 disables)"
+            ),
+        )
 
     def handle(self, *args: Any, **options: Any) -> None:
         # pylint: disable=too-many-locals
@@ -77,7 +98,11 @@ class Command(BaseCommand):
                 f"at {target_cache}."
             )
 
-        providers, models = build_dataset(bundle)
+        providers, models = build_dataset(
+            bundle,
+            age_cutoff=options["age_cutoff"],
+            knowledge_cutoff=options["knowledge_cutoff"],
+        )
         if not options["skip_model_lists"]:
             bundle.provider_models = fetch_provider_model_lists(
                 providers,
@@ -85,7 +110,12 @@ class Command(BaseCommand):
                 offline=options["offline"],
             )
 
-        candidates = build_free_dataset(bundle, providers)
+        candidates = build_free_dataset(
+            bundle,
+            providers,
+            age_cutoff=options["age_cutoff"],
+            knowledge_cutoff=options["knowledge_cutoff"],
+        )
         api_bases = load_api_bases(root)
         prepared = prepare_free_output(candidates, providers, models, api_bases)
         stamp = generation_timestamp()
@@ -107,6 +137,7 @@ class Command(BaseCommand):
 
         self.stdout.write(
             f"Free candidates from {len(candidates['sources'])} sources\n"
+            f"  cutoffs:   age={options['age_cutoff']}mo, knowledge={options['knowledge_cutoff']}mo\n"
             f"  providers: {candidates['counts']['providers']}\n"
             f"  candidates: {candidates['counts']['candidates']}\n"
             f"  model files: {len(prepared['created'])} created, "

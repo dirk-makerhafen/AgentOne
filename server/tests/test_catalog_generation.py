@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import json
+from datetime import date
 
 from registry.catalog.build import build_dataset
+from registry.catalog.dates import parse_date, subtract_months
 from registry.catalog.normalize import (
     GENERATED_BY,
     canonical_model_slug,
@@ -326,7 +328,15 @@ def test_providers_without_a_usable_api_are_dropped():
     assert set(models) == {("usable", "model-a"), ("vertex", "model-b"), ("anthropic", "claude-test")}
 
 
-def test_models_older_than_2025_are_dropped():
+def test_partial_dates_and_calendar_month_math():
+    assert parse_date("2025") == date(2025, 1, 1)
+    assert parse_date("2025-02") == date(2025, 2, 1)
+    assert parse_date("2025-02-03T12:00:00Z") == date(2025, 2, 3)
+    assert parse_date(None) is None
+    assert subtract_months(date(2026, 3, 31), 4) == date(2025, 11, 30)
+
+
+def test_models_older_than_age_cutoff_are_dropped():
     bundle = SourceBundle(
         opencode={
             "fresh": {
@@ -342,10 +352,10 @@ def test_models_older_than_2025_are_dropped():
                     "refreshed-two": {
                         "id": "refreshed-two",
                         "release_date": "2024-05-01",
-                        "last_updated": "2025-01-01",
+                        "last_updated": "2025-12-01",
                     },
                     "undated-three": {"id": "undated-three"},
-                    "new-four": {"id": "new-four", "release_date": "2025-03-01"},
+                    "new-four": {"id": "new-four", "release_date": "2026-06-01"},
                 },
             },
             "only-old": {
@@ -357,7 +367,12 @@ def test_models_older_than_2025_are_dropped():
         }
     )
 
-    providers, models = build_dataset(bundle)
+    providers, models = build_dataset(
+        bundle,
+        age_cutoff=18,
+        knowledge_cutoff=0,
+        today=date(2026, 11, 29),
+    )
 
     assert set(providers) == {"fresh"}
     assert set(models) == {
@@ -365,6 +380,76 @@ def test_models_older_than_2025_are_dropped():
         ("fresh", "undated-three"),
         ("fresh", "new-four"),
     }
+
+
+def _cutoff_bundle() -> SourceBundle:
+    return SourceBundle(
+        opencode={
+            "fresh": {
+                "id": "fresh",
+                "name": "Fresh",
+                "api": "https://api.fresh.example/v1",
+                "models": {
+                    "both-fresh": {
+                        "id": "both-fresh",
+                        "release_date": "2026-06-01",
+                        "knowledge": "2026-05-01",
+                    },
+                    "old-knowledge": {
+                        "id": "old-knowledge",
+                        "release_date": "2026-06-01",
+                        "knowledge": "2024-10",
+                    },
+                    "old-age": {
+                        "id": "old-age",
+                        "release_date": "2025-01-01",
+                        "knowledge": "2026-06-01",
+                    },
+                    "undated": {"id": "undated"},
+                },
+            }
+        }
+    )
+
+
+def test_models_older_by_knowledge_or_age_are_dropped():
+    _, models = build_dataset(_cutoff_bundle(), today=date(2026, 11, 29))
+
+    assert set(models) == {("fresh", "both-fresh"), ("fresh", "undated")}
+
+
+def test_cutoffs_can_be_disabled():
+    _, models = build_dataset(
+        _cutoff_bundle(),
+        age_cutoff=0,
+        knowledge_cutoff=0,
+        today=date(2026, 11, 29),
+    )
+
+    assert len(models) == 4
+
+
+def test_model_matching_provider_slug_uses_a_separate_file(tmp_path):
+    bundle = SourceBundle(
+        opencode={
+            "morph": {
+                "id": "morph",
+                "name": "Morph",
+                "api": "https://api.morph.example/v1",
+                "models": {"morph": {"id": "morph", "release_date": "2026-06-01"}},
+            }
+        }
+    )
+    providers, models = build_dataset(bundle)
+
+    sync_dataset(providers, models, tmp_path)
+
+    provider_file = tmp_path / "providers" / "morph" / "morph.json"
+    model_file = tmp_path / "providers" / "morph" / "morph.model.json"
+    assert provider_file.exists()
+    assert model_file.exists()
+    assert json.loads(provider_file.read_text(encoding="utf-8"))["slug"] == "morph"
+    assert json.loads(model_file.read_text(encoding="utf-8"))["model"] == "morph"
 
 
 def test_sync_dataset_writes_local_files_and_prunes_legacy_models(tmp_path):

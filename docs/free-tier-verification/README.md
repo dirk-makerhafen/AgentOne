@@ -73,7 +73,9 @@ Command-written:
   It rebuilds the whole tree from `candidates/` plus `reviews/` in the free-tier
   cache, so never edit it by hand. Use `--dry-run` to validate without writing
   and `--strict` to make warnings fatal. Bad reviews block writing; unreviewed
-  candidates are reported as warnings. The command never touches the database.
+  candidates and stale reviews (a provider, model or provider-model-id that no
+  longer exists in the generated candidates) are warnings and are ignored, so a
+  catalog refresh cannot block the merge. The command never touches the database.
   `--candidates-dir`, `--reviews-dir` and `--output-dir` override those defaults
   (useful for isolated test runs).
 

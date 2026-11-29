@@ -5,7 +5,10 @@ checkout's ``docs/free-tier-verification/var/free-tier/`` cache
 (``candidates/`` and ``reviews/``).
 This module checks the reviews and writes a deterministic, self-contained
 ``<root>/free/`` dataset.  It never edits the generated inputs and never invents
-a verdict: invalid reviews are reported, not guessed at.
+a verdict: invalid reviews are reported, not guessed at.  Reviews whose provider,
+model or provider-model-id no longer exists in the generated candidates are
+stale; they are reported as warnings and ignored, so a catalog refresh does not
+block the merge.
 
 The final dataset is rebuilt from scratch on every run, so deleting or changing
 a review always removes the old verdict.  Output is byte-stable and idempotent.
@@ -275,10 +278,11 @@ def _check_model_entry(  # pylint: disable=too-many-arguments,too-many-positiona
     base_candidate: dict[str, Any],
     source_map: dict[str, dict[str, Any]],
     issues: list[Issue],
-) -> None:
+) -> bool:
+    """Validate one entry; return false when it is stale and must be ignored."""
     if not isinstance(entry, dict):
         _add(issues, "error", "invalid-model-entry", "entry must be an object", provider, model)
-        return
+        return False
 
     unknown = sorted(set(entry) - _MODEL_FIELDS)
     if unknown:
@@ -287,19 +291,20 @@ def _check_model_entry(  # pylint: disable=too-many-arguments,too-many-positiona
     verdict = entry.get("verdict")
     if verdict not in VERDICTS:
         _add(issues, "error", "invalid-verdict", f"verdict must be one of {VERDICTS}", provider, model)
-        return
+        return False
 
     expected_id = str(base_candidate.get("provider_model_id") or "")
     provider_model_id = entry.get("provider_model_id")
     if provider_model_id not in (None, "") and str(provider_model_id) != expected_id:
         _add(
             issues,
-            "error",
+            "warning",
             "provider-model-id-mismatch",
-            f"expected {expected_id!r}, found {provider_model_id!r}",
+            f"expected {expected_id!r}, found {provider_model_id!r}; review entry ignored",
             provider,
             model,
         )
+        return False
 
     if "verified" in entry:
         _check_date(entry.get("verified"), issues, "invalid-verified", "verified", provider, model)
@@ -323,6 +328,8 @@ def _check_model_entry(  # pylint: disable=too-many-arguments,too-many-positiona
 
     if "notes" in entry and not isinstance(entry["notes"], str):
         _add(issues, "error", "invalid-notes", "notes must be a string", provider, model)
+
+    return True
 
 
 def load_free_documents(
@@ -398,9 +405,9 @@ def load_reviews(
         if provider not in free_documents:
             _add(
                 issues,
-                "error",
+                "warning",
                 "unknown-provider",
-                f"no generated candidate file for provider {provider!r}",
+                f"no generated candidate file for provider {provider!r}; review ignored",
                 provider,
             )
             continue
@@ -408,13 +415,13 @@ def load_reviews(
     return reviews
 
 
-def validate_review(
+def validate_review(  # pylint: disable=too-many-locals
     provider: str,
     review: dict[str, Any],
     base_document: dict[str, Any],
     issues: list[Issue],
-) -> dict[str, dict[str, Any]]:
-    """Validate one review and return its source-id map."""
+) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
+    """Validate one review; return its source map and review with stale entries removed."""
     unknown = sorted(set(review) - _REVIEW_FIELDS)
     if unknown:
         _add(issues, "warning", "unknown-review-field", f"unknown keys: {', '.join(unknown)}", provider)
@@ -443,22 +450,31 @@ def validate_review(
     models = review.get("models")
     if not isinstance(models, dict):
         _add(issues, "error", "invalid-models", "models must be an object", provider)
-        return source_map
+        return source_map, {**review, "models": {}}
     if not models:
         _add(issues, "warning", "empty-models", "models is empty", provider)
 
+    active_models: dict[str, Any] = {}
     for model, entry in sorted(models.items()):
         model_key = str(model)
         candidate = base_candidates.get(model_key)
         if candidate is None:
-            _add(issues, "error", "unknown-model", f"no generated candidate named {model_key!r}", provider, model_key)
+            _add(
+                issues,
+                "warning",
+                "unknown-model",
+                f"no generated candidate named {model_key!r}; review entry ignored",
+                provider,
+                model_key,
+            )
             continue
-        _check_model_entry(provider, model_key, entry, candidate, source_map, issues)
+        if _check_model_entry(provider, model_key, entry, candidate, source_map, issues):
+            active_models[model_key] = entry
 
-    for model in sorted(set(base_candidates) - {str(key) for key in models}):
+    for model in sorted(set(base_candidates) - set(active_models)):
         _add(issues, "warning", "unreviewed-candidate", "candidate has no review entry", provider, model)
 
-    return source_map
+    return source_map, {**review, "models": active_models}
 
 
 def _merged_candidate(
@@ -573,13 +589,14 @@ def collect_reviews(
     free_documents = load_free_documents(free_dir or root / CANDIDATES_DIR, issues)
     reviews = load_reviews(reviews_dir or root / REVIEWS_DIR, free_documents, issues)
 
+    validated_reviews: dict[str, dict[str, Any]] = {}
     for provider, review in sorted(reviews.items()):
         base = free_documents.get(provider)
         if base is None:
             continue
-        validate_review(provider, review, base, issues)
+        _, validated_reviews[provider] = validate_review(provider, review, base, issues)
 
-    documents, index, counts = build_merged_documents(free_documents, reviews)
+    documents, index, counts = build_merged_documents(free_documents, validated_reviews)
     return MergeResult(documents=documents, index=index, issues=issues, counts=counts)
 
 

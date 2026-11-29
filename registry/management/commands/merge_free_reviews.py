@@ -20,7 +20,8 @@ from runtime.paths import agentone_root, free_tier_cache_dir
 class Command(BaseCommand):
     help = (
         "Validate cached free-tier reviews and write the reviewed dataset to "
-        "<root>/free/. Never edits the generated inputs or the DB."
+        "<root>/free/. Stale reviews are warned and ignored. Never edits the "
+        "generated inputs or the DB."
     )
 
     def add_arguments(self, parser: Any) -> None:

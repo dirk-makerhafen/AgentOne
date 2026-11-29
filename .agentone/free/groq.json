@@ -8,7 +8,7 @@
     "value": "https://api.groq.com/openai/v1",
     "verified": "2026-11-26"
   },
-  "candidate_count": 9,
+  "candidate_count": 8,
   "candidates": [
     {
       "conditions": "Free tier: 30 RPM, 1,000 RPD, 8,000 TPM, 200,000 TPD. Larger model — lower daily limit. Rate limits apply at organization level.",
@@ -82,7 +82,7 @@
         "tpm": 8000
       },
       "model": "gpt-oss-safeguard-20b",
-      "model_name": "Safety GPT OSS 20B",
+      "model_name": "GPT-OSS Safeguard 20B (Groq)",
       "provider_model_id": "openai/gpt-oss-safeguard-20b",
       "source_ids": [
         "groq-rate-limits",
@@ -137,18 +137,6 @@
       ],
       "verdict": "free",
       "verified": "2026-11-26"
-    },
-    {
-      "conditions": "Free tier: 20 RPM, 2,000 RPD, 7,200 audio seconds/hour, 28,800 audio seconds/day. Speech-to-text model.",
-      "model": "whisper-large",
-      "model_name": "Whisper Large V3",
-      "provider_model_id": "whisper-large-v3",
-      "source_ids": [
-        "groq-rate-limits",
-        "klymentiev-groq-free"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-26"
     }
   ],
   "generated_from": "free-reviews",
@@ -187,7 +175,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 9,
+  "reviewed_count": 8,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -198,6 +186,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 9
+    "free": 8
   }
 }

@@ -7,7 +7,7 @@
     "status": "unverifiable",
     "value": "https://api.sealion.com/v1"
   },
-  "candidate_count": 6,
+  "candidate_count": 5,
   "candidates": [
     {
       "limits": {
@@ -17,20 +17,6 @@
       "model_name": "Gemma SEA-LION v4 27B (SEA-LION)",
       "notes": "Cannot determine free tier status",
       "provider_model_id": "aisingapore/Gemma-SEA-LION-v4-27B-IT",
-      "source_ids": [
-        "freellmapi-catalog"
-      ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
-    },
-    {
-      "limits": {
-        "rpm": 10
-      },
-      "model": "llama-sea-lion-v3-70b-it",
-      "model_name": "Llama SEA-LION v3 70B (SEA-LION)",
-      "notes": "Cannot determine free tier status",
-      "provider_model_id": "aisingapore/Llama-SEA-LION-v3-70B-IT",
       "source_ids": [
         "freellmapi-catalog"
       ],
@@ -106,7 +92,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 6,
+  "reviewed_count": 5,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -117,6 +103,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "needs_followup": 6
+    "needs_followup": 5
   }
 }

@@ -9,18 +9,8 @@
     "value": "https://api.llmgateway.io/v1",
     "verified": "2026-11-26"
   },
-  "candidate_count": 16,
+  "candidate_count": 14,
   "candidates": [
-    {
-      "model": "cogview-4",
-      "model_name": "CogView-4",
-      "provider_model_id": "cogview-4",
-      "source_ids": [
-        "llmgateway-website"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-11-26"
-    },
     {
       "model": "glm-4-5-flash",
       "model_name": "GLM-4.5 Flash",
@@ -45,16 +35,6 @@
       "model": "glm-4-7-flash",
       "model_name": "GLM-4.7 Flash",
       "provider_model_id": "glm-4.7-flash",
-      "source_ids": [
-        "llmgateway-website"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-11-26"
-    },
-    {
-      "model": "glm-image",
-      "model_name": "GLM-Image",
-      "provider_model_id": "glm-image",
       "source_ids": [
         "llmgateway-website"
       ],
@@ -190,7 +170,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 16,
+  "reviewed_count": 14,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -201,6 +181,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "rejected": 16
+    "rejected": 14
   }
 }

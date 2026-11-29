@@ -11,22 +11,13 @@
   "candidate_count": 8,
   "candidates": [
     {
-      "conditions": "Free tier exists but requires paid plan for most models",
-      "gate": "Paid plan required for most models",
       "limits": {
         "rpm": 2,
         "tpm": 500000
       },
       "model": "codestral",
-      "model_name": "Codestral (latest)",
-      "notes": "Mistral has limited free tier",
-      "provider_model_id": "codestral-latest",
-      "source_ids": [
-        "mistral-docs",
-        "mistral-pricing"
-      ],
-      "verdict": "payment_gated",
-      "verified": "2026-11-27"
+      "model_name": "Codestral 2508",
+      "provider_model_id": "codestral-2508"
     },
     {
       "conditions": "Free tier exists but requires paid plan for most models",
@@ -169,7 +160,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 8,
+  "reviewed_count": 7,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -180,6 +171,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "payment_gated": 8
+    "payment_gated": 7
   }
 }

@@ -9,7 +9,7 @@
     "value": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/{model}",
     "verified": "2026-11-26"
   },
-  "candidate_count": 6,
+  "candidate_count": 5,
   "candidates": [
     {
       "conditions": "Cloudflare Workers AI free tier; account required, no card",
@@ -36,17 +36,6 @@
       ],
       "verdict": "free",
       "verified": "2026-11-27"
-    },
-    {
-      "conditions": "Within free 10,000 Neurons/day allocation. Text summarization model.",
-      "model": "bart-large-cnn",
-      "model_name": "BART Large CNN",
-      "provider_model_id": "workers-ai/@cf/facebook/bart-large-cnn",
-      "source_ids": [
-        "cf-pricing"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-26"
     },
     {
       "conditions": "Cloudflare Workers AI free tier; account required, no card",
@@ -106,7 +95,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 6,
+  "reviewed_count": 5,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -117,6 +106,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 6
+    "free": 5
   }
 }

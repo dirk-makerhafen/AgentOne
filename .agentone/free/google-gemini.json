@@ -8,7 +8,7 @@
     "value": "https://generativelanguage.googleapis.com/v1beta/",
     "verified": "2026-11-26"
   },
-  "candidate_count": 25,
+  "candidate_count": 20,
   "candidates": [
     {
       "limits": {
@@ -49,7 +49,7 @@
         "rpm": 3
       },
       "model": "gemini-2-5-flash-preview-tts",
-      "model_name": "Gemini 2.5 Flash Preview TTS",
+      "model_name": "Gemini 2.5 Flash TTS",
       "provider_model_id": "gemini-2.5-flash-preview-tts",
       "source_ids": [
         "pricing"
@@ -292,61 +292,6 @@
     },
     {
       "conditions": "Free via Google AI Studio; account + API key; no card required",
-      "model": "gemma-3-12b-it",
-      "model_name": "Gemma 3 12B",
-      "provider_model_id": "gemma-3-12b-it",
-      "source_ids": [
-        "pricing"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-26"
-    },
-    {
-      "conditions": "Free via Google AI Studio; account + API key; no card required",
-      "model": "gemma-3-27b-it",
-      "model_name": "Gemma 3 27B",
-      "provider_model_id": "gemma-3-27b-it",
-      "source_ids": [
-        "pricing"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-26"
-    },
-    {
-      "conditions": "Free via Google AI Studio; account + API key; no card required",
-      "model": "gemma-3-4b-it",
-      "model_name": "Gemma 3 4B",
-      "provider_model_id": "gemma-3-4b-it",
-      "source_ids": [
-        "pricing"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-26"
-    },
-    {
-      "conditions": "Free via Google AI Studio; account + API key; no card required",
-      "model": "gemma-3n-e2b-it",
-      "model_name": "Gemma 3n 2B",
-      "provider_model_id": "gemma-3n-e2b-it",
-      "source_ids": [
-        "pricing"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-26"
-    },
-    {
-      "conditions": "Free via Google AI Studio; account + API key; no card required",
-      "model": "gemma-3n-e4b-it",
-      "model_name": "Gemma 3n 4B",
-      "provider_model_id": "gemma-3n-e4b-it",
-      "source_ids": [
-        "pricing"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-26"
-    },
-    {
-      "conditions": "Free via Google AI Studio; account + API key; no card required",
       "limits": {
         "rpd": 1000,
         "rpm": 15,
@@ -409,7 +354,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 25,
+  "reviewed_count": 20,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -420,7 +365,7 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 21,
+    "free": 16,
     "needs_followup": 2,
     "rejected": 2
   }

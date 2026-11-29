@@ -44,20 +44,13 @@
       "verified": "2026-11-26"
     },
     {
-      "conditions": "Available with trial API key (1000 calls/month, 20 rpm per chat model). Embedding models use separate pricing.",
       "limits": {
         "rpd": 33,
         "rpm": 20
       },
       "model": "command-a",
-      "model_name": "Command A Reasoning",
-      "provider_model_id": "command-a-reasoning-08-2025",
-      "source_ids": [
-        "cohere-api-keys",
-        "cohere-models"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "model_name": "Command-A (03-2025)",
+      "provider_model_id": "command-a-03-2025"
     },
     {
       "conditions": "Available with trial API key (1000 calls/month, 20 rpm per chat model). Embedding models use separate pricing.",
@@ -82,7 +75,7 @@
         "rpm": 20
       },
       "model": "command-a-translate",
-      "model_name": "Command A Translate",
+      "model_name": "Command A Translate (08-2025)",
       "provider_model_id": "command-a-translate-08-2025",
       "source_ids": [
         "cohere-api-keys",
@@ -98,7 +91,7 @@
         "rpm": 20
       },
       "model": "command-a-vision",
-      "model_name": "Command A Vision",
+      "model_name": "Command A Vision (07-2025)",
       "provider_model_id": "command-a-vision-07-2025",
       "source_ids": [
         "cohere-api-keys",
@@ -161,7 +154,7 @@
         "requests_per_month": 1000
       },
       "model": "command-r7b-arabic",
-      "model_name": "Command R7B Arabic",
+      "model_name": "Command R7B Arabic (02-2025)",
       "provider_model_id": "command-r7b-arabic-02-2025",
       "source_ids": [
         "cohere-api-keys",
@@ -299,7 +292,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 16,
+  "reviewed_count": 15,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -310,6 +303,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 16
+    "free": 15
   }
 }

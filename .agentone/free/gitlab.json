@@ -9,18 +9,8 @@
     "value": "POST /api/v4/chat/completions (self-managed only)",
     "verified": "2026-11-26"
   },
-  "candidate_count": 14,
+  "candidate_count": 11,
   "candidates": [
-    {
-      "model": "duo-chat-gpt-5-1",
-      "model_name": "Agentic Chat (GPT-5.1)",
-      "provider_model_id": "duo-chat-gpt-5-1",
-      "source_ids": [
-        "gitlab-duo-pricing"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-11-26"
-    },
     {
       "model": "duo-chat-gpt-5-2",
       "model_name": "Agentic Chat (GPT-5.2)",
@@ -75,26 +65,6 @@
       "model": "duo-chat-gpt-5-4-nano",
       "model_name": "Agentic Chat (GPT-5.4 Nano)",
       "provider_model_id": "duo-chat-gpt-5-4-nano",
-      "source_ids": [
-        "gitlab-duo-pricing"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-11-26"
-    },
-    {
-      "model": "duo-chat-gpt-5-codex",
-      "model_name": "Agentic Chat (GPT-5 Codex)",
-      "provider_model_id": "duo-chat-gpt-5-codex",
-      "source_ids": [
-        "gitlab-duo-pricing"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-11-26"
-    },
-    {
-      "model": "duo-chat-gpt-5-mini",
-      "model_name": "Agentic Chat (GPT-5 Mini)",
-      "provider_model_id": "duo-chat-gpt-5-mini",
       "source_ids": [
         "gitlab-duo-pricing"
       ],
@@ -170,7 +140,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 14,
+  "reviewed_count": 11,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -181,6 +151,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "rejected": 14
+    "rejected": 11
   }
 }

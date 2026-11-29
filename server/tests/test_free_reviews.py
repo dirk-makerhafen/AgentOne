@@ -138,17 +138,18 @@ def test_collect_reviews_reports_unknown_ids_and_invalid_limits(tmp_path):
     _setup(tmp_path, base, review)
 
     result = collect_reviews(tmp_path)
-    codes = {issue.code for issue in result.errors}
+    error_codes = {issue.code for issue in result.errors}
+    warning_codes = {issue.code for issue in result.warnings}
 
-    assert "unknown-source-id" in codes
-    assert "invalid-limit" in codes
-    assert "unknown-model" in codes
+    assert "unknown-source-id" in error_codes
+    assert "invalid-limit" in error_codes
+    assert "unknown-model" in warning_codes
     # Only canonical numeric limits survive into a merged document.
     candidate = result.documents["groq.json"]["candidates"][0]
     assert candidate["limits"] == {"rpm": 30}
 
 
-def test_collect_reviews_requires_gate_and_exact_provider_model_id(tmp_path):
+def test_collect_reviews_ignores_stale_provider_model_id(tmp_path):
     base = _base_document([_candidate("gpt-oss-120b", "openai/gpt-oss-120b")])
     review = _review(
         models={
@@ -164,10 +165,29 @@ def test_collect_reviews_requires_gate_and_exact_provider_model_id(tmp_path):
     _setup(tmp_path, base, review)
 
     result = collect_reviews(tmp_path)
-    codes = {issue.code for issue in result.errors}
 
-    assert "provider-model-id-mismatch" in codes
-    assert "missing-gate" in codes
+    assert not result.errors
+    assert any(issue.code == "provider-model-id-mismatch" for issue in result.warnings)
+    candidate = result.documents["groq.json"]["candidates"][0]
+    assert "verdict" not in candidate
+    assert candidate["provider_model_id"] == "openai/gpt-oss-120b"
+
+
+def test_collect_reviews_requires_gate_for_payment_gated(tmp_path):
+    base = _base_document([_candidate("gpt-oss-120b", "openai/gpt-oss-120b")])
+    review = _review(
+        models={
+            "gpt-oss-120b": _free_entry(
+                verdict="payment_gated",
+                gate="",
+            )
+        }
+    )
+    _setup(tmp_path, base, review)
+
+    result = collect_reviews(tmp_path)
+
+    assert any(issue.code == "missing-gate" for issue in result.errors)
 
 
 def test_collect_reviews_reports_missing_reviews_directory(tmp_path):
@@ -179,13 +199,53 @@ def test_collect_reviews_reports_missing_reviews_directory(tmp_path):
     assert any(issue.code == "missing-reviews-dir" for issue in result.errors)
 
 
-def test_collect_reviews_rejects_review_for_unknown_provider(tmp_path):
+def test_collect_reviews_ignores_stale_provider_review(tmp_path):
     base = _base_document([_candidate("gpt-oss-120b", "openai/gpt-oss-120b")])
     _setup(tmp_path, base, _review(provider="other", models={}))
 
     result = collect_reviews(tmp_path)
 
-    assert any(issue.code == "unknown-provider" for issue in result.errors)
+    assert not result.errors
+    assert any(issue.code == "unknown-provider" for issue in result.warnings)
+    assert set(result.documents) == {"groq.json"}
+
+
+def test_collect_reviews_ignores_stale_models_but_keeps_active_verdicts(tmp_path):
+    base = _base_document([_candidate("gpt-oss-120b", "openai/gpt-oss-120b")])
+    review = _review(
+        models={
+            "gpt-oss-120b": _free_entry(),
+            "retired-model": _free_entry("retired/id"),
+        }
+    )
+    _setup(tmp_path, base, review)
+
+    result = collect_reviews(tmp_path)
+
+    assert not result.errors
+    assert any(issue.code == "unknown-model" for issue in result.warnings)
+    by_model = {item["model"]: item for item in result.documents["groq.json"]["candidates"]}
+    assert by_model["gpt-oss-120b"]["verdict"] == "free"
+    assert result.counts["reviewed"] == 1
+
+
+def test_merge_free_reviews_command_writes_with_stale_reviews(tmp_path):
+    base = _base_document([_candidate("gpt-oss-120b", "openai/gpt-oss-120b")])
+    review = _review(models={"retired-model": _free_entry("retired/id")})
+    _setup(tmp_path, base, review)
+    output = tmp_path / "free"
+
+    call_command(
+        "merge_free_reviews",
+        root=tmp_path,
+        candidates_dir=tmp_path / "candidates",
+        reviews_dir=tmp_path / "reviews",
+        output_dir=output,
+        stdout=StringIO(),
+    )
+
+    assert (output / "groq.json").exists()
+    assert (output / "index.json").exists()
 
 
 def test_sync_merged_is_idempotent_and_prunes_only_merged_files(tmp_path):

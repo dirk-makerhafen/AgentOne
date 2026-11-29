@@ -95,7 +95,9 @@ plus `aliases` and `sources` provenance.
 `temperature`, `modalities`, `open_weights`, `context_window`,
 `max_output_tokens`, `cost`, `status`, `provider_model_id` (plus all
 `provider_model_ids` seen upstream), catalog ranks/quotas/limits, `variants`
-(collapsed slugs), `aliases` and `sources`.
+(collapsed slugs), `aliases` and `sources`. When a model slug equals its
+provider slug (for example `morph/morph`), the model is written to
+`<model>.model.json` so it cannot overwrite the provider record.
 
 The same model may have a record under several providers: opencode's curated
 set stays authoritative for each of those providers, and free-catalog data is
@@ -149,13 +151,22 @@ and all raw IDs remain in `aliases`. The winning variant's `provider_model_id`
 stays primary, and every raw ID used by that provider is retained in
 `provider_model_ids`. An exact-base `canonical_id` is preferred when one exists.
 
-### Date cutoff
+### Date cutoffs
 
-Models whose newest known `release_date` / `last_updated` year is before 2025
-are dropped together with their offerings; providers left with no offerings are
-dropped too. Undated models are kept (missing data is not evidence of age), and
-a pre-2025 release with a 2025+ update stays. The cutoff is
-`MODEL_CUTOFF_YEAR` in `registry/catalog/build.py`.
+Both `refresh_catalog` and `refresh_free` accept `--age-cutoff MONTHS` and
+`--knowledge-cutoff MONTHS`, measured as calendar months back from today:
+
+- **age** uses the newest of `release_date` / `last_updated` (default **18**
+  months),
+- **knowledge** uses `knowledge_cutoff` (also read as upstream `knowledge`;
+  default **24** months).
+
+A model is dropped if **either** date is older than its cutoff, together with
+its offerings; providers left with no offerings are dropped too. A missing date
+is kept (missing data is not evidence of age), as is a model with no date at
+all. Pass `0` to disable either check. The defaults live in
+`registry/catalog/dates.py`; the same cutoffs apply to the base catalog and to
+free-candidate extraction.
 
 ### Usable-API filter
 
@@ -174,10 +185,12 @@ per-model endpoints (for example `azure-cognitive-services`) and models left
 with no provider.
 
 After opencode base selection, free-catalog additions, version consolidation,
-the date cutoff and the API filter the dataset is **101 providers and 2,717
-model records** (2,818 JSON files). All base-catalog providers have a non-empty
-`api_base`; the two account-scoped free-created gateways are the only exception
-(and Cloudflare is explicitly out of scope for now).
+the date cutoffs and the API filter, the current cached sources with the default
+18/24-month cutoffs produce **95 providers and 1,973 model records** (2,068 JSON
+files). These counts move with the cutoffs and with today's date. All
+base-catalog providers have a non-empty `api_base`; the two account-scoped
+free-created gateways are the only exception (and Cloudflare is explicitly out
+of scope for now).
 
 Every generated provider and model file also carries `catalog_updated_at`, a UTC
 ISO-8601 timestamp of the last generation pass that actually changed that
@@ -266,10 +279,11 @@ task files in `docs/free-tier-verification/` fill these in place on
 `.agentone/providers/<provider>/<provider>.json`; all generated fields are
 rewritten normally.
 
-With the current cached sources this produces **84 candidate files plus
-`index.json`** in the free-tier cache, covering **815 candidates**, and creates
-**382 new model files** plus **32 minimal provider files** for offerings that
-were not in the base catalog.
+With the current cached sources and the default 18/24-month cutoffs this
+produces **81 candidate files plus `index.json`** in the free-tier cache,
+covering **746 candidates**, and creates **421 new model files** for offerings
+that were not in the base catalog. The exact counts depend on the cutoffs and
+on today's date.
 
 ## Scope / next step
 

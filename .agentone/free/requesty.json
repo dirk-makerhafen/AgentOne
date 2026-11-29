@@ -8,7 +8,7 @@
     "value": "https://router.requesty.ai/v1",
     "verified": "2026-11-26"
   },
-  "candidate_count": 5,
+  "candidate_count": 4,
   "candidates": [
     {
       "conditions": "200 requests/day free tier; account required",
@@ -19,22 +19,6 @@
       "model_name": "Gemma 4 31B (Requesty)",
       "notes": "Router-based free tier",
       "provider_model_id": "google/gemma-4-31b-it",
-      "source_ids": [
-        "requesty-free-models",
-        "requesty-docs"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-27"
-    },
-    {
-      "conditions": "200 requests/day free tier; account required",
-      "limits": {
-        "rpd": 200
-      },
-      "model": "muse-glimmer-30b",
-      "model_name": "Muse Glimmer 30B (Requesty)",
-      "notes": "Router-based free tier",
-      "provider_model_id": "nvidia/muse-glimmer-30b",
       "source_ids": [
         "requesty-free-models",
         "requesty-docs"
@@ -112,7 +96,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 5,
+  "reviewed_count": 4,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -123,6 +107,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 5
+    "free": 4
   }
 }

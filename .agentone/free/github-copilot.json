@@ -8,7 +8,7 @@
     "value": "N/A — no standalone free API",
     "verified": "2026-11-26"
   },
-  "candidate_count": 24,
+  "candidate_count": 16,
   "candidates": [
     {
       "model": "claude-haiku-4-5",
@@ -44,16 +44,6 @@
       "model": "claude-opus-41",
       "model_name": "Claude Opus 4.1",
       "provider_model_id": "claude-opus-41",
-      "source_ids": [
-        "github-copilot-pricing"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-11-26"
-    },
-    {
-      "model": "claude-sonnet-4",
-      "model_name": "Claude Sonnet 4",
-      "provider_model_id": "claude-sonnet-4",
       "source_ids": [
         "github-copilot-pricing"
       ],
@@ -121,66 +111,6 @@
       "verified": "2026-11-26"
     },
     {
-      "model": "gpt-4-1",
-      "model_name": "GPT-4.1",
-      "provider_model_id": "gpt-4.1",
-      "source_ids": [
-        "github-copilot-pricing"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-11-26"
-    },
-    {
-      "model": "gpt-5",
-      "model_name": "GPT-5",
-      "provider_model_id": "gpt-5",
-      "source_ids": [
-        "github-copilot-pricing"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-11-26"
-    },
-    {
-      "model": "gpt-5-1",
-      "model_name": "GPT-5.1",
-      "provider_model_id": "gpt-5.1",
-      "source_ids": [
-        "github-copilot-pricing"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-11-26"
-    },
-    {
-      "model": "gpt-5-1-codex",
-      "model_name": "GPT-5.1-Codex",
-      "provider_model_id": "gpt-5.1-codex",
-      "source_ids": [
-        "github-copilot-pricing"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-11-26"
-    },
-    {
-      "model": "gpt-5-1-codex-max",
-      "model_name": "GPT-5.1-Codex-max",
-      "provider_model_id": "gpt-5.1-codex-max",
-      "source_ids": [
-        "github-copilot-pricing"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-11-26"
-    },
-    {
-      "model": "gpt-5-1-codex-mini",
-      "model_name": "GPT-5.1-Codex-mini",
-      "provider_model_id": "gpt-5.1-codex-mini",
-      "source_ids": [
-        "github-copilot-pricing"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-11-26"
-    },
-    {
       "model": "gpt-5-2",
       "model_name": "GPT-5.2",
       "provider_model_id": "gpt-5.2",
@@ -231,16 +161,6 @@
       "verified": "2026-11-26"
     },
     {
-      "model": "gpt-5-mini",
-      "model_name": "GPT-5-mini",
-      "provider_model_id": "gpt-5-mini",
-      "source_ids": [
-        "github-copilot-pricing"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-11-26"
-    },
-    {
       "model": "grok-code-fast-1",
       "model_name": "Grok Code Fast 1",
       "provider_model_id": "grok-code-fast-1",
@@ -269,7 +189,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 24,
+  "reviewed_count": 16,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -280,6 +200,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "rejected": 24
+    "rejected": 16
   }
 }

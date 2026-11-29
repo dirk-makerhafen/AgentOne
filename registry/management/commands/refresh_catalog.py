@@ -8,6 +8,7 @@ from typing import Any
 from django.core.management.base import BaseCommand, CommandError
 
 from registry.catalog.build import build_dataset
+from registry.catalog.dates import DEFAULT_AGE_CUTOFF_MONTHS, DEFAULT_KNOWLEDGE_CUTOFF_MONTHS
 from registry.catalog.sources import cache_dir, fetch_sources
 from registry.catalog.write import generation_timestamp, sync_dataset
 from runtime.paths import agentone_root
@@ -44,6 +45,26 @@ class Command(BaseCommand):
             default=None,
             help="raw source cache directory (default: docs/free-tier-verification/var/provider-catalog)",
         )
+        parser.add_argument(
+            "--age-cutoff",
+            type=int,
+            default=DEFAULT_AGE_CUTOFF_MONTHS,
+            metavar="MONTHS",
+            help=(
+                f"drop models whose newest release/update date is older than this many "
+                f"calendar months (default: {DEFAULT_AGE_CUTOFF_MONTHS}; 0 disables)"
+            ),
+        )
+        parser.add_argument(
+            "--knowledge-cutoff",
+            type=int,
+            default=DEFAULT_KNOWLEDGE_CUTOFF_MONTHS,
+            metavar="MONTHS",
+            help=(
+                f"drop models whose knowledge date is older than this many calendar months "
+                f"(default: {DEFAULT_KNOWLEDGE_CUTOFF_MONTHS}; 0 disables)"
+            ),
+        )
 
     def handle(self, *args: Any, **options: Any) -> None:
         root = Path(options["root"]) if options["root"] else agentone_root()
@@ -57,7 +78,11 @@ class Command(BaseCommand):
                 f"at {target_cache}."
             )
 
-        providers, models = build_dataset(bundle)
+        providers, models = build_dataset(
+            bundle,
+            age_cutoff=options["age_cutoff"],
+            knowledge_cutoff=options["knowledge_cutoff"],
+        )
         summary = sync_dataset(
             providers,
             models,
@@ -69,6 +94,7 @@ class Command(BaseCommand):
 
         self.stdout.write(
             f"Catalog from {len(sources)} sources: {', '.join(sources)}\n"
+            f"  cutoffs:     age={options['age_cutoff']}mo, knowledge={options['knowledge_cutoff']}mo\n"
             f"  providers:   {len(providers)}\n"
             f"  model files: {len(models)}\n"
             f"  files:       {summary['total_files']} "

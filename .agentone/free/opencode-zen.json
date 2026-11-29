@@ -8,7 +8,7 @@
     "value": "https://opencode.ai/inference/openai/v1",
     "verified": "2026-11-28"
   },
-  "candidate_count": 24,
+  "candidate_count": 22,
   "candidates": [
     {
       "conditions": "Free tier access",
@@ -96,20 +96,6 @@
     },
     {
       "conditions": "Free tier access",
-      "model": "gpt-5-nano",
-      "model_name": "GPT-5 Nano",
-      "provider_model_id": "gpt-5-nano",
-      "source_ids": [
-        "opencode-zen-source-0",
-        "opencode-zen-source-1",
-        "opencode-zen-source-2",
-        "opencode-zen-source-3"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-28"
-    },
-    {
-      "conditions": "Free tier access",
       "model": "grok-code",
       "model_name": "Grok Code Fast 1",
       "provider_model_id": "grok-code",
@@ -155,20 +141,6 @@
       "model": "jev-1-13",
       "model_name": "Jev 1.13 Free",
       "provider_model_id": "jev-1.13-free",
-      "source_ids": [
-        "opencode-zen-source-0",
-        "opencode-zen-source-1",
-        "opencode-zen-source-2",
-        "opencode-zen-source-3"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-28"
-    },
-    {
-      "conditions": "Free tier access",
-      "model": "kimi-k2-5",
-      "model_name": "Kimi K2.5",
-      "provider_model_id": "kimi-k2.5",
       "source_ids": [
         "opencode-zen-source-0",
         "opencode-zen-source-1",
@@ -377,7 +349,7 @@
     }
   ],
   "reviewed_at": "2026-11-28",
-  "reviewed_count": 24,
+  "reviewed_count": 22,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -388,6 +360,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 24
+    "free": 22
   }
 }
