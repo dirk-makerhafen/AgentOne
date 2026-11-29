@@ -35,7 +35,9 @@ Never edit generated files in this task.
    exists and, if so, its `reviewed_at` date. A review older than 30 days is
    stale.
 3. Open the provider file and note whether it is missing any of
-   `description`, `setup_instructions` or `url`.
+   `description`, `setup_instructions` or `url`. A missing `litellm_prefix` is
+   **not** missing metadata: most providers are OpenAI-compatible and correctly
+   leave it unset.
 4. Prioritize in this order:
    a. no review file yet;
    b. review file older than 30 days;

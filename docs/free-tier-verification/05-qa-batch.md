@@ -50,6 +50,10 @@ Never edit generated fields, model files, or the reviewed dataset in
     flag discovery-only URLs as a problem.
 11. Dates are current, and no `_generated_by` key exists in a review file.
 12. No unrelated generated file was modified.
+13. Every `litellm_prefix` is either absent or an exact native LiteLLM key that
+    `litellm.get_llm_provider("<prefix>/probe")` resolves unchanged. No trailing
+    slashes, guessed slugs, or `openai`/`openai-compatible` values; providers
+    with a custom `api_base` have no prefix.
 
 ## Done
 

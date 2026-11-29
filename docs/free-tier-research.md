@@ -86,7 +86,10 @@ Only these keys may be curated in a generated provider file:
 `doc`, `litellm_prefix`, `wire`, `research_sources`. Do not edit `_generated_by`
 or any other generated field. Omit unverifiable fields; never write `null`
 placeholders. `default_api_key: "public"` is only for a documented keyless free
-path.
+path. `litellm_prefix` is optional: absence means OpenAI-compatible routing via
+`openai/` plus the provider's `api_base`. Only set it to an exact native LiteLLM
+key (no trailing slash, no invented slug), and leave it unset when a custom
+`api_base` is needed — a prefix makes the caller ignore that base.
 
 ### Verification (`03`)
 

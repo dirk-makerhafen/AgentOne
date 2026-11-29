@@ -416,7 +416,7 @@ File: `server/models/providers/api_provider.py`
 | `setup_instructions` | `TextField(65000)` | Setup steps from the provider manifest |
 | `api_key_url` | `CharField(512, blank)` | Where to obtain a key |
 | `default_api_key` | `CharField(512, blank)` | Keyless access (e.g. `public`); excluded from observable events |
-| `litellm_prefix` | `CharField(64, blank)` | LiteLLM native prefix (e.g. `groq`, `gemini`); empty = OpenAI-compatible (`openai/` + `url` api_base) |
+| `litellm_prefix` | `CharField(64, blank)` | Exact native LiteLLM key (e.g. `groq`, `gemini`, `together_ai`), no trailing slash; empty = OpenAI-compatible (`openai/` + `url` api_base). Never set for custom-base gateways. |
 | `limit_parallel_calls` | `IntegerField(default=0)` | 0 = unlimited |
 
 ### AiModel

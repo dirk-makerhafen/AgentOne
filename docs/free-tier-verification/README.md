@@ -64,7 +64,9 @@ Agent-writable:
 - in `.agentone/providers/<provider>/<provider>.json`, only:
   `description`, `setup_instructions`, `url`, `api_key_url`,
   `default_api_key`, `doc`, `litellm_prefix`, `wire`, `research_sources`.
-  The writers preserve these across regeneration.
+  The writers preserve these across regeneration. `litellm_prefix` is optional:
+  leave it out for OpenAI-compatible/custom-base providers; set it only to an
+  exact native LiteLLM key (see task `02`).
 
 Command-written:
 

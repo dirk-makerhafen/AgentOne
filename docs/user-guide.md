@@ -530,6 +530,8 @@ For an endpoint that is not in the generated catalog (for example a local OMLX
 installation), use **Add a custom provider** on the Providers page. Enter a name,
 the OpenAI-compatible base URL (e.g. `http://127.0.0.1:8000/v1`), an optional
 API key, and select **Runs locally** / **No API key required** as appropriate.
+Leave **LiteLLM prefix** empty for OpenAI-compatible endpoints; only fill it with
+an exact native LiteLLM provider key when the service is not OpenAI-compatible.
 Then select the new provider in the table and, in the right panel, either choose
 **Load models from API** (`GET {base URL}/models`) or **Add model manually** with
 the exact provider-side model id. Both create routable offering rows; custom

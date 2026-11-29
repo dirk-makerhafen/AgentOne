@@ -52,8 +52,11 @@ pages, public `/v1/models` responses, or a safe live request.
 
 1. Find the provider's official website, console/signup page, API docs,
    pricing/free-tier page and key-management page.
-2. Confirm whether the API is OpenAI-compatible, which LiteLLM prefix applies,
-   and whether any special headers are required.
+2. Confirm whether the API is OpenAI-compatible and whether LiteLLM has a
+   **native** integration for it. Most providers are ordinary OpenAI-compatible
+   endpoints and should keep `litellm_prefix` unset. If a native integration
+   exists, verify its exact prefix as described under Write; never guess one
+   from the provider slug.
 3. Use official sources only. Add every URL you rely on to `research_sources`.
 
 ## Write
@@ -79,7 +82,22 @@ pages, public `/v1/models` responses, or a safe live request.
    needed.
 6. `default_api_key: "public"` — only when the documented free path needs no
    user-specific key. Do not use it merely because getting a key is easy.
-7. `litellm_prefix` — only when verified, e.g. `groq` or `openrouter`.
+7. `litellm_prefix` — optional, and **absence is the correct value** for an
+   OpenAI-compatible endpoint. Set it only when LiteLLM has a native provider
+   handler for the service (e.g. `groq`, `gemini`, `anthropic`, `together_ai`).
+   The value must be the exact key LiteLLM accepts: no trailing slash, no
+   `openai`/`openai-compatible`, no invented slug. Check with:
+
+   ```bash
+   venv/bin/python -c 'import litellm; print(litellm.get_llm_provider("groq/probe"))'
+   ```
+
+   The result must be `('probe', 'groq', None, ...)`; if LiteLLM raises
+   `BadRequestError` or the model comes back as `/probe`, the prefix is wrong.
+   `AuthenticationError` means the key is valid but needs credentials (e.g.
+   `github_copilot`).
+   Leave the field out when the provider needs a custom `api_base`: a prefix
+   makes the caller ignore `api_base` and use LiteLLM's own endpoint.
 8. `wire` — only when verified. Include `wire_verified: "YYYY-MM-DD"` and only
    confirmed transports/headers. Otherwise omit the whole block.
 9. Omit any field you cannot verify. Never write `null` placeholders.

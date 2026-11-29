@@ -89,15 +89,40 @@ def _extract_retry_after_seconds(exc) -> float | None:
     return extract_retry_after_seconds(exc)
 
 
+def _native_litellm_prefix(value: Any) -> str:
+    """Return *value* only when LiteLLM accepts it as a native provider key.
+
+    Curated ``litellm_prefix`` values can be stale (an invented slug, a
+    trailing slash, or ``openai-compatible``).  Those are not LiteLLM
+    providers: using them produces ``BadRequestError`` at call time.  Treat
+    them exactly like an empty prefix so the OpenAI-compatible route with the
+    provider's own ``api_base`` is used instead.
+    """
+    prefix = (getattr(value, "litellm_prefix", value) or "").strip()
+    if not prefix or prefix.endswith("/"):
+        return ""
+    try:
+        model, provider, _, _ = litellm.get_llm_provider(f"{prefix}/probe-model")
+    except Exception as exc:  # pylint: disable=broad-exception-caught
+        # Some native handlers (e.g. github_copilot) resolve the provider but
+        # need credentials before get_llm_provider returns.  They are still
+        # valid prefixes; only "provider not provided" is a real rejection.
+        return prefix if "AuthenticationError" in type(exc).__name__ else ""
+    return prefix if model == "probe-model" and provider == prefix else ""
+
+
 def _get_litellm_model_name(provider: Any, api_model_id: str) -> str:
     """Map an :class:`ApiProvider` to the LiteLLM model string.
 
-    Providers with a ``litellm_prefix`` (e.g. ``groq``, ``gemini``,
-    ``openrouter``) are routed through LiteLLM's native provider:
-    ``{prefix}/{model}``.  Everyone else is OpenAI-compatible and is routed
-    through ``openai/`` with the provider's ``url`` as the ``api_base``.
+    Providers with an exact native ``litellm_prefix`` (e.g. ``groq``,
+    ``gemini``, ``openrouter``) are routed through LiteLLM's own provider:
+    ``{prefix}/{model}``.  Everyone else — including custom-base gateways and
+    providers whose prefix is absent, blank or not a real LiteLLM key — is
+    OpenAI-compatible and routed through ``openai/`` with the provider's
+    ``url`` as the ``api_base``.  Never put a trailing slash in the prefix:
+    ``groq/`` would produce ``groq//model``.
     """
-    prefix = (getattr(provider, "litellm_prefix", "") or "").strip()
+    prefix = _native_litellm_prefix(provider)
     if prefix:
         return f"{prefix}/{api_model_id}"
     return f"openai/{api_model_id}"
@@ -292,7 +317,7 @@ def run_streaming_query(
     )
     if aimodel and aimodel.supports_reasoning:
         args["reasoning_effort"] = session.reasoning_effort
-    if api_provider is not None and not (api_provider.litellm_prefix or "").strip():
+    if api_provider is not None and not _native_litellm_prefix(api_provider):
         args["api_base"] = api_provider.url
         # Local OpenAI-compatible servers never see the top-level
         # reasoning_effort (LiteLLM drops it as unsupported).  The only

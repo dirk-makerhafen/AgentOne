@@ -1,7 +1,7 @@
 import importlib.util
 from pathlib import Path
 
-from django.test import TestCase
+from django.test import SimpleTestCase, TestCase
 
 from registry.loader.load_providers import load_providers_manifest
 from server.models.providers.api_provider import ApiProvider
@@ -21,7 +21,7 @@ def _load_call_llm():
     return module
 
 
-class LiteLLMRoutingTest(TestCase):
+class LiteLLMRoutingTest(SimpleTestCase):
     """Routing from an ``ApiProvider`` to a LiteLLM model string."""
 
     @classmethod
@@ -62,6 +62,23 @@ class LiteLLMRoutingTest(TestCase):
             self.call_llm._get_litellm_model_name(None, "some-model"),
             "openai/some-model",
         )
+
+    def test_invalid_prefixes_fall_back_to_openai(self):
+        """Stale curated slugs or trailing slashes must not break calls."""
+        for prefix in ("invented-gateway", "groq/", "openai-compatible", "   "):
+            with self.subTest(prefix=prefix):
+                provider = ApiProvider(
+                    name="Legacy", url="https://example.test/v1", litellm_prefix=prefix
+                )
+                self.assertEqual(
+                    self.call_llm._get_litellm_model_name(provider, "model-v1"),
+                    "openai/model-v1",
+                )
+                self.assertEqual(self.call_llm._native_litellm_prefix(provider), "")
+
+    def test_exact_native_prefix_is_kept(self):
+        provider = ApiProvider(name="Groq", litellm_prefix="groq")
+        self.assertEqual(self.call_llm._native_litellm_prefix(provider), "groq")
 
 
 class LiteLLMPrefixLoadingTest(TestCase):

@@ -277,7 +277,9 @@ writers: `description`, `setup_instructions`, `url`, `api_key_url`,
 `default_api_key`, `doc`, `litellm_prefix`, `wire` and `research_sources`. The
 task files in `docs/free-tier-verification/` fill these in place on
 `.agentone/providers/<provider>/<provider>.json`; all generated fields are
-rewritten normally.
+rewritten normally. `litellm_prefix` stays absent for OpenAI-compatible/custom
+base endpoints; when present it must be an exact native LiteLLM provider key,
+not a display slug or a value with a trailing slash.
 
 With the current cached sources and the default 18/24-month cutoffs this
 produces **81 candidate files plus `index.json`** in the free-tier cache,
