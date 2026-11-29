@@ -7,18 +7,29 @@
   "api_base": "https://api.jiekou.ai/openai",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
   "doc": "https://docs.jiekou.ai/docs/support/quickstart?utm_source=github_models.dev",
+  "setup_instructions": "1. Register at https://jiekou.vip/user/login using Google or GitHub authentication 2. Create an API key at https://jiekou.vip/settings/key-management 3. Top up your account balance at https://jiekou.vip/billing 4. Send requests with Authorization: Bearer {API Key} to https://api.jiekou.ai/openai",
+  "api_key_url": "https://jiekou.vip/settings/key-management",
   "env": [
     "JIEKOU_API_KEY"
   ],
-  "model_count": 51,
+  "description": "Jiekou AI (接口AI) is a one-stop multi-model API relay platform providing access to 100+ models from major providers including OpenAI, Anthropic, Google, DeepSeek, and Grok. The API is OpenAI-compatible with pay-as-you-go billing; an account balance is required to make requests.",
+  "litellm_prefix": "openai",
   "name": "Jiekou.AI",
   "npm": "@ai-sdk/openai-compatible",
   "slug": "jiekou",
+  "url": "https://jiekou.ai/",
   "sources": [
     {
       "provider": "jiekou",
       "raw_id": "jiekou",
       "source": "opencode-models-api"
     }
+  ],
+  "research_sources": [
+    "https://jiekou.ai/",
+    "https://en.jiekou.ai/en",
+    "https://docs.jiekou.ai/docs/support/quickstart",
+    "https://docs.jiekou.ai/docs/models/reference-authentication",
+    "https://docs.litellm.ai/docs/providers/openai_compatible"
   ]
 }

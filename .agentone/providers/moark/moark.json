@@ -5,15 +5,25 @@
     "moark"
   ],
   "api_base": "https://moark.com/v1",
+  "api_key_url": "https://moark.ai/dashboard/tokens",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "doc": "https://moark.com/docs/openapi/v1#tag/%E6%96%87%E6%9C%AC%E7%94%9F%E6%88%90",
+  "description": "MoArk AI is a GPU cloud platform offering an OpenAI-compatible serverless API with access to 100+ open-source models including DeepSeek, Qwen, and Flux. New accounts receive 100 free model calls per day with no GPU setup required.",
+  "doc": "https://moark.ai/docs/openapi/v1",
   "env": [
     "MOARK_API_KEY"
   ],
   "model_count": 2,
   "name": "Moark",
   "npm": "@ai-sdk/openai-compatible",
+  "setup_instructions": "1. Register an account via Gitee at https://moark.ai and log in. 2. Generate an access token at https://moark.ai/dashboard/tokens. 3. Point your OpenAI-compatible client at https://api.moark.ai/v1 with your token as the Bearer authorization header.",
   "slug": "moark",
+  "url": "https://moark.ai",
+  "research_sources": [
+    "https://moark.ai/",
+    "https://moark.ai/docs/getting-started",
+    "https://moark.ai/docs/integrations/intro",
+    "https://moark.ai/docs/openapi/v1"
+  ],
   "sources": [
     {
       "provider": "moark",

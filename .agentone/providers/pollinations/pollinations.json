@@ -3,10 +3,14 @@
   "aliases": [
     "pollinations"
   ],
+  "api_key_url": "https://enter.pollinations.ai/keys",
   "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "description": "Pollinations is a friendly open-source generative AI platform that provides text, images, video, audio, and realtime voice generation through a single API. It offers OpenAI-compatible endpoints at gen.pollinations.ai/v1, routing requests to models from OpenAI, Anthropic, Mistral, DeepSeek, and others through a unified interface.",
+  "doc": "https://gen.pollinations.ai/docs",
   "generated_from": "free-candidates",
   "model_count": 1,
   "name": "pollinations",
+  "setup_instructions": "1. Create an API key at https://enter.pollinations.ai/keys (choose the sk_* secret key type for backend use). 2. Use the key in the Authorization header (Bearer token) when calling the OpenAI-compatible endpoint at https://gen.pollinations.ai/v1.",
   "slug": "pollinations",
   "sources": [
     {
@@ -14,5 +18,12 @@
       "raw_id": "sana",
       "source": "freellmapi-catalog"
     }
+  ],
+  "url": "https://pollinations.ai/",
+  "research_sources": [
+    "https://pollinations.ai/",
+    "https://gen.pollinations.ai/docs",
+    "https://enter.pollinations.ai/keys",
+    "https://raw.githubusercontent.com/pollinations/pollinations/main/APIDOCS.md"
   ]
 }
