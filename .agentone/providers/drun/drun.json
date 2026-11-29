@@ -5,15 +5,19 @@
     "drun"
   ],
   "api_base": "https://chat.d.run/v1",
+  "api_key_url": "https://console.d.run/",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "doc": "https://www.d.run",
+  "description": "d.run is an enterprise-grade AI compute platform developed by DaoCloud (a CNCF-verified Kubernetes provider). It provides a unified platform for compute management, model gallery, model deployment, inference, and AI application building with efficient heterogeneous GPU scheduling and OpenAI-compatible API endpoints.",
+  "doc": "https://docs.d.run/models/index.html",
   "env": [
     "DRUN_API_KEY"
   ],
   "model_count": 2,
   "name": "D.Run (China)",
   "npm": "@ai-sdk/openai-compatible",
+  "setup_instructions": "1. Register an account at https://console.d.run/ using your email or phone number. 2. After logging in, navigate to LLM Studio > API Keys and click Create to generate an API key (save it immediately as it won't be shown again). 3. Use your API key as a Bearer token in the Authorization header when calling model endpoints. 4. Point your OpenAI-compatible client at https://chat.d.run/v1 and use the model identifiers from the model gallery.",
   "slug": "drun",
+  "url": "https://d.run/",
   "sources": [
     {
       "provider": "drun",

@@ -4,6 +4,9 @@
     "Deep Infra",
     "deepinfra"
   ],
+  "description": "DeepInfra is an AI inference cloud providing an OpenAI-compatible API for 200+ open-source models — LLMs, vision, embeddings, image generation, video, speech, and more. Pay-as-you-go pricing with no long-term contracts, private GPU deployments, dedicated GPU clusters (B200/B300), SOC 2 and ISO 27001 certified, and a zero data retention policy.",
+  "setup_instructions": "1. Sign up at https://deepinfra.com.\n2. Get your API key from the Dashboard at https://deepinfra.com/dash/keys.\n3. Set the DEEPINFRA_API_KEY environment variable.\n4. Point your OpenAI-compatible SDK to https://api.deepinfra.com/v1/openai — no code changes required.\n5. Add funds to your account or set a spending limit in the dashboard to start making API calls.",
+  "url": "https://deepinfra.com",
   "api_base": "https://api.deepinfra.com/v1",
   "api_base_source": "sdk-default",
   "catalog_updated_at": "2026-11-24T03:40:43Z",

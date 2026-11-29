@@ -6,6 +6,7 @@
   ],
   "api_base": "https://api.deepseek.com",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "description": "DeepSeek is an AI company offering a suite of advanced language models via a REST API. The API is compatible with the OpenAI and Anthropic formats, supporting models like deepseek-flash (V4.1-Flash-1017) and deepseek-v4-pro (V4-Pro-0813). Models feature up to 1M context windows, thinking/reasoning modes, tool calls, vision (Flash), JSON output, and additional APIs for web search, file parsing/OCR, TTS, and ASR.",
   "developer": "DeepSeek",
   "doc": "https://api-docs.deepseek.com/quick_start/pricing",
   "env": [
@@ -14,7 +15,9 @@
   "model_count": 2,
   "name": "DeepSeek",
   "npm": "@ai-sdk/openai-compatible",
+  "setup_instructions": "1. Visit the DeepSeek Platform at https://platform.deepseek.com and create an account (or log in).\n2. Navigate to the API Keys section and generate a new API key.\n3. Set the API key as an environment variable: `export DEEPSEEK_API_KEY=sk-...`\n4. Use the OpenAI-compatible endpoint at https://api.deepseek.com — set `base_url` to this URL and `api_key` to your key.\n5. For Anthropic-compatible requests, use https://api.deepseek.com/anthropic instead.\n6. Available models: `deepseek-flash` (V4.1-Flash-1017, 1M context, vision, up to 384K output) and `deepseek-v4-pro` (V4-Pro-0813, 1M context, no vision).\n7. The API supports thinking/reasoning modes, tool calls, JSON mode, and streaming responses. See https://api-docs.deepseek.com for full documentation and pricing.",
   "slug": "deepseek-platform",
+  "url": "https://platform.deepseek.com",
   "sources": [
     {
       "provider": "deepseek",
