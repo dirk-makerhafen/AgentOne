@@ -52,12 +52,12 @@ class Command(BaseCommand):
         parser.add_argument(
             "--token",
             default=None,
-            help=f"ZeroEval bearer token (default: ${ZEROEVAL_KEY_ENV}) or legacy secret file",
+            help=f"ZeroEval bearer token (default: ${ZEROEVAL_KEY_ENV})",
         )
         parser.add_argument(
             "--offline",
             action="store_true",
-            help="reuse cached or snapshot leaderboard data without network access",
+            help="reuse cached leaderboard data without network access",
         )
         action = parser.add_mutually_exclusive_group()
         action.add_argument(

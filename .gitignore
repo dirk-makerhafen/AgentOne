@@ -40,10 +40,6 @@ config/settings_local.py
 .shadowgit
 cert.pem
 key.pem
-# dont git track raw files, they can be downloaded any time.
-docs/free-tier-research/raw/
-docs/free-tier-research/scripts/secret_api_keys
-
 # Free-tier / provider research cache: re-creatable dev inputs kept in the
 # checkout so agents can work on them, but never versioned.
 docs/free-tier-verification/var/

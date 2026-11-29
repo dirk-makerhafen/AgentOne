@@ -6,7 +6,7 @@ that fed model-card frontmatter.  This module keeps that idea in the catalog
 pipeline:
 
 * ``download_leaderboard`` refreshes the raw inputs in the free-tier cache and
-  rebuilds a deterministic ``leaderboard.csv``;
+  rebuilds a deterministic ``leaderboard.csv`` (offline runs reuse that cache);
 * ``match_leaderboard`` maps leaderboard IDs onto canonical model slugs using
   exact, normalized and alias matches from the generated model files;
 * ``apply_ranks`` writes ``leaderboard_id`` / ``leaderboard_rank`` /
@@ -35,9 +35,6 @@ LEADERBOARD_DIRNAME = "leaderboard"
 LEADERBOARD_CSV = "leaderboard.csv"
 SCORES_JSON = "model_scores.json"
 RANKS_FILE = Path("docs/model-ranks.md")
-_REPO_ROOT = Path(__file__).resolve().parents[2]
-SNAPSHOT_PATH = _REPO_ROOT / "docs/free-tier-research/raw/rankings/leaderboard.csv"
-SNAPSHOT_SCORES_PATH = _REPO_ROOT / "docs/free-tier-research/raw/rankings/model_scores.json"
 HF_PARQUET_URL = (
     "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/"
     "resolve/main/text/latest-00000-of-00001.parquet"
@@ -45,7 +42,6 @@ HF_PARQUET_URL = (
 ZEROEVAL_URL = "https://api.zeroeval.com/stats/v1/scores"
 ZEROEVAL_CATEGORIES = ("code", "coding", "reasoning", "agents", "tool_calling")
 ZEROEVAL_KEY_ENV = "ZEROEVAL_API_KEY"
-LEGACY_KEY_FILE = _REPO_ROOT / "docs/free-tier-research/scripts/secret_api_keys"
 
 RANK_FIELDS = ("leaderboard_id", "leaderboard_rank", "leaderboard_rank_estimated")
 _ESTIMATE = re.compile(r"^~\s*(\d+)$")
@@ -111,17 +107,7 @@ def zeroeval_token(explicit: str | None = None) -> str | None:
     """Resolve the ZeroEval bearer token without ever printing it."""
     if explicit:
         return explicit
-    env = os.environ.get(ZEROEVAL_KEY_ENV, "").strip()
-    if env:
-        return env
-    if LEGACY_KEY_FILE.is_file():
-        for line in LEGACY_KEY_FILE.read_text(encoding="utf-8").splitlines():
-            if ":" not in line:
-                continue
-            name, value = line.split(":", 1)
-            if name.strip().upper() in ("ZEROEVAL", "ZEROEVAL_API_KEY"):
-                return value.strip()
-    return None
+    return os.environ.get(ZEROEVAL_KEY_ENV, "").strip() or None
 
 
 def _download_parquet(cache_dir: Path) -> dict[str, list[float]]:
@@ -287,48 +273,11 @@ def read_csv(path: Path) -> list[dict[str, Any]]:
         return rows
 
 
-def _snapshot_scores(path: Path) -> tuple[dict[str, list[float]], dict[str, str]]:
-    """Fold the legacy score snapshot into the current key/name convention.
-
-    The live feeds rotate older models out. Keeping the snapshot as a lower
-    priority layer means those models keep a rank instead of silently becoming
-    blank in the curated table. The snapshot benchmark is namespaced so its
-    ratings form a separate TrueSkill contest rather than mixing two dataset
-    vintages into one.
-    """
-    if not Path(path).is_file():
-        return {}, {}
-    payload = json.loads(Path(path).read_text(encoding="utf-8"))
-    scores: dict[str, list[float]] = {}
-    names: dict[str, str] = {}
-    if isinstance(payload, dict):
-        for key, value in payload.items():
-            model_id, _, benchmark = str(key).partition("\t")
-            slug = _match_key(model_id)
-            if not slug:
-                continue
-            if isinstance(value, list):
-                ratings = [float(item) for item in value]
-            elif value is not None:
-                ratings = [float(value)]
-            else:
-                continue
-            scores.setdefault(f"{slug}\tsnapshot_{benchmark or 'hf_elo'}", []).extend(ratings)
-    csv_path = Path(path).with_name("leaderboard.csv")
-    if csv_path.is_file():
-        for row in read_csv(csv_path):
-            slug = _match_key(row["Model ID"])
-            if slug and row.get("Name"):
-                names.setdefault(slug, row["Name"])
-    return scores, names
-
-
 def download_leaderboard(
     cache_dir: Path,
     *,
     token: str | None = None,
     offline: bool = False,
-    snapshot: Path | None = None,
 ) -> tuple[list[dict[str, Any]], list[str]]:
     """Return ranked rows plus human-readable warnings about the fetch."""
     cache_dir = Path(cache_dir)
@@ -350,26 +299,16 @@ def download_leaderboard(
             scores.update(zeroeval_scores)
             names.update(zeroeval_names)
             orgs.update(zeroeval_orgs)
-            snapshot_path = Path(snapshot) if snapshot else SNAPSHOT_PATH
-            legacy_scores, legacy_names = _snapshot_scores(
-                snapshot_path.with_name(SNAPSHOT_SCORES_PATH.name)
-            )
-            merged_scores = {**legacy_scores, **scores}
-            merged_names = {**legacy_names, **names}
-            rows = compute_leaderboard(merged_scores, merged_names, orgs)
-            scores = merged_scores
+            rows = compute_leaderboard(scores, names, orgs)
             write_json(cache_dir / SCORES_JSON, scores)
             _write_csv(output, rows)
             return rows, warnings
         except Exception as exc:  # noqa: BLE001 - fall back to cached data
             warnings.append(f"live leaderboard download failed ({exc}); using cached data")
 
-    for candidate in (output, snapshot or SNAPSHOT_PATH):
-        if candidate and Path(candidate).is_file():
-            return read_csv(candidate), warnings
-    raise RuntimeError(
-        f"no leaderboard data available: checked {output} and {snapshot or SNAPSHOT_PATH}"
-    )
+    if output.is_file():
+        return read_csv(output), warnings
+    raise RuntimeError(f"no leaderboard data available: checked {output}")
 
 
 def display_name(name: Any, slug: str) -> str:

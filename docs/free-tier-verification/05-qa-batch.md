@@ -21,8 +21,8 @@ review file changed in the current work, or ask for the list.
   `default_api_key`, `doc`, `litellm_prefix`, `wire`, `research_sources`.
 - Files under `docs/free-tier-verification/var/free-tier/reviews/`.
 
-Never edit generated fields, model files, the reviewed dataset in
-`.agentone/free/`, or `docs/free-tier-research/`.
+Never edit generated fields, model files, or the reviewed dataset in
+`.agentone/free/`.
 
 ## Checks
 

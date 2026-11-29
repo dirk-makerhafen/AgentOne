@@ -17,8 +17,8 @@ given, ask for it.
 
 `docs/free-tier-verification/var/free-tier/reviews/<PROVIDER>.json`
 
-Never edit the reviewed dataset in `.agentone/free/`, model files, the generated
-fields of the provider file, or `docs/free-tier-research/`.
+Never edit the reviewed dataset in `.agentone/free/`, model files, or the
+generated fields of the provider file.
 
 ## Expected review shape
 

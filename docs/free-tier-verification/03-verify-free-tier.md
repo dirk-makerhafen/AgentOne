@@ -20,8 +20,7 @@ Work from the repository root. Set `PROVIDER` to the provider slug, for example
 
 Write only `docs/free-tier-verification/var/free-tier/reviews/<PROVIDER>.json`. This file
 is curated and must not contain `_generated_by`. Never edit the reviewed dataset
-in `.agentone/free/`, any model file, the generated fields of the provider file,
-or `docs/free-tier-research/`.
+in `.agentone/free/`, any model file, or the generated fields of the provider file.
 
 ## Discovery sources (leads only)
 

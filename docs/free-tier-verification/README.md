@@ -77,7 +77,8 @@ Command-written:
   `--candidates-dir`, `--reviews-dir` and `--output-dir` override those defaults
   (useful for isolated test runs).
 
-Never edit `docs/free-tier-research/`; it is legacy research being retired.
+The old `docs/free-tier-research/` tree is gone; see
+[`../free-tier-research.md`](../free-tier-research.md) for the current workflow.
 
 ## What counts as free
 

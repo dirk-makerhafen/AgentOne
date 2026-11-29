@@ -318,9 +318,9 @@ re-reviewed yet.
 ## Model leaderboard ranks
 
 `venv/bin/python manage.py sync_model_ranks --root .agentone` downloads the
-current LMArena ratings and ZeroEval benchmark scores, folds in the legacy
-snapshot so older models keep a rank, and rebuilds a deterministic
-`leaderboard.csv` under `docs/free-tier-verification/var/free-tier/leaderboard/`. It maps
+current LMArena ratings and ZeroEval benchmark scores and rebuilds a
+deterministic `leaderboard.csv` under
+`docs/free-tier-verification/var/free-tier/leaderboard/`. It maps
 leaderboard IDs onto canonical model slugs (exact, normalized, then provider
 aliases) and writes `leaderboard_id` plus `leaderboard_rank` onto every provider
 record for a matched model. Rank fields are curated overlays: catalog regeneration
@@ -341,5 +341,4 @@ imports only the filled cells back into the model JSON files. Filled cells are
 also preserved by later refreshes; blank cells are re-derived from the live
 leaderboard. `--offline` reuses cached data, `--export` regenerates the table
 from ranks currently in the model files, and `--dry-run` reports without writing.
-The ZeroEval token comes from `$ZEROEVAL_API_KEY`, falling back to the legacy
-`docs/free-tier-research/scripts/secret_api_keys` file.
+The ZeroEval token comes from `$ZEROEVAL_API_KEY` (or `--token`).

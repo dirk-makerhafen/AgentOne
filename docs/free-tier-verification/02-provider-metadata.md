@@ -31,7 +31,6 @@ research_sources
 Do not edit or remove `_generated_by`, `catalog_updated_at`, `sources`,
 `model_count`, `provider`, `api_base`, or any other key. Do not touch model
 files, the reviewed dataset in `.agentone/free/`, or the free-tier cache.
-Never edit `docs/free-tier-research/`; it is legacy research.
 
 ## Discovery sources (leads only)
 
