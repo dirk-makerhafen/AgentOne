@@ -153,10 +153,14 @@ def test_remote_check_is_not_performed_on_page_render(monkeypatch, fake_cache, r
     assert version_module.update_status(repo)["remote_commit"] == ""
 
 
-def test_update_status_reports_behind_count(monkeypatch, fake_cache, repo):
+def test_update_status_reports_behind_count_and_changelog(monkeypatch, fake_cache, repo):
     _git_results(monkeypatch, _base_results({
         ("rev-parse", "origin/main"): "bbbbbbbbbbbbbbbb",
         ("rev-list", "--count", "HEAD..origin/main"): "2",
+        ("log", "--no-merges", "--format=%h%x09%s", "--max-count=30", "HEAD..origin/main"): (
+            "bbbbbbb\tAdd feature\n"
+            "aaaaaaa\tFix bug\n"
+        ),
     }))
 
     status = version_module.update_status(repo, refresh=True)
@@ -164,6 +168,10 @@ def test_update_status_reports_behind_count(monkeypatch, fake_cache, repo):
     assert status["available"] is True
     assert status["behind"] == 2
     assert status["remote_short_commit"] == "bbbbbbb"
+    assert status["changelog"] == [
+        {"short": "bbbbbbb", "subject": "Add feature"},
+        {"short": "aaaaaaa", "subject": "Fix bug"},
+    ]
 
 
 def test_locally_ahead_checkout_is_not_an_update(monkeypatch, fake_cache, repo):

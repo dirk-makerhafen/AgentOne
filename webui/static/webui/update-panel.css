@@ -65,6 +65,28 @@
     color: var(--muted);
 }
 
+#agentone-update-panel .update-changelog {
+    margin-top: 10px;
+    font-size: 12px;
+}
+#agentone-update-panel .update-changelog > summary {
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 11px;
+    user-select: none;
+}
+#agentone-update-panel .update-changelog > summary:hover { color: var(--text); }
+#agentone-update-panel .update-changelog-list {
+    margin: 6px 0 0 18px;
+    padding: 0;
+    max-height: 220px;
+    overflow: auto;
+    font-size: 11px;
+    line-height: 1.55;
+}
+#agentone-update-panel .update-changelog-list li { margin: 2px 0; }
+#agentone-update-panel .update-changelog-list code { font-size: 11px; }
+
 /* Dirty worktree guidance -------------------------------------------------- */
 #agentone-update-panel .dirty-worktree {
     margin-top: 12px;

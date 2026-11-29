@@ -4162,6 +4162,12 @@ def update_panel(monkeypatch):
         "home_dir": "/Users/test/.agentone",
         "is_git": True,
         "remote_short_commit": "def5678",
+        "behind": 2,
+        "changelog": [
+            {"short": "def5678", "subject": "Add thing"},
+            {"short": "abc0001", "subject": "Fix bug"},
+        ],
+        "changelog_truncated": False,
         "update_available": True,
         "run": None,
         "is_running": False,
@@ -4188,7 +4194,10 @@ def test_system_tab_renders_update_card(client, update_panel):
     body = response.content.decode()
     assert 'id="agentone-update-panel"' in body
     assert "0.1.0+abc1234" in body
-    assert "update available" in body
+    assert "2 updates available" in body
+    assert "What’s new" in body
+    assert "Add thing" in body
+    assert "Fix bug" in body
 
 
 @pytest.mark.django_db

@@ -3,7 +3,17 @@
     <div class="detail-row"><span class="detail-row-label">Installed version</span><span class="detail-row-value">{{ update.version }}</span></div>
     <div class="detail-row"><span class="detail-row-label">Release</span><span class="detail-row-value">{{ update.release|default:"—" }}</span></div>
     <div class="detail-row"><span class="detail-row-label">Commit</span><span class="detail-row-value"><code>{{ update.short_commit|default:"—" }}</code>{% if update.branch %} on {{ update.branch }}{% endif %}</span></div>
-    <div class="detail-row"><span class="detail-row-label">Remote</span><span class="detail-row-value">{% if update.remote_short_commit %}<code>{{ update.remote_short_commit }}</code> — {% if update.update_available %}<span class="key-badge key-warn">update available</span>{% else %}up to date{% endif %}{% else %}unknown{% endif %}</span></div>
+    <div class="detail-row"><span class="detail-row-label">Remote</span><span class="detail-row-value">{% if update.remote_short_commit %}<code>{{ update.remote_short_commit }}</code> — {% if update.update_available %}<span class="key-badge key-warn">{{ update.behind }} update{{ update.behind|pluralize }} available</span>{% else %}up to date{% endif %}{% else %}unknown{% endif %}</span></div>
+    {% if update.changelog %}
+    <details class="update-changelog">
+        <summary>What’s new ({{ update.changelog|length }} commit{{ update.changelog|length|pluralize }}{% if update.changelog_truncated %}, showing latest {{ update.changelog|length }}{% endif %})</summary>
+        <ul class="update-changelog-list">
+            {% for entry in update.changelog %}
+            <li><code>{{ entry.short }}</code> {{ entry.subject }}</li>
+            {% endfor %}
+        </ul>
+    </details>
+    {% endif %}
 
     {% if not update.is_git %}
     <p class="insights-empty">Updates require a git checkout. Reinstall with the installer to enable them.</p>

@@ -218,20 +218,43 @@ def update_status(path=None, refresh: bool = False) -> dict:
     """
     local = get_version_info(path, refresh=refresh)
     remote = get_remote_commit(path, refresh=refresh)
+    root = repo_path(path)
     behind = 0
+    changelog: list[dict[str, str]] = []
     if local["is_git"] and local["branch"] and local["branch"] != "HEAD":
         count = _git(
             ["rev-list", "--count", f"HEAD..origin/{local['branch']}"],
-            repo_path(path),
+            root,
             timeout=5,
         )
         if count and count.isdigit():
             behind = int(count)
+        if behind > 0:
+            raw_log = _git(
+                [
+                    "log",
+                    "--no-merges",
+                    "--format=%h%x09%s",
+                    "--max-count=30",
+                    f"HEAD..origin/{local['branch']}",
+                ],
+                root,
+                timeout=5,
+            ) or ""
+            for line in raw_log.splitlines():
+                if not line.strip():
+                    continue
+                short, sep, subject = line.partition("\t")
+                if sep:
+                    changelog.append({"short": short.strip(), "subject": subject.strip()})
+                else:
+                    changelog.append({"short": short.strip(), "subject": ""})
     return {
         **local,
         "remote_commit": remote,
         "remote_short_commit": remote[:7] if remote else "",
         "behind": behind,
+        "changelog": changelog,
         "available": bool(remote and behind > 0),
     }
 

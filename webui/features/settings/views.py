@@ -438,6 +438,7 @@ def _update_context(request) -> dict:
             "dirty": False, "dirty_paths": [], "dirty_kind": "clean",
             "is_git": False, "remote_short_commit": "",
             "available": False, "commit": "", "remote_commit": "",
+            "behind": 0, "changelog": [],
         }
 
     from runtime.paths import agentone_home
@@ -466,6 +467,9 @@ def _update_context(request) -> dict:
         "home_dir": str(agentone_home()),
         "is_git": status["is_git"],
         "remote_short_commit": status["remote_short_commit"],
+        "behind": status.get("behind", 0),
+        "changelog": status.get("changelog") or [],
+        "changelog_truncated": status.get("behind", 0) > len(status.get("changelog") or []),
         "update_available": status["available"],
         "run": run,
         "is_running": running,
