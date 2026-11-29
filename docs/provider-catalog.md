@@ -183,7 +183,10 @@ Every generated provider and model file also carries `catalog_updated_at`, a UTC
 ISO-8601 timestamp of the last generation pass that actually changed that
 record. It is distinct from a model's upstream `last_updated` (release/update
 date). Unchanged files keep their previous stamp, so rerunning either command
-does not rewrite the dataset or churn timestamps.
+does not rewrite the dataset or churn timestamps. OpenAI-style `/v1/models`
+feeds that echo the fetch time in `created` (for example OpenCode Zen/Go) are
+treated the same way: the first value written for a record is kept, so a fresh
+fetch with only a new `created` value is not a content change.
 
 ## Free-offering extraction (part 1)
 

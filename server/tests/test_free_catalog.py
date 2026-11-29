@@ -427,6 +427,31 @@ def test_sync_free_models_stamps_generated_files(tmp_path):
     assert json.loads(model_file.read_text(encoding="utf-8"))[CATALOG_UPDATED_AT] == first
 
 
+def test_sync_free_models_keeps_fetch_time_created_stable(tmp_path):
+    """Live model lists echo the fetch time in ``created``; that is not a change."""
+    bundle = _bundle()
+    item = bundle.provider_models["groq"]["data"]["data"][0]
+    item["created"] = 1795935304
+    providers, models = build_dataset(bundle)
+    prepared = prepare_free_output(build_free_dataset(bundle, providers), providers, models)
+    model_file = tmp_path / "providers" / "groq" / "hidden-model.json"
+
+    first = sync_free_models(prepared["providers"], prepared["models"], tmp_path, updated_at="2026-11-29T00:00:00Z")
+    assert first["written"] > 0
+    before = model_file.read_text(encoding="utf-8")
+    assert json.loads(before)["created"] == 1795935304
+
+    # A fresh upstream response carries a new request timestamp, nothing else.
+    item["created"] = 1795966407
+    refreshed = prepare_free_output(build_free_dataset(bundle, providers), providers, models)
+    again = sync_free_models(refreshed["providers"], refreshed["models"], tmp_path, updated_at="2026-11-29T12:00:00Z")
+
+    assert again["written"] == 0
+    assert again["unchanged"] == first["total_files"]
+    assert model_file.read_text(encoding="utf-8") == before
+    assert json.loads(before)[CATALOG_UPDATED_AT] == "2026-11-29T00:00:00Z"
+
+
 def test_sync_free_models_writes_and_prunes_only_free_generated_files(tmp_path):
     bundle = _bundle()
     providers, models = build_dataset(bundle)

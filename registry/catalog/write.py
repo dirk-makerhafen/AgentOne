@@ -52,6 +52,11 @@ def write_json(path: Path, data: Any) -> None:
 
 FREE_INDEX_FILE = "index.json"
 CATALOG_UPDATED_AT = "catalog_updated_at"
+# OpenAI-style ``/v1/models`` endpoints echo the time of the request in
+# ``created``.  Several upstream feeds (notably OpenCode Zen/Go) do that, so a
+# fresh fetch changes the value even though the model did not.  Keep the first
+# value written for a record instead of treating it as a content change.
+VOLATILE_FIELDS = frozenset({"created"})
 
 
 def dataset_paths(
@@ -162,6 +167,68 @@ def _with_update_timestamp(
     return {**record, CATALOG_UPDATED_AT: updated_at}
 
 
+def _without_volatile(value: Any) -> Any:
+    """Deep copy of *value* with volatile fields removed."""
+    if isinstance(value, dict):
+        return {
+            key: _without_volatile(item)
+            for key, item in value.items()
+            if key not in VOLATILE_FIELDS
+        }
+    if isinstance(value, list):
+        return [_without_volatile(item) for item in value]
+    return value
+
+
+def _stable_key(value: Any) -> str | None:
+    """Identity for matching list items while ignoring volatile fields."""
+    if not isinstance(value, dict):
+        return None
+    try:
+        return json.dumps(
+            _without_volatile(value), sort_keys=True, ensure_ascii=False, default=str
+        )
+    except (TypeError, ValueError):  # pragma: no cover - defensive
+        return None
+
+
+def _preserve_volatile(existing: Any, record: Any) -> Any:
+    """Copy volatile values from the matching existing item into *record*."""
+    if isinstance(record, dict):
+        result = {
+            key: _preserve_volatile(existing.get(key) if isinstance(existing, dict) else None, value)
+            for key, value in record.items()
+        }
+        if isinstance(existing, dict):
+            for field in VOLATILE_FIELDS & existing.keys():
+                if field in result:
+                    result[field] = existing[field]
+        return result
+    if isinstance(record, list) and isinstance(existing, list):
+        by_key: dict[str, Any] = {}
+        for item in existing:
+            key = _stable_key(item)
+            if key is not None:
+                by_key.setdefault(key, item)
+        result = []
+        for index, item in enumerate(record):
+            key = _stable_key(item)
+            match = by_key.get(key)
+            if match is None and key is None and index < len(existing):
+                match = existing[index]
+            result.append(_preserve_volatile(match, item))
+        return result
+    return record
+
+
+def _with_preserved_volatile_fields(path: Path, record: dict[str, Any]) -> dict[str, Any]:
+    """Keep volatile upstream values (e.g. fetch-time ``created``) stable."""
+    existing = read_json(path, {})
+    if not isinstance(existing, dict):
+        return record
+    return _preserve_volatile(existing, record)
+
+
 def _remove_empty_dirs(base: Path, *, remove_base: bool = False) -> None:
     if not base.is_dir():
         return
@@ -199,6 +266,7 @@ def sync_dataset(  # pylint: disable=too-many-arguments
         record = _with_preserved_evidence(path, record)
         record = _with_preserved_provider_fields(path, record)
         record = _with_preserved_rank_fields(path, record)
+        record = _with_preserved_volatile_fields(path, record)
         record = _with_update_timestamp(path, record, stamp)
         text = json.dumps(record, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
         if path.exists():
@@ -258,6 +326,7 @@ def sync_free_models(
         record = _with_preserved_evidence(path, record)
         record = _with_preserved_provider_fields(path, record)
         record = _with_preserved_rank_fields(path, record)
+        record = _with_preserved_volatile_fields(path, record)
         record = _with_update_timestamp(path, record, stamp)
         text = json.dumps(record, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
         if path.exists():
