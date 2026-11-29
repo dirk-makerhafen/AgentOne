@@ -6,14 +6,19 @@
   ],
   "api_base": "https://api.x.ai/v1",
   "api_base_source": "sdk-default",
+  "api_key_url": "https://console.x.ai/api-keys",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "doc": "https://docs.x.ai/docs/models",
+  "default_api_key": "XAI_API_KEY",
+  "description": "xAI (Grok) provides an OpenAI-compatible API for its Grok language models including Grok 4.7, Grok 3, and Grok 3 Mini. The API is pay-as-you-go with no free tier; users must add funds to their console account before making requests.",
+  "doc": "https://docs.x.ai/developers/quickstart",
   "env": [
     "XAI_API_KEY"
   ],
+  "litellm_prefix": "xai",
   "model_count": 10,
   "name": "xAI",
   "npm": "@ai-sdk/xai",
+  "setup_instructions": "1. Create an account at https://console.x.ai (X/Twitter account required).<br>2. Generate an API key at https://console.x.ai/api-keys.<br>3. Set the XAI_API_KEY environment variable to your key.<br>4. Point an OpenAI-compatible client at https://api.x.ai/v1.<br>5. Add funds to your console account before making API calls.",
   "slug": "xai",
   "sources": [
     {
@@ -21,5 +26,15 @@
       "raw_id": "xai",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "research_sources": [
+    "https://docs.x.ai/overview",
+    "https://docs.x.ai/developers/quickstart",
+    "https://docs.x.ai/developers/models",
+    "https://docs.x.ai/developers/pricing",
+    "https://console.x.ai/",
+    "https://docs.litellm.ai/docs/providers/xai"
+  ],
+  "url": "https://x.ai",
+  "wire": "xAI (Grok) provides an OpenAI-compatible API for Grok language models on a pay-as-you-go basis. Requires X/Twitter account for console access."
 }
