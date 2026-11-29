@@ -1,4 +1,6 @@
 from __future__ import annotations
+import secrets
+import string
 from typing import TYPE_CHECKING, Any
 
 from django.utils import timezone
@@ -754,10 +756,10 @@ class CallScheduler:
         # Declare the review target on the child session settings.
         settings = SettingsModel(extra_settings={"review_task_call_id": call.pk})
         settings.save()
-
+        rnd = ''.join(secrets.choice(string.ascii_letters + string.digits) for _ in range(4))
         child_session = parent_session.spawn_subagent(
             "approval_decider",
-            name=f"approval-review:{call.pk}:{datetime.now().strftime('%Y.%m.%d-%H:%M:%S')}",
+            name=f"approval-review:{call.pk}:{datetime.now().strftime('%Y.%m.%d-%H:%M:%S.%f')[:-3]}-{rnd}",
             display_name=f"Approval review of {call.task_definition.name} call #{call.pk}",
             description=brief[:100],
             workspace=parent_session.workspace,

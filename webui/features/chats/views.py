@@ -6,6 +6,8 @@ import json
 import logging
 import re
 from datetime import datetime
+import secrets
+import string
 from urllib.parse import urlencode
 
 from django.core.cache import cache
@@ -887,9 +889,10 @@ def subagent_open(request, session_id: int):
         runtime = session_model.get_runtime()
         if name not in runtime.allowedSubagentNames:
             return HttpResponse("Subagent is not available in this session.", status=400)
+        rnd = ''.join(secrets.choice(string.ascii_letters + string.digits) for _ in range(4))
         child = runtime.spawn_subagent(
             name,
-            name=f"user-launch:{name}:{datetime.now().strftime('%Y.%m.%d-%H:%M:%S')}",
+            name=f"user-launch:{name}:{datetime.now().strftime('%Y.%m.%d-%H:%M:%S.%f')[:-3]}-{rnd}",
             description="User-created subagent session",
             session_type=SessionType.SUBSESSION,
             group_key="subagent:manual",
@@ -1510,8 +1513,9 @@ def fork_chat(request, session_id: int):
         runtime = session_model.get_runtime()
         if runtime.agent.get_version_model() is None:
             return redirect("webui:chat", session_id=session_id)
+        rnd = ''.join(secrets.choice(string.ascii_letters + string.digits) for _ in range(4))
         child = runtime.fork(
-            name=f"p{session_model.pk}:fork:{datetime.now().strftime('%Y.%m.%d-%H:%M:%S')}",
+            name=f"p{session_model.pk}:fork:{datetime.now().strftime('%Y.%m.%d-%H:%M:%S.%f')[:-3]}-{rnd}",
             description=f"Forked from message #{message.pk}",
             session_type=SessionType.SESSION,
             group_key="chat:fork",

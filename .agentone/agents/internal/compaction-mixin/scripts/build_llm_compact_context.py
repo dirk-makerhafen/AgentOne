@@ -1,4 +1,6 @@
 from __future__ import annotations
+import secrets
+import string
 from typing import List
 
 from runtime.session.session import Session
@@ -175,7 +177,8 @@ def build_llm_compact_context(
 
     # Attempt suffix: SessionModel is get_or_create'd by name, so a retry
     # within the same second must not reuse the dead fork's session.
-    session_name = f"p{_session.model.pk}:compaction:{datetime.now().strftime('%Y.%m.%d-%H:%M:%S')}"
+    rnd = ''.join(secrets.choice(string.ascii_letters + string.digits) for _ in range(4))
+    session_name = f"p{_session.model.pk}:compaction:{datetime.now().strftime('%Y.%m.%d-%H:%M:%S.%f')[:-3]}-{rnd}"
     if compact_attempt:
         session_name += f":a{compact_attempt}"
 
@@ -189,9 +192,10 @@ def build_llm_compact_context(
     # stay identical (KV/prompt cache preserved), but any other attempted
     # call aborts the fork instead of letting it wander the old task — the
     # parent then reforks cache-hot.
+    rnd = ''.join(secrets.choice(string.ascii_letters + string.digits) for _ in range(4))
     child_session = _session.fork(
         name=session_name,
-        description=f"Session compaction for {_session.name} at {datetime.now().strftime('%Y.%m.%d-%H:%M:%S')}",
+        description=f"Session compaction for {_session.name} at {datetime.now().strftime('%Y.%m.%d-%H:%M:%S.%f')[:-3]}-{rnd}",
         session_type=SessionType.SUBTASK_COMPACT,
         group_key="internal:compaction",
         anchor=boundary,

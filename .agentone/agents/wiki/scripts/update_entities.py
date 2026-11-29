@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import datetime
 import re
+import secrets
+import string
 import sys
 from pathlib import Path
 
@@ -998,9 +1000,10 @@ def _spawn_entity_session(_session, tag: str, brief: str, extra_parts: list | No
     *extra_parts* (label/content evidence parts) are delivered after the
     instruction brief, exactly like the timeline's multi-part messages.
     """
+    rnd = ''.join(secrets.choice(string.ascii_letters + string.digits) for _ in range(4))
     ok, _, session_pk, ref = _spawn_baseagent(
         _session,
-        name=f"p{_session.model.pk}:entity:{re.sub(r'[^a-zA-Z0-9]+', '_', tag)[:40]}:{datetime.datetime.now().strftime('%Y.%m.%d-%H:%M:%S')}",
+        name=f"p{_session.model.pk}:entity:{re.sub(r'[^a-zA-Z0-9]+', '_', tag)[:40]}:{datetime.datetime.now().strftime('%Y.%m.%d-%H:%M:%S.%f')[:-3]}-{rnd}",
         description=f"Entity {tag}",
         brief=brief,
         extra_parts=extra_parts,

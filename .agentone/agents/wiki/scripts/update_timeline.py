@@ -5,6 +5,8 @@ from __future__ import annotations
 import datetime
 import re
 from pathlib import Path
+import secrets
+import string
 
 from runtime.session.session import Session
 from server.models.settings import ReasoningEffort
@@ -1030,9 +1032,10 @@ def double_check_summary(_session, raw_path, summary_path, lint_results=None):
 
     # baseagent is visibility: internal → excluded from the subagent allowlist
     # by design; allow_internal falls back to resolving it by name.
+    rnd = ''.join(secrets.choice(string.ascii_letters + string.digits) for _ in range(4))
     child_session = _session.spawn_subagent(
         "baseagent",
-        name=f"p{_session.model.pk}:baseagent:{datetime.datetime.now().strftime('%Y.%m.%d-%H:%M:%S')}",
+        name=f"p{_session.model.pk}:baseagent:{datetime.datetime.now().strftime('%Y.%m.%d-%H:%M:%S.%f')[:-3]}-{rnd}",
         description=f"Double-check {summary_path} against {raw_path}",
         session_type=SessionType.SUBTASK_DELEGATE,
         group_key="wiki:timeline-review",

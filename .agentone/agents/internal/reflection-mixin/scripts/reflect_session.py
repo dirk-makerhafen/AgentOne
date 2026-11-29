@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import secrets
+import string
 import time
 from datetime import datetime
 from typing import Any
@@ -104,8 +106,9 @@ def reflect_session(
         # moved under us. Skip instead of forking on a stale range.
         return None
 
+    rnd = ''.join(secrets.choice(string.ascii_letters + string.digits) for _ in range(4))
     child_session = _session.fork(
-        name=f"p{_session.model.pk}:reflection:{datetime.now().strftime('%Y.%m.%d-%H:%M:%S')}",
+        name=f"p{_session.model.pk}:reflection:{datetime.now().strftime('%Y.%m.%d-%H:%M:%S.%f')[:-3]}-{rnd}",
         description=f"Reflection fork for {_session.name}",
         session_type=SessionType.SUBTASK_HOOK,
         group_key="internal:reflection",

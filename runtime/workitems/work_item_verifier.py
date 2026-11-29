@@ -23,6 +23,8 @@ still ends ``ENDED_SUCCESS`` — green is exactly what failure looks like
 from __future__ import annotations
 
 import json
+import secrets
+import string
 from typing import Any
 
 from django.utils import timezone
@@ -278,10 +280,10 @@ class WorkItemVerifier:
         # Declare the review target on the child session settings.
         settings = SettingsModel(extra_settings={"verify_work_item_id": item.pk})
         settings.save()
-
+        rnd = ''.join(secrets.choice(string.ascii_letters + string.digits) for _ in range(4))
         child_session = executor_session.spawn_subagent(
             WorkItemVerifier.REVIEWER_AGENT_NAME,
-            name=f"workitem-review:{item.pk}:{datetime.now().strftime('%Y.%m.%d-%H:%M:%S')}",
+            name=f"workitem-review:{item.pk}:{datetime.now().strftime('%Y.%m.%d-%H:%M:%S.%f')[:-3]}-{rnd}",
             display_name=f"Verification of work item #{item.pk}",
             description=brief[:100],
             workspace=executor_session.workspace,

@@ -15,6 +15,8 @@ switches do not silently retitle on a different model.
 from __future__ import annotations
 
 from datetime import datetime
+import secrets
+import string
 from typing import Any
 
 from django.conf import settings
@@ -114,9 +116,9 @@ def auto_title_session(
     if not source:
         return None
     source = source[:2000]
-
+    rnd = ''.join(secrets.choice(string.ascii_letters + string.digits) for _ in range(4))
     fork_kwargs: dict[str, Any] = dict(
-        name=f"p{_session.model.pk}:auto-title:{datetime.now().strftime('%Y.%m.%d-%H:%M:%S')}",
+        name=f"p{_session.model.pk}:auto-title:{datetime.now().strftime('%Y.%m.%d-%H:%M:%S.%f')[:-3]}-{rnd}",
         description=f"Auto-title fork for {_session.name}",
         session_type=SessionType.SUBTASK_HOOK,
         group_key="internal:auto-title",
