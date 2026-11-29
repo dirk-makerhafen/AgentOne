@@ -529,6 +529,16 @@ def _checkbox(request, name: str, default: bool = False) -> bool:
     return request.GET.get(name) not in ("", "0", "false")
 
 
+def _request_flag(request, name: str, default: bool = False) -> bool:
+    """Read a GET or POST checkbox; absent means the caller's default."""
+    if request is None:
+        return default
+    values = request.GET if name in request.GET else request.POST
+    if name not in values:
+        return default
+    return values.get(name) not in ("", "0", "false")
+
+
 def _model_groups() -> tuple[dict[str, list], list[str]]:
     """Group enabled model variants by canonical identity, preserving name order.
 
@@ -821,6 +831,17 @@ def _provider_hide_nonfree_default(provider: ApiProvider) -> bool:
     return not any(key.enabled and key.budget > 0 for key in provider.api_keys.all())
 
 
+def _offering_unusable(offering) -> bool:
+    """Whether one provider/model route is disabled or blocked by health.
+
+    A manifest-disabled offering is off by intent; a health-blocked one is
+    off because a probe/call failed (``UNAVAILABLE`` / ``AUTH_ERROR`` are
+    sticky, ``DEGRADED`` / ``CONFIG_ERROR`` last until their retry window).
+    Both are hidden from the rightbar unless "show disabled" is checked.
+    """
+    return not offering.enabled or offering.health_blocks_calls()
+
+
 def _provider_detail_context(
     provider: ApiProvider,
     request=None,
@@ -830,24 +851,20 @@ def _provider_detail_context(
 ) -> dict:
     from server.tasks.probe_model import get_cached_result, is_running
 
-    default_hide = _provider_hide_nonfree_default(provider)
-    if request is None:
-        hide_nonfree = default_hide
-    elif "hide_nonfree" in request.GET:
-        hide_nonfree = request.GET.get("hide_nonfree") not in ("", "0", "false")
-    elif "hide_nonfree" in request.POST:
-        hide_nonfree = request.POST.get("hide_nonfree") not in ("", "0", "false")
-    else:
-        hide_nonfree = default_hide
-
+    hide_nonfree = _request_flag(request, "hide_nonfree", _provider_hide_nonfree_default(provider))
+    show_disabled = _request_flag(request, "show_disabled")
     now = timezone.now()
     status_summary = provider.status_summary()
     key_summaries = {row["id"]: row for row in status_summary["keys"]}
     keys = list(provider.api_keys.all().order_by("-enabled", "pk"))
-    offerings = provider.offerings.filter(enabled=True)
+    offerings = provider.offerings.all() if show_disabled else provider.offerings.filter(enabled=True)
     if hide_nonfree:
         offerings = offerings.filter(is_free=True)
-    models = list(offerings.select_related("api_provider", "model").order_by("name"))
+    models = [
+        offering
+        for offering in offerings.select_related("api_provider", "model").order_by("name")
+        if show_disabled or not _offering_unusable(offering)
+    ]
     representative = _model_representatives()
     description = (provider.description or "").strip() or (
         provider.setup_instructions or ""
@@ -857,6 +874,7 @@ def _provider_detail_context(
         "notice": notice,
         "notice_error": notice_error,
         "hide_nonfree": hide_nonfree,
+        "show_disabled": show_disabled,
         "description": description,
         "health": {**_status_dict(provider.status), "reason": provider.status_reason},
         "status_summary": status_summary,
@@ -888,6 +906,7 @@ def _provider_detail_context(
                 "id": model.pk,
                 "representative_id": representative.get(model.pk, model.pk),
                 "name": model.name,
+                "enabled": model.enabled,
                 "provider_model_id": model.provider_model_id,
                 "rank": _rank_str(
                     model.leaderboard_rank, model.leaderboard_rank_is_estimate

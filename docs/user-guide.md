@@ -543,6 +543,13 @@ API key or every enabled key has a budget of `0` or less; a positive-budget key
 starts it unchecked. The current choice is kept when you add keys or models
 from that panel.
 
+The same panel has a **Show disabled models** checkbox, off by default. With it
+off, the model list only shows routable offerings; manifest-disabled offerings
+and ones currently health-blocked (for example `unavailable` after the provider
+rejects a model id, or `auth error`) are hidden. Turn it on to inspect or test
+those rows again — the current choice is kept across panel actions just like
+**Hide non-free models**.
+
 Rate limits can be set at three levels:
 - **Provider** — parallel call limit
 - **Model** — requests/day, requests/min, tokens/day, tokens/min, parallel calls

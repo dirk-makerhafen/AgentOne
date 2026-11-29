@@ -2019,6 +2019,84 @@ def test_provider_detail_models_are_a_sortable_table_with_rank(client):
     assert b'<span class="muted rp-model-id">unranked-v1</span>' in content
 
 
+@pytest.mark.django_db
+def test_provider_detail_hides_disabled_models_until_asked(client):
+    from server.models.enums.provider_enums import HealthStatus
+    from server.models.providers.ai_model import AiModel as CatalogModel
+    from server.models.providers.ai_model_offering import AiModelOffering
+    from server.models.providers.api_provider import ApiProvider
+
+    provider = ApiProvider.objects.create(name="Disabled filter")
+    live_model = CatalogModel.objects.create(name="Live model")
+    dead_model = CatalogModel.objects.create(name="Unavailable model")
+    off_model = CatalogModel.objects.create(name="Manifest disabled")
+    AiModelOffering.objects.create(
+        api_provider=provider, model=live_model, name="Live model", is_free=True
+    )
+    AiModelOffering.objects.create(
+        api_provider=provider,
+        model=dead_model,
+        name="Unavailable model",
+        provider_model_id="gone-v1",
+        is_free=True,
+        status=HealthStatus.UNAVAILABLE,
+        status_reason="404",
+    )
+    AiModelOffering.objects.create(
+        api_provider=provider,
+        model=off_model,
+        name="Manifest disabled",
+        is_free=True,
+        enabled=False,
+    )
+    url = reverse("webui:provider_detail", args=[provider.pk])
+
+    default = client.get(url).content
+    assert b"Show disabled models" in default
+    assert b'name="show_disabled" value="1" checked' not in default
+    assert b"Live model" in default
+    assert b"Unavailable model" not in default
+    assert b"Manifest disabled" not in default
+
+    shown = client.get(url, {"show_disabled": "1"}).content
+    assert b'name="show_disabled" value="1" checked' in shown
+    assert b"Live model" in shown
+    assert b"Unavailable model" in shown
+    assert b"Manifest disabled" in shown
+    assert b'>unavailable<' in shown
+    assert b'key-missing">disabled' in shown
+
+    assert b"Unavailable model" not in client.get(url, {"show_disabled": "0"}).content
+
+
+@pytest.mark.django_db
+def test_provider_detail_post_forms_preserve_show_disabled(client):
+    from server.models.providers.ai_model import AiModel as CatalogModel
+    from server.models.providers.ai_model_offering import AiModelOffering
+    from server.models.providers.api_provider import ApiProvider
+
+    provider = ApiProvider.objects.create(name="Disabled filter persistence")
+    model = CatalogModel.objects.create(name="Unavailable model")
+    AiModelOffering.objects.create(
+        api_provider=provider, model=model, name="Unavailable model", is_free=True, status="UNAVAILABLE"
+    )
+    url = reverse("webui:settings_provider_models", args=[provider.pk])
+
+    shown = client.post(
+        url,
+        {"action": "add", "provider_model_id": "extra", "show_disabled": "1"},
+        HTTP_HX_REQUEST="true",
+    ).content
+    assert b"Unavailable model" in shown
+
+    hidden = client.post(
+        url,
+        {"action": "add", "provider_model_id": "extra-2", "show_disabled": "0"},
+        HTTP_HX_REQUEST="true",
+    ).content
+    assert b"Unavailable model" not in hidden
+
+
 # ---------------------------------------------------------------------------
 # Composer config, message actions, transcript/export, templates, probe
 # ---------------------------------------------------------------------------
