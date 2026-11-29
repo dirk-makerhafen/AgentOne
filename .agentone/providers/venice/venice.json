@@ -6,14 +6,26 @@
   ],
   "api_base": "https://api.venice.ai/api/v1",
   "api_base_source": "sdk-default",
+  "api_key_url": "https://venice.ai/settings/api",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "default_api_key": "VENICE_API_KEY",
+  "description": "Venice AI is a privacy-first, uncensored AI API platform offering text, image, video, audio, and developer tools with zero data retention. The API is fully OpenAI-compatible — just change the base URL to https://api.venice.ai/api/v1. Offers a free tier (10 text prompts/day, 15 image prompts/day) plus pay-as-you-go API credits and subscription plans (Pro $90/yr, Max $360/yr, Ultra $660/yr). Supports four privacy tiers: Anonymized, Private, TEE, and E2EE.",
   "doc": "https://docs.venice.ai",
   "env": [
     "VENICE_API_KEY"
   ],
+  "litellm_prefix": "venice",
   "model_count": 46,
   "name": "Venice AI",
   "npm": "venice-ai-sdk-provider",
+  "research_sources": [
+    "https://venice.ai",
+    "https://docs.venice.ai/welcome/about-venice",
+    "https://docs.venice.ai/llms.txt",
+    "https://venice.ai/pricing",
+    "https://venice.ai/settings/api"
+  ],
+  "setup_instructions": "1. Sign up at https://venice.ai/sign-up (free account). 2. Generate an API key at https://venice.ai/settings/api. 3. Set the VENICE_API_KEY environment variable to your key. 4. Point an OpenAI-compatible client at https://api.venice.ai/api/v1. 5. Add API credits via your dashboard billing page for API usage beyond the free tier.",
   "slug": "venice",
   "sources": [
     {
@@ -21,5 +33,7 @@
       "raw_id": "venice",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://venice.ai",
+  "wire": "Privacy-first, uncensored AI API platform with zero data retention. OpenAI-compatible API at https://api.venice.ai/api/v1. Free tier + pay-as-you-go credits + subscription plans."
 }
