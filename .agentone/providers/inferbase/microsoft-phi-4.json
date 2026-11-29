@@ -19,6 +19,7 @@
   "catalog_updated_at": "2026-11-29T06:50:32Z",
   "context_window": 8192,
   "generated_from": "free-candidates",
+  "leaderboard_rank": 425,
   "model": "microsoft-phi-4",
   "name": "Phi 4",
   "provider": "inferbase",

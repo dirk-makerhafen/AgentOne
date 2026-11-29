@@ -313,10 +313,23 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | gemma-4-31b-it | 139 |
 | gemma-4-e4b-uncensored-hauhaucs-aggressive | ~360 |
 | free-gemma-4-e4b | ~350 |
-| sea-lion-27b |  |
+| sea-lion-27b | ~390 |
 | gemma-sea-lion-v4-27b-it | ~390 |
 | gemma-2-2b-it | 656 |
+| gemma-4-31b-animus | ~160 |
+| gemma-4-31b-artemis-31b | ~165 |
 | gemma-4-31b-aura-large | ~150 |
+| gemma-4-31b-claude-opus-distill | ~145 |
+| gemma-4-31b-cognitive-unshackled | ~170 |
+| gemma-4-31b-gutenberg | ~175 |
+| gemma-4-31b-isometry-rp | ~180 |
+| gemma-4-31b-meromero | ~175 |
+| gemma-4-31b-novelist | ~180 |
+| gemma-4-31b-pantheon-reasoning-1-1 | ~155 |
+| gemma-4-31b-solar-dawn | ~175 |
+| gemma-4-31b-sprinkle-vanilla | ~180 |
+| gemma-4-31b-styletune | ~185 |
+| gemma-4-31b-versipellis | ~180 |
 | gemma-4-e4b-uncensored-hauhaucs-aggressive-q4-k-m | ~365 |
 | gemma3 | ~380 |
 | gemma4-26b | 198 |
@@ -441,6 +454,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | grok-4-fast-non | 366 |
 | grok-4-20-multi-agent | 184 |
 | groq-llama-4-maverick-17b-128e | 537 |
+| halloumi-8b | ~520 |
 | healer-alpha | ~600 |
 | hermes-3-llama-3-1-70b | 458 |
 | hermes-3-llama-3-1-405b | ~300 |
@@ -533,6 +547,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | l3-1-70b-hanami-x1 | ~340 |
 | llama3-1-8b | 525 |
 | free-llama-3-1-8b | 525 |
+| llama-3-1-8b-lexi-uncensored | ~545 |
 | l3-1-euryale-70b | ~330 |
 | llama-3-1-nemoguard-8b-content-safety | ~600 |
 | llama-3-1-nemoguard-8b-topic-control | ~610 |
@@ -559,7 +574,6 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | llama-guard-3-8b | ~610 |
 | llama-guard-4-12b | ~560 |
 | llama-prompt-guard-2 | ~670 |
-| llama-sea-lion-v3-70b-it | ~350 |
 | llama-3-2-3b-instruct-q4-k-m | 593 |
 | llama-3-1-8b | 525 |
 | llama-instant | ~400 |
@@ -725,11 +739,12 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | parakeet-tdt-0-6b | ~680 |
 | particle-1 | 257 |
 | sonar-deep-research | ~270 |
+| microsoft-phi-4 | 425 |
 | phi-4 | 425 |
 | phi-4-mini | 550 |
 | phi-4-multimodal | 592 |
 | phoenix-1-0 | ~350 |
-| phonellm-mini-alpha-2 |  |
+| phonellm-mini-alpha-2 | ~730 |
 | smart-turn | ~720 |
 | pixtral-12b | 585 |
 | pixtral-large | 301 |
@@ -827,6 +842,9 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | qwen3-5-plus | ~115 |
 | qwen3-5-122b-a10b | 126 |
 | qwen3-5-27b | 127 |
+| qwen3-5-27b-anko | ~140 |
+| qwen3-5-27b-blossom-v6-4-derestricted | ~145 |
+| qwen3-5-27b-bluestar-v3-derestricted | ~150 |
 | qwen3-5-4b | 387 |
 | qwen3-5 | ~90 |
 | qwen3-6-27b | 116 |
@@ -838,8 +856,14 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | qwen3-7-plus | 53 |
 | qwen3-8-flash | 31 |
 | qwen3-8-max | 16 |
+| qwen3-8-omni-flash | ~180 |
 | qwen3-8-27b | 85 |
+| qwen3-8-27b-arliai | ~105 |
+| qwen3-8-27b-grug-27b | ~110 |
+| qwen3-8-27b-heimdallr | ~115 |
 | qwen3-8-27b-omnimerge | ~100 |
+| qwen3-8-27b-qwopus3-8-flash | ~100 |
+| qwen3-8-27b-serenity | ~115 |
 | qwen3-8-27b-swift | ~105 |
 | qwen3-8-flash-next | 49 |
 | qwen3guard-gen-0-6b | ~710 |
@@ -850,7 +874,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | qwq-32b-arliai-rpr | ~400 |
 | qwq-plus | ~310 |
 | ray2 | ~450 |
-| realvisxl-5-0 |  |
+| realvisxl-5-0 | ~560 |
 | reflection-beam-1-0-501b-a23b | 60 |
 | relace-apply-3 | ~480 |
 | relace-search | ~530 |
@@ -868,7 +892,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | sarvan-medium | ~350 |
 | sarvam-105b | 192 |
 | sea-guard | ~660 |
-| seaglass-alpha |  |
+| seaglass-alpha | ~220 |
 | seed-1-6 | ~220 |
 | seed-1-6-flash | ~280 |
 | seed-1-8 | 168 |
@@ -895,7 +919,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | sora-2 | ~350 |
 | sora-2-pro | ~310 |
 | sorcererlm-8x22b | ~655 |
-| simba-3-5 |  |
+| simba-3-5 | ~450 |
 | spotlight | ~500 |
 | step-1 | ~610 |
 | step-2 | ~520 |
