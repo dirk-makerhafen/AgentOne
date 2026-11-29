@@ -9,6 +9,7 @@
     "zhipuai"
   ],
   "api_base": "https://api.z.ai/api/paas/v4",
+  "api_key_url": "https://bigmodel.cn/usercenter/proj-mgmt/apikeys",
   "catalog_name": "Zhipu AI",
   "catalog_quirks": [
     {
@@ -18,8 +19,8 @@
       "title": "Works with existing Zhipu key"
     }
   ],
-  "catalog_updated_at": "2026-11-27T23:44:42Z",
-  "catalog_version": "2026.11.27.f1ccff",
+  "catalog_updated_at": "2026-11-29T06:23:31Z",
+  "catalog_version": "2026.11.29",
   "category": "provider_api",
   "country": "CN",
   "description": "Permanent free models, no credit card required.",
@@ -29,9 +30,11 @@
   ],
   "flag": "🇨🇳",
   "footnote_ref": 12,
+  "litellm_prefix": "zai",
   "model_count": 11,
   "name": "Z.AI",
   "npm": "@ai-sdk/openai-compatible",
+  "setup_instructions": "1. Visit https://open.bigmodel.cn and register/login\n2. Go to https://bigmodel.cn/usercenter/proj-mgmt/apikeys and create an API Key\n3. Set environment variable: export ZAI_API_KEY=your-key\n4. Make OpenAI-compatible requests to https://open.bigmodel.cn/api/paas/v4/chat/completions",
   "slug": "z-ai",
   "sources": [
     {
@@ -55,8 +58,5 @@
       "source": "awesome-free-llm-apis"
     }
   ],
-  "url": "https://z.ai/",
-  "api_key_url": "https://bigmodel.cn/usercenter/proj-mgmt/apikeys",
-  "litellm_prefix": "zai",
-  "setup_instructions": "1. Visit https://open.bigmodel.cn and register/login\n2. Go to https://bigmodel.cn/usercenter/proj-mgmt/apikeys and create an API Key\n3. Set environment variable: export ZAI_API_KEY=your-key\n4. Make OpenAI-compatible requests to https://open.bigmodel.cn/api/paas/v4/chat/completions"
+  "url": "https://z.ai/"
 }

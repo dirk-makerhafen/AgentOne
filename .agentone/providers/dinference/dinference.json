@@ -6,6 +6,7 @@
   ],
   "api_base": "https://api.dinference.com/v1",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "description": "DInference provides a Tokyo-hosted, distributed LLM inference API with OpenAI-compatible endpoints. It offers access to open-weight language models such as GPT OSS and GLM series on a pay-per-use basis, with no credit card required to get started.",
   "doc": "https://dinference.com",
   "env": [
     "DINFERENCE_API_KEY"
@@ -13,6 +14,7 @@
   "model_count": 3,
   "name": "DInference",
   "npm": "@ai-sdk/openai-compatible",
+  "setup_instructions": "1. Visit [panel.dinference.com/signup](https://panel.dinference.com/signup) to create a free account (no credit card required).\n2. After signing in, generate an API key from your dashboard.\n3. Set the `DINFERENCE_API_KEY` environment variable with your key.\n4. Use the OpenAI-compatible API at `https://api.dinference.com/v1` — swap the base URL and API key in any OpenAI SDK or send direct HTTP requests with `Authorization: Bearer <key>`.",
   "slug": "dinference",
   "sources": [
     {
@@ -21,7 +23,5 @@
       "source": "opencode-models-api"
     }
   ],
-  "description": "DInference provides a Tokyo-hosted, distributed LLM inference API with OpenAI-compatible endpoints. It offers access to open-weight language models such as GPT OSS and GLM series on a pay-per-use basis, with no credit card required to get started.",
-  "setup_instructions": "1. Visit [panel.dinference.com/signup](https://panel.dinference.com/signup) to create a free account (no credit card required).\n2. After signing in, generate an API key from your dashboard.\n3. Set the `DINFERENCE_API_KEY` environment variable with your key.\n4. Use the OpenAI-compatible API at `https://api.dinference.com/v1` — swap the base URL and API key in any OpenAI SDK or send direct HTTP requests with `Authorization: Bearer <key>`.",
   "url": "https://dinference.com"
 }

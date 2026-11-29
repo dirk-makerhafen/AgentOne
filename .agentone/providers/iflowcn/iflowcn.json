@@ -5,8 +5,8 @@
     "iflowcn"
   ],
   "api_base": "https://apis.iflow.cn/v1",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
   "api_key_url": "https://platform.iflow.cn/profile?tab=apiKey",
+  "catalog_updated_at": "2026-11-24T03:40:43Z",
   "description": "iFlow (心流) is an AI assistant platform by Alibaba that provides an OpenAI-compatible chat API at apis.iflow.cn/v1 and a dedicated Search API (web search, image search, web fetch) at platform.iflow.cn. New users receive 100 free credits on registration with a pay-as-you-go pricing model and no monthly fees.",
   "doc": "https://platform.iflow.cn/en/docs",
   "env": [

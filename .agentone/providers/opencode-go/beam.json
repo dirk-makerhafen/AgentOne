@@ -53,7 +53,7 @@
     "top_k": true,
     "top_p": true
   },
-  "catalog_updated_at": "2026-11-27T23:44:57Z",
+  "catalog_updated_at": "2026-11-29T06:50:32Z",
   "cost": {
     "text": {
       "input": {
@@ -67,7 +67,7 @@
       }
     }
   },
-  "created": 1795823094,
+  "created": 1795935027,
   "description": "Sparse mixture-of-experts reasoning model with 23B active parameters for coding and agentic workflows",
   "family": "beam-free",
   "generated_from": "free-candidates",
@@ -164,7 +164,7 @@
             }
           }
         },
-        "created": 1795823094,
+        "created": 1795935027,
         "description": "Sparse mixture-of-experts reasoning model with 23B active parameters for coding and agentic workflows",
         "family": "beam-free",
         "go": {

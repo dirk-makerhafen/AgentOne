@@ -15,20 +15,20 @@
   "model_count": 2,
   "name": "Moark",
   "npm": "@ai-sdk/openai-compatible",
-  "setup_instructions": "1. Register an account via Gitee at https://moark.ai and log in. 2. Generate an access token at https://moark.ai/dashboard/tokens. 3. Point your OpenAI-compatible client at https://api.moark.ai/v1 with your token as the Bearer authorization header.",
-  "slug": "moark",
-  "url": "https://moark.ai",
   "research_sources": [
     "https://moark.ai/",
     "https://moark.ai/docs/getting-started",
     "https://moark.ai/docs/integrations/intro",
     "https://moark.ai/docs/openapi/v1"
   ],
+  "setup_instructions": "1. Register an account via Gitee at https://moark.ai and log in. 2. Generate an access token at https://moark.ai/dashboard/tokens. 3. Point your OpenAI-compatible client at https://api.moark.ai/v1 with your token as the Bearer authorization header.",
+  "slug": "moark",
   "sources": [
     {
       "provider": "moark",
       "raw_id": "moark",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://moark.ai"
 }

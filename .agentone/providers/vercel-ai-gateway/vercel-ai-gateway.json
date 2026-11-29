@@ -17,6 +17,14 @@
   "model_count": 145,
   "name": "Vercel AI Gateway",
   "npm": "@ai-sdk/gateway",
+  "research_sources": [
+    "https://vercel.com/ai-gateway",
+    "https://vercel.com/docs/ai-gateway/getting-started",
+    "https://vercel.com/docs/ai-gateway/sdks-and-apis",
+    "https://vercel.com/docs/ai-gateway/authentication-and-byok",
+    "https://vercel.com/docs/ai-gateway/ecosystem/framework-integrations/litellm",
+    "https://docs.litellm.ai/docs/providers/vercel_ai_gateway"
+  ],
   "setup_instructions": "1. Create a free Vercel account at https://vercel.com/signup. 2. Add a payment method to your team to unlock free-tier credits at https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai?modal=add-credit-card. 3. Generate an API key from the AI Gateway API Keys page in your Vercel dashboard. 4. Set the key as the AI_GATEWAY_API_KEY environment variable.",
   "slug": "vercel-ai-gateway",
   "sources": [
@@ -26,13 +34,5 @@
       "source": "opencode-models-api"
     }
   ],
-  "url": "https://vercel.com/ai-gateway",
-  "research_sources": [
-    "https://vercel.com/ai-gateway",
-    "https://vercel.com/docs/ai-gateway/getting-started",
-    "https://vercel.com/docs/ai-gateway/sdks-and-apis",
-    "https://vercel.com/docs/ai-gateway/authentication-and-byok",
-    "https://vercel.com/docs/ai-gateway/ecosystem/framework-integrations/litellm",
-    "https://docs.litellm.ai/docs/providers/vercel_ai_gateway"
-  ]
+  "url": "https://vercel.com/ai-gateway"
 }

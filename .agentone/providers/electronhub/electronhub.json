@@ -6,11 +6,11 @@
   "api_base": "https://api.electronhub.ai/v1",
   "api_base_source": "provider-doc",
   "api_key_url": "https://app.electronhub.ai",
-  "catalog_updated_at": "2026-11-27T20:38:30Z",
+  "catalog_updated_at": "2026-11-29T06:50:32Z",
   "description": "Unified OpenAI- and Anthropic-compatible API gateway to 550+ models across 60+ providers. Free tier needs no card and renews $0.25 of weekly credits (5 req/min) plus up to 200 daily requests on :free models (Neutrinos); :free aliases additionally require phone verification. Pro and Ultimate models require credits or a paid plan.",
   "doc": "https://docs.electronhub.ai",
   "generated_from": "free-candidates",
-  "model_count": 77,
+  "model_count": 101,
   "name": "electronhub",
   "research_sources": [
     "https://www.electronhub.ai/",
@@ -123,12 +123,77 @@
     },
     {
       "provider": "electronhub",
+      "raw_id": "gemma-4-31b-animus-v14.1",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
+      "raw_id": "gemma-4-31b-artemis-31b-v1.2",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
       "raw_id": "gemma-4-31b-aura-large-v1.1",
       "source": "freellmapi-catalog"
     },
     {
       "provider": "electronhub",
+      "raw_id": "gemma-4-31b-claude-opus-distill-v2",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
+      "raw_id": "gemma-4-31b-cognitive-unshackled",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
+      "raw_id": "gemma-4-31b-gutenberg",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
+      "raw_id": "gemma-4-31b-isometry-rp",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
       "raw_id": "gemma-4-31b-it",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
+      "raw_id": "gemma-4-31b-meromero-v2",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
+      "raw_id": "gemma-4-31b-novelist",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
+      "raw_id": "gemma-4-31b-pantheon-reasoning-1.1",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
+      "raw_id": "gemma-4-31b-solar-dawn",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
+      "raw_id": "gemma-4-31b-sprinkle-vanilla",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
+      "raw_id": "gemma-4-31b-styletune",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
+      "raw_id": "gemma-4-31b-versipellis",
       "source": "freellmapi-catalog"
     },
     {
@@ -203,6 +268,11 @@
     },
     {
       "provider": "electronhub",
+      "raw_id": "halloumi-8b",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
       "raw_id": "hermes-4-14b",
       "source": "freellmapi-catalog"
     },
@@ -229,6 +299,11 @@
     {
       "provider": "electronhub",
       "raw_id": "labs-devstral-small-2512",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
+      "raw_id": "llama-3.1-8b-lexi-uncensored-v2",
       "source": "freellmapi-catalog"
     },
     {
@@ -378,6 +453,21 @@
     },
     {
       "provider": "electronhub",
+      "raw_id": "qwen3.5-27b-anko",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
+      "raw_id": "qwen3.5-27b-blossom-v6.4-derestricted",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
+      "raw_id": "qwen3.5-27b-bluestar-v3-derestricted",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
       "raw_id": "qwen3.7-flash",
       "source": "freellmapi-catalog"
     },
@@ -388,7 +478,32 @@
     },
     {
       "provider": "electronhub",
+      "raw_id": "qwen3.8-27b-arliai",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
+      "raw_id": "qwen3.8-27b-grug-27b-v2",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
+      "raw_id": "qwen3.8-27b-heimdallr",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
       "raw_id": "qwen3.8-27b-omnimerge-v6",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
+      "raw_id": "qwen3.8-27b-qwopus3.8-flash",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
+      "raw_id": "qwen3.8-27b-serenity",
       "source": "freellmapi-catalog"
     },
     {
@@ -404,6 +519,11 @@
     {
       "provider": "electronhub",
       "raw_id": "qwen3.8-flash-next",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
+      "raw_id": "qwen3.8-omni-flash",
       "source": "freellmapi-catalog"
     },
     {

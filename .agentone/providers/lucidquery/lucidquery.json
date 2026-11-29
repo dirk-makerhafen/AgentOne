@@ -4,24 +4,24 @@
     "LucidQuery AI",
     "lucidquery"
   ],
-  "api_base": "https://api.lucidquery.com/v1",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "api_base": "https://lucidquery.com/api/v1",
+  "catalog_updated_at": "2026-11-29T06:23:31Z",
   "description": "LucidQuery is a French AI lab building the AGI 01 model family (Swift and Frontier) behind an OpenAI-compatible API. The platform features token-streaming, pay-as-you-go credits topped up via Stripe, per-key usage analytics, and a World Engine orchestration layer that adds tools, memory, and live web access. Products include the AGI 01 chat interface, LucidCode (agentic coding CLI), and LucidArc (Windows desktop tool).",
   "doc": "https://lucidquery.com/api/docs",
-  "setup_instructions": "1. Create an account at https://www.lucidquery.com/chat. 2. Generate an API key from the dashboard at https://www.lucidquery.com/dashboard/keys. 3. Set the environment variable LUCIDQUERY_API_KEY to your key (prefixed with 'lq_live_'). 4. Point your OpenAI-compatible SDK at https://api.lucidquery.com/v1 and call chat/completions as usual. 5. Top up credits in euros via Stripe; pay-as-you-go with no monthly minimum.",
   "env": [
     "LUCIDQUERY_API_KEY"
   ],
   "model_count": 2,
   "name": "LucidQuery AI",
   "npm": "@ai-sdk/openai-compatible",
+  "setup_instructions": "1. Create an account at https://www.lucidquery.com/chat. 2. Generate an API key from the dashboard at https://www.lucidquery.com/dashboard/keys. 3. Set the environment variable LUCIDQUERY_API_KEY to your key (prefixed with 'lq_live_'). 4. Point your OpenAI-compatible SDK at https://api.lucidquery.com/v1 and call chat/completions as usual. 5. Top up credits in euros via Stripe; pay-as-you-go with no monthly minimum.",
   "slug": "lucidquery",
-  "url": "https://www.lucidquery.com",
   "sources": [
     {
       "provider": "lucidquery",
       "raw_id": "lucidquery",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://www.lucidquery.com"
 }

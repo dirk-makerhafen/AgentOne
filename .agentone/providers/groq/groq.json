@@ -20,13 +20,12 @@
       "title": "Renewable free access"
     }
   ],
-  "catalog_updated_at": "2026-11-27T23:44:42Z",
-  "catalog_version": "2026.11.27.f1ccff",
+  "catalog_updated_at": "2026-11-29T06:23:31Z",
+  "catalog_version": "2026.11.29",
   "category": "inference_provider",
   "country": "US",
   "description": "Free tier, no credit card. Ultra-fast LPU inference.",
   "doc": "https://console.groq.com/docs/models",
-  "setup_instructions": "1. Sign up at https://console.groq.com/ and create an API key at https://console.groq.com/keys. 2. Set the environment variable: export GROQ_API_KEY=<your-key>. 3. Make requests to https://api.groq.com/openai/v1 (OpenAI-compatible) using the official Groq SDK (pip install groq) or any OpenAI-compatible client.",
   "env": [
     "GROQ_API_KEY"
   ],
@@ -35,6 +34,7 @@
   "model_count": 14,
   "name": "Groq",
   "npm": "@ai-sdk/groq",
+  "setup_instructions": "1. Sign up at https://console.groq.com/ and create an API key at https://console.groq.com/keys. 2. Set the environment variable: export GROQ_API_KEY=<your-key>. 3. Make requests to https://api.groq.com/openai/v1 (OpenAI-compatible) using the official Groq SDK (pip install groq) or any OpenAI-compatible client.",
   "slug": "groq",
   "sources": [
     {

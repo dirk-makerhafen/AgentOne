@@ -1,0 +1,101 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "HuggingFace: Gemma-4-31B-Novelist",
+    "gemma-4-31b-novelist"
+  ],
+  "api_bases": [
+    "https://api.electronhub.ai/v1"
+  ],
+  "catalog_enabled": true,
+  "catalog_intelligence_rank": 50,
+  "catalog_quirks": [
+    {
+      "body": "Free plan $0.25/week, shared across freemium models. Inference and streaming tested 2026-10-29. Provider model identity is not independent verification of underlying weights. https://docs.electronhub.ai/billing/credits",
+      "severity": "info",
+      "slug": "oct29-electronhub-gemma-4-31b-novelist",
+      "title": "Renewable shared free allowance"
+    }
+  ],
+  "catalog_size_label": "—",
+  "catalog_speed_rank": 50,
+  "catalog_updated_at": "2026-11-29T06:50:32Z",
+  "context_window": 262000,
+  "generated_from": "free-candidates",
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "model": "gemma-4-31b-novelist",
+  "name": "HuggingFace: Gemma-4-31B-Novelist",
+  "provider": "electronhub",
+  "provider_model_ids": [
+    "gemma-4-31b-novelist"
+  ],
+  "quota_label": "Free plan $0.25/week, shared across freemium models Shared account allowance, not per model.",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": 262000,
+        "displayName": "HuggingFace: Gemma-4-31B-Novelist",
+        "enabled": true,
+        "intelligenceRank": 50,
+        "limits": {
+          "rpd": null,
+          "rpm": 5,
+          "tpd": null,
+          "tpm": null
+        },
+        "modelId": "gemma-4-31b-novelist",
+        "monthlyTokenBudget": "Free plan $0.25/week, shared across freemium models Shared account allowance, not per model.",
+        "platform": "electronhub",
+        "premiumSince": "2026-10-29T09:12:37.114Z",
+        "quirks": [
+          {
+            "body": "Free plan $0.25/week, shared across freemium models. Inference and streaming tested 2026-10-29. Provider model identity is not independent verification of underlying weights. https://docs.electronhub.ai/billing/credits",
+            "severity": "info",
+            "slug": "oct29-electronhub-gemma-4-31b-novelist",
+            "title": "Renewable shared free allowance"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "ElectronHub Free renews $0.25 each week (Sunday 21:00 UTC), shared across eligible non-premium models; unused weekly credit does not roll over. These are credit-backed routes, not the separate daily :free aliases. Paid top-ups are optional and not included in this allowance. Text inference was tested; other capability flags come from the provider roster.",
+            "severity": "info",
+            "slug": "electronhub-shared-weekly-credit",
+            "title": "Shared weekly free credits"
+          },
+          {
+            "body": "ElectronHub's zero-credit \":free\" aliases answered 403 \"To prevent abuse and high traffic on free models, phone verification is required\" on September 18, 2026. The ordinary ids this catalog carries are NOT affected and were re-tested working the same day, so the :free aliases are simply not worth adding. ElectronHub's recurring grant is $0.25 credited every Sunday at 21:00 UTC plus a separate daily Neutrino allowance.",
+            "severity": "info",
+            "slug": "electronhub-free-suffix-needs-phone",
+            "title": "The :free aliases need phone verification"
+          }
+        ],
+        "sizeLabel": "—",
+        "speedRank": 50,
+        "supportsTools": true,
+        "supportsVision": true
+      }
+    ]
+  },
+  "reasoning_vision_hint": true,
+  "sources": [
+    {
+      "provider": "electronhub",
+      "raw_id": "gemma-4-31b-novelist",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
+      "raw_id": "https://docs.electronhub.ai/guides/openai-sdks",
+      "source": "provider-docs"
+    }
+  ],
+  "tool_call": true
+}

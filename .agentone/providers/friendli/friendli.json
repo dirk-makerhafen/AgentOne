@@ -6,6 +6,7 @@
   ],
   "api_base": "https://api.friendli.ai/serverless/v1",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "description": "FriendliAI is a frontier AI inference cloud offering Model APIs (serverless, pay-per-token), Dedicated Endpoints (GPU hosting), and BYOG (Bring Your Own GPU). It provides OpenAI-compatible chat completions for 640,000+ Hugging Face models with 99.9% uptime SLA, multi-cloud scaling, and ultra-low latency.",
   "doc": "https://friendli.ai/docs/guides/serverless_endpoints/introduction",
   "env": [
     "FRIENDLI_TOKEN"
@@ -13,15 +14,14 @@
   "model_count": 7,
   "name": "Friendli",
   "npm": "@ai-sdk/openai-compatible",
-  "slug": "friendli",
-  "description": "FriendliAI is a frontier AI inference cloud offering Model APIs (serverless, pay-per-token), Dedicated Endpoints (GPU hosting), and BYOG (Bring Your Own GPU). It provides OpenAI-compatible chat completions for 640,000+ Hugging Face models with 99.9% uptime SLA, multi-cloud scaling, and ultra-low latency.",
   "setup_instructions": "1. Sign up at https://auth.friendli.ai/sign-up\n2. Sign in at https://auth.friendli.ai\n3. In the dashboard, go to Settings > API Keys and click 'Create API Key'\n4. Set the API key as the FRIENDLIAI_API_KEY environment variable: export FRIENDLIAI_API_KEY=\"your-key\"\n5. Use any OpenAI-compatible client with base_url https://api.friendli.ai/serverless/v1",
-  "url": "https://friendli.ai",
+  "slug": "friendli",
   "sources": [
     {
       "provider": "friendli",
       "raw_id": "friendli",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://friendli.ai"
 }

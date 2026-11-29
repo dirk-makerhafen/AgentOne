@@ -5,7 +5,9 @@
     "fireworks-ai"
   ],
   "api_base": "https://api.fireworks.ai/inference/v1/",
+  "api_key_url": "https://app.fireworks.ai/settings/users/api-keys",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "description": "Fireworks AI provides a fast, OpenAI-compatible inference API for open-source language, vision, and embedding models. It offers a serverless pay-per-token endpoint with no GPUs to manage, supporting 100+ models with global distribution across 30+ regions.",
   "doc": "https://fireworks.ai/docs/",
   "env": [
     "FIREWORKS_API_KEY"
@@ -14,7 +16,13 @@
   "model_count": 12,
   "name": "Fireworks AI",
   "npm": "@ai-sdk/openai-compatible",
-  "description": "Fireworks AI provides a fast, OpenAI-compatible inference API for open-source language, vision, and embedding models. It offers a serverless pay-per-token endpoint with no GPUs to manage, supporting 100+ models with global distribution across 30+ regions.",
+  "research_sources": [
+    "https://fireworks.ai/",
+    "https://docs.fireworks.ai/",
+    "https://docs.fireworks.ai/tools-sdks/openai-compatibility",
+    "https://docs.fireworks.ai/api-reference/introduction",
+    "https://docs.litellm.ai/docs/providers/fireworks_ai"
+  ],
   "setup_instructions": "1. Sign up at https://app.fireworks.ai/signup\n2. Generate an API key at https://app.fireworks.ai/settings/users/api-keys\n3. Use the OpenAI SDK with base_url=https://api.fireworks.ai/inference/v1 and your Fireworks API key",
   "slug": "fireworks-ai",
   "sources": [
@@ -24,13 +32,5 @@
       "source": "opencode-models-api"
     }
   ],
-  "url": "https://fireworks.ai/",
-  "api_key_url": "https://app.fireworks.ai/settings/users/api-keys",
-  "research_sources": [
-    "https://fireworks.ai/",
-    "https://docs.fireworks.ai/",
-    "https://docs.fireworks.ai/tools-sdks/openai-compatibility",
-    "https://docs.fireworks.ai/api-reference/introduction",
-    "https://docs.litellm.ai/docs/providers/fireworks_ai"
-  ]
+  "url": "https://fireworks.ai/"
 }

@@ -3,11 +3,11 @@
   "aliases": [
     "inferbase"
   ],
-  "catalog_updated_at": "2026-11-27T20:38:30Z",
+  "catalog_updated_at": "2026-11-29T06:50:32Z",
   "description": "Inferbase is an OpenAI- and Anthropic-compatible AI gateway with a free plan of 5,000 requests per month and no credit card required. Managed inference is free within daily limits (100 requests and $0.50 of model usage per day) for models priced up to $2.00 per 1M output tokens; other managed models, images, speech, transcription, and video require purchased credit. It also routes requests across managed models and your own provider keys.",
   "doc": "https://inferbase.ai/docs/api",
   "generated_from": "free-candidates",
-  "model_count": 37,
+  "model_count": 38,
   "name": "inferbase",
   "research_sources": [
     "https://inferbase.ai/pricing",
@@ -31,6 +31,11 @@
     {
       "provider": "inferbase",
       "raw_id": "deepseek-v4-flash-0731",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "inferbase",
+      "raw_id": "deepseek-v4-flash-0731:fp8",
       "source": "freellmapi-catalog"
     },
     {
@@ -75,7 +80,17 @@
     },
     {
       "provider": "inferbase",
+      "raw_id": "microsoft-phi-4",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "inferbase",
       "raw_id": "minimax-m3",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "inferbase",
+      "raw_id": "minimax-m3:fp8",
       "source": "freellmapi-catalog"
     },
     {
@@ -176,6 +191,11 @@
     {
       "provider": "inferbase",
       "raw_id": "qwen3-vl-235b-a22b-instruct:fp8",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "inferbase",
+      "raw_id": "qwen3-vl-30b-a3b-instruct",
       "source": "freellmapi-catalog"
     },
     {

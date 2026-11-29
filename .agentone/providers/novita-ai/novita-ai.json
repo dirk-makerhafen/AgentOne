@@ -5,14 +5,25 @@
     "novita-ai"
   ],
   "api_base": "https://api.novita.ai/openai",
+  "api_key_url": "https://novita.ai/settings/key-management",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "description": "Novita AI is an AI cloud platform offering 200+ open-source models through a single OpenAI-compatible API, plus GPU infrastructure and agent sandboxes. It supports LLMs, image, audio, and video generation with pay-as-you-go pricing and no upfront commitment.",
   "doc": "https://novita.ai/docs/guides/introduction",
   "env": [
     "NOVITA_API_KEY"
   ],
+  "litellm_prefix": "novita",
   "model_count": 56,
   "name": "NovitaAI",
   "npm": "@ai-sdk/openai-compatible",
+  "research_sources": [
+    "https://novita.ai/",
+    "https://docs.novita.ai/guides/quickstart",
+    "https://docs.novita.ai/guides/llm-api-keys",
+    "https://docs.novita.ai/guides/model-apis-overview",
+    "https://docs.litellm.ai/docs/providers/novita"
+  ],
+  "setup_instructions": "1. Sign up at https://novita.ai/user/register (Google, GitHub, or email). 2. Create an API key at https://novita.ai/settings/key-management. 3. Set the environment variable: export NOVITA_API_KEY=\"<your-key>\". 4. Send a test request to https://api.novita.ai/openai/v1/chat/completions.",
   "slug": "novita-ai",
   "sources": [
     {
@@ -21,16 +32,5 @@
       "source": "opencode-models-api"
     }
   ],
-  "description": "Novita AI is an AI cloud platform offering 200+ open-source models through a single OpenAI-compatible API, plus GPU infrastructure and agent sandboxes. It supports LLMs, image, audio, and video generation with pay-as-you-go pricing and no upfront commitment.",
-  "setup_instructions": "1. Sign up at https://novita.ai/user/register (Google, GitHub, or email). 2. Create an API key at https://novita.ai/settings/key-management. 3. Set the environment variable: export NOVITA_API_KEY=\"<your-key>\". 4. Send a test request to https://api.novita.ai/openai/v1/chat/completions.",
-  "url": "https://novita.ai",
-  "api_key_url": "https://novita.ai/settings/key-management",
-  "litellm_prefix": "novita",
-  "research_sources": [
-    "https://novita.ai/",
-    "https://docs.novita.ai/guides/quickstart",
-    "https://docs.novita.ai/guides/llm-api-keys",
-    "https://docs.novita.ai/guides/model-apis-overview",
-    "https://docs.litellm.ai/docs/providers/novita"
-  ]
+  "url": "https://novita.ai"
 }

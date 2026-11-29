@@ -7,6 +7,7 @@
     "ovhcloud"
   ],
   "api_base": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+  "api_key_url": "https://console.eu.ovhcloud.com",
   "catalog_name": "OVH AI Endpoints",
   "catalog_quirks": [
     {
@@ -70,14 +71,12 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_updated_at": "2026-11-27T23:44:42Z",
-  "catalog_version": "2026.11.27.f1ccff",
+  "catalog_updated_at": "2026-11-29T06:23:31Z",
+  "catalog_version": "2026.11.29",
   "category": "inference_provider",
   "country": "FR",
   "description": "Free anonymous tier (no API key, no signup): 2 RPM per IP per model. 20+ open-weight models hosted in EU. OpenAI SDK-compatible.",
-  "api_key_url": "https://console.eu.ovhcloud.com",
   "doc": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog//",
-  "setup_instructions": "1. Create an OVHcloud account at https://auth.eu.ovhcloud.com/signin/ (or sign up at https://manager.eu.ovhcloud.com/account-creation/). 2. Create a Public Cloud project with a payment method (discovery-mode projects cannot use AI Endpoints). 3. In the console at https://console.eu.ovhcloud.com, navigate to your project → AI → AI Endpoints, then click \"Generate my first access key\" (or \"Create an API key\" under the API keys tab). 4. Copy and securely store the API key — it is displayed only once. 5. Set the key as an environment variable: export OVHCLOUD_API_KEY='your_key'. 6. Send requests to the OpenAI-compatible API at https://oai.endpoints.kepler.ai.cloud.ovh.net/v1 using the OpenAI SDK or any OpenAI-compatible client.",
   "env": [
     "OVHCLOUD_API_KEY"
   ],
@@ -86,6 +85,7 @@
   "model_count": 18,
   "name": "OVHcloud AI Endpoints",
   "npm": "@ai-sdk/openai-compatible",
+  "setup_instructions": "1. Create an OVHcloud account at https://auth.eu.ovhcloud.com/signin/ (or sign up at https://manager.eu.ovhcloud.com/account-creation/). 2. Create a Public Cloud project with a payment method (discovery-mode projects cannot use AI Endpoints). 3. In the console at https://console.eu.ovhcloud.com, navigate to your project → AI → AI Endpoints, then click \"Generate my first access key\" (or \"Create an API key\" under the API keys tab). 4. Copy and securely store the API key — it is displayed only once. 5. Set the key as an environment variable: export OVHCLOUD_API_KEY='your_key'. 6. Send requests to the OpenAI-compatible API at https://oai.endpoints.kepler.ai.cloud.ovh.net/v1 using the OpenAI SDK or any OpenAI-compatible client.",
   "slug": "ovhcloud-ai-endpoints",
   "sources": [
     {

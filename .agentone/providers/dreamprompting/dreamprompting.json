@@ -6,7 +6,7 @@
   "api_base": "https://dreamprompting.com/api/v1",
   "api_base_source": "provider-doc",
   "api_key_url": "https://dreamprompting.com/login",
-  "catalog_updated_at": "2026-11-24T03:40:45Z",
+  "catalog_updated_at": "2026-11-29T06:50:32Z",
   "description": "DreamPrompting is a free, OpenAI-compatible LLM API that routes requests across 27 upstream providers (12 live at any time) behind a single endpoint. Each account receives 500,000 free tokens and 5,000 requests per rolling 24-hour window with automatic failover — no credit card required.",
   "doc": "https://dreamprompting.com/api-docs",
   "generated_from": "free-candidates",
@@ -79,11 +79,6 @@
     {
       "provider": "dreamprompting",
       "raw_id": "nvidia/nvidia/nemotron-3-super-120b-a12b",
-      "source": "freellmapi-catalog"
-    },
-    {
-      "provider": "dreamprompting",
-      "raw_id": "openrouter/nvidia/nemotron-3-super-120b-a12b:free",
       "source": "freellmapi-catalog"
     },
     {

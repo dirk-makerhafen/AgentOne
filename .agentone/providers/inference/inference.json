@@ -6,6 +6,7 @@
   ],
   "api_base": "https://inference.net/v1",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "description": "Inference.net is an inference provider built for open weight models, offering fast, stable, and affordable AI inference. It provides OpenAI-compatible API endpoints for both open-source models (Kimi, GLM, DeepSeek) and popular closed-source models (Claude, GPT) with zero data retention, automatic provider failover, and pay-as-you-go pricing with no markup. SOC 2 Type II certified.",
   "doc": "https://inference.net/models",
   "env": [
     "INFERENCE_API_KEY"
@@ -13,7 +14,6 @@
   "model_count": 9,
   "name": "Inference",
   "npm": "@ai-sdk/openai-compatible",
-  "description": "Inference.net is an inference provider built for open weight models, offering fast, stable, and affordable AI inference. It provides OpenAI-compatible API endpoints for both open-source models (Kimi, GLM, DeepSeek) and popular closed-source models (Claude, GPT) with zero data retention, automatic provider failover, and pay-as-you-go pricing with no markup. SOC 2 Type II certified.",
   "setup_instructions": "1. Create an account at https://inference.net\n2. Go to the dashboard and create an API key under the API Keys tab\n3. Set the INFERENCE_API_KEY environment variable to your API key\n4. Use the OpenAI SDK with baseURL=https://api.inference.net/v1 and your API key to call models serverlessly, or proxy through Inference Gateway with your own provider keys",
   "slug": "inference",
   "sources": [

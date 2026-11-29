@@ -16,6 +16,15 @@
   "model_count": 17,
   "name": "Hugging Face",
   "npm": "@ai-sdk/openai-compatible",
+  "research_sources": [
+    "https://huggingface.co/",
+    "https://huggingface.co/settings/tokens",
+    "https://huggingface.co/docs/inference-providers",
+    "https://huggingface.co/docs/inference-providers/index",
+    "https://huggingface.co/docs/inference-providers/hub-integration",
+    "https://endpoints.huggingface.co/api/docs",
+    "https://docs.litellm.ai/docs/providers/huggingface"
+  ],
   "setup_instructions": "1. Create an account at https://huggingface.co/join\n2. Generate an API token at https://huggingface.co/settings/tokens\n3. Set the HF_TOKEN environment variable with your token",
   "slug": "huggingface",
   "sources": [
@@ -25,14 +34,5 @@
       "source": "opencode-models-api"
     }
   ],
-  "url": "https://huggingface.co/",
-  "research_sources": [
-    "https://huggingface.co/",
-    "https://huggingface.co/settings/tokens",
-    "https://huggingface.co/docs/inference-providers",
-    "https://huggingface.co/docs/inference-providers/index",
-    "https://huggingface.co/docs/inference-providers/hub-integration",
-    "https://endpoints.huggingface.co/api/docs",
-    "https://docs.litellm.ai/docs/providers/huggingface"
-  ]
+  "url": "https://huggingface.co/"
 }

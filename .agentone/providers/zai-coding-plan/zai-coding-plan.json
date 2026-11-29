@@ -5,9 +5,10 @@
     "zai-coding-plan"
   ],
   "api_base": "https://api.z.ai/api/coding/paas/v4",
+  "api_key_url": "https://z.ai/manage-apikey/apikey-list",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "doc": "https://docs.z.ai/api-reference/introduction",
   "description": "Z.AI (formerly ZhipuAI) offers a GLM Coding Plan subscription that provides access to frontier GLM models (GLM-5.4, GLM-5.3, GLM-5.3-Flash) for AI-powered coding and office work. The API is OpenAI-compatible and works with tools like Claude Code, Cursor, OpenCode, and others.",
+  "doc": "https://docs.z.ai/api-reference/introduction",
   "env": [
     "ZHIPU_API_KEY"
   ],
@@ -15,15 +16,6 @@
   "model_count": 11,
   "name": "Z.AI Coding Plan",
   "npm": "@ai-sdk/openai-compatible",
-  "slug": "zai-coding-plan",
-  "sources": [
-    {
-      "provider": "zai-coding-plan",
-      "raw_id": "zai-coding-plan",
-      "source": "opencode-models-api"
-    }
-  ],
-  "api_key_url": "https://z.ai/manage-apikey/apikey-list",
   "research_sources": [
     "https://docs.bigmodel.cn/cn/coding-plan/overview",
     "https://docs.bigmodel.cn/cn/coding-plan/quick-start",
@@ -33,5 +25,13 @@
     "https://docs.litellm.ai/docs/providers/zai"
   ],
   "setup_instructions": "1. Register at https://open.bigmodel.cn or https://z.ai. 2. Subscribe to the GLM Coding Plan at https://z.ai/subscribe. 3. Create an API key at https://z.ai/manage-apikey/apikey-list. 4. Configure your coding tool with base URL https://api.z.ai/api/coding/paas/v4 and prefix zai/.",
+  "slug": "zai-coding-plan",
+  "sources": [
+    {
+      "provider": "zai-coding-plan",
+      "raw_id": "zai-coding-plan",
+      "source": "opencode-models-api"
+    }
+  ],
   "url": "https://z.ai/model-api"
 }

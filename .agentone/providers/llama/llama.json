@@ -17,16 +17,6 @@
   "model_count": 5,
   "name": "Llama",
   "npm": "@ai-sdk/openai-compatible",
-  "setup_instructions": "1. Create a Meta developer account at https://dev.meta.ai/api/auth/login\n2. Generate an API key at https://dev.meta.ai/api-keys\n3. Set the LLAMA_API_KEY environment variable with your key\n4. Call the API at https://api.meta.ai/v1 (OpenAI-compatible Chat Completions endpoint)",
-  "slug": "llama",
-  "sources": [
-    {
-      "provider": "llama",
-      "raw_id": "llama",
-      "source": "opencode-models-api"
-    }
-  ],
-  "url": "https://dev.meta.ai/llama",
   "research_sources": [
     "https://dev.meta.ai/docs/sdks",
     "https://dev.meta.ai/docs/authentication",
@@ -36,5 +26,15 @@
     "https://docs.litellm.ai/docs/providers/meta",
     "https://llama.developer.meta.com/docs/models",
     "https://www.promptfoo.dev/docs/providers/llamaApi/"
-  ]
+  ],
+  "setup_instructions": "1. Create a Meta developer account at https://dev.meta.ai/api/auth/login\n2. Generate an API key at https://dev.meta.ai/api-keys\n3. Set the LLAMA_API_KEY environment variable with your key\n4. Call the API at https://api.meta.ai/v1 (OpenAI-compatible Chat Completions endpoint)",
+  "slug": "llama",
+  "sources": [
+    {
+      "provider": "llama",
+      "raw_id": "llama",
+      "source": "opencode-models-api"
+    }
+  ],
+  "url": "https://dev.meta.ai/llama"
 }

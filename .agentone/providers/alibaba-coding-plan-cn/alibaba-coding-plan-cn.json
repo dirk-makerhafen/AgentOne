@@ -16,6 +16,14 @@
   "model_count": 8,
   "name": "Alibaba Coding Plan (China)",
   "npm": "@ai-sdk/openai-compatible",
+  "research_sources": [
+    "https://www.alibabacloud.com/help/en/model-studio/coding-plan",
+    "https://help.aliyun.com/zh/model-studio/coding-plan",
+    "https://www.alibabacloud.com/help/en/model-studio/get-api-key",
+    "https://docs.litellm.ai/docs/providers/dashscope",
+    "https://docs.litellm.ai/docs/providers/qwencloud",
+    "https://docs.litellm.ai/docs/providers/openai_compatible"
+  ],
   "setup_instructions": "1. Subscribe at https://common-buy.aliyun.com/coding-plan/ (China console) or https://common-buy-intl.alibabacloud.com/coding-plan/ (international). 2. Obtain your Coding Plan API Key (sk-sp-xxxxx) from the console at https://modelstudio.console.aliyun.com/subscription/coding-plan. 3. Configure your AI tool with base URL https://coding.dashscope.aliyuncs.com/v1 and the plan API key.",
   "slug": "alibaba-coding-plan-cn",
   "sources": [
@@ -25,13 +33,5 @@
       "source": "opencode-models-api"
     }
   ],
-  "url": "https://modelstudio.console.aliyun.com/",
-  "research_sources": [
-    "https://www.alibabacloud.com/help/en/model-studio/coding-plan",
-    "https://help.aliyun.com/zh/model-studio/coding-plan",
-    "https://www.alibabacloud.com/help/en/model-studio/get-api-key",
-    "https://docs.litellm.ai/docs/providers/dashscope",
-    "https://docs.litellm.ai/docs/providers/qwencloud",
-    "https://docs.litellm.ai/docs/providers/openai_compatible"
-  ]
+  "url": "https://modelstudio.console.aliyun.com/"
 }

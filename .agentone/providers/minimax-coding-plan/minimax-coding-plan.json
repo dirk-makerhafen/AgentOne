@@ -16,6 +16,13 @@
   "model_count": 6,
   "name": "MiniMax Coding Plan (minimax.io)",
   "npm": "@ai-sdk/anthropic",
+  "research_sources": [
+    "https://www.minimax.io/m-plan",
+    "https://platform.minimax.io/docs/coding-plan/intro",
+    "https://platform.minimax.io/docs/api-reference/api-overview",
+    "https://platform.minimax.io/console/plan",
+    "https://docs.litellm.ai/docs/providers/minimax"
+  ],
   "setup_instructions": "1. Visit https://www.minimax.io/m-plan and choose a tier (Go, Explore, or Build). 2. Log in to the console at https://platform.minimax.io/console/home. 3. Go to https://platform.minimax.io/console/plan to view your M Plan Subscription Key. 4. Set the MINIMAX_API_KEY environment variable to your subscription key and set MINIMAX_API_BASE to https://api.minimax.io/anthropic/v1/messages.",
   "slug": "minimax-coding-plan",
   "sources": [
@@ -25,12 +32,5 @@
       "source": "opencode-models-api"
     }
   ],
-  "url": "https://www.minimax.io/m-plan",
-  "research_sources": [
-    "https://www.minimax.io/m-plan",
-    "https://platform.minimax.io/docs/coding-plan/intro",
-    "https://platform.minimax.io/docs/api-reference/api-overview",
-    "https://platform.minimax.io/console/plan",
-    "https://docs.litellm.ai/docs/providers/minimax"
-  ]
+  "url": "https://www.minimax.io/m-plan"
 }

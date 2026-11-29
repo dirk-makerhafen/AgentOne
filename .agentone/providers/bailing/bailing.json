@@ -8,14 +8,13 @@
   "catalog_updated_at": "2026-11-24T03:40:43Z",
   "description": "Ant Ling (百灵) is Ant Group's AI model API platform, offering OpenAI-compatible chat completions with models in the Ling and Ming families. Requires Alipay account registration, API key creation, and account top-up for usage.",
   "doc": "https://alipaytbox.yuque.com/sxs0ba/ling/intro",
-  "setup_instructions": "1. Register/login at https://chat.ant-ling.com/open with Alipay. 2. Create an API token in the API console. 3. Top up your account via the Alipay cloud wallet at https://feecenter.cloud.alipay.com/console/feeMain. 4. Set OPENAI_BASE_URL=https://api.ant-ling.com/v1/ and OPENAI_API_KEY=your-token.",
-  "url": "https://www.ant-ling.com",
   "env": [
     "BAILING_API_TOKEN"
   ],
   "model_count": 2,
   "name": "Bailing",
   "npm": "@ai-sdk/openai-compatible",
+  "setup_instructions": "1. Register/login at https://chat.ant-ling.com/open with Alipay. 2. Create an API token in the API console. 3. Top up your account via the Alipay cloud wallet at https://feecenter.cloud.alipay.com/console/feeMain. 4. Set OPENAI_BASE_URL=https://api.ant-ling.com/v1/ and OPENAI_API_KEY=your-token.",
   "slug": "bailing",
   "sources": [
     {
@@ -23,5 +22,6 @@
       "raw_id": "bailing",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://www.ant-ling.com"
 }

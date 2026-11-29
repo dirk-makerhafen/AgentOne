@@ -7,6 +7,7 @@
   "api_base": "https://routellm.abacus.ai/v1",
   "api_key_url": "https://abacus.ai/app/route-llm-apis",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "description": "Abacus provides the RouteLLM API — an OpenAI-compatible unified LLM router with 100+ models from OpenAI, Anthropic, Google, xAI, Meta, DeepSeek, Qwen and others. Requires payment: ChatLLM Teams subscription ($7 first month, $10/month) includes 20,000 credits, or RouteLLM credit purchase ($7 → $10 credits). Proprietary models priced at provider rates with no markup; open-weight models at best available price worldwide.",
   "doc": "https://abacus.ai/help/route-llm",
   "env": [
     "ABACUS_API_KEY"
@@ -14,7 +15,13 @@
   "model_count": 53,
   "name": "Abacus",
   "npm": "@ai-sdk/openai-compatible",
-  "description": "Abacus provides the RouteLLM API — an OpenAI-compatible unified LLM router with 100+ models from OpenAI, Anthropic, Google, xAI, Meta, DeepSeek, Qwen and others. Requires payment: ChatLLM Teams subscription ($7 first month, $10/month) includes 20,000 credits, or RouteLLM credit purchase ($7 → $10 credits). Proprietary models priced at provider rates with no markup; open-weight models at best available price worldwide.",
+  "research_sources": [
+    "https://routellm-apis.abacus.ai",
+    "https://routellm-apis.abacus.ai/faq",
+    "https://abacus.ai/help/route-llm",
+    "https://abacus.ai/teams/chatllm",
+    "https://routellm.abacus.ai/v1/models"
+  ],
   "setup_instructions": "1. Sign up at https://apps.abacus.ai/chatllm (email or Google).\n2. Pay $7 to receive $10 in RouteLLM API credits (or subscribe to ChatLLM Teams for $7 first month, $10/month).\n3. Create an API key at https://abacus.ai/app/route-llm-apis.\n4. Set ABACUS_API_KEY and point an OpenAI-compatible client at https://routellm.abacus.ai/v1.\n5. Use model='route-llm' for automatic model selection, or specify any model ID from the catalog directly.",
   "slug": "abacus",
   "sources": [
@@ -24,12 +31,5 @@
       "source": "opencode-models-api"
     }
   ],
-  "url": "https://routellm-apis.abacus.ai",
-  "research_sources": [
-    "https://routellm-apis.abacus.ai",
-    "https://routellm-apis.abacus.ai/faq",
-    "https://abacus.ai/help/route-llm",
-    "https://abacus.ai/teams/chatllm",
-    "https://routellm.abacus.ai/v1/models"
-  ]
+  "url": "https://routellm-apis.abacus.ai"
 }

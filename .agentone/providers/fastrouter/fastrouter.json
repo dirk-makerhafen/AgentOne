@@ -5,7 +5,9 @@
     "fastrouter"
   ],
   "api_base": "https://go.fastrouter.ai/api/v1",
+  "api_key_url": "https://fastrouter.ai/signup",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "description": "FastRouter is a unified AI API gateway offering 0% markup access to 200+ models via a single OpenAI-compatible endpoint. Users can sign up for free credits and use the :free slug to route requests at no cost, or pay only the provider's list price for premium models.",
   "doc": "https://docs.fastrouter.ai/api-reference/chat-completions",
   "env": [
     "FASTROUTER_API_KEY"
@@ -13,6 +15,15 @@
   "model_count": 15,
   "name": "FastRouter",
   "npm": "@ai-sdk/openai-compatible",
+  "research_sources": [
+    "https://fastrouter.ai/",
+    "https://docs.fastrouter.ai/",
+    "https://docs.fastrouter.ai/explore-features/keys-and-settings",
+    "https://docs.fastrouter.ai/explore-features/free-model-router",
+    "https://docs.fastrouter.ai/api-reference/chat-completions",
+    "https://fastrouter.ai/signup"
+  ],
+  "setup_instructions": "1. Sign up at https://fastrouter.ai/signup to receive free credits. 2. Generate an API key from your dashboard under Keys & Settings. 3. Set the FASTROUTER_API_KEY environment variable and point your OpenAI client at https://go.fastrouter.ai/api/v1.",
   "slug": "fastrouter",
   "sources": [
     {
@@ -21,16 +32,5 @@
       "source": "opencode-models-api"
     }
   ],
-  "api_key_url": "https://fastrouter.ai/signup",
-  "description": "FastRouter is a unified AI API gateway offering 0% markup access to 200+ models via a single OpenAI-compatible endpoint. Users can sign up for free credits and use the :free slug to route requests at no cost, or pay only the provider's list price for premium models.",
-  "setup_instructions": "1. Sign up at https://fastrouter.ai/signup to receive free credits. 2. Generate an API key from your dashboard under Keys & Settings. 3. Set the FASTROUTER_API_KEY environment variable and point your OpenAI client at https://go.fastrouter.ai/api/v1.",
-  "url": "https://fastrouter.ai",
-  "research_sources": [
-    "https://fastrouter.ai/",
-    "https://docs.fastrouter.ai/",
-    "https://docs.fastrouter.ai/explore-features/keys-and-settings",
-    "https://docs.fastrouter.ai/explore-features/free-model-router",
-    "https://docs.fastrouter.ai/api-reference/chat-completions",
-    "https://fastrouter.ai/signup"
-  ]
+  "url": "https://fastrouter.ai"
 }

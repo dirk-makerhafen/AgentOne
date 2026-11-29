@@ -16,6 +16,12 @@
   "model_count": 73,
   "name": "ZenMux",
   "npm": "@ai-sdk/openai-compatible",
+  "research_sources": [
+    "https://zenmux.ai/",
+    "https://zenmux.ai/docs/guide/quickstart.html",
+    "https://zenmux.ai/docs/api/overview.html",
+    "https://docs.zenmux.ai"
+  ],
   "setup_instructions": "1. Sign in at https://zenmux.ai/login (email, GitHub, or Google). 2. Choose Pay As You Go at https://zenmux.ai/platform/pay-as-you-go or a subscription at https://zenmux.ai/pricing/subscription. 3. Create an API key on the Pay As You Go management page. 4. Use the key with base_url https://zenmux.ai/api/v1 in any OpenAI-compatible SDK.",
   "slug": "zenmux",
   "sources": [
@@ -25,11 +31,5 @@
       "source": "opencode-models-api"
     }
   ],
-  "url": "https://zenmux.ai/",
-  "research_sources": [
-    "https://zenmux.ai/",
-    "https://zenmux.ai/docs/guide/quickstart.html",
-    "https://zenmux.ai/docs/api/overview.html",
-    "https://docs.zenmux.ai"
-  ]
+  "url": "https://zenmux.ai/"
 }

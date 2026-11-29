@@ -15,6 +15,14 @@
   "model_count": 2,
   "name": "Nova",
   "npm": "@ai-sdk/openai-compatible",
+  "research_sources": [
+    "https://aws.amazon.com/nova/",
+    "https://nova.amazon.com/dev",
+    "https://nova.amazon.com/dev/documentation",
+    "https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html",
+    "https://docs.aws.amazon.com/nova/latest/userguide/getting-started-api.html",
+    "https://docs.litellm.ai/docs/providers/amazon_nova"
+  ],
   "setup_instructions": "1. Sign up for an AWS account at https://aws.amazon.com/console/ 2. Create an IAM user with programmatic access at https://console.aws.amazon.com/iam/ 3. Attach the AmazonBedrockFullAccess managed policy to your IAM user 4. Request access to Amazon Nova models in the Bedrock console 5. Generate an API key at https://nova.amazon.com/dev/documentation 6. Set the NOVA_API_KEY environment variable",
   "slug": "nova",
   "sources": [
@@ -24,13 +32,5 @@
       "source": "opencode-models-api"
     }
   ],
-  "url": "https://aws.amazon.com/nova/",
-  "research_sources": [
-    "https://aws.amazon.com/nova/",
-    "https://nova.amazon.com/dev",
-    "https://nova.amazon.com/dev/documentation",
-    "https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html",
-    "https://docs.aws.amazon.com/nova/latest/userguide/getting-started-api.html",
-    "https://docs.litellm.ai/docs/providers/amazon_nova"
-  ]
+  "url": "https://aws.amazon.com/nova/"
 }

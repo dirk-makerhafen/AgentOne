@@ -5,24 +5,23 @@
     "tencent-coding-plan"
   ],
   "api_base": "https://api.lkeap.cloud.tencent.com/coding/v3",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "doc": "https://cloud.tencent.com/document/product/1823/130092",
-  "description": "Tencent Cloud Coding Plan is a paid subscription service for AI coding scenarios, providing an OpenAI-compatible Chat Completions endpoint. It supports mainstream AI coding tools such as OpenClaw, CodeBuddy, Claude Code, Cline, Cursor, Codex, and Kilo CLI.",
-  "setup_instructions": "1. Subscribe to a Coding Plan at https://console.cloud.tencent.com/tokenhub/codingplan. 2. Retrieve your dedicated API Key (format: sk-sp-xxxx) from the same page. 3. Configure the API Key and the OpenAI-compatible Base URL https://api.lkeap.cloud.tencent.com/coding/v3 in your AI coding tool.",
   "api_key_url": "https://console.cloud.tencent.com/tokenhub/codingplan",
+  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "description": "Tencent Cloud Coding Plan is a paid subscription service for AI coding scenarios, providing an OpenAI-compatible Chat Completions endpoint. It supports mainstream AI coding tools such as OpenClaw, CodeBuddy, Claude Code, Cline, Cursor, Codex, and Kilo CLI.",
+  "doc": "https://cloud.tencent.com/document/product/1823/130092",
+  "env": [
+    "TENCENT_CODING_PLAN_API_KEY"
+  ],
   "litellm_prefix": "tencent",
+  "model_count": 7,
+  "name": "Tencent Coding Plan (China)",
+  "npm": "@ai-sdk/openai-compatible",
   "research_sources": [
     "https://cloud.tencent.com/document/product/1823/130092",
     "https://cloud.tencent.com/document/product/1823/130090",
     "https://litellm.docs.miniasp.com/en/docs/providers/tencent/"
   ],
-  "url": "https://www.tencentcloud.com/products/tokenhub",
-  "env": [
-    "TENCENT_CODING_PLAN_API_KEY"
-  ],
-  "model_count": 7,
-  "name": "Tencent Coding Plan (China)",
-  "npm": "@ai-sdk/openai-compatible",
+  "setup_instructions": "1. Subscribe to a Coding Plan at https://console.cloud.tencent.com/tokenhub/codingplan. 2. Retrieve your dedicated API Key (format: sk-sp-xxxx) from the same page. 3. Configure the API Key and the OpenAI-compatible Base URL https://api.lkeap.cloud.tencent.com/coding/v3 in your AI coding tool.",
   "slug": "tencent-coding-plan",
   "sources": [
     {
@@ -30,5 +29,6 @@
       "raw_id": "tencent-coding-plan",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://www.tencentcloud.com/products/tokenhub"
 }

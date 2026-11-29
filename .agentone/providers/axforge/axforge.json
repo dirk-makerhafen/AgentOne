@@ -4,10 +4,10 @@
     "AxForge"
   ],
   "api_base": "https://api.axforge.ai/v1",
+  "api_key_url": "https://console.axforge.ai/keys",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
   "category": "inference_provider",
   "country": "IE",
-  "api_key_url": "https://console.axforge.ai/keys",
   "description": "Permanent free tier, no credit card required: 3M tokens every 30 days, shared across models. Open models hosted in the EU (Stockholm, Sweden). OpenAI SDK-compatible.",
   "doc": "https://dev.axforge.ai/docs/",
   "flag": "🇮🇪",
@@ -15,6 +15,12 @@
   "litellm_prefix": "openai/",
   "model_count": 4,
   "name": "AxForge",
+  "research_sources": [
+    "https://axforge.ai/",
+    "https://dev.axforge.ai/docs/quickstart/",
+    "https://dev.axforge.ai/docs/connect/api-key/",
+    "https://dev.axforge.ai/docs/connect/litellm/"
+  ],
   "setup_instructions": "1. Sign up at https://console.axforge.ai/ and your API key is created automatically. 2. Copy your key from the API Keys page at https://console.axforge.ai/keys. 3. Point any OpenAI-compatible SDK at https://api.axforge.ai/v1 with your key (env var AXFORGE_API_KEY).",
   "slug": "axforge",
   "sources": [
@@ -25,11 +31,5 @@
     }
   ],
   "url": "https://console.axforge.ai/",
-  "wire": "https://axforge.ai/",
-  "research_sources": [
-    "https://axforge.ai/",
-    "https://dev.axforge.ai/docs/quickstart/",
-    "https://dev.axforge.ai/docs/connect/api-key/",
-    "https://dev.axforge.ai/docs/connect/litellm/"
-  ]
+  "wire": "https://axforge.ai/"
 }

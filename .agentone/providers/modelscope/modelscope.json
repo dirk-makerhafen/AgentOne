@@ -5,6 +5,7 @@
     "modelscope"
   ],
   "api_base": "https://api-inference.modelscope.cn/v1",
+  "api_key_url": "https://modelscope.cn/my/myaccesstoken",
   "catalog_name": "ModelScope",
   "catalog_quirks": [
     {
@@ -14,22 +15,21 @@
       "title": "Requires Alibaba Cloud (China) account binding"
     }
   ],
-  "catalog_updated_at": "2026-11-27T23:44:42Z",
-  "catalog_version": "2026.11.27.f1ccff",
+  "catalog_updated_at": "2026-11-29T06:23:31Z",
+  "catalog_version": "2026.11.29",
   "category": "inference_provider",
   "country": "CN",
   "description": "Free API-Inference for registered users. Requires Alibaba Cloud account binding + real-name verification.",
-  "api_key_url": "https://modelscope.cn/my/myaccesstoken",
   "doc": "https://modelscope.cn/docs/model-service/API-Inference/intro",
   "env": [
     "MODELSCOPE_API_KEY"
   ],
-  "setup_instructions": "1. Sign up at https://modelscope.cn (requires phone number; Chinese number recommended). 2. Go to https://modelscope.cn/my/myaccesstoken and create an access token. 3. Set the MODELSCOPE_API_KEY environment variable to your token value. 4. Send requests to https://api-inference.modelscope.cn/v1/chat/completions with Authorization: Bearer $MODELSCOPE_API_KEY (OpenAI-compatible endpoint).",
   "flag": "🇨🇳",
   "footnote_ref": 6,
   "model_count": 14,
   "name": "ModelScope",
   "npm": "@ai-sdk/openai-compatible",
+  "setup_instructions": "1. Sign up at https://modelscope.cn (requires phone number; Chinese number recommended). 2. Go to https://modelscope.cn/my/myaccesstoken and create an access token. 3. Set the MODELSCOPE_API_KEY environment variable to your token value. 4. Send requests to https://api-inference.modelscope.cn/v1/chat/completions with Authorization: Bearer $MODELSCOPE_API_KEY (OpenAI-compatible endpoint).",
   "slug": "modelscope",
   "sources": [
     {

@@ -6,16 +6,15 @@
   ],
   "api_base": "https://app.frogbot.ai/api/v1",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "description": "Firmware (FrogBot) is an open-source AI app framework with an embedded MIT-licensed AI gateway that provides a single OpenAI-compatible endpoint to route requests across 30+ providers including OpenAI, Anthropic, Google, xAI, Groq, and Amazon Bedrock. The gateway supports chat completions, responses, messages, embeddings, images, audio, video, and reranking through a unified API.",
   "doc": "https://docs.frogbot.ai",
   "env": [
     "FIRMWARE_API_KEY"
   ],
   "model_count": 20,
   "name": "Firmware",
-  "description": "Firmware (FrogBot) is an open-source AI app framework with an embedded MIT-licensed AI gateway that provides a single OpenAI-compatible endpoint to route requests across 30+ providers including OpenAI, Anthropic, Google, xAI, Groq, and Amazon Bedrock. The gateway supports chat completions, responses, messages, embeddings, images, audio, video, and reranking through a unified API.",
-  "setup_instructions": "1. Register at https://app.firmware.ai/signup to create an account.\n2. Generate an API key from your dashboard at https://app.frogbot.ai.\n3. Set the FIRMWARE_API_KEY environment variable with your API key.\n4. Point any OpenAI-compatible client at https://app.frogbot.ai/api/v1 as the base URL.\n5. Use model IDs in the format <provider>/<model> (e.g., openai/gpt-4o, anthropic/claude-sonnet-4-20250514) to route to specific providers through the gateway.",
-  "url": "https://firmware.ai/",
   "npm": "@ai-sdk/openai-compatible",
+  "setup_instructions": "1. Register at https://app.firmware.ai/signup to create an account.\n2. Generate an API key from your dashboard at https://app.frogbot.ai.\n3. Set the FIRMWARE_API_KEY environment variable with your API key.\n4. Point any OpenAI-compatible client at https://app.frogbot.ai/api/v1 as the base URL.\n5. Use model IDs in the format <provider>/<model> (e.g., openai/gpt-4o, anthropic/claude-sonnet-4-20250514) to route to specific providers through the gateway.",
   "slug": "firmware",
   "sources": [
     {
@@ -23,5 +22,6 @@
       "raw_id": "firmware",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://firmware.ai/"
 }

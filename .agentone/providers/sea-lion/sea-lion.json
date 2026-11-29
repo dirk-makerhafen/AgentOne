@@ -5,11 +5,11 @@
     "sealion"
   ],
   "api_key_url": "https://playground.sea-lion.ai/key-manager",
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "catalog_updated_at": "2026-11-29T06:50:32Z",
   "description": "SEA-LION is a family of open-source, multilingual language models by AI Singapore, purpose-built for Southeast Asian languages and cultures. The API provides access to models including Gemma, Llama, Qwen, and Nemotron SEA-LION variants via an OpenAI-compatible endpoint.",
   "doc": "https://docs.sea-lion.ai/guides/inferencing/api",
   "generated_from": "free-candidates",
-  "model_count": 6,
+  "model_count": 5,
   "name": "sea-lion",
   "research_sources": [
     "https://sea-lion.ai/",
@@ -22,11 +22,6 @@
     {
       "provider": "sealion",
       "raw_id": "aisingapore/Gemma-SEA-LION-v4-27B-IT",
-      "source": "freellmapi-catalog"
-    },
-    {
-      "provider": "sealion",
-      "raw_id": "aisingapore/Llama-SEA-LION-v3-70B-IT",
       "source": "freellmapi-catalog"
     },
     {

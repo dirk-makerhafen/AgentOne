@@ -3,7 +3,9 @@
   "aliases": [
     "DeepSeek V4 Flash (fp8) (Inferbase)",
     "DeepSeek V4 Flash 0731 (Inferbase)",
+    "DeepSeek V4 Flash 0731 (fp8)",
     "deepseek-v4-flash-0731",
+    "deepseek-v4-flash-0731:fp8",
     "deepseek-v4-flash:fp8"
   ],
   "catalog_enabled": true,
@@ -18,7 +20,7 @@
   ],
   "catalog_size_label": "Gateway",
   "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-24T04:00:00Z",
+  "catalog_updated_at": "2026-11-29T06:50:32Z",
   "context_window": 8192,
   "generated_from": "free-candidates",
   "leaderboard_id": "deepseek-v4-flash",
@@ -28,6 +30,7 @@
   "provider": "inferbase",
   "provider_model_ids": [
     "deepseek-v4-flash-0731",
+    "deepseek-v4-flash-0731:fp8",
     "deepseek-v4-flash:fp8"
   ],
   "quota_label": "5,000 requests/month; 100 requests and $0.50 usage/day shared",
@@ -104,6 +107,42 @@
         "speedRank": 10,
         "supportsTools": false,
         "supportsVision": false
+      },
+      {
+        "contextWindow": 8192,
+        "displayName": "DeepSeek V4 Flash 0731 (fp8)",
+        "enabled": true,
+        "intelligenceRank": 50,
+        "limits": {
+          "rpd": null,
+          "rpm": 10,
+          "tpd": null,
+          "tpm": null
+        },
+        "modelId": "deepseek-v4-flash-0731:fp8",
+        "monthlyTokenBudget": "5,000 requests/month; 100 managed requests and $0.50/day; eligible output-price band <= $2/M Shared account allowance, not per model.",
+        "platform": "inferbase",
+        "premiumSince": "2026-10-29T09:12:37.114Z",
+        "quirks": [
+          {
+            "body": "5,000 requests/month; 100 managed requests and $0.50/day; eligible output-price band <= $2/M. Inference and streaming tested 2026-10-29. Provider model identity is not independent verification of underlying weights. https://inferbase.ai/pricing",
+            "severity": "info",
+            "slug": "oct29-inferbase-deepseek-v4-flash-0731-fp8",
+            "title": "Renewable shared free allowance"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "Inferbase Free needs no card. The shared account allowance is 5,000 requests/month, also capped at 100 managed requests and $0.50 of model usage/day. Free managed chat permits 8,192 input and 1,024 output tokens per request. Counts are shared, not per-model grants. Model IDs including FP8 and Turbo variants are explicit; a changed response identity fails rather than silently substituting another model. Update FreeLLMAPI to a build with the Inferbase adapter. See https://inferbase.ai/pricing.",
+            "severity": "info",
+            "slug": "inferbase-managed-free-allowance",
+            "title": "Shared monthly and daily free allowance"
+          }
+        ],
+        "sizeLabel": "—",
+        "speedRank": 50,
+        "supportsTools": true,
+        "supportsVision": false
       }
     ]
   },
@@ -116,6 +155,11 @@
     },
     {
       "provider": "inferbase",
+      "raw_id": "deepseek-v4-flash-0731:fp8",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "inferbase",
       "raw_id": "deepseek-v4-flash:fp8",
       "source": "freellmapi-catalog"
     }
@@ -123,6 +167,7 @@
   "tool_call": false,
   "variants": [
     "deepseek-v4-flash-0731",
+    "deepseek-v4-flash-0731:fp8",
     "deepseek-v4-flash:fp8"
   ]
 }

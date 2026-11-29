@@ -32,7 +32,7 @@
       "supported": true
     }
   },
-  "catalog_updated_at": "2026-11-27T23:44:57Z",
+  "catalog_updated_at": "2026-11-29T06:50:32Z",
   "context_window": 262144,
   "cost": {
     "text": {
@@ -47,7 +47,7 @@
       }
     }
   },
-  "created": 1795823094,
+  "created": 1795935027,
   "description": "Stealth model, free for a limited time",
   "generated_from": "free-candidates",
   "last_updated": "2026-11-06",
@@ -114,7 +114,7 @@
             }
           }
         },
-        "created": 1795823088,
+        "created": 1795935021,
         "description": "Stealth model, free for a limited time",
         "id": "iceman-free",
         "last_updated": "2026-11-06",
@@ -178,7 +178,7 @@
             }
           }
         },
-        "created": 1795823094,
+        "created": 1795935027,
         "description": "Stealth model, free for a limited time",
         "id": "iceman-free",
         "last_updated": "2026-11-06",

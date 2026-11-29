@@ -24,12 +24,12 @@
   ],
   "setup_instructions": "1. Register at https://www.qiniu.com/ai (new users receive 3M free tokens). 2. Log in and go to https://portal.qiniu.com/ai-inference/api-key to create an API key. 3. Use the key with base URL https://api.qnaigc.com/v1 in your OpenAI-compatible client.",
   "slug": "qiniu-ai",
-  "url": "https://www.qiniu.com/ai",
   "sources": [
     {
       "provider": "qiniu-ai",
       "raw_id": "qiniu-ai",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://www.qiniu.com/ai"
 }

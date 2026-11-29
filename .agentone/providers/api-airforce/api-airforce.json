@@ -5,11 +5,11 @@
     "api-airforce"
   ],
   "api_key_url": "https://api.airforce/dashboard/",
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "catalog_updated_at": "2026-11-29T06:50:32Z",
   "description": "Api.Airforce is a unified AI API gateway offering OpenAI-compatible and Anthropic-compatible endpoints behind a single base URL (https://api.airforce/v1). It provides access to 770+ AI models including GPT, Claude, Gemini, DeepSeek, Mistral, and more, with a free tier (1 RPM, 1000 requests/day) and pay-as-you-go pricing from $9.99/month.",
   "doc": "https://api.airforce/docs/",
   "generated_from": "free-candidates",
-  "model_count": 13,
+  "model_count": 12,
   "name": "api-airforce",
   "research_sources": [
     "https://api.airforce/",
@@ -99,11 +99,6 @@
     {
       "provider": "airforce",
       "raw_id": "open-mistral-nemo-2407",
-      "source": "freellmapi-catalog"
-    },
-    {
-      "provider": "airforce",
-      "raw_id": "rnj-1",
       "source": "freellmapi-catalog"
     },
     {

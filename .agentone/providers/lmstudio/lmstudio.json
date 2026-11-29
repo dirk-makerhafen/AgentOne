@@ -16,6 +16,14 @@
   "model_count": 3,
   "name": "LMStudio",
   "npm": "@ai-sdk/openai-compatible",
+  "research_sources": [
+    "https://lmstudio.ai/docs/developer/rest",
+    "https://lmstudio.ai/docs/developer/openai-compat",
+    "https://lmstudio.ai/docs/developer/core/server",
+    "https://lmstudio.ai/docs/developer/core/authentication",
+    "https://lmstudio.ai/download",
+    "https://docs.litellm.ai/docs/providers/lm_studio"
+  ],
   "setup_instructions": "1. Download LM Studio from https://lmstudio.ai/download and install it. 2. Open the Developer tab and toggle \"Start server\" (or run `lms server start` from the CLI). 3. Point your OpenAI-compatible client at http://127.0.0.1:1234/v1 and use the model identifier from LM Studio.",
   "slug": "lmstudio",
   "sources": [
@@ -25,13 +33,5 @@
       "source": "opencode-models-api"
     }
   ],
-  "url": "https://lmstudio.ai",
-  "research_sources": [
-    "https://lmstudio.ai/docs/developer/rest",
-    "https://lmstudio.ai/docs/developer/openai-compat",
-    "https://lmstudio.ai/docs/developer/core/server",
-    "https://lmstudio.ai/docs/developer/core/authentication",
-    "https://lmstudio.ai/download",
-    "https://docs.litellm.ai/docs/providers/lm_studio"
-  ]
+  "url": "https://lmstudio.ai"
 }

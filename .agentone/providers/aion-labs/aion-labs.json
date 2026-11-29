@@ -6,15 +6,15 @@
   ],
   "api_base": "https://api.aionlabs.ai/v1",
   "catalog_name": "Aion Labs",
-  "catalog_updated_at": "2026-11-27T23:44:42Z",
-  "catalog_version": "2026.11.27.f1ccff",
+  "catalog_updated_at": "2026-11-29T06:23:31Z",
+  "catalog_version": "2026.11.29",
   "category": "provider_api",
   "country": "IL",
   "description": "Permanent free tier, no credit card required. 15 RPM, 20K tokens/day. Specialized for roleplay and storytelling.",
   "flag": "🇮🇱",
-  "setup_instructions": "1. Sign up at https://www.aionlabs.ai/accounts/signup/ (GitHub, Google, or email). 2. Create an API key at https://www.aionlabs.ai/app/api-keys/. 3. Set the OPENAI_API_KEY environment variable to your key and use base_url https://api.aionlabs.ai/v1 with the OpenAI SDK (API is OpenAI-compatible).",
   "model_count": 4,
   "name": "Aion Labs",
+  "setup_instructions": "1. Sign up at https://www.aionlabs.ai/accounts/signup/ (GitHub, Google, or email). 2. Create an API key at https://www.aionlabs.ai/app/api-keys/. 3. Set the OPENAI_API_KEY environment variable to your key and use base_url https://api.aionlabs.ai/v1 with the OpenAI SDK (API is OpenAI-compatible).",
   "slug": "aion-labs",
   "sources": [
     {

@@ -8,11 +8,11 @@
   "category": "inference_provider",
   "country": "GB",
   "description": "API gateway whose `turbo` models answer with no key and no account. LLM7 no longer documents this free access or its limits, so it can end without notice.",
-  "setup_instructions": "1. Sign up at https://dash.llm7.io and copy your API token. 2. Install the OpenAI SDK (`pip install openai`). 3. Configure the client with `base_url='https://api.llm7.io/v1'` and `api_key='YOUR_LLM7_API_TOKEN'`. See https://docs.llm7.io/quickstart.md.",
   "flag": "🇬🇧",
   "footnote_ref": 10,
   "model_count": 2,
   "name": "LLM7.io",
+  "setup_instructions": "1. Sign up at https://dash.llm7.io and copy your API token. 2. Install the OpenAI SDK (`pip install openai`). 3. Configure the client with `base_url='https://api.llm7.io/v1'` and `api_key='YOUR_LLM7_API_TOKEN'`. See https://docs.llm7.io/quickstart.md.",
   "slug": "llm7",
   "sources": [
     {

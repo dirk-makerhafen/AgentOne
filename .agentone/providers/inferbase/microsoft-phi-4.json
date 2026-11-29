@@ -1,0 +1,78 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Phi 4",
+    "microsoft-phi-4"
+  ],
+  "catalog_enabled": true,
+  "catalog_intelligence_rank": 50,
+  "catalog_quirks": [
+    {
+      "body": "5,000 requests/month; 100 managed requests and $0.50/day; eligible output-price band <= $2/M. Inference and streaming tested 2026-10-29. Provider model identity is not independent verification of underlying weights. https://inferbase.ai/pricing",
+      "severity": "info",
+      "slug": "oct29-inferbase-microsoft-phi-4",
+      "title": "Renewable shared free allowance"
+    }
+  ],
+  "catalog_size_label": "—",
+  "catalog_speed_rank": 50,
+  "catalog_updated_at": "2026-11-29T06:50:32Z",
+  "context_window": 8192,
+  "generated_from": "free-candidates",
+  "model": "microsoft-phi-4",
+  "name": "Phi 4",
+  "provider": "inferbase",
+  "provider_model_ids": [
+    "microsoft-phi-4"
+  ],
+  "quota_label": "5,000 requests/month; 100 managed requests and $0.50/day; eligible output-price band <= $2/M Shared account allowance, not per model.",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": 8192,
+        "displayName": "Phi 4",
+        "enabled": true,
+        "intelligenceRank": 50,
+        "limits": {
+          "rpd": null,
+          "rpm": 10,
+          "tpd": null,
+          "tpm": null
+        },
+        "modelId": "microsoft-phi-4",
+        "monthlyTokenBudget": "5,000 requests/month; 100 managed requests and $0.50/day; eligible output-price band <= $2/M Shared account allowance, not per model.",
+        "platform": "inferbase",
+        "premiumSince": "2026-10-29T09:12:37.114Z",
+        "quirks": [
+          {
+            "body": "5,000 requests/month; 100 managed requests and $0.50/day; eligible output-price band <= $2/M. Inference and streaming tested 2026-10-29. Provider model identity is not independent verification of underlying weights. https://inferbase.ai/pricing",
+            "severity": "info",
+            "slug": "oct29-inferbase-microsoft-phi-4",
+            "title": "Renewable shared free allowance"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "Inferbase Free needs no card. The shared account allowance is 5,000 requests/month, also capped at 100 managed requests and $0.50 of model usage/day. Free managed chat permits 8,192 input and 1,024 output tokens per request. Counts are shared, not per-model grants. Model IDs including FP8 and Turbo variants are explicit; a changed response identity fails rather than silently substituting another model. Update FreeLLMAPI to a build with the Inferbase adapter. See https://inferbase.ai/pricing.",
+            "severity": "info",
+            "slug": "inferbase-managed-free-allowance",
+            "title": "Shared monthly and daily free allowance"
+          }
+        ],
+        "sizeLabel": "—",
+        "speedRank": 50,
+        "supportsTools": true,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "inferbase",
+      "raw_id": "microsoft-phi-4",
+      "source": "freellmapi-catalog"
+    }
+  ],
+  "tool_call": true
+}

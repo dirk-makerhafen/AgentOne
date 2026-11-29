@@ -34,8 +34,8 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_updated_at": "2026-11-27T23:44:42Z",
-  "catalog_version": "2026.11.27.f1ccff",
+  "catalog_updated_at": "2026-11-29T06:23:31Z",
+  "catalog_version": "2026.11.29",
   "category": "provider_api",
   "country": "US",
   "description": "Free tier, no credit card. Free-tier prompts may be used by Google to improve products.",
