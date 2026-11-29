@@ -5,14 +5,26 @@
     "stepfun"
   ],
   "api_base": "https://api.stepfun.com/v1",
+  "api_key_url": "https://platform.stepfun.ai/interface-key",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "doc": "https://platform.stepfun.com/docs/zh/overview/concept",
+  "default_api_key": "STEPFUN_API_KEY",
+  "description": "StepFun (阶跃星辰) provides an OpenAI-compatible API for its Step language models — including Step 5 Preview, Step 3.7 Flash, and Step 3.5 Flash — on a pay-as-you-go basis with free credit for new accounts. Usage is billed per token after free credit is exhausted.",
+  "doc": "https://platform.stepfun.ai/docs/en/quickstart/overview",
   "env": [
     "STEPFUN_API_KEY"
   ],
+  "litellm_prefix": "stepfun",
   "model_count": 3,
   "name": "StepFun",
   "npm": "@ai-sdk/openai-compatible",
+  "research_sources": [
+    "https://stepfun.ai/",
+    "https://platform.stepfun.ai/docs/en/quickstart/overview",
+    "https://platform.stepfun.ai/docs/en/guides/models/overview",
+    "https://platform.stepfun.ai/docs/en/step-plan/overview",
+    "https://platform.stepfun.ai/docs/en/guides/pricing/intro"
+  ],
+  "setup_instructions": "1. Sign up at https://platform.stepfun.ai (email or phone). 2. Generate an API key at https://platform.stepfun.ai/interface-key. 3. Set the STEPFUN_API_KEY environment variable. 4. Point your OpenAI-compatible client at https://api.stepfun.ai/v1. 5. New accounts receive free credit; additional usage requires topping up your balance.",
   "slug": "stepfun",
   "sources": [
     {
@@ -20,5 +32,7 @@
       "raw_id": "stepfun",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://stepfun.ai",
+  "wire": "Chinese AI company offering Step language models via OpenAI-compatible API with pay-as-you-go pricing and free credit for new accounts."
 }

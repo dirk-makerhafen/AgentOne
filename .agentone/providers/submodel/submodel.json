@@ -4,7 +4,9 @@
     "submodel"
   ],
   "api_base": "https://llm.submodel.ai/v1",
+  "api_key_url": "https://console.submodel.ai/keys",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "description": "SubModel is a cloud AI platform offering pay-as-you-go access to open-source models via an OpenAI-compatible API (serverless) and dedicated GPU Pods for custom deployments. No free tier for the API; users must add balance via Alipay, WeChat Pay, or credit card before use.",
   "doc": "https://submodel.gitbook.io",
   "env": [
     "SUBMODEL_INSTAGEN_ACCESS_KEY"
@@ -12,6 +14,7 @@
   "model_count": 7,
   "name": "submodel",
   "npm": "@ai-sdk/openai-compatible",
+  "setup_instructions": "1. Create an account at https://console.submodel.ai (email or Google/Apple OAuth).\n2. Generate an API key at https://console.submodel.ai/keys.\n3. Add balance via Alipay, WeChat Pay, or credit card at https://console.submodel.ai/billing.\n4. Point an OpenAI-compatible client at https://llm.submodel.ai/v1 with your key.",
   "slug": "submodel",
   "sources": [
     {
@@ -19,5 +22,15 @@
       "raw_id": "submodel",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "research_sources": [
+    "https://submodel.ai",
+    "https://console.submodel.ai",
+    "https://submodel.gitbook.io",
+    "https://submodel.gitbook.io/docs/getting-started/get-started",
+    "https://submodel.gitbook.io/docs/getting-started/api-keys",
+    "https://submodel.gitbook.io/docs/getting-started/billing-information",
+    "https://submodel.gitbook.io/docs/serverless/get-started"
+  ],
+  "url": "https://submodel.ai"
 }
