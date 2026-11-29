@@ -287,13 +287,19 @@ it bounded:
    `<session>/cache/webfetch/`, and embeds a footer with the path and a
    `filesystem.read`/`filesystem.grep` hint.
 2. `QueryMessage.to_openai_message()` persists any single textual result over
-   20,000 chars to `<session>/cache/tool-output/`, replacing it with a 1,500-char
-   preview wrapped in `<persisted-output>` markers. `filesystem.read` is pinned
-   so persisting its output cannot create a read → persist → read loop.
+   20,000 chars to the **tool call owner's** `<session>/cache/tool-output/`,
+   replacing it with a 1,500-char preview wrapped in `<persisted-output>`
+   markers. Pinning to the owner (not the rendering query) keeps the pointer
+   byte-identical when a compaction/reflection fork renders inherited history;
+   descendant sessions get a read-only guardrail carve-out for inherited
+   `cache/tool-output/*.txt` and `cache/webfetch/*.md` paths. `filesystem.read`
+   is pinned so persisting its output cannot create a read → persist → read
+   loop.
 3. `Query.to_openai_message()` enforces an 80,000-char aggregate budget across
    all tool messages in the assembled prompt, spilling the largest remaining
-   results first. Token counts are recalculated after a spill so
-   `Query.tokens` matches what the provider sees.
+   results first. Aggregate spills resolve the owner from `tc-<call pk>` too,
+   so forks do not rewrite old pointers. Token counts are recalculated after a
+   spill so `Query.tokens` matches what the provider sees.
 
 When no session folder is available (direct CLI/helper use), the result is
 inline-truncated with a marker instead of silently dropped.

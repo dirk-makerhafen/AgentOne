@@ -18,7 +18,7 @@ import hashlib
 import os
 import re
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 # Lower than Hermes' 100k/200k defaults: AgentOne sessions frequently use
 # small/free-tier models where 200k chars is already most of the window.
@@ -140,12 +140,18 @@ def enforce_turn_budget(
     session: Any | None = None,
     storage_dir: Path | None = None,
     budget: int = TURN_BUDGET_CHARS,
+    session_for_message: Callable[[dict[str, Any]], Any | None] | None = None,
 ) -> list[dict[str, Any]]:
     """Spill the largest non-persisted results until the turn fits.
 
     Mutates and returns ``tool_messages``. Each message needs ``content``;
     ``tool_call_id`` and ``tool_name`` improve the saved filename. Messages
     with non-string content (image blocks) are left alone.
+
+    ``session_for_message`` lets callers pin each spill to the tool call's
+    owning session instead of the rendering query's session. Without it, a
+    fork would rewrite the saved-output path and break the shared prompt
+    prefix.
     """
     def size(msg: dict[str, Any]) -> int:
         return len(_text_of(msg.get("content")))
@@ -165,11 +171,12 @@ def enforce_turn_budget(
         if total <= budget:
             break
         msg = tool_messages[index]
+        msg_session = session_for_message(msg) if session_for_message is not None else session
         replacement = persist_tool_result(
             content=msg["content"],
             tool_name=str(msg.get("tool_name") or "tool_result"),
             tool_call_id=str(msg.get("tool_call_id") or index),
-            session=session,
+            session=msg_session,
             threshold=0,
             storage_dir=storage_dir,
         )

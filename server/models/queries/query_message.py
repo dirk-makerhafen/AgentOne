@@ -21,12 +21,36 @@ if TYPE_CHECKING:
 cache = LRUCache(maxsize=50000)
 
 
+def _tool_call_owner_session(tool_call: Any, query: Any) -> Any | None:
+    """Return the runtime session that originally owned *tool_call*.
+
+    The saved-output path is part of the prompt, so it must not follow the
+    session that happens to render the query: parent and fork queries both
+    render the same tool call and must produce byte-identical pointers.
+    """
+    for candidate in (
+        getattr(tool_call, "session_version", None),
+        getattr(tool_call, "session", None),
+        getattr(query, "session_version", None),
+    ):
+        if candidate is None:
+            continue
+        get_runtime = getattr(candidate, "get_runtime", None)
+        if callable(get_runtime):
+            try:
+                return get_runtime()
+            except Exception:  # pylint: disable=broad-exception-caught
+                pass
+        # Some lightweight stand-ins (tests/helpers) are runtime-like without
+        # exposing ``get_runtime``; a ``model`` pointer is the safe signal.
+        if getattr(candidate, "model", None) is not None:
+            return candidate
+    return None
+
+
 def _persist_tool_content(tool_content: Any, tool_call: Any, query: Any) -> Any:
     """Persist oversized tool text before it becomes an LLM tool message."""
-    try:
-        runtime_session = query.session_version.get_runtime()
-    except Exception:  # pylint: disable=broad-exception-caught
-        runtime_session = None
+    runtime_session = _tool_call_owner_session(tool_call, query)
     tool_definition = getattr(
         getattr(tool_call.task_definition_version, "task_definition", None), "name", "tool"
     )

@@ -36,8 +36,10 @@ except for other sessions' private-storage folders (always ``deny``).
 Session-private storage (``<scope>/var/sessions/<agent>/<pk>/``, see
 ``runtime/session_folder.py``) is carved out in :func:`evaluate`: the owning
 session's own folder is always ``allow`` (read and write); other sessions'
-folders and the base dir itself are always ``deny``.  Only an explicit
-global ``deny`` pattern overrides the own-folder allow.
+folders and the base dir itself are always ``deny``.  A descendant session may
+read only ``cache/tool-output/*.txt`` and ``cache/webfetch/*.md`` from an
+ancestor's folder, so a fork can follow the paths embedded in inherited tool
+results. Only an explicit global ``deny`` pattern overrides these carve-outs.
 """
 
 from __future__ import annotations
@@ -53,6 +55,12 @@ from runtime.path_patterns import has_traversal, is_absolute
 
 ACCESS_ACTIONS = ("read", "write")
 ACCESS_POSTURES = ("allow", "ask", "deny")
+
+# Mirrors the cache subfolders that embed absolute paths in tool results:
+# ``runtime.tool_result_budget.STORAGE_DIRNAME`` and ``webfetch._cache_path``.
+# Kept local to avoid pulling tool helpers into policy evaluation at import time.
+_TOOL_OUTPUT_DIRNAME = "tool-output"
+_WEBFETCH_DIRNAME = "webfetch"
 
 # Tool name → path argument names.  Group name determines the action:
 # ``filesystem-write`` → write, ``filesystem-read`` → read.
@@ -89,7 +97,7 @@ class _ActionPolicy:
 
 
 @dataclass
-class _WorkspaceAccessPolicy:
+class _WorkspaceAccessPolicy:  # pylint: disable=too-many-instance-attributes
     """Resolved, merged access policy for a session."""
 
     workspace_root: Path | None
@@ -100,6 +108,9 @@ class _WorkspaceAccessPolicy:
     # Owning session pk for the session-private storage carve-out
     # (``<scope>/var/sessions/<agent>/<pk>/``).  *None* when unknown.
     session_pk: int | None = None
+    # Ancestor session pks (root → parent). Descendants may read, but never
+    # write, an ancestor's cache files referenced by inherited tool results.
+    ancestor_session_pks: tuple[int, ...] = ()
     # Additional roots treated as "inside" for policy purposes: the
     # session's manifest directories (project/workspace ``.agentone``),
     # including central storage locations outside the workspace path.
@@ -282,6 +293,7 @@ def resolve_policy(session: Any) -> _WorkspaceAccessPolicy:
         external_read=ext_read,
         external_write=ext_write,
         session_pk=_session_pk(session),
+        ancestor_session_pks=_ancestor_session_pks(session),
         manifest_roots=manifest_roots,
     )
 
@@ -306,21 +318,125 @@ def _session_pk(session: Any) -> int | None:
     return None
 
 
-def _session_dir_verdict(session_pk: int | None, target_abs: str, target_abs_raw: str) -> GuardrailVerdict | None:  # pylint: disable=too-many-return-statements
+def _ancestor_session_pks(session: Any) -> tuple[int, ...]:
+    """Walk ``parent_session`` links from the session's model upwards.
+
+    Bounded and cycle-safe: a malformed chain must never stall guardrail
+    evaluation. Runtime sessions expose their model at ``.model``; lightweight
+    test stand-ins often expose the model fields directly.
+    """
+    model = getattr(session, "model", session)
+    pks: list[int] = []
+    seen: set[int] = set()
+    for _ in range(64):
+        try:
+            parent = getattr(model, "parent_session", None)
+        except Exception:  # pylint: disable=broad-exception-caught
+            parent = None
+        if parent is None:
+            break
+        try:
+            pk = getattr(parent, "pk", None)
+        except Exception:  # pylint: disable=broad-exception-caught
+            pk = None
+        if not isinstance(pk, int) or pk in seen:
+            break
+        seen.add(pk)
+        pks.append(pk)
+        model = parent
+    return tuple(pks)
+
+
+def _session_owner_and_tail(segments: list[str]) -> tuple[int | None, list[str]]:
+    """Extract ``(owner_pk, tail)`` from session-relative path segments."""
+    if segments and segments[0].isdigit():
+        index = 0
+    elif len(segments) >= 2 and segments[1].isdigit():
+        index = 1
+    else:
+        return None, []
+    return int(segments[index]), segments[index + 1:]
+
+
+def _is_inherited_tool_cache_tail(tail: list[str]) -> bool:
+    """True for inherited tool-result cache files (no nested paths).
+
+    Spill markers point at ``cache/tool-output/*.txt``; truncated ``webFetch``
+    results point at ``cache/webfetch/*.md``. Both are byte-stable references
+    embedded in prompts inherited by forks.
+    """
+    if len(tail) != 3 or tail[0] != "cache":
+        return False
+    if tail[1] == _TOOL_OUTPUT_DIRNAME:
+        return tail[2].endswith(".txt")
+    if tail[1] == _WEBFETCH_DIRNAME:
+        return tail[2].endswith(".md")
+    return False
+
+
+def _ancestor_tool_cache_read(target_abs: str, ancestors: tuple[int, ...]) -> bool:
+    """Whether *target_abs* is an inherited tool cache file of an ancestor."""
+    if not ancestors or not target_abs.endswith((".txt", ".md")):
+        return False
+    allowed = set(ancestors)
+
+    try:
+        from runtime.session_folder import get_sessions_base  # pylint: disable=import-outside-toplevel
+
+        base_resolved = get_sessions_base().expanduser().resolve().as_posix()
+    except Exception:  # pylint: disable=broad-exception-caught
+        base_resolved = None
+    if base_resolved:
+        prefix = base_resolved.rstrip("/") + "/"
+        if target_abs.startswith(prefix):
+            owner, tail = _session_owner_and_tail(target_abs[len(prefix):].split("/"))
+            return owner in allowed and _is_inherited_tool_cache_tail(tail)
+
+    parts = target_abs.rstrip("/").split("/")
+    index = None
+    for i in range(len(parts) - 1, -1, -1):
+        if parts[i] == "sessions":
+            index = i
+            break
+    if index is None or "memory" in parts[:index]:
+        return False
+    rest = parts[index + 1:]
+    if not rest:
+        return False
+    owner, tail = _session_owner_and_tail(rest)
+    return owner in allowed and _is_inherited_tool_cache_tail(tail)
+
+
+def _session_dir_verdict(  # pylint: disable=too-many-arguments,too-many-branches,too-many-return-statements
+    session_pk: int | None,
+    ancestor_session_pks: tuple[int, ...],
+    target_abs: str,
+    target_abs_raw: str,
+    action: str,
+) -> GuardrailVerdict | None:
     """Session-private storage carve-out.
 
     Own folder -> ``allow`` (read and write); another session's folder (or
     a sessions base / intermediate agent directory for the global base) ->
-    ``deny``.  Returns *None* when the target is outside any session-private
-    storage tree or the owning pk is unknown.  Handles both the legacy
-    (``<base>/<pk>/``) and new (``<base>/<agent>/<pk>/``) layouts, as well
-    as session folders nested under workspace/project agentone dirs.
+    ``deny``. Descendants get a narrow read-only exception for an ancestor's
+    ``cache/tool-output/*.txt`` and ``cache/webfetch/*.md``. Returns *None* when
+    the target is outside any session-private storage tree or the owning pk is
+    unknown. Handles both the
+    legacy (``<base>/<pk>/``) and new (``<base>/<agent>/<pk>/``) layouts, as
+    well as session folders nested under workspace/project agentone dirs.
     """
     if session_pk is None:
         return None
+    if action == "read" and _ancestor_tool_cache_read(target_abs, ancestor_session_pks):
+        return GuardrailVerdict(
+            action="allow",
+            score=0,
+            level="safe",
+            reason="Ancestor tool-result cache is readable by descendant sessions",
+        )
     # Global sessions base (honours AGENTONE_SESSIONS_DIR).
     try:
-        from runtime.session_folder import get_sessions_base
+        from runtime.session_folder import get_sessions_base  # pylint: disable=import-outside-toplevel
 
         base_resolved = get_sessions_base().expanduser().resolve().as_posix()
     except OSError:
@@ -464,9 +580,16 @@ def evaluate(policy: _WorkspaceAccessPolicy, target: str, action: str) -> Guardr
         )
 
     # Session-private storage carve-out — own folder always allowed,
-    # other sessions' folders (and the base dir itself) always denied.
-    # Applies even to sessions without a workspace.
-    session_verdict = _session_dir_verdict(policy.session_pk, target_abs, target_abs_raw)
+    # other sessions' folders (and the base dir itself) always denied,
+    # except for inherited tool-cache reads. Applies even to sessions without
+    # a workspace.
+    session_verdict = _session_dir_verdict(
+        policy.session_pk,
+        policy.ancestor_session_pks,
+        target_abs,
+        target_abs_raw,
+        action,
+    )
     if session_verdict is not None:
         return session_verdict
 

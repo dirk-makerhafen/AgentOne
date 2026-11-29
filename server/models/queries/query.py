@@ -32,6 +32,30 @@ def _resync_tokens_after_spill(message_owners: list[tuple[dict[str, Any], QueryM
     return sum(owner_tokens.values())
 
 
+def _tool_call_owner_session(tool_call_id: str, fallback: Any) -> Any:
+    """Resolve the session that produced one tool message.
+
+    Layer 3 only sees the rendered tool dict, but ``tool_call_id`` is
+    deterministic (``tc-<AgentTaskCall.pk>``). Looking up the call lazily keeps
+    a fork's aggregate spill on the original session path, matching the parent
+    prompt byte-for-byte. Any lookup failure degrades to the rendering session.
+    """
+    raw = str(tool_call_id or "")
+    if not raw.startswith("tc-") or not raw[3:].isdigit():
+        return fallback
+    try:
+        from server.models.tasks.agent_task_call import AgentTaskCall  # pylint: disable=import-outside-toplevel
+
+        call = AgentTaskCall.objects.select_related("session_version__session", "session").get(pk=int(raw[3:]))
+        for candidate in (call.session_version, call.session):
+            get_runtime = getattr(candidate, "get_runtime", None)
+            if callable(get_runtime):
+                return get_runtime()
+    except Exception:  # pylint: disable=broad-exception-caught
+        pass
+    return fallback
+
+
 def _apply_turn_budget(messages: list[dict[str, Any]], session: Any) -> bool:
     """Enforce the aggregate tool budget; return True when anything changed."""
     tool_messages = [
@@ -41,7 +65,11 @@ def _apply_turn_budget(messages: list[dict[str, Any]], session: Any) -> bool:
     if not tool_messages:
         return False
     before = [m.get("content") for m in tool_messages]
-    enforce_turn_budget(tool_messages, session=session)
+
+    def owner_for(message: dict[str, Any]) -> Any:
+        return _tool_call_owner_session(str(message.get("tool_call_id") or ""), session)
+
+    enforce_turn_budget(tool_messages, session=session, session_for_message=owner_for)
     return any(m.get("content") != content for m, content in zip(tool_messages, before))
 
 

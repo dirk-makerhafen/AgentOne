@@ -26,8 +26,9 @@ class _Agent:
 
 
 class _Model:
-    def __init__(self, pk):
+    def __init__(self, pk, parent=None):
         self.pk = pk
+        self.parent_session = parent
 
 
 class _Session:
@@ -104,6 +105,46 @@ class SessionFolderGuardrailTest(SimpleTestCase):
         other = str(Path(self.root / "sessions" / "agent" / "22" / "a.md"))
         self.assertEqual(evaluate(policy, other, "read").action, "deny")
         self.assertEqual(evaluate(policy, other, "write").action, "deny")
+
+    def test_descendant_can_only_read_ancestor_tool_output(self):
+        grandparent = _Model(11)
+        parent = _Model(22, grandparent)
+        child = self._session(33)
+        child.model.parent_session = parent
+        policy = resolve_policy(child)
+
+        spill = Path(
+            self.root / "sessions" / "agent" / "11" / "cache" / "tool-output" / "grep_tc-1.txt"
+        )
+        self.assertEqual(evaluate(policy, str(spill), "read").action, "allow")
+        self.assertEqual(evaluate(policy, str(spill), "write").action, "deny")
+
+        webfetch = Path(
+            self.root / "sessions" / "agent" / "11" / "cache" / "webfetch" / "example-deadbeef.md"
+        )
+        self.assertEqual(evaluate(policy, str(webfetch), "read").action, "allow")
+        self.assertEqual(evaluate(policy, str(webfetch), "write").action, "deny")
+
+        notes = Path(self.root / "sessions" / "agent" / "11" / "notes.md")
+        self.assertEqual(evaluate(policy, str(notes), "read").action, "deny")
+        nested = spill.parent / "nested" / "grep_tc-2.txt"
+        self.assertEqual(evaluate(policy, str(nested), "read").action, "deny")
+
+        sibling = Path(
+            self.root / "sessions" / "agent" / "44" / "cache" / "tool-output" / "grep_tc-3.txt"
+        )
+        self.assertEqual(evaluate(policy, str(sibling), "read").action, "deny")
+
+    def test_global_deny_blocks_ancestor_tool_output(self):
+        parent = _Model(11)
+        child = self._session(22, access={"read": {"default": "allow", "deny": ["**/tool-output/**"]}})
+        child.model.parent_session = parent
+        policy = resolve_policy(child)
+
+        spill = Path(
+            self.root / "sessions" / "agent" / "11" / "cache" / "tool-output" / "grep_tc-1.txt"
+        )
+        self.assertEqual(evaluate(policy, str(spill), "read").action, "deny")
 
     def test_base_dir_not_listable(self):
         policy = resolve_policy(self._session(11))
