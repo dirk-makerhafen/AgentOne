@@ -3590,6 +3590,21 @@ main.main > .main-view:not([id="mainChat"]):not([id="mainSettings"]) .main-view-
 .detail-form-row label.detail-form-check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);cursor:pointer;font-weight:400;}
 .detail-form-row label.detail-form-check input{accent-color:var(--accent,var(--link));}
 .detail-form-error{font-size:12px;color:var(--error,#e05);padding:8px 10px;border:1px solid color-mix(in srgb,var(--error,#e05) 35%,transparent);background:color-mix(in srgb,var(--error,#e05) 8%,transparent);border-radius:8px;line-height:1.5;}
+
+/* Settings → Preferences: grouped sections */
+.webui-preferences-form{display:flex;flex-direction:column;gap:16px;}
+.webui-pref-card{padding:18px 20px;}
+.webui-pref-card .detail-card-title{margin:0 0 4px;font-size:12px;}
+.webui-pref-intro{margin:0 0 18px;font-size:12px;line-height:1.5;color:var(--muted);}
+.webui-pref-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin-bottom:14px;}
+.webui-pref-status{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:4px 0 18px;padding:10px 12px;background:var(--sidebar);border:1px solid var(--border);border-radius:8px;font-size:12px;line-height:1.5;color:var(--muted);}
+.webui-pref-status-label{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text,var(--text));}
+.webui-pref-status-error{flex-basis:100%;color:var(--error,#e05);}
+.webui-pref-actions{display:flex;justify-content:flex-end;}
+@media(max-width:720px){
+  .webui-pref-grid{grid-template-columns:1fr;}
+  .webui-pref-actions .webui-primary-btn{width:100%;}
+}
 .panel-head-btn.primary{background:var(--accent,var(--link));color:#fff;border:none;}
 .panel-head-btn.primary:hover{background:var(--accent-hover,var(--accent,var(--link)));color:#fff;}
 .panel-head-btn.primary svg{color:#fff;}

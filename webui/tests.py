@@ -4044,6 +4044,24 @@ def test_account_tab_hides_controls_for_anonymous_users(client):
 
 
 @pytest.mark.django_db
+def test_preferences_sections_keep_all_controls(client):
+    body = client.get(reverse("webui:settings_tab", args=["preferences"])).content.decode()
+    assert body.count('class="detail-card webui-pref-card"') == 2
+    assert "Chat defaults" in body
+    assert "Power &amp; local AI" in body
+    for name in (
+        "send_key",
+        "default_route",
+        "default_model",
+        "prevent_sleep_when_local_ai",
+        "min_battery_pct_for_caffeinate",
+        "pause_local_ai_below_battery_pct",
+        "sleep_guard_release_delay_minutes",
+    ):
+        assert f'name="{name}"' in body, name
+
+
+@pytest.mark.django_db
 def test_account_username_change_renames_in_place_and_keeps_session(client):
     from django.contrib.auth.models import User
 

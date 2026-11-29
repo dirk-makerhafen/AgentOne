@@ -63,11 +63,12 @@
             </div>
 
             {% elif tab == "preferences" %}
-            <div class="detail-card">
-                <div class="detail-card-title">Preferences</div>
-                <form class="detail-form" method="post" action="{% url 'webui:settings_save' 'preferences' %}">
-                    {% csrf_token %}
-                    <div class="insights-row">
+            <form class="webui-preferences-form" method="post" action="{% url 'webui:settings_save' 'preferences' %}">
+                {% csrf_token %}
+                <section class="detail-card webui-pref-card">
+                    <h2 class="detail-card-title">Chat defaults</h2>
+                    <p class="webui-pref-intro">Applied to new chats. You can still choose a model for each chat.</p>
+                    <div class="webui-pref-grid">
                         <div class="detail-form-row">
                             <label for="setting-send-key">Send key</label>
                             <select id="setting-send-key" name="send_key">
@@ -79,23 +80,29 @@
                             </select>
                         </div>
                         <div class="detail-form-row">
-                            <label for="setting-default-route">Default route</label>
-                            <select id="setting-default-route" name="default_route">
-                                {% for value, label in route_choices %}
-                                <option value="{{ value }}"{% if value == user_settings.default_route %} selected{% endif %}>{{ label }}</option>
-                                {% endfor %}
-                            </select>
-                            <span class="muted">Used when no model is picked; the router stays on the best route until it fails.</span>
-                        </div>
-                        <div class="detail-form-row">
                             <label for="setting-default-model">Default model</label>
                             <input id="setting-default-model" type="text" name="default_model"
                                    value="{{ user_settings.default_model }}" list="model-options" placeholder="provider/model">
                             <datalist id="model-options">
                                 {% for model in models %}<option value="{{ model }}">{% endfor %}
                             </datalist>
+                            <span class="detail-form-hint">Leave empty to follow the default route.</span>
                         </div>
                     </div>
+                    <div class="detail-form-row">
+                        <label for="setting-default-route">Default route</label>
+                        <select id="setting-default-route" name="default_route">
+                            {% for value, label in route_choices %}
+                            <option value="{{ value }}"{% if value == user_settings.default_route %} selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                        <span class="detail-form-hint">Used when no model is picked; the router stays on the best route until it fails.</span>
+                    </div>
+                </section>
+
+                <section class="detail-card webui-pref-card">
+                    <h2 class="detail-card-title">Power &amp; local AI</h2>
+                    <p class="webui-pref-intro">Keep the machine awake while local models run, and pause them when the battery is low.</p>
                     <div class="detail-form-row">
                         <label class="detail-form-check">
                             <input type="checkbox" name="prevent_sleep_when_local_ai"{% if user_settings.prevent_sleep_when_local_ai %} checked{% endif %}>
@@ -103,12 +110,16 @@
                         </label>
                     </div>
                     {% if power %}
-                    <div class="webui-muted-note" style="margin-bottom:10px">
-                        Live: battery {{ power.battery_percent|default:"—" }}% · {{ power.source }} ·
-                        sleep prevention: {{ power.sleep_state }}{% if power.guard_error %} ({{ power.guard_error|truncatechars:160 }}){% endif %} · local AI: {% if power.paused %}paused ({{ power.pause_reason }}){% else %}OK{% endif %}
+                    <div class="webui-pref-status" role="status">
+                        <span class="webui-pref-status-label">Live</span>
+                        <span>Battery {{ power.battery_percent|default:"—" }}%</span>
+                        <span>{{ power.source }}</span>
+                        <span>Sleep prevention: {{ power.sleep_state }}</span>
+                        <span>Local AI: {% if power.paused %}paused ({{ power.pause_reason }}){% else %}OK{% endif %}</span>
+                        {% if power.guard_error %}<span class="webui-pref-status-error">{{ power.guard_error|truncatechars:160 }}</span>{% endif %}
                     </div>
                     {% endif %}
-                    <div class="insights-row">
+                    <div class="webui-pref-grid">
                         <div class="detail-form-row">
                             <label for="setting-min-battery">Keep awake above battery %</label>
                             <input id="setting-min-battery" type="number" name="min_battery_pct_for_caffeinate"
@@ -124,10 +135,14 @@
                         <label for="setting-release-delay">Release delay (minutes)</label>
                         <input id="setting-release-delay" type="number" name="sleep_guard_release_delay_minutes"
                                value="{{ user_settings.sleep_guard_release_delay_minutes }}" min="0">
+                        <span class="detail-form-hint">How long the guard waits after local AI stops before letting the machine sleep.</span>
                     </div>
+                </section>
+
+                <div class="webui-pref-actions">
                     <button class="webui-primary-btn" type="submit">Save preferences</button>
-                </form>
-            </div>
+                </div>
+            </form>
 
             {% elif tab == "account" %}
             {% if account_user %}
