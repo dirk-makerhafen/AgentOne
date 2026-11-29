@@ -12,6 +12,7 @@
   "env": [
     "CEREBRAS_API_KEY"
   ],
+  "api_key_url": "https://cloud.cerebras.ai",
   "model_count": 3,
   "name": "Cerebras",
   "npm": "@ai-sdk/cerebras",

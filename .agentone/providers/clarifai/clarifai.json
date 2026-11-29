@@ -11,6 +11,7 @@
   "env": [
     "CLARIFAI_PAT"
   ],
+  "api_key_url": "https://clarifai.com/settings/account",
   "model_count": 9,
   "name": "Clarifai",
   "npm": "@ai-sdk/openai-compatible",

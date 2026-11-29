@@ -11,6 +11,7 @@
   "env": [
     "BERGET_API_KEY"
   ],
+  "api_key_url": "https://console.berget.ai",
   "model_count": 4,
   "name": "Berget.AI",
   "npm": "@ai-sdk/openai-compatible",

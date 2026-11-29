@@ -11,6 +11,7 @@
   "env": [
     "CHUTES_API_KEY"
   ],
+  "api_key_url": "https://chutes.ai",
   "model_count": 53,
   "name": "Chutes",
   "npm": "@ai-sdk/openai-compatible",

@@ -13,6 +13,7 @@
   "env": [
     "DASHSCOPE_API_KEY"
   ],
+  "api_key_url": "https://www.alibabacloud.com/help/en/model-studio/get-api-key",
   "model_count": 7,
   "name": "Alibaba",
   "npm": "@ai-sdk/openai-compatible",

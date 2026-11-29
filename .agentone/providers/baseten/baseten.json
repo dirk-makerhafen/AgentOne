@@ -11,6 +11,7 @@
   "env": [
     "BASETEN_API_KEY"
   ],
+  "api_key_url": "https://app.baseten.co/settings/api_keys",
   "model_count": 9,
   "name": "Baseten",
   "npm": "@ai-sdk/openai-compatible",
