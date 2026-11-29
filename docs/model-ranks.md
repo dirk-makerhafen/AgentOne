@@ -175,7 +175,6 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | deepseek-reasoner | 163 |
 | deepseek-v3-2-think | ~155 |
 | deepseek-vl2 | 615 |
-| default | ~500 |
 | auto-small | ~400 |
 | devstral | 554 |
 | devstral-2 | ~450 |

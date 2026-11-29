@@ -3,10 +3,20 @@
   "aliases": [
     "plugsky"
   ],
+  "api_key_url": "https://plugsky.com/dashboard",
   "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "description": "Plugsky is a flat-rate AI API provider offering an OpenAI-compatible endpoint for 30+ models including frontier, open-weight, and specialist engines. It provides a free tier with two models (plugsky-micro and plugsky-lite) at no cost, no credit card required. Paid plans start at $8/month with flat-rate billing and no per-token overage.",
+  "doc": "https://plugsky.com/docs",
   "generated_from": "free-candidates",
+  "litellm_prefix": "plugsky",
   "model_count": 2,
   "name": "plugsky",
+  "research_sources": [
+    "https://plugsky.com/",
+    "https://plugsky.com/docs",
+    "https://plugsky.com/pricing"
+  ],
+  "setup_instructions": "1. Create a free account at https://plugsky.com/ (no card required). 2. Generate an API key from the Dashboard → API Keys at https://plugsky.com/dashboard. 3. Point your OpenAI-compatible client at https://api.plugsky.com/v1 with your key.",
   "slug": "plugsky",
   "sources": [
     {
@@ -20,15 +30,5 @@
       "source": "freellmapi-catalog"
     }
   ],
-  "description": "Plugsky is a flat-rate AI API provider offering an OpenAI-compatible endpoint for 30+ models including frontier, open-weight, and specialist engines. It provides a free tier with two models (plugsky-micro and plugsky-lite) at no cost, no credit card required. Paid plans start at $8/month with flat-rate billing and no per-token overage.",
-  "setup_instructions": "1. Create a free account at https://plugsky.com/ (no card required). 2. Generate an API key from the Dashboard → API Keys at https://plugsky.com/dashboard. 3. Point your OpenAI-compatible client at https://api.plugsky.com/v1 with your key.",
-  "url": "https://plugsky.com/",
-  "api_key_url": "https://plugsky.com/dashboard",
-  "doc": "https://plugsky.com/docs",
-  "litellm_prefix": "plugsky",
-  "research_sources": [
-    "https://plugsky.com/",
-    "https://plugsky.com/docs",
-    "https://plugsky.com/pricing"
-  ]
+  "url": "https://plugsky.com/"
 }

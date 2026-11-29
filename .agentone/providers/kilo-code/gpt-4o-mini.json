@@ -18,7 +18,7 @@
   },
   "developer": "OpenAI",
   "last_updated": "2026-03-15",
-  "leaderboard_id": "gpt-4o-mini",
+  "leaderboard_id": "gpt-4o-mini-2024-07-18",
   "leaderboard_rank": 440,
   "max_output_tokens": 16384,
   "modalities": {

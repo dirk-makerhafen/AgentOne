@@ -15,7 +15,7 @@
   "family": "gpt-mini",
   "knowledge_cutoff": "2024-04",
   "last_updated": "2025-04-14",
-  "leaderboard_id": "gpt-4-1-mini",
+  "leaderboard_id": "gpt-4-1-mini-2025-04-14",
   "leaderboard_rank": 439,
   "max_output_tokens": 32768,
   "modalities": {

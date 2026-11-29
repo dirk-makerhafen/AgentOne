@@ -5,17 +5,15 @@
   ],
   "api_base": "https://api.speechify.ai/v1",
   "api_base_source": "provider-doc",
-  "catalog_updated_at": "2026-11-27T20:38:30Z",
+  "api_key_url": "https://platform.speechify.ai/signup",
+  "catalog_updated_at": "2026-11-29T04:48:15Z",
+  "description": "Speechify is a text-to-speech (TTS) API provider offering the Simba family of voice models in multiple languages. Simba 3.5 supports 48 languages with full voice cloning; Simba 3.2 is English-only; Simba 3.0 supports 6 languages. The API has a free tier for developers. Note: Speechify is a TTS provider, not an LLM chat/completion provider.",
+  "doc": "https://docs.speechify.ai",
   "generated_from": "free-candidates",
   "model_count": 3,
   "name": "speechify",
-  "slug": "speechify",
-  "description": "Speechify is a text-to-speech (TTS) API provider offering the Simba family of voice models in multiple languages. Simba 3.5 supports 48 languages with full voice cloning; Simba 3.2 is English-only; Simba 3.0 supports 6 languages. The API has a free tier for developers. Note: Speechify is a TTS provider, not an LLM chat/completion provider.",
   "setup_instructions": "1. Create an account at https://platform.speechify.ai/signup.\n2. Generate an API key from the developer dashboard.\n3. Set the base URL to https://api.speechify.ai/v1.\n4. Use model IDs: simba-3.5 (48 languages), simba-3.2 (English), simba-3.0 (6 languages).",
-  "url": "https://speechify.ai",
-  "api_key_url": "https://platform.speechify.ai/signup",
-  "doc": "https://docs.speechify.ai",
-  "litellm_prefix": null,
+  "slug": "speechify",
   "sources": [
     {
       "provider": "speechify",
@@ -37,5 +35,6 @@
       "raw_id": "https://speechify.ai",
       "source": "provider-docs"
     }
-  ]
+  ],
+  "url": "https://speechify.ai"
 }

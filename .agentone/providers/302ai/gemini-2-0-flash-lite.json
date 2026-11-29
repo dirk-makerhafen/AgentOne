@@ -13,7 +13,7 @@
   "family": "gemini-flash-lite",
   "knowledge_cutoff": "2024-11",
   "last_updated": "2025-06-16",
-  "leaderboard_id": "gemini-2-0-flash-lite",
+  "leaderboard_id": "gemini-2-0-flash-lite-preview-02-05",
   "leaderboard_rank": 327,
   "max_output_tokens": 8192,
   "modalities": {

@@ -14,7 +14,7 @@
   "catalog_updated_at": "2026-11-24T03:54:57Z",
   "context_window": 1050000,
   "generated_from": "free-candidates",
-  "leaderboard_id": "gpt-6-luna",
+  "leaderboard_id": "gpt-6-luna-max",
   "leaderboard_rank": 202,
   "model": "gpt-6-luna",
   "name": "OpenAI: GPT-6 Luna (ElectronHub)",

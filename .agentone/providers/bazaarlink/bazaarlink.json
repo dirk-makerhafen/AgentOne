@@ -10,6 +10,12 @@
   "generated_from": "free-candidates",
   "model_count": 3,
   "name": "bazaarlink",
+  "research_sources": [
+    "https://bazaarlink.ai/en",
+    "https://bazaarlink.ai/en/docs",
+    "https://bazaarlink.ai/en/docs/api",
+    "https://bazaarlink.ai/en/docs/sdk"
+  ],
   "setup_instructions": "1. Create a free account at https://bazaarlink.ai/login (no credit card required). 2. Generate an API key at https://bazaarlink.ai/keys (keys start with sk-bl-). 3. Set base_url to https://api.bazaarlink.ai/v1 and use your API key with any OpenAI-compatible client.",
   "slug": "bazaarlink",
   "sources": [
@@ -29,11 +35,5 @@
       "source": "freellmapi-catalog"
     }
   ],
-  "url": "https://bazaarlink.ai/en",
-  "research_sources": [
-    "https://bazaarlink.ai/en",
-    "https://bazaarlink.ai/en/docs",
-    "https://bazaarlink.ai/en/docs/api",
-    "https://bazaarlink.ai/en/docs/sdk"
-  ]
+  "url": "https://bazaarlink.ai/en"
 }

@@ -3,10 +3,20 @@
   "aliases": [
     "clod"
   ],
+  "api_key_url": "https://app.clod.io",
   "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "description": "CLōD is an OpenAI-compatible API gateway from LOD Technologies (Vancouver, BC) offering text, vision, image, video, speech, transcription and embeddings on a single API key. Models from multiple labs (Qwen, DeepSeek, Google, NVIDIA, etc.) are accessible through one endpoint at api.clod.io/v1, with a free tier of 100 requests per day and no credit card required.",
+  "doc": "https://clod.io/docs",
   "generated_from": "free-candidates",
   "model_count": 4,
   "name": "clod",
+  "research_sources": [
+    "https://clod.io/",
+    "https://clod.io/ai",
+    "https://clod.io/docs",
+    "https://app.clod.io/"
+  ],
+  "setup_instructions": "1. Sign up at https://app.clod.io (free, no credit card required). 2. Generate an API key from the API Keys tab in your dashboard. 3. Set your OpenAI client's base_url to https://api.clod.io/v1 and use your CLōD API key.",
   "slug": "clod",
   "sources": [
     {
@@ -30,15 +40,5 @@
       "source": "freellmapi-catalog"
     }
   ],
-  "description": "CLōD is an OpenAI-compatible API gateway from LOD Technologies (Vancouver, BC) offering text, vision, image, video, speech, transcription and embeddings on a single API key. Models from multiple labs (Qwen, DeepSeek, Google, NVIDIA, etc.) are accessible through one endpoint at api.clod.io/v1, with a free tier of 100 requests per day and no credit card required.",
-  "setup_instructions": "1. Sign up at https://app.clod.io (free, no credit card required). 2. Generate an API key from the API Keys tab in your dashboard. 3. Set your OpenAI client's base_url to https://api.clod.io/v1 and use your CLōD API key.",
-  "url": "https://clod.io",
-  "api_key_url": "https://app.clod.io",
-  "doc": "https://clod.io/docs",
-  "research_sources": [
-    "https://clod.io/",
-    "https://clod.io/ai",
-    "https://clod.io/docs",
-    "https://app.clod.io/"
-  ]
+  "url": "https://clod.io"
 }

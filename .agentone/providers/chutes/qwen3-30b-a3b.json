@@ -22,7 +22,7 @@
     "field": "reasoning_content"
   },
   "last_updated": "2026-01-10",
-  "leaderboard_id": "qwen3-30b-a3b",
+  "leaderboard_id": "qwen3-30b-a3b-instruct-2507",
   "leaderboard_rank": 277,
   "max_output_tokens": 262144,
   "modalities": {

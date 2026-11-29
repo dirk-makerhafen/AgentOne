@@ -57,7 +57,7 @@
   "family": "nemotron",
   "knowledge_cutoff": "2025-11",
   "last_updated": "2026-01-31",
-  "leaderboard_id": "nemotron-3-nano-30b-a3b",
+  "leaderboard_id": "nvidia-nemotron-3-nano-30b-a3b-bf16",
   "leaderboard_rank": 356,
   "max_output_tokens": 256000,
   "modalities": {

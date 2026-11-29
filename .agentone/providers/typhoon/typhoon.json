@@ -3,27 +3,28 @@
   "aliases": [
     "typhoon"
   ],
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "api_key_url": "https://playground.opentyphoon.ai/api-key",
+  "catalog_updated_at": "2026-11-29T04:48:15Z",
   "description": "Typhoon (OpenTyphoon) is an open-source Thai-language LLM provider by SCB 10X, offering an OpenAI-compatible API for chat completions, OCR, and ASR. It provides free access to its models through a web playground and API, with models like typhoon-v2.5-30b-a3b-instruct available for developers.",
   "doc": "https://docs.opentyphoon.ai/en/api-reference/",
+  "generated_from": "free-candidates",
   "litellm_prefix": "openai",
   "model_count": 1,
   "name": "typhoon",
-  "setup_instructions": "1. Create an account and log in at https://playground.opentyphoon.ai/. 2. Generate an API key under Playground > API Keys at https://playground.opentyphoon.ai/api-key. 3. Use any OpenAI-compatible client with base URL https://api.opentyphoon.ai/v1 and your API key as the Bearer token.",
-  "slug": "typhoon",
-  "url": "https://opentyphoon.ai/",
-  "api_key_url": "https://playground.opentyphoon.ai/api-key",
   "research_sources": [
     "https://opentyphoon.ai/",
     "https://docs.opentyphoon.ai/en/quickstart/",
     "https://docs.opentyphoon.ai/en/api-reference/",
     "https://docs.opentyphoon.ai/en/authentication/"
   ],
+  "setup_instructions": "1. Create an account and log in at https://playground.opentyphoon.ai/. 2. Generate an API key under Playground > API Keys at https://playground.opentyphoon.ai/api-key. 3. Use any OpenAI-compatible client with base URL https://api.opentyphoon.ai/v1 and your API key as the Bearer token.",
+  "slug": "typhoon",
   "sources": [
     {
       "provider": "typhoon",
       "raw_id": "typhoon-v2.5-30b-a3b-instruct",
       "source": "freellmapi-catalog"
     }
-  ]
+  ],
+  "url": "https://opentyphoon.ai/"
 }

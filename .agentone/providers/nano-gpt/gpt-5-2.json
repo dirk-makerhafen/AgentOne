@@ -19,7 +19,7 @@
   "developer": "OpenAI",
   "family": "gpt",
   "last_updated": "2026-01-01",
-  "leaderboard_id": "gpt-5-2",
+  "leaderboard_id": "gpt-5-2-chat-20260210",
   "leaderboard_rank": 58,
   "max_output_tokens": 128000,
   "modalities": {

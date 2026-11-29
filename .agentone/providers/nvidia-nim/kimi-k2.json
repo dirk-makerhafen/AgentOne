@@ -147,7 +147,7 @@
   "interleaved": true,
   "knowledge_cutoff": "2024-10",
   "last_updated": "2025-09-05",
-  "leaderboard_id": "kimi-k2-thinking",
+  "leaderboard_id": "kimi-k2-thinking-turbo",
   "leaderboard_rank": 108,
   "max_output_tokens": 262144,
   "modalities": {

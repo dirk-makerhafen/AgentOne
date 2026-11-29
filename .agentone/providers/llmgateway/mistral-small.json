@@ -15,7 +15,7 @@
   "developer": "Mistral AI",
   "family": "mistral",
   "last_updated": "2025-06-20",
-  "leaderboard_id": "mistral-small",
+  "leaderboard_id": "mistral-small-3-2-2506",
   "leaderboard_rank": 292,
   "max_output_tokens": 16384,
   "modalities": {

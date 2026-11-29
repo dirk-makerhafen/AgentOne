@@ -11,9 +11,6 @@
   "generated_from": "free-candidates",
   "model_count": 5,
   "name": "septor-labs",
-  "setup_instructions": "1. Sign up at https://septorlabs.com/register to get $1 in free credits (no card required). 2. Create an API key at https://septorlabs.com/dashboard (navigate to API Keys). 3. Set your base URL to https://api.septorlabs.com and use the key as a Bearer token in the Authorization header. 4. Any OpenAI-compatible SDK works out of the box.",
-  "slug": "septor-labs",
-  "url": "https://septorlabs.com",
   "research_sources": [
     "https://septorlabs.com/",
     "https://septorlabs.com/docs/quickstart",
@@ -22,6 +19,8 @@
     "https://septorlabs.com/docs/api-reference",
     "https://septorlabs.com/vs/litellm"
   ],
+  "setup_instructions": "1. Sign up at https://septorlabs.com/register to get $1 in free credits (no card required). 2. Create an API key at https://septorlabs.com/dashboard (navigate to API Keys). 3. Set your base URL to https://api.septorlabs.com and use the key as a Bearer token in the Authorization header. 4. Any OpenAI-compatible SDK works out of the box.",
+  "slug": "septor-labs",
   "sources": [
     {
       "provider": "septor",
@@ -48,5 +47,6 @@
       "raw_id": "qwen3-next-80b-a3b-instruct-free",
       "source": "freellmapi-catalog"
     }
-  ]
+  ],
+  "url": "https://septorlabs.com"
 }

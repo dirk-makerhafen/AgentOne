@@ -15,7 +15,7 @@
   "family": "gpt-nano",
   "knowledge_cutoff": "2024-09-30",
   "last_updated": "2025-09-15",
-  "leaderboard_id": "gpt-5-nano",
+  "leaderboard_id": "gpt-5-nano-high",
   "leaderboard_rank": 355,
   "max_output_tokens": 16384,
   "modalities": {

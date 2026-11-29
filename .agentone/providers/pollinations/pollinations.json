@@ -10,6 +10,12 @@
   "generated_from": "free-candidates",
   "model_count": 1,
   "name": "pollinations",
+  "research_sources": [
+    "https://pollinations.ai/",
+    "https://gen.pollinations.ai/docs",
+    "https://enter.pollinations.ai/keys",
+    "https://raw.githubusercontent.com/pollinations/pollinations/main/APIDOCS.md"
+  ],
   "setup_instructions": "1. Create an API key at https://enter.pollinations.ai/keys (choose the sk_* secret key type for backend use). 2. Use the key in the Authorization header (Bearer token) when calling the OpenAI-compatible endpoint at https://gen.pollinations.ai/v1.",
   "slug": "pollinations",
   "sources": [
@@ -19,11 +25,5 @@
       "source": "freellmapi-catalog"
     }
   ],
-  "url": "https://pollinations.ai/",
-  "research_sources": [
-    "https://pollinations.ai/",
-    "https://gen.pollinations.ai/docs",
-    "https://enter.pollinations.ai/keys",
-    "https://raw.githubusercontent.com/pollinations/pollinations/main/APIDOCS.md"
-  ]
+  "url": "https://pollinations.ai/"
 }

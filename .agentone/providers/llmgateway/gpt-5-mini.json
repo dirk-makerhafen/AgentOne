@@ -14,7 +14,7 @@
   },
   "family": "gpt",
   "last_updated": "2025-08-01",
-  "leaderboard_id": "gpt-5-mini",
+  "leaderboard_id": "gpt-5-mini-high",
   "leaderboard_rank": 236,
   "max_output_tokens": 128000,
   "modalities": {

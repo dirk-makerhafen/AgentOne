@@ -14,7 +14,7 @@
   "developer": "xAI",
   "knowledge_cutoff": "2025-06",
   "last_updated": "2025-09-23",
-  "leaderboard_id": "grok-4",
+  "leaderboard_id": "grok-4-0709",
   "leaderboard_rank": 153,
   "max_output_tokens": 30000,
   "modalities": {

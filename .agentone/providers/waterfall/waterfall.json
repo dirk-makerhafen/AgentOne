@@ -3,10 +3,21 @@
   "aliases": [
     "waterfall"
   ],
+  "api_key_url": "https://getwaterfall.org/dashboard/",
   "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "description": "Waterfall is a bootstrapped, indie LLM API gateway offering 68+ free models with smart routing that tries free models first before escalating to paid ones. It provides an OpenAI-compatible API with a 4% transparent markup and supports both card credits and USDC-on-Base (x402) payments.",
+  "doc": "https://getwaterfall.org/docs/",
   "generated_from": "free-candidates",
   "model_count": 11,
   "name": "waterfall",
+  "research_sources": [
+    "https://getwaterfall.org/",
+    "https://getwaterfall.org/docs/",
+    "https://getwaterfall.org/pricing/",
+    "https://getwaterfall.org/models/",
+    "https://api.getwaterfall.org/"
+  ],
+  "setup_instructions": "1. Create a free account at https://getwaterfall.org/auth/?mode=signup (no card required for free models).\\n2. Generate an API key from the dashboard at https://getwaterfall.org/dashboard/.\\n3. Point an OpenAI-compatible client at https://api.getwaterfall.org/v1 with your `wf-sk-...` API key.",
   "slug": "waterfall",
   "sources": [
     {
@@ -65,16 +76,5 @@
       "source": "freellmapi-catalog"
     }
   ],
-  "description": "Waterfall is a bootstrapped, indie LLM API gateway offering 68+ free models with smart routing that tries free models first before escalating to paid ones. It provides an OpenAI-compatible API with a 4% transparent markup and supports both card credits and USDC-on-Base (x402) payments.",
-  "setup_instructions": "1. Create a free account at https://getwaterfall.org/auth/?mode=signup (no card required for free models).\\n2. Generate an API key from the dashboard at https://getwaterfall.org/dashboard/.\\n3. Point an OpenAI-compatible client at https://api.getwaterfall.org/v1 with your `wf-sk-...` API key.",
-  "url": "https://getwaterfall.org/",
-  "api_key_url": "https://getwaterfall.org/dashboard/",
-  "doc": "https://getwaterfall.org/docs/",
-  "research_sources": [
-    "https://getwaterfall.org/",
-    "https://getwaterfall.org/docs/",
-    "https://getwaterfall.org/pricing/",
-    "https://getwaterfall.org/models/",
-    "https://api.getwaterfall.org/"
-  ]
+  "url": "https://getwaterfall.org/"
 }

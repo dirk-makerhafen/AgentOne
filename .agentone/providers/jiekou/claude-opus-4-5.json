@@ -14,7 +14,7 @@
   "developer": "Anthropic",
   "family": "claude-opus",
   "last_updated": "2026-01",
-  "leaderboard_id": "claude-opus-4-5",
+  "leaderboard_id": "claude-opus-4-5-20251101",
   "leaderboard_rank": 67,
   "max_output_tokens": 65536,
   "modalities": {

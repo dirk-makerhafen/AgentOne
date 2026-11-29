@@ -16,7 +16,7 @@
   },
   "family": "claude-opus",
   "last_updated": "2025-08-05",
-  "leaderboard_id": "claude-opus-4-1",
+  "leaderboard_id": "claude-opus-4-1-20250805",
   "leaderboard_rank": 152,
   "max_output_tokens": 32000,
   "modalities": {

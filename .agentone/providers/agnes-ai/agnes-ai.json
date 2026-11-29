@@ -5,7 +5,7 @@
     "agnes-ai"
   ],
   "api_key_url": "https://platform.agnes-ai.com",
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "catalog_updated_at": "2026-11-29T04:48:15Z",
   "default_api_key": "AGNES_AI_API_KEY",
   "description": "Agnes AI provides a free, OpenAI-compatible multimodal API supporting text generation, image creation, and video synthesis. Models like agnes-2.5-flash and agnes-3.0-flash offer generous free tiers with up to 512K context windows. The API base URL is https://apihub.agnes-ai.com/v1.",
   "doc": "https://wiki.agnes-ai.com/en/docs/overview",
@@ -13,7 +13,6 @@
   "litellm_prefix": "agnes_ai",
   "model_count": 4,
   "name": "agnes-ai",
-  "provider": "agnes",
   "research_sources": [
     "https://wiki.agnes-ai.com/en/docs/overview",
     "https://wiki.agnes-ai.com/en/docs/quickstart",

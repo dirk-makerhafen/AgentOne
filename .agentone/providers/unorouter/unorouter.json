@@ -3,10 +3,21 @@
   "aliases": [
     "unorouter"
   ],
+  "api_key_url": "https://unorouter.com/en/login",
   "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "description": "UnoRouter is a unified OpenAI-compatible API gateway providing access to 285+ models from 47+ upstream providers through a single endpoint. Free models are available at no cost with a rate limit of approximately one request per minute per model, and paid models use a pay-as-you-go credit system.",
+  "doc": "https://unorouter.com/en/docs/platform",
   "generated_from": "free-candidates",
+  "litellm_prefix": "unorouter",
   "model_count": 2,
   "name": "unorouter",
+  "research_sources": [
+    "https://unorouter.com/en",
+    "https://unorouter.com/en/docs/platform/quickstart",
+    "https://unorouter.com/en/docs/platform",
+    "https://unorouter.com/en/docs/platform/account-and-billing"
+  ],
+  "setup_instructions": "1. Sign up at https://unorouter.com/en/login (GitHub, Discord, or email; no credit card required). 2. Navigate to the Tokens page and create an API key (shown once). 3. Set your base URL to https://api.unorouter.com/v1 and use the key with any OpenAI-compatible client.",
   "slug": "unorouter",
   "sources": [
     {
@@ -20,16 +31,5 @@
       "source": "freellmapi-catalog"
     }
   ],
-  "description": "UnoRouter is a unified OpenAI-compatible API gateway providing access to 285+ models from 47+ upstream providers through a single endpoint. Free models are available at no cost with a rate limit of approximately one request per minute per model, and paid models use a pay-as-you-go credit system.",
-  "setup_instructions": "1. Sign up at https://unorouter.com/en/login (GitHub, Discord, or email; no credit card required). 2. Navigate to the Tokens page and create an API key (shown once). 3. Set your base URL to https://api.unorouter.com/v1 and use the key with any OpenAI-compatible client.",
-  "url": "https://unorouter.com/en",
-  "api_key_url": "https://unorouter.com/en/login",
-  "doc": "https://unorouter.com/en/docs/platform",
-  "litellm_prefix": "unorouter",
-  "research_sources": [
-    "https://unorouter.com/en",
-    "https://unorouter.com/en/docs/platform/quickstart",
-    "https://unorouter.com/en/docs/platform",
-    "https://unorouter.com/en/docs/platform/account-and-billing"
-  ]
+  "url": "https://unorouter.com/en"
 }

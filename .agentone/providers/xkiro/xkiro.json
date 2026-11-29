@@ -3,16 +3,21 @@
   "aliases": [
     "xkiro"
   ],
+  "api_key_url": "https://xkiro.com/dashboard/api/keys",
   "catalog_updated_at": "2026-11-27T20:38:30Z",
+  "description": "xKiro is an AI coding platform (xKCode) that provides access to 58+ models including SenseNova, OpenAI, Claude, and others. It offers a free tier with 38 models at no cost and no credit card required. The API is OpenAI-compatible, using the base URL https://api.xkiro.com/v1.",
+  "doc": "https://docs.xkiro.com/api/overview/",
   "generated_from": "free-candidates",
   "model_count": 1,
   "name": "xkiro",
-  "slug": "xkiro",
-  "description": "xKiro is an AI coding platform (xKCode) that provides access to 58+ models including SenseNova, OpenAI, Claude, and others. It offers a free tier with 38 models at no cost and no credit card required. The API is OpenAI-compatible, using the base URL https://api.xkiro.com/v1.",
+  "research_sources": [
+    "https://xkiro.com/",
+    "https://xkiro.com/models/sensenova/sensenova-6.8-flash-lite",
+    "https://docs.xkiro.com/api/overview/",
+    "https://xkiro.com/dashboard/api/keys"
+  ],
   "setup_instructions": "1. Create a free account at https://xkiro.com/register (no credit card needed). 2. Generate an API key from the dashboard at https://xkiro.com/dashboard/api/keys. 3. Set the environment variable XKIRO_API_KEY to your key and point your OpenAI-compatible SDK at https://api.xkiro.com/v1.",
-  "url": "https://xkiro.com",
-  "api_key_url": "https://xkiro.com/dashboard/api/keys",
-  "doc": "https://docs.xkiro.com/api/overview/",
+  "slug": "xkiro",
   "sources": [
     {
       "provider": "xkiro",
@@ -20,10 +25,5 @@
       "source": "freellmapi-catalog"
     }
   ],
-  "research_sources": [
-    "https://xkiro.com/",
-    "https://xkiro.com/models/sensenova/sensenova-6.8-flash-lite",
-    "https://docs.xkiro.com/api/overview/",
-    "https://xkiro.com/dashboard/api/keys"
-  ]
+  "url": "https://xkiro.com"
 }

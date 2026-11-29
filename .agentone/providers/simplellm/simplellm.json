@@ -3,12 +3,13 @@
   "aliases": [
     "simplellm"
   ],
+  "api_key_url": "https://app.simplellm.eu/api-keys",
   "catalog_updated_at": "2026-11-24T03:54:57Z",
   "description": "SimpleLLM provides an OpenAI-compatible inference API at https://api.simplellm.eu/v1 with access to a wide range of models including free options like gemma-4-E4B. Users create API keys through the dashboard to authenticate requests.",
-  "setup_instructions": "1. Sign up at https://app.simplellm.eu and create an API key at https://app.simplellm.eu/api-keys. 2. Set the environment variable SIMPLELLM_API_KEY. 3. Point your OpenAI-compatible client to https://api.simplellm.eu/v1.",
-  "url": "https://simplellm.eu/",
-  "api_key_url": "https://app.simplellm.eu/api-keys",
   "doc": "https://simplellm.eu/docs",
+  "generated_from": "free-candidates",
+  "model_count": 2,
+  "name": "simplellm",
   "research_sources": [
     "https://simplellm.eu/",
     "https://simplellm.eu/docs",
@@ -18,9 +19,7 @@
     "https://simplellm.eu/docs/sdks.html",
     "https://simplellm.eu/docs/models.html"
   ],
-  "generated_from": "free-candidates",
-  "model_count": 2,
-  "name": "simplellm",
+  "setup_instructions": "1. Sign up at https://app.simplellm.eu and create an API key at https://app.simplellm.eu/api-keys. 2. Set the environment variable SIMPLELLM_API_KEY. 3. Point your OpenAI-compatible client to https://api.simplellm.eu/v1.",
   "slug": "simplellm",
   "sources": [
     {
@@ -33,5 +32,6 @@
       "raw_id": "free-gemma-4-E4B",
       "source": "freellmapi-catalog"
     }
-  ]
+  ],
+  "url": "https://simplellm.eu/"
 }

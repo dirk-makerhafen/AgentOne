@@ -3,6 +3,7 @@
   "aliases": [
     "cloudflare-ai-gateway"
   ],
+  "api_key_url": "https://dash.cloudflare.com/profile/api-tokens",
   "catalog_updated_at": "2026-11-24T03:40:45Z",
   "description": "Cloudflare's AI Gateway is a unified control plane for AI applications that provides observability, caching, rate limiting, and model routing. It exposes an OpenAI-compatible API endpoint at api.cloudflare.com, supporting Workers AI models (with the @cf/ prefix) and third-party providers through a single authenticated interface with prepaid billing.",
   "generated_from": "free-candidates",
@@ -16,7 +17,6 @@
     "https://docs.litellm.ai/docs/providers/cloudflare_workers"
   ],
   "setup_instructions": "1. Sign up at https://dash.cloudflare.com/sign-up and log in to the dashboard. 2. Create an API token with AI Gateway and Workers AI permissions at https://dash.cloudflare.com/profile/api-tokens. 3. Retrieve your Account ID from the dashboard. 4. Send requests to https://api.cloudflare.com/client/v4/accounts/{ACCOUNT_ID}/ai/v1/chat/completions with Authorization: Bearer {API_TOKEN}.",
-  "api_key_url": "https://dash.cloudflare.com/profile/api-tokens",
   "slug": "cloudflare-ai-gateway",
   "sources": [
     {

@@ -104,7 +104,6 @@
       "type": "video"
     }
   ],
-  "leaderboard_id": "qwen3-8-flash-next",
   "leaderboard_rank": 49,
   "model": "qwen3-8-flash-next",
   "output_modalities": [

@@ -10,6 +10,14 @@
   "generated_from": "free-candidates",
   "model_count": 4,
   "name": "llmtr",
+  "research_sources": [
+    "https://llmtr.com/en/",
+    "https://llmtr.com/docs/en/",
+    "https://llmtr.com/docs/en/quickstart/",
+    "https://llmtr.com/docs/en/authentication/",
+    "https://llmtr.com/docs/en/api-keys/",
+    "https://llmtr.com/docs/en/gateway/chat-completions/"
+  ],
   "setup_instructions": "1. Register at https://llmtr.com/en/ and verify your email. 2. Go to Dashboard > API Keys and create a new key (the raw value is shown only once). 3. Set your base URL to https://llmtr.com/v1 and use the key with `Authorization: Bearer llmtr-...`.",
   "slug": "llmtr",
   "sources": [
@@ -33,14 +41,6 @@
       "raw_id": "qwen/qwen3.8-27b-free",
       "source": "freellmapi-catalog"
     }
-  ],
-  "research_sources": [
-    "https://llmtr.com/en/",
-    "https://llmtr.com/docs/en/",
-    "https://llmtr.com/docs/en/quickstart/",
-    "https://llmtr.com/docs/en/authentication/",
-    "https://llmtr.com/docs/en/api-keys/",
-    "https://llmtr.com/docs/en/gateway/chat-completions/"
   ],
   "url": "https://llmtr.com/en/"
 }

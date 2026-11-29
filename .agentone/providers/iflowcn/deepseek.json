@@ -19,7 +19,7 @@
   "family": "deepseek",
   "knowledge_cutoff": "2024-12",
   "last_updated": "2025-01-01",
-  "leaderboard_id": "deepseek-v3-2",
+  "leaderboard_id": "deepseek-v3-2-exp-thinking",
   "leaderboard_rank": 154,
   "max_output_tokens": 64000,
   "modalities": {

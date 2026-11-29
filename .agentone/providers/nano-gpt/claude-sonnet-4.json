@@ -24,7 +24,7 @@
   },
   "developer": "Anthropic",
   "last_updated": "2025-09-29",
-  "leaderboard_id": "claude-sonnet-4",
+  "leaderboard_id": "claude-sonnet-4-20250514",
   "leaderboard_rank": 223,
   "max_output_tokens": 64000,
   "modalities": {
