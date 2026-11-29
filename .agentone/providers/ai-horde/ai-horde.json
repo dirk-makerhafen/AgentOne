@@ -23,6 +23,7 @@
   ],
   "setup_instructions": "1. Point an OpenAI-compatible client at https://oai.aihorde.net/v1.\n2. Use the anonymous sentinel key `0000000000` (or omit auth; the front falls back to it).\n3. Optionally register a free account at https://aihorde.net/register for a personal key and higher queue priority.\n4. Discover currently served models with GET https://oai.aihorde.net/v1/models.",
   "litellm_prefix": "ai-horde/",
+  "litellm_prefix": "ai-horde/",
   "slug": "ai-horde",
   "sources": [
     {
