@@ -5,14 +5,19 @@
   ],
   "api_base": "https://api.v0.dev/v1",
   "api_base_source": "sdk-default",
+  "api_key_url": "https://v0.app/settings/keys",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "doc": "https://sdk.vercel.ai/providers/ai-sdk-providers/vercel",
+  "default_api_key": "V0_API_KEY",
+  "description": "v0 by Vercel provides an agentic app-generation API that creates full-stack applications from natural language prompts, with secure live previews and deployment to Vercel. It offers a free tier (7 messages/day) and paid plans (Plus $30/mo, Business $100/mo, Enterprise custom). The API is OpenAI-compatible and supports models including o4-mini, Claude Sonnet 4.5, and GPT-4.1.",
+  "doc": "https://v0.dev/docs/api/v2/quickstart",
   "env": [
     "V0_API_KEY"
   ],
+  "litellm_prefix": "v0",
   "model_count": 3,
   "name": "v0",
   "npm": "@ai-sdk/vercel",
+  "setup_instructions": "1. Create an account at https://v0.app/chat.\n2. Generate an API key at https://v0.app/settings/keys.\n3. Set the V0_API_KEY environment variable to your key.\n4. Point an OpenAI-compatible client at https://api.v0.dev/v1.",
   "slug": "v0",
   "sources": [
     {
@@ -20,5 +25,15 @@
       "raw_id": "v0",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "research_sources": [
+    "https://v0.dev/docs/api/v2/quickstart",
+    "https://v0.dev/docs/api/v2/reference/chats/create-chat",
+    "https://v0.dev/pricing",
+    "https://v0.app/settings/keys",
+    "https://docs.litellm.ai/docs/providers/v0",
+    "https://vercel.com/blog/introducing-the-new-v0-api"
+  ],
+  "url": "https://v0.app",
+  "wire": "Vercel's agentic app-generation API — create full-stack apps from natural language with secure live previews and deployment."
 }
