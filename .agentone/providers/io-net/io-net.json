@@ -11,6 +11,7 @@
   "env": [
     "IOINTELLIGENCE_API_KEY"
   ],
+  "api_key_url": "https://ai.io.net/ai/api-keys",
   "model_count": 2,
   "name": "IO.NET",
   "npm": "@ai-sdk/openai-compatible",

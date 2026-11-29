@@ -15,6 +15,7 @@
     "GOOGLE_VERTEX_LOCATION",
     "GOOGLE_APPLICATION_CREDENTIALS"
   ],
+  "api_key_url": "https://console.cloud.google.com/iam-admin/serviceaccounts",
   "model_count": 15,
   "name": "Vertex",
   "npm": "@ai-sdk/google-vertex",

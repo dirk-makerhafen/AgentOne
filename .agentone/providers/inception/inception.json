@@ -11,6 +11,7 @@
   "env": [
     "INCEPTION_API_KEY"
   ],
+  "api_key_url": "https://platform.inceptionlabs.ai/dashboard/api-keys",
   "model_count": 2,
   "name": "Inception",
   "npm": "@ai-sdk/openai-compatible",

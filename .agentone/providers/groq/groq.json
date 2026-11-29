@@ -31,6 +31,7 @@
   ],
   "flag": "🇺🇸",
   "footnote_ref": 2,
+  "api_key_url": "https://console.groq.com/keys",
   "model_count": 7,
   "name": "Groq",
   "npm": "@ai-sdk/groq",

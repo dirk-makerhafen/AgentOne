@@ -47,6 +47,7 @@
   ],
   "flag": "🇺🇸",
   "footnote_ref": 1,
+  "api_key_url": "https://aistudio.google.com/app/apikey",
   "model_count": 27,
   "name": "Google",
   "npm": "@ai-sdk/google",

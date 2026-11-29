@@ -7,6 +7,7 @@
   "description": "Inferbase is an OpenAI- and Anthropic-compatible AI gateway with a free plan of 5,000 requests per month and no credit card required. Managed inference is free within daily limits (100 requests and $0.50 of model usage per day) for models priced up to $2.00 per 1M output tokens; other managed models, images, speech, transcription, and video require purchased credit. It also routes requests across managed models and your own provider keys.",
   "doc": "https://inferbase.ai/docs/api",
   "generated_from": "free-candidates",
+  "api_key_url": "https://inferbase.ai/dashboard",
   "model_count": 38,
   "name": "inferbase",
   "research_sources": [

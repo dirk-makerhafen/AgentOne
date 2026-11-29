@@ -11,6 +11,7 @@
   "env": [
     "HELICONE_API_KEY"
   ],
+  "api_key_url": "https://us.helicone.ai/settings/api-keys",
   "model_count": 23,
   "name": "Helicone",
   "npm": "@ai-sdk/openai-compatible",
