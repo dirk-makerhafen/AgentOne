@@ -5,9 +5,11 @@
     "alibaba"
   ],
   "api_base": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+  "api_key_url": "https://www.alibabacloud.com/help/en/model-studio/token-plan-api-key/",
   "catalog_updated_at": "2026-11-29T15:56:34Z",
   "description": "Alibaba Cloud Model Studio (international/Singapore region) provides access to Qwen and third-party models via OpenAI-compatible API. Offers free tier with 1M tokens per model for select proprietary Qwen models, valid for 90 days after Model Studio activation in the Singapore region.",
   "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
+  "litellm_prefix": "dashscope/",
   "env": [
     "DASHSCOPE_API_KEY"
   ],
