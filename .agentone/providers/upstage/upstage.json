@@ -1,11 +1,13 @@
 {
   "_generated_by": "registry.catalog",
+  "api_key_url": "https://console.upstage.ai/api-keys",
   "aliases": [
     "Upstage",
     "upstage"
   ],
   "api_base": "https://api.upstage.ai/v1/solar",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "description": "Upstage provides an OpenAI-compatible API for its Solar family of models (Solar Pro 4, Solar Mini 4, Solar 1.0) via the console at console.upstage.ai. Pay-as-you-go pricing with no free tier; users must add credits to their account before making API calls.",
   "doc": "https://developers.upstage.ai/docs/apis/chat",
   "env": [
     "UPSTAGE_API_KEY"
@@ -13,6 +15,16 @@
   "model_count": 3,
   "name": "Upstage",
   "npm": "@ai-sdk/openai-compatible",
+  "litellm_prefix": "",
+  "research_sources": [
+    "https://console.upstage.ai/docs/getting-started",
+    "https://console.upstage.ai/docs/models",
+    "https://console.upstage.ai/api/chat",
+    "https://console.upstage.ai/api-keys",
+    "https://www.upstage.ai/pricing/api",
+    "https://www.upstage.ai/"
+  ],
+  "setup_instructions": "1. Create a free account at https://console.upstage.ai/signup. 2. Generate an API key at https://console.upstage.ai/api-keys. 3. Set the UPSTAGE_API_KEY environment variable to your key. 4. Point an OpenAI-compatible client at https://api.upstage.ai/v1/solar.",
   "slug": "upstage",
   "sources": [
     {
@@ -20,5 +32,6 @@
       "raw_id": "upstage",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://www.upstage.ai"
 }
