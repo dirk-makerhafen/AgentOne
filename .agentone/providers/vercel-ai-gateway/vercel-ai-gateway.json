@@ -6,14 +6,18 @@
   ],
   "api_base": "https://ai-gateway.vercel.sh/v4/ai",
   "api_base_source": "sdk-default",
+  "api_key_url": "https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys&title=AI+Gateway+API+Keys",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "description": "Vercel AI Gateway is a unified API gateway that routes requests to 145+ AI models across providers like OpenAI, Anthropic, Google, and more. It offers an OpenAI-compatible Chat Completions endpoint at /v1 and requires an API key scoped to a Vercel team. Free-tier models are available at no cost after adding a payment method to the team.",
   "doc": "https://github.com/vercel/ai/tree/5eb85cc45a259553501f535b8ac79a77d0e79223/packages/gateway",
   "env": [
     "AI_GATEWAY_API_KEY"
   ],
+  "litellm_prefix": "vercel_ai_gateway",
   "model_count": 145,
   "name": "Vercel AI Gateway",
   "npm": "@ai-sdk/gateway",
+  "setup_instructions": "1. Create a free Vercel account at https://vercel.com/signup. 2. Add a payment method to your team to unlock free-tier credits at https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai?modal=add-credit-card. 3. Generate an API key from the AI Gateway API Keys page in your Vercel dashboard. 4. Set the key as the AI_GATEWAY_API_KEY environment variable.",
   "slug": "vercel-ai-gateway",
   "sources": [
     {
@@ -21,5 +25,14 @@
       "raw_id": "vercel",
       "source": "opencode-models-api"
     }
+  ],
+  "url": "https://vercel.com/ai-gateway",
+  "research_sources": [
+    "https://vercel.com/ai-gateway",
+    "https://vercel.com/docs/ai-gateway/getting-started",
+    "https://vercel.com/docs/ai-gateway/sdks-and-apis",
+    "https://vercel.com/docs/ai-gateway/authentication-and-byok",
+    "https://vercel.com/docs/ai-gateway/ecosystem/framework-integrations/litellm",
+    "https://docs.litellm.ai/docs/providers/vercel_ai_gateway"
   ]
 }

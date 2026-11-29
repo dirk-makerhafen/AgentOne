@@ -31,5 +31,6 @@
       "source": "awesome-free-llm-apis"
     }
   ],
+  "setup_instructions": "1. Create an account at https://cloud.siliconflow.com/ (email or phone signup, no card required).\n2. Generate an API key at https://cloud.siliconflow.com/account/ak.\n3. Use the OpenAI-compatible endpoint at https://api.siliconflow.com/v1 with your SILICONFLOW_API_KEY.",
   "url": "https://cloud.siliconflow.cn/account/ak"
 }

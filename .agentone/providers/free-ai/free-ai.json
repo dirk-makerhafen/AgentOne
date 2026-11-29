@@ -4,10 +4,21 @@
     "free-ai",
     "freeai"
   ],
+  "api_key_url": "https://free.ai/signup/",
   "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "default_api_key": "sk-free-",
+  "description": "Free.ai offers an OpenAI-compatible API with access to 575+ AI models across chat, image, video, voice, transcription, and translation. Users receive 30,000 free tokens per day with no credit card required; premium models and higher rate limits are available through paid plans.",
+  "doc": "https://free.ai/api/",
   "generated_from": "free-candidates",
+  "litellm_prefix": "openai",
   "model_count": 1,
   "name": "free-ai",
+  "research_sources": [
+    "https://free.ai/api/",
+    "https://free.ai/developer/",
+    "https://free.ai/pricing/"
+  ],
+  "setup_instructions": "1. Sign up at https://free.ai/signup/ to receive a free API key (sk-free-...). 2. Configure your OpenAI-compatible client with base URL https://api.free.ai and your API key in the Authorization header. 3. Call endpoints like /v1/chat/ — self-hosted models draw from your 30,000 free daily tokens; premium models require token balance.",
   "slug": "free-ai",
   "sources": [
     {
@@ -15,5 +26,6 @@
       "raw_id": "kokoro",
       "source": "freellmapi-catalog"
     }
-  ]
+  ],
+  "url": "https://free.ai/"
 }

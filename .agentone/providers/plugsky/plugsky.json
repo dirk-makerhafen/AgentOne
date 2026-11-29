@@ -19,5 +19,16 @@
       "raw_id": "plugsky-micro",
       "source": "freellmapi-catalog"
     }
+  ],
+  "description": "Plugsky is a flat-rate AI API provider offering an OpenAI-compatible endpoint for 30+ models including frontier, open-weight, and specialist engines. It provides a free tier with two models (plugsky-micro and plugsky-lite) at no cost, no credit card required. Paid plans start at $8/month with flat-rate billing and no per-token overage.",
+  "setup_instructions": "1. Create a free account at https://plugsky.com/ (no card required). 2. Generate an API key from the Dashboard → API Keys at https://plugsky.com/dashboard. 3. Point your OpenAI-compatible client at https://api.plugsky.com/v1 with your key.",
+  "url": "https://plugsky.com/",
+  "api_key_url": "https://plugsky.com/dashboard",
+  "doc": "https://plugsky.com/docs",
+  "litellm_prefix": "plugsky",
+  "research_sources": [
+    "https://plugsky.com/",
+    "https://plugsky.com/docs",
+    "https://plugsky.com/pricing"
   ]
 }
