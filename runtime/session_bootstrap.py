@@ -2,8 +2,8 @@
 
 Agent ``sessionBootstrap`` templates and workspace guidance are persisted once
 as pinned history messages.  This keeps the prompt-cache prefix byte-stable
-between compactions; after a compaction the marker carries a freshly rendered
-copy.
+between compactions; after a compaction freshly rendered copies are pinned as
+standalone messages directly behind the new boundary marker.
 """
 from __future__ import annotations
 
@@ -17,6 +17,10 @@ from jinja2 import BaseLoader, Environment, StrictUndefined
 
 logger = logging.getLogger(__name__)
 
+#: Legacy markers embedded bootstrap text in COMPACTION parts and used this
+#: sentinel to suppress standalone messages.  New compactions pin standalone
+#: BOOTSTRAP messages instead, but the sentinel stays recognised for old
+#: segments.
 COMPACTION_BOOTSTRAP_SENTINEL = "[Session bootstrap — repinned after compaction."
 _CACHE_BOOTSTRAP_WORKSPACE = "bootstrap:workspace:{pk}"
 
@@ -108,8 +112,54 @@ def build_bootstrap_messages(session: Any) -> list[tuple[str, str]]:
     return messages
 
 
-def bootstrap_compaction_parts(session: Any) -> list[str]:
-    """Return fresh bootstrap texts for embedding in a new COMPACTION marker."""
+def create_bootstrap_messages(
+    session: Any,
+    contents: list[tuple[str, str]],
+    prev_message: Any,
+    insert_before: Any | None = None,
+) -> list[Any]:
+    """Persist ``(role, text)`` pairs as BOOTSTRAP messages in chain order.
+
+    ``prev_message`` is the tail the run starts after.  When
+    ``insert_before`` is supplied the created run is spliced directly before
+    that message (used both for initial creation and compaction repinning).
+    """
+    from server.models.enums.message_enums import (
+        MessageContentType,
+        MessagePartType,
+        MessageType,
+    )
+    from server.models.message import Message
+
+    sv = session.get_version_model()
+    created: list[Any] = []
+    for role, text in contents:
+        message = Message.objects.create(
+            session=sv.session,
+            session_version=sv,
+            role=role,
+            message_type=MessageType.BOOTSTRAP,
+            prev_message=prev_message if not created else created[-1],
+        )
+        message.add_part(
+            type=MessagePartType.MESSAGE,
+            content_type=MessageContentType.TEXT,
+            content=text,
+        )
+        message.publish("create")
+        created.append(message)
+
+    if created and insert_before is not None:
+        created[0].prev_message = prev_message
+        created[0].save()
+        insert_before.prev_message = created[-1]
+        insert_before.save()
+
+    return created
+
+
+def bootstrap_compaction_messages(session: Any) -> list[tuple[str, str]]:
+    """Return fresh ``(role, text)`` bootstraps for a new compaction segment."""
     try:
         from runtime import guidance_files
 
@@ -118,11 +168,11 @@ def bootstrap_compaction_parts(session: Any) -> list[str]:
         logger.warning("bootstrap: guidance cache clear failed", exc_info=True)
     messages = build_bootstrap_messages(session)
     _remember_workspace(session)
-    return [text for _, text in messages]
+    return messages
 
 
 def _marker_has_bootstrap(marker: Any) -> bool:
-    """True if a COMPACTION marker already embeds bootstrap content."""
+    """True if a legacy COMPACTION marker already embeds bootstrap content."""
     try:
         from server.models.enums.message_enums import MessagePartType
 
@@ -135,18 +185,40 @@ def _marker_has_bootstrap(marker: Any) -> bool:
         return False
 
 
+def _post_marker_bootstraps(marker: Any, session_pk: int, message_type: Any) -> list[Any]:
+    """Return the contiguous BOOTSTRAP run pinned directly after ``marker``.
+
+    A retried compaction continuation can resume with the marker itself as its
+    trigger (see ``ingest_compaction_response``).  The backward walk stops at
+    the marker before seeing the freshly pinned run, so check forward too —
+    otherwise that path would create a duplicate set of bootstraps.
+    """
+    found: list[Any] = []
+    try:
+        current = (
+            marker.next_messages.filter(session_id=session_pk)
+            .order_by("pk")
+            .first()
+        )
+        while current is not None and current.message_type == message_type:
+            found.append(current)
+            current = (
+                current.next_messages.filter(session_id=session_pk)
+                .order_by("pk")
+                .first()
+            )
+    except Exception:  # pylint: disable=broad-exception-caught
+        logger.warning("bootstrap: post-marker bootstrap scan failed", exc_info=True)
+    return found
+
+
 def ensure_session_bootstrap(session: Any, trigger: Any) -> list[Any]:
-    from server.models.enums.message_enums import (
-        MessageContentType,
-        MessagePartType,
-        MessageType,
-    )
-    from server.models.message import Message
+    from server.models.enums.message_enums import MessageType
 
     # All single-use forks that inherit parent context via fork anchor
     # should not create their own bootstrap - they inherit parent's context
     NO_BOOTSTRAP_TYPES = {
-        "subtask_compaction",   # compaction fork (bootstrap in parent marker)
+        "subtask_compaction",   # compaction fork (bootstrap in parent segment)
         "subtask_fork",         # normal fork via spawn_subtask (inherits via anchor)
         "subtask_hook",         # reflection/hook fork (specialized prompt)
     }
@@ -176,17 +248,22 @@ def ensure_session_bootstrap(session: Any, trigger: Any) -> list[Any]:
     if found:
         maybe_announce_workspace_switch(session)
         return found
-    if marker is not None and _marker_has_bootstrap(marker):
-        _remember_workspace(session)
-        maybe_announce_workspace_switch(session)
-        return []
+    if marker is not None:
+        # Trigger can be the marker itself after a retried compaction resume.
+        # Its repinned bootstraps sit *after* it, outside the backward walk.
+        pinned = _post_marker_bootstraps(marker, session_pk, MessageType.BOOTSTRAP)
+        if pinned:
+            maybe_announce_workspace_switch(session)
+            return pinned
+        if _marker_has_bootstrap(marker):
+            _remember_workspace(session)
+            maybe_announce_workspace_switch(session)
+            return []
 
     contents = build_bootstrap_messages(session)
     if not contents:
         return []
 
-    sv = session.get_version_model()
-    created: list[Any] = []
     if segment_oldest is None:
         insert_before: Any = None
         anchor_prev: Any = marker
@@ -194,28 +271,9 @@ def ensure_session_bootstrap(session: Any, trigger: Any) -> list[Any]:
         insert_before = segment_oldest
         anchor_prev = segment_oldest.prev_message
 
-    for role, text in contents:
-        message = Message.objects.create(
-            session=sv.session,
-            session_version=sv,
-            role=role,
-            message_type=MessageType.BOOTSTRAP,
-            prev_message=anchor_prev if not created else created[-1],
-        )
-        message.add_part(
-            type=MessagePartType.MESSAGE,
-            content_type=MessageContentType.TEXT,
-            content=text,
-        )
-        message.publish("create")
-        created.append(message)
-
-    first, last = created[0], created[-1]
-    if insert_before is not None:
-        first.prev_message = anchor_prev
-        first.save()
-        insert_before.prev_message = last
-        insert_before.save()
+    created = create_bootstrap_messages(
+        session, contents, prev_message=anchor_prev, insert_before=insert_before
+    )
 
     _remember_workspace(session)
     return created

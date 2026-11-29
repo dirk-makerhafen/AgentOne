@@ -79,8 +79,8 @@ def build_llm_context(_session: Session, message: Message, **kwargs: Any) -> Que
         # persisted once as normal history Messages at the start of the
         # current compaction segment (runtime/session_bootstrap.py), so later
         # turns load frozen bytes via the history walk below and the prefix
-        # stays cache-hot.  After a compaction the marker itself carries the
-        # repinned content, so this is a no-op there.
+        # stays cache-hot.  After a compaction the repinned messages are
+        # spliced directly behind the new marker, so this is a no-op there.
         try:
             from runtime.session_bootstrap import ensure_session_bootstrap
             ensure_session_bootstrap(_session, message)

@@ -6,11 +6,11 @@
 |---|---|
 | Core logic | `runtime/guidance_files.py` (no DB writes, no Celery) |
 | Manifest keys | `registry/loader/load_agent_manifest.py` → `SettingsModel.autoload`, `SettingsModel.load_guidance_file_index`, `SettingsModel.guidance_file_index_limit` (migration `0133`); `sessionBootstrap` → `SettingsModel.session_bootstrap` |
-| Context injection | `runtime/session_bootstrap.py` (`ensure_session_bootstrap`, called from `.agentone/scripts/core/build_llm_context.py`; post-compaction repin embedded by `.agentone/agents/internal/compaction-mixin/scripts/ingest_compaction.py`) |
+| Context injection | `runtime/session_bootstrap.py` (`ensure_session_bootstrap`, called from `.agentone/scripts/core/build_llm_context.py`; post-compaction repin pinned as standalone messages by `.agentone/agents/internal/compaction-mixin/scripts/ingest_compaction.py`) |
 | Touch-hint hook | `runtime/tasks/bound_task.py` (`_maybe_append_guidance_hint`) |
 | Compaction rules | `.agentone/agents/internal/compaction-mixin/scripts/build_llm_compact_context.py` (compaction prompt) |
 | Schema docs | `docs/manifest-format.md` ("Autoload" section), `docs/models.md` (SettingsModel fields) |
-| Tests | `server/tests/test_guidance_files.py` (42 tests) + `server/tests/test_session_bootstrap.py` (5 tests) |
+| Tests | `server/tests/test_guidance_files.py` (42 tests) + `server/tests/test_session_bootstrap.py` (14 tests) |
 
 **Scope:** read-only consumption of workspace guidance files into the LLM
 context. No editing tooling, no `GEMINI.md` aliases, no global
@@ -329,7 +329,8 @@ retained them.
   then silent, explicit-read suppression, full `build_llm_context`
   bootstrap content/roles/pinning plus second-turn idempotency and
   byte-stability, inherited `sessionBootstrap` render order, template
-  variables, compaction-marker bootstrap embedding with post-compaction no-op.
+  variables, standalone bootstrap repinning at compaction with
+  post-compaction no-op (legacy marker-embedded bootstrap still recognised).
 
 ---
 

@@ -132,12 +132,14 @@ class CompactionMessageGuardTest(TestCase):
 
         with ContextTracker(_fake_run("ingest_compaction")):
             marker = self._message(role=MessageRole.USER, message_type=MessageType.COMPACTION)
+            # Repinned bootstrap messages land in the same ingest task.
+            bootstrap = self._message(role=MessageRole.USER, message_type=MessageType.BOOTSTRAP)
         with ContextTracker(_fake_run("ingest_reflection_result")):
             report = self._message(role=MessageRole.INFO, message_type=MessageType.REFLECTION)
         with ContextTracker(_fake_run("ingest_user_message")):
             started = self._message(role=MessageRole.INFO, message_type=MessageType.INFO)
 
-        assert marker.pk and report.pk and started.pk
+        assert marker.pk and bootstrap.pk and report.pk and started.pk
 
     def test_sibling_turn_write_is_blocked_even_with_user_message_type(self):
         begin_compaction(self.session, root_call_id=100)

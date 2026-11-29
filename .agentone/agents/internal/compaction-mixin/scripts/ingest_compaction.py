@@ -83,38 +83,33 @@ def _build_compaction_message(
 
     # BOOTSTRAP REPIN: the new segment starts at this marker, so any
     # pre-compaction bootstrap messages fall behind the boundary.  Re-resolve
-    # agent templates + guidance fresh and embed them below — the marker
-    # doubles as the new segment's bootstrap.  ensure_session_bootstrap
-    # recognises the sentinel and stays a no-op afterwards.
-    _bootstrap_parts: list[str] = []
+    # agent templates + guidance fresh and pin them as their own BOOTSTRAP
+    # messages directly behind the marker.  ensure_session_bootstrap finds
+    # those on later turns and stays a no-op.  Legacy markers embedded the
+    # same content as COMPACTION parts behind a sentinel; that is still
+    # recognised for old segments.
+    _bootstrap_contents: list[tuple[str, str]] = []
     try:
-        from runtime.session_bootstrap import bootstrap_compaction_parts
+        from runtime.session_bootstrap import bootstrap_compaction_messages
 
-        _bootstrap_parts = bootstrap_compaction_parts(_session)
+        _bootstrap_contents = bootstrap_compaction_messages(_session)
     except Exception:  # pylint: disable=broad-exception-caught
         pass
 
-    def _add_bootstrap_parts(compaction_message: Message) -> None:
-        from runtime.session_bootstrap import COMPACTION_BOOTSTRAP_SENTINEL
+    def _add_bootstrap_messages(
+        compaction_message: Message,
+        insert_before: Message | None = None,
+    ) -> list[Message]:
+        if not _bootstrap_contents:
+            return []
+        from runtime.session_bootstrap import create_bootstrap_messages
 
-        if not _bootstrap_parts:
-            return
-        compaction_message.add_part(
-            type=MessagePartType.COMPACTION,
-            content_type=MessageContentType.TEXT,
-            content=(
-                COMPACTION_BOOTSTRAP_SENTINEL
-                + " Session bootstrap re-resolved at compaction; frozen for "
-                "cache stability — re-read files directly if you suspect "
-                "staleness.]"
-            ),
+        return create_bootstrap_messages(
+            _session,
+            _bootstrap_contents,
+            prev_message=compaction_message,
+            insert_before=insert_before,
         )
-        for text in _bootstrap_parts:
-            compaction_message.add_part(
-                type=MessagePartType.COMPACTION,
-                content_type=MessageContentType.TEXT,
-                content=text,
-            )
 
     if newest_compacted is None:
         # Nothing to compact — create a trivial summary appended to the
@@ -137,7 +132,7 @@ def _build_compaction_message(
             content_type=MessageContentType.TEXT,
             content=summary_text,
         )
-        _add_bootstrap_parts(compaction_message)
+        _add_bootstrap_messages(compaction_message)
     else:
         # The first message that followed the compacted range (if any).
         # Captured *before* creating the compaction message so
@@ -172,13 +167,13 @@ def _build_compaction_message(
             content_type=MessageContentType.TEXT,
             content=summary_text,
         )
-        _add_bootstrap_parts(compaction_message)
-
-        # Relink the first message that followed the compacted range (if any) so
-        # it now points back at the compaction message.  Without this the
-        # predecessor (newest_compacted) would have two ``next_messages``
-        # children and the chain would fork.
-        if successor:
+        # Splice the repinned run between the marker and the first kept
+        # message, if any.  Without the relink the predecessor
+        # (newest_compacted) would have two ``next_messages`` children and the
+        # chain would fork.  ``create_bootstrap_messages`` handles the relink
+        # when it actually inserts a run; otherwise do it here.
+        inserted = _add_bootstrap_messages(compaction_message, insert_before=successor)
+        if successor and not inserted:
             successor.prev_message = compaction_message
             successor.save()
 

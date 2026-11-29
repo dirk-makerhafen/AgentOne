@@ -242,7 +242,8 @@ scripts and other session-specific artifacts; subsessions get their own
 folder. Agents can announce it with `{{session_dir}}` in their
 `sessionBootstrap` template (the built-in chat agents do). Bootstrap
 messages are frozen history at the start of each compaction segment and are
-re-embedded in the compaction marker after compaction. Agents use the normal
+repinned as standalone messages directly after the marker on compaction.
+Agents use the normal
 `filesystem-read`/`filesystem-write` tools — no special tools. Freezing the
 announcement in history (instead of re-injecting it every turn) keeps the
 prompt-cache prefix stable. Creation is lazy (`ensure_session_dir`, also

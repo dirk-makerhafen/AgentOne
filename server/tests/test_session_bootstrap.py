@@ -178,7 +178,7 @@ class SessionBootstrapTest(TestCase):
             Message.objects.filter(session=self.sv.session).count(), count
         )
 
-    def test_marker_with_bootstrap_suppresses_standalone_messages(self):
+    def test_compaction_repins_bootstrap_as_standalone_messages(self):
         sys.path.insert(0, COMPACT_SCRIPTS)
         try:
             from ingest_compaction import _build_compaction_message
@@ -194,19 +194,96 @@ class SessionBootstrapTest(TestCase):
             for part in marker.parts.order_by("pk")
             if part.content
         )
-        self.assertIn(COMPACTION_BOOTSTRAP_SENTINEL, marker_bodies)
-        self.assertIn("## AGENTS.md\nroot rules", marker_bodies)
-        self.assertIn(f"Workspace: {self.tmp.name}", marker_bodies)
+        self.assertIn("did stuff", marker_bodies)
+        self.assertNotIn(COMPACTION_BOOTSTRAP_SENTINEL, marker_bodies)
+        self.assertNotIn("## AGENTS.md", marker_bodies)
 
-        # A post-compaction turn finds the marker-embedded bootstrap and
-        # creates nothing standalone.
-        after = self._user_message("next", prev=marker)
-        created = ensure_session_bootstrap(self.runtime, after)
-        self.assertEqual(created, [])
-        self.assertFalse(
+        bootstraps = list(
             Message.objects.filter(
                 session=self.sv.session, message_type=MessageType.BOOTSTRAP
-            ).exists()
+            ).order_by("pk")
+        )
+        self.assertEqual(len(bootstraps), 2)
+        for bootstrap in bootstraps:
+            self.assertEqual(bootstrap.role, MessageRole.USER)
+        bootstrap_bodies = "\n".join(
+            str(part.content.get())
+            for message in bootstraps
+            for part in message.parts.order_by("pk")
+            if part.content
+        )
+        self.assertIn("## AGENTS.md\nroot rules", bootstrap_bodies)
+        self.assertIn(f"Workspace: {self.tmp.name}", bootstrap_bodies)
+
+        # Chain order: trigger -> marker -> agent bootstrap -> guidance.
+        self.assertEqual(marker.prev_message_id, trigger.pk)
+        self.assertEqual(bootstraps[0].prev_message_id, marker.pk)
+        self.assertEqual(bootstraps[1].prev_message_id, bootstraps[0].pk)
+
+        # A post-compaction turn finds the repinned messages and creates no
+        # duplicates.
+        after = self._user_message("next", prev=bootstraps[-1])
+        count = Message.objects.filter(
+            session=self.sv.session, message_type=MessageType.BOOTSTRAP
+        ).count()
+        created = ensure_session_bootstrap(self.runtime, after)
+        self.assertEqual(
+            {message.pk for message in created},
+            {message.pk for message in bootstraps},
+        )
+        self.assertEqual(
+            Message.objects.filter(
+                session=self.sv.session, message_type=MessageType.BOOTSTRAP
+            ).count(),
+            count,
+        )
+
+        # A retried compaction continuation can resume with the marker itself
+        # as trigger.  The repinned run sits after the marker, so the backward
+        # walk alone would miss it and duplicate the messages.
+        from_marker = ensure_session_bootstrap(self.runtime, marker)
+        self.assertEqual(
+            {message.pk for message in from_marker},
+            {message.pk for message in bootstraps},
+        )
+        self.assertEqual(
+            Message.objects.filter(
+                session=self.sv.session, message_type=MessageType.BOOTSTRAP
+            ).count(),
+            count,
+        )
+
+    def test_compaction_splices_repinned_bootstrap_before_kept_message(self):
+        sys.path.insert(0, COMPACT_SCRIPTS)
+        try:
+            from ingest_compaction import _build_compaction_message
+        finally:
+            sys.path.remove(COMPACT_SCRIPTS)
+
+        trigger = self._user_message("old")
+        kept = self._user_message("kept", prev=trigger)
+        marker = _build_compaction_message(
+            self.runtime, newest_compacted=trigger, summary_text="did stuff"
+        )
+        bootstraps = list(
+            Message.objects.filter(
+                session=self.sv.session, message_type=MessageType.BOOTSTRAP
+            ).order_by("pk")
+        )
+
+        # One linear chain: trigger -> marker -> bootstraps -> kept.
+        kept.refresh_from_db()
+        self.assertEqual(marker.prev_message_id, trigger.pk)
+        self.assertEqual(bootstraps[0].prev_message_id, marker.pk)
+        self.assertEqual(bootstraps[1].prev_message_id, bootstraps[0].pk)
+        self.assertEqual(kept.prev_message_id, bootstraps[1].pk)
+        self.assertEqual(
+            Message.objects.filter(
+                session=self.sv.session,
+                message_type=MessageType.BOOTSTRAP,
+                prev_message=trigger,
+            ).count(),
+            0,
         )
 
     def _make_fork_session(self, session_type: str, anchor=None):
