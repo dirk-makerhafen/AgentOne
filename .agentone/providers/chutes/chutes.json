@@ -5,13 +5,13 @@
     "chutes"
   ],
   "api_base": "https://llm.chutes.ai/v1",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "description": "Chutes is a decentralized, serverless inference platform for open-source AI models. It provides an OpenAI-compatible API to access 55+ hosted models (LLMs, images, video, speech, music) with pay-per-token pricing. Users can also deploy their own custom models as private chutes on confidential TEE GPU infrastructure with pay-per-second billing. Supports streaming, tool calling, and integrates with popular SDKs.",
   "doc": "https://llm.chutes.ai/v1/models",
   "env": [
     "CHUTES_API_KEY"
   ],
-  "model_count": 55,
+  "model_count": 53,
   "name": "Chutes",
   "npm": "@ai-sdk/openai-compatible",
   "setup_instructions": "1. Create an account at https://chutes.ai\n2. Generate an API key from the Chutes dashboard (Settings → API Keys) or via the CLI: `chutes secret create`\n3. Set the API key as an environment variable: `export CHUTES_API_KEY=cpk_...`\n4. Call the API using the OpenAI-compatible endpoint: `https://llm.chutes.ai/v1/chat/completions` with `Authorization: Bearer $CHUTES_API_KEY`\n5. Browse available models at https://chutes.ai/models\n6. For custom model deployment, install the CLI (`pip install chutes`) and SDK (`pip install chutes-sdk`), then use `chutes build` and `chutes deploy`",

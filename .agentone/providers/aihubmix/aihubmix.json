@@ -6,14 +6,14 @@
   ],
   "api_base": "https://aihubmix.com/v1",
   "api_key_url": "https://console.aihubmix.com/workspaces/default/keys",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "description": "Unified OpenAI-compatible gateway to 500+ models, with 72 models billed at $0/M for both input and output tokens. New accounts get 10 shared trial calls across the free models with no expiry and no credit card; a $1 top-up switches the account to permanent daily quotas (5 requests/minute, 100 requests/day, and 1 million tokens/day per model).",
   "doc": "https://docs.aihubmix.com",
   "env": [
     "AIHUBMIX_API_KEY"
   ],
   "litellm_prefix": "aihubmix",
-  "model_count": 44,
+  "model_count": 31,
   "name": "AIHubMix",
   "npm": "@ai-sdk/openai-compatible",
   "research_sources": [

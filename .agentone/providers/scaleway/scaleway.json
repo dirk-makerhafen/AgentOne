@@ -5,27 +5,17 @@
     "scaleway"
   ],
   "api_base": "https://api.scaleway.ai/v1",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "api_key_url": "https://console.scaleway.com/project/api-keys",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
+  "description": "Scaleway Generative APIs provide pay-as-you-go access to 15+ open-source models (Mistral, Pixtral, GLM, Qwen, DeepSeek, Gemma) via an OpenAI-compatible API hosted in Paris with zero data retention. Includes a generous free tier of 1,000,000 tokens and 60 minutes of audio transcription.",
   "doc": "https://www.scaleway.com/en/docs/generative-apis/",
   "env": [
     "SCALEWAY_API_KEY"
   ],
-  "model_count": 16,
+  "litellm_prefix": "scaleway",
+  "model_count": 12,
   "name": "Scaleway",
   "npm": "@ai-sdk/openai-compatible",
-  "slug": "scaleway",
-  "sources": [
-    {
-      "provider": "scaleway",
-      "raw_id": "scaleway",
-      "source": "opencode-models-api"
-    }
-  ],
-  "description": "Scaleway Generative APIs provide pay-as-you-go access to 15+ open-source models (Mistral, Pixtral, GLM, Qwen, DeepSeek, Gemma) via an OpenAI-compatible API hosted in Paris with zero data retention. Includes a generous free tier of 1,000,000 tokens and 60 minutes of audio transcription.",
-  "setup_instructions": "1. Create a free account at https://account.scaleway.com/register (no credit card required). 2. Generate an API key in the Scaleway console under IAM & API Keys > API Keys (https://console.scaleway.com/project/api-keys). 3. Set the SCALEWAY_API_KEY environment variable to your secret key. 4. Point an OpenAI-compatible client at https://api.scaleway.ai/v1.",
-  "url": "https://www.scaleway.com",
-  "api_key_url": "https://console.scaleway.com/project/api-keys",
-  "litellm_prefix": "scaleway",
   "research_sources": [
     "https://www.scaleway.com/en/docs/generative-apis/",
     "https://www.scaleway.com/en/generative-apis/",
@@ -34,5 +24,15 @@
     "https://docs.litellm.ai/docs/providers/scaleway",
     "https://models.litellm.ai/providers/scaleway",
     "https://www.freecredits.ai/providers/scaleway-generative-apis"
-  ]
+  ],
+  "setup_instructions": "1. Create a free account at https://account.scaleway.com/register (no credit card required). 2. Generate an API key in the Scaleway console under IAM & API Keys > API Keys (https://console.scaleway.com/project/api-keys). 3. Set the SCALEWAY_API_KEY environment variable to your secret key. 4. Point an OpenAI-compatible client at https://api.scaleway.ai/v1.",
+  "slug": "scaleway",
+  "sources": [
+    {
+      "provider": "scaleway",
+      "raw_id": "scaleway",
+      "source": "opencode-models-api"
+    }
+  ],
+  "url": "https://www.scaleway.com"
 }

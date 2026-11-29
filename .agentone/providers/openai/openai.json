@@ -6,7 +6,7 @@
   ],
   "api_base": "https://api.openai.com/v1",
   "api_base_source": "sdk-default",
-  "catalog_updated_at": "2026-11-29T15:32:30Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "default_api_key": "sk-...",
   "description": "OpenAI provides a pay-as-you-go API for its frontier models including GPT-6.2, GPT-5.5, and o-series reasoning models. No free tier exists for the API itself; usage is billed per token. ChatGPT Pro and Business subscribers receive monthly API credits as a subscription benefit.",
   "developer": "OpenAI",
@@ -15,7 +15,7 @@
     "OPENAI_API_KEY"
   ],
   "litellm_prefix": "openai",
-  "model_count": 28,
+  "model_count": 10,
   "name": "OpenAI",
   "npm": "@ai-sdk/openai",
   "research_sources": [

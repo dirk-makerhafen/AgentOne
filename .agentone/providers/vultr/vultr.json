@@ -1,30 +1,25 @@
 {
   "_generated_by": "registry.catalog",
   "aliases": [
-    "Vultr",
     "vultr"
   ],
   "api_base": "https://api.vultrinference.com/v1",
-  "api_key_url": "https://console.vultr.com/inference/",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "description": "Vultr Serverless Inference provides on-demand AI model inference with usage-based token billing. No free tier, pay-per-use pricing.",
-  "doc": "https://api.vultrinference.com/docs",
-  "env": [
-    "VULTR_API_KEY"
-  ],
-  "litellm_prefix": "vultr",
-  "model_count": 3,
-  "name": "Vultr",
-  "npm": "@ai-sdk/openai-compatible",
-  "research_sources": "https://api.vultrinference.com/docs/models, https://docs.vultr.com/product-overviews/serverless-inference",
-  "setup_instructions": "Sign up at vultr.com, create an API key from the Vultr console, and use the Vultr Serverless Inference API base URL.",
+  "api_base_source": "model-list",
+  "catalog_updated_at": "2026-11-29T15:56:47Z",
+  "generated_from": "free-candidates",
+  "model_count": 2,
+  "name": "vultr",
   "slug": "vultr",
   "sources": [
     {
       "provider": "vultr",
-      "raw_id": "vultr",
-      "source": "opencode-models-api"
+      "raw_id": "deepseek-v4.1-flash-1017:free",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "vultr",
+      "raw_id": "qwen3.8-flash-next:free",
+      "source": "provider-models-api"
     }
-  ],
-  "url": "https://www.vultr.com/products/cloud-inference/"
+  ]
 }

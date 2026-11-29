@@ -6,13 +6,13 @@
   ],
   "api_base": "https://api.meganova.ai/v1",
   "api_key_url": "https://console.meganova.ai/",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "description": "MegaNova provides an OpenAI-compatible serverless inference API with 100+ models spanning text, vision, image, video, audio, and embeddings. It offers a free daily quota on selected models and pay-per-use billing with no infrastructure to manage.",
   "doc": "https://docs.meganova.ai",
   "env": [
     "MEGANOVA_API_KEY"
   ],
-  "model_count": 14,
+  "model_count": 10,
   "name": "Meganova",
   "npm": "@ai-sdk/openai-compatible",
   "research_sources": [

@@ -6,7 +6,7 @@
   ],
   "api_base": "https://api.openai-compat.model-serving.eu01.onstackit.cloud/v1",
   "api_key_url": "https://portal.stackit.cloud/",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "default_api_key": "STACKIT_API_KEY",
   "description": "STACKIT is a European sovereign cloud provider (Schwarz Digits) offering AI Model Serving with 3 shared models (GPT-OSS-120B, Llama 4 Scout, Mistral Large) via an OpenAI-compatible API. Pay-as-you-go pricing (~€0.45/€0.65 per 1M tokens). Data stays in Germany (eu01) or Austria (eu02), not used for training. No free tier; requires a STACKIT portal account and API token.",
   "doc": "https://docs.stackit.cloud/products/data-and-ai/ai-model-serving/basics/available-shared-models",
@@ -14,7 +14,7 @@
     "STACKIT_API_KEY"
   ],
   "litellm_prefix": "stackit",
-  "model_count": 3,
+  "model_count": 2,
   "name": "STACKIT",
   "npm": "@ai-sdk/openai-compatible",
   "setup_instructions": "1. Create a free account at https://portal.stackit.cloud/ (enterprise signup, no self-service trial). 2. Generate an API token in the STACKIT Portal under Access & Identity. 3. Set the STACKIT_API_KEY environment variable to your token. 4. Point an OpenAI-compatible client at https://api.openai-compat.model-serving.eu01.onstackit.cloud/v1. Note: STACKIT does not have a dedicated LiteLLM provider; use the 'openai/' prefix with the custom api_base, or add 'stackit/' as a custom provider in litellm/models.yaml.",

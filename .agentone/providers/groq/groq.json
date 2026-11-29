@@ -20,7 +20,7 @@
       "title": "Renewable free access"
     }
   ],
-  "catalog_updated_at": "2026-11-29T06:23:31Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "catalog_version": "2026.11.29",
   "category": "inference_provider",
   "country": "US",
@@ -31,7 +31,7 @@
   ],
   "flag": "🇺🇸",
   "footnote_ref": 2,
-  "model_count": 14,
+  "model_count": 7,
   "name": "Groq",
   "npm": "@ai-sdk/groq",
   "setup_instructions": "1. Sign up at https://console.groq.com/ and create an API key at https://console.groq.com/keys. 2. Set the environment variable: export GROQ_API_KEY=<your-key>. 3. Make requests to https://api.groq.com/openai/v1 (OpenAI-compatible) using the official Groq SDK (pip install groq) or any OpenAI-compatible client.",

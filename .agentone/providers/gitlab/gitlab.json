@@ -4,11 +4,11 @@
     "gitlab"
   ],
   "api_key_url": "https://gitlab.com/-/user_settings/personal_access_tokens",
-  "catalog_updated_at": "2026-11-24T03:40:45Z",
+  "catalog_updated_at": "2026-11-29T15:56:47Z",
   "description": "GitLab Duo provides OpenAI-compatible chat completions through its API, accessible with a personal access token. It offers a selection of LLMs including Claude, GPT, and other models under the duo-chat-* naming convention, available on gitlab.com and self-hosted instances.",
   "doc": "https://docs.gitlab.com/api/chat/",
   "generated_from": "free-candidates",
-  "model_count": 14,
+  "model_count": 11,
   "name": "gitlab",
   "research_sources": [
     "https://docs.gitlab.com/api/chat/",
@@ -19,11 +19,6 @@
   "setup_instructions": "1. Create a personal access token at https://gitlab.com/-/user_settings/personal_access_tokens with the api scope. 2. Set the GITLAB_TOKEN environment variable to your token. 3. Use the duo-chat-* model IDs with your GitLab instance's API base URL (https://gitlab.com/api/v4 for gitlab.com).",
   "slug": "gitlab",
   "sources": [
-    {
-      "provider": "gitlab",
-      "raw_id": "duo-chat-gpt-5-1",
-      "source": "opencode-models-api"
-    },
     {
       "provider": "gitlab",
       "raw_id": "duo-chat-gpt-5-2",
@@ -52,16 +47,6 @@
     {
       "provider": "gitlab",
       "raw_id": "duo-chat-gpt-5-4-nano",
-      "source": "opencode-models-api"
-    },
-    {
-      "provider": "gitlab",
-      "raw_id": "duo-chat-gpt-5-codex",
-      "source": "opencode-models-api"
-    },
-    {
-      "provider": "gitlab",
-      "raw_id": "duo-chat-gpt-5-mini",
       "source": "opencode-models-api"
     },
     {

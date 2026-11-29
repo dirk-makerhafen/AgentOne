@@ -5,13 +5,13 @@
     "cloudferro-sherlock"
   ],
   "api_base": "https://api-sherlock.cloudferro.com/openai/v1/",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "description": "CloudFerro Sherlock is a fully managed, privacy-first Generative AI platform offering OpenAI-compatible endpoints for chat completions, text embeddings, and vision models. Built on CloudFerro's EU-hosted cloud infrastructure (GDPR compliant, ISO 27001, BSI C5, NATO FSC Lvl. III), it provides a web console for testing models and building AI assistants with knowledge bases, plus a REST API for programmatic access. Supported model families include language models, vision-capable models, and embedding models.",
   "doc": "https://docs.sherlock.cloudferro.com/",
   "env": [
     "CLOUDFERRO_SHERLOCK_API_KEY"
   ],
-  "model_count": 3,
+  "model_count": 2,
   "name": "CloudFerro Sherlock",
   "npm": "@ai-sdk/openai-compatible",
   "setup_instructions": "1. Register for a CloudFerro account at https://portal.cloudferro.com/ (new accounts receive 250€ in free credits).\n2. Log in to the CloudFerro portal, navigate to Products > Sherlock, and select 'Go to product' to open the Sherlock console.\n3. Create or select a Sherlock project — project creation requires administrator privileges in your organization.\n4. In the project sidebar, go to Resources > API Keys and click 'Create API Key'. Give it a descriptive name and copy the generated key immediately (it is shown only once).\n5. Store the API key in the SHERLOCK_API_KEY environment variable. For local development:\n   Bash/macOS: `export SHERLOCK_API_KEY='your-key-here'`\n   PowerShell: `$env:SHERLOCK_API_KEY = 'your-key-here'`\n6. Use the OpenAI-compatible API at https://api-sherlock.cloudferro.com/openai/v1/ with any OpenAI SDK or HTTP client. Install the Python client with `pip install openai` and configure:\n   ```python\n   from openai import OpenAI\n   client = OpenAI(\n       api_key=os.environ['SHERLOCK_API_KEY'],\n       base_url='https://api-sherlock.cloudferro.com/openai/v1',\n   )\n   ```\n7. List available models via GET /models, then send chat requests to /chat/completions. The Sherlock Playground (Test Playground > Chat in the console) is available for interactive testing.",

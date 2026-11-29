@@ -5,8 +5,8 @@
     "perplexity-agent"
   ],
   "api_base": "https://api.perplexity.ai/v1",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
   "api_key_url": "https://console.perplexity.ai/project/keys",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "default_api_key": "PERPLEXITY_API_KEY",
   "description": "Perplexity Agent API provides web-grounded AI agent responses with built-in citations, using Perplexity's Sonar models via an OpenAI-compatible API. No free tier is available; users must add API credits to their project before making requests.",
   "doc": "https://docs.perplexity.ai/docs/agent-api/models",
@@ -14,8 +14,9 @@
     "PERPLEXITY_API_KEY"
   ],
   "litellm_prefix": "perplexity",
-  "model_count": 16,
+  "model_count": 14,
   "name": "Perplexity Agent",
+  "npm": "@ai-sdk/openai",
   "research_sources": [
     "https://docs.perplexity.ai/docs/agent-api/quickstart",
     "https://docs.perplexity.ai/docs/getting-started/pricing",
@@ -24,8 +25,6 @@
     "https://docs.litellm.ai/docs/providers/perplexity"
   ],
   "setup_instructions": "1. Create an account at https://console.perplexity.ai (no card required for sign-up). 2. Create a project in the API Console at https://console.perplexity.ai/project/settings. 3. Generate an API key under API Keys at https://console.perplexity.ai/project/keys. 4. Add API credits via Billing at https://console.perplexity.ai/project/billing before making requests. 5. Set the PERPLEXITY_API_KEY environment variable and point your OpenAI-compatible client at https://api.perplexity.ai/v1.",
-  "url": "https://www.perplexity.ai",
-  "npm": "@ai-sdk/openai",
   "slug": "perplexity-agent",
   "sources": [
     {
@@ -33,5 +32,6 @@
       "raw_id": "perplexity-agent",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://www.perplexity.ai"
 }

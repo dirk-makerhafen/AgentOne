@@ -6,13 +6,13 @@
   ],
   "api_base": "https://routellm.abacus.ai/v1",
   "api_key_url": "https://abacus.ai/app/route-llm-apis",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "description": "Abacus provides the RouteLLM API — an OpenAI-compatible unified LLM router with 100+ models from OpenAI, Anthropic, Google, xAI, Meta, DeepSeek, Qwen and others. Requires payment: ChatLLM Teams subscription ($7 first month, $10/month) includes 20,000 credits, or RouteLLM credit purchase ($7 → $10 credits). Proprietary models priced at provider rates with no markup; open-weight models at best available price worldwide.",
   "doc": "https://abacus.ai/help/route-llm",
   "env": [
     "ABACUS_API_KEY"
   ],
-  "model_count": 53,
+  "model_count": 29,
   "name": "Abacus",
   "npm": "@ai-sdk/openai-compatible",
   "research_sources": [

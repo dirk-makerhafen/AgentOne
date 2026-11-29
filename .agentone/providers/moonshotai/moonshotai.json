@@ -6,14 +6,14 @@
   ],
   "api_base": "https://api.moonshot.ai/v1",
   "api_key_url": "https://platform.kimi.ai/console/api-keys",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "description": "Moonshot AI (Kimi) provides an OpenAI-compatible API for its Kimi K3 and K3.1 Pro models — 3T-class reasoning models with up to a 1M-token context window. The Kimi API platform is pay-as-you-go with no free tier; users must add funds to their account before making API calls.",
   "doc": "https://platform.kimi.ai/docs/overview",
   "env": [
     "MOONSHOT_API_KEY"
   ],
   "litellm_prefix": "moonshot",
-  "model_count": 2,
+  "model_count": 1,
   "name": "Moonshot AI",
   "npm": "@ai-sdk/openai-compatible",
   "research_sources": [

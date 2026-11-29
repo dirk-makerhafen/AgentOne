@@ -69,7 +69,7 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_updated_at": "2026-11-29T06:23:31Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "catalog_version": "2026.11.29",
   "category": "inference_provider",
   "country": "US",
@@ -81,7 +81,7 @@
   "flag": "🇺🇸",
   "footnote_ref": 4,
   "litellm_prefix": "openrouter",
-  "model_count": 127,
+  "model_count": 87,
   "name": "OpenRouter",
   "npm": "@openrouter/ai-sdk-provider",
   "research_sources": [

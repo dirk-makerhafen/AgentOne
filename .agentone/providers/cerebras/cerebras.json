@@ -6,13 +6,13 @@
   ],
   "api_base": "https://api.cerebras.ai/v1",
   "api_base_source": "sdk-default",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "description": "Wafer-scale AI inference platform offering Shared Inference with a $5 one-time free trial (expires in 30 days). No permanently free tier — Pay as You Go required after trial credits are exhausted. API-compatible with OpenAI SDK.",
   "doc": "https://inference-docs.cerebras.ai/models/overview",
   "env": [
     "CEREBRAS_API_KEY"
   ],
-  "model_count": 4,
+  "model_count": 3,
   "name": "Cerebras",
   "npm": "@ai-sdk/cerebras",
   "setup_instructions": "1. Sign up at https://cloud.cerebras.ai and add a payment method to receive $5 in free trial credits (expires 30 days).\n2. Navigate to API Keys in the left nav and create an API key.\n3. Set the environment variable: export CEREBRAS_API_KEY=<your-key>.\n4. Make requests to https://api.cerebras.ai/v1 (OpenAI-compatible) using the official Cerebras SDK (pip install cerebras_cloud_sdk) or any OpenAI-compatible client.",

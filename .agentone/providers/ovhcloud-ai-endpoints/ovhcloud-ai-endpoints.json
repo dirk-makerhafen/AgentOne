@@ -71,7 +71,7 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_updated_at": "2026-11-29T06:23:31Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "catalog_version": "2026.11.29",
   "category": "inference_provider",
   "country": "FR",
@@ -82,7 +82,7 @@
   ],
   "flag": "🇫🇷",
   "footnote_ref": 7,
-  "model_count": 18,
+  "model_count": 12,
   "name": "OVHcloud AI Endpoints",
   "npm": "@ai-sdk/openai-compatible",
   "setup_instructions": "1. Create an OVHcloud account at https://auth.eu.ovhcloud.com/signin/ (or sign up at https://manager.eu.ovhcloud.com/account-creation/). 2. Create a Public Cloud project with a payment method (discovery-mode projects cannot use AI Endpoints). 3. In the console at https://console.eu.ovhcloud.com, navigate to your project → AI → AI Endpoints, then click \"Generate my first access key\" (or \"Create an API key\" under the API keys tab). 4. Copy and securely store the API key — it is displayed only once. 5. Set the key as an environment variable: export OVHCLOUD_API_KEY='your_key'. 6. Send requests to the OpenAI-compatible API at https://oai.endpoints.kepler.ai.cloud.ovh.net/v1 using the OpenAI SDK or any OpenAI-compatible client.",

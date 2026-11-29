@@ -6,13 +6,13 @@
   ],
   "api_base": "https://opencode.ai/zen/v1",
   "api_key_url": "https://opencode.ai/auth",
-  "catalog_updated_at": "2026-11-29T06:23:31Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "description": "OpenCode Zen is the hosted inference API behind Anomaly Co's OpenCode developer tooling. It offers 24+ free models including deep learning, reasoning, and coding models. The API is not OpenAI-compatible; it uses its own request/response format. Free tier requires a free account (no billing needed). Community plugins provide a 'public' key for unauthenticated access.",
   "doc": "https://opencode.ai/docs/zen",
   "env": [
     "OPENCODE_API_KEY"
   ],
-  "model_count": 41,
+  "model_count": 31,
   "name": "OpenCode Zen",
   "npm": "@ai-sdk/openai-compatible",
   "setup_instructions": "1. Sign up at https://opencode.ai/auth (Discord, Google, or email — no billing required).\n2. Copy your API key from the workspace Keys page in the OpenCode Console.\n3. Set the base URL to https://opencode.ai/zen/v1.\n4. Use a model ID from the /models list (e.g., big-pickle, deepseek-v4.1-flash-free, flint-40b-free).",

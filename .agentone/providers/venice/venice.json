@@ -7,7 +7,7 @@
   "api_base": "https://api.venice.ai/api/v1",
   "api_base_source": "sdk-default",
   "api_key_url": "https://venice.ai/settings/api",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "default_api_key": "VENICE_API_KEY",
   "description": "Venice AI is a privacy-first, uncensored AI API platform offering text, image, video, audio, and developer tools with zero data retention. The API is fully OpenAI-compatible — just change the base URL to https://api.venice.ai/api/v1. Offers a free tier (10 text prompts/day, 15 image prompts/day) plus pay-as-you-go API credits and subscription plans (Pro $90/yr, Max $360/yr, Ultra $660/yr). Supports four privacy tiers: Anonymized, Private, TEE, and E2EE.",
   "doc": "https://docs.venice.ai",
@@ -15,7 +15,7 @@
     "VENICE_API_KEY"
   ],
   "litellm_prefix": "venice",
-  "model_count": 46,
+  "model_count": 38,
   "name": "Venice AI",
   "npm": "venice-ai-sdk-provider",
   "research_sources": [

@@ -6,20 +6,16 @@
   ],
   "api_base": "https://api.poe.com/v1",
   "api_key_url": "https://poe.com/api/keys",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "description": "Poe is Quora's AI chat platform providing access to 100+ models (GPT-5.4, Claude-Sonnet-4.6, Gemini-3.1-Pro, Grok-4.20, and many more) through a single OpenAI-compatible API. Poe uses a compute-points subscription model — users get monthly points based on their plan tier and can consume them across all supported models. API access requires an active Poe subscription.",
   "doc": "https://creator.poe.com/docs/external-applications/openai-compatible-api",
   "env": [
     "POE_API_KEY"
   ],
   "litellm_prefix": "poe",
-  "model_count": 90,
+  "model_count": 64,
   "name": "Poe",
   "npm": "@ai-sdk/openai-compatible",
-  "setup_instructions": "1. Create a free account at https://poe.com/signup (email, Google, or Apple).\n2. Get your API key from https://poe.com/api/keys.\n3. Choose a subscription plan (Poe Pro at €4.79/mo, Poe Max at €19.17/mo, Poe Ultra at €54.99/mo) to receive compute points.\n4. Set the POE_API_KEY environment variable to your API key.\n5. Point your OpenAI-compatible client at https://api.poe.com/v1.",
-  "slug": "poe",
-  "url": "https://poe.com",
-  "api_key_url": "https://poe.com/api/keys",
   "research_sources": [
     "https://poe.com",
     "https://poe.com/signup",
@@ -29,11 +25,14 @@
     "https://creator.poe.com/docs/external-applications/interface-configuration",
     "https://docs.litellm.ai/docs/providers/poe"
   ],
+  "setup_instructions": "1. Create a free account at https://poe.com/signup (email, Google, or Apple).\n2. Get your API key from https://poe.com/api/keys.\n3. Choose a subscription plan (Poe Pro at €4.79/mo, Poe Max at €19.17/mo, Poe Ultra at €54.99/mo) to receive compute points.\n4. Set the POE_API_KEY environment variable to your API key.\n5. Point your OpenAI-compatible client at https://api.poe.com/v1.",
+  "slug": "poe",
   "sources": [
     {
       "provider": "poe",
       "raw_id": "poe",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://poe.com"
 }

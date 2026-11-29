@@ -6,13 +6,13 @@
   ],
   "api_base": "https://go.fastrouter.ai/api/v1",
   "api_key_url": "https://fastrouter.ai/signup",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "description": "FastRouter is a unified AI API gateway offering 0% markup access to 200+ models via a single OpenAI-compatible endpoint. Users can sign up for free credits and use the :free slug to route requests at no cost, or pay only the provider's list price for premium models.",
   "doc": "https://docs.fastrouter.ai/api-reference/chat-completions",
   "env": [
     "FASTROUTER_API_KEY"
   ],
-  "model_count": 15,
+  "model_count": 8,
   "name": "FastRouter",
   "npm": "@ai-sdk/openai-compatible",
   "research_sources": [

@@ -28,7 +28,7 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_updated_at": "2026-11-29T06:23:31Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "catalog_version": "2026.11.29",
   "category": "inference_provider",
   "country": "US",
@@ -41,7 +41,7 @@
   "flag": "🇺🇸",
   "footnote_ref": 11,
   "litellm_prefix": "cloudflare",
-  "model_count": 52,
+  "model_count": 29,
   "name": "Cloudflare Workers AI",
   "npm": "@ai-sdk/openai-compatible",
   "research_sources": [

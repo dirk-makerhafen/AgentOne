@@ -5,13 +5,13 @@
     "clarifai"
   ],
   "api_base": "https://api.clarifai.com/v2/ext/openai/v1",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "description": "Full-stack AI platform offering pre-built models for computer vision (image recognition, object detection, OCR, visual search), NLP, and generative AI, plus custom model training with transfer learning, workflow chaining, and on-premises deployment. Founded in 2013.",
   "doc": "https://docs.clarifai.com/compute/inference/",
   "env": [
     "CLARIFAI_PAT"
   ],
-  "model_count": 10,
+  "model_count": 9,
   "name": "Clarifai",
   "npm": "@ai-sdk/openai-compatible",
   "setup_instructions": "1. Create a free account at https://clarifai.com (Community tier is free for individual developers).\\n2. Log in and navigate to Account Settings > Security to generate a Personal Access Token (PAT).\\n3. Set the token as an environment variable: `export CLARIFAI_PAT={your_pat}`.\\n4. Use the API at https://api.clarifai.com/v2/ext/openai/v1 (OpenAI-compatible endpoint) or install the Python SDK via `pip install clarifai`.",

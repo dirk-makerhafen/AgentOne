@@ -5,15 +5,15 @@
     "nano-gpt"
   ],
   "api_base": "https://nano-gpt.com/api/v1",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
   "api_key_url": "https://nano-gpt.com/api",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "description": "NanoGPT is a pay-per-use AI platform providing access to 1,282+ text, image, video, 3D, audio, and embedding models through an OpenAI-compatible API. No registration required for web chat with one free model; API access requires creating an API key and adding a balance from $0.10 with crypto or $1 with card.",
   "doc": "https://docs.nano-gpt.com",
   "env": [
     "NANO_GPT_API_KEY"
   ],
   "litellm_prefix": "nano-gpt",
-  "model_count": 268,
+  "model_count": 174,
   "name": "NanoGPT",
   "npm": "@ai-sdk/openai-compatible",
   "research_sources": [
@@ -25,12 +25,12 @@
   ],
   "setup_instructions": "1. Create an account at https://nano-gpt.com (optional for web chat; required for API).\n2. Create an API key at https://nano-gpt.com/api (API page -> 'Create API key' button).\n3. Add a balance starting from $0.10 with crypto or $1 with card at https://nano-gpt.com/balance.\n4. Point an OpenAI-compatible client at https://nano-gpt.com/api/v1 with the NANOGPT_API_KEY environment variable.",
   "slug": "nano-gpt",
-  "url": "https://nano-gpt.com",
   "sources": [
     {
       "provider": "nano-gpt",
       "raw_id": "nano-gpt",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://nano-gpt.com"
 }

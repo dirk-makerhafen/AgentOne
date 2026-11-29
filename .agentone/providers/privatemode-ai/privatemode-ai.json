@@ -6,14 +6,14 @@
   ],
   "api_base": "http://localhost:8080/v1",
   "api_key_url": "https://portal.privatemode.ai/sign-in/create",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "description": "Privatemode AI is a confidential computing platform that provides an OpenAI-compatible API with end-to-end encryption. New organizations receive a one-time free budget of 5 million tokens, with usage-based pricing thereafter.",
   "doc": "https://docs.privatemode.ai/getting-started/api/",
   "env": [
     "PRIVATEMODE_API_KEY",
     "PRIVATEMODE_ENDPOINT"
   ],
-  "model_count": 4,
+  "model_count": 2,
   "name": "Privatemode AI",
   "npm": "@ai-sdk/openai-compatible",
   "research_sources": [

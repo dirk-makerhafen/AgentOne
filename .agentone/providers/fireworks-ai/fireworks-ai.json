@@ -6,14 +6,14 @@
   ],
   "api_base": "https://api.fireworks.ai/inference/v1/",
   "api_key_url": "https://app.fireworks.ai/settings/users/api-keys",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "description": "Fireworks AI provides a fast, OpenAI-compatible inference API for open-source language, vision, and embedding models. It offers a serverless pay-per-token endpoint with no GPUs to manage, supporting 100+ models with global distribution across 30+ regions.",
   "doc": "https://fireworks.ai/docs/",
   "env": [
     "FIREWORKS_API_KEY"
   ],
   "litellm_prefix": "fireworks_ai",
-  "model_count": 12,
+  "model_count": 11,
   "name": "Fireworks AI",
   "npm": "@ai-sdk/openai-compatible",
   "research_sources": [

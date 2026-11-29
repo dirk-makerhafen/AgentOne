@@ -6,11 +6,17 @@
   ],
   "api_base": "https://api.qhaigc.net/v1",
   "api_key_url": "https://www.qhaigc.net/login",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "default_api_key": "QIHANG_API_KEY",
   "description": "QiHang (QuanHex) is an AI model aggregation platform offering 9 frontier models — including GPT-5.2, Gemini 3 Flash, Claude Opus 4.5, and others — via an OpenAI-compatible API on a pay-as-you-go basis. Users register at the platform, generate an API key, and add balance to their account.",
   "doc": "https://www.qhaigc.net/docs",
+  "env": [
+    "QIHANG_API_KEY"
+  ],
   "litellm_prefix": "qihang-ai",
+  "model_count": 8,
+  "name": "QiHang",
+  "npm": "@ai-sdk/openai-compatible",
   "research_sources": [
     {
       "id": "qhaigc-home",
@@ -44,14 +50,6 @@
     }
   ],
   "setup_instructions": "1. Register or log in at https://www.qhaigc.net/login. 2. Generate an API key in your account dashboard. 3. Set the QIHANG_API_KEY environment variable to your key. 4. Point an OpenAI-compatible client at https://api.qhaigc.net/v1.",
-  "url": "https://www.qhaigc.net",
-  "wire": "QiHang (QuanHex) is an AI model aggregation platform providing pay-as-you-go access to 9 frontier models via an OpenAI-compatible API.",
-  "env": [
-    "QIHANG_API_KEY"
-  ],
-  "model_count": 9,
-  "name": "QiHang",
-  "npm": "@ai-sdk/openai-compatible",
   "slug": "qihang-ai",
   "sources": [
     {
@@ -59,5 +57,7 @@
       "raw_id": "qihang-ai",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://www.qhaigc.net",
+  "wire": "QiHang (QuanHex) is an AI model aggregation platform providing pay-as-you-go access to 9 frontier models via an OpenAI-compatible API."
 }

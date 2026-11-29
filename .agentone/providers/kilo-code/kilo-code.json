@@ -64,7 +64,7 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_updated_at": "2026-11-29T06:23:31Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "catalog_version": "2026.11.29",
   "category": "inference_provider",
   "country": "US",
@@ -75,7 +75,7 @@
   ],
   "flag": "🇺🇸",
   "footnote_ref": 5,
-  "model_count": 264,
+  "model_count": 248,
   "name": "Kilo Gateway",
   "npm": "@ai-sdk/openai-compatible",
   "setup_instructions": "1. Sign up at https://app.kilo.ai (email, Google, GitHub, Apple, Discord, LinkedIn, or SSO) 2. Go to https://app.kilo.ai/profile and copy your API key from the bottom of the page 3. Set the KILO_API_KEY environment variable to your key 4. Send requests to https://ai-gateway.kilo.ai/api/v1 using any OpenAI-compatible client (e.g. OpenAI SDK, Vercel AI SDK, or cURL with Authorization: Bearer header)",

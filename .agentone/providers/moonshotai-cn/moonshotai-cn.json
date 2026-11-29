@@ -6,16 +6,23 @@
   ],
   "api_base": "https://api.moonshot.cn/v1",
   "api_key_url": "https://platform.kimi.ai/console/api-keys",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "description": "Moonshot AI (China) provides an OpenAI-compatible API for its Kimi language models (kimi-k3, kimi-k3.1-pro) via the China-region endpoint at api.moonshot.cn. The API is pay-as-you-go with no free tier; new users must top up their account balance to use the service.",
   "doc": "https://platform.moonshot.cn/docs/api/chat",
   "env": [
     "MOONSHOT_API_KEY"
   ],
   "litellm_prefix": "moonshot",
-  "model_count": 2,
+  "model_count": 1,
   "name": "Moonshot AI (China)",
   "npm": "@ai-sdk/openai-compatible",
+  "research_sources": [
+    "https://www.moonshot.cn/",
+    "https://platform.kimi.ai/docs/api/chat",
+    "https://platform.kimi.ai/docs/get-your-api-key",
+    "https://platform.kimi.ai/docs/pricing/chat",
+    "https://docs.litellm.ai/docs/providers/moonshot"
+  ],
   "setup_instructions": "1. Create an account at https://platform.kimi.com (or https://platform.kimi.ai for international access).\n2. Generate an API key at https://platform.kimi.ai/console/api-keys.\n3. Point an OpenAI-compatible client at https://api.moonshot.cn/v1 with your key in the Authorization header.",
   "slug": "moonshotai-cn",
   "sources": [
@@ -25,12 +32,5 @@
       "source": "opencode-models-api"
     }
   ],
-  "url": "https://www.moonshot.cn/",
-  "research_sources": [
-    "https://www.moonshot.cn/",
-    "https://platform.kimi.ai/docs/api/chat",
-    "https://platform.kimi.ai/docs/get-your-api-key",
-    "https://platform.kimi.ai/docs/pricing/chat",
-    "https://docs.litellm.ai/docs/providers/moonshot"
-  ]
+  "url": "https://www.moonshot.cn/"
 }

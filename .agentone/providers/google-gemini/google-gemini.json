@@ -34,7 +34,7 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_updated_at": "2026-11-29T06:23:31Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "catalog_version": "2026.11.29",
   "category": "provider_api",
   "country": "US",
@@ -47,7 +47,7 @@
   ],
   "flag": "🇺🇸",
   "footnote_ref": 1,
-  "model_count": 35,
+  "model_count": 27,
   "name": "Google",
   "npm": "@ai-sdk/google",
   "setup_instructions": "1. Sign up at https://aistudio.google.com (free, Google account required).\n2. Generate an API key at https://aistudio.google.com/app/apikey.\n3. Set the GEMINI_API_KEY environment variable to your key.\n4. Use the gemini/ prefix with LiteLLM or the Google AI SDK (pip install google-genai) to send requests to https://generativelanguage.googleapis.com.",

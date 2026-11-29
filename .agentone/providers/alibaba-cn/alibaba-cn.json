@@ -6,14 +6,14 @@
   ],
   "api_base": "https://dashscope.aliyuncs.com/compatible-mode/v1",
   "api_key_url": "https://modelstudio.console.alibabacloud.com/ap-southeast-1/settings/api-key",
-  "catalog_updated_at": "2026-11-24T06:07:27Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "description": "Alibaba Cloud Model Studio (DashScope) provides an OpenAI-compatible API for Qwen language models, vision models, and multimodal models. Access is pay-as-you-go with no mandatory subscription — create an API key in the Model Studio console and start calling models immediately.",
   "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
   "env": [
     "DASHSCOPE_API_KEY"
   ],
   "litellm_prefix": "dashscope",
-  "model_count": 46,
+  "model_count": 13,
   "name": "Alibaba (China)",
   "npm": "@ai-sdk/openai-compatible",
   "research_sources": [

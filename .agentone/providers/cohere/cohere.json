@@ -26,7 +26,7 @@
       "title": "Evaluation-only free access"
     }
   ],
-  "catalog_updated_at": "2026-11-29T06:23:31Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "catalog_version": "2026.11.29",
   "category": "provider_api",
   "country": "CA",
@@ -37,7 +37,7 @@
   ],
   "flag": "🇨🇦",
   "litellm_prefix": "cohere_chat/",
-  "model_count": 13,
+  "model_count": 7,
   "name": "Cohere",
   "npm": "@ai-sdk/cohere",
   "setup_instructions": "1. Sign up at https://dashboard.cohere.com/ 2. Generate an API key at https://dashboard.cohere.com/api-keys 3. Set the COHERE_API_KEY environment variable 4. Call the API at https://api.cohere.com/v2 (native) or https://api.cohere.ai/compatibility/v1 (OpenAI-compatible SDK)",

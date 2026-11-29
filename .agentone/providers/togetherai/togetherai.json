@@ -7,7 +7,7 @@
   "api_base": "https://api.together.xyz/v1",
   "api_base_source": "sdk-default",
   "api_key_url": "https://api.together.ai/",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "default_api_key": "TOGETHER_API_KEY",
   "description": "Together AI provides high-performance serverless inference for 15+ open-source and frontier models (Llama, Qwen, Mistral, GLM, Gemma) via an OpenAI-compatible API on a pay-as-you-go basis. No free tier; usage requires an API key and prepaid balance.",
   "doc": "https://docs.together.ai/docs/serverless-models",
@@ -15,9 +15,17 @@
     "TOGETHER_API_KEY"
   ],
   "litellm_prefix": "togetherai",
-  "model_count": 15,
+  "model_count": 12,
   "name": "Together AI",
   "npm": "@ai-sdk/togetherai",
+  "research_sources": [
+    "https://www.together.ai/",
+    "https://www.together.ai/pricing",
+    "https://docs.together.ai/docs/quickstart",
+    "https://docs.together.ai/docs/api-keys-authentication",
+    "https://api.together.ai/",
+    "https://docs.litellm.ai/docs/providers/togetherai"
+  ],
   "setup_instructions": "1. Sign in or create an account at https://api.together.ai/. 2. Generate an API key in your account dashboard. 3. Set the TOGETHER_API_KEY environment variable. 4. Point an OpenAI-compatible client at https://api.together.xyz/v1. 5. Add prepaid balance to your account before making API calls.",
   "slug": "togetherai",
   "sources": [
@@ -28,13 +36,5 @@
     }
   ],
   "url": "https://www.together.ai/",
-  "wire": "Together AI provides high-performance serverless inference for 15+ open-source and frontier models via an OpenAI-compatible API on a pay-as-you-go basis.",
-  "research_sources": [
-    "https://www.together.ai/",
-    "https://www.together.ai/pricing",
-    "https://docs.together.ai/docs/quickstart",
-    "https://docs.together.ai/docs/api-keys-authentication",
-    "https://api.together.ai/",
-    "https://docs.litellm.ai/docs/providers/togetherai"
-  ]
+  "wire": "Together AI provides high-performance serverless inference for 15+ open-source and frontier models via an OpenAI-compatible API on a pay-as-you-go basis."
 }

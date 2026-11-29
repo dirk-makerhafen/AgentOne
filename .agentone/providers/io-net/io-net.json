@@ -5,13 +5,13 @@
     "io-net"
   ],
   "api_base": "https://api.intelligence.io.solutions/api/v1",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "description": "io.net is an open-source AI infrastructure platform offering a decentralized GPU cloud and an AI model marketplace. IO Intelligence provides OpenAI-compatible API access to open-source LLMs (e.g. Llama, Mistral) deployed on community-provided GPU hardware. The platform supports chat completions, reasoning, responses API, embeddings, image uploads, AI agents, agentic workflows, and training-as-a-service. Pricing uses a credit-based system with a free Standard tier (pay-as-you-go beyond daily limits), a Professional plan at $13.99/mo ($15 credits/day), and a Developer plan at $135/mo ($150 credits every 8 hours).",
   "doc": "https://io.net/docs/guides/intelligence/io-intelligence",
   "env": [
     "IOINTELLIGENCE_API_KEY"
   ],
-  "model_count": 7,
+  "model_count": 2,
   "name": "IO.NET",
   "npm": "@ai-sdk/openai-compatible",
   "setup_instructions": "1. Sign up for an account at https://ai.io.net.\n2. Navigate to the API Keys section at https://ai.io.net/ai/api-keys and click 'Create New Secret Key'.\n3. Provide a name, select the 'IO Intelligence' project, choose permissions (All/Read/Write), and set an expiration date (30, 60, 90, or 180 days).\n4. Copy and securely store the generated secret key — it is shown only once.\n5. Set the environment variable: export IOINTELLIGENCE_API_KEY=<your-key>.\n6. Use the API with any OpenAI-compatible client. Example base URL: https://api.intelligence.io.solutions/api/v1/.\n   curl -X POST https://api.intelligence.io.solutions/api/v1/chat/completions \\\n     -H 'Content-Type: application/json' \\\n     -H 'Authorization: Bearer $IOINTELLIGENCE_API_KEY' \\\n     -d '{\"model\": \"meta-llama/Llama-3.3-70B-Instruct\", \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}], \"temperature\": 0.7}'\n7. Free Standard tier includes daily credit limits; upgrade to Professional ($13.99/mo) or Developer ($135/mo) for higher quotas.",

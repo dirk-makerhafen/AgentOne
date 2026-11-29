@@ -40,7 +40,7 @@
       "title": "Evaluation-only free access"
     }
   ],
-  "catalog_updated_at": "2026-11-29T06:23:31Z",
+  "catalog_updated_at": "2026-11-29T15:56:34Z",
   "catalog_version": "2026.11.29",
   "category": "inference_provider",
   "country": "US",
@@ -52,7 +52,7 @@
   "flag": "🇺🇸",
   "footnote_ref": 15,
   "litellm_prefix": "nvidia_nim",
-  "model_count": 56,
+  "model_count": 35,
   "name": "Nvidia",
   "npm": "@ai-sdk/openai-compatible",
   "research_sources": [
