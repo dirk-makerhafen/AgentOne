@@ -14,6 +14,9 @@
   "name": "Inception",
   "npm": "@ai-sdk/openai-compatible",
   "slug": "inception",
+  "description": "Inception builds next-generation diffusion large language models (dLLMs) called Mercury, offering sub-300ms time-to-first-token, 5-7x higher throughput, and up to 70% lower cost per task. Their API is OpenAI-compatible and supports models including Mercury 3, Mercury Coder, Mercury Voice, and Mercury Decide.",
+  "setup_instructions": "1. Create an account at https://platform.inceptionlabs.ai/auth/login (new accounts receive 100 million free tokens, no payment required). 2. Generate an API key at https://platform.inceptionlabs.ai/dashboard/api-keys. 3. Export your key: export INCEPTION_API_KEY='your_api_key_here'. 4. Use the API with any OpenAI-compatible client — set base_url to https://api.inceptionlabs.ai/v1 and pass the key in the Authorization: Bearer header. Official SDKs are available via pip install inceptionai and npm install inceptionai.",
+  "url": "https://www.inceptionlabs.ai/",
   "sources": [
     {
       "provider": "inception",

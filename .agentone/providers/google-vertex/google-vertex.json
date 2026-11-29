@@ -8,6 +8,7 @@
   "api_base_source": "offering-endpoint",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
   "developer": "Google",
+  "description": "Google Vertex AI is Google Cloud's enterprise AI platform for building, deploying, and scaling machine learning models and AI applications. It provides access to Google's Gemini family of large language models (Gemini 4, Gemini 3.x, Flash, Pro), partner models via Model Garden, and full MLOps capabilities including training, deployment, and monitoring. Vertex AI offers enterprise-grade security, compliance, and multi-region support for production AI workloads.",
   "doc": "https://cloud.google.com/vertex-ai/generative-ai/docs/models",
   "env": [
     "GOOGLE_VERTEX_PROJECT",
@@ -17,7 +18,9 @@
   "model_count": 18,
   "name": "Vertex",
   "npm": "@ai-sdk/google-vertex",
+  "setup_instructions": "1. Create a Google Cloud account at https://console.cloud.google.com and set up billing. 2. Create a new Google Cloud project or select an existing one, then set the GOOGLE_VERTEX_PROJECT environment variable to your project ID. 3. Enable the Vertex AI API for your project at https://console.cloud.google.com/apis/library/aiplatform.googleapis.com. 4. Create a service account with the 'Vertex AI User' role (roles/aiplatform.user) and 'Service Account User' role. 5. Generate and download a JSON key file for the service account. 6. Set the GOOGLE_APPLICATION_CREDENTIALS environment variable to the path of the downloaded key file. 7. Set the GOOGLE_VERTEX_LOCATION environment variable to your preferred region (e.g., 'us-central1', 'europe-west4'). 8. Use the @ai-sdk/google-vertex SDK or any OpenAI-compatible client with the Vertex AI endpoint template configured in api_base.",
   "slug": "google-vertex",
+  "url": "https://cloud.google.com/vertex-ai",
   "sources": [
     {
       "provider": "google-vertex",

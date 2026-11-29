@@ -13,7 +13,9 @@
   "model_count": 52,
   "name": "Helicone",
   "npm": "@ai-sdk/openai-compatible",
-  "slug": "helicone",
+  "description": "Open-source AI gateway and LLM observability platform. Helicone acts as a proxy in front of 100+ LLM providers (OpenAI, Anthropic, Google, Groq, etc.), providing automatic request logging, cost tracking, caching, rate limiting, fallback routing, and a full analytics dashboard. It offers an OpenAI-compatible API so existing code works with zero changes.",
+  "setup_instructions": "1. Sign up at https://helicone.ai/signup (free Hobby plan includes 10,000 requests/month, 1 GB storage).\n2. After onboarding, generate an API key at https://us.helicone.ai/settings/api-keys.\n3. Set the HELICONE_API_KEY environment variable with your key.\n4. Point your OpenAI SDK (or any OpenAI-compatible client) to the Helicone AI Gateway:\n   base_url = https://ai-gateway.helicone.ai\n   api_key = your HELICONE_API_KEY\n5. Send your first request — all calls are automatically logged to the Requests dashboard at https://us.helicone.ai/requests.\n\nCredits are managed by Helicone (0% markup on provider costs). Alternatively, bring your own provider keys for full control.",
+  "url": "https://www.helicone.ai",
   "sources": [
     {
       "provider": "helicone",
