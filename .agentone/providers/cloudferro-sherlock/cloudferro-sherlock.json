@@ -11,6 +11,7 @@
   "env": [
     "CLOUDFERRO_SHERLOCK_API_KEY"
   ],
+  "api_key_url": "https://portal.cloudferro.com/",
   "model_count": 2,
   "name": "CloudFerro Sherlock",
   "npm": "@ai-sdk/openai-compatible",
