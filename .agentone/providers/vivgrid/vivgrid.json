@@ -13,7 +13,6 @@
   "env": [
     "VIVGRID_API_KEY"
   ],
-  "litellm_prefix": "vivgrid",
   "model_count": 5,
   "name": "Vivgrid",
   "npm": "@ai-sdk/openai",

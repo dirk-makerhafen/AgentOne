@@ -8,7 +8,6 @@
   "description": "KiosAPI is an Indonesian AI API gateway offering OpenAI-compatible access to GPT, Claude, Gemini and other models. Free models available with Telegram verification.",
   "doc": "https://docs.kiosapi.com",
   "generated_from": "free-candidates",
-  "litellm_prefix": "kiosapi",
   "model_count": 3,
   "name": "kiosapi",
   "research_sources": "https://docs.kiosapi.com/getting-started/free-models",

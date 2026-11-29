@@ -8,7 +8,6 @@
   "description": "UnoRouter is a unified OpenAI-compatible API gateway providing access to 285+ models from 47+ upstream providers through a single endpoint. Free models are available at no cost with a rate limit of approximately one request per minute per model, and paid models use a pay-as-you-go credit system.",
   "doc": "https://unorouter.com/en/docs/platform",
   "generated_from": "free-candidates",
-  "litellm_prefix": "unorouter",
   "model_count": 2,
   "name": "unorouter",
   "research_sources": [

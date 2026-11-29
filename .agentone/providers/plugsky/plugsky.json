@@ -8,7 +8,6 @@
   "description": "Plugsky is a flat-rate AI API provider offering an OpenAI-compatible endpoint for 30+ models including frontier, open-weight, and specialist engines. It provides a free tier with two models (plugsky-micro and plugsky-lite) at no cost, no credit card required. Paid plans start at $8/month with flat-rate billing and no per-token overage.",
   "doc": "https://plugsky.com/docs",
   "generated_from": "free-candidates",
-  "litellm_prefix": "plugsky",
   "model_count": 2,
   "name": "plugsky",
   "research_sources": [

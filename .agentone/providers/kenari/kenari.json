@@ -8,7 +8,6 @@
   "description": "Kenari is an Indonesian AI API gateway offering 78+ models with a free tier of 50 requests/day and 5 RPM across 16 free models.",
   "doc": "https://kenari.id/en/docs",
   "generated_from": "free-candidates",
-  "litellm_prefix": "kenari",
   "model_count": 7,
   "name": "kenari",
   "research_sources": "https://kenari.id/en/docs/models, https://kenari.id/api/public/pricing",

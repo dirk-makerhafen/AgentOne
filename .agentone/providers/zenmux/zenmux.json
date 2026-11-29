@@ -12,7 +12,6 @@
   "env": [
     "ZENMUX_API_KEY"
   ],
-  "litellm_prefix": "zenmux",
   "model_count": 69,
   "name": "ZenMux",
   "npm": "@ai-sdk/openai-compatible",

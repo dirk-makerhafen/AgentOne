@@ -12,7 +12,6 @@
   "doc": "https://dev.axforge.ai/docs/",
   "flag": "🇮🇪",
   "footnote_ref": 16,
-  "litellm_prefix": "openai/",
   "model_count": 4,
   "name": "AxForge",
   "research_sources": [

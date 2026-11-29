@@ -12,7 +12,6 @@
   "env": [
     "ZHIPU_API_KEY"
   ],
-  "litellm_prefix": "zai/",
   "model_count": 11,
   "name": "Z.AI Coding Plan",
   "npm": "@ai-sdk/openai-compatible",

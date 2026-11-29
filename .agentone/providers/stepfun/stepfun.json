@@ -13,7 +13,6 @@
   "env": [
     "STEPFUN_API_KEY"
   ],
-  "litellm_prefix": "stepfun",
   "model_count": 1,
   "name": "StepFun",
   "npm": "@ai-sdk/openai-compatible",

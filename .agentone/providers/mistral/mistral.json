@@ -42,7 +42,7 @@
   "env": [
     "MISTRAL_API_KEY"
   ],
-  "litellm_prefix": "mistral/",
+  "litellm_prefix": "mistral",
   "model_count": 10,
   "name": "Mistral",
   "npm": "@ai-sdk/mistral",

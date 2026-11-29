@@ -13,7 +13,6 @@
   "env": [
     "QIHANG_API_KEY"
   ],
-  "litellm_prefix": "qihang-ai",
   "model_count": 8,
   "name": "QiHang",
   "npm": "@ai-sdk/openai-compatible",

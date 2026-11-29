@@ -13,7 +13,6 @@
   "env": [
     "STACKIT_API_KEY"
   ],
-  "litellm_prefix": "stackit",
   "model_count": 2,
   "name": "STACKIT",
   "npm": "@ai-sdk/openai-compatible",

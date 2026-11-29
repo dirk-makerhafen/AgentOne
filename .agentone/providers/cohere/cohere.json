@@ -5,6 +5,7 @@
     "cohere"
   ],
   "api_base": "https://api.cohere.com/v2",
+  "api_key_url": "https://dashboard.cohere.com/api-keys",
   "catalog_name": "Cohere",
   "catalog_quirks": [
     {
@@ -36,8 +37,7 @@
     "COHERE_API_KEY"
   ],
   "flag": "🇨🇦",
-  "litellm_prefix": "cohere_chat/",
-  "api_key_url": "https://dashboard.cohere.com/api-keys",
+  "litellm_prefix": "cohere_chat",
   "model_count": 7,
   "name": "Cohere",
   "npm": "@ai-sdk/cohere",

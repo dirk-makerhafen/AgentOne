@@ -8,7 +8,6 @@
   "description": "BlockRun is a hosted LLM gateway offering an OpenAI-compatible API for 120+ models across chat, image, video, speech, and live-data tools. It uses a pay-per-call pricing model settled in USDC over the x402 protocol, and also supports API-key accounts funded by card or wire. Several models are free to call with no account required.",
   "doc": "https://blockrun.ai/docs/api-reference/chat-completions",
   "generated_from": "free-candidates",
-  "litellm_prefix": "blockrun",
   "model_count": 4,
   "name": "blockrun",
   "research_sources": [

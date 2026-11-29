@@ -8,7 +8,6 @@
   "description": "Routeway is a unified, OpenAI-compatible API gateway providing access to 200+ LLMs including DeepSeek, Claude, Gemini, and GPT models. It offers a free starter tier with 200 requests per day and shared low-priority queue access to experimental models.",
   "doc": "https://docs.routeway.ai/api-reference/overview",
   "generated_from": "free-candidates",
-  "litellm_prefix": "routeway/",
   "model_count": 6,
   "name": "routeway",
   "research_sources": [

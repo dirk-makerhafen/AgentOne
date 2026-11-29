@@ -14,7 +14,6 @@
   "env": [
     "VENICE_API_KEY"
   ],
-  "litellm_prefix": "venice",
   "model_count": 38,
   "name": "Venice AI",
   "npm": "venice-ai-sdk-provider",

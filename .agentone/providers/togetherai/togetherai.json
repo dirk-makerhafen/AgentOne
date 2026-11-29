@@ -14,7 +14,7 @@
   "env": [
     "TOGETHER_API_KEY"
   ],
-  "litellm_prefix": "togetherai",
+  "litellm_prefix": "together_ai",
   "model_count": 12,
   "name": "Together AI",
   "npm": "@ai-sdk/togetherai",

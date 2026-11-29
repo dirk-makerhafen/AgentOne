@@ -12,7 +12,6 @@
   "env": [
     "QINIU_API_KEY"
   ],
-  "litellm_prefix": "openai-compatible",
   "model_count": 72,
   "name": "Qiniu",
   "npm": "@ai-sdk/openai-compatible",
