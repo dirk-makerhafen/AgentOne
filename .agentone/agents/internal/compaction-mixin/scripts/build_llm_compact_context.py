@@ -209,7 +209,11 @@ def build_llm_compact_context(
             {
                 "role": MessageRole.USER,
                 "message_type": MessageType.SYSTEM_NOTICE,
-                "content": "<SYSTEM NOTICE> IMPORTANT: Context window is running low, the conversation or actions above have been STOPPED and switched to a session compaction agent.  </SYSTEM NOTICE>",
+                "content": "<SYSTEM NOTICE> You are in a forked copy of this session created for context compaction.\n"
+                " - DO NOT continue the original task.\n"
+                " - DO NOT modify any files or call any tools except final_result.\n"
+                " - Your only job is to create a compacted summary of the session, so another agent can continue without seeing the full conversation.\n"
+                "</SYSTEM NOTICE>",
             },
             {
                 "role": MessageRole.ASSISTANT,
