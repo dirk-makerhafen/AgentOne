@@ -6,6 +6,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 
 WIKILINK_RE = re.compile(r'\[\[([^\[\]]+?)(?:\|([^\[\]]*?))?\]\]')
 FRONTMATTER_RE = re.compile(r'^---\s*\n(.*?)\n---', re.DOTALL)
@@ -152,18 +154,28 @@ def _resolve_wikilink_target(link: str, source_dir: Path, root: Path) -> Path | 
 
 
 def _parse_frontmatter(content: str) -> dict | None:
+    fm, _err = _parse_frontmatter_strict(content)
+    return fm
+
+
+def _parse_frontmatter_strict(content: str) -> tuple[dict | None, str | None]:
+    """Parse leading YAML frontmatter. Returns (fm, error)."""
     m = FRONTMATTER_RE.match(content)
     if not m and content != content.lstrip():
         # Tolerate blank lines/spaces inserted before the opening ``---``.
         m = FRONTMATTER_RE.match(content.lstrip())
     if not m:
-        return None
-    fm: dict = {}
-    for line in m.group(1).strip().split("\n"):
-        if ":" in line:
-            key, _, val = line.partition(":")
-            fm[key.strip()] = val.strip()
-    return fm
+        return None, "missing frontmatter"
+    try:
+        fm = yaml.safe_load(m.group(1))
+    except Exception as e:
+        err = str(e).splitlines()[0] if str(e) else e.__class__.__name__
+        return None, f"invalid YAML frontmatter: {err}"
+    if fm is None:
+        return {}, None
+    if not isinstance(fm, dict):
+        return None, "frontmatter must be a YAML mapping"
+    return fm, None
 
 
 def _fix_source_to_sources(text: str) -> str:
@@ -1025,41 +1037,74 @@ def wiki_check(
                 # Generated working files carry no frontmatter by design.
                 if fp.name.endswith(".log.md") or ".merge-pending." in fp.name:
                     continue
-                fm = _parse_frontmatter(text)
+                fm, fm_error = _parse_frontmatter_strict(text)
                 if text != text.lstrip() and text.lstrip().startswith("---"):
                     fm_issues.append({
                         "file": rel,
                         "issue": "frontmatter must start at the first line (leading blank lines/spaces)",
                         "can_autofix": True,
                     })
-                if fm is None:
+                if fm_error:
                     fm_issues.append({
                         "file": rel,
-                        "issue": "missing frontmatter",
+                        "issue": fm_error,
                     })
+                    continue
+                is_index = fp.name.lower() == "index.md"
+                if is_index:
+                    required = ("type", "updated")
+                elif fm.get("type") == "entity":
+                    # Entity pages keep provenance in the .log.md, so the
+                    # code-built frontmatter has no tags/sources by design.
+                    required = ("type", "date", "updated")
                 else:
-                    is_index = fp.name.lower() == "index.md"
-                    if is_index:
-                        required = ("type", "updated")
-                    elif fm.get("type") == "entity":
-                        # Entity pages keep provenance in the .log.md, so the
-                        # code-built frontmatter has no tags/sources by design.
-                        required = ("type", "date", "updated")
-                    else:
-                        required = REQUIRED_FM_FIELDS
-                    if not is_index and "source" in fm and "sources" not in fm:
-                        fm_issues.append({
-                            "file": rel,
-                            "issue": "source should be sources (singular -> plural)",
-                            "can_autofix": True,
-                        })
-                        fm["sources"] = fm["source"]
-                    missing = [f for f in required if f not in fm]
-                    if missing:
-                        fm_issues.append({
-                            "file": rel,
-                            "issue": f"missing fields: {', '.join(missing)}",
-                        })
+                    required = REQUIRED_FM_FIELDS
+                if not is_index and "source" in fm and "sources" not in fm:
+                    fm_issues.append({
+                        "file": rel,
+                        "issue": "source should be sources (singular -> plural)",
+                        "can_autofix": True,
+                    })
+                    fm["sources"] = fm["source"]
+                missing = [f for f in required if f not in fm]
+                if missing:
+                    fm_issues.append({
+                        "file": rel,
+                        "issue": f"missing fields: {', '.join(missing)}",
+                    })
+                summary_type = fm.get("type")
+                if summary_type in ("daily_summary", "monthly_summary"):
+                    summary_required = ("tags", "persons", "companies", "groups", "products")
+                    if summary_type == "monthly_summary":
+                        summary_required += ("month",)
+                    for field in summary_required:
+                        if field not in fm:
+                            fm_issues.append({
+                                "file": rel,
+                                "issue": f"missing field: {field}",
+                            })
+                            continue
+                        if field == "month":
+                            if not isinstance(fm.get(field), str) or not str(fm.get(field)).strip():
+                                fm_issues.append({
+                                    "file": rel,
+                                    "issue": "field `month` must be a non-empty string",
+                                })
+                            continue
+                        value = fm.get(field)
+                        if not isinstance(value, list):
+                            fm_issues.append({
+                                "file": rel,
+                                "issue": f"field `{field}` must be a YAML list",
+                            })
+                            continue
+                        for item in value:
+                            if not isinstance(item, str) or not item.strip():
+                                fm_issues.append({
+                                    "file": rel,
+                                    "issue": f"field `{field}` must contain only non-empty strings",
+                                })
+                                break
             if autofix:
                 for item in fm_issues:
                     if not item.get("can_autofix"):

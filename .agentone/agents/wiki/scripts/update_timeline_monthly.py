@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import datetime
+import secrets
+import string
 import sys
 from pathlib import Path
 
@@ -123,7 +125,8 @@ The heading MUST be exactly `# Summary for {month_str}`.
 def _build_month_check_brief(month_rel: str, month_str: str, day_files: list[str], lint_hints: list[str]) -> str:
     """Assemble the work order for a month-index double-check session."""
     listing = "\n".join(f"- {name}" for name in day_files) if day_files else "- (no day indices)"
-    hints_block = "\n".join(f"- {hint}" for hint in lint_hints) if lint_hints else "- (no code hints — still verify facts, numbers, and cross-references)"
+    safe_hints = [h for h in lint_hints if not (h.startswith("dedup `") and "no usable" in h)]
+    hints_block = "\n".join(f"- {hint}" for hint in safe_hints) if safe_hints else "- (no code hints — still verify facts, numbers, and cross-references)"
     return f"""Double-check the monthly index file `{month_rel}/index.md` for {month_str}.
 
 Your working dir is the vault root; all paths below are vault-relative.
@@ -175,6 +178,12 @@ and tags/persons/companies/groups/products covering the month's days. Fix the
 index file in place wherever a hint (or anything else you spot) is valid.
 Never modify anything under `raw/`, the day folders, or per-mail
 summaries — only `index.md` is yours to fix.
+
+Frontmatter `tags/persons/companies/groups/products` are code-owned canonical
+lists. Hints are advisory; never empty, delete, or invent these list fields
+because of a dedup/LLM diagnostic. If a list looks suspicious, verify against
+the day indices and keep the existing canonical values unless you have clear
+evidence from the day indices. If you edit `index.md`, keep YAML valid.
 """
 
 
@@ -518,9 +527,10 @@ def _spawn_month_session(_session, month_rel: str, month_str: str, brief: str):
     """Spawn the prose session for one month; returns (ok, session_pk_or_None, body_ref_or_error)."""
 
     stamp = month_str.replace("-", "")
+    rnd = ''.join(secrets.choice(string.ascii_letters + string.digits) for _ in range(4))
     ok, _, session_pk, ref = _spawn_baseagent(
         _session,
-        name=f"p{_session.model.pk}:monthly:{stamp}:{datetime.datetime.now().strftime('%Y.%m.%d-%H:%M:%S')}",
+        name=f"p{_session.model.pk}:monthly:{stamp}:{datetime.datetime.now().strftime('%Y.%m.%d-%H:%M:%S.%f')[:-3]}-{rnd}",
         description=f"Monthly summary {month_rel}",
         brief=brief,
         group_key="wiki:timeline-monthly",
@@ -534,9 +544,10 @@ def _spawn_month_check(_session, month_rel: str, month_str: str, brief: str):
     """Spawn the fire-and-forget double-check session for a written index.md."""
 
     stamp = month_str.replace("-", "")
+    rnd = ''.join(secrets.choice(string.ascii_letters + string.digits) for _ in range(4))
     ok, _, session_pk, ref = _spawn_baseagent(
         _session,
-        name=f"p{_session.model.pk}:monthlycheck:{stamp}:{datetime.datetime.now().strftime('%Y.%m.%d-%H:%M:%S')}",
+        name=f"p{_session.model.pk}:monthlycheck:{stamp}:{datetime.datetime.now().strftime('%Y.%m.%d-%H:%M:%S.%f')[:-3]}-{rnd}",
         description=f"Double-check {month_rel}/index.md",
         brief=brief,
         group_key="wiki:timeline-monthly-check",
@@ -730,7 +741,7 @@ def update_timeline_monthly(_session: Session, limit: int = 2, month: str | None
     if not items:
         return True, {"status": "success", "results": []}
 
-    results = map_task.delay(target="update_timeline_month_item", list_of_kwargs=items, concurrency=1)
+    results = map_task.delay(target="update_timeline_month_item", list_of_kwargs=items, concurrency=4)
     return True, {"status": "success", "results": results}
 
 
@@ -810,7 +821,6 @@ def write_month_index(_session, month_path, month_str=None, body_result=None, se
             continue
         text = _extract_result_text(result)
         if text is None:
-            lint_results.append(f"dedup `{field}`: LLM result contains no usable text — field skipped")
             continue
         if _is_explicit_none(text):
             continue
@@ -832,15 +842,40 @@ def write_month_index(_session, month_path, month_str=None, body_result=None, se
     fingerprint = _month_sources_fingerprint(days, strays)
     catalog, missing = _tage_entries(_session, month_dir, days, day_dirnames)
     indexed = {d["day_str"] for d in days}
+    index_text = _build_monthly_index(month_str, canonical, body, catalog, today_str, head_hash, fingerprint)
+    index_errors = _validate_index_text(index_text, kind="month", day_or_month=month_str)
+    if index_errors:
+        return False, {
+            "status": "error",
+            "month_path": month_path,
+            "lint_results": lint_results + index_errors,
+            "message": f"write_month_index: refusing to write invalid index.md: {'; '.join(index_errors)}",
+        }
     try:
-        (month_dir / "index.md").write_text(
-            _build_monthly_index(month_str, canonical, body, catalog, today_str, head_hash, fingerprint), encoding="utf-8")
+        (month_dir / "index.md").write_text(index_text, encoding="utf-8")
     except Exception as e:
         return False, {
             "status": "error",
             "month_path": month_path,
             "lint_results": lint_results,
             "message": f"write_month_index: cannot write index.md: {e}",
+        }
+    try:
+        written = (month_dir / "index.md").read_text(encoding="utf-8")
+    except Exception as e:
+        return False, {
+            "status": "error",
+            "month_path": month_path,
+            "lint_results": lint_results,
+            "message": f"write_month_index: cannot read back index.md: {e}",
+        }
+    post_errors = _validate_index_text(written, kind="month", day_or_month=month_str)
+    if post_errors:
+        return False, {
+            "status": "error",
+            "month_path": month_path,
+            "lint_results": lint_results + post_errors,
+            "message": f"write_month_index: wrote invalid index.md: {'; '.join(post_errors)}",
         }
 
     check_ok, check_info = _spawn_month_check(

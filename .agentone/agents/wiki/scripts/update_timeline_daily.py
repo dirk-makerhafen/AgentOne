@@ -5,6 +5,8 @@ from __future__ import annotations
 import datetime
 import hashlib
 import re
+import secrets
+import string
 import subprocess
 from pathlib import Path
 
@@ -185,7 +187,8 @@ The lists cover the day's files; the body distills them with bullets."""
 
 def _build_day_check_parts(day_rel: str, day_str: str, summary_files: list[str], lint_hints: list[str]) -> list[str]:
     """Prompt parts for the double-check session."""
-    hints_block = _render_file_listing(lint_hints) if lint_hints else "- (no code hints — still verify facts, numbers, and cross-references)"
+    safe_hints = [h for h in lint_hints if not (h.startswith("dedup `") and "no usable" in h)]
+    hints_block = _render_file_listing(safe_hints) if safe_hints else "- (no code hints — still verify facts, numbers, and cross-references)"
     return [
         f"Double-check the daily index file `{day_rel}/index.md` for {day_str}.",
         "Your working dir is the vault root; all paths below are vault-relative.",
@@ -202,7 +205,11 @@ def _build_day_check_parts(day_rel: str, day_str: str, summary_files: list[str],
             "`type: daily_summary`, today's `updated`, a `last_checked_at` hash, and "
             "tags/persons/companies/groups/products covering the day's files. "
             "Fix the index file in place wherever a hint (or anything else you spot) is valid. "
-            "Never modify anything under `raw/` or the day's summary files — only `index.md` is yours to fix."
+            "Never modify anything under `raw/` or the day's summary files — only `index.md` is yours to fix.\n\n"
+            "Frontmatter `tags/persons/companies/groups/products` are code-owned canonical lists. "
+            "Hints are advisory; never empty, delete, or invent these list fields because of a dedup/LLM diagnostic. "
+            "If a list looks suspicious, verify against the day's summaries and keep the existing canonical values unless you have clear evidence from the summaries. "
+            "If you edit `index.md`, keep YAML valid."
         ),
     ]
 
@@ -504,6 +511,34 @@ def _validate_body(day_str: str, body: str) -> list[str]:
     return hints
 
 
+def _validate_index_text(text: str, *, kind: str, day_or_month: str) -> list[str]:
+    """Validate a code-built index.md before/after write. Returns error strings."""
+    errors: list[str] = []
+    fm, body, error = _parse_frontmatter(text or "")
+    if error:
+        return [f"{kind} index frontmatter invalid: {error}"]
+    if not isinstance(fm, dict):
+        return [f"{kind} index frontmatter is not a YAML mapping"]
+    expected_type = "daily_summary" if kind == "day" else "monthly_summary"
+    if fm.get("type") != expected_type:
+        errors.append(f"frontmatter type must be {expected_type!r}, got {fm.get('type')!r}")
+    if kind == "month" and fm.get("month") != day_or_month:
+        errors.append(f"frontmatter month must be {day_or_month!r}, got {fm.get('month')!r}")
+    for field in DAY_FIELDS:
+        value = fm.get(field)
+        if not isinstance(value, list):
+            errors.append(f"frontmatter `{field}` must be a YAML list")
+            continue
+        for item in value:
+            if not isinstance(item, str) or not item.strip():
+                errors.append(f"frontmatter `{field}` contains an invalid item: {item!r}")
+                break
+    heading = f"# Summary for {day_or_month}"
+    if not (body or "").lstrip().startswith(heading):
+        errors.append(f"body must start with {heading!r}")
+    return errors
+
+
 def _git_names(args: list[str], root: Path) -> list[str] | None:
     """Run a git name-listing command (NUL-separated output); None on any failure."""
     try:
@@ -744,9 +779,10 @@ def _spawn_baseagent(_session, name: str, description: str, brief: str | list[st
 def _spawn_day_session(_session, day_rel: str, day_str: str, brief: str | list[str]):
     """Spawn the prose session for one day; returns (ok, session_pk_or_None, body_ref_or_error)."""
     stamp = day_str.replace("-", "")
+    rnd = ''.join(secrets.choice(string.ascii_letters + string.digits) for _ in range(4))
     ok, _, session_pk, ref = _spawn_baseagent(
         _session,
-        name=f"p{_session.model.pk}:daily:{stamp}:{datetime.datetime.now().strftime('%Y.%m.%d-%H:%M:%S')}",
+        name=f"p{_session.model.pk}:daily:{stamp}:{datetime.datetime.now().strftime('%Y.%m.%d-%H:%M:%S.%f')[:-3]}-{rnd}",
         description=f"Daily summary {day_rel}",
         brief=brief,
         group_key="wiki:timeline-daily",
@@ -759,9 +795,10 @@ def _spawn_day_session(_session, day_rel: str, day_str: str, brief: str | list[s
 def _spawn_day_check(_session, day_rel: str, day_str: str, brief: str | list[str]):
     """Spawn the fire-and-forget double-check session for a written index.md."""
     stamp = day_str.replace("-", "")
+    rnd = ''.join(secrets.choice(string.ascii_letters + string.digits) for _ in range(4))
     ok, _, session_pk, ref = _spawn_baseagent(
         _session,
-        name=f"p{_session.model.pk}:dailycheck:{stamp}:{datetime.datetime.now().strftime('%Y.%m.%d-%H:%M:%S')}",
+        name=f"p{_session.model.pk}:dailycheck:{stamp}:{datetime.datetime.now().strftime('%Y.%m.%d-%H:%M:%S.%f')[:-3]}-{rnd}",
         description=f"Double-check {day_rel}/index.md",
         brief=brief,
         group_key="wiki:timeline-daily-check",
@@ -1136,7 +1173,6 @@ def write_day_index(_session, day_path, day_str=None, body_result=None, session_
             continue
         text = _extract_result_text(result)
         if text is None:
-            lint_results.append(f"dedup `{field}`: LLM result contains no usable text — field skipped")
             continue
         if _is_explicit_none(text):
             #lint_results.append(f"dedup `{field}`: explicitly no duplicates")
@@ -1157,15 +1193,40 @@ def write_day_index(_session, day_path, day_str=None, body_result=None, session_
     summaries = sorted(_collect_day_summaries(day_dir)[0], key=lambda s: s["path"].name)
     fingerprint = _sources_fingerprint(summaries)
     catalog = [f"[[{_vault_rel(_session, s['path'])}|{s['path'].name}]]" for s in summaries]
+    index_text = _build_daily_index(day_str, canonical, body, catalog, today_str, head_hash, fingerprint)
+    index_errors = _validate_index_text(index_text, kind="day", day_or_month=day_str)
+    if index_errors:
+        return False, {
+            "status": "error",
+            "day_path": day_path,
+            "lint_results": lint_results + index_errors,
+            "message": f"write_day_index: refusing to write invalid index.md: {'; '.join(index_errors)}",
+        }
     try:
-        (day_dir / "index.md").write_text(
-            _build_daily_index(day_str, canonical, body, catalog, today_str, head_hash, fingerprint), encoding="utf-8")
+        (day_dir / "index.md").write_text(index_text, encoding="utf-8")
     except Exception as e:
         return False, {
             "status": "error",
             "day_path": day_path,
             "lint_results": lint_results,
             "message": f"write_day_index: cannot write index.md: {e}",
+        }
+    try:
+        written = (day_dir / "index.md").read_text(encoding="utf-8")
+    except Exception as e:
+        return False, {
+            "status": "error",
+            "day_path": day_path,
+            "lint_results": lint_results,
+            "message": f"write_day_index: cannot read back index.md: {e}",
+        }
+    post_errors = _validate_index_text(written, kind="day", day_or_month=day_str)
+    if post_errors:
+        return False, {
+            "status": "error",
+            "day_path": day_path,
+            "lint_results": lint_results + post_errors,
+            "message": f"write_day_index: wrote invalid index.md: {'; '.join(post_errors)}",
         }
 
     day_rel = _vault_rel(_session, day_dir)

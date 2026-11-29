@@ -20,6 +20,7 @@
     "https://aclide.com/en/security"
   ],
   "setup_instructions": "1. Create an account at https://aclide.com/en/sign-up (no card required; as of 2026-11-24 the site states sign-ups are closed).\n2. Create an `aclide_sk_...` API key under Dashboard -> API Keys (https://aclide.com/en/dashboard/api-keys).\n3. Point an OpenAI Responses-compatible client at https://aclide.com/v1 using the ACLIDE_API_KEY env var; Anthropic Messages clients can use https://aclide.com as the base URL. ACLIDE does not expose Chat Completions.",
+  "litellm_prefix": "aclide/",
   "slug": "aclide",
   "sources": [
     {
