@@ -11,6 +11,7 @@
   "env": [
     "FRIENDLI_TOKEN"
   ],
+  "api_key_url": "https://auth.friendli.ai",
   "model_count": 7,
   "name": "Friendli",
   "npm": "@ai-sdk/openai-compatible",

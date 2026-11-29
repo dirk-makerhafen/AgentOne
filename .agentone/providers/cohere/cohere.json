@@ -37,6 +37,7 @@
   ],
   "flag": "🇨🇦",
   "litellm_prefix": "cohere_chat/",
+  "api_key_url": "https://dashboard.cohere.com/api-keys",
   "model_count": 7,
   "name": "Cohere",
   "npm": "@ai-sdk/cohere",

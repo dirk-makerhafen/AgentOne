@@ -11,6 +11,7 @@
   "env": [
     "DINFERENCE_API_KEY"
   ],
+  "api_key_url": "https://panel.dinference.com",
   "model_count": 3,
   "name": "DInference",
   "npm": "@ai-sdk/openai-compatible",

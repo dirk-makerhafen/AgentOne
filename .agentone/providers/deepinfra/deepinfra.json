@@ -12,6 +12,7 @@
   "env": [
     "DEEPINFRA_API_KEY"
   ],
+  "api_key_url": "https://deepinfra.com/dash/keys",
   "model_count": 14,
   "name": "Deep Infra",
   "npm": "@ai-sdk/deepinfra",

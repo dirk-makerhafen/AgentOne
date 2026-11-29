@@ -12,6 +12,7 @@
     "GITHUB_TOKEN"
   ],
   "litellm_prefix": "github_copilot",
+  "api_key_url": "https://github.com/settings/tokens",
   "model_count": 16,
   "name": "GitHub Copilot",
   "npm": "@ai-sdk/openai-compatible",

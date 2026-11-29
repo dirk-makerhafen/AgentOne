@@ -12,6 +12,7 @@
   "env": [
     "DEEPSEEK_API_KEY"
   ],
+  "api_key_url": "https://platform.deepseek.com/console/api-keys",
   "model_count": 2,
   "name": "DeepSeek",
   "npm": "@ai-sdk/openai-compatible",

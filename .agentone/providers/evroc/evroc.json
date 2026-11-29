@@ -10,6 +10,7 @@
   "env": [
     "EVROC_API_KEY"
   ],
+  "api_key_url": "https://cloud.evroc.com",
   "model_count": 7,
   "name": "evroc",
   "npm": "@ai-sdk/openai-compatible",

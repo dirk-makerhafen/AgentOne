@@ -11,6 +11,7 @@
   "env": [
     "FIRMWARE_API_KEY"
   ],
+  "api_key_url": "https://app.frogbot.ai",
   "model_count": 14,
   "name": "Firmware",
   "npm": "@ai-sdk/openai-compatible",
