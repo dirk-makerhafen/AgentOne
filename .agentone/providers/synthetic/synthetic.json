@@ -5,14 +5,49 @@
     "synthetic"
   ],
   "api_base": "https://api.synthetic.new/openai/v1",
+  "api_key_url": "https://synthetic.new/usage",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "doc": "https://synthetic.new/pricing",
+  "default_api_key": "SYNTHETIC_API_KEY",
+  "description": "Synthetic runs open-source AI models in private, secure datacenters with a focus on privacy. They never train on user data and auto-delete API data within 14 days. They offer both subscription plans ($9–$300/month) and usage-based API pricing. Supports models including Kimi K3.1 Pro, DeepSeek V4.1 Flash 1017, GLM 5.3, and more via an OpenAI-compatible API.",
+  "doc": "https://dev.synthetic.new/docs/api/overview",
   "env": [
     "SYNTHETIC_API_KEY"
   ],
+  "litellm_prefix": "synthetic",
   "model_count": 17,
   "name": "Synthetic",
   "npm": "@ai-sdk/openai-compatible",
+  "research_sources": [
+    {
+      "title": "Synthetic Website",
+      "url": "https://synthetic.new"
+    },
+    {
+      "title": "Pricing",
+      "url": "https://synthetic.new/pricing"
+    },
+    {
+      "title": "API Overview",
+      "url": "https://dev.synthetic.new/docs/api/overview"
+    },
+    {
+      "title": "Getting Started",
+      "url": "https://dev.synthetic.new/docs/api/getting-started"
+    },
+    {
+      "title": "Available Models",
+      "url": "https://dev.synthetic.new/docs/api/models"
+    },
+    {
+      "title": "Chat Completions API",
+      "url": "https://dev.synthetic.new/docs/openai/chat-completions"
+    },
+    {
+      "title": "LiteLLM Synthetic Provider Docs",
+      "url": "https://docs.litellm.ai/docs/providers/synthetic"
+    }
+  ],
+  "setup_instructions": "1. Sign up at https://synthetic.new/users/create. 2. Log in and generate an API key at https://synthetic.new/usage. 3. Set the SYNTHETIC_API_KEY environment variable to your key. 4. Point an OpenAI-compatible client at https://api.synthetic.new/openai/v1.",
   "slug": "synthetic",
   "sources": [
     {
@@ -20,5 +55,6 @@
       "raw_id": "synthetic",
       "source": "opencode-models-api"
     }
-  ]
+  ],
+  "url": "https://synthetic.new"
 }
