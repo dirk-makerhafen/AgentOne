@@ -44,7 +44,7 @@
       "supported": true
     }
   },
-  "catalog_updated_at": "2026-11-29T06:50:32Z",
+  "catalog_updated_at": "2026-11-29T06:55:06Z",
   "context_window": 1048576,
   "cost": {
     "text": {
@@ -59,7 +59,7 @@
       }
     }
   },
-  "created": 1795935027,
+  "created": 1795935304,
   "description": "Stealth reasoning model, free for a limited time",
   "generated_from": "free-candidates",
   "last_updated": "2026-11-26",
@@ -137,7 +137,7 @@
             }
           }
         },
-        "created": 1795935021,
+        "created": 1795935300,
         "description": "Stealth reasoning model, free for a limited time",
         "id": "seaglass-alpha-free",
         "last_updated": "2026-11-26",
@@ -213,7 +213,7 @@
             }
           }
         },
-        "created": 1795935027,
+        "created": 1795935304,
         "description": "Stealth reasoning model, free for a limited time",
         "id": "seaglass-alpha-free",
         "last_updated": "2026-11-26",

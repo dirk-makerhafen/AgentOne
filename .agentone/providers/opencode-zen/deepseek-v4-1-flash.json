@@ -52,7 +52,7 @@
     "top_k": true,
     "top_p": true
   },
-  "catalog_updated_at": "2026-11-29T06:50:32Z",
+  "catalog_updated_at": "2026-11-29T06:55:06Z",
   "context_window": 200000,
   "cost": {
     "text": {
@@ -67,7 +67,7 @@
       }
     }
   },
-  "created": 1795935027,
+  "created": 1795935304,
   "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
   "family": "deepseek-flash-free",
   "generated_from": "free-candidates",
@@ -162,7 +162,7 @@
             }
           }
         },
-        "created": 1795935021,
+        "created": 1795935300,
         "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
         "family": "deepseek-flash-free",
         "id": "deepseek-v4.1-flash-free",
@@ -252,7 +252,7 @@
             }
           }
         },
-        "created": 1795935027,
+        "created": 1795935304,
         "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
         "family": "deepseek-flash-free",
         "id": "deepseek-v4.1-flash-free",
