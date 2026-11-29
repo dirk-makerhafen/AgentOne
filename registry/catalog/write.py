@@ -26,6 +26,19 @@ from registry.catalog.sources import read_json
 
 
 
+def _files_semantically_equal(path: Path, record: dict[str, Any]) -> bool:
+    """Compare existing file content with *record* by parsing both as JSON.
+
+    This avoids spurious diffs when the only difference is key order
+    (e.g. old files written without ``sort_keys=True``).
+    """
+    try:
+        current = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return current == record
+
+
 def write_json(path: Path, data: Any) -> None:
     """Write one canonical JSON file atomically."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -189,7 +202,7 @@ def sync_dataset(  # pylint: disable=too-many-arguments
         record = _with_update_timestamp(path, record, stamp)
         text = json.dumps(record, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
         if path.exists():
-            if path.read_text(encoding="utf-8") == text:
+            if _files_semantically_equal(path, record):
                 unchanged += 1
                 continue
             if not _is_generated(path):
@@ -248,7 +261,7 @@ def sync_free_models(
         record = _with_update_timestamp(path, record, stamp)
         text = json.dumps(record, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
         if path.exists():
-            if path.read_text(encoding="utf-8") == text:
+            if _files_semantically_equal(path, record):
                 unchanged += 1
                 continue
             if not _is_generated(path):
@@ -358,8 +371,7 @@ def sync_free_candidates(
     for path, record in sorted(expected.items(), key=lambda item: str(item[0])):
         text = json.dumps(record, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
         if path.exists():
-            current = path.read_text(encoding="utf-8")
-            if current == text:
+            if _files_semantically_equal(path, record):
                 unchanged += 1
                 continue
             if not _is_generated(path):
