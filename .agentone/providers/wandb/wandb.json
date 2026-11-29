@@ -5,7 +5,11 @@
     "wandb"
   ],
   "api_base": "https://api.inference.wandb.ai/v1",
+  "api_key_url": "https://wandb.ai/authorize",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "default_api_key": "WANDB_API_KEY",
+  "description": "Weights & Biases (now powered by CoreWeave) provides serverless inference for 16+ models including Qwen3 via an OpenAI-compatible API on a pay-as-you-go basis. No free tier; usage requires an API key and CoreWeave account.",
+  "litellm_prefix": "wandb",
   "doc": "https://docs.wandb.ai/guides/integrations/inference/",
   "env": [
     "WANDB_API_KEY"
@@ -13,6 +17,7 @@
   "model_count": 16,
   "name": "Weights & Biases",
   "npm": "@ai-sdk/openai-compatible",
+  "setup_instructions": "1. Sign in or create a non-personal account at https://wandb.ai/ (personal accounts are not supported for inference). 2. Create a Team if you don't have one. 3. Generate an API key at https://wandb.ai/authorize. 4. Set the WANDB_API_KEY environment variable. 5. Point an OpenAI-compatible client at https://api.inference.wandb.ai/v1. 6. Models use the LiteLLM prefix 'wandb/' (e.g., 'wandb/Qwen/Qwen3-235B-A22B-Instruct-2507').",
   "slug": "wandb",
   "sources": [
     {
@@ -20,5 +25,18 @@
       "raw_id": "wandb",
       "source": "opencode-models-api"
     }
+  ],
+  "url": "https://wandb.ai/",
+  "wire": "Weights & Biases (now powered by CoreWeave) provides serverless inference for 16+ models including Qwen3 via an OpenAI-compatible API on a pay-as-you-go basis.",
+  "research_sources": [
+    "https://wandb.ai/",
+    "https://docs.wandb.ai/guides/integrations/inference/",
+    "https://docs.wandb.ai/guides/inference/models/",
+    "https://weave-docs.wandb.ai/quickstart-inference",
+    "https://docs.coreweave.com/products/inference/serverless",
+    "https://docs.coreweave.com/products/inference/serverless/api-reference",
+    "https://console.coreweave.com/login",
+    "https://wandb.ai/authorize",
+    "https://docs.litellm.ai/docs/providers/wandb_inference"
   ]
 }

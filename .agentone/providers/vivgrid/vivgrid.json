@@ -5,7 +5,9 @@
     "vivgrid"
   ],
   "api_base": "https://api.vivgrid.com/v1",
+  "api_key_url": "https://console.vivgrid.com",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "default_api_key": "VIVGRID_API_KEY",
   "doc": "https://docs.vivgrid.com/models",
   "env": [
     "VIVGRID_API_KEY"
