@@ -9,7 +9,6 @@
   "catalog_updated_at": "2026-11-29T15:56:34Z",
   "description": "302.AI is a Chinese enterprise-grade AI resource platform offering pay-as-you-go API access to 2000+ models from major providers (OpenAI, Anthropic, Google, Meta, etc.). All models are priced per token with no free tier. The API is OpenAI-compatible and requires a registered account with API key authentication. Account balance never expires.",
   "doc": "https://doc.302.ai",
-  "litellm_prefix": "302ai/",
   "env": [
     "302AI_API_KEY"
   ],

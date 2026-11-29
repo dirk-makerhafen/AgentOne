@@ -19,7 +19,6 @@
     "https://amd-aim.github.io/radeon-cloud-docs/guides/developer-program/"
   ],
   "setup_instructions": "1. Register for the AMD AI Developer Program at https://developer.amd.com.cn/. 2. Sign in to the Radeon Cloud console at https://developer.amd.com.cn/radeon/ and open Token Factory. 3. Copy your API key (rc-...) from the 'Your API key' card. 4. Use the key with any OpenAI-compatible client pointing base_url to https://developer.amd.com.cn/radeon/api/v1.",
-  "litellm_prefix": "amd-radeon/",
   "slug": "amd-radeon",
   "sources": [
     {

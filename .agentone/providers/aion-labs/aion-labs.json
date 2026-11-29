@@ -23,7 +23,6 @@
     "https://www.aionlabs.ai/pricing/"
   ],
   "setup_instructions": "1. Sign up at https://www.aionlabs.ai/accounts/signup/ (GitHub, Google, or email). 2. Create an API key at https://www.aionlabs.ai/app/api-keys/. 3. Set the OPENAI_API_KEY environment variable to your key and use base_url https://api.aionlabs.ai/v1 with the OpenAI SDK (API is OpenAI-compatible).",
-  "litellm_prefix": "aion-labs/",
   "slug": "aion-labs",
   "sources": [
     {

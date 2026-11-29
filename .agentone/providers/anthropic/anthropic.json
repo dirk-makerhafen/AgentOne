@@ -14,7 +14,7 @@
   "env": [
     "ANTHROPIC_API_KEY"
   ],
-  "litellm_prefix": "anthropic",
+  "litellm_prefix": "anthropic/",
   "api_key_url": "https://console.anthropic.com/settings/keys",
   "model_count": 6,
   "name": "Anthropic",
