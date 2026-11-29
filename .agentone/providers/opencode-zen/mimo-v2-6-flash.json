@@ -43,7 +43,7 @@
     "top_k": true,
     "top_p": true
   },
-  "catalog_updated_at": "2026-11-29T06:55:06Z",
+  "catalog_updated_at": "2026-11-29T15:33:29Z",
   "context_window": 200000,
   "cost": {
     "text": {
@@ -58,7 +58,7 @@
       }
     }
   },
-  "created": 1795935304,
+  "created": 1795966407,
   "description": "MiMo Flash model for multimodal coding agents and long-context automation",
   "family": "mimo-flash-free",
   "generated_from": "free-candidates",
@@ -152,7 +152,7 @@
             }
           }
         },
-        "created": 1795935300,
+        "created": 1795966403,
         "description": "MiMo Flash model for multimodal coding agents and long-context automation",
         "family": "mimo-flash-free",
         "id": "mimo-v2.6-flash-free",
@@ -242,7 +242,7 @@
             }
           }
         },
-        "created": 1795935304,
+        "created": 1795966407,
         "description": "MiMo Flash model for multimodal coding agents and long-context automation",
         "family": "mimo-flash-free",
         "id": "mimo-v2.6-flash-free",

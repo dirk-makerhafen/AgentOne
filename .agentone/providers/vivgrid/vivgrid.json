@@ -6,14 +6,15 @@
   ],
   "api_base": "https://api.vivgrid.com/v1",
   "api_key_url": "https://console.vivgrid.com",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-11-29T15:32:30Z",
   "default_api_key": "VIVGRID_API_KEY",
+  "description": "Vivgrid is a Managed Skills platform for AI agents: serverless LLM function calling with globally distributed inference, observability, and evaluation. Offers a free tier ($0 to start, pay-as-you-go model usage, 5M TPM / 100 RPM rate limits) with Anthropic, OpenAI, and Google models via an OpenAI-compatible API at https://api.vivgrid.com/v1.",
   "doc": "https://docs.vivgrid.com/models",
   "env": [
     "VIVGRID_API_KEY"
   ],
-  "description": "Vivgrid is a Managed Skills platform for AI agents: serverless LLM function calling with globally distributed inference, observability, and evaluation. Offers a free tier ($0 to start, pay-as-you-go model usage, 5M TPM / 100 RPM rate limits) with Anthropic, OpenAI, and Google models via an OpenAI-compatible API at https://api.vivgrid.com/v1.",
   "litellm_prefix": "vivgrid",
+  "model_count": 9,
   "name": "Vivgrid",
   "npm": "@ai-sdk/openai",
   "research_sources": [
