@@ -7,6 +7,7 @@
   "api_base_source": "model-list",
   "catalog_updated_at": "2026-11-29T15:56:47Z",
   "generated_from": "free-candidates",
+  "api_key_url": "https://my.vultr.com/settings/#settingsapi",
   "model_count": 2,
   "name": "vultr",
   "slug": "vultr",

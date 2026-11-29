@@ -12,6 +12,7 @@
     "NOVA_API_KEY"
   ],
   "litellm_prefix": "amazon_nova",
+  "api_key_url": "https://console.aws.amazon.com/iam",
   "model_count": 2,
   "name": "Nova",
   "npm": "@ai-sdk/openai-compatible",

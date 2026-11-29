@@ -11,6 +11,7 @@
   "env": [
     "LUCIDQUERY_API_KEY"
   ],
+  "api_key_url": "https://www.lucidquery.com/dashboard/keys",
   "model_count": 2,
   "name": "LucidQuery AI",
   "npm": "@ai-sdk/openai-compatible",

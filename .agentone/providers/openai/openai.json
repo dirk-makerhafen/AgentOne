@@ -15,6 +15,7 @@
     "OPENAI_API_KEY"
   ],
   "litellm_prefix": "openai",
+  "api_key_url": "https://platform.openai.com/api-keys",
   "model_count": 10,
   "name": "OpenAI",
   "npm": "@ai-sdk/openai",
