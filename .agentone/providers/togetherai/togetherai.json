@@ -8,7 +8,6 @@
   "api_base_source": "sdk-default",
   "api_key_url": "https://api.together.ai/",
   "catalog_updated_at": "2026-11-29T15:56:34Z",
-  "default_api_key": "TOGETHER_API_KEY",
   "description": "Together AI provides high-performance serverless inference for 15+ open-source and frontier models (Llama, Qwen, Mistral, GLM, Gemma) via an OpenAI-compatible API on a pay-as-you-go basis. No free tier; usage requires an API key and prepaid balance.",
   "doc": "https://docs.together.ai/docs/serverless-models",
   "env": [

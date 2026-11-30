@@ -7,7 +7,6 @@
   "api_base": "https://api.openai-compat.model-serving.eu01.onstackit.cloud/v1",
   "api_key_url": "https://portal.stackit.cloud/",
   "catalog_updated_at": "2026-11-29T15:56:34Z",
-  "default_api_key": "STACKIT_API_KEY",
   "description": "STACKIT is a European sovereign cloud provider (Schwarz Digits) offering AI Model Serving with 3 shared models (GPT-OSS-120B, Llama 4 Scout, Mistral Large) via an OpenAI-compatible API. Pay-as-you-go pricing (~€0.45/€0.65 per 1M tokens). Data stays in Germany (eu01) or Austria (eu02), not used for training. No free tier; requires a STACKIT portal account and API token.",
   "doc": "https://docs.stackit.cloud/products/data-and-ai/ai-model-serving/basics/available-shared-models",
   "env": [

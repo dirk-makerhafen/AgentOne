@@ -7,7 +7,6 @@
   "api_base": "https://api.perplexity.ai/v1",
   "api_key_url": "https://console.perplexity.ai/project/keys",
   "catalog_updated_at": "2026-11-29T15:56:34Z",
-  "default_api_key": "PERPLEXITY_API_KEY",
   "description": "Perplexity Agent API provides web-grounded AI agent responses with built-in citations, using Perplexity's Sonar models via an OpenAI-compatible API. No free tier is available; users must add API credits to their project before making requests.",
   "doc": "https://docs.perplexity.ai/docs/agent-api/models",
   "env": [

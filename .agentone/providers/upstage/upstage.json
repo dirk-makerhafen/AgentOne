@@ -7,7 +7,6 @@
   "api_base": "https://api.upstage.ai/v1/solar",
   "api_key_url": "https://console.upstage.ai/api-keys",
   "catalog_updated_at": "2026-11-29T15:56:34Z",
-  "default_api_key": "UPSTAGE_API_KEY",
   "description": "Upstage provides an OpenAI-compatible API for its Solar family of models (Solar Pro 4, Solar Mini 4, Solar 1.0) via the console at console.upstage.ai. Pay-as-you-go pricing with no free tier; users must add credits to their account before making API calls.",
   "doc": "https://developers.upstage.ai/docs/apis/chat",
   "env": [

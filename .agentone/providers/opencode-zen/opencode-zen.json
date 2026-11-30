@@ -12,6 +12,7 @@
   "env": [
     "OPENCODE_API_KEY"
   ],
+  "default_api_key": "public",
   "model_count": 31,
   "name": "OpenCode Zen",
   "npm": "@ai-sdk/openai-compatible",

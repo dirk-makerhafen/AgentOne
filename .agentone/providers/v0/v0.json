@@ -7,7 +7,6 @@
   "api_base_source": "sdk-default",
   "api_key_url": "https://v0.app/settings/keys",
   "catalog_updated_at": "2026-11-29T15:56:34Z",
-  "default_api_key": "V0_API_KEY",
   "description": "v0 by Vercel provides an agentic app-generation API that creates full-stack applications from natural language prompts, with secure live previews and deployment to Vercel. It offers a free tier (7 messages/day) and paid plans (Plus $30/mo, Business $100/mo, Enterprise custom). The API is OpenAI-compatible and supports models including o4-mini, Claude Sonnet 4.5, and GPT-4.1.",
   "doc": "https://v0.dev/docs/api/v2/quickstart",
   "env": [

@@ -7,7 +7,6 @@
   "api_base": "https://api.synthetic.new/openai/v1",
   "api_key_url": "https://synthetic.new/usage",
   "catalog_updated_at": "2026-11-29T15:56:34Z",
-  "default_api_key": "SYNTHETIC_API_KEY",
   "description": "Synthetic runs open-source AI models in private, secure datacenters with a focus on privacy. They never train on user data and auto-delete API data within 14 days. They offer both subscription plans ($9–$300/month) and usage-based API pricing. Supports models including Kimi K3.1 Pro, DeepSeek V4.1 Flash 1017, GLM 5.3, and more via an OpenAI-compatible API.",
   "doc": "https://dev.synthetic.new/docs/api/overview",
   "env": [

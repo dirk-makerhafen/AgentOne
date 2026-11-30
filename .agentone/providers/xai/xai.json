@@ -8,7 +8,6 @@
   "api_base_source": "sdk-default",
   "api_key_url": "https://console.x.ai/api-keys",
   "catalog_updated_at": "2026-11-29T15:56:34Z",
-  "default_api_key": "XAI_API_KEY",
   "description": "xAI (Grok) provides an OpenAI-compatible API for its Grok language models including Grok 4.7, Grok 3, and Grok 3 Mini. The API is pay-as-you-go with no free tier; users must add funds to their console account before making requests.",
   "doc": "https://docs.x.ai/developers/quickstart",
   "env": [

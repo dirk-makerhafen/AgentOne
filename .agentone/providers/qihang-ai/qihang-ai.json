@@ -7,7 +7,6 @@
   "api_base": "https://api.qhaigc.net/v1",
   "api_key_url": "https://www.qhaigc.net/login",
   "catalog_updated_at": "2026-11-29T15:56:34Z",
-  "default_api_key": "QIHANG_API_KEY",
   "description": "QiHang (QuanHex) is an AI model aggregation platform offering 9 frontier models — including GPT-5.2, Gemini 3 Flash, Claude Opus 4.5, and others — via an OpenAI-compatible API on a pay-as-you-go basis. Users register at the platform, generate an API key, and add balance to their account.",
   "doc": "https://www.qhaigc.net/docs",
   "env": [

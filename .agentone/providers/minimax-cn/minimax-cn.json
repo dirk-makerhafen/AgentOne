@@ -7,7 +7,6 @@
   "api_base": "https://api.minimaxi.com/anthropic/v1",
   "api_key_url": "https://solutions.minimaxi.com/",
   "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "default_api_key": "MINIMAX_API_KEY",
   "description": "MiniMax CN is the Mainland China region of MiniMax, offering Anthropic-compatible and OpenAI-compatible API access to its text, image, video, and speech generation models on a pay-as-you-go basis.",
   "doc": "https://platform.minimaxi.com/docs/guides/quickstart",
   "env": [

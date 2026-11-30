@@ -7,7 +7,6 @@
   "api_base": "https://api.stepfun.com/v1",
   "api_key_url": "https://platform.stepfun.ai/interface-key",
   "catalog_updated_at": "2026-11-29T15:56:34Z",
-  "default_api_key": "STEPFUN_API_KEY",
   "description": "StepFun (阶跃星辰) provides an OpenAI-compatible API for its Step language models — including Step 5 Preview, Step 3.7 Flash, and Step 3.5 Flash — on a pay-as-you-go basis with free credit for new accounts. Usage is billed per token after free credit is exhausted.",
   "doc": "https://platform.stepfun.ai/docs/en/quickstart/overview",
   "env": [

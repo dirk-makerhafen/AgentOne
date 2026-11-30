@@ -19,7 +19,6 @@
   "setup_instructions": "1. Create an account at https://platform.xiaomimimo.com/. 2. Generate an API key in the platform console. 3. Set the XIAOMI_API_KEY environment variable to your key. 4. Point an OpenAI-compatible client at https://api.xiaomimimo.com/v1.",
   "url": "https://mimo.mi.com",
   "api_key_url": "https://platform.xiaomimimo.com/",
-  "default_api_key": "XIAOMI_API_KEY",
   "wire": "Xiaomi MiMo API platform offering pay-as-you-go access to Mimo V2.6 Flash and Pro reasoning models via OpenAI-compatible API.",
   "env": [
     "XIAOMI_API_KEY"
