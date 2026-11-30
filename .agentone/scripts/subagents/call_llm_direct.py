@@ -50,6 +50,9 @@ Returns (tool):
 """
 from __future__ import annotations
 
+import datetime
+import secrets
+import string
 from typing import TYPE_CHECKING, Any
 
 from django.utils import timezone
@@ -248,8 +251,9 @@ def _build_ephemeral_session(
 
     # 1. SessionModel (single-use subtask type — "llm_direct" is not a
     # valid SessionType choice).
+    rnd = ''.join(secrets.choice(string.ascii_letters + string.digits) for _ in range(4))
     session_model = SessionModel.objects.create(
-        name=f"LLM Direct Call {now.strftime('%H:%M:%S')}",
+        name=f"LLM Direct Call {datetime.datetime.now().strftime('%Y.%m.%d-%H:%M:%S.%f')[:-3]}-{rnd}",
         turn_count=0,
         unattended_turn_count=0,
         is_active=False,
