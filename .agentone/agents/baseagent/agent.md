@@ -20,7 +20,6 @@ autoCompactKeepPercent: 0
 reasoningEffort: high
 schedulerStrategy: queue
 precision: precise
-subagentResultDelivery: immediate
 toolCallSyntax: default
 skills: []
 disallowedSkills: []

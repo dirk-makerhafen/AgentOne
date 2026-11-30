@@ -322,7 +322,7 @@ File: `server/models/message.py`
 | `response` | `FK(Response, CASCADE, nullable)` | Source LLM response |
 | `prev_message` | `FK(self, CASCADE, nullable)` | Previous message in chain |
 | `role` | `CharField(choices=MessageRole)` | user / assistant / system / tool |
-| `message_type` | `CharField(choices=MessageType)` | Whole-message semantic type: default / user_chat / assistant_message / tool_response / system_notice / compaction / reflection / info / bootstrap |
+| `message_type` | `CharField(choices=MessageType)` | Whole-message semantic type: default / user_chat / assistant_message / tool_response / system_notice / compaction / reflection / info / bootstrap / subagent_result |
 | `hide_from_context` | `BooleanField(default=False)` | Exclude from LLM context |
 | `pin_to_context` | `BooleanField(default=False)` | Always include |
 
@@ -598,7 +598,6 @@ Comprehensive agent/session settings. All nullable — values inherit through th
 | `tool_call_syntax` | `CharField(choices)` | default / custom |
 | `commandNames` / `taskNames` / `toolNames` / `skillNames` / `subagentNames` | `JSONField(list)` | Allow lists (wildcards) |
 | `disallowed*Names` | `JSONField(list)` | Deny lists (wildcards) |
-| `subagentResultDelivery` | `CharField(choices)` | passive / immediate |
 | `session_bootstrap` | `FK(GenericContent)` | Rendered once per compaction segment; inherited parent-first |
 | `autoload` | `JSONField` | AGENTS.md autoload config (files, maxFiles, maxChars, maxCharsPerFile) |
 | `load_guidance_file_index` | `BooleanField(nullable)` | Nested guidance-file index toggle (default false — opt-in) |

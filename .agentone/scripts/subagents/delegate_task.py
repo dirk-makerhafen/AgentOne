@@ -7,10 +7,17 @@ from datetime import datetime
 from typing import Any
 
 from runtime.session.session import Session
+from runtime.subagent_delivery import schedule_subagent_delivery
 from server.models.enums.session_enums import SessionType
 
 
-def delegate_task(_session: Session, agentname: str|None=None, prompt: str = "", blocking: bool = True) -> dict[str, Any]:
+def delegate_task(
+    _session: Session,
+    agentname: str | None = None,
+    prompt: str = "",
+    blocking: bool = True,
+    start_turn: bool = True,
+) -> dict[str, Any]:
     """Send a one-off task to another agent.
 
     Creates a fresh session for the target agent, sends *prompt* as its
@@ -22,8 +29,9 @@ def delegate_task(_session: Session, agentname: str|None=None, prompt: str = "",
     The ``result`` field will contain the agent's final reply (a message
     dict with ``content``, ``role``, etc.).
 
-    When *blocking* is ``False``: returns immediately. The agent's reply
-    will be injected into your conversation once it completes.
+    When *blocking* is ``False``: returns a delivery handle immediately. The
+    agent's reply is admitted through the durable ``subagent_result`` rail.
+    ``start_turn`` controls whether that admission starts a new parent turn.
 
     See also: ``spawn_subtask`` (same idea but forks your current session),
     ``start_subsession`` (named persistent background sessions).
@@ -35,14 +43,16 @@ def delegate_task(_session: Session, agentname: str|None=None, prompt: str = "",
             itself when done.
         agentname: Optional name of the agent to perform the task. Run
             ``get_available_agents`` to see valid names. Defaults to the same agent as you.
-        blocking: ``True`` to wait for the result, ``False`` to submit and
-            receive the result later asynchronously. Defaults to ``True``.
+        blocking: Deprecated. ``True`` waits for the result via framework
+            auto-await; ``False`` submits and delivers later. Defaults to ``True``.
+        start_turn: For non-blocking delivery, whether the result starts a new
+            parent turn. Defaults to ``True``.
 
     Returns:
         Blocking mode (blocking=True):
             ``{"result": {message dict}, "session_pk": int}``
         Non-blocking mode (blocking=False):
-            ``{"result": "delegated", "session_pk": int}``
+            ``{"result": "delegated", "subagent_id": int, "delivery_id": int}``
         On error:
             ``{"error": "Agent '<name>' not found"}``
     """
@@ -95,9 +105,11 @@ def delegate_task(_session: Session, agentname: str|None=None, prompt: str = "",
     if blocking:
         return taskcall
 
-    _session.get_task("ingest_subagent_result").delay(
-        child_session_pk=child_session.model.pk,
-        summary=prompt,
-        result=taskcall,
+    delivery_id = schedule_subagent_delivery(
+        _session, child_session, prompt, taskcall, start_turn=start_turn
     )
-    return {"result": "delegated", "session_pk": child_session.model.pk}
+    return {
+        "result": "delegated",
+        "subagent_id": child_session.model.pk,
+        "delivery_id": delivery_id,
+    }

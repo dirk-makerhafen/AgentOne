@@ -19,10 +19,6 @@ class AgentToolCallSyntax(models.TextChoices):
     CUSTOM = "custom", "Custom tagging"
 
 
-class SubagentResultDelivery(models.TextChoices):
-    PASSIVE = "passive", "Passive — results added to conversation, processed on next turn"
-    IMMEDIATE = "immediate", "Immediate — inject result and trigger process_turn"
-
 class ReasoningEffort(models.TextChoices):
     """Reasoning effort levels for LLM inference."""
 
@@ -118,8 +114,6 @@ class SettingsModel(BaseModel):
 
     subagentNames: Any = models.JSONField(default=None, null=True, blank=True)
     disallowedSubagentNames: Any = models.JSONField(default=None, null=True, blank=True)
-
-    subagentResultDelivery: str | None = models.CharField(  max_length=20,  choices=SubagentResultDelivery.choices,  default=None,  null=True,  blank=True)
 
     # Rate-limit card policy (per session):
     #   preferred_api_key        — the key this session sticks to for its current

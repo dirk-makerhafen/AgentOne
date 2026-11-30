@@ -26,7 +26,7 @@ from server.models.queries.query import Query, QueryStatus
 from server.models.queries.response import Response
 from server.models.sessions.session import SessionModel
 from server.models.settings import ReasoningEffort
-from server.models.settings import AgentToolCallSyntax, ResponseTemperature, SubagentResultDelivery
+from server.models.settings import AgentToolCallSyntax, ResponseTemperature
 from server.models.tasks.agent_task_call import AgentTaskCall
 from server.models.workspace import WorkspaceModel
 from webui.features.workspaces.views import directory_url, workspace_tree_context
@@ -594,7 +594,6 @@ _SESSION_SETTING_FIELDS = (
     ("reasoning_effort", "Reasoning effort"),
     ("scheduler_strategy", "Scheduler strategy"),
     ("tool_call_syntax", "Tool call syntax"),
-    ("subagentResultDelivery", "Subagent result delivery"),
     ("max_retries", "Max retries"),
     ("max_turns", "Max turns"),
     ("max_unattended_turns", "Max unattended turns"),
@@ -614,7 +613,6 @@ _SESSION_SETTING_CHOICES = {
     "reasoning_effort": ReasoningEffort.choices,
     "scheduler_strategy": TaskSchedulerStrategy.choices,
     "tool_call_syntax": AgentToolCallSyntax.choices,
-    "subagentResultDelivery": SubagentResultDelivery.choices,
 }
 _SESSION_INTEGER_SETTINGS = {
     "max_retries", "max_turns", "max_unattended_turns", "max_history_messages",
@@ -632,7 +630,6 @@ _SESSION_SETTING_GROUPS = (
             "reasoning_effort",
             "scheduler_strategy",
             "tool_call_syntax",
-            "subagentResultDelivery",
             "inherit_system_prompt",
             "local_only",
         ),

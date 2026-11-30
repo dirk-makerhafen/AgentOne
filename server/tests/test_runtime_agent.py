@@ -72,10 +72,6 @@ class RuntimeAgentTest(AgentMdTestMixin, TestCase):
         agent = self._agent(self.full_agent)
         self.assertTrue(agent.get_agent_setting("thinking"))
 
-    def test_subagent_result_delivery(self):
-        agent = self._agent(self.full_agent)
-        self.assertEqual(agent.subagentResultDelivery, "immediate")
-
     def test_precision_and_route_defaults(self):
         agent = self._agent(self.full_agent)
         self.assertEqual(agent.get_agent_setting("precision"), 0.2)

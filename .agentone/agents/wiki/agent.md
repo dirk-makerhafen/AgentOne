@@ -11,7 +11,6 @@ precision: precise
 reasoningEffort: high
 toolCallSyntax: default
 schedulerStrategy: queue
-subagentResultDelivery: immediate
 priority: 99
 tools: [+, core.*, filesystem-read.*, filesystem-write.*, todo.*, subagents.*, web.*, execution.*, workitems.*, update_timeline, update_timeline_daily, update_timeline_monthly, update_entities, update_ingress, process_ingress]
 commands: [+, ping, auto_title, todo.*, ingest_next, sync_applemail, wiki_lint]

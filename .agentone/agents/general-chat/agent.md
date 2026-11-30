@@ -18,7 +18,6 @@ sessionBootstrap: |
   Private session folder: {{session_dir}}
 reasoningEffort: medium
 schedulerStrategy: queue
-subagentResultDelivery: immediate
 toolCallSyntax: default
 maxRetries: 0
 maxTurns: 100

@@ -58,7 +58,6 @@ class SessionWriteSerializer(serializers.Serializer):
     reasoning_effort = serializers.CharField(required=False, allow_null=True)
     scheduler_strategy = serializers.CharField(required=False, allow_null=True)
     tool_call_syntax = serializers.CharField(required=False, allow_null=True)
-    subagentResultDelivery = serializers.CharField(required=False, allow_null=True)
     max_retries = serializers.IntegerField(required=False, allow_null=True)
     max_turns = serializers.IntegerField(required=False, allow_null=True)
     max_unattended_turns = serializers.IntegerField(required=False, allow_null=True)

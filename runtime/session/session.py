@@ -694,10 +694,6 @@ class Session:
         """Override the tool call syntax setting (creates a new version)."""
         self._set_session_setting("tool_call_syntax", value)
 
-    def set_subagentResultDelivery(self, value: str | None) -> None:
-        """Override the subagent result delivery setting (creates a new version)."""
-        self._set_session_setting("subagentResultDelivery", value)
-
     def set_max_retries(self, value: int | None) -> None:
         """Override the max retries setting (creates a new version)."""
         self._set_session_setting("max_retries", value)
@@ -1046,11 +1042,6 @@ class Session:
         if name in self.allowedSkillNames:
             return self.agent.get_skill(name)
         return None
-
-    @property
-    def subagentResultDelivery(self) -> str:
-        """Return the resolved subagent result delivery mode (default: passive)."""
-        return self._get_session_setting("subagentResultDelivery") or "passive"
 
     # ------------------------------------------------------------------
     # Session state

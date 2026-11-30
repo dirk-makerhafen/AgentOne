@@ -1,65 +1,61 @@
-
 from __future__ import annotations
 
 from typing import Any
 
 from runtime.session.session import Session
-from server.models.enums.message_enums import MessageContentType, MessagePartType
+from runtime.subagent_delivery import (
+    claim_delivery,
+    create_marker,
+    schedule_subagent_delivery,
+)
 from server.models.sessions.session import SessionModel
 
 
 def message_subsession(
-    _session: Session, sessionname: str, prompt: str, blocking: bool = False
-) -> dict[str, Any]:
-    """Send a message to a running subsession.
+    _session: Session,
+    sessionname: str,
+    prompt: str,
+    blocking: bool = False,
+    start_turn: bool = True,
+) -> dict[str, Any] | Any:
+    """Send a follow-up message to an existing subsession.
 
-    The subsession must already exist (use ``start_subsession`` first).
+    ``blocking=True`` returns the child's initial call for framework auto-await;
+    the result is claimed in-turn and cannot be delivered again later.
+    ``blocking=False`` returns a handle and the result is admitted through the
+    durable ``subagent_result`` rail.  ``start_turn`` controls only whether an
+    asynchronously admitted result starts a new parent turn.
 
-    When *blocking* is ``True``: your turn pauses until the subsession
-    responds. The ``result`` field will contain the subsession's final
-    reply text (as a dict with ``content`` and other ``Message`` fields).
-
-    When *blocking* is ``False``: returns immediately. The subsession's
-    reply will be injected into your conversation as a new user message
-    once processing completes (asynchronous delivery).
-
-    See also: ``await_subsession`` to block on a non-blocked message later,
-    ``start_subsession`` to create a subsession.
-
-    Args:
-        sessionname: Name of the target subsession (created via
-            ``start_subsession``).
-        prompt: The message text to send to the subsession.
-        blocking: ``True`` to wait for the reply before continuing,
-            ``False`` to submit and receive the result later asynchronously.
-            Defaults to ``False``.
-
-    Returns:
-        Blocking mode (blocking=True):
-            ``{"result": {message dict, with "content", "role", etc},
-              "session_name": str}``
-        Non-blocking mode (blocking=False):
-            ``{"result": "sent", "session_name": str, "taskcall_pk": int}``
-        On error:
-            ``{"error": "Subsession '<name>' not found"}``
+    Deprecated: prefer ``await_subtask`` for waiting.
     """
-    try:
-        child_model = SessionModel.objects.get(parent_session=_session.model, name=sessionname)
-    except SessionModel.DoesNotExist:
+    child_model = SessionModel.objects.filter(
+        parent_session=_session.model, name=sessionname
+    ).first()
+    if child_model is None:
         return {"error": f"Subsession '{sessionname}' not found"}
 
     child_session = Session(session_model=child_model)
-
-    parts = [ prompt,]
-    taskcall = child_session.add_user_message(parts)
+    taskcall = child_session.add_user_message([prompt])
+    delivery_id = int(taskcall.pk)
 
     if blocking:
-        return {"result": taskcall, "session_name": sessionname}
+        create_marker(
+            _session,
+            delivery_id,
+            child_model.pk,
+            prompt,
+            start_turn=False,
+            child_agent_name=child_session.agent.name,
+        )
+        claim_delivery(_session, delivery_id)
+        return taskcall
 
-    _session.get_task("ingest_subagent_result").delay(
-        child_session_pk=child_session.model.pk,
-        summary=prompt,
-        result=taskcall,
+    schedule_subagent_delivery(
+        _session, child_session, prompt, taskcall, start_turn=start_turn
     )
-
-    return {"result": "sent", "session_name": sessionname, "taskcall_pk": taskcall.pk}
+    return {
+        "result": "sent",
+        "subagent_id": child_model.pk,
+        "delivery_id": delivery_id,
+        "session_name": sessionname,
+    }

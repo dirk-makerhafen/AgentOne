@@ -36,6 +36,7 @@ class MessageType(models.TextChoices):
     REFLECTION = "reflection"
     INFO = "info"
     BOOTSTRAP = "bootstrap"
+    SUBAGENT_RESULT = "subagent_result"
 
 
 class MessageContentType(models.TextChoices):

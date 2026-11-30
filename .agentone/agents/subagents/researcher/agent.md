@@ -19,7 +19,6 @@ reasoningEffort: high
 inheritSystemPrompt: true
 toolCallSyntax: default
 schedulerStrategy: queue
-subagentResultDelivery: immediate
 
 autoCompactMaxTokens: 100000
 autoCompactMinTokens: 40000

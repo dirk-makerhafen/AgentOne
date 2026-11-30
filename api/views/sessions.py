@@ -70,7 +70,6 @@ class SessionViewSet(viewsets.ModelViewSet):
             'reasoning_effort': 'set_reasoning_effort',
             'scheduler_strategy': 'set_scheduler_strategy',
             'tool_call_syntax': 'set_tool_call_syntax',
-            'subagentResultDelivery': 'set_subagentResultDelivery',
             'max_retries': 'set_max_retries',
             'max_turns': 'set_max_turns',
             'max_unattended_turns': 'set_max_unattended_turns',

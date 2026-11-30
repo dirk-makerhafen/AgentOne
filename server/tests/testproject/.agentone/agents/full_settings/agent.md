@@ -22,7 +22,6 @@ precision: focused
 priority: 5
 thinking: true
 inheritSystemPrompt: false
-subagentResultDelivery: immediate
 commands: [ping, pong]
 disallowedCommands: [unknown_command]
 tasks: [core_task]

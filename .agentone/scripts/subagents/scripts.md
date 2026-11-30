@@ -13,13 +13,25 @@ tools:
     function: stop_subsession
     bound: True
 
-  # Send a message to a named subsession (blocking or async delivery)
+  # Consolidated control surface: list/get/send/stop
+  - name: subagents
+    file: subagents.py
+    function: subagents
+    bound: True
+
+  # Send a message to a named subsession (deprecated: use subagents/await_subtask)
   - name: message_subsession
     file: message_subsession.py
     function: message_subsession
     bound: True
 
-  # Block until the subsession's latest message is answered
+  # Wait for and claim one durable subagent delivery
+  - name: await_subtask
+    file: await_subtask.py
+    function: await_subtask
+    bound: True
+
+  # Deprecated alias for await_subtask(sessionname=...)
   - name: await_subsession
     file: await_subsession.py
     function: await_subsession
@@ -75,7 +87,7 @@ tasks:
     max_retries: 3
     retry_delay: 60
 
-  # Internal — delivers subagent result in "immediate" mode
+  # Internal — admits a subagent result through the durable marker rail
   - name: ingest_subagent_result
     file: ingest_subagent_result.py
     function: ingest_subagent_result

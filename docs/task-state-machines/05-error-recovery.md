@@ -205,14 +205,15 @@ for each: celery_delay(on_arg_reference_task_ended, ...)
 
 ## E11: Cross-Session Subagent Result
 
-**Scenario:** A subagent session completes. `ingest_subagent_result.py` creates a user message in the parent session and (if `subagentResultDelivery == "immediate"`) dispatches `process_turn` on the parent.
+**Scenario:** A subagent session completes. The internal `ingest_subagent_result` call admits one durable `subagent_result` message in the parent session and optionally parks one `process_turn` for it.
 
 **Path:**
-1. Child session completes
-2. `ingest_subagent_result` creates a user message in the parent
-3. If immediate: dispatches `process_turn` on parent
-4. `process_turn` chain runs; `decide_next_step` detects `_is_subtask_execution()` and dispatches another `process_turn` on the parent
+1. `spawn_subtask` forks the child and creates a hidden `subagent_result` marker carrying the child's initial `AgentTaskCall.pk` as `delivery_id`.
+2. The internal ingest call depends on that child call via `taskcall_arg_references` (`WAITING_DEPENDENCY`).
+3. When the child call ends successfully, the ingest call resolves the authoritative `final_result` body.
+4. Under a parent-row lock, the marker moves to `delivered` and becomes visible. If the call was spawned with `start_turn=True`, exactly one `process_turn` is parked and released by the session drain when the ingest call ends.
+5. If `await_subtask` claimed the delivery first, the marker stays hidden (`claimed`) and no wake is parked.
 
-**Risk:** The child run (on the parent) is in `WAITING_RESULTTASKS` waiting for the subagent's result. If `process_turn` creates new ATCs, they compete with the child's WAITING_RESULTTASKS resolution. The `limit_per_instance_parallel_runs=1` prevents concurrent `process_turn` instances for the same task instance, so the new `process_turn` stays in `WAITING_QUEUE` until the old one finishes. The continuation is a descendant of the old run and is admitted by the limiter's ancestor exclusion (see E5), so this resolves normally.
+**Risk:** The old path called `add_user_message(execute_turn=True)` from inside the ingest call. Under `schedulerStrategy: queue`, `_has_active_call()` includes the ingest call itself, so the wake parked behind its own caller. The new path separates message admission from wake-up: `deliver_result()` parks `process_turn` directly, and `ingest_subagent_result` was added to the session-drain task names so the parked turn is released as soon as ingest ends.
 
-**Code:** `.agentone/scripts/subagents/ingest_subagent_result.py`
+**Code:** `runtime/subagent_delivery.py`, `.agentone/scripts/subagents/ingest_subagent_result.py`, `runtime/tasks/call_scheduler.py`

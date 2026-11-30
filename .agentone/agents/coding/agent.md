@@ -9,7 +9,6 @@ routeWaitSeconds: 120
 precision: precise
 reasoningEffort: high
 schedulerStrategy: queue
-subagentResultDelivery: immediate
 toolCallSyntax: default
 maxRetries: 0
 maxTurns: 200

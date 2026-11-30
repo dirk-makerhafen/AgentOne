@@ -104,7 +104,6 @@ class LoaderTest(AgentMdTestMixin, TestCase):
         self.assertEqual(s.reasoning_effort, "high")
         self.assertEqual(s.priority, 5)
         self.assertTrue(s.thinking)
-        self.assertEqual(s.subagentResultDelivery, "immediate")
         self.assertEqual(s.precision, 0.2)
         self.assertIs(s.inherit_system_prompt, False)
         self.assertEqual(s.auto_compact_max_tokens, 123456)

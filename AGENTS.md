@@ -6,6 +6,7 @@ Quick reference for developers working on AgentOne. See also:
 - [docs/architecture.md](docs/architecture.md) — system architecture, data flow, component interactions
 - [docs/development.md](docs/development.md) — setup, coding conventions, how-to guides
 - [docs/core-mechanisms.md](docs/core-mechanisms.md) — task dispatch pipeline, auto-await, renderer internals
+- [docs/subagent-delivery-redesign.md](docs/subagent-delivery-redesign.md) — delivered subagent tool surface: one handle, one durable delivery, one explicit claim
 - [docs/auto-title.md](docs/auto-title.md) — automatic chat naming, fork design, comparison with other harnesses
 - [docs/ui-rewrite.md](docs/ui-rewrite.md) — server-rendered UI architecture (htmx, SSE, components), rationale and shipped design
 - [docs/htmx-sse.md](docs/htmx-sse.md) — practical htmx/SSE component contract, pitfalls, and chat/UI rules

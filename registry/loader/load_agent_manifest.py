@@ -471,7 +471,6 @@ def load_agent_manifest(
         "tool_call_syntax": manifest.get("toolCallSyntax"),
         "reasoning_effort": manifest.get("reasoningEffort"),
         "precision": manifest.get("precision"),
-        "subagentResultDelivery": manifest.get("subagentResultDelivery"),
         "commandNames": get_list("commands"),
         "disallowedCommandNames": get_list("disallowedCommands"),
         "taskNames": get_list("tasks"),

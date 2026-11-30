@@ -1733,6 +1733,7 @@ class CallScheduler:
         # --- Drain session queue for ingest calls (per-session FIFO) ---
         if call.task_definition and call.task_definition.name in (
             "ingest_user_message", "ingest_slash_command",
+            "ingest_subagent_result",
         ):
             CallScheduler._release_next_queued_call(call.session)
 

@@ -256,11 +256,11 @@ def _final_result_delivery(message: Message) -> dict[str, Any] | None:
         return delivery
 
     args = getattr(call, "carguments_json", None)
-    execute_turn = bool(args.get("execute_turn")) if isinstance(args, dict) else False
-    delivery["mode"] = "immediate" if execute_turn else "passive"
+    start_turn = bool(args.get("start_turn")) if isinstance(args, dict) else False
+    delivery["mode"] = "starts parent turn" if start_turn else "visible on next turn"
     delivery["delivered"] = True
     detail = "Injected into parent session"
-    detail += " and parent turn triggered" if execute_turn else " (passive delivery)"
+    detail += " and starts a parent turn" if start_turn else " (visible on next turn)"
     delivery["detail"] = detail + "."
     return delivery
 

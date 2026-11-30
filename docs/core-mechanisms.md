@@ -401,9 +401,9 @@ This means calling `get_result(recursive=True)` on the root call blocks until th
 When you return an `AgentTaskCall` from a tool/task function (e.g., `session.get_task("process_turn").delay(message=msg)`), the framework **automatically substitutes** that call with its eventual result. The parent call never sees the `AgentTaskCall` object — it sees the resolved value (e.g., a `Message`). This is the mechanism behind the `delegate_task` tool:
 
 ```python
-def delegate_task(session, subagent_name, query):
+def delegate_task(session, agentname=None, prompt="", blocking=True):
     # ...
-    taskcall = child_session.add_user_message(prompt)
+    taskcall = child_session.add_user_message(parts)
     return {"result": taskcall, "session_pk": child_session.model.pk}
 ```
 
@@ -442,115 +442,127 @@ Explicit `model` → caller's model (`session.aimodel`) → user's Default Model
 
 ## Subagent Result Delivery
 
-The `subagentResultDelivery` setting on `SettingsModel` controls how a spawned subagent's final output reaches the parent session:
+Delivery is no longer globally configured. It is a per-call property, and the
+delivered result is a first-class durable marker:
 
-| Mode | Behavior |
+> **One delegation → one handle → one durable delivery → one explicit claim.**
+
+`spawn_subtask(prompt, start_turn=True)` returns only a handle:
+
+```python
+{
+    "subagent_id": 123,   # child SessionModel.pk
+    "delivery_id": 456,   # child's initial AgentTaskCall.pk
+    "status": "running",
+}
+```
+
+`start_turn=True` (default) admits the finished result and starts one parent
+turn. `start_turn=False` admits it without a turn; the parent sees it next
+turn. `await_subtask(delivery_id=456)` claims the delivery in the current turn,
+so the result arrives as that tool's output and is never also injected later.
+
+### The `subagent_result` message is the delivery record
+
+No new table is added. At spawn time, `runtime/subagent_delivery.py` creates a
+hidden `Message` with `message_type=SUBAGENT_RESULT` in the parent session:
+
+```json
+{
+  "delivery_id": 456,
+  "subagent_id": 123,
+  "child_agent": "coding",
+  "task_summary": "...",
+  "status": "pending",
+  "start_turn": true,
+  "result_status": "",
+  "result": ""
+}
+```
+
+The marker is found again by matching `delivery_id` inside the part's
+`template_data`. Its status is the whole delivery state machine:
+
+| Status | Meaning |
 |---|---|
-| `passive` (default) | Subagent's result is appended as a template message to the parent conversation, but does **not** trigger the parent's agent loop. The parent must explicitly call `await_subsession` or `message_subsession`. |
-| `immediate` | Subagent's result is injected into the parent conversation **and** triggers `process_turn` on the parent — the parent processes the result as a new user input. |
+| `pending` | spawned; result not admitted yet |
+| `delivered` | visible result message admitted (may have woken the parent) |
+| `claimed` | `await_subtask` consumed the result in-turn; stay hidden, never wake |
 
-Both modes use the same `ingest_subagent_result` background task (always dispatched by `delegate_task(blocking=False)`, `spawn_subtask(blocking=False)`, or `start_subsession`). The difference is only whether the function chains to `process_turn` at the end:
+`claim_delivery()` and `deliver_result()` both lock the parent `SessionModel`
+row and re-check the marker, so a scheduled delivery and an explicit await
+cannot both insert or wake. `claim_delivery()` also cancels a parked
+`process_turn` if the scheduled delivery won the race.
 
-```python
-def ingest_subagent_result(session, child_session_pk, summary, result):
-    # Create a template message in the parent conversation
-    message = Message.objects.create(...)
+### Dependency resolution via `WAITING_DEPENDENCY`
 
-    if session.subagentResultDelivery == "immediate":
-        return session.get_task("process_turn").delay(message=message)
-    # passive: return None — message is appended but no turn triggered
-```
-
-### Dependency Resolution via `WAITING_DEPENDENCY`
-
-The critical design question: **how do the async tools (`delegate_task(blocking=False)`, `spawn_subtask(blocking=False)`, `start_subsession`) remain non-blocking while `ingest_subagent_result` needs the child's result?**
-
-The answer is the framework's argument-dependency mechanism, built into `AgentTaskCall`:
+The internal worker still uses the framework's argument-dependency mechanism:
 
 ```
-delegate_task(blocking=False)  (or start_subsession / spawn_subtask / message_subsession):
-  1. child_task = child.get_task("ingest_user_message").delay(parts=parts)
-  2. session.get_task("ingest_subagent_result").delay(result=child_task)
-                                         ▲
-                                    AgentTaskCall passed as argument
+spawn_subtask
+  ├─ child_session.add_user_message(parts) → child_task (AgentTaskCall)
+  ├─ create hidden SUBAGENT_RESULT marker with delivery_id = child_task.pk
+  └─ ingest_subagent_result(result=child_task, delivery_id=..., start_turn=...)
+          └── WAITING_DEPENDENCY until child_task ends
 ```
 
-Step 2 passes `child_task` (an `AgentTaskCall`) as the `result` argument. During `AgentTaskCall.create()`, the following happens:
+Passing `child_task` as `result` stores
+`{"_type": "AgentTaskCall", "pk": child_task.pk}` in `carguments_json` and
+adds it to `taskcall_arg_references`. `CallScheduler._apply_async()` parks the
+delivery call in `WAITING_DEPENDENCY`; `on_arg_reference_task_ended()` resumes
+it when the child call ends.
 
-**`create_call_arguments_json()`** (`agent_task_call.py:259`) serialises the arguments. For `AgentTaskCall` objects it:
-1. Stores `{"_type": "AgentTaskCall", "pk": child_task.pk}` in `carguments_json`
-2. Appends `child_task.pk` to `ref_pks` — this populates the `taskcall_arg_references` M2M on the new call
+### Why delivery no longer self-parks
 
-**`CallScheduler._apply_async()`** (`call_scheduler.py:22`) then checks:
+The old path called `add_user_message(execute_turn=True)` from inside
+`ingest_subagent_result`. Under `schedulerStrategy: queue`,
+`_has_active_call()` includes the ingest call itself, so the ingest parked at
+`WAITING_QUEUE` and then waited on its own parked ingest call.
 
-```python
-if tc.taskcall_arg_references.exclude(status=TaskCallStatus.ENDED).exists():
-    return  # Still waiting — park in WAITING_DEPENDENCY
-```
-
-Since `child_task` hasn't ended yet (it was just created in step 1), the delivery call enters `WAITING_DEPENDENCY` and **does not proceed**. The parent's tool call returns immediately — it never blocks.
-
-**`on_arg_reference_task_ended()`** (`call_scheduler.py:46`) fires when `child_task` reaches `ENDED_STATUS`. It checks whether all references have resolved:
-
-```python
-if tc.taskcall_arg_references.exclude(status=TaskCallStatus.ENDED).exists():
-    return  # Still waiting for other arguments
-CallScheduler.on_all_arg_reference_tasks_ended(task_call_id)
-```
-
-Once all deps are met, `start_new_taskrun()` (`call_scheduler.py:121`) creates the `AgentTaskRun` for the delivery call. **At this point** `child_task.taskcall_result_run` is set, so `_create_run_arguments_json()` (`agent_task_run.py:250`) converts the `AgentTaskCall` ref into an `AgentTaskRun` ref, and `_resolve_run_arguments(timeout=0)` resolves immediately because the referenced run has already ended.
-
-### Flow Diagram
+The new path separates admission from wake-up:
 
 ```
-delegate_task(blocking=False)  (or start_subsession / spawn_subtask / message_subsession)
+child_task ends
+  → ingest_subagent_result resolves child result text
+  → deliver_result():
+        lock parent, marker pending → status=delivered, hide_from_context=False
+        if start_turn: session._park_call(process_turn, {"message": marker})
+  → ingest_subagent_result ends
+  → _on_taskcall_ended() drains the session queue and releases process_turn
+```
+
+`ingest_subagent_result` was added to the session-drain task names, so the
+parked `process_turn` is released as soon as the delivery call ends (the tick
+fallback still handles a missed drain).
+
+### Flow diagram
+
+```
+spawn_subtask(prompt, start_turn)
   │
-  ├─ 1. child.get_task("ingest_user_message").delay(parts)
-  │       └── AgentTaskCall(child_task) created, run queued
-  │
-  ├─ 2. session.get_task("ingest_subagent_result").delay(result=child_task)
-  │       └── AgentTaskCall(delivery) created
-  │             └── taskcall_arg_references += child_task
-  │             └── _apply_async() → WAITING_DEPENDENCY (child not done)
-  │
-  └─ 3. return {"session_pk": ..., "mode": "passive|immediate"}
-        └── parent continues its turn immediately
-                │
-                ▼  (async, in Celery)
-        child_task runs to completion
-                │
-                ▼
-        child_task → ENDED_SUCCESS
-                │
-                ▼
-        on_arg_reference_task_ended(delivery.pk, ...)
-                │
-                ▼
-        all deps resolved → on_all_arg_reference_tasks_ended(delivery.pk)
-                │
-                ▼
-        start_new_taskrun(delivery.pk) → AgentTaskRun created
-                │
-                ▼
-        _resolve_run_arguments(timeout=0) → child result ready → func runs
-                │
-                ▼
-        ingest_subagent_result(session, child_session_pk, summary, result)
-                │
-                ├─ passive: create template Message, return None
-                │
-                └─ immediate: create Message + chain to process_turn
-                              └── parent processes subagent output
+  ├─ fork child, child.add_user_message(prompt) → delivery_id
+  ├─ hidden SUBAGENT_RESULT(delivery_id, status=pending)
+  ├─ ingest_subagent_result(result=taskcall, delivery_id, start_turn)
+  └─ return {subagent_id, delivery_id, status}
+          │
+          ▼  (child runs; final_result is the authoritative result body)
+  child_task → ENDED_SUCCESS
+          │
+          ▼
+  ingest_subagent_result runs
+          ├─ claim_only (await): marker → claimed/hidden; return body to tool output
+          └─ scheduled: marker → delivered/visible
+                         └─ start_turn? park one process_turn : no wake
 ```
 
-### Comparison: `delegate_task(blocking=True)` vs async delegation
+### Comparison
 
-| Aspect | `delegate_task(blocking=True)` | `delegate_task(blocking=False)` / `start_subsession` / `spawn_subtask` |
+| Path | Spawn result | How the model sees the result |
 |---|---|---|
-| **Blocking** | Yes — returns `child_task` in result dict, framework auto-awaits via `WAITING_RESULTTASKS` | No — returns immediately, delivery is a background task |
-| **Result delivery** | Via auto-await — parent's **current** turn sees the result as tool output | Via `ingest_subagent_result` background task — result is injected as a **new** user message in the conversation |
-| **`subagentResultDelivery`** | Unaffected — always blocks regardless of setting | Affected — setting controls whether `process_turn` is triggered after delivery |
-| **Use case** | Parent needs the subagent's result to complete its current turn | Parent delegates work and continues; result arrives asynchronously |
+| `spawn_subtask(...)` then `await_subtask(handle)` | handle only | current turn tool output; marker is claimed/hidden, no later wake |
+| `spawn_subtask(...)` default | handle only | a new parent turn triggered by the visible `subagent_result` message |
+| `spawn_subtask(..., start_turn=False)` | handle only | visible `subagent_result` message is present on the parent's next turn |
+| `delegate_task(blocking=True)` (deprecated) | child call | framework auto-await; use `await_subtask` for the same semantics |
 
 ---
 
