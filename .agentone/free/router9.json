@@ -10,7 +10,7 @@
     "value": "https://api.router9.com/v1",
     "verified": "2026-11-26"
   },
-  "candidate_count": 4,
+  "candidate_count": 6,
   "candidates": [
     {
       "conditions": "Free-tier model accessible on Free plan. Consumes credits proportional to per-model token cost.",
@@ -46,12 +46,36 @@
       "verified": "2026-11-26"
     },
     {
+      "conditions": "Free tier access",
+      "model": "glm-5-3",
+      "model_name": "GLM 5.3 (Router9)",
+      "provider_model_id": "z-ai/glm-5.3",
+      "source_ids": [
+        "router9-credits",
+        "router9-models"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-26"
+    },
+    {
       "conditions": "Candidate model; model routing is per-deployment. May be available as free-tier depending on admin configuration. Requires API key.",
       "model": "qwen3-235b-a22b",
       "model_name": "Qwen3 235B A22B Instruct 2507 (Router9)",
       "notes": "Router9 model access is configured per-deployment; only models flagged as free-tier are accessible on Free plan.",
       "provider_model_id": "qwen/qwen3-235b-a22b-2507",
       "source_ids": [
+        "router9-models"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-26"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "qwen3-8-flash",
+      "model_name": "Qwen3.8 Flash (Router9)",
+      "provider_model_id": "qwen/qwen3.8-flash",
+      "source_ids": [
+        "router9-credits",
         "router9-models"
       ],
       "verdict": "free",
@@ -88,7 +112,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 4,
+  "reviewed_count": 6,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -99,7 +123,7 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 3,
+    "free": 5,
     "rejected": 1
   }
 }

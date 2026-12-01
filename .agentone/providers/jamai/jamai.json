@@ -1,0 +1,33 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "jamai"
+  ],
+  "catalog_updated_at": "2026-12-01T01:30:13Z",
+  "generated_from": "free-candidates",
+  "model_count": 4,
+  "name": "jamai",
+  "slug": "jamai",
+  "sources": [
+    {
+      "provider": "jamai",
+      "raw_id": "ellm/Qwen/Qwen-2-Audio-7B",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "jamai",
+      "raw_id": "ellm/Qwen/Qwen3.6-35B-A3B",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "jamai",
+      "raw_id": "ellm/google/gemma-4-26B-A4B-it",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "jamai",
+      "raw_id": "ellm/tencent/hunyuan-ocr",
+      "source": "freellmapi-catalog"
+    }
+  ]
+}

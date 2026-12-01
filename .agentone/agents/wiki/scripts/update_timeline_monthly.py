@@ -31,6 +31,7 @@ from update_timeline_daily import (  # noqa: E402
     _set_frontmatter_scalar,
     _spawn_baseagent,
     _validate_body,
+    _validate_index_text,
     _vault_rel,
     _workspace_root,
     _yaml_flow_list,

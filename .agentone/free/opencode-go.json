@@ -8,35 +8,13 @@
     "value": "https://api.opencode.ai/v1",
     "verified": "2026-11-26"
   },
-  "candidate_count": 4,
+  "candidate_count": 2,
   "candidates": [
     {
       "model": "beam",
       "model_name": "beam",
       "notes": "OpenCode Go coding plan",
       "provider_model_id": "beam-free",
-      "source_ids": [
-        "opencode-models-api"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-11-27"
-    },
-    {
-      "model": "hungerg",
-      "model_name": "hungerg",
-      "notes": "OpenCode Go coding plan",
-      "provider_model_id": "hungerg-free",
-      "source_ids": [
-        "opencode-models-api"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-11-27"
-    },
-    {
-      "model": "hy4-flash",
-      "model_name": "hy4-flash",
-      "notes": "OpenCode Go coding plan",
-      "provider_model_id": "hy4-flash-free",
       "source_ids": [
         "opencode-models-api"
       ],
@@ -67,7 +45,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 4,
+  "reviewed_count": 2,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -78,6 +56,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "rejected": 4
+    "rejected": 2
   }
 }

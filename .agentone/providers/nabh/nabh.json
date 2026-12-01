@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "nabh"
+  ],
+  "catalog_updated_at": "2026-12-01T01:30:13Z",
+  "generated_from": "free-candidates",
+  "model_count": 1,
+  "name": "nabh",
+  "slug": "nabh",
+  "sources": [
+    {
+      "provider": "nabh",
+      "raw_id": "gpt-oss-20b",
+      "source": "freellmapi-catalog"
+    }
+  ]
+}

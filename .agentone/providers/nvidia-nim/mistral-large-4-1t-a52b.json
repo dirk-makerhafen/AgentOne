@@ -1,0 +1,99 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "mistralai/mistral-large-4-1t-a52b"
+  ],
+  "candidate_evidence": {
+    "api_bases": [
+      "https://integrate.api.nvidia.com/v1"
+    ],
+    "facts": {
+      "reasoning_vision_hint": false
+    },
+    "raw": {
+      "freellmapi-catalog": [
+        {
+          "contextWindow": null,
+          "displayName": "mistralai/mistral-large-4-1t-a52b",
+          "enabled": true,
+          "intelligenceRank": 50,
+          "limits": {
+            "rpd": null,
+            "rpm": null,
+            "tpd": null,
+            "tpm": null
+          },
+          "modelId": "mistralai/mistral-large-4-1t-a52b",
+          "monthlyTokenBudget": "Rate-limited free development/evaluation endpoint; not a monthly credit grant or unrestricted production access",
+          "platform": "nvidia",
+          "premiumSince": "2026-10-30T08:32:08.411Z",
+          "quirks": [
+            {
+              "body": "Rate-limited free development/evaluation endpoint; not a monthly credit grant or unrestricted production access. Text chat and streaming tested; model identity reported by provider, not independent weight verification. Verified 2026-10-30. https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b",
+              "severity": "warning",
+              "slug": "oct30-nvidia-mistralai-mistral-large-4-1t-a52b",
+              "title": "Evaluation-only free access"
+            }
+          ],
+          "quirks_resolved": [
+            {
+              "body": "NVIDIA NIM replaced its depleting trial credits with a recurring per-account rate limit (40 RPM default, varies by model), verified June 2026. The trial ToS still scopes usage to evaluation/prototyping, not production.",
+              "severity": "info",
+              "slug": "nvidia-rate-limited",
+              "title": "Recurring free, 40 RPM, eval-only ToS"
+            },
+            {
+              "body": "Rate-limited free development/evaluation endpoint; not a monthly credit grant or unrestricted production access. Text chat and streaming tested; model identity reported by provider, not independent weight verification. Verified 2026-10-30. https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b",
+              "severity": "warning",
+              "slug": "oct30-nvidia-mistralai-mistral-large-4-1t-a52b",
+              "title": "Evaluation-only free access"
+            }
+          ],
+          "sizeLabel": "—",
+          "speedRank": 10,
+          "supportsTools": false,
+          "supportsVision": false
+        }
+      ]
+    },
+    "variants": [
+      "mistralai/mistral-large-4-1t-a52b"
+    ]
+  },
+  "catalog_enabled": true,
+  "catalog_intelligence_rank": 50,
+  "catalog_quirks": [
+    {
+      "body": "NVIDIA NIM replaced its depleting trial credits with a recurring per-account rate limit (40 RPM default, varies by model), verified June 2026. The trial ToS still scopes usage to evaluation/prototyping, not production.",
+      "severity": "info",
+      "slug": "nvidia-rate-limited",
+      "title": "Recurring free, 40 RPM, eval-only ToS"
+    },
+    {
+      "body": "Rate-limited free development/evaluation endpoint; not a monthly credit grant or unrestricted production access. Text chat and streaming tested; model identity reported by provider, not independent weight verification. Verified 2026-10-30. https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b",
+      "severity": "warning",
+      "slug": "oct30-nvidia-mistralai-mistral-large-4-1t-a52b",
+      "title": "Evaluation-only free access"
+    }
+  ],
+  "catalog_size_label": "—",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-01T01:30:13Z",
+  "model": "mistral-large-4-1t-a52b",
+  "name": "mistralai/mistral-large-4-1t-a52b",
+  "premium_since": "2026-10-30T08:32:08.411Z",
+  "provider": "nvidia-nim",
+  "provider_model_id": "mistralai/mistral-large-4-1t-a52b",
+  "provider_model_ids": [
+    "mistralai/mistral-large-4-1t-a52b"
+  ],
+  "quota_label": "Rate-limited free development/evaluation endpoint; not a monthly credit grant or unrestricted production access",
+  "sources": [
+    {
+      "provider": "nvidia",
+      "raw_id": "mistralai/mistral-large-4-1t-a52b",
+      "source": "freellmapi-catalog"
+    }
+  ],
+  "tool_call": false
+}

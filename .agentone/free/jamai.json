@@ -1,0 +1,75 @@
+{
+  "_generated_by": "registry.catalog",
+  "candidate_count": 4,
+  "candidates": [
+    {
+      "conditions": "Free tier access",
+      "model": "gemma-4-26b-a4b-it",
+      "model_name": "Gemma 4 (26B-A4B) (JamAI)",
+      "provider_model_id": "ellm/google/gemma-4-26B-A4B-it",
+      "source_ids": [
+        "jamai-source-0"
+      ],
+      "verdict": "free",
+      "verified": "2026-12-01"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "hunyuan-ocr",
+      "model_name": "ELLM HunyuanOCR (JamAI)",
+      "provider_model_id": "ellm/tencent/hunyuan-ocr",
+      "source_ids": [
+        "jamai-source-0"
+      ],
+      "verdict": "free",
+      "verified": "2026-12-01"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "qwen-2-audio-7b",
+      "model_name": "ELLM Qwen2 Audio (7B) (JamAI)",
+      "provider_model_id": "ellm/Qwen/Qwen-2-Audio-7B",
+      "source_ids": [
+        "jamai-source-0"
+      ],
+      "verdict": "free",
+      "verified": "2026-12-01"
+    },
+    {
+      "conditions": "Free tier access",
+      "model": "qwen3-6-35b-a3b",
+      "model_name": "ELLM Qwen 3.6 (35B-A3B) (JamAI)",
+      "provider_model_id": "ellm/Qwen/Qwen3.6-35B-A3B",
+      "source_ids": [
+        "jamai-source-0"
+      ],
+      "verdict": "free",
+      "verified": "2026-12-01"
+    }
+  ],
+  "generated_from": "free-reviews",
+  "name": "jamai",
+  "provider": "jamai",
+  "review_sources": [
+    {
+      "accessed": "2026-12-01",
+      "id": "jamai-source-0",
+      "title": "jamai.ai",
+      "url": "https://jamai.ai/"
+    }
+  ],
+  "reviewed_at": "2026-12-01",
+  "reviewed_count": 4,
+  "schema_version": 1,
+  "sources": [
+    "awesome-free-llm-apis",
+    "freellmapi-catalog",
+    "opencode-live-models",
+    "opencode-models-api",
+    "provider-docs",
+    "provider-models-api"
+  ],
+  "verdicts": {
+    "free": 4
+  }
+}

@@ -9,7 +9,7 @@
     "value": "https://integrate.api.nvidia.com/v1",
     "verified": "2026-11-24"
   },
-  "candidate_count": 36,
+  "candidate_count": 37,
   "candidates": [
     {
       "model": "deepseek-v3-1-terminus",
@@ -273,6 +273,16 @@
       "verified": "2026-11-24"
     },
     {
+      "model": "mistral-large-4-1t-a52b",
+      "model_name": "mistralai/mistral-large-4-1t-a52b",
+      "provider_model_id": "mistralai/mistral-large-4-1t-a52b",
+      "source_ids": [
+        "models-live"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-11-24"
+    },
+    {
       "conditions": "NVIDIA NIM hosted free trial/prototyping tier; free NVIDIA account + API key, no credit card required; subject to account credits and rate limits",
       "model": "nemotron-3-5-bolt-e4b",
       "model_name": "Nemotron 3.5 Bolt E4B",
@@ -496,7 +506,7 @@
     }
   ],
   "reviewed_at": "2026-11-24",
-  "reviewed_count": 36,
+  "reviewed_count": 37,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -508,6 +518,6 @@
   ],
   "verdicts": {
     "free": 13,
-    "rejected": 23
+    "rejected": 24
   }
 }

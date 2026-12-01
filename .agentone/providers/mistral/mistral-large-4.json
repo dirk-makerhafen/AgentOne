@@ -1,0 +1,106 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "mistral-large-4"
+  ],
+  "candidate_evidence": {
+    "api_bases": [
+      "https://api.mistral.ai/v1"
+    ],
+    "facts": {
+      "reasoning_vision_hint": true
+    },
+    "raw": {
+      "freellmapi-catalog": [
+        {
+          "contextWindow": 1048576,
+          "displayName": "mistral-large-4",
+          "enabled": true,
+          "intelligenceRank": 50,
+          "limits": {
+            "rpd": null,
+            "rpm": null,
+            "tpd": null,
+            "tpm": null
+          },
+          "modelId": "mistral-large-4",
+          "monthlyTokenBudget": "Free mode has included monthly API usage; amount and model caps depend on account. Do not assume the previous $10 figure.",
+          "platform": "mistral",
+          "premiumSince": "2026-10-30T08:32:08.411Z",
+          "quirks": [
+            {
+              "body": "Free mode has included monthly API usage; amount and model caps depend on account. Do not assume the previous $10 figure.. Text chat and streaming tested; model identity reported by provider, not independent weight verification. Verified 2026-10-30. https://docs.mistral.ai/admin/billing-usage/usage-limits",
+              "severity": "info",
+              "slug": "oct30-mistral-mistral-large-4",
+              "title": "Shared renewable free allowance"
+            }
+          ],
+          "quirks_resolved": [
+            {
+              "body": "On September 15, 2026 the Free-plan key returned x-ratelimit-limit-req-minute: 0 for this model on every attempt over 30 minutes, while Codestral, Ministral and Voxtral routes served at 30 to 750 RPM. The row is disabled until Mistral includes the model in the Free plan again. Retired Magistral and Medium 3 rows were removed.",
+              "severity": "warning",
+              "slug": "mistral-free-plan-zero-cap",
+              "title": "Free plan caps this model at 0 requests per minute"
+            },
+            {
+              "body": "Free mode has included monthly API usage; amount and model caps depend on account. Do not assume the previous $10 figure.. Text chat and streaming tested; model identity reported by provider, not independent weight verification. Verified 2026-10-30. https://docs.mistral.ai/admin/billing-usage/usage-limits",
+              "severity": "info",
+              "slug": "oct30-mistral-mistral-large-4",
+              "title": "Shared renewable free allowance"
+            }
+          ],
+          "sizeLabel": "—",
+          "speedRank": 10,
+          "supportsTools": true,
+          "supportsVision": true
+        }
+      ]
+    }
+  },
+  "catalog_enabled": true,
+  "catalog_intelligence_rank": 50,
+  "catalog_quirks": [
+    {
+      "body": "On September 15, 2026 the Free-plan key returned x-ratelimit-limit-req-minute: 0 for this model on every attempt over 30 minutes, while Codestral, Ministral and Voxtral routes served at 30 to 750 RPM. The row is disabled until Mistral includes the model in the Free plan again. Retired Magistral and Medium 3 rows were removed.",
+      "severity": "warning",
+      "slug": "mistral-free-plan-zero-cap",
+      "title": "Free plan caps this model at 0 requests per minute"
+    },
+    {
+      "body": "Free mode has included monthly API usage; amount and model caps depend on account. Do not assume the previous $10 figure.. Text chat and streaming tested; model identity reported by provider, not independent weight verification. Verified 2026-10-30. https://docs.mistral.ai/admin/billing-usage/usage-limits",
+      "severity": "info",
+      "slug": "oct30-mistral-mistral-large-4",
+      "title": "Shared renewable free allowance"
+    }
+  ],
+  "catalog_size_label": "—",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-01T01:30:13Z",
+  "context_window": 1048576,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "model": "mistral-large-4",
+  "name": "mistral-large-4",
+  "premium_since": "2026-10-30T08:32:08.411Z",
+  "provider": "mistral",
+  "provider_model_id": "mistral-large-4",
+  "provider_model_ids": [
+    "mistral-large-4"
+  ],
+  "quota_label": "Free mode has included monthly API usage; amount and model caps depend on account. Do not assume the previous $10 figure.",
+  "sources": [
+    {
+      "provider": "mistral",
+      "raw_id": "mistral-large-4",
+      "source": "freellmapi-catalog"
+    }
+  ],
+  "tool_call": true
+}

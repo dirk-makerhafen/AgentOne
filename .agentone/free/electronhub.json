@@ -1,252 +1,201 @@
 {
   "_generated_by": "registry.catalog",
-  "api_base": {
-    "source_ids": [
-      "electronhub-source-0"
-    ],
-    "status": "verified",
-    "value": "https://api.electronhub.ai/v1",
-    "verified": "2026-11-28"
-  },
-  "candidate_count": 101,
+  "candidate_count": 93,
   "candidates": [
     {
-      "conditions": "Free tier access",
-      "model": "codestral",
-      "model_name": "Codestral 2508 (ElectronHub)",
-      "provider_model_id": "codestral-2508",
-      "source_ids": [
-        "electronhub-source-0",
-        "electronhub-source-1",
-        "electronhub-source-2",
-        "electronhub-source-3"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-28"
-    },
-    {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "command-r",
       "model_name": "Command R (08-2024) (ElectronHub)",
       "provider_model_id": "command-r-08-2024",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "deepseek-v4-flash",
       "model_name": "DeepSeek V4 Flash (ElectronHub)",
       "provider_model_id": "deepseek-v4-flash",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
-      "model": "devstral",
-      "model_name": "Mistral: Devstral 2512 (ElectronHub)",
-      "provider_model_id": "devstral-2512",
-      "source_ids": [
-        "electronhub-source-0",
-        "electronhub-source-1",
-        "electronhub-source-2",
-        "electronhub-source-3"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-28"
-    },
-    {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "flux-2-flex",
       "model_name": "FLUX.2 Flex",
       "provider_model_id": "flux-2-flex",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "gemini-2-5-flash",
       "model_name": "Gemini 2.5 Flash (ElectronHub)",
       "provider_model_id": "gemini-2.5-flash",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "gemini-2-5-flash-lite",
       "model_name": "Gemini 2.5 Flash-Lite (ElectronHub)",
       "provider_model_id": "gemini-2.5-flash-lite",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "gemini-3-5-flash-lite",
       "model_name": "Gemini 3.5 Flash Lite (ElectronHub)",
       "provider_model_id": "gemini-3.5-flash-lite",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "gemini-3-8-flash-lite-tts",
       "model_name": "Google: Gemini 3.8 Flash Lite TTS (ElectronHub)",
       "provider_model_id": "gemini-3.8-flash-lite-tts",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "gemini-3-8-flash-tts",
       "model_name": "Google: Gemini 3.8 Flash TTS (ElectronHub)",
       "provider_model_id": "gemini-3.8-flash-tts",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "gemma-2-27b-it",
       "model_name": "Google: Gemma 2 27B (ElectronHub)",
       "provider_model_id": "gemma-2-27b-it",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "gemma-2-9b-it",
       "model_name": "Gemma 2 9B (ElectronHub)",
       "provider_model_id": "gemma-2-9b-it",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "gemma-3-12b-it",
       "model_name": "gemma 3 12b it (ElectronHub)",
       "provider_model_id": "gemma-3-12b-it",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "gemma-3-1b-it",
       "model_name": "Gemma 3 1B (ElectronHub)",
       "provider_model_id": "gemma-3-1b-it",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "gemma-3-27b-it",
       "model_name": "Google: Gemma 3 27B (ElectronHub)",
       "provider_model_id": "gemma-3-27b-it",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "gemma-3-4b-it",
       "model_name": "gemma 3 4b it (ElectronHub)",
       "provider_model_id": "gemma-3-4b-it",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "gemma-4-26b-a4b-it",
       "model_name": "Gemma 4 26B A4B (ElectronHub)",
       "provider_model_id": "gemma-4-26b-a4b-it",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
       "limits": {
@@ -254,7 +203,12 @@
       },
       "model": "gemma-4-31b-animus",
       "model_name": "HuggingFace: Gemma-4-31B-Animus-V14.1",
-      "provider_model_id": "gemma-4-31b-animus-v14.1"
+      "provider_model_id": "gemma-4-31b-animus-v14.1",
+      "source_ids": [
+        "electronhub-source-5"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-12-01"
     },
     {
       "limits": {
@@ -262,21 +216,25 @@
       },
       "model": "gemma-4-31b-artemis-31b",
       "model_name": "HuggingFace: Gemma-4-31B-Artemis-31B-v1.2",
-      "provider_model_id": "gemma-4-31b-artemis-31b-v1.2"
+      "provider_model_id": "gemma-4-31b-artemis-31b-v1.2",
+      "source_ids": [
+        "electronhub-source-5"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "gemma-4-31b-aura-large",
       "model_name": "Gemma-4-31B-Aura-Large-v1.1 (ElectronHub)",
       "provider_model_id": "gemma-4-31b-aura-large-v1.1",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
       "limits": {
@@ -284,7 +242,12 @@
       },
       "model": "gemma-4-31b-claude-opus-distill",
       "model_name": "HuggingFace: Gemma-4-31B-Claude-Opus-Distill-v2",
-      "provider_model_id": "gemma-4-31b-claude-opus-distill-v2"
+      "provider_model_id": "gemma-4-31b-claude-opus-distill-v2",
+      "source_ids": [
+        "electronhub-source-5"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-12-01"
     },
     {
       "limits": {
@@ -292,7 +255,12 @@
       },
       "model": "gemma-4-31b-cognitive-unshackled",
       "model_name": "HuggingFace: Gemma-4-31B-Cognitive-Unshackled",
-      "provider_model_id": "gemma-4-31b-cognitive-unshackled"
+      "provider_model_id": "gemma-4-31b-cognitive-unshackled",
+      "source_ids": [
+        "electronhub-source-5"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-12-01"
     },
     {
       "limits": {
@@ -300,7 +268,12 @@
       },
       "model": "gemma-4-31b-gutenberg",
       "model_name": "HuggingFace: Gemma-4-31B-Gutenberg",
-      "provider_model_id": "gemma-4-31b-gutenberg"
+      "provider_model_id": "gemma-4-31b-gutenberg",
+      "source_ids": [
+        "electronhub-source-5"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-12-01"
     },
     {
       "limits": {
@@ -308,21 +281,25 @@
       },
       "model": "gemma-4-31b-isometry-rp",
       "model_name": "HuggingFace: Gemma-4-31B-Isometry-RP",
-      "provider_model_id": "gemma-4-31b-isometry-rp"
+      "provider_model_id": "gemma-4-31b-isometry-rp",
+      "source_ids": [
+        "electronhub-source-5"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "gemma-4-31b-it",
       "model_name": "Gemma 4 31B (ElectronHub)",
       "provider_model_id": "gemma-4-31b-it",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
       "limits": {
@@ -330,7 +307,12 @@
       },
       "model": "gemma-4-31b-meromero",
       "model_name": "HuggingFace: Gemma-4-31B-MeroMero-v2",
-      "provider_model_id": "gemma-4-31b-meromero-v2"
+      "provider_model_id": "gemma-4-31b-meromero-v2",
+      "source_ids": [
+        "electronhub-source-5"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-12-01"
     },
     {
       "limits": {
@@ -338,7 +320,12 @@
       },
       "model": "gemma-4-31b-novelist",
       "model_name": "HuggingFace: Gemma-4-31B-Novelist",
-      "provider_model_id": "gemma-4-31b-novelist"
+      "provider_model_id": "gemma-4-31b-novelist",
+      "source_ids": [
+        "electronhub-source-5"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-12-01"
     },
     {
       "limits": {
@@ -346,7 +333,12 @@
       },
       "model": "gemma-4-31b-pantheon-reasoning-1-1",
       "model_name": "HuggingFace: Gemma-4-31B-Pantheon-Reasoning-1.1",
-      "provider_model_id": "gemma-4-31b-pantheon-reasoning-1.1"
+      "provider_model_id": "gemma-4-31b-pantheon-reasoning-1.1",
+      "source_ids": [
+        "electronhub-source-5"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-12-01"
     },
     {
       "limits": {
@@ -354,7 +346,12 @@
       },
       "model": "gemma-4-31b-solar-dawn",
       "model_name": "HuggingFace: Gemma-4-31B-Solar-Dawn",
-      "provider_model_id": "gemma-4-31b-solar-dawn"
+      "provider_model_id": "gemma-4-31b-solar-dawn",
+      "source_ids": [
+        "electronhub-source-5"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-12-01"
     },
     {
       "limits": {
@@ -362,7 +359,12 @@
       },
       "model": "gemma-4-31b-sprinkle-vanilla",
       "model_name": "HuggingFace: Gemma-4-31B-Sprinkle-Vanilla",
-      "provider_model_id": "gemma-4-31b-sprinkle-vanilla"
+      "provider_model_id": "gemma-4-31b-sprinkle-vanilla",
+      "source_ids": [
+        "electronhub-source-5"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-12-01"
     },
     {
       "limits": {
@@ -370,7 +372,12 @@
       },
       "model": "gemma-4-31b-styletune",
       "model_name": "HuggingFace: Gemma-4-31B-StyleTune",
-      "provider_model_id": "gemma-4-31b-styletune"
+      "provider_model_id": "gemma-4-31b-styletune",
+      "source_ids": [
+        "electronhub-source-5"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-12-01"
     },
     {
       "limits": {
@@ -378,203 +385,194 @@
       },
       "model": "gemma-4-31b-versipellis",
       "model_name": "HuggingFace: Gemma-4-31B-Versipellis",
-      "provider_model_id": "gemma-4-31b-versipellis"
+      "provider_model_id": "gemma-4-31b-versipellis",
+      "source_ids": [
+        "electronhub-source-5"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "glm-4-5-air",
       "model_name": "ZhipuAI: GLM 4.5 Air (ElectronHub)",
       "provider_model_id": "glm-4.5-air",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "glm-4-7-flash",
       "model_name": "GLM 4.7 Flash (ElectronHub)",
       "provider_model_id": "glm-4.7-flash",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "gpt-4-1",
       "model_name": "GPT 4.1 (ElectronHub)",
       "provider_model_id": "gpt-4.1",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "gpt-4-1-mini",
       "model_name": "GPT 4.1 Mini (ElectronHub)",
       "provider_model_id": "gpt-4.1-mini",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "gpt-4o",
       "model_name": "GPT 4o (ElectronHub)",
       "provider_model_id": "gpt-4o",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "gpt-4o-mini",
       "model_name": "GPT 4o Mini (ElectronHub)",
       "provider_model_id": "gpt-4o-mini",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "gpt-5-4-mini",
       "model_name": "GPT 5.4 Mini (ElectronHub)",
       "provider_model_id": "gpt-5.4-mini",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "gpt-5-4-nano",
       "model_name": "GPT 5.4 Nano (ElectronHub)",
       "provider_model_id": "gpt-5.4-nano",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "gpt-5-6-luna",
       "model_name": "GPT-5.6 Luna (ElectronHub)",
       "provider_model_id": "gpt-5.6-luna",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "gpt-5-mini",
       "model_name": "GPT 5 Mini (ElectronHub)",
       "provider_model_id": "gpt-5-mini",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "gpt-5-nano",
       "model_name": "GPT 5 Nano (ElectronHub)",
       "provider_model_id": "gpt-5-nano",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "gpt-6-luna",
       "model_name": "OpenAI: GPT-6 Luna (ElectronHub)",
       "provider_model_id": "gpt-6-luna",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance. Also available as gpt-oss-120b:free (uses Neutrinos, no subscription)",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "gpt-oss-120b",
       "model_name": "GPT OSS 120B (ElectronHub)",
       "provider_model_id": "gpt-oss-120b",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance. Also available as gpt-oss-20b:free (uses Neutrinos, no subscription)",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "gpt-oss-20b",
       "model_name": "OpenAI: GPT OSS 20B (ElectronHub)",
       "provider_model_id": "gpt-oss-20b",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
       "limits": {
@@ -582,91 +580,77 @@
       },
       "model": "halloumi-8b",
       "model_name": "OumiAI: Halloumi 8B",
-      "provider_model_id": "halloumi-8b"
+      "provider_model_id": "halloumi-8b",
+      "source_ids": [
+        "electronhub-source-5"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "hermes-4-14b",
       "model_name": "Hermes 4 14B (ElectronHub)",
       "provider_model_id": "hermes-4-14b",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "humain-tts",
       "model_name": "Humain: TTS (ElectronHub)",
       "provider_model_id": "humain-tts",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "hunyuan-a13b",
       "model_name": "Hunyuan A13B Instruct (ElectronHub)",
       "provider_model_id": "hunyuan-a13b-instruct",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "hy4",
       "model_name": "Tencent: Hy4 Preview (ElectronHub)",
       "provider_model_id": "hy4-preview",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "l3-lunaris-8b",
       "model_name": "L3 8B Lunaris v1 (ElectronHub)",
       "provider_model_id": "l3-lunaris-8b",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
-    },
-    {
-      "conditions": "Free tier access",
-      "model": "labs-devstral-small",
-      "model_name": "Devstral Small 2 (ElectronHub)",
-      "provider_model_id": "labs-devstral-small-2512",
-      "source_ids": [
-        "electronhub-source-0",
-        "electronhub-source-1",
-        "electronhub-source-2",
-        "electronhub-source-3"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
       "limits": {
@@ -674,399 +658,308 @@
       },
       "model": "llama-3-1-8b-lexi-uncensored",
       "model_name": "Orenguteng: Llama 3.1 8B Lexi v2",
-      "provider_model_id": "llama-3.1-8b-lexi-uncensored-v2"
+      "provider_model_id": "llama-3.1-8b-lexi-uncensored-v2",
+      "source_ids": [
+        "electronhub-source-5"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "llama-3-2-3b",
       "model_name": "Llama 3.2 3B (ElectronHub)",
       "provider_model_id": "llama-3.2-3b",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "llama-4-scout-17b-16e",
       "model_name": "Llama 4 Scout (ElectronHub)",
       "provider_model_id": "llama-4-scout-17b-16e-instruct",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "longcat-flash",
       "model_name": "LongCat Flash Chat (ElectronHub)",
       "provider_model_id": "longcat-flash-chat",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "mimo-v2-6-flash",
       "model_name": "Xiaomi: MiMo V2.6 Flash (ElectronHub)",
       "provider_model_id": "mimo-v2.6-flash",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "mimo-v2-6-flash-mopd",
       "model_name": "MiMo-V2.6-Flash-MOPD (ElectronHub)",
       "provider_model_id": "mimo-v2.6-flash-mopd",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "minimax-m2-5",
       "model_name": "MiniMax M2.5 (ElectronHub)",
       "provider_model_id": "minimax-m2.5",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "minimax-m2-7",
       "model_name": "MiniMax M2.7 (ElectronHub)",
       "provider_model_id": "minimax-m2.7",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "minimax-m3",
       "model_name": "MiniMax M3 (ElectronHub)",
       "provider_model_id": "minimax-m3",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "minimax-m3-1-flash",
       "model_name": "MiniMax M3.1 Flash",
       "provider_model_id": "minimax-m3.1-flash",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "ministral-14b",
       "model_name": "Ministral 14B (2512) (ElectronHub)",
       "provider_model_id": "ministral-14b-2512",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "ministral-3b",
       "model_name": "Ministral 3B (2512) (ElectronHub)",
       "provider_model_id": "ministral-3b-2512",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "ministral-8b",
       "model_name": "Ministral 8B (2512) (ElectronHub)",
       "provider_model_id": "ministral-8b-2512",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
-      "model": "mistral-large",
-      "model_name": "Mistral: Mistral Large 3 (ElectronHub)",
-      "provider_model_id": "mistral-large-2512",
-      "source_ids": [
-        "electronhub-source-0",
-        "electronhub-source-1",
-        "electronhub-source-2",
-        "electronhub-source-3"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-28"
-    },
-    {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "mistral-medium-3-5",
       "model_name": "Mistral: Mistral Medium 3.5 (ElectronHub)",
       "provider_model_id": "mistral-medium-3-5",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
-      "model": "mistral-small",
-      "model_name": "Mistral: Mistral Small 4 (ElectronHub)",
-      "provider_model_id": "mistral-small-2603",
-      "source_ids": [
-        "electronhub-source-0",
-        "electronhub-source-1",
-        "electronhub-source-2",
-        "electronhub-source-3"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-28"
-    },
-    {
-      "conditions": "Free tier access",
-      "model": "mistral-small-3-1-24b",
-      "model_name": "Mistral: Mistral Small 3.1 24B (ElectronHub)",
-      "provider_model_id": "mistral-small-3.1-24b-instruct",
-      "source_ids": [
-        "electronhub-source-0",
-        "electronhub-source-1",
-        "electronhub-source-2",
-        "electronhub-source-3"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-28"
-    },
-    {
-      "conditions": "Free tier access",
-      "model": "mistral-small-3-2-24b",
-      "model_name": "Mistral Small 3.2 24B (ElectronHub)",
-      "provider_model_id": "mistral-small-3.2-24b-instruct",
-      "source_ids": [
-        "electronhub-source-0",
-        "electronhub-source-1",
-        "electronhub-source-2",
-        "electronhub-source-3"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-28"
-    },
-    {
-      "conditions": "Free tier access",
       "model": "mytho-max-l2-13b",
       "model_name": "MythoMax L2 13B (ElectronHub)",
       "provider_model_id": "mytho-max-l2-13b",
       "source_ids": [
-        "electronhub-source-0",
-        "electronhub-source-1",
-        "electronhub-source-2",
-        "electronhub-source-3"
+        "electronhub-source-5"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "rejected",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "nemotron-3-5-lightning",
       "model_name": "Nemotron 3.5 Lightning (ElectronHub)",
       "provider_model_id": "nemotron-3.5-lightning",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "nemotron-3-nano-omni-30b-a3b",
       "model_name": "Nemotron 3 Nano Omni  (ElectronHub)",
       "provider_model_id": "nemotron-3-nano-omni-30b-a3b-reasoning",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "nemotron-3-ultra-550b-a55b",
       "model_name": "Nemotron 3 Ultra (ElectronHub)",
       "provider_model_id": "nemotron-3-ultra-550b-a55b",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "north-mini-code-1-0",
       "model_name": "North Mini Code (ElectronHub)",
       "provider_model_id": "north-mini-code-1-0",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
-      "model": "open-mistral-nemo",
-      "model_name": "Open Mistral Nemo 2407 (ElectronHub)",
-      "provider_model_id": "open-mistral-nemo-2407",
-      "source_ids": [
-        "electronhub-source-0",
-        "electronhub-source-1",
-        "electronhub-source-2",
-        "electronhub-source-3"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-28"
-    },
-    {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "phi-4",
       "model_name": "phi 4 (ElectronHub)",
       "provider_model_id": "phi-4",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "qwen-2-5-72b",
       "model_name": "Qwen2.5 72B Instruct (ElectronHub)",
       "provider_model_id": "qwen-2.5-72b-instruct",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "qwen-2-5-7b",
       "model_name": "Qwen2.5 7B Instruct (ElectronHub)",
       "provider_model_id": "qwen-2.5-7b-instruct",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "qwen-2-5-coder-32b",
       "model_name": "Qwen2.5 Coder 32B Instruct (ElectronHub)",
       "provider_model_id": "qwen-2.5-coder-32b-instruct",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "qwen3-30b-a3b",
       "model_name": "Qwen3 30B A3B Instruct 2507 (ElectronHub)",
       "provider_model_id": "qwen3-30b-a3b-instruct-2507",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
       "limits": {
@@ -1074,7 +967,12 @@
       },
       "model": "qwen3-5-27b-anko",
       "model_name": "HuggingFace: Qwen3.5-27B-Anko",
-      "provider_model_id": "qwen3.5-27b-anko"
+      "provider_model_id": "qwen3.5-27b-anko",
+      "source_ids": [
+        "electronhub-source-5"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-12-01"
     },
     {
       "limits": {
@@ -1082,7 +980,12 @@
       },
       "model": "qwen3-5-27b-blossom-v6-4-derestricted",
       "model_name": "HuggingFace: Qwen3.5-27B-Blossom-V6.4-Derestricted",
-      "provider_model_id": "qwen3.5-27b-blossom-v6.4-derestricted"
+      "provider_model_id": "qwen3.5-27b-blossom-v6.4-derestricted",
+      "source_ids": [
+        "electronhub-source-5"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-12-01"
     },
     {
       "limits": {
@@ -1090,35 +993,38 @@
       },
       "model": "qwen3-5-27b-bluestar-v3-derestricted",
       "model_name": "HuggingFace: Qwen3.5-27B-BlueStar-v3-Derestricted",
-      "provider_model_id": "qwen3.5-27b-bluestar-v3-derestricted"
+      "provider_model_id": "qwen3.5-27b-bluestar-v3-derestricted",
+      "source_ids": [
+        "electronhub-source-5"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "qwen3-7-flash",
       "model_name": "Qwen3.7 Flash (ElectronHub)",
       "provider_model_id": "qwen3.7-flash",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "qwen3-8-27b",
       "model_name": "Qwen3.8 27B (ElectronHub)",
       "provider_model_id": "qwen3.8-27b",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
       "limits": {
@@ -1126,7 +1032,12 @@
       },
       "model": "qwen3-8-27b-arliai",
       "model_name": "HuggingFace: Qwen3.8-27B",
-      "provider_model_id": "qwen3.8-27b-arliai"
+      "provider_model_id": "qwen3.8-27b-arliai",
+      "source_ids": [
+        "electronhub-source-5"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-12-01"
     },
     {
       "limits": {
@@ -1134,7 +1045,12 @@
       },
       "model": "qwen3-8-27b-grug-27b",
       "model_name": "HuggingFace: Qwen3.8-27B-grug-27b-v2",
-      "provider_model_id": "qwen3.8-27b-grug-27b-v2"
+      "provider_model_id": "qwen3.8-27b-grug-27b-v2",
+      "source_ids": [
+        "electronhub-source-5"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-12-01"
     },
     {
       "limits": {
@@ -1142,21 +1058,25 @@
       },
       "model": "qwen3-8-27b-heimdallr",
       "model_name": "HuggingFace: Qwen3.8-27B-Heimdallr",
-      "provider_model_id": "qwen3.8-27b-heimdallr"
+      "provider_model_id": "qwen3.8-27b-heimdallr",
+      "source_ids": [
+        "electronhub-source-5"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "qwen3-8-27b-omnimerge",
       "model_name": "Qwen3.8-27B-Omnimerge-v6 (ElectronHub)",
       "provider_model_id": "qwen3.8-27b-omnimerge-v6",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
       "limits": {
@@ -1164,7 +1084,12 @@
       },
       "model": "qwen3-8-27b-qwopus3-8-flash",
       "model_name": "HuggingFace: Qwen3.8-27B-Qwopus3.8-Flash",
-      "provider_model_id": "qwen3.8-27b-qwopus3.8-flash"
+      "provider_model_id": "qwen3.8-27b-qwopus3.8-flash",
+      "source_ids": [
+        "electronhub-source-5"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-12-01"
     },
     {
       "limits": {
@@ -1172,49 +1097,51 @@
       },
       "model": "qwen3-8-27b-serenity",
       "model_name": "HuggingFace: Qwen3.8-27B-Serenity",
-      "provider_model_id": "qwen3.8-27b-serenity"
+      "provider_model_id": "qwen3.8-27b-serenity",
+      "source_ids": [
+        "electronhub-source-5"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "qwen3-8-27b-swift",
       "model_name": "Qwen3.8-27B-Swift (ElectronHub)",
       "provider_model_id": "qwen3.8-27b-swift",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "qwen3-8-flash",
       "model_name": "Qwen3.8 Flash (ElectronHub)",
       "provider_model_id": "qwen3.8-flash",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "qwen3-8-flash-next",
       "model_name": "Qwen3.8-Flash-Next (ElectronHub)",
       "provider_model_id": "qwen3.8-flash-next",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
       "limits": {
@@ -1222,96 +1149,113 @@
       },
       "model": "qwen3-8-omni-flash",
       "model_name": "Alibaba: Qwen3.8 Omni Flash",
-      "provider_model_id": "qwen3.8-omni-flash"
+      "provider_model_id": "qwen3.8-omni-flash",
+      "source_ids": [
+        "electronhub-source-5"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "qwen3-coder-30-a3b",
       "model_name": "Qwen3 Coder 30B A3B Instruct (ElectronHub)",
       "provider_model_id": "qwen3-coder-30-a3b-instruct",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "realvisxl-5-0",
       "model_name": "RealVisXL 5.0",
       "provider_model_id": "realvisxl-5.0",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "step-3-5-flash",
       "model_name": "Step 3.5 Flash (ElectronHub)",
       "provider_model_id": "step-3.5-flash",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
+      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "step-3-7-flash",
       "model_name": "Step 3.7 Flash (ElectronHub)",
       "provider_model_id": "step-3.7-flash",
       "source_ids": [
-        "electronhub-source-0",
         "electronhub-source-1",
-        "electronhub-source-2",
         "electronhub-source-3"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-01"
     }
   ],
   "generated_from": "free-reviews",
+  "limits": {
+    "rpd": 200,
+    "rpm": 5
+  },
   "name": "electronhub",
   "provider": "electronhub",
   "review_sources": [
     {
-      "accessed": "2026-11-28",
+      "accessed": "2026-12-01",
       "id": "electronhub-source-0",
       "title": "www.electronhub.ai",
       "url": "https://www.electronhub.ai/"
     },
     {
-      "accessed": "2026-11-28",
+      "accessed": "2026-12-01",
       "id": "electronhub-source-1",
-      "title": "www.electronhub.ai",
+      "title": "www.electronhub.ai/pricing",
       "url": "https://www.electronhub.ai/pricing"
     },
     {
-      "accessed": "2026-11-28",
+      "accessed": "2026-12-01",
       "id": "electronhub-source-2",
-      "title": "docs.electronhub.ai",
+      "title": "docs.electronhub.ai/getting-started/introduction",
       "url": "https://docs.electronhub.ai/getting-started/introduction"
     },
     {
-      "accessed": "2026-11-28",
+      "accessed": "2026-12-01",
       "id": "electronhub-source-3",
-      "title": "docs.electronhub.ai",
+      "title": "docs.electronhub.ai/billing/model-access",
       "url": "https://docs.electronhub.ai/billing/model-access"
+    },
+    {
+      "accessed": "2026-12-01",
+      "id": "electronhub-source-4",
+      "title": "docs.electronhub.ai/getting-started/rate-limits",
+      "url": "https://docs.electronhub.ai/getting-started/rate-limits"
+    },
+    {
+      "accessed": "2026-12-01",
+      "id": "electronhub-source-5",
+      "title": "api.electronhub.ai/v1/models",
+      "url": "https://api.electronhub.ai/v1/models"
     }
   ],
-  "reviewed_at": "2026-11-28",
-  "reviewed_count": 77,
+  "reviewed_at": "2026-12-01",
+  "reviewed_count": 93,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -1322,6 +1266,7 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 77
+    "payment_gated": 68,
+    "rejected": 25
   }
 }

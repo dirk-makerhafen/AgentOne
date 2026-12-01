@@ -1,0 +1,90 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ELLM HunyuanOCR (JamAI)",
+    "ellm/tencent/hunyuan-ocr"
+  ],
+  "catalog_enabled": true,
+  "catalog_intelligence_rank": 5,
+  "catalog_quirks": [
+    {
+      "body": "3M ELLM chat tokens/month shared per organization. Synthetic document correctly read, normal and streaming; specialist OCR, not general-purpose chat Verified 2026-10-30. https://www.jamaibase.com/pricing Enter the PAT and project ID separately in provider setup. Both are required; raw import/export uses project_id:PAT. Third-party paid models are excluded.",
+      "severity": "info",
+      "slug": "oct30-jamai-ellm-tencent-hunyuan-ocr",
+      "title": "Shared renewable free allowance"
+    }
+  ],
+  "catalog_size_label": "—",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-01T01:30:13Z",
+  "context_window": 8196,
+  "generated_from": "free-candidates",
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "model": "hunyuan-ocr",
+  "name": "ELLM HunyuanOCR (JamAI)",
+  "provider": "jamai",
+  "provider_model_ids": [
+    "ellm/tencent/hunyuan-ocr"
+  ],
+  "quota_label": "3M ELLM chat tokens/month shared per organization",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": 8196,
+        "displayName": "ELLM HunyuanOCR (JamAI)",
+        "enabled": true,
+        "intelligenceRank": 5,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "modelId": "ellm/tencent/hunyuan-ocr",
+        "monthlyTokenBudget": "3M ELLM chat tokens/month shared per organization",
+        "platform": "jamai",
+        "premiumSince": "2026-10-30T08:32:08.411Z",
+        "quirks": [
+          {
+            "body": "3M ELLM chat tokens/month shared per organization. Synthetic document correctly read, normal and streaming; specialist OCR, not general-purpose chat Verified 2026-10-30. https://www.jamaibase.com/pricing Enter the PAT and project ID separately in provider setup. Both are required; raw import/export uses project_id:PAT. Third-party paid models are excluded.",
+            "severity": "info",
+            "slug": "oct30-jamai-ellm-tencent-hunyuan-ocr",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "3M ELLM chat tokens/month shared per organization. Synthetic document correctly read, normal and streaming; specialist OCR, not general-purpose chat Verified 2026-10-30. https://www.jamaibase.com/pricing Enter the PAT and project ID separately in provider setup. Both are required; raw import/export uses project_id:PAT. Third-party paid models are excluded.",
+            "severity": "info",
+            "slug": "oct30-jamai-ellm-tencent-hunyuan-ocr",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "sizeLabel": "—",
+        "speedRank": 10,
+        "supportsTools": false,
+        "supportsVision": true
+      }
+    ]
+  },
+  "reasoning_vision_hint": true,
+  "sources": [
+    {
+      "provider": "jamai",
+      "raw_id": "ellm/tencent/hunyuan-ocr",
+      "source": "freellmapi-catalog"
+    }
+  ],
+  "tool_call": false,
+  "variants": [
+    "ellm/tencent/hunyuan-ocr"
+  ]
+}

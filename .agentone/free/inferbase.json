@@ -300,13 +300,22 @@
       "verified": "2026-11-28"
     },
     {
+      "conditions": "Free tier access",
       "limits": {
         "requests_per_month": 5000,
         "rpm": 10
       },
       "model": "microsoft-phi-4",
       "model_name": "Phi 4",
-      "provider_model_id": "microsoft-phi-4"
+      "provider_model_id": "microsoft-phi-4",
+      "source_ids": [
+        "inferbase-source-0",
+        "inferbase-source-1",
+        "inferbase-source-2",
+        "inferbase-source-3"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
     },
     {
       "conditions": "Free tier access",
@@ -615,13 +624,22 @@
       "verified": "2026-11-28"
     },
     {
+      "conditions": "Free tier access",
       "limits": {
         "requests_per_month": 5000,
         "rpm": 10
       },
       "model": "qwen3-vl-30b-a3b",
       "model_name": "Qwen 3 VL 30B A3B Instruct",
-      "provider_model_id": "qwen3-vl-30b-a3b-instruct"
+      "provider_model_id": "qwen3-vl-30b-a3b-instruct",
+      "source_ids": [
+        "inferbase-source-0",
+        "inferbase-source-1",
+        "inferbase-source-2",
+        "inferbase-source-3"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-28"
     },
     {
       "conditions": "Free tier access",
@@ -671,7 +689,7 @@
     }
   ],
   "reviewed_at": "2026-11-28",
-  "reviewed_count": 36,
+  "reviewed_count": 38,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -682,6 +700,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 36
+    "free": 38
   }
 }

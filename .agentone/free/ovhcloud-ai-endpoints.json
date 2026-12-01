@@ -43,13 +43,20 @@
       "verified": "2026-11-26"
     },
     {
+      "conditions": "Public Cloud Free Trial: $200 credit valid for one month. API key required from OVHcloud account. Rate limits apply per project and per model.",
       "limits": {
         "rpm": 2,
         "rpm_ip": 2
       },
       "model": "llama-3-3-70b",
       "model_name": "Llama 3.3 70B (OVH)",
-      "provider_model_id": "Meta-Llama-3_3-70B-Instruct"
+      "provider_model_id": "Meta-Llama-3_3-70B-Instruct",
+      "source_ids": [
+        "ovhcloud-free-ai",
+        "ovhcloud-docs"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-26"
     },
     {
       "conditions": "Public Cloud Free Trial: $200 credit valid for one month. API key required from OVHcloud account. Rate limits apply per project and per model.",
@@ -68,13 +75,20 @@
       "verified": "2026-11-26"
     },
     {
+      "conditions": "Public Cloud Free Trial: $200 credit valid for one month. API key required from OVHcloud account. Rate limits apply per project and per model.",
       "limits": {
         "rpm": 2,
         "rpm_ip": 2
       },
       "model": "qwen2-5-vl-72b",
       "model_name": "Qwen2.5 VL 72B (OVH)",
-      "provider_model_id": "Qwen2.5-VL-72B-Instruct"
+      "provider_model_id": "Qwen2.5-VL-72B-Instruct",
+      "source_ids": [
+        "ovhcloud-free-ai",
+        "ovhcloud-docs"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-26"
     },
     {
       "conditions": "Public Cloud Free Trial: $200 credit valid for one month. API key required from OVHcloud account. Rate limits apply per project and per model.",
@@ -194,7 +208,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 9,
+  "reviewed_count": 11,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -205,6 +219,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 9
+    "free": 11
   }
 }

@@ -44,13 +44,20 @@
       "verified": "2026-11-26"
     },
     {
+      "conditions": "Available with trial API key (1000 calls/month, 20 rpm per chat model). Embedding models use separate pricing.",
       "limits": {
         "rpd": 33,
         "rpm": 20
       },
       "model": "command-a",
       "model_name": "Command-A (03-2025)",
-      "provider_model_id": "command-a-03-2025"
+      "provider_model_id": "command-a-03-2025",
+      "source_ids": [
+        "cohere-api-keys",
+        "cohere-models"
+      ],
+      "verdict": "free",
+      "verified": "2026-11-26"
     },
     {
       "conditions": "Available with trial API key (1000 calls/month, 20 rpm per chat model). Embedding models use separate pricing.",
@@ -292,7 +299,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 15,
+  "reviewed_count": 16,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -303,6 +310,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 15
+    "free": 16
   }
 }

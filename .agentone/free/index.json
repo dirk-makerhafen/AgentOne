@@ -1,14 +1,14 @@
 {
   "_generated_by": "registry.catalog",
   "counts": {
-    "candidates": 746,
-    "free": 374,
+    "candidates": 745,
+    "free": 309,
     "needs_followup": 64,
-    "payment_gated": 64,
-    "providers": 80,
-    "rejected": 214,
-    "reviewed": 716,
-    "unreviewed": 30
+    "payment_gated": 134,
+    "providers": 82,
+    "rejected": 238,
+    "reviewed": 745,
+    "unreviewed": 0
   },
   "generated_from": "free-reviews",
   "providers": [
@@ -179,9 +179,9 @@
       "file": "cohere.json",
       "name": "Cohere",
       "provider": "cohere",
-      "reviewed_count": 15,
+      "reviewed_count": 16,
       "verdicts": {
-        "free": 15
+        "free": 16
       }
     },
     {
@@ -205,13 +205,14 @@
       }
     },
     {
-      "candidate_count": 101,
+      "candidate_count": 93,
       "file": "electronhub.json",
       "name": "electronhub",
       "provider": "electronhub",
-      "reviewed_count": 77,
+      "reviewed_count": 93,
       "verdicts": {
-        "free": 77
+        "payment_gated": 68,
+        "rejected": 25
       }
     },
     {
@@ -331,9 +332,19 @@
       "file": "inferbase.json",
       "name": "inferbase",
       "provider": "inferbase",
-      "reviewed_count": 36,
+      "reviewed_count": 38,
       "verdicts": {
-        "free": 36
+        "free": 38
+      }
+    },
+    {
+      "candidate_count": 4,
+      "file": "jamai.json",
+      "name": "jamai",
+      "provider": "jamai",
+      "reviewed_count": 4,
+      "verdicts": {
+        "free": 4
       }
     },
     {
@@ -467,13 +478,13 @@
       }
     },
     {
-      "candidate_count": 8,
+      "candidate_count": 9,
       "file": "mistral.json",
       "name": "Mistral",
       "provider": "mistral",
-      "reviewed_count": 7,
+      "reviewed_count": 9,
       "verdicts": {
-        "payment_gated": 7
+        "payment_gated": 9
       }
     },
     {
@@ -507,6 +518,16 @@
       }
     },
     {
+      "candidate_count": 1,
+      "file": "nabh.json",
+      "name": "nabh",
+      "provider": "nabh",
+      "reviewed_count": 1,
+      "verdicts": {
+        "free": 1
+      }
+    },
+    {
       "candidate_count": 2,
       "file": "nova.json",
       "name": "Nova",
@@ -527,24 +548,24 @@
       }
     },
     {
-      "candidate_count": 36,
+      "candidate_count": 37,
       "file": "nvidia-nim.json",
       "name": "Nvidia",
       "provider": "nvidia-nim",
-      "reviewed_count": 36,
+      "reviewed_count": 37,
       "verdicts": {
         "free": 13,
-        "rejected": 23
+        "rejected": 24
       }
     },
     {
-      "candidate_count": 4,
+      "candidate_count": 2,
       "file": "opencode-go.json",
       "name": "OpenCode Go",
       "provider": "opencode-go",
-      "reviewed_count": 4,
+      "reviewed_count": 2,
       "verdicts": {
-        "rejected": 4
+        "rejected": 2
       }
     },
     {
@@ -573,9 +594,9 @@
       "file": "ovhcloud-ai-endpoints.json",
       "name": "OVHcloud AI Endpoints",
       "provider": "ovhcloud-ai-endpoints",
-      "reviewed_count": 9,
+      "reviewed_count": 11,
       "verdicts": {
-        "free": 9
+        "free": 11
       }
     },
     {
@@ -629,13 +650,13 @@
       }
     },
     {
-      "candidate_count": 4,
+      "candidate_count": 6,
       "file": "router9.json",
       "name": "router9",
       "provider": "router9",
-      "reviewed_count": 4,
+      "reviewed_count": 6,
       "verdicts": {
-        "free": 3,
+        "free": 5,
         "rejected": 1
       }
     },

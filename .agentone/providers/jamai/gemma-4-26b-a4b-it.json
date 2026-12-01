@@ -1,0 +1,90 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemma 4 (26B-A4B) (JamAI)",
+    "ellm/google/gemma-4-26B-A4B-it"
+  ],
+  "catalog_enabled": true,
+  "catalog_intelligence_rank": 50,
+  "catalog_quirks": [
+    {
+      "body": "3M ELLM chat tokens/month shared per organization. Text chat, normal and streaming; image/tool capabilities advertised, not tested Verified 2026-10-30. https://www.jamaibase.com/pricing Enter the PAT and project ID separately in provider setup. Both are required; raw import/export uses project_id:PAT. Third-party paid models are excluded.",
+      "severity": "info",
+      "slug": "oct30-jamai-ellm-google-gemma-4-26b-a4b-it",
+      "title": "Shared renewable free allowance"
+    }
+  ],
+  "catalog_size_label": "—",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-01T01:30:13Z",
+  "context_window": 256000,
+  "generated_from": "free-candidates",
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "model": "gemma-4-26b-a4b-it",
+  "name": "Gemma 4 (26B-A4B) (JamAI)",
+  "provider": "jamai",
+  "provider_model_ids": [
+    "ellm/google/gemma-4-26B-A4B-it"
+  ],
+  "quota_label": "3M ELLM chat tokens/month shared per organization",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": 256000,
+        "displayName": "Gemma 4 (26B-A4B) (JamAI)",
+        "enabled": true,
+        "intelligenceRank": 50,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "modelId": "ellm/google/gemma-4-26B-A4B-it",
+        "monthlyTokenBudget": "3M ELLM chat tokens/month shared per organization",
+        "platform": "jamai",
+        "premiumSince": "2026-10-30T08:32:08.411Z",
+        "quirks": [
+          {
+            "body": "3M ELLM chat tokens/month shared per organization. Text chat, normal and streaming; image/tool capabilities advertised, not tested Verified 2026-10-30. https://www.jamaibase.com/pricing Enter the PAT and project ID separately in provider setup. Both are required; raw import/export uses project_id:PAT. Third-party paid models are excluded.",
+            "severity": "info",
+            "slug": "oct30-jamai-ellm-google-gemma-4-26b-a4b-it",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "3M ELLM chat tokens/month shared per organization. Text chat, normal and streaming; image/tool capabilities advertised, not tested Verified 2026-10-30. https://www.jamaibase.com/pricing Enter the PAT and project ID separately in provider setup. Both are required; raw import/export uses project_id:PAT. Third-party paid models are excluded.",
+            "severity": "info",
+            "slug": "oct30-jamai-ellm-google-gemma-4-26b-a4b-it",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "sizeLabel": "—",
+        "speedRank": 10,
+        "supportsTools": true,
+        "supportsVision": true
+      }
+    ]
+  },
+  "reasoning_vision_hint": true,
+  "sources": [
+    {
+      "provider": "jamai",
+      "raw_id": "ellm/google/gemma-4-26B-A4B-it",
+      "source": "freellmapi-catalog"
+    }
+  ],
+  "tool_call": true,
+  "variants": [
+    "ellm/google/gemma-4-26B-A4B-it"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ELLM Qwen2 Audio (7B) (JamAI)",
+    "ellm/Qwen/Qwen-2-Audio-7B"
+  ],
+  "catalog_enabled": true,
+  "catalog_intelligence_rank": 50,
+  "catalog_quirks": [
+    {
+      "body": "3M ELLM chat tokens/month shared per organization. Synthetic speech correctly transcribed through chat endpoint, normal and streaming Verified 2026-10-30. https://www.jamaibase.com/pricing Enter the PAT and project ID separately in provider setup. Both are required; raw import/export uses project_id:PAT. Third-party paid models are excluded.",
+      "severity": "info",
+      "slug": "oct30-jamai-ellm-qwen-qwen-2-audio-7b",
+      "title": "Shared renewable free allowance"
+    }
+  ],
+  "catalog_size_label": "—",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-01T01:30:13Z",
+  "context_window": 128000,
+  "generated_from": "free-candidates",
+  "model": "qwen-2-audio-7b",
+  "name": "ELLM Qwen2 Audio (7B) (JamAI)",
+  "provider": "jamai",
+  "provider_model_ids": [
+    "ellm/Qwen/Qwen-2-Audio-7B"
+  ],
+  "quota_label": "3M ELLM chat tokens/month shared per organization",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": 128000,
+        "displayName": "ELLM Qwen2 Audio (7B) (JamAI)",
+        "enabled": true,
+        "intelligenceRank": 50,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "modelId": "ellm/Qwen/Qwen-2-Audio-7B",
+        "monthlyTokenBudget": "3M ELLM chat tokens/month shared per organization",
+        "platform": "jamai",
+        "premiumSince": "2026-10-30T08:32:08.411Z",
+        "quirks": [
+          {
+            "body": "3M ELLM chat tokens/month shared per organization. Synthetic speech correctly transcribed through chat endpoint, normal and streaming Verified 2026-10-30. https://www.jamaibase.com/pricing Enter the PAT and project ID separately in provider setup. Both are required; raw import/export uses project_id:PAT. Third-party paid models are excluded.",
+            "severity": "info",
+            "slug": "oct30-jamai-ellm-qwen-qwen-2-audio-7b",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "3M ELLM chat tokens/month shared per organization. Synthetic speech correctly transcribed through chat endpoint, normal and streaming Verified 2026-10-30. https://www.jamaibase.com/pricing Enter the PAT and project ID separately in provider setup. Both are required; raw import/export uses project_id:PAT. Third-party paid models are excluded.",
+            "severity": "info",
+            "slug": "oct30-jamai-ellm-qwen-qwen-2-audio-7b",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "sizeLabel": "—",
+        "speedRank": 10,
+        "supportsTools": false,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "jamai",
+      "raw_id": "ellm/Qwen/Qwen-2-Audio-7B",
+      "source": "freellmapi-catalog"
+    }
+  ],
+  "tool_call": false,
+  "variants": [
+    "ellm/Qwen/Qwen-2-Audio-7B"
+  ]
+}
