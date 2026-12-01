@@ -57,7 +57,7 @@
       "title": "Shared renewable free access"
     },
     {
-      "body": "Zero-price :free route under shared daily free quota. Tested November 13, 2026. Only text completion is enabled; tools and vision require separate capability tests. Provider-asserted identity is not independent weight attestation. https://openrouter.ai/particle-ai/particle-1:free",
+      "body": "Zero-price :free route under shared daily free quota. Tested November 13, 2026. Tool calling tested November 30, 2026. Vision requires a separate capability test. Provider-asserted identity is not independent weight attestation. https://openrouter.ai/particle-ai/particle-1:free",
       "severity": "info",
       "slug": "nov13-openrouter-particle-ai-particle-1-free",
       "title": "Shared renewable free allowance"
@@ -69,8 +69,8 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_updated_at": "2026-11-29T15:56:34Z",
-  "catalog_version": "2026.11.29",
+  "catalog_updated_at": "2026-12-01T01:29:41Z",
+  "catalog_version": "2026.11.30",
   "category": "inference_provider",
   "country": "US",
   "description": "OpenAI-compatible aggregator exposing hundreds of models under one API; includes :free variants with account-wide daily caps (50 requests/day, or 1000 after a lifetime purchase of at least 10 credits) and 20 RPM. Paid usage is billed per token at upstream provider prices plus a 5.5% fee on credit purchases.",

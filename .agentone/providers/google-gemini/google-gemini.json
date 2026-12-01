@@ -7,6 +7,7 @@
     "google"
   ],
   "api_base": "https://generativelanguage.googleapis.com/v1beta",
+  "api_key_url": "https://aistudio.google.com/app/apikey",
   "catalog_name": "Google AI Studio",
   "catalog_quirks": [
     {
@@ -34,8 +35,8 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_updated_at": "2026-11-29T15:56:34Z",
-  "catalog_version": "2026.11.29",
+  "catalog_updated_at": "2026-12-01T01:29:41Z",
+  "catalog_version": "2026.11.30",
   "category": "provider_api",
   "country": "US",
   "description": "Free tier, no credit card. Free-tier prompts may be used by Google to improve products.",
@@ -47,7 +48,6 @@
   ],
   "flag": "🇺🇸",
   "footnote_ref": 1,
-  "api_key_url": "https://aistudio.google.com/app/apikey",
   "model_count": 27,
   "name": "Google",
   "npm": "@ai-sdk/google",

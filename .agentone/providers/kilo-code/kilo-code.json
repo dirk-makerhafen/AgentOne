@@ -64,8 +64,8 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_updated_at": "2026-11-29T15:56:34Z",
-  "catalog_version": "2026.11.29",
+  "catalog_updated_at": "2026-12-01T01:29:41Z",
+  "catalog_version": "2026.11.30",
   "category": "inference_provider",
   "country": "US",
   "description": "Free models with no credit card and no API key required. `kilo-auto/free` auto-router dynamically routes to models in the free pool.",

@@ -40,8 +40,8 @@
       "title": "Evaluation-only free access"
     }
   ],
-  "catalog_updated_at": "2026-11-29T15:56:34Z",
-  "catalog_version": "2026.11.29",
+  "catalog_updated_at": "2026-12-01T01:29:41Z",
+  "catalog_version": "2026.11.30",
   "category": "inference_provider",
   "country": "US",
   "description": "Hosted OpenAI-compatible inference for 100+ models through the NVIDIA Developer Program; free prototyping tier is rate-limited (up to 40 RPM per model) and scoped to evaluation/prototyping, not production.",
@@ -52,7 +52,7 @@
   "flag": "🇺🇸",
   "footnote_ref": 15,
   "litellm_prefix": "nvidia_nim",
-  "model_count": 35,
+  "model_count": 36,
   "name": "Nvidia",
   "npm": "@ai-sdk/openai-compatible",
   "research_sources": [

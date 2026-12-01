@@ -7,10 +7,22 @@
   "api_base_source": "model-list",
   "catalog_updated_at": "2026-11-29T15:56:47Z",
   "generated_from": "free-candidates",
-  "api_key_url": "https://my.vultr.com/settings/#settingsapi",
+  "api_key_url": "https://console.vultr.com/inference/",
+  "description": "Vultr Serverless Inference offers two free LLM models (DeepSeek V4.1 Flash 1017 and Qwen 3.8 Flash Next) via an OpenAI-compatible API at https://api.vultrinference.com/v1. A Vultr account and API key are required. Free models are limited to 30 requests per minute and 4 concurrent requests, with context windows of 1M and 256K tokens respectively.",
+  "doc": "https://api.vultrinference.com/docs",
   "model_count": 2,
   "name": "vultr",
+  "setup_instructions": "1. Create a Vultr account at https://www.vultr.com/signup/.\n2. Generate an API key at https://console.vultr.com/inference/.\n3. Set the environment variable VULTR_INFERENCE_API_KEY to your key.\n4. Point an OpenAI-compatible client at https://api.vultrinference.com/v1 and use the key as a Bearer token.",
   "slug": "vultr",
+  "url": "https://www.vultr.com/",
+  "research_sources": [
+    "https://docs.vultr.com/product-overviews/serverless-inference",
+    "https://api.vultrinference.com/docs",
+    "https://api.vultrinference.com/docs/get-started/quickstart",
+    "https://api.vultrinference.com/docs/get-started/authentication",
+    "https://api.vultrinference.com/docs/concepts/limits",
+    "https://api.vultrinference.com/docs/models"
+  ],
   "sources": [
     {
       "provider": "vultr",

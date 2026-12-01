@@ -5,6 +5,7 @@
     "groq"
   ],
   "api_base": "https://api.groq.com/openai/v1",
+  "api_key_url": "https://console.groq.com/keys",
   "catalog_name": "Groq",
   "catalog_quirks": [
     {
@@ -20,8 +21,8 @@
       "title": "Renewable free access"
     }
   ],
-  "catalog_updated_at": "2026-11-29T15:56:34Z",
-  "catalog_version": "2026.11.29",
+  "catalog_updated_at": "2026-12-01T01:29:41Z",
+  "catalog_version": "2026.11.30",
   "category": "inference_provider",
   "country": "US",
   "description": "Free tier, no credit card. Ultra-fast LPU inference.",
@@ -31,7 +32,6 @@
   ],
   "flag": "🇺🇸",
   "footnote_ref": 2,
-  "api_key_url": "https://console.groq.com/keys",
   "model_count": 7,
   "name": "Groq",
   "npm": "@ai-sdk/groq",

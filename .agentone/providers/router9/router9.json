@@ -6,11 +6,11 @@
   "api_base": "https://api.router9.com/v1",
   "api_base_source": "provider-doc",
   "api_key_url": "https://www.router9.com/connect/keys",
-  "catalog_updated_at": "2026-11-24T03:40:45Z",
+  "catalog_updated_at": "2026-12-01T01:30:13Z",
   "description": "Router9 is a subscription-based AI platform that provides access to leading models (GPT, Claude, Gemini, DeepSeek, Qwen, and more) through a single OpenAI-compatible API. It offers per-key budgets, rate limits, and audit logs, supporting chat completions, image generation, video generation, and audio tools under one plan.",
   "doc": "https://www.router9.com/docs/quickstart",
   "generated_from": "free-candidates",
-  "model_count": 4,
+  "model_count": 6,
   "name": "router9",
   "research_sources": [
     "https://www.router9.com/",
@@ -41,7 +41,17 @@
     },
     {
       "provider": "router9",
+      "raw_id": "qwen/qwen3.8-flash",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "router9",
       "raw_id": "z-ai/glm-5.2",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "router9",
+      "raw_id": "z-ai/glm-5.3",
       "source": "freellmapi-catalog"
     },
     {
