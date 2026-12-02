@@ -33,8 +33,8 @@
       "title": "Requires non-greedy sampling"
     }
   ],
-  "catalog_updated_at": "2026-12-01T01:29:41Z",
-  "catalog_version": "2026.11.30",
+  "catalog_updated_at": "2026-12-02T16:36:46Z",
+  "catalog_version": "2026.12.02",
   "description": "Requesty is an AI gateway and LLM router providing access to 600+ models through a single OpenAI-compatible API endpoint. It offers automatic routing, failover, caching, and governance with free access to select models (200 requests/day, no credit card required). A 5% fee applies on credit top-ups for paid model usage.",
   "doc": "https://docs.requesty.ai/api-reference/overview",
   "env": [

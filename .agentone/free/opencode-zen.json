@@ -8,22 +8,8 @@
     "value": "https://opencode.ai/inference/openai/v1",
     "verified": "2026-11-28"
   },
-  "candidate_count": 22,
+  "candidate_count": 17,
   "candidates": [
-    {
-      "conditions": "Free tier access",
-      "model": "beam",
-      "model_name": "Beam Free",
-      "provider_model_id": "beam-free",
-      "source_ids": [
-        "opencode-zen-source-0",
-        "opencode-zen-source-1",
-        "opencode-zen-source-2",
-        "opencode-zen-source-3"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-28"
-    },
     {
       "conditions": "Free tier access",
       "model": "big-pickle",
@@ -166,48 +152,6 @@
     },
     {
       "conditions": "Free tier access",
-      "model": "mimo-v2-flash",
-      "model_name": "MiMo V2 Flash Free",
-      "provider_model_id": "mimo-v2-flash-free",
-      "source_ids": [
-        "opencode-zen-source-0",
-        "opencode-zen-source-1",
-        "opencode-zen-source-2",
-        "opencode-zen-source-3"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-28"
-    },
-    {
-      "conditions": "Free tier access",
-      "model": "mimo-v2-omni",
-      "model_name": "MiMo V2 Omni Free",
-      "provider_model_id": "mimo-v2-omni-free",
-      "source_ids": [
-        "opencode-zen-source-0",
-        "opencode-zen-source-1",
-        "opencode-zen-source-2",
-        "opencode-zen-source-3"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-28"
-    },
-    {
-      "conditions": "Free tier access",
-      "model": "mimo-v2-pro",
-      "model_name": "MiMo V2 Pro Free",
-      "provider_model_id": "mimo-v2-pro-free",
-      "source_ids": [
-        "opencode-zen-source-0",
-        "opencode-zen-source-1",
-        "opencode-zen-source-2",
-        "opencode-zen-source-3"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-28"
-    },
-    {
-      "conditions": "Free tier access",
       "model": "minimax-m2-1",
       "model_name": "MiniMax M2.1",
       "provider_model_id": "minimax-m2.1",
@@ -278,20 +222,6 @@
     },
     {
       "conditions": "Free tier access",
-      "model": "qwen3-6-plus",
-      "model_name": "Qwen3.6 Plus Free",
-      "provider_model_id": "qwen3.6-plus-free",
-      "source_ids": [
-        "opencode-zen-source-0",
-        "opencode-zen-source-1",
-        "opencode-zen-source-2",
-        "opencode-zen-source-3"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-28"
-    },
-    {
-      "conditions": "Free tier access",
       "model": "seaglass-alpha",
       "model_name": "Seaglass Alpha Free",
       "provider_model_id": "seaglass-alpha-free",
@@ -349,7 +279,7 @@
     }
   ],
   "reviewed_at": "2026-11-28",
-  "reviewed_count": 22,
+  "reviewed_count": 17,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -360,6 +290,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 22
+    "free": 17
   }
 }

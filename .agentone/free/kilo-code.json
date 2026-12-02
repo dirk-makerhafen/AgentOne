@@ -9,7 +9,7 @@
     "value": "https://api.kilo.ai/api/gateway",
     "verified": "2026-11-26"
   },
-  "candidate_count": 23,
+  "candidate_count": 22,
   "candidates": [
     {
       "conditions": "Keyless anonymous access; no account or API key required. Auto-router dynamically routes to models in the free pool.",
@@ -20,17 +20,6 @@
       "source_ids": [
         "kilo-website",
         "kilo-gateway-docs"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-26"
-    },
-    {
-      "conditions": "Keyless anonymous access; no account or API key required.",
-      "model": "beam",
-      "model_name": "beam",
-      "provider_model_id": "reflection/beam-free",
-      "source_ids": [
-        "kilo-api-models"
       ],
       "verdict": "free",
       "verified": "2026-11-26"
@@ -263,18 +252,6 @@
       "verified": "2026-11-26"
     },
     {
-      "conditions": "Keyless anonymous access; shared renewable free allowance. Tested November 13, 2026. Provider flags possible training on submitted prompts.",
-      "model": "particle-1",
-      "model_name": "particle-1",
-      "provider_model_id": "particle-ai/particle-1:free",
-      "source_ids": [
-        "kilo-gateway-docs",
-        "kilo-api-models"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-26"
-    },
-    {
       "conditions": "Keyless anonymous access; no account or API key required.",
       "model": "step-3-5-flash",
       "model_name": "StepFun: Step 3.5 Flash",
@@ -284,6 +261,11 @@
       ],
       "verdict": "free",
       "verified": "2026-11-26"
+    },
+    {
+      "model": "toolcall",
+      "model_name": "toolcall",
+      "provider_model_id": "scaledown/toolcall:free"
     },
     {
       "conditions": "Keyless anonymous access; no account or API key required.",
@@ -324,7 +306,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 23,
+  "reviewed_count": 21,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -335,6 +317,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 23
+    "free": 21
   }
 }

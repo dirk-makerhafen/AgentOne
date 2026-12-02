@@ -8,7 +8,7 @@
     "value": "https://api.mistral.ai/v1",
     "verified": "2026-11-26"
   },
-  "candidate_count": 9,
+  "candidate_count": 10,
   "candidates": [
     {
       "conditions": "Free tier exists but requires paid plan for most models",
@@ -145,6 +145,11 @@
       ],
       "verdict": "payment_gated",
       "verified": "2026-11-27"
+    },
+    {
+      "model": "voxtral-mini-tts-3-0",
+      "model_name": "Voxtral Mini TTS 3.0 (Mistral)",
+      "provider_model_id": "voxtral-mini-tts-3-0"
     },
     {
       "conditions": "Free tier exists but requires paid plan for most models",

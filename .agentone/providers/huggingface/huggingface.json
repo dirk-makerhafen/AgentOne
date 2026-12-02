@@ -6,14 +6,14 @@
   ],
   "api_base": "https://router.huggingface.co/v1",
   "api_key_url": "https://huggingface.co/settings/tokens",
-  "catalog_updated_at": "2026-11-29T15:56:34Z",
+  "catalog_updated_at": "2026-12-02T16:36:46Z",
   "description": "Hugging Face Inference Providers offers serverless inference for open-source text, image, video, and audio models through an OpenAI-compatible API at https://router.huggingface.co/v1. Routing is powered by OpenRouter, and a single Hugging Face token grants access to the entire stack of models across multiple providers.",
   "doc": "https://huggingface.co/docs/inference-providers",
   "env": [
     "HF_TOKEN"
   ],
   "litellm_prefix": "huggingface",
-  "model_count": 12,
+  "model_count": 11,
   "name": "Hugging Face",
   "npm": "@ai-sdk/openai-compatible",
   "research_sources": [

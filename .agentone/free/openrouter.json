@@ -289,19 +289,6 @@
       "verified": "2026-11-24"
     },
     {
-      "conditions": "Free tier; OpenRouter account + API key; no card required; subject to account-wide free-model caps (20 RPM, 50 RPD; 1000 RPD after a lifetime purchase of at least 10 credits)",
-      "model": "particle-1",
-      "model_name": "particle-1",
-      "provider_model_id": "particle-ai/particle-1:free",
-      "source_ids": [
-        "models-api",
-        "limits",
-        "free-variant"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-24"
-    },
-    {
       "model": "qwen3-4b",
       "model_name": "Qwen3 4B (free)",
       "provider_model_id": "qwen/qwen3-4b:free",
@@ -392,6 +379,11 @@
       "verified": "2026-11-24"
     },
     {
+      "model": "toolcall",
+      "model_name": "toolcall",
+      "provider_model_id": "scaledown/toolcall:free"
+    },
+    {
       "model": "trinity-large",
       "model_name": "Trinity Large Preview",
       "provider_model_id": "arcee-ai/trinity-large-preview:free",
@@ -446,7 +438,7 @@
     }
   ],
   "reviewed_at": "2026-11-24",
-  "reviewed_count": 34,
+  "reviewed_count": 33,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -457,7 +449,7 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 11,
+    "free": 10,
     "rejected": 23
   }
 }

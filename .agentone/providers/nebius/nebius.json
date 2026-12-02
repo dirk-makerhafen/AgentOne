@@ -6,14 +6,14 @@
   ],
   "api_base": "https://api.tokenfactory.nebius.com/v1",
   "api_key_url": "https://tokenfactory.nebius.com/project/api-keys",
-  "catalog_updated_at": "2026-11-29T15:56:34Z",
+  "catalog_updated_at": "2026-12-02T16:36:46Z",
   "description": "Nebius Token Factory is Nebius' managed inference platform for open-source models, offering 60+ models through an OpenAI-compatible API with no infrastructure to manage. It provides fast and base serving modes, batch inference, fine-tuning, and sandboxes for AI workloads.",
   "doc": "https://docs.tokenfactory.nebius.com/api-reference/introduction",
   "env": [
     "NEBIUS_API_KEY"
   ],
   "litellm_prefix": "nebius",
-  "model_count": 29,
+  "model_count": 25,
   "name": "Nebius Token Factory",
   "npm": "@ai-sdk/openai-compatible",
   "research_sources": [

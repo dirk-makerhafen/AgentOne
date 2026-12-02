@@ -8,19 +8,8 @@
     "value": "https://api.opencode.ai/v1",
     "verified": "2026-11-26"
   },
-  "candidate_count": 2,
+  "candidate_count": 1,
   "candidates": [
-    {
-      "model": "beam",
-      "model_name": "beam",
-      "notes": "OpenCode Go coding plan",
-      "provider_model_id": "beam-free",
-      "source_ids": [
-        "opencode-models-api"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-11-27"
-    },
     {
       "model": "iceman-contributor",
       "model_name": "iceman-contributor",
@@ -45,7 +34,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 2,
+  "reviewed_count": 1,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -56,6 +45,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "rejected": 2
+    "rejected": 1
   }
 }

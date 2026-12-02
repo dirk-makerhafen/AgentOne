@@ -4,14 +4,14 @@
     "evroc"
   ],
   "api_base": "https://models.think.evroc.com/v1",
-  "catalog_updated_at": "2026-11-29T15:56:34Z",
+  "api_key_url": "https://cloud.evroc.com",
+  "catalog_updated_at": "2026-12-02T16:36:46Z",
   "description": "evroc is a European sovereign cloud provider (evroc AB, Sweden) offering infrastructure and AI services within European data centers. Their Think Models platform provides OpenAI-compatible inference for frontier open-source models—including Llama, Mistral, Qwen, Gemma, Kimi, GLM, and GPT-oss—deployed on shared or dedicated NVIDIA B200 GPUs. All data stays in Europe; the API supports chat completions, embeddings, and audio transcription at pay-per-use pricing in EUR.",
   "doc": "https://docs.evroc.com/products/think/overview.html",
   "env": [
     "EVROC_API_KEY"
   ],
-  "api_key_url": "https://cloud.evroc.com",
-  "model_count": 7,
+  "model_count": 6,
   "name": "evroc",
   "npm": "@ai-sdk/openai-compatible",
   "setup_instructions": "1. Sign up at https://signup.evroc.com/ to create an evroc account.\n2. Log in to the cloud console at https://cloud.evroc.com/.\n3. Navigate to Think Models and generate an API key from your project dashboard.\n4. Set the `EVROC_API_KEY` environment variable with your key.\n5. Use the OpenAI-compatible endpoint at `https://models.think.evroc.com/v1` with any standard OpenAI client (e.g. the `openai` Python package or `@ai-sdk/openai-compatible`).\n6. Available models include Gemma-4-26B, Mistral-Medium-3.5-128B, Kimi-K2.6, Llama-3.3-70B-Instruct, gpt-oss-120b, GLM-5.3, Qwen3.6-35B-A3B, Qwen3.8-27B, multilingual-e5-large-instruct, and whisper-large-v3-turbo. Dedicated GPU instances are also available for isolated model deployment.",

@@ -6,14 +6,14 @@
   ],
   "api_base": "https://api.novita.ai/openai",
   "api_key_url": "https://novita.ai/settings/key-management",
-  "catalog_updated_at": "2026-12-01T01:29:41Z",
+  "catalog_updated_at": "2026-12-02T16:36:46Z",
   "description": "Novita AI is an AI cloud platform offering 200+ open-source models through a single OpenAI-compatible API, plus GPU infrastructure and agent sandboxes. It supports LLMs, image, audio, and video generation with pay-as-you-go pricing and no upfront commitment.",
   "doc": "https://novita.ai/docs/guides/introduction",
   "env": [
     "NOVITA_API_KEY"
   ],
   "litellm_prefix": "novita",
-  "model_count": 40,
+  "model_count": 38,
   "name": "NovitaAI",
   "npm": "@ai-sdk/openai-compatible",
   "research_sources": [

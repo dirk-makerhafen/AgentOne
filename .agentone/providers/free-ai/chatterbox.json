@@ -1,0 +1,85 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Chatterbox (Free.ai)",
+    "chatterbox"
+  ],
+  "catalog_enabled": true,
+  "catalog_intelligence_rank": 220,
+  "catalog_quirks": [
+    {
+      "body": "30,000 shared internal tokens/day; 1,000 API requests/month. Live tested 2026-11-01. Model entries share the provider allowance; they do not each grant separate credits. https://free.ai/api/",
+      "severity": "info",
+      "slug": "nov01-media-freeai-chatterbox",
+      "title": "Shared renewable free allowance"
+    }
+  ],
+  "catalog_size_label": "TTS",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-02T16:37:02Z",
+  "generated_from": "free-candidates",
+  "model": "chatterbox",
+  "name": "Chatterbox (Free.ai)",
+  "provider": "free-ai",
+  "provider_model_ids": [
+    "chatterbox"
+  ],
+  "quota_label": "30,000 shared internal tokens/day; 1,000 API requests/month",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": null,
+        "displayName": "Chatterbox (Free.ai)",
+        "enabled": true,
+        "intelligenceRank": 220,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "mediaNote": "WAV · 30,000 shared internal tokens/day; 1,000 API requests/month",
+        "modality": "audio",
+        "modelId": "chatterbox",
+        "monthlyTokenBudget": "30,000 shared internal tokens/day; 1,000 API requests/month",
+        "platform": "freeai",
+        "premiumSince": "2026-11-01T22:03:45.407Z",
+        "quirks": [
+          {
+            "body": "30,000 shared internal tokens/day; 1,000 API requests/month. Live tested 2026-11-01. Model entries share the provider allowance; they do not each grant separate credits. https://free.ai/api/",
+            "severity": "info",
+            "slug": "nov01-media-freeai-chatterbox",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "Free accounts share 30,000 internal tokens per day and 1,000 API requests per month across eligible self-hosted models. No card is required. These are shared account allowances, not grants per model. Kokoro returns WAV audio; other formats are not supported by this adapter. Automatic key validation is inconclusive because the tested public endpoints did not distinguish valid and bogus credentials. Use your own Free.ai key for generation. Verified 2026-10-11 against the free-account dashboard and live Kokoro output. https://free.ai/api/ https://free.ai/account/#api-keys",
+            "severity": "info",
+            "slug": "freeai-shared-daily-allowance",
+            "title": "Shared daily free allowance"
+          },
+          {
+            "body": "30,000 shared internal tokens/day; 1,000 API requests/month. Live tested 2026-11-01. Model entries share the provider allowance; they do not each grant separate credits. https://free.ai/api/",
+            "severity": "info",
+            "slug": "nov01-media-freeai-chatterbox",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "sizeLabel": "TTS",
+        "speedRank": 10,
+        "supportsTools": false,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "freeai",
+      "raw_id": "chatterbox",
+      "source": "freellmapi-catalog"
+    }
+  ],
+  "tool_call": false
+}

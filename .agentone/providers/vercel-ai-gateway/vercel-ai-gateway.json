@@ -7,14 +7,14 @@
   "api_base": "https://ai-gateway.vercel.sh/v4/ai",
   "api_base_source": "sdk-default",
   "api_key_url": "https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys&title=AI+Gateway+API+Keys",
-  "catalog_updated_at": "2026-11-29T15:56:34Z",
+  "catalog_updated_at": "2026-12-02T16:36:46Z",
   "description": "Vercel AI Gateway is a unified API gateway that routes requests to 145+ AI models across providers like OpenAI, Anthropic, Google, and more. It offers an OpenAI-compatible Chat Completions endpoint at /v1 and requires an API key scoped to a Vercel team. Free-tier models are available at no cost after adding a payment method to the team.",
   "doc": "https://github.com/vercel/ai/tree/5eb85cc45a259553501f535b8ac79a77d0e79223/packages/gateway",
   "env": [
     "AI_GATEWAY_API_KEY"
   ],
   "litellm_prefix": "vercel_ai_gateway",
-  "model_count": 61,
+  "model_count": 58,
   "name": "Vercel AI Gateway",
   "npm": "@ai-sdk/gateway",
   "research_sources": [

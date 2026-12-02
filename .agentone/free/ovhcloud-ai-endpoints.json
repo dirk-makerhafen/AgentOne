@@ -8,7 +8,7 @@
     "value": "https://ai.api.ovh.com/v1",
     "verified": "2026-11-26"
   },
-  "candidate_count": 11,
+  "candidate_count": 15,
   "candidates": [
     {
       "conditions": "Public Cloud Free Trial: $200 credit valid for one month. API key required from OVHcloud account. Rate limits apply per project and per model.",
@@ -73,6 +73,26 @@
       ],
       "verdict": "free",
       "verified": "2026-11-26"
+    },
+    {
+      "model": "nvr-tts-de-de",
+      "model_name": "NVIDIA Riva TTS German (OVH AI Endpoints)",
+      "provider_model_id": "nvr-tts-de-de"
+    },
+    {
+      "model": "nvr-tts-en-us",
+      "model_name": "NVIDIA Riva TTS English (OVH AI Endpoints)",
+      "provider_model_id": "nvr-tts-en-us"
+    },
+    {
+      "model": "nvr-tts-es-es",
+      "model_name": "NVIDIA Riva TTS Spanish (OVH AI Endpoints)",
+      "provider_model_id": "nvr-tts-es-es"
+    },
+    {
+      "model": "nvr-tts-it-it",
+      "model_name": "NVIDIA Riva TTS Italian (OVH AI Endpoints)",
+      "provider_model_id": "nvr-tts-it-it"
     },
     {
       "conditions": "Public Cloud Free Trial: $200 credit valid for one month. API key required from OVHcloud account. Rate limits apply per project and per model.",

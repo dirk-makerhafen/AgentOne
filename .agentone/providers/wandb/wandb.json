@@ -6,14 +6,14 @@
   ],
   "api_base": "https://api.inference.wandb.ai/v1",
   "api_key_url": "https://wandb.ai/authorize",
-  "catalog_updated_at": "2026-11-29T15:56:34Z",
+  "catalog_updated_at": "2026-12-02T16:36:46Z",
   "description": "Weights & Biases (now powered by CoreWeave) provides serverless inference for 16+ models including Qwen3 via an OpenAI-compatible API on a pay-as-you-go basis. No free tier; usage requires an API key and CoreWeave account.",
   "doc": "https://docs.wandb.ai/guides/integrations/inference/",
   "env": [
     "WANDB_API_KEY"
   ],
   "litellm_prefix": "wandb",
-  "model_count": 13,
+  "model_count": 12,
   "name": "Weights & Biases",
   "npm": "@ai-sdk/openai-compatible",
   "research_sources": [

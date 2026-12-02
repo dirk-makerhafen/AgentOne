@@ -1,0 +1,99 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GPT-4o Mini TTS (ElectronHub)",
+    "gpt-4o-mini-tts"
+  ],
+  "api_bases": [
+    "https://api.electronhub.ai/v1"
+  ],
+  "catalog_enabled": true,
+  "catalog_intelligence_rank": 220,
+  "catalog_quirks": [
+    {
+      "body": "$0.25/week shared free credits; test account had no purchased balance. Live tested 2026-11-01. Model entries share the provider allowance; they do not each grant separate credits. https://docs.electronhub.ai/billing/credits",
+      "severity": "info",
+      "slug": "nov01-media-electronhub-gpt-4o-mini-tts",
+      "title": "Shared renewable free allowance"
+    }
+  ],
+  "catalog_size_label": "TTS",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-02T16:37:02Z",
+  "generated_from": "free-candidates",
+  "model": "gpt-4o-mini-tts",
+  "name": "GPT-4o Mini TTS (ElectronHub)",
+  "provider": "electronhub",
+  "provider_model_ids": [
+    "gpt-4o-mini-tts"
+  ],
+  "quota_label": "$0.25/week shared free credits; test account had no purchased balance",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": null,
+        "displayName": "GPT-4o Mini TTS (ElectronHub)",
+        "enabled": true,
+        "intelligenceRank": 220,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "mediaNote": "MP3 · $0.25/week shared free credits; test account had no purchased balance",
+        "modality": "audio",
+        "modelId": "gpt-4o-mini-tts",
+        "monthlyTokenBudget": "$0.25/week shared free credits; test account had no purchased balance",
+        "platform": "electronhub",
+        "premiumSince": "2026-11-01T22:03:45.407Z",
+        "quirks": [
+          {
+            "body": "$0.25/week shared free credits; test account had no purchased balance. Live tested 2026-11-01. Model entries share the provider allowance; they do not each grant separate credits. https://docs.electronhub.ai/billing/credits",
+            "severity": "info",
+            "slug": "nov01-media-electronhub-gpt-4o-mini-tts",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "ElectronHub Free renews $0.25 each week (Sunday 21:00 UTC), shared across eligible non-premium models; unused weekly credit does not roll over. These are credit-backed routes, not the separate daily :free aliases. Paid top-ups are optional and not included in this allowance. Text inference was tested; other capability flags come from the provider roster.",
+            "severity": "info",
+            "slug": "electronhub-shared-weekly-credit",
+            "title": "Shared weekly free credits"
+          },
+          {
+            "body": "ElectronHub's zero-credit \":free\" aliases answered 403 \"To prevent abuse and high traffic on free models, phone verification is required\" on September 18, 2026. The ordinary ids this catalog carries are NOT affected and were re-tested working the same day, so the :free aliases are simply not worth adding. ElectronHub's recurring grant is $0.25 credited every Sunday at 21:00 UTC plus a separate daily Neutrino allowance.",
+            "severity": "info",
+            "slug": "electronhub-free-suffix-needs-phone",
+            "title": "The :free aliases need phone verification"
+          },
+          {
+            "body": "$0.25/week shared free credits; test account had no purchased balance. Live tested 2026-11-01. Model entries share the provider allowance; they do not each grant separate credits. https://docs.electronhub.ai/billing/credits",
+            "severity": "info",
+            "slug": "nov01-media-electronhub-gpt-4o-mini-tts",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "sizeLabel": "TTS",
+        "speedRank": 10,
+        "supportsTools": false,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "electronhub",
+      "raw_id": "gpt-4o-mini-tts",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
+      "raw_id": "https://docs.electronhub.ai/guides/openai-sdks",
+      "source": "provider-docs"
+    }
+  ],
+  "tool_call": false
+}

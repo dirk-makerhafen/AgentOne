@@ -1,0 +1,101 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Voxtral Mini TTS 3.0 (Mistral)",
+    "voxtral-mini-tts-3-0"
+  ],
+  "candidate_evidence": {
+    "api_bases": [
+      "https://api.mistral.ai/v1"
+    ],
+    "facts": {
+      "reasoning_vision_hint": false
+    },
+    "raw": {
+      "freellmapi-catalog": [
+        {
+          "contextWindow": null,
+          "displayName": "Voxtral Mini TTS 3.0 (Mistral)",
+          "enabled": true,
+          "intelligenceRank": 220,
+          "limits": {
+            "rpd": null,
+            "rpm": null,
+            "tpd": null,
+            "tpm": null
+          },
+          "mediaNote": "MP3 · Free mode included monthly usage; account-specific limits, not a universal $10 grant",
+          "modality": "audio",
+          "modelId": "voxtral-mini-tts-3-0",
+          "monthlyTokenBudget": "Free mode included monthly usage; account-specific limits, not a universal $10 grant",
+          "platform": "mistral",
+          "premiumSince": "2026-11-01T22:03:45.407Z",
+          "quirks": [
+            {
+              "body": "Free mode included monthly usage; account-specific limits, not a universal $10 grant. Live tested 2026-11-01. Model entries share the provider allowance; they do not each grant separate credits. https://docs.mistral.ai/admin/billing-usage/usage-limits",
+              "severity": "info",
+              "slug": "nov01-media-mistral-voxtral-mini-tts-3-0",
+              "title": "Shared renewable free allowance"
+            }
+          ],
+          "quirks_resolved": [
+            {
+              "body": "On September 15, 2026 the Free-plan key returned x-ratelimit-limit-req-minute: 0 for this model on every attempt over 30 minutes, while Codestral, Ministral and Voxtral routes served at 30 to 750 RPM. The row is disabled until Mistral includes the model in the Free plan again. Retired Magistral and Medium 3 rows were removed.",
+              "severity": "warning",
+              "slug": "mistral-free-plan-zero-cap",
+              "title": "Free plan caps this model at 0 requests per minute"
+            },
+            {
+              "body": "Free mode included monthly usage; account-specific limits, not a universal $10 grant. Live tested 2026-11-01. Model entries share the provider allowance; they do not each grant separate credits. https://docs.mistral.ai/admin/billing-usage/usage-limits",
+              "severity": "info",
+              "slug": "nov01-media-mistral-voxtral-mini-tts-3-0",
+              "title": "Shared renewable free allowance"
+            }
+          ],
+          "sizeLabel": "TTS",
+          "speedRank": 10,
+          "supportsTools": false,
+          "supportsVision": false
+        }
+      ]
+    }
+  },
+  "catalog_enabled": true,
+  "catalog_intelligence_rank": 220,
+  "catalog_media_note": "MP3 · Free mode included monthly usage; account-specific limits, not a universal $10 grant",
+  "catalog_quirks": [
+    {
+      "body": "On September 15, 2026 the Free-plan key returned x-ratelimit-limit-req-minute: 0 for this model on every attempt over 30 minutes, while Codestral, Ministral and Voxtral routes served at 30 to 750 RPM. The row is disabled until Mistral includes the model in the Free plan again. Retired Magistral and Medium 3 rows were removed.",
+      "severity": "warning",
+      "slug": "mistral-free-plan-zero-cap",
+      "title": "Free plan caps this model at 0 requests per minute"
+    },
+    {
+      "body": "Free mode included monthly usage; account-specific limits, not a universal $10 grant. Live tested 2026-11-01. Model entries share the provider allowance; they do not each grant separate credits. https://docs.mistral.ai/admin/billing-usage/usage-limits",
+      "severity": "info",
+      "slug": "nov01-media-mistral-voxtral-mini-tts-3-0",
+      "title": "Shared renewable free allowance"
+    }
+  ],
+  "catalog_size_label": "TTS",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-02T16:37:02Z",
+  "media_note": "MP3 · Free mode included monthly usage; account-specific limits, not a universal $10 grant",
+  "model": "voxtral-mini-tts-3-0",
+  "name": "Voxtral Mini TTS 3.0 (Mistral)",
+  "premium_since": "2026-11-01T22:03:45.407Z",
+  "provider": "mistral",
+  "provider_model_id": "voxtral-mini-tts-3-0",
+  "provider_model_ids": [
+    "voxtral-mini-tts-3-0"
+  ],
+  "quota_label": "Free mode included monthly usage; account-specific limits, not a universal $10 grant",
+  "sources": [
+    {
+      "provider": "mistral",
+      "raw_id": "voxtral-mini-tts-3-0",
+      "source": "freellmapi-catalog"
+    }
+  ],
+  "tool_call": false
+}

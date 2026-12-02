@@ -1,14 +1,14 @@
 {
   "_generated_by": "registry.catalog",
   "counts": {
-    "candidates": 745,
-    "free": 309,
+    "candidates": 744,
+    "free": 301,
     "needs_followup": 64,
     "payment_gated": 134,
     "providers": 82,
-    "rejected": 238,
-    "reviewed": 745,
-    "unreviewed": 0
+    "rejected": 233,
+    "reviewed": 732,
+    "unreviewed": 12
   },
   "generated_from": "free-reviews",
   "providers": [
@@ -205,7 +205,7 @@
       }
     },
     {
-      "candidate_count": 93,
+      "candidate_count": 94,
       "file": "electronhub.json",
       "name": "electronhub",
       "provider": "electronhub",
@@ -236,7 +236,7 @@
       }
     },
     {
-      "candidate_count": 1,
+      "candidate_count": 5,
       "file": "free-ai.json",
       "name": "free-ai",
       "provider": "free-ai",
@@ -368,13 +368,13 @@
       }
     },
     {
-      "candidate_count": 23,
+      "candidate_count": 22,
       "file": "kilo-code.json",
       "name": "Kilo Gateway",
       "provider": "kilo-code",
-      "reviewed_count": 23,
+      "reviewed_count": 21,
       "verdicts": {
-        "free": 23
+        "free": 21
       }
     },
     {
@@ -478,7 +478,7 @@
       }
     },
     {
-      "candidate_count": 9,
+      "candidate_count": 10,
       "file": "mistral.json",
       "name": "Mistral",
       "provider": "mistral",
@@ -548,34 +548,34 @@
       }
     },
     {
-      "candidate_count": 37,
+      "candidate_count": 33,
       "file": "nvidia-nim.json",
       "name": "Nvidia",
       "provider": "nvidia-nim",
-      "reviewed_count": 37,
+      "reviewed_count": 33,
       "verdicts": {
         "free": 13,
-        "rejected": 24
+        "rejected": 20
       }
     },
     {
-      "candidate_count": 2,
+      "candidate_count": 1,
       "file": "opencode-go.json",
       "name": "OpenCode Go",
       "provider": "opencode-go",
-      "reviewed_count": 2,
+      "reviewed_count": 1,
       "verdicts": {
-        "rejected": 2
+        "rejected": 1
       }
     },
     {
-      "candidate_count": 22,
+      "candidate_count": 17,
       "file": "opencode-zen.json",
       "name": "OpenCode Zen",
       "provider": "opencode-zen",
-      "reviewed_count": 22,
+      "reviewed_count": 17,
       "verdicts": {
-        "free": 22
+        "free": 17
       }
     },
     {
@@ -583,14 +583,14 @@
       "file": "openrouter.json",
       "name": "OpenRouter",
       "provider": "openrouter",
-      "reviewed_count": 34,
+      "reviewed_count": 33,
       "verdicts": {
-        "free": 11,
+        "free": 10,
         "rejected": 23
       }
     },
     {
-      "candidate_count": 11,
+      "candidate_count": 15,
       "file": "ovhcloud-ai-endpoints.json",
       "name": "OVHcloud AI Endpoints",
       "provider": "ovhcloud-ai-endpoints",

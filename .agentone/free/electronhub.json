@@ -1,6 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "candidate_count": 93,
+  "candidate_count": 94,
   "candidates": [
     {
       "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
@@ -469,6 +469,11 @@
       ],
       "verdict": "payment_gated",
       "verified": "2026-12-01"
+    },
+    {
+      "model": "gpt-4o-mini-tts",
+      "model_name": "GPT-4o Mini TTS (ElectronHub)",
+      "provider_model_id": "gpt-4o-mini-tts"
     },
     {
       "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",

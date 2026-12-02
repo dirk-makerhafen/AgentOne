@@ -19,6 +19,7 @@
   "catalog_updated_at": "2026-12-01T01:30:13Z",
   "context_window": 256000,
   "generated_from": "free-candidates",
+  "leaderboard_rank": 179,
   "modalities": {
     "input": [
       "text",

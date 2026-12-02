@@ -9,7 +9,7 @@
     "value": "https://integrate.api.nvidia.com/v1",
     "verified": "2026-11-24"
   },
-  "candidate_count": 37,
+  "candidate_count": 33,
   "candidates": [
     {
       "model": "deepseek-v3-1-terminus",
@@ -38,16 +38,6 @@
       "model": "diffusiongemma-26b-a4b-it",
       "model_name": "DiffusionGemma 26B A4B IT (NV)",
       "provider_model_id": "google/diffusiongemma-26b-a4b-it",
-      "source_ids": [
-        "models-live"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-11-24"
-    },
-    {
-      "model": "gemma-3-27b-it",
-      "model_name": "Gemma-3-27B-IT",
-      "provider_model_id": "google/gemma-3-27b-it",
       "source_ids": [
         "models-live"
       ],
@@ -391,26 +381,6 @@
       "verified": "2026-11-24"
     },
     {
-      "model": "phi-4-mini",
-      "model_name": "Phi-4-Mini",
-      "provider_model_id": "microsoft/phi-4-mini-instruct",
-      "source_ids": [
-        "models-live"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-11-24"
-    },
-    {
-      "model": "qwen3-235b-a22b",
-      "model_name": "Qwen3-235B-A22B",
-      "provider_model_id": "qwen/qwen3-235b-a22b",
-      "source_ids": [
-        "models-live"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-11-24"
-    },
-    {
       "model": "qwen3-5-397b-a17b",
       "model_name": "Qwen3.5-397B-A17B",
       "provider_model_id": "qwen/qwen3.5-397b-a17b",
@@ -424,16 +394,6 @@
       "model": "qwen3-coder-480b-a35b",
       "model_name": "Qwen3 Coder 480B A35B Instruct",
       "provider_model_id": "qwen/qwen3-coder-480b-a35b-instruct",
-      "source_ids": [
-        "models-live"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-11-24"
-    },
-    {
-      "model": "qwen3-next-80b-a3b",
-      "model_name": "Qwen3-Next-80B-A3B-Instruct",
-      "provider_model_id": "qwen/qwen3-next-80b-a3b-instruct",
       "source_ids": [
         "models-live"
       ],
@@ -506,7 +466,7 @@
     }
   ],
   "reviewed_at": "2026-11-24",
-  "reviewed_count": 37,
+  "reviewed_count": 33,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -518,6 +478,6 @@
   ],
   "verdicts": {
     "free": 13,
-    "rejected": 24
+    "rejected": 20
   }
 }

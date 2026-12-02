@@ -5,12 +5,12 @@
     "freeai"
   ],
   "api_key_url": "https://free.ai/signup/",
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "catalog_updated_at": "2026-12-02T16:37:02Z",
   "description": "Free.ai offers an OpenAI-compatible API with access to 575+ AI models across chat, image, video, voice, transcription, and translation. Users receive 30,000 free tokens per day with no credit card required; premium models and higher rate limits are available through paid plans.",
   "doc": "https://free.ai/api/",
   "generated_from": "free-candidates",
   "litellm_prefix": "openai",
-  "model_count": 1,
+  "model_count": 5,
   "name": "free-ai",
   "research_sources": [
     "https://free.ai/api/",
@@ -22,7 +22,27 @@
   "sources": [
     {
       "provider": "freeai",
+      "raw_id": "chatterbox",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "freeai",
       "raw_id": "kokoro",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "freeai",
+      "raw_id": "melotts",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "freeai",
+      "raw_id": "qwen3-tts",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "freeai",
+      "raw_id": "vibevoice",
       "source": "freellmapi-catalog"
     }
   ],

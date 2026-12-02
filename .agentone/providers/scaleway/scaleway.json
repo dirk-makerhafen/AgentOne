@@ -6,14 +6,14 @@
   ],
   "api_base": "https://api.scaleway.ai/v1",
   "api_key_url": "https://console.scaleway.com/project/api-keys",
-  "catalog_updated_at": "2026-11-29T15:56:34Z",
+  "catalog_updated_at": "2026-12-02T16:36:46Z",
   "description": "Scaleway Generative APIs provide pay-as-you-go access to 15+ open-source models (Mistral, Pixtral, GLM, Qwen, DeepSeek, Gemma) via an OpenAI-compatible API hosted in Paris with zero data retention. Includes a generous free tier of 1,000,000 tokens and 60 minutes of audio transcription.",
   "doc": "https://www.scaleway.com/en/docs/generative-apis/",
   "env": [
     "SCALEWAY_API_KEY"
   ],
   "litellm_prefix": "scaleway",
-  "model_count": 12,
+  "model_count": 11,
   "name": "Scaleway",
   "npm": "@ai-sdk/openai-compatible",
   "research_sources": [

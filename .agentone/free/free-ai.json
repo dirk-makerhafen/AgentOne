@@ -7,8 +7,13 @@
     "status": "unverifiable",
     "value": "https://api.freeai.com/v1"
   },
-  "candidate_count": 1,
+  "candidate_count": 5,
   "candidates": [
+    {
+      "model": "chatterbox",
+      "model_name": "Chatterbox (Free.ai)",
+      "provider_model_id": "chatterbox"
+    },
     {
       "model": "kokoro",
       "model_name": "Kokoro (Free.ai)",
@@ -19,6 +24,21 @@
       ],
       "verdict": "needs_followup",
       "verified": "2026-11-27"
+    },
+    {
+      "model": "melotts",
+      "model_name": "MeloTTS (Free.ai)",
+      "provider_model_id": "melotts"
+    },
+    {
+      "model": "qwen3-tts",
+      "model_name": "Qwen3 TTS (Free.ai)",
+      "provider_model_id": "qwen3-tts"
+    },
+    {
+      "model": "vibevoice",
+      "model_name": "VibeVoice (Free.ai)",
+      "provider_model_id": "vibevoice"
     }
   ],
   "generated_from": "free-reviews",

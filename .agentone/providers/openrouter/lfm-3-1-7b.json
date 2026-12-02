@@ -25,19 +25,19 @@
       "cyber_index": null,
       "decision_index": null,
       "economics_index": 16,
-      "engineering_index": 16.3,
-      "finance_and_accounting_index": 16.8,
+      "engineering_index": 16,
+      "finance_and_accounting_index": 17,
       "healthcare_and_medical_index": null,
       "intelligence_index": 6,
-      "legal_index": 16.1,
+      "legal_index": 16,
       "multilingual_index": null,
-      "openness_index": 38.9,
-      "strategy_and_ops_index": 8.7
+      "openness_index": 39,
+      "strategy_and_ops_index": 9
     },
     "design_arena": []
   },
   "canonical_slug": "liquid/lfm-3-1.7b-20261106",
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "catalog_updated_at": "2026-12-02T16:37:02Z",
   "context_length": 262144,
   "created": 1794009477,
   "default_parameters": {
@@ -88,14 +88,14 @@
             "cyber_index": null,
             "decision_index": null,
             "economics_index": 16,
-            "engineering_index": 16.3,
-            "finance_and_accounting_index": 16.8,
+            "engineering_index": 16,
+            "finance_and_accounting_index": 17,
             "healthcare_and_medical_index": null,
             "intelligence_index": 6,
-            "legal_index": 16.1,
+            "legal_index": 16,
             "multilingual_index": null,
-            "openness_index": 38.9,
-            "strategy_and_ops_index": 8.7
+            "openness_index": 39,
+            "strategy_and_ops_index": 9
           },
           "design_arena": []
         },
