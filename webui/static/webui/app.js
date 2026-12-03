@@ -2205,6 +2205,46 @@
     if (document.readyState !== 'loading') initRestore();
 })();
 
+// Preserve the update panel's log scroll position across its polling swaps.
+// The whole #agentone-update-panel is replaced on every status refresh, which
+// would otherwise yank the log back to the top mid-read.  If the log was
+// already scrolled to the bottom, keep following new lines instead.
+(function () {
+    'use strict';
+    var saved = null;
+    function logEls() {
+        return Array.prototype.slice.call(
+            document.querySelectorAll('#agentone-update-panel .update-log:not(.update-log-error)')
+        );
+    }
+    document.addEventListener('htmx:beforeSwap', function (evt) {
+        var target = evt && evt.detail && evt.detail.target;
+        if (!target || !target.closest || !target.closest('#agentone-update-panel')) {
+            saved = null;
+            return;
+        }
+        saved = logEls().map(function (el) {
+            return {
+                top: el.scrollTop,
+                atBottom: (el.scrollHeight - el.scrollTop - el.clientHeight) < 40
+            };
+        });
+    });
+    document.addEventListener('htmx:afterSwap', function () {
+        if (saved === null) return;
+        var positions = saved;
+        saved = null;
+        if (!document.getElementById('agentone-update-panel')) return;
+        window.setTimeout(function () {
+            var els = logEls();
+            for (var i = 0; i < els.length && i < positions.length; i++) {
+                if (positions[i].atBottom) els[i].scrollTop = els[i].scrollHeight;
+                else els[i].scrollTop = positions[i].top;
+            }
+        }, 0);
+    });
+})();
+
 // Preserve #thread scroll position across htmx swaps of the chat-thread
 // component.  The component is replaced wholesale on new messages, which would
 // otherwise reset the scroll container to the top.
