@@ -74,6 +74,11 @@ class ApiKey(HealthTrackedModel, BaseModel):  # pylint: disable=too-many-instanc
         return self.budget == 0
 
     @property
+    def label(self) -> str:
+        """Short human-readable name: the comment, else the key id."""
+        return self.comment or f"key {self.pk}"
+
+    @property
     def total_llm_queries(self) -> int:
         """Total number of queries made through this API key."""
         return self.related_queries.count()

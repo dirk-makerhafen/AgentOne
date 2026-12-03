@@ -762,7 +762,7 @@ def build_thread(
         Query.objects.filter(
             session=session_model,
             trigger_message_id__in=message_pks,
-        ).order_by("pk")
+        ).select_related("apikey").order_by("pk")
     )
     index_by_pk = {pk: index for index, pk in enumerate(message_pks)}
     queries_by_message: dict[int, list[Query]] = {}
@@ -772,7 +772,9 @@ def build_thread(
             queries_by_message.setdefault(anchor_pk, []).append(query)
 
     responses = list(
-        Response.objects.filter(query_id__in=[query.pk for query in queries]).order_by("pk")
+        Response.objects.filter(query_id__in=[query.pk for query in queries])
+        .select_related("query__apikey")
+        .order_by("pk")
     )
     latest_by_query: dict[int, Response] = {}
     for response in responses:

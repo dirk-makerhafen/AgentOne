@@ -4,7 +4,7 @@
         <summary class="query-card-header">
             <span class="card-icon">✎</span>
             <span class="card-title">Response</span>
-            <span class="card-sub">{{ row.obj.provider_name }}{% if row.obj.model_name %} · {{ row.obj.model_name }}{% endif %}</span>
+            <span class="card-sub">{{ row.obj.provider_name }}{% if row.obj.model_name %} · {{ row.obj.model_name }}{% endif %}{% if row.obj.query and row.obj.query.apikey %} · {{ row.obj.query.apikey.label }}{% endif %}</span>
             {% if row.obj.completion_tokens %}
                 <span class="card-meta">{{ row.obj.completion_tokens }} tkn</span>
             {% endif %}

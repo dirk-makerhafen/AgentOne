@@ -201,7 +201,7 @@ def _build_chat_query(request, pk, params):
     from server.models.queries.query import Query
     from webui.features.chats.parts.thread import Row
 
-    query = Query.objects.select_related("session").get(pk=pk)
+    query = Query.objects.select_related("session", "apikey").get(pk=pk)
     response = query.related_response.order_by("-pk").first()
     row = Row("query", query, response=response)
     return ComponentData(
@@ -217,7 +217,7 @@ def _build_chat_response(request, pk, params):
     from webui.core.markdown import render_markdown
     from webui.features.chats.parts.thread import Row
 
-    response = Response.objects.select_related("session").get(pk=pk)
+    response = Response.objects.select_related("session", "query__apikey").get(pk=pk)
     row = Row(
         "response",
         response,

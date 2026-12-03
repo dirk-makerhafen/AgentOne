@@ -9,7 +9,7 @@
         <span class="card-icon">◷</span>
         <span class="card-title">Query</span>
         {% if row.response %}
-            <span class="card-sub">{{ row.response.provider_name }}{% if row.response.model_name %} · {{ row.response.model_name }}{% endif %}</span>
+            <span class="card-sub">{{ row.response.provider_name }}{% if row.response.model_name %} · {{ row.response.model_name }}{% endif %}{% if row.obj.apikey %} · {{ row.obj.apikey.label }}{% endif %}</span>
         {% endif %}
         <span class="card-meta">{{ row.obj.tokens|default:0 }} tok</span>
         <span class="card-status {{ row.obj.status|lower }}">{{ row.obj.status }}</span>

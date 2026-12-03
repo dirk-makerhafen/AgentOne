@@ -2809,6 +2809,62 @@ def test_inactive_session_does_not_duplicate_anchored_responses():
 
 
 @pytest.mark.django_db
+def test_chat_query_card_shows_api_key_label_or_id(client):
+    """The collapsed query card names the credential that served the call."""
+    from bs4 import BeautifulSoup
+
+    from server.models.providers.ai_model_offering import AiModelOffering
+    from server.models.providers.api_key import ApiKey
+    from server.models.providers.api_provider import ApiProvider
+    from server.models.queries.query import Query
+    from server.models.queries.response import Response
+
+    session, version = _session_with_version("query-key-label")
+    provider = ApiProvider.objects.create(name="Label Provider")
+    named = ApiKey.objects.create(
+        api_provider=provider, key="sk-named", comment="Primary key"
+    )
+    unnamed = ApiKey.objects.create(api_provider=provider, key="sk-unnamed")
+    model = AiModelOffering.objects.create(
+        api_provider=provider, name="Label Model", provider_model_id="label-model"
+    )
+    prompt = _user_message(session, version, "hello")
+
+    for key, expected in ((named, "Primary key"), (unnamed, f"key {unnamed.pk}")):
+        query = Query.objects.create(
+            session=session,
+            session_version=version,
+            trigger_message=prompt,
+            apikey=key,
+        )
+        response = Response.objects.create(
+            session=session,
+            session_version=version,
+            query=query,
+            provider_name=provider.name,
+            model_name=model.name,
+            content="hi",
+        )
+        page = client.get(reverse("webui:component", args=["chat-query", query.pk]))
+        assert page.status_code == 200
+        card = BeautifulSoup(page.content, "html.parser").select_one(".card-sub")
+        assert card is not None
+        text = card.get_text(" ")
+        assert "Label Provider" in text
+        assert "Label Model" in text
+        assert expected in text
+
+        page = client.get(reverse("webui:component", args=["chat-response", response.pk]))
+        assert page.status_code == 200
+        card = BeautifulSoup(page.content, "html.parser").select_one(".card-sub")
+        assert card is not None
+        text = card.get_text(" ")
+        assert "Label Provider" in text
+        assert "Label Model" in text
+        assert expected in text
+
+
+@pytest.mark.django_db
 def test_query_row_follows_compaction_notices_inserted_after_trigger():
     """Auto-compaction appends INFO rows after the turn's trigger message."""
     from datetime import timedelta
