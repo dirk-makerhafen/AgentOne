@@ -157,9 +157,12 @@ def _provider_probe(provider: ApiProvider) -> dict | None:
 
 
 def _provider_probe_context(provider: ApiProvider) -> dict:
+    from runtime.test_run import latest_provider_test_session_pk
+
     return {
         "provider_id": provider.pk,
         "probe": _provider_probe(provider),
+        "test_session_pk": latest_provider_test_session_pk(provider.pk),
     }
 
 
@@ -182,12 +185,17 @@ def _get_flag(request, name: str, default: bool = False) -> bool:
 
 def _provider_rows(*, hide_keyless: bool = False, hide_no_free: bool = False) -> list[dict]:
     """Provider rows with masked keys for the settings table."""
+    from runtime.test_run import latest_provider_test_session_pks
+
     now = timezone.now()
-    providers = (
+    providers = list(
         ApiProvider.objects.filter(Q(enabled=True) | Q(api_keys__isnull=False))
         .distinct()
         .prefetch_related("api_keys", "offerings")
         .order_by("is_local", "name")
+    )
+    test_sessions = latest_provider_test_session_pks(
+        provider.pk for provider in providers
     )
     rows = []
     for provider in providers:
@@ -233,6 +241,7 @@ def _provider_rows(*, hide_keyless: bool = False, hide_no_free: bool = False) ->
                 "api_key_url": provider.api_key_url,
                 "setup": (provider.setup_instructions or "")[:400],
                 "probe": _provider_probe(provider),
+                "test_session_pk": test_sessions.get(provider.pk),
                 "status_label": summary["status_label"],
                 "status_reason": summary["status_reason"],
                 "rate_limited": summary["rate_limited"],

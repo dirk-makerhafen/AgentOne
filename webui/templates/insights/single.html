@@ -329,7 +329,11 @@
                                             {% csrf_token %}
                                             <button class="webui-action-btn" type="submit">Test</button>
                                         </form>
-                                        <div id="model-probe-{{ row.id }}"></div>
+                                        <div id="model-probe-{{ row.id }}">
+                                            {% if row.test_session_pk %}
+                                            <a class="webui-link" href="{% url 'webui:chat' row.test_session_pk %}">Open test session</a>
+                                            {% endif %}
+                                        </div>
                                     </td>
                                 </tr>
                                 {% endfor %}

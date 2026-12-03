@@ -145,6 +145,9 @@
                 <div id="model-probe-{{ row.id }}" class="insights-probe-out">
                     {% if row.probe_running %}<span class="webui-muted-note">Testing…</span>
                     {% elif row.probe %}<span class="webui-muted-note">{{ row.probe.verdict }}</span>{% endif %}
+                    {% if row.test_session_pk %}
+                    <a class="webui-link" href="{% url 'webui:chat' row.test_session_pk %}">Open test session</a>
+                    {% endif %}
                 </div>
             </td>
         </tr>
@@ -205,7 +208,11 @@
             <input type="hidden" name="next" value="{% url 'webui:insights_tab' 'providers' %}#provider-{{ provider.pk }}">
             <button class="webui-action-btn" type="submit">Test provider</button>
         </form>
-        <div id="provider-probe-slot-{{ provider.pk }}"></div>
+        <div id="provider-probe-slot-{{ provider.pk }}">
+            {% if test_session_pk %}
+            <a class="webui-link" href="{% url 'webui:chat' test_session_pk %}">Open test session</a>
+            {% endif %}
+        </div>
         <a class="webui-link" href="{% url 'webui:settings_tab' 'providers' %}">Manage in settings</a>
     </div>
 </div>

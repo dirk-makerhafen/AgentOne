@@ -669,10 +669,15 @@ def _providers_context(request=None):
 
 
 def _models_context(request=None):
+    from runtime.test_run import latest_test_session_pks
+
     show_no_key = _checkbox(request, "show_no_key")
     hide_nonfree = _checkbox(request, "hide_nonfree", default=True)
     favorites_only = _checkbox(request, "favorites_only")
     groups, order = _model_groups()
+    test_sessions = latest_test_session_pks(
+        groups[key][0].pk for key in order if groups.get(key)
+    )
     rows = []
     for key in order:
         members = groups[key]
@@ -739,6 +744,7 @@ def _models_context(request=None):
                 "modes": modes,
                 "health": {**_status_dict(_worst_status(members)), "reason": first.status_reason},
                 "enabled": first.enabled,
+                "test_session_pk": test_sessions.get(first.pk),
                 "detail_url": reverse("webui:model_detail", args=[first.pk]),
                 "search": " ".join(part for part in search_parts if part).lower(),
             }
@@ -763,9 +769,11 @@ def _model_group_members(model: AiModel) -> list[AiModel]:
 
 
 def _model_detail_context(model: AiModel) -> dict:
+    from runtime.test_run import latest_test_session_pks
     from server.tasks.probe_model import get_cached_result, is_running
 
     members = _model_group_members(model)
+    test_sessions = latest_test_session_pks(member.pk for member in members)
     first = members[0] if members else model
     ranks = [
         (member.leaderboard_rank, member.leaderboard_rank_is_estimate)
@@ -794,6 +802,7 @@ def _model_detail_context(model: AiModel) -> dict:
                 "enabled": member.enabled,
                 "probe": get_cached_result(member.pk),
                 "probe_running": is_running(member.pk),
+                "test_session_pk": test_sessions.get(member.pk),
             }
         )
     provider_rows.sort(key=lambda row: row["provider"].lower())
@@ -849,6 +858,10 @@ def _provider_detail_context(
     notice: str = "",
     notice_error: bool = False,
 ) -> dict:
+    from runtime.test_run import (
+        latest_provider_test_session_pk,
+        latest_test_session_pks,
+    )
     from server.tasks.probe_model import get_cached_result, is_running
 
     hide_nonfree = _request_flag(request, "hide_nonfree", _provider_hide_nonfree_default(provider))
@@ -866,6 +879,7 @@ def _provider_detail_context(
         if show_disabled or not _offering_unusable(offering)
     ]
     representative = _model_representatives()
+    test_sessions = latest_test_session_pks(model.pk for model in models)
     description = (provider.description or "").strip() or (
         provider.setup_instructions or ""
     ).strip()
@@ -875,6 +889,7 @@ def _provider_detail_context(
         "notice_error": notice_error,
         "hide_nonfree": hide_nonfree,
         "show_disabled": show_disabled,
+        "test_session_pk": latest_provider_test_session_pk(provider.pk),
         "description": description,
         "health": {**_status_dict(provider.status), "reason": provider.status_reason},
         "status_summary": status_summary,
@@ -920,6 +935,7 @@ def _provider_detail_context(
                 "last_usage": _last_usage_display(model.last_usage),
                 "probe": get_cached_result(model.pk),
                 "probe_running": is_running(model.pk),
+                "test_session_pk": test_sessions.get(model.pk),
             }
             for model in models
         ],
@@ -946,6 +962,7 @@ def model_probe(request, model_id: int):
 
 def model_probe_status(request, model_id: int):
     model = get_object_or_404(AiModel, pk=model_id)
+    from runtime.test_run import latest_test_session_pk
     from server.tasks.probe_model import get_cached_result, is_running
 
     probe = get_cached_result(model.pk)
@@ -961,6 +978,8 @@ def model_probe_status(request, model_id: int):
             "model": model,
             "probe": probe,
             "probe_running": running or (requested and probe is None),
+            "test_session_pk": (probe or {}).get("session_pk")
+            or latest_test_session_pk(model.pk),
         },
     )
 

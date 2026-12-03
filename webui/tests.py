@@ -1661,6 +1661,48 @@ def test_provider_and_model_insight_details_render(client):
 
 
 @pytest.mark.django_db
+def test_probe_controls_link_to_last_test_session(client, monkeypatch):
+    import importlib
+
+    from server.models.providers.ai_model_offering import AiModelOffering as AiModel
+    from server.models.providers.api_provider import ApiProvider
+
+    probe_module = importlib.import_module("server.tasks.probe_model")
+    provider = ApiProvider.objects.create(name="Linked Test Provider")
+    model = AiModel.objects.create(
+        api_provider=provider,
+        name="Linked Test Model",
+        provider_model_id="linked",
+    )
+    monkeypatch.setattr(
+        "runtime.test_run.latest_test_session_pks", lambda _pks: {model.pk: 41}
+    )
+    monkeypatch.setattr(
+        "runtime.test_run.latest_test_session_pk", lambda _pk: 41
+    )
+    monkeypatch.setattr(
+        "runtime.test_run.latest_provider_test_session_pk", lambda _pk: 42
+    )
+    monkeypatch.setattr(probe_module, "get_cached_result", lambda _pk: None)
+    monkeypatch.setattr(probe_module, "is_running", lambda _pk: False)
+    monkeypatch.setattr(
+        "webui.features.settings.views._provider_probe", lambda _provider: None
+    )
+
+    model_detail = client.get(reverse("webui:model_detail", args=[model.pk]))
+    provider_detail = client.get(reverse("webui:provider_detail", args=[provider.pk]))
+    model_status = client.get(reverse("webui:model_probe_status", args=[model.pk]))
+    provider_probe = client.get(
+        reverse("webui:settings_provider_probe", args=[provider.pk])
+    )
+
+    assert reverse("webui:chat", args=[41]).encode() in model_detail.content
+    assert reverse("webui:chat", args=[42]).encode() in provider_detail.content
+    assert reverse("webui:chat", args=[41]).encode() in model_status.content
+    assert reverse("webui:chat", args=[42]).encode() in provider_probe.content
+
+
+@pytest.mark.django_db
 def test_model_probe_dispatches_specific_model(client, monkeypatch):
     import importlib
 

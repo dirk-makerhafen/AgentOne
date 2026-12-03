@@ -57,6 +57,9 @@
             {% if row.probe_running %}<span class="webui-muted-note">Testing {{ model.name }}…</span>
             {% elif row.probe %}<span class="webui-muted-note">{{ row.probe.verdict }}</span>
             {% else %}<span class="webui-muted-note">No model test has run yet.</span>{% endif %}
+            {% if row.test_session_pk %}
+            <a class="webui-link" href="{% url 'webui:chat' row.test_session_pk %}">Open test session</a>
+            {% endif %}
         </div>
     </div>
     {% endfor %}

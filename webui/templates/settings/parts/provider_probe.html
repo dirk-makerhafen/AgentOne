@@ -26,4 +26,9 @@
         {% endif %}
     </span>
     {% endif %}
+    {% if test_session_pk %}
+    <a class="webui-link" href="{% url 'webui:chat' test_session_pk %}">
+        {% if probe.verdict == "running" %}Open running test session{% else %}Open test session{% endif %}
+    </a>
+    {% endif %}
 </div>

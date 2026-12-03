@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import time
 from datetime import timedelta
-from typing import Any
+from typing import Any, Iterable
 
 from django.db import transaction
 from django.utils import timezone
@@ -86,6 +86,69 @@ def _purge_old_test_sessions(keep: int = KEEP_TEST_SESSIONS) -> int:
     return deleted
 
 
+def _test_group_key(model_pk: int) -> str:
+    return f"test:model:{model_pk}"
+
+
+def latest_test_session_pks(model_pks: Iterable[int]) -> dict[int, int]:
+    """Map each offering pk to its newest smoke-test session pk.
+
+    The probe result cache only lives for an hour, but test sessions are kept
+    (and inspectable) for much longer.  The UI uses this to keep linking to the
+    last/current test session even after the result has expired.
+    """
+    wanted = {int(pk) for pk in model_pks}
+    if not wanted:
+        return {}
+    group_to_model = {_test_group_key(pk): pk for pk in wanted}
+    rows = (
+        SessionModel.objects.filter(
+            session_type=SessionType.TEST.value,
+            group_key__in=list(group_to_model),
+        )
+        .order_by("-created_at", "-pk")
+        .values_list("group_key", "pk")
+    )
+    latest: dict[int, int] = {}
+    for group_key, session_pk in rows:
+        model_pk = group_to_model.get(group_key)
+        if model_pk is not None:
+            latest.setdefault(model_pk, session_pk)
+    return latest
+
+
+def latest_test_session_pk(model_pk: int) -> int | None:
+    """Return the newest smoke-test session for one offering, if any."""
+    return latest_test_session_pks([model_pk]).get(int(model_pk))
+
+
+def latest_provider_test_session_pks(provider_pks: Iterable[int]) -> dict[int, int]:
+    """Map each provider pk to the newest smoke-test session it ran."""
+    wanted = {int(pk) for pk in provider_pks}
+    if not wanted:
+        return {}
+    rows = (
+        SessionModel.objects.filter(
+            session_type=SessionType.TEST.value,
+            latest_session_version__session_settings__aimodel__api_provider_id__in=wanted,
+        )
+        .order_by("-created_at", "-pk")
+        .values_list(
+            "latest_session_version__session_settings__aimodel__api_provider_id",
+            "pk",
+        )
+    )
+    latest: dict[int, int] = {}
+    for provider_pk, session_pk in rows:
+        latest.setdefault(provider_pk, session_pk)
+    return latest
+
+
+def latest_provider_test_session_pk(provider_pk: int) -> int | None:
+    """Return the newest smoke-test session across a provider's offerings."""
+    return latest_provider_test_session_pks([provider_pk]).get(int(provider_pk))
+
+
 def _pick_test_key(model: AiModel, api_key_id: int | None = None):
     """Resolve the exact key a strict smoke test should use.
 
@@ -145,7 +208,7 @@ def run_model_test(
         name=name,
         description=f"Smoke test for {provider.name}/{model.name}",
         session_type=SessionType.TEST.value,
-        group_key=f"test:model:{model.pk}",
+        group_key=_test_group_key(model.pk),
         settings_overrides={
             "aimodel": model,
             # Strict pin: exact offering + key, no failover, no waiting.

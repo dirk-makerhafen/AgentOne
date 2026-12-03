@@ -65,6 +65,51 @@ class RetentionTest(TestCase):
         self.assertEqual(remaining, 20)
 
 
+class LatestTestSessionTest(TestCase):
+    def setUp(self):
+        self.provider = ApiProvider.objects.create(name="session-provider")
+        self.model = AiModel.objects.create(
+            api_provider=self.provider, name="S", provider_model_id="s",
+            enabled=True,
+        )
+
+    def _session(self, *, group_key, created_at):
+        session = SessionModel.objects.create(
+            name=f"[test] {created_at}",
+            session_type="test",
+            group_key=group_key,
+            turn_count=0,
+            unattended_turn_count=0,
+            is_active=False,
+            last_active_at=timezone.now(),
+        )
+        SessionModel.objects.filter(pk=session.pk).update(created_at=created_at)
+        return session
+
+    def test_latest_test_session_pk_picks_newest_group_session(self):
+        from datetime import timedelta
+
+        from runtime.test_run import latest_test_session_pks
+
+        older = self._session(
+            group_key=f"test:model:{self.model.pk}",
+            created_at=timezone.now() - timedelta(minutes=5),
+        )
+        newer = self._session(
+            group_key=f"test:model:{self.model.pk}",
+            created_at=timezone.now(),
+        )
+        self._session(
+            group_key="test:model:9999",
+            created_at=timezone.now() + timedelta(minutes=1),
+        )
+
+        latest = latest_test_session_pks([self.model.pk])
+
+        self.assertEqual(latest[self.model.pk], newer.pk)
+        self.assertNotEqual(latest[self.model.pk], older.pk)
+
+
 class SmokeTestVerdictTest(TestCase):
     """Regression: the wait loop must not reference nonexistent enum members.
 
