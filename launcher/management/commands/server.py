@@ -15,6 +15,7 @@ from zeroconf import ServiceInfo, Zeroconf
 
 from launcher import runtime_env
 from runtime.paths import bin_dir
+from config.database import sqlite_options
 
 NAME = "AgentOne"
 
@@ -228,7 +229,7 @@ class Command(BaseCommand):
 
     def _ask_database(self):
         self.stdout.write("Database backend:")
-        self.stdout.write("  1) SQLite  (simple, no setup — good for development)")
+        self.stdout.write("  1) SQLite  (simple, no setup — good for development and single-node installs)")
         self.stdout.write("  2) MySQL   (production-ready, requires MySQL/MariaDB server)")
 
         choice = self._ask("Choose [1/2]", "1")
@@ -244,6 +245,7 @@ class Command(BaseCommand):
         return {
             "ENGINE": "django.db.backends.sqlite3",
             "NAME": path,
+            "OPTIONS": sqlite_options(),
         }
 
     def _ask_mysql(self):
@@ -317,10 +319,13 @@ class Command(BaseCommand):
             '    "default": {',
         ]
         for key, value in db_config.items():
-            if key == "OPTIONS":
-                lines.append(f"        \"OPTIONS\": {{")
-                lines.append(f"            \"init_command\": \"SET sql_mode='STRICT_TRANS_TABLES'\",")
-                lines.append(f"        }},")
+            if isinstance(value, dict):
+                # Nested dicts are backend OPTIONS (e.g. MySQL init_command or
+                # the SQLite WAL/IMMEDIATE settings); write them verbatim.
+                lines.append(f"        {key!r}: {{")
+                for option_key, option_value in value.items():
+                    lines.append(f"            {option_key!r}: {option_value!r},")
+                lines.append("        },")
             else:
                 lines.append(f"        {key!r}: {value!r},")
         lines += [

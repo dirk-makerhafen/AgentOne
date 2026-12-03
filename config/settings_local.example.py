@@ -30,6 +30,16 @@ Uncomment and change only what you need.
 #     'default': {
 #         'ENGINE': 'django.db.backends.sqlite3',
 #         'NAME': os.path.join(settings.BASE_DIR, 'db.sqlite3'),
+#         # Required for the multi-process server (Daphne + Celery workers +
+#         # beat): take the write lock at BEGIN (IMMEDIATE) so concurrent
+#         # writers wait instead of failing with "database is locked", enable
+#         # WAL so readers are not blocked by a writer, and raise the busy
+#         # timeout above SQLite's 5s default.
+#         'OPTIONS': {
+#             'timeout': 30,
+#             'transaction_mode': 'IMMEDIATE',
+#             'init_command': 'PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;',
+#         },
 #     }
 # }
 

@@ -51,6 +51,13 @@ Key settings you can override in `settings_local.py`:
 | `LISTEN_ADDRESS` | `0.0.0.0` | Daphne bind address |
 | `LISTEN_PORT` | `7999` | Daphne TLS port |
 
+The default SQLite configuration is tuned for the multi-process server: WAL
+mode, a 30-second busy timeout, and `transaction_mode=IMMEDIATE`. Without
+`IMMEDIATE`, a transaction that reads and then writes can fail immediately with
+`database is locked` (SQLite does not wait on a read-to-write lock upgrade),
+which surfaces under normal scheduler/worker concurrency. Override the timeout
+with `AGENTONE_SQLITE_TIMEOUT` (seconds) if needed.
+
 No secrets are stored in version control — `settings_local.py` is gitignored.
 
 ### Setup wizard reference

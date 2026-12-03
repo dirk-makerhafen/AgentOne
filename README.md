@@ -212,6 +212,7 @@ docs/           All documentation
 
 - Python 3.10+
 - Redis 6+ (cache, channels, Celery broker)
-- MySQL 8+ optional (SQLite works for development)
+- MySQL 8+ optional (SQLite is the zero-setup default; see
+  `docs/development.md` for its concurrency tuning)
 
 See `requirements.txt` for Python package dependencies.

@@ -5,6 +5,8 @@ import sys
 import warnings
 from pathlib import Path
 
+from .database import apply_sqlite_defaults, sqlite_options
+
 
 # mysqlclient needs a C toolchain on Windows; PyMySQL is installed there and
 # registered as MySQLdb so Django's MySQL backend keeps working unchanged.
@@ -82,6 +84,7 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
+        'OPTIONS': sqlite_options(),
     }
 }
 
@@ -361,6 +364,11 @@ try:
     from .settings_local import *  # noqa
 except ImportError:
     pass
+
+# Older settings_local.py files override DATABASES completely and may only
+# carry ENGINE/NAME.  Re-apply the SQLite tuning so upgrading fixes those
+# installs too; explicit OPTIONS still win.
+apply_sqlite_defaults(DATABASES)
 
 if not SECRET_KEY:
     SECRET_KEY = _persistent_secret_key("django_secret_key")

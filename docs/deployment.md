@@ -3,7 +3,9 @@
 ## Prerequisites
 
 - Python 3.10+
-- MySQL 8+ (or MariaDB 10.5+) — optional, SQLite works for development
+- MySQL 8+ (or MariaDB 10.5+) — optional; SQLite is the zero-setup default and
+  is tuned for the multi-process server (single node). Use MySQL for higher
+  write concurrency.
 - Redis 6+
 - tmux + `libtmux` (Python package, in `requirements.txt`) — required for persistent agent terminals. On Windows the installer downloads psmux (a native tmux-compatible binary) into `~/.agentone/var/bin/`; without any tmux binary the `terminal_*` tools return an error
 - Supervisor (recommended) or systemd; on Windows, the built-in `sc.exe`
@@ -285,8 +287,9 @@ command=/path/to/agentone/venv/bin/celery -A config worker -l INFO -O fair
 # MySQL
 mysqldump -u agentone -p AgentOne_v3 > backup_$(date +%Y%m%d).sql
 
-# SQLite (just copy the file)
-cp db.sqlite3 backup_$(date +%Y%m%d).sqlite3
+# SQLite — WAL mode is enabled, so copy via SQLite's online backup command
+# (a plain `cp` while the server runs can miss the -wal file):
+sqlite3 db.sqlite3 ".backup 'backup_$(date +%Y%m%d).sqlite3'"
 
 # Runtime data
 tar czf runtime_backup_$(date +%Y%m%d).tar.gz ~/.agentone/var/cache/runtime/
