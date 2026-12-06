@@ -1,8 +1,8 @@
 {
   "_generated_by": "registry.catalog",
   "aliases": [
-    "Recursive: Flint (free)",
-    "recursive/flint-v1.0:free"
+    "Recursive: Flint 1.1 (free)",
+    "recursive/flint-v1.1:free"
   ],
   "api_bases": [
     "https://api.kilo.ai/api/gateway",
@@ -18,10 +18,10 @@
     ],
     "tokenizer": "Other"
   },
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "catalog_updated_at": "2026-12-06T22:39:32Z",
   "context_length": 262144,
   "created": 1792622765,
-  "description": "Flint is an open-weight mixture-of-experts model from Recursive, with about 2.5B active parameters out of 40B total, built by Recursive's autoresearch system Eureka Machine for coding agents. It is suited...",
+  "description": "Flint 1.1 is an open-weight mixture-of-experts model from Recursive, with about 2.5B active parameters out of 39.8B total, built for coding agents. It improves agentic coding, multi-turn tool use, and...",
   "generated_from": "free-candidates",
   "inference_provider_ids": [
     "recursive"
@@ -48,7 +48,7 @@
   },
   "provider": "kilo-code",
   "provider_model_ids": [
-    "recursive/flint-v1.0:free"
+    "recursive/flint-v1.1:free"
   ],
   "raw": {
     "provider-models-api": [
@@ -64,16 +64,16 @@
           "tokenizer": "Other"
         },
         "context_length": 262144,
-        "created": 1792622765,
-        "description": "Flint is an open-weight mixture-of-experts model from Recursive, with about 2.5B active parameters out of 40B total, built by Recursive's autoresearch system Eureka Machine for coding agents. It is suited...",
+        "created": 1796248465,
+        "description": "Flint 1.1 is an open-weight mixture-of-experts model from Recursive, with about 2.5B active parameters out of 39.8B total, built for coding agents. It improves agentic coding, multi-turn tool use, and...",
         "expiration_date": null,
-        "id": "recursive/flint-v1.0:free",
+        "id": "recursive/flint-v1.1:free",
         "inference_provider_ids": [
           "recursive"
         ],
         "isFree": true,
         "mayTrainOnYourPrompts": true,
-        "name": "Recursive: Flint (free)",
+        "name": "Recursive: Flint 1.1 (free)",
         "opencode": {
           "reasoning_options": [],
           "variants": {
@@ -115,7 +115,7 @@
   "sources": [
     {
       "provider": "kilo-code",
-      "raw_id": "recursive/flint-v1.0:free",
+      "raw_id": "recursive/flint-v1.1:free",
       "source": "provider-models-api"
     }
   ],
@@ -138,6 +138,6 @@
     "max_completion_tokens": 235929
   },
   "variants": [
-    "recursive/flint-v1.0:free"
+    "recursive/flint-v1.1:free"
   ]
 }

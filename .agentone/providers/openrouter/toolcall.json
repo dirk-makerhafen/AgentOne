@@ -19,7 +19,7 @@
     "tokenizer": "Other"
   },
   "canonical_slug": "scaledown/toolcall-20261201",
-  "catalog_updated_at": "2026-12-02T16:37:02Z",
+  "catalog_updated_at": "2026-12-06T22:39:32Z",
   "context_length": 1000000,
   "created": 1796133865,
   "description": "Toolcall is a Constrained Decoding Model (CDM) from ScaleDown. ScaleDown Toolcall is constrained to the tools you supply, so it never generates text or content: it only returns the tool...",
@@ -30,6 +30,7 @@
     "/api/v1/responses"
   ],
   "generated_from": "free-candidates",
+  "is_open_weight": false,
   "links": {
     "details": "/api/v1/models/scaledown/toolcall-20261201/endpoints"
   },
@@ -70,6 +71,7 @@
         "expiration_date": null,
         "hugging_face_id": null,
         "id": "scaledown/toolcall:free",
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/scaledown/toolcall-20261201/endpoints"

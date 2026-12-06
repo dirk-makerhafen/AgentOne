@@ -4,7 +4,7 @@
     "kenari"
   ],
   "api_key_url": "https://kenari.id",
-  "catalog_updated_at": "2026-11-27T20:38:30Z",
+  "catalog_updated_at": "2026-12-06T22:39:32Z",
   "description": "Kenari is an Indonesian AI API gateway offering 78+ models with a free tier of 50 requests/day and 5 RPM across 16 free models.",
   "doc": "https://kenari.id/en/docs",
   "generated_from": "free-candidates",
@@ -31,6 +31,11 @@
     },
     {
       "provider": "kenari",
+      "raw_id": "nemotron-3-5-lightning:free",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "kenari",
       "raw_id": "nemotron-3-5-super-vl:free",
       "source": "freellmapi-catalog"
     },
@@ -42,11 +47,6 @@
     {
       "provider": "kenari",
       "raw_id": "nemotron-3-ultra-550b-a55b:free",
-      "source": "freellmapi-catalog"
-    },
-    {
-      "provider": "kenari",
-      "raw_id": "solar-mini4:free",
       "source": "freellmapi-catalog"
     }
   ],

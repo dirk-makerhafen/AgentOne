@@ -2,29 +2,23 @@
   "_generated_by": "registry.catalog",
   "aliases": [
     "Command A Translate",
-    "Command A Translate (08-2025)",
     "command-a-translate-08-2025"
   ],
   "api_bases": [
     "https://api.cohere.com/v2"
   ],
-  "catalog_enabled": true,
-  "catalog_intelligence_rank": 97,
-  "catalog_size_label": "Small",
-  "catalog_speed_rank": 8,
-  "catalog_updated_at": "2026-11-29T15:56:47Z",
-  "context_window": 256000,
+  "catalog_updated_at": "2026-12-06T22:39:32Z",
+  "context_window": 8000,
   "generated_from": "free-candidates",
   "leaderboard_rank_estimated": "~520",
   "max_output_tokens": 8000,
   "modality_label": "Text",
   "model": "command-a-translate",
-  "name": "Command A Translate (08-2025)",
+  "name": "Command A Translate",
   "provider": "cohere",
   "provider_model_ids": [
     "command-a-translate-08-2025"
   ],
-  "quota_label": "~1-2M",
   "rate_limit_label": "20 RPM",
   "raw": {
     "awesome-free-llm-apis": [
@@ -38,45 +32,15 @@
         "platform": "Cohere",
         "rateLimit": "20 RPM"
       }
-    ],
-    "freellmapi-catalog": [
-      {
-        "contextWindow": 256000,
-        "displayName": "Command A Translate (08-2025)",
-        "enabled": true,
-        "intelligenceRank": 97,
-        "limits": {
-          "rpd": 33,
-          "rpm": 20,
-          "tpd": null,
-          "tpm": null
-        },
-        "modelId": "command-a-translate-08-2025",
-        "monthlyTokenBudget": "~1-2M",
-        "platform": "cohere",
-        "quirks": [],
-        "quirks_resolved": [],
-        "sizeLabel": "Small",
-        "speedRank": 8,
-        "supportsTools": true,
-        "supportsVision": false
-      }
     ]
   },
-  "reasoning_vision_hint": false,
   "sources": [
-    {
-      "provider": "cohere",
-      "raw_id": "command-a-translate-08-2025",
-      "source": "freellmapi-catalog"
-    },
     {
       "provider": "Cohere",
       "raw_id": "command-a-translate-08-2025",
       "source": "awesome-free-llm-apis"
     }
   ],
-  "tool_call": true,
   "variants": [
     "command-a-translate-08-2025"
   ]

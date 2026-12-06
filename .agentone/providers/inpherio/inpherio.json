@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Inpherio"
+  ],
+  "api_base": "https://inpherio.co.uk/v1",
+  "catalog_updated_at": "2026-12-06T22:39:16Z",
+  "category": "inference_provider",
+  "country": "GB",
+  "description": "Permanent free tier, no credit card: any account with a verified email can call the models marked Free*, up to 100 free calls a day across them. A UK marketplace where independent hosts serve open models on their own GPUs and Macs. OpenAI SDK-compatible.",
+  "flag": "🇬🇧",
+  "footnote_ref": 18,
+  "model_count": 2,
+  "name": "Inpherio",
+  "slug": "inpherio",
+  "sources": [
+    {
+      "provider": "Inpherio",
+      "raw_id": "Inpherio",
+      "source": "awesome-free-llm-apis"
+    }
+  ],
+  "url": "https://inpherio.co.uk/register"
+}

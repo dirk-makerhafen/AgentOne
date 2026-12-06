@@ -1,0 +1,49 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "granite3.3:2b"
+  ],
+  "candidate_evidence": {
+    "api_bases": [
+      "https://inpherio.co.uk/v1"
+    ],
+    "raw": {
+      "awesome-free-llm-apis": [
+        {
+          "baseUrl": "https://inpherio.co.uk/v1",
+          "context": "131K",
+          "id": "granite3.3:2b",
+          "maxOutput": "300",
+          "modality": "Text",
+          "name": "granite3.3:2b",
+          "platform": "Inpherio",
+          "rateLimit": "15 requests/hour, 100 RPD (shared)"
+        }
+      ]
+    },
+    "variants": [
+      "granite3.3:2b"
+    ]
+  },
+  "catalog_updated_at": "2026-12-06T22:39:32Z",
+  "context_label": "131K",
+  "context_window": 131000,
+  "max_output_label": "300",
+  "max_output_tokens": 300,
+  "modality_label": "Text",
+  "model": "granite3-3",
+  "name": "granite3.3:2b",
+  "provider": "inpherio",
+  "provider_model_id": "granite3.3:2b",
+  "provider_model_ids": [
+    "granite3.3:2b"
+  ],
+  "rate_limit_label": "15 requests/hour, 100 RPD (shared)",
+  "sources": [
+    {
+      "provider": "Inpherio",
+      "raw_id": "granite3.3:2b",
+      "source": "awesome-free-llm-apis"
+    }
+  ]
+}

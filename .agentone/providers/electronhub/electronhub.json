@@ -6,11 +6,11 @@
   "api_base": "https://api.electronhub.ai/v1",
   "api_base_source": "provider-doc",
   "api_key_url": "https://app.electronhub.ai",
-  "catalog_updated_at": "2026-12-02T16:37:02Z",
+  "catalog_updated_at": "2026-12-06T22:39:32Z",
   "description": "Unified OpenAI- and Anthropic-compatible API gateway to 550+ models across 60+ providers. Free tier needs no card and renews $0.25 of weekly credits (5 req/min) plus up to 200 daily requests on :free models (Neutrinos); :free aliases additionally require phone verification. Pro and Ultimate models require credits or a paid plan.",
   "doc": "https://docs.electronhub.ai",
   "generated_from": "free-candidates",
-  "model_count": 94,
+  "model_count": 86,
   "name": "electronhub",
   "research_sources": [
     "https://www.electronhub.ai/",
@@ -273,16 +273,6 @@
     },
     {
       "provider": "electronhub",
-      "raw_id": "humain-tts",
-      "source": "freellmapi-catalog"
-    },
-    {
-      "provider": "electronhub",
-      "raw_id": "hunyuan-a13b-instruct",
-      "source": "freellmapi-catalog"
-    },
-    {
-      "provider": "electronhub",
       "raw_id": "hy4-preview",
       "source": "freellmapi-catalog"
     },
@@ -378,11 +368,6 @@
     },
     {
       "provider": "electronhub",
-      "raw_id": "nemotron-3.5-lightning",
-      "source": "freellmapi-catalog"
-    },
-    {
-      "provider": "electronhub",
       "raw_id": "north-mini-code-1-0",
       "source": "freellmapi-catalog"
     },
@@ -414,21 +399,6 @@
     {
       "provider": "electronhub",
       "raw_id": "qwen3-coder-30-a3b-instruct",
-      "source": "freellmapi-catalog"
-    },
-    {
-      "provider": "electronhub",
-      "raw_id": "qwen3.5-27b-anko",
-      "source": "freellmapi-catalog"
-    },
-    {
-      "provider": "electronhub",
-      "raw_id": "qwen3.5-27b-blossom-v6.4-derestricted",
-      "source": "freellmapi-catalog"
-    },
-    {
-      "provider": "electronhub",
-      "raw_id": "qwen3.5-27b-bluestar-v3-derestricted",
       "source": "freellmapi-catalog"
     },
     {
@@ -494,16 +464,6 @@
     {
       "provider": "electronhub",
       "raw_id": "realvisxl-5.0",
-      "source": "freellmapi-catalog"
-    },
-    {
-      "provider": "electronhub",
-      "raw_id": "step-3.5-flash",
-      "source": "freellmapi-catalog"
-    },
-    {
-      "provider": "electronhub",
-      "raw_id": "step-3.7-flash",
       "source": "freellmapi-catalog"
     },
     {

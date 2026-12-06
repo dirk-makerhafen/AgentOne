@@ -5,7 +5,7 @@ description: >
   Memory page rightbar, inspects or refreshes memory on request, and also acts
   as the synthesizer invoked by memory_merge with a task/agent/scope layer
   prompt.
-model: Qwen3.6-35B-A3B-oQ4e-mtp
+model: Qwen4-35B-A3B-oQ4e-mtp
 routePin: model
 routeFailover: providers
 routeWaitSeconds: 10

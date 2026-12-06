@@ -19,7 +19,7 @@
     "tokenizer": "Other"
   },
   "canonical_slug": "baidu/ernie-5.5-flash-preview-20261110",
-  "catalog_updated_at": "2026-11-27T20:38:30Z",
+  "catalog_updated_at": "2026-12-06T22:39:32Z",
   "context_length": 1024000,
   "created": 1794333533,
   "description": "ERNIE 5.5 Flash Preview is the latest foundation model in the ERNIE family, with comprehensive improvements in coding, agentic capabilities, knowledge work, and deep research. It has 280 billion total...",
@@ -31,6 +31,7 @@
   ],
   "generated_from": "free-candidates",
   "hugging_face_id": "baidu/ERNIE-5.5-Flash-Preview",
+  "is_open_weight": true,
   "leaderboard_rank": 55,
   "links": {
     "details": "/api/v1/models/baidu/ernie-5.5-flash-preview-20261110/endpoints"
@@ -72,6 +73,7 @@
         "expiration_date": null,
         "hugging_face_id": "baidu/ERNIE-5.5-Flash-Preview",
         "id": "baidu/ernie-5.5-flash-preview:free",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/baidu/ernie-5.5-flash-preview-20261110/endpoints"

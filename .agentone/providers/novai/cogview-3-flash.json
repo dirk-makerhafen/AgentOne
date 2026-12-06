@@ -1,0 +1,79 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "CogView 3 Flash (NovAI)",
+    "cogview-3-flash"
+  ],
+  "catalog_enabled": true,
+  "catalog_intelligence_rank": 240,
+  "catalog_quirks": [
+    {
+      "body": "10 shared free-model calls/day; resets 00:00 UTC+8. Image generation tested through the app adapter November 3, 2026. One 1024x1024 image per request; output is validated and normalized to PNG base64. Requires app v0.16.18 or newer. https://www.aiapi-pro.com/free/index.html",
+      "severity": "info",
+      "slug": "nov03-novai-cogview-3-flash",
+      "title": "Shared renewable free allowance"
+    }
+  ],
+  "catalog_size_label": "Image",
+  "catalog_speed_rank": 240,
+  "catalog_updated_at": "2026-12-06T22:39:32Z",
+  "generated_from": "free-candidates",
+  "model": "cogview-3-flash",
+  "name": "CogView 3 Flash (NovAI)",
+  "provider": "novai",
+  "provider_model_ids": [
+    "cogview-3-flash"
+  ],
+  "quota_label": "10 shared free-model calls/day; resets 00:00 UTC+8",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": null,
+        "displayName": "CogView 3 Flash (NovAI)",
+        "enabled": true,
+        "intelligenceRank": 240,
+        "limits": {
+          "rpd": 10,
+          "rpm": 5,
+          "tpd": null,
+          "tpm": null
+        },
+        "mediaNote": "One 1024x1024 image; shared NovAI daily free allowance",
+        "modality": "image",
+        "modelId": "cogview-3-flash",
+        "monthlyTokenBudget": "10 shared free-model calls/day; resets 00:00 UTC+8",
+        "platform": "novai",
+        "premiumSince": "2026-11-03T23:39:16.421Z",
+        "quirks": [
+          {
+            "body": "10 shared free-model calls/day; resets 00:00 UTC+8. Image generation tested through the app adapter November 3, 2026. One 1024x1024 image per request; output is validated and normalized to PNG base64. Requires app v0.16.18 or newer. https://www.aiapi-pro.com/free/index.html",
+            "severity": "info",
+            "slug": "nov03-novai-cogview-3-flash",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "10 shared free-model calls/day; resets 00:00 UTC+8. Image generation tested through the app adapter November 3, 2026. One 1024x1024 image per request; output is validated and normalized to PNG base64. Requires app v0.16.18 or newer. https://www.aiapi-pro.com/free/index.html",
+            "severity": "info",
+            "slug": "nov03-novai-cogview-3-flash",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "sizeLabel": "Image",
+        "speedRank": 240,
+        "supportsTools": false,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "novai",
+      "raw_id": "cogview-3-flash",
+      "source": "freellmapi-catalog"
+    }
+  ],
+  "tool_call": false
+}

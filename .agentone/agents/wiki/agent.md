@@ -3,7 +3,7 @@ name: wiki
 description: Vault brain agent — markdown wiki maintainer and knowledge curator.
 extends: [reflection-mixin, compaction-mixin, memory-mixin]
 inheritSystemPrompt: false
-model: Qwen3.6-35B-A3B-oQ4e-mtp
+model: Qwen4-35B-A3B-oQ4e-mtp
 routePin: model
 routeFailover: providers
 routeWaitSeconds: 120

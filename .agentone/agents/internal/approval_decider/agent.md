@@ -1,7 +1,7 @@
 ---
 name: approval_decider
 visibility: internal
-model: Qwen3.6-35B-A3B-oQ4e-mtp
+model: Qwen4-35B-A3B-oQ4e-mtp
 routePin: model
 routeFailover: providers
 routeWaitSeconds: 120

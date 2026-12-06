@@ -1,0 +1,81 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GLM-5.3 Flash (FreeModel)",
+    "glm-5.3-flash"
+  ],
+  "catalog_enabled": true,
+  "catalog_intelligence_rank": 50,
+  "catalog_quirks": [
+    {
+      "body": "FreeModel advertises 1M shared input/output tokens per month, no card; Telegram verification is required. This is one account allowance, not one grant per model. Keep the provider wallet unfunded for free-only use: a funded wallet can be charged after the free allowance. Rate-limit headers do not verify the monthly balance. Text and streaming tested November 5–6, 2026; identities and context sizes are provider asserted, not independently verified weights or long-context tests. Tools/vision remain untested and disabled. FreeModel may raise max_tokens below 2048 to 2048. Requires app v0.16.20+. Custom clients are documented, but terms restrict resale and competing gateways; this personal BYOK integration does not establish provider permission for shared/commercial gateway use. https://freemodel.in/free-ai-api https://freemodel.in/docs/coding-agents https://freemodel.in/terms",
+      "severity": "warning",
+      "slug": "freemodel-shared-monthly-byok",
+      "title": "Shared monthly allowance; personal BYOK"
+    }
+  ],
+  "catalog_size_label": "Gateway",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-06T22:39:32Z",
+  "context_window": 1000000,
+  "generated_from": "free-candidates",
+  "model": "glm-5-3-flash",
+  "name": "GLM-5.3 Flash (FreeModel)",
+  "provider": "freemodel",
+  "provider_model_ids": [
+    "glm-5.3-flash"
+  ],
+  "quota_label": "1M shared input/output tokens/month; Telegram verification; unfunded wallet for free-only use",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": 1000000,
+        "displayName": "GLM-5.3 Flash (FreeModel)",
+        "enabled": true,
+        "intelligenceRank": 50,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "modelId": "glm-5.3-flash",
+        "monthlyTokenBudget": "1M shared input/output tokens/month; Telegram verification; unfunded wallet for free-only use",
+        "platform": "freemodel",
+        "premiumSince": "2026-11-06T00:37:52.394Z",
+        "quirks": [
+          {
+            "body": "FreeModel advertises 1M shared input/output tokens per month, no card; Telegram verification is required. This is one account allowance, not one grant per model. Keep the provider wallet unfunded for free-only use: a funded wallet can be charged after the free allowance. Rate-limit headers do not verify the monthly balance. Text and streaming tested November 5–6, 2026; identities and context sizes are provider asserted, not independently verified weights or long-context tests. Tools/vision remain untested and disabled. FreeModel may raise max_tokens below 2048 to 2048. Requires app v0.16.20+. Custom clients are documented, but terms restrict resale and competing gateways; this personal BYOK integration does not establish provider permission for shared/commercial gateway use. https://freemodel.in/free-ai-api https://freemodel.in/docs/coding-agents https://freemodel.in/terms",
+            "severity": "warning",
+            "slug": "freemodel-shared-monthly-byok",
+            "title": "Shared monthly allowance; personal BYOK"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "FreeModel advertises 1M shared input/output tokens per month, no card; Telegram verification is required. This is one account allowance, not one grant per model. Keep the provider wallet unfunded for free-only use: a funded wallet can be charged after the free allowance. Rate-limit headers do not verify the monthly balance. Text and streaming tested November 5–6, 2026; identities and context sizes are provider asserted, not independently verified weights or long-context tests. Tools/vision remain untested and disabled. FreeModel may raise max_tokens below 2048 to 2048. Requires app v0.16.20+. Custom clients are documented, but terms restrict resale and competing gateways; this personal BYOK integration does not establish provider permission for shared/commercial gateway use. https://freemodel.in/free-ai-api https://freemodel.in/docs/coding-agents https://freemodel.in/terms",
+            "severity": "warning",
+            "slug": "freemodel-shared-monthly-byok",
+            "title": "Shared monthly allowance; personal BYOK"
+          }
+        ],
+        "sizeLabel": "Gateway",
+        "speedRank": 10,
+        "supportsTools": false,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "freemodel",
+      "raw_id": "glm-5.3-flash",
+      "source": "freellmapi-catalog"
+    }
+  ],
+  "tool_call": false,
+  "variants": [
+    "glm-5.3-flash"
+  ]
+}

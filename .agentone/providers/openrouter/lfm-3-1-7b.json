@@ -37,7 +37,7 @@
     "design_arena": []
   },
   "canonical_slug": "liquid/lfm-3-1.7b-20261106",
-  "catalog_updated_at": "2026-12-02T16:37:02Z",
+  "catalog_updated_at": "2026-12-06T22:39:32Z",
   "context_length": 262144,
   "created": 1794009477,
   "default_parameters": {
@@ -54,6 +54,7 @@
   ],
   "generated_from": "free-candidates",
   "hugging_face_id": "LiquidAI/LFM3-1.7B",
+  "is_open_weight": true,
   "leaderboard_rank_estimated": "~350",
   "links": {
     "details": "/api/v1/models/liquid/lfm-3-1.7b-20261106/endpoints"
@@ -117,6 +118,7 @@
         "expiration_date": null,
         "hugging_face_id": "LiquidAI/LFM3-1.7B",
         "id": "liquid/lfm-3-1.7b:free",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/liquid/lfm-3-1.7b-20261106/endpoints"

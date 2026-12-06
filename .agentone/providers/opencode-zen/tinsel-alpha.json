@@ -1,0 +1,263 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Tinsel Alpha Free",
+    "tinsel-alpha-free"
+  ],
+  "api": {
+    "responses": {
+      "base_url": "https://opencode.ai/inference/openai/v1",
+      "capabilities": {
+        "tools": {
+          "updates": []
+        }
+      },
+      "sdk": {
+        "aisdk": "@ai-sdk/openai",
+        "opencodeai": "@opencode/ai/providers/openai/responses"
+      }
+    }
+  },
+  "api_bases": [
+    "https://opencode.ai/inference/openai/v1",
+    "https://opencode.ai/zen/v1/models"
+  ],
+  "capabilities": {
+    "effort_updates": false,
+    "reasoning": {
+      "effort": [
+        "max"
+      ],
+      "supported": true
+    },
+    "structured_output": true,
+    "system_updates": false,
+    "temperature": true,
+    "tools": {
+      "supported": true
+    }
+  },
+  "catalog_updated_at": "2026-12-06T22:39:32Z",
+  "context_window": 1048576,
+  "cost": {
+    "text": {
+      "input": {
+        "cache": {
+          "read": 0
+        },
+        "price": 0
+      },
+      "output": {
+        "price": 0
+      }
+    }
+  },
+  "created": 1796596768,
+  "description": "Stealth reasoning model, free for a limited time",
+  "generated_from": "free-candidates",
+  "last_updated": "2026-12-04",
+  "limit": {
+    "context": 1048576,
+    "output": 524288
+  },
+  "max_output_tokens": 524288,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video",
+      "audio",
+      "application/pdf"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "model": "tinsel-alpha",
+  "name": "Tinsel Alpha Free",
+  "object": "model",
+  "open_weights": false,
+  "owned_by": "opencode",
+  "provider": "opencode-zen",
+  "provider_model_ids": [
+    "tinsel-alpha-free"
+  ],
+  "raw": {
+    "opencode-live-models": [
+      {
+        "api": {
+          "responses": {
+            "base_url": "https://opencode.ai/inference/openai/v1",
+            "capabilities": {
+              "tools": {
+                "updates": []
+              }
+            },
+            "sdk": {
+              "aisdk": "@ai-sdk/openai",
+              "opencodeai": "@opencode/ai/providers/openai/responses"
+            }
+          }
+        },
+        "capabilities": {
+          "effort_updates": false,
+          "reasoning": {
+            "effort": [
+              "max"
+            ],
+            "supported": true
+          },
+          "structured_output": true,
+          "system_updates": false,
+          "temperature": true,
+          "tools": {
+            "supported": true
+          }
+        },
+        "cost": {
+          "text": {
+            "input": {
+              "cache": {
+                "read": 0
+              },
+              "price": 0
+            },
+            "output": {
+              "price": 0
+            }
+          }
+        },
+        "created": 1796596763,
+        "description": "Stealth reasoning model, free for a limited time",
+        "id": "tinsel-alpha-free",
+        "last_updated": "2026-12-04",
+        "limit": {
+          "context": 1048576,
+          "output": 524288
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "application/pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "name": "Tinsel Alpha Free",
+        "object": "model",
+        "open_weights": false,
+        "owned_by": "opencode",
+        "recommended_api": "responses",
+        "release_date": "2026-12-04",
+        "type": "chat"
+      }
+    ],
+    "provider-models-api": [
+      {
+        "api": {
+          "responses": {
+            "base_url": "https://opencode.ai/inference/openai/v1",
+            "capabilities": {
+              "tools": {
+                "updates": []
+              }
+            },
+            "sdk": {
+              "aisdk": "@ai-sdk/openai",
+              "opencodeai": "@opencode/ai/providers/openai/responses"
+            }
+          }
+        },
+        "capabilities": {
+          "effort_updates": false,
+          "reasoning": {
+            "effort": [
+              "max"
+            ],
+            "supported": true
+          },
+          "structured_output": true,
+          "system_updates": false,
+          "temperature": true,
+          "tools": {
+            "supported": true
+          }
+        },
+        "cost": {
+          "text": {
+            "input": {
+              "cache": {
+                "read": 0
+              },
+              "price": 0
+            },
+            "output": {
+              "price": 0
+            }
+          }
+        },
+        "created": 1796596768,
+        "description": "Stealth reasoning model, free for a limited time",
+        "id": "tinsel-alpha-free",
+        "last_updated": "2026-12-04",
+        "limit": {
+          "context": 1048576,
+          "output": 524288
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "application/pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "name": "Tinsel Alpha Free",
+        "object": "model",
+        "open_weights": false,
+        "owned_by": "opencode",
+        "recommended_api": "responses",
+        "release_date": "2026-12-04",
+        "type": "chat"
+      }
+    ]
+  },
+  "reasoning": true,
+  "reasoning_options": [
+    {
+      "type": "effort",
+      "values": [
+        "max"
+      ]
+    }
+  ],
+  "recommended_api": "responses",
+  "release_date": "2026-12-04",
+  "sources": [
+    {
+      "provider": "opencode-zen",
+      "raw_id": "tinsel-alpha-free",
+      "source": "opencode-live-models"
+    },
+    {
+      "provider": "opencode-zen",
+      "raw_id": "tinsel-alpha-free",
+      "source": "provider-models-api"
+    }
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "type": "chat",
+  "variants": [
+    "tinsel-alpha-free"
+  ]
+}

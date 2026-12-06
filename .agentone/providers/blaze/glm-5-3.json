@@ -1,0 +1,89 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GLM 5.3 (BlazeAPI)",
+    "free/glm-5.3"
+  ],
+  "api_bases": [
+    "https://blazeai.boxu.dev/api"
+  ],
+  "catalog_enabled": true,
+  "catalog_intelligence_rank": 17,
+  "catalog_quirks": [
+    {
+      "body": "450,000 shared free tokens/day; resets 00:00 UTC. Text and streaming tested November 3, 2026. Reported model identity is provider asserted, not independent weight verification. Tools and vision are not enabled without tests. https://blazeapi.org/api/v1/models?all=1",
+      "severity": "info",
+      "slug": "nov03-blaze-free-glm-5-3",
+      "title": "Shared renewable free allowance"
+    }
+  ],
+  "catalog_size_label": "Frontier",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-06T22:39:32Z",
+  "context_window": 128000,
+  "generated_from": "free-candidates",
+  "model": "glm-5-3",
+  "name": "GLM 5.3 (BlazeAPI)",
+  "provider": "blaze",
+  "provider_model_ids": [
+    "free/glm-5.3"
+  ],
+  "quota_label": "450,000 shared free tokens/day; resets 00:00 UTC",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": 128000,
+        "displayName": "GLM 5.3 (BlazeAPI)",
+        "enabled": true,
+        "intelligenceRank": 17,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": 450000,
+          "tpm": null
+        },
+        "modelId": "free/glm-5.3",
+        "monthlyTokenBudget": "450,000 shared free tokens/day; resets 00:00 UTC",
+        "platform": "blaze",
+        "premiumSince": "2026-11-03T23:39:16.421Z",
+        "quirks": [
+          {
+            "body": "450,000 shared free tokens/day; resets 00:00 UTC. Text and streaming tested November 3, 2026. Reported model identity is provider asserted, not independent weight verification. Tools and vision are not enabled without tests. https://blazeapi.org/api/v1/models?all=1",
+            "severity": "info",
+            "slug": "nov03-blaze-free-glm-5-3",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "450,000 shared free tokens/day; resets 00:00 UTC. Text and streaming tested November 3, 2026. Reported model identity is provider asserted, not independent weight verification. Tools and vision are not enabled without tests. https://blazeapi.org/api/v1/models?all=1",
+            "severity": "info",
+            "slug": "nov03-blaze-free-glm-5-3",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "sizeLabel": "Frontier",
+        "speedRank": 10,
+        "supportsTools": false,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "blaze",
+      "raw_id": "free/glm-5.3",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "blaze",
+      "raw_id": "https://api.tsukiai.org/",
+      "source": "provider-docs"
+    }
+  ],
+  "tool_call": false,
+  "variants": [
+    "free/glm-5.3"
+  ]
+}

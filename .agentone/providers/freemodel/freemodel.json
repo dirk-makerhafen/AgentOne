@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "freemodel"
+  ],
+  "catalog_updated_at": "2026-12-06T22:39:32Z",
+  "generated_from": "free-candidates",
+  "model_count": 1,
+  "name": "freemodel",
+  "slug": "freemodel",
+  "sources": [
+    {
+      "provider": "freemodel",
+      "raw_id": "glm-5.3-flash",
+      "source": "freellmapi-catalog"
+    }
+  ]
+}

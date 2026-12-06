@@ -1,0 +1,81 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Nemotron 3.5 Lightning (Kenari Free)",
+    "nemotron-3-5-lightning:free"
+  ],
+  "catalog_enabled": true,
+  "catalog_intelligence_rank": 50,
+  "catalog_quirks": [
+    {
+      "body": "These explicit :free routes share 50 successful requests/day and 5 RPM on a new account, with no top-up required. Text and streaming tested November 5, 2026. Model identities and context sizes are provider asserted; tools/vision are not enabled without tests. https://kenari.id/en/docs/free-models",
+      "severity": "info",
+      "slug": "kenari-nov06-renewable-free",
+      "title": "Shared renewable daily allowance"
+    }
+  ],
+  "catalog_size_label": "Gateway",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-06T22:39:32Z",
+  "context_window": 1000000,
+  "generated_from": "free-candidates",
+  "model": "nemotron-3-5-lightning",
+  "name": "Nemotron 3.5 Lightning (Kenari Free)",
+  "provider": "kenari",
+  "provider_model_ids": [
+    "nemotron-3-5-lightning:free"
+  ],
+  "quota_label": "50 successful requests/day shared; 5 RPM; no top-up",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": 1000000,
+        "displayName": "Nemotron 3.5 Lightning (Kenari Free)",
+        "enabled": true,
+        "intelligenceRank": 50,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "modelId": "nemotron-3-5-lightning:free",
+        "monthlyTokenBudget": "50 successful requests/day shared; 5 RPM; no top-up",
+        "platform": "kenari",
+        "premiumSince": "2026-11-06T00:37:52.394Z",
+        "quirks": [
+          {
+            "body": "These explicit :free routes share 50 successful requests/day and 5 RPM on a new account, with no top-up required. Text and streaming tested November 5, 2026. Model identities and context sizes are provider asserted; tools/vision are not enabled without tests. https://kenari.id/en/docs/free-models",
+            "severity": "info",
+            "slug": "kenari-nov06-renewable-free",
+            "title": "Shared renewable daily allowance"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "These explicit :free routes share 50 successful requests/day and 5 RPM on a new account, with no top-up required. Text and streaming tested November 5, 2026. Model identities and context sizes are provider asserted; tools/vision are not enabled without tests. https://kenari.id/en/docs/free-models",
+            "severity": "info",
+            "slug": "kenari-nov06-renewable-free",
+            "title": "Shared renewable daily allowance"
+          }
+        ],
+        "sizeLabel": "Gateway",
+        "speedRank": 10,
+        "supportsTools": false,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "kenari",
+      "raw_id": "nemotron-3-5-lightning:free",
+      "source": "freellmapi-catalog"
+    }
+  ],
+  "tool_call": false,
+  "variants": [
+    "nemotron-3-5-lightning:free"
+  ]
+}
