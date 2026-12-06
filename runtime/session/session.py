@@ -1070,8 +1070,48 @@ class Session:
         except Exception:  # pylint: disable=broad-exception-caught
             return bool(getattr(self.model, "is_paused", False))
 
+    def _descendant_sessions(self) -> list[SessionModel]:
+        """Return all transitive child sessions (BFS, cycle-safe).
+
+        ``parent_session`` is the FK that links a turn's forks, delegated
+        subsessions and work-item executors to the session that created them.
+        """
+        seen: set[int] = {self.model.pk}
+        descendants: list[SessionModel] = []
+        frontier = [self.model.pk]
+        while frontier:
+            children = list(
+                SessionModel.objects.filter(parent_session_id__in=frontier)
+            )
+            new = [child for child in children if child.pk not in seen]
+            if not new:
+                break
+            seen.update(child.pk for child in new)
+            descendants.extend(new)
+            frontier = [child.pk for child in new]
+        return descendants
+
+    def _set_descendants_paused(self, paused: bool) -> list[SessionModel]:
+        """Pause/unpause every descendant, publishing a UI event per row.
+
+        Rows already in the requested state are skipped so no spurious
+        ``is_paused`` transitions are published.
+        """
+        descendants = self._descendant_sessions()
+        for child in descendants:
+            try:
+                child.atomic_update(is_paused=paused, expect={"is_paused": not paused})
+            except Exception:  # pylint: disable=broad-exception-caught
+                try:
+                    SessionModel.atomic_update_by_pk(
+                        child.pk, is_paused=paused, expect={"is_paused": not paused}
+                    )
+                except Exception:  # pylint: disable=broad-exception-caught
+                    pass
+        return descendants
+
     def pause(self) -> None:
-        """Soft-pause this session: finish active runs, park everything else.
+        """Soft-pause this session and all of its subsessions.
 
         Active ``ACTIVE_RUNNING`` taskruns are never aborted — they run to
         completion.  Every *new* run creation funnels through
@@ -1080,6 +1120,9 @@ class Session:
         cron/data-flow/subagent deliveries, retries, rate-limit releases)
         park in ``WAITING_QUEUE``/``WAITING_RETRY``/``WAITING_RATELIMIT``
         until :meth:`resume`.  No hooks fire; ``is_active`` is untouched.
+
+        Child sessions are paused too: a paused parent must not keep doing
+        work through subsessions it already spawned.
         """
         try:
             self.model.atomic_update(is_paused=True)
@@ -1091,14 +1134,15 @@ class Session:
                 self.model.is_paused = True
             except Exception:  # pylint: disable=broad-exception-caught
                 pass
+        self._set_descendants_paused(True)
 
     def resume(self) -> None:
-        """Clear a soft-pause and immediately release parked work.
+        """Clear a soft-pause on this session and its subsessions.
 
-        Unsets the flag first, then releases the head of the session's
+        Unsets the flags first, then releases the head of each session's
         ``WAITING_QUEUE`` (FIFO gate honoured).  Rate-limited/retry/scheduled
-        calls are picked up by the regular 10s tick; the queue head is
-        released here so the UI feels instant.
+        calls are picked up by the regular 10s tick; queue heads are released
+        here so the UI feels instant.
         """
         try:
             self.model.atomic_update(is_paused=False)
@@ -1110,12 +1154,16 @@ class Session:
                 self.model.is_paused = False
             except Exception:  # pylint: disable=broad-exception-caught
                 pass
+        descendants = self._set_descendants_paused(False)
         try:
             from runtime.tasks.call_scheduler import CallScheduler
-
-            CallScheduler._release_next_queued_call(self.model)
         except Exception:  # pylint: disable=broad-exception-caught
-            pass
+            return
+        for session in [self.model, *descendants]:
+            try:
+                CallScheduler._release_next_queued_call(session)
+            except Exception:  # pylint: disable=broad-exception-caught
+                pass
 
     # ------------------------------------------------------------------
     # Subagents

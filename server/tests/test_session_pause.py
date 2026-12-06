@@ -74,6 +74,47 @@ class SessionPauseTest(TestCase):
         # Pause is not deactivation: active stays True, no session_end semantics.
         self.assertTrue(self.session.is_active)
 
+    def _child_session(self, name: str, parent: SessionModel) -> SessionModel:
+        return SessionModel.objects.create(name=name, parent_session=parent)
+
+    def test_pause_cascades_to_subsessions(self):
+        child = self._child_session("pause-child", self.session)
+        grandchild = self._child_session("pause-grandchild", child)
+        sibling = SessionModel.objects.create(name="pause-sibling")
+
+        self.rt.pause()
+
+        for session in (self.session, child, grandchild):
+            session.refresh_from_db()
+            self.assertTrue(session.is_paused)
+        sibling.refresh_from_db()
+        self.assertFalse(sibling.is_paused)
+
+    def test_resume_cascades_to_subsessions_and_releases_queues(self):
+        child = self._child_session("resume-child", self.session)
+        grandchild = self._child_session("resume-grandchild", child)
+        self.rt.pause()
+
+        with patch.object(
+            CallScheduler, "_release_next_queued_call"
+        ) as release:
+            self.rt.resume()
+
+        for session in (self.session, child, grandchild):
+            session.refresh_from_db()
+            self.assertFalse(session.is_paused)
+        released = {call.args[0].pk for call in release.call_args_list}
+        self.assertEqual(released, {self.session.pk, child.pk, grandchild.pk})
+
+    def test_pausing_a_child_does_not_pause_its_parent(self):
+        child = self._child_session("child-owned-pause", self.session)
+        child.get_runtime().pause()
+
+        self.session.refresh_from_db()
+        child.refresh_from_db()
+        self.assertFalse(self.session.is_paused)
+        self.assertTrue(child.is_paused)
+
     def test_start_new_taskrun_blocked_while_paused(self):
         call = self._call()
         self.rt.pause()
