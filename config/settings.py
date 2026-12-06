@@ -55,7 +55,7 @@ def _persistent_secret_key(name: str) -> str:
         value = path.read_text(encoding="utf-8").strip()
         if value:
             return value
-        raise RuntimeError(f"AgentOne secret file is empty: {path}")
+
     value = secrets.token_urlsafe(50)
     with os.fdopen(fd, "w", encoding="utf-8") as secret_file:
         secret_file.write(value + "\n")
