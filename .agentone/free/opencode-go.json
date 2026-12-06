@@ -8,7 +8,7 @@
     "value": "https://api.opencode.ai/v1",
     "verified": "2026-11-26"
   },
-  "candidate_count": 1,
+  "candidate_count": 2,
   "candidates": [
     {
       "model": "iceman-contributor",
@@ -20,6 +20,11 @@
       ],
       "verdict": "rejected",
       "verified": "2026-11-27"
+    },
+    {
+      "model": "subq-savant-1-4",
+      "model_name": "subq-savant-1-4",
+      "provider_model_id": "subq-savant-1.4-free"
     }
   ],
   "generated_from": "free-reviews",

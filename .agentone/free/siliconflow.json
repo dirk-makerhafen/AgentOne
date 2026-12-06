@@ -8,7 +8,7 @@
     "value": "https://api.siliconflow.cn/v1",
     "verified": "2026-11-26"
   },
-  "candidate_count": 2,
+  "candidate_count": 1,
   "candidates": [
     {
       "conditions": "Free tier with 2 models; identity verification required",
@@ -16,19 +16,6 @@
       "model_name": "tencent/Hunyuan-MT-7B",
       "notes": "Free models include hunyuan-mt-7b, xing4-0-29b",
       "provider_model_id": "tencent/Hunyuan-MT-7B",
-      "source_ids": [
-        "awesome-free-llm-apis",
-        "siliconflow-pricing"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-27"
-    },
-    {
-      "conditions": "Free tier with 2 models; identity verification required",
-      "model": "xing4-0-29b",
-      "model_name": "XingChenAGI/Xing4.0-29B",
-      "notes": "Free models include hunyuan-mt-7b, xing4-0-29b",
-      "provider_model_id": "XingChenAGI/Xing4.0-29B",
       "source_ids": [
         "awesome-free-llm-apis",
         "siliconflow-pricing"
@@ -61,7 +48,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 2,
+  "reviewed_count": 1,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -72,6 +59,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 2
+    "free": 1
   }
 }

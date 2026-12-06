@@ -3,10 +3,20 @@
   "aliases": [
     "freemodel"
   ],
+  "api_key_url": "https://freemodel.in/dashboard/api-keys",
   "catalog_updated_at": "2026-12-06T22:39:32Z",
+  "description": "OpenAI-compatible gateway with a standing free plan: 1M shared tokens per month across five free models, including GLM-5.3 Flash, at up to 30 requests per minute. Free use needs an account, an API key and a one-time Telegram verification; no credit card is required.",
+  "doc": "https://freemodel.in/docs",
   "generated_from": "free-candidates",
   "model_count": 1,
   "name": "freemodel",
+  "research_sources": [
+    "https://freemodel.in/free-ai-api",
+    "https://freemodel.in/pricing",
+    "https://freemodel.in/models",
+    "https://freemodel.in/docs/getting-started"
+  ],
+  "setup_instructions": "1. Create a free account at https://freemodel.in/register (no card) and complete the one-time Telegram verification.\n2. Create an `fm_...` API key under Dashboard -> API Keys (https://freemodel.in/dashboard/api-keys).\n3. Point an OpenAI-compatible client at https://freemodel.in/v1 and use a free model ID such as `glm-5.3-flash`.",
   "slug": "freemodel",
   "sources": [
     {
@@ -14,5 +24,6 @@
       "raw_id": "glm-5.3-flash",
       "source": "freellmapi-catalog"
     }
-  ]
+  ],
+  "url": "https://freemodel.in"
 }

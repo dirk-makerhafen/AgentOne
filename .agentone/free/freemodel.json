@@ -1,0 +1,76 @@
+{
+  "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "free-api",
+      "quickstart"
+    ],
+    "status": "verified",
+    "value": "https://freemodel.in/v1",
+    "verified": "2026-12-06"
+  },
+  "candidate_count": 1,
+  "candidates": [
+    {
+      "conditions": "Free plan; account + one-time Telegram verification; no card; 1M shared plan tokens/month across five free models; keep the wallet unfunded for free-only use",
+      "model": "glm-5-3-flash",
+      "model_name": "GLM-5.3 Flash (FreeModel)",
+      "notes": "GLM-5.3 Flash is one of five Free plan models; the paid catalogue unlocks the other models.",
+      "provider_model_id": "glm-5.3-flash",
+      "source_ids": [
+        "free-api",
+        "pricing",
+        "models"
+      ],
+      "verdict": "free",
+      "verified": "2026-12-06"
+    }
+  ],
+  "generated_from": "free-reviews",
+  "limits": {
+    "rpm": 30,
+    "tokens_per_month": 1000000
+  },
+  "name": "freemodel",
+  "provider": "freemodel",
+  "review_sources": [
+    {
+      "accessed": "2026-12-06",
+      "id": "free-api",
+      "title": "FreeModel free AI API",
+      "url": "https://freemodel.in/free-ai-api"
+    },
+    {
+      "accessed": "2026-12-06",
+      "id": "pricing",
+      "title": "FreeModel pricing",
+      "url": "https://freemodel.in/pricing"
+    },
+    {
+      "accessed": "2026-12-06",
+      "id": "models",
+      "title": "FreeModel model catalogue",
+      "url": "https://freemodel.in/models"
+    },
+    {
+      "accessed": "2026-12-06",
+      "id": "quickstart",
+      "title": "FreeModel quickstart",
+      "url": "https://freemodel.in/docs/getting-started"
+    }
+  ],
+  "reviewed_at": "2026-12-06",
+  "reviewed_count": 1,
+  "schema_version": 1,
+  "sources": [
+    "awesome-free-llm-apis",
+    "freellmapi-catalog",
+    "opencode-live-models",
+    "opencode-models-api",
+    "provider-docs",
+    "provider-models-api"
+  ],
+  "verdicts": {
+    "free": 1
+  }
+}

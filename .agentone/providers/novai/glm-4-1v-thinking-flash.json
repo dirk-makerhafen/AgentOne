@@ -18,6 +18,7 @@
   "catalog_speed_rank": 4,
   "catalog_updated_at": "2026-12-06T22:39:32Z",
   "generated_from": "free-candidates",
+  "leaderboard_rank_estimated": "~450",
   "model": "glm-4-1v-thinking-flash",
   "name": "GLM 4.1V Thinking Flash (NovAI)",
   "provider": "novai",

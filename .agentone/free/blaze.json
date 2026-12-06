@@ -8,8 +8,16 @@
     "value": "https://blazeai.boxu.dev/api/v1",
     "verified": "2026-11-28"
   },
-  "candidate_count": 3,
+  "candidate_count": 4,
   "candidates": [
+    {
+      "limits": {
+        "tpd": 450000
+      },
+      "model": "glm-5-3",
+      "model_name": "GLM 5.3 (BlazeAPI)",
+      "provider_model_id": "free/glm-5.3"
+    },
     {
       "conditions": "Free tier access",
       "limits": {

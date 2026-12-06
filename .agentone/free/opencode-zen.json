@@ -8,7 +8,7 @@
     "value": "https://opencode.ai/inference/openai/v1",
     "verified": "2026-11-28"
   },
-  "candidate_count": 17,
+  "candidate_count": 19,
   "candidates": [
     {
       "conditions": "Free tier access",
@@ -233,6 +233,16 @@
       ],
       "verdict": "free",
       "verified": "2026-11-28"
+    },
+    {
+      "model": "subq-savant-1-4",
+      "model_name": "SubQ Savant 1.4 Free",
+      "provider_model_id": "subq-savant-1.4-free"
+    },
+    {
+      "model": "tinsel-alpha",
+      "model_name": "Tinsel Alpha Free",
+      "provider_model_id": "tinsel-alpha-free"
     },
     {
       "conditions": "Free tier access",

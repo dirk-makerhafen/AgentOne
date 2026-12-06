@@ -8,7 +8,7 @@
     "value": "https://api.inferbase.ai/v1",
     "verified": "2026-11-28"
   },
-  "candidate_count": 38,
+  "candidate_count": 34,
   "candidates": [
     {
       "conditions": "Free tier access",
@@ -134,23 +134,6 @@
       "limits": {
         "requests_per_month": 5000
       },
-      "model": "glm-4-5v",
-      "model_name": "GLM 4.5V (Inferbase)",
-      "provider_model_id": "zai-glm-4-5v",
-      "source_ids": [
-        "inferbase-source-0",
-        "inferbase-source-1",
-        "inferbase-source-2",
-        "inferbase-source-3"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-28"
-    },
-    {
-      "conditions": "Free tier access",
-      "limits": {
-        "requests_per_month": 5000
-      },
       "model": "glm-4-6",
       "model_name": "GLM 4.6 FP4 (Inferbase)",
       "provider_model_id": "zai-glm-4-6:fp4",
@@ -168,43 +151,9 @@
       "limits": {
         "requests_per_month": 5000
       },
-      "model": "glm-4-6v",
-      "model_name": "GLM 4.6V (Inferbase)",
-      "provider_model_id": "zai-glm-4-6v",
-      "source_ids": [
-        "inferbase-source-0",
-        "inferbase-source-1",
-        "inferbase-source-2",
-        "inferbase-source-3"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-28"
-    },
-    {
-      "conditions": "Free tier access",
-      "limits": {
-        "requests_per_month": 5000
-      },
       "model": "glm-4-7",
       "model_name": "GLM 4.7 (FP4)",
       "provider_model_id": "zai-glm-4-7:fp4",
-      "source_ids": [
-        "inferbase-source-0",
-        "inferbase-source-1",
-        "inferbase-source-2",
-        "inferbase-source-3"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-28"
-    },
-    {
-      "conditions": "Free tier access",
-      "limits": {
-        "requests_per_month": 5000
-      },
-      "model": "glm-4-7-flash",
-      "model_name": "GLM 4.7 Flash (Inferbase)",
-      "provider_model_id": "zai-glm-4-7-flash",
       "source_ids": [
         "inferbase-source-0",
         "inferbase-source-1",
@@ -393,23 +342,6 @@
       "model": "nemotron-3-5-super-vl-120b-a12b",
       "model_name": "Nemotron 3.5 Super VL 120B A12B",
       "provider_model_id": "nvidia-nemotron-3-5-super-vl-120b-a12b",
-      "source_ids": [
-        "inferbase-source-0",
-        "inferbase-source-1",
-        "inferbase-source-2",
-        "inferbase-source-3"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-28"
-    },
-    {
-      "conditions": "Free tier access",
-      "limits": {
-        "requests_per_month": 5000
-      },
-      "model": "nemotron-3-nano-30b-a3b",
-      "model_name": "NVIDIA Nemotron 3 Nano 30B A3B (Inferbase)",
-      "provider_model_id": "nvidia-nemotron-3-nano-30b-a3b",
       "source_ids": [
         "inferbase-source-0",
         "inferbase-source-1",
@@ -689,7 +621,7 @@
     }
   ],
   "reviewed_at": "2026-11-28",
-  "reviewed_count": 38,
+  "reviewed_count": 34,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -700,6 +632,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 38
+    "free": 34
   }
 }

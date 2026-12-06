@@ -1,17 +1,19 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Corrected from the previous review's https://ai.api.ovh.com/v1. The Catalog API guide and every model's model_base_url in the official catalog expose this router base.",
     "source_ids": [
-      "ovhcloud-free-ai"
+      "docs-catalog-api",
+      "endpoint-catalog"
     ],
-    "status": "verified",
-    "value": "https://ai.api.ovh.com/v1",
-    "verified": "2026-11-26"
+    "status": "changed",
+    "value": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+    "verified": "2026-12-06"
   },
   "candidate_count": 15,
   "candidates": [
     {
-      "conditions": "Public Cloud Free Trial: $200 credit valid for one month. API key required from OVHcloud account. Rate limits apply per project and per model.",
+      "conditions": "Anonymous tier: no account, API key, or payment method; 2 requests/min per IP per model. Higher limits need an authenticated API key on a Public Cloud project with a payment method and are billed per token.",
       "limits": {
         "rpm": 2,
         "rpm_ip": 2
@@ -20,14 +22,15 @@
       "model_name": "gpt-oss-120b",
       "provider_model_id": "gpt-oss-120b",
       "source_ids": [
-        "ovhcloud-free-ai",
-        "ovhcloud-docs"
+        "docs-capabilities",
+        "docs-getting-started",
+        "endpoint-catalog"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Public Cloud Free Trial: $200 credit valid for one month. API key required from OVHcloud account. Rate limits apply per project and per model.",
+      "conditions": "Anonymous tier: no account, API key, or payment method; 2 requests/min per IP per model. Higher limits need an authenticated API key on a Public Cloud project with a payment method and are billed per token.",
       "limits": {
         "rpm": 2,
         "rpm_ip": 2
@@ -36,30 +39,34 @@
       "model_name": "gpt-oss-20b",
       "provider_model_id": "gpt-oss-20b",
       "source_ids": [
-        "ovhcloud-free-ai",
-        "ovhcloud-docs"
+        "docs-capabilities",
+        "docs-getting-started",
+        "endpoint-catalog"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Public Cloud Free Trial: $200 credit valid for one month. API key required from OVHcloud account. Rate limits apply per project and per model.",
+      "conditions": "Anonymous tier: no account, API key, or payment method; 2 requests/min per IP per model. Higher limits need an authenticated API key on a Public Cloud project with a payment method and are billed per token.",
       "limits": {
         "rpm": 2,
         "rpm_ip": 2
       },
       "model": "llama-3-3-70b",
       "model_name": "Llama 3.3 70B (OVH)",
+      "notes": "Scheduled for decommission on 2027-02-10.",
       "provider_model_id": "Meta-Llama-3_3-70B-Instruct",
       "source_ids": [
-        "ovhcloud-free-ai",
-        "ovhcloud-docs"
+        "docs-capabilities",
+        "docs-getting-started",
+        "docs-billing",
+        "endpoint-catalog"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Public Cloud Free Trial: $200 credit valid for one month. API key required from OVHcloud account. Rate limits apply per project and per model.",
+      "conditions": "Anonymous tier: no account, API key, or payment method; 2 requests/min per IP per model. Higher limits need an authenticated API key on a Public Cloud project with a payment method and are billed per token.",
       "limits": {
         "rpm": 2,
         "rpm_ip": 2
@@ -68,50 +75,102 @@
       "model_name": "Mistral-Small-3.2-24B-Instruct-2506",
       "provider_model_id": "mistral-small-3.2-24b-instruct-2506",
       "source_ids": [
-        "ovhcloud-free-ai",
-        "ovhcloud-docs"
+        "docs-capabilities",
+        "docs-getting-started",
+        "endpoint-catalog"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-06"
     },
     {
+      "conditions": "Anonymous tier: no account, API key, or payment method; 2 requests/min per IP per model. Also priced at $0 per million input characters for authenticated usage.",
+      "limits": {
+        "rpm": 2,
+        "rpm_ip": 2
+      },
       "model": "nvr-tts-de-de",
       "model_name": "NVIDIA Riva TTS German (OVH AI Endpoints)",
-      "provider_model_id": "nvr-tts-de-de"
+      "provider_model_id": "nvr-tts-de-de",
+      "source_ids": [
+        "docs-capabilities",
+        "docs-getting-started",
+        "endpoint-catalog"
+      ],
+      "verdict": "free",
+      "verified": "2026-12-06"
     },
     {
+      "conditions": "Anonymous tier: no account, API key, or payment method; 2 requests/min per IP per model. Also priced at $0 per million input characters for authenticated usage.",
+      "limits": {
+        "rpm": 2,
+        "rpm_ip": 2
+      },
       "model": "nvr-tts-en-us",
       "model_name": "NVIDIA Riva TTS English (OVH AI Endpoints)",
-      "provider_model_id": "nvr-tts-en-us"
+      "provider_model_id": "nvr-tts-en-us",
+      "source_ids": [
+        "docs-capabilities",
+        "docs-getting-started",
+        "endpoint-catalog"
+      ],
+      "verdict": "free",
+      "verified": "2026-12-06"
     },
     {
+      "conditions": "Anonymous tier: no account, API key, or payment method; 2 requests/min per IP per model. Also priced at $0 per million input characters for authenticated usage.",
+      "limits": {
+        "rpm": 2,
+        "rpm_ip": 2
+      },
       "model": "nvr-tts-es-es",
       "model_name": "NVIDIA Riva TTS Spanish (OVH AI Endpoints)",
-      "provider_model_id": "nvr-tts-es-es"
+      "provider_model_id": "nvr-tts-es-es",
+      "source_ids": [
+        "docs-capabilities",
+        "docs-getting-started",
+        "endpoint-catalog"
+      ],
+      "verdict": "free",
+      "verified": "2026-12-06"
     },
     {
+      "conditions": "Anonymous tier: no account, API key, or payment method; 2 requests/min per IP per model. Also priced at $0 per million input characters for authenticated usage.",
+      "limits": {
+        "rpm": 2,
+        "rpm_ip": 2
+      },
       "model": "nvr-tts-it-it",
       "model_name": "NVIDIA Riva TTS Italian (OVH AI Endpoints)",
-      "provider_model_id": "nvr-tts-it-it"
+      "provider_model_id": "nvr-tts-it-it",
+      "source_ids": [
+        "docs-capabilities",
+        "docs-getting-started",
+        "endpoint-catalog"
+      ],
+      "verdict": "free",
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Public Cloud Free Trial: $200 credit valid for one month. API key required from OVHcloud account. Rate limits apply per project and per model.",
+      "conditions": "Anonymous tier: no account, API key, or payment method; 2 requests/min per IP per model. Higher limits need an authenticated API key on a Public Cloud project with a payment method and are billed per token.",
       "limits": {
         "rpm": 2,
         "rpm_ip": 2
       },
       "model": "qwen2-5-vl-72b",
       "model_name": "Qwen2.5 VL 72B (OVH)",
+      "notes": "Scheduled for decommission on 2027-02-10.",
       "provider_model_id": "Qwen2.5-VL-72B-Instruct",
       "source_ids": [
-        "ovhcloud-free-ai",
-        "ovhcloud-docs"
+        "docs-capabilities",
+        "docs-getting-started",
+        "docs-billing",
+        "endpoint-catalog"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Public Cloud Free Trial: $200 credit valid for one month. API key required from OVHcloud account. Rate limits apply per project and per model.",
+      "conditions": "Anonymous tier: no account, API key, or payment method; 2 requests/min per IP per model. Higher limits need an authenticated API key on a Public Cloud project with a payment method and are billed per token.",
       "limits": {
         "rpm": 2,
         "rpm_ip": 2
@@ -120,14 +179,15 @@
       "model_name": "Qwen3.5 397B (OVH)",
       "provider_model_id": "Qwen3.5-397B-A17B",
       "source_ids": [
-        "ovhcloud-free-ai",
-        "ovhcloud-docs"
+        "docs-capabilities",
+        "docs-getting-started",
+        "endpoint-catalog"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Public Cloud Free Trial: $200 credit valid for one month. API key required from OVHcloud account. Rate limits apply per project and per model.",
+      "conditions": "Anonymous tier: no account, API key, or payment method; 2 requests/min per IP per model. Higher limits need an authenticated API key on a Public Cloud project with a payment method and are billed per token.",
       "limits": {
         "rpm": 2,
         "rpm_ip": 2
@@ -136,30 +196,34 @@
       "model_name": "Qwen3.5 9B (OVH)",
       "provider_model_id": "Qwen3.5-9B",
       "source_ids": [
-        "ovhcloud-free-ai",
-        "ovhcloud-docs"
+        "docs-capabilities",
+        "docs-getting-started",
+        "endpoint-catalog"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Public Cloud Free Trial: $200 credit valid for one month. API key required from OVHcloud account. Rate limits apply per project and per model.",
+      "conditions": "Anonymous tier: no account, API key, or payment method; 2 requests/min per IP per model. Higher limits need an authenticated API key on a Public Cloud project with a payment method and are billed per token.",
       "limits": {
         "rpm": 2,
         "rpm_ip": 2
       },
       "model": "qwen3-6-27b",
       "model_name": "Qwen3.6 27B (OVH)",
+      "notes": "Scheduled for decommission on 2027-02-10.",
       "provider_model_id": "Qwen3.6-27B",
       "source_ids": [
-        "ovhcloud-free-ai",
-        "ovhcloud-docs"
+        "docs-capabilities",
+        "docs-getting-started",
+        "docs-billing",
+        "endpoint-catalog"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Public Cloud Free Trial: $200 credit valid for one month. API key required from OVHcloud account. Rate limits apply per project and per model.",
+      "conditions": "Anonymous tier: no account, API key, or payment method; 2 requests/min per IP per model. Higher limits need an authenticated API key on a Public Cloud project with a payment method and are billed per token.",
       "limits": {
         "rpm": 2,
         "rpm_ip": 2
@@ -168,14 +232,15 @@
       "model_name": "Qwen3.8 27B (OVH)",
       "provider_model_id": "Qwen3.8-27B",
       "source_ids": [
-        "ovhcloud-free-ai",
-        "ovhcloud-docs"
+        "docs-capabilities",
+        "docs-getting-started",
+        "endpoint-catalog"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Public Cloud Free Trial: $200 credit valid for one month. API key required from OVHcloud account. Rate limits apply per project and per model.",
+      "conditions": "Anonymous tier: no account, API key, or payment method; 2 requests/min per IP per model. Also priced at $0 per input and output token for authenticated usage.",
       "limits": {
         "rpm": 2,
         "rpm_ip": 2
@@ -184,14 +249,15 @@
       "model_name": "Qwen3Guard Gen 0.6B (OVH safety)",
       "provider_model_id": "Qwen3Guard-Gen-0.6B",
       "source_ids": [
-        "ovhcloud-free-ai",
-        "ovhcloud-docs"
+        "docs-capabilities",
+        "docs-getting-started",
+        "endpoint-catalog"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Public Cloud Free Trial: $200 credit valid for one month. API key required from OVHcloud account. Rate limits apply per project and per model.",
+      "conditions": "Anonymous tier: no account, API key, or payment method; 2 requests/min per IP per model. Also priced at $0 per input and output token for authenticated usage.",
       "limits": {
         "rpm": 2,
         "rpm_ip": 2
@@ -200,35 +266,51 @@
       "model_name": "Qwen3Guard Gen 8B (OVH safety)",
       "provider_model_id": "Qwen3Guard-Gen-8B",
       "source_ids": [
-        "ovhcloud-free-ai",
-        "ovhcloud-docs"
+        "docs-capabilities",
+        "docs-getting-started",
+        "endpoint-catalog"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-06"
     }
   ],
   "generated_from": "free-reviews",
-  "limits": {
-    "rpm": 60
-  },
   "name": "OVHcloud AI Endpoints",
   "provider": "ovhcloud-ai-endpoints",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "ovhcloud-free-ai",
-      "title": "OVHcloud — Free AI API",
-      "url": "https://www.ovhcloud.com/en/public-cloud/free-ai-api/"
+      "accessed": "2026-12-06",
+      "id": "docs-capabilities",
+      "title": "AI Endpoints - Features, Capabilities and Limitations",
+      "url": "https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-capabilities"
     },
     {
-      "accessed": "2026-11-26",
-      "id": "ovhcloud-docs",
-      "title": "OVHcloud — AI Endpoints Documentation",
-      "url": "https://docs.ovhcloud.com/en/guides/public-cloud/cross-functional/overview"
+      "accessed": "2026-12-06",
+      "id": "docs-getting-started",
+      "title": "AI Endpoints - Getting started",
+      "url": "https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-getting-started"
+    },
+    {
+      "accessed": "2026-12-06",
+      "id": "docs-billing",
+      "title": "AI Endpoints - Billing and lifecycle",
+      "url": "https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-billing"
+    },
+    {
+      "accessed": "2026-12-06",
+      "id": "docs-catalog-api",
+      "title": "AI Endpoints - Catalog API",
+      "url": "https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-catalog-api"
+    },
+    {
+      "accessed": "2026-12-06",
+      "id": "endpoint-catalog",
+      "title": "AI Endpoints catalog API - models_v2",
+      "url": "https://catalog.endpoints.ai.ovh.net/rest/v1/models_v2"
     }
   ],
-  "reviewed_at": "2026-11-26",
-  "reviewed_count": 11,
+  "reviewed_at": "2026-12-06",
+  "reviewed_count": 15,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -239,6 +321,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 11
+    "free": 15
   }
 }

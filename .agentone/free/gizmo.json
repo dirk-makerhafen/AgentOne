@@ -7,36 +7,8 @@
     "status": "unverifiable",
     "value": "https://api.gizmo.com/v1"
   },
-  "candidate_count": 6,
+  "candidate_count": 2,
   "candidates": [
-    {
-      "limits": {
-        "requests_per_month": 1000
-      },
-      "model": "laguna-s-2-1",
-      "model_name": "Poolside Laguna S 2.1 (Gizmo)",
-      "notes": "Cannot determine free tier status",
-      "provider_model_id": "poolside/laguna-s-2.1:free",
-      "source_ids": [
-        "freellmapi-catalog"
-      ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
-    },
-    {
-      "limits": {
-        "requests_per_month": 1000
-      },
-      "model": "laguna-xs-2-1",
-      "model_name": "Poolside Laguna XS 2.1 (Gizmo)",
-      "notes": "Cannot determine free tier status",
-      "provider_model_id": "poolside/laguna-xs-2.1:free",
-      "source_ids": [
-        "freellmapi-catalog"
-      ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
-    },
     {
       "limits": {
         "requests_per_month": 1000
@@ -45,20 +17,6 @@
       "model_name": "Nemotron 3.5 Lightning (Gizmo)",
       "notes": "Cannot determine free tier status",
       "provider_model_id": "nvidia/nemotron-3.5-lightning:free",
-      "source_ids": [
-        "freellmapi-catalog"
-      ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
-    },
-    {
-      "limits": {
-        "requests_per_month": 1000
-      },
-      "model": "nemotron-3-super-120b-a12b",
-      "model_name": "Nemotron 3 Super 120B (Gizmo)",
-      "notes": "Cannot determine free tier status",
-      "provider_model_id": "nvidia/nemotron-3-super-120b-a12b:free",
       "source_ids": [
         "freellmapi-catalog"
       ],
@@ -78,20 +36,6 @@
       ],
       "verdict": "needs_followup",
       "verified": "2026-11-27"
-    },
-    {
-      "limits": {
-        "requests_per_month": 1000
-      },
-      "model": "qwen3-8-27b",
-      "model_name": "Qwen3.8 27B (Gizmo)",
-      "notes": "Cannot determine free tier status",
-      "provider_model_id": "qwen/qwen3.8-27b:free",
-      "source_ids": [
-        "freellmapi-catalog"
-      ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
     }
   ],
   "generated_from": "free-reviews",
@@ -106,7 +50,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 6,
+  "reviewed_count": 2,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -117,6 +61,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "needs_followup": 6
+    "needs_followup": 2
   }
 }

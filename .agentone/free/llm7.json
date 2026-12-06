@@ -8,20 +8,8 @@
     "value": "https://api.llm7.io/v1",
     "verified": "2026-11-26"
   },
-  "candidate_count": 2,
+  "candidate_count": 1,
   "candidates": [
-    {
-      "conditions": "Free turbo models; no key/account required",
-      "model": "codestral",
-      "model_name": "codestral-latest",
-      "notes": "No authentication needed",
-      "provider_model_id": "codestral-latest",
-      "source_ids": [
-        "awesome-free-llm-apis"
-      ],
-      "verdict": "free",
-      "verified": "2026-11-27"
-    },
     {
       "conditions": "Free turbo models; no key/account required",
       "model": "gpt-oss",
@@ -47,7 +35,7 @@
     }
   ],
   "reviewed_at": "2026-11-26",
-  "reviewed_count": 2,
+  "reviewed_count": 1,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -58,6 +46,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 2
+    "free": 1
   }
 }

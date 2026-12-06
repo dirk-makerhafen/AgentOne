@@ -1,6 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "candidate_count": 94,
+  "candidate_count": 86,
   "candidates": [
     {
       "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
@@ -608,32 +608,6 @@
     {
       "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
       "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
-      "model": "humain-tts",
-      "model_name": "Humain: TTS (ElectronHub)",
-      "provider_model_id": "humain-tts",
-      "source_ids": [
-        "electronhub-source-1",
-        "electronhub-source-3"
-      ],
-      "verdict": "payment_gated",
-      "verified": "2026-12-01"
-    },
-    {
-      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
-      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
-      "model": "hunyuan-a13b",
-      "model_name": "Hunyuan A13B Instruct (ElectronHub)",
-      "provider_model_id": "hunyuan-a13b-instruct",
-      "source_ids": [
-        "electronhub-source-1",
-        "electronhub-source-3"
-      ],
-      "verdict": "payment_gated",
-      "verified": "2026-12-01"
-    },
-    {
-      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
-      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "hy4",
       "model_name": "Tencent: Hy4 Preview (ElectronHub)",
       "provider_model_id": "hy4-preview",
@@ -852,19 +826,6 @@
     {
       "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
       "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
-      "model": "nemotron-3-5-lightning",
-      "model_name": "Nemotron 3.5 Lightning (ElectronHub)",
-      "provider_model_id": "nemotron-3.5-lightning",
-      "source_ids": [
-        "electronhub-source-1",
-        "electronhub-source-3"
-      ],
-      "verdict": "payment_gated",
-      "verified": "2026-12-01"
-    },
-    {
-      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
-      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
       "model": "nemotron-3-nano-omni-30b-a3b",
       "model_name": "Nemotron 3 Nano Omni  (ElectronHub)",
       "provider_model_id": "nemotron-3-nano-omni-30b-a3b-reasoning",
@@ -964,45 +925,6 @@
         "electronhub-source-3"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-12-01"
-    },
-    {
-      "limits": {
-        "rpm": 5
-      },
-      "model": "qwen3-5-27b-anko",
-      "model_name": "HuggingFace: Qwen3.5-27B-Anko",
-      "provider_model_id": "qwen3.5-27b-anko",
-      "source_ids": [
-        "electronhub-source-5"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-12-01"
-    },
-    {
-      "limits": {
-        "rpm": 5
-      },
-      "model": "qwen3-5-27b-blossom-v6-4-derestricted",
-      "model_name": "HuggingFace: Qwen3.5-27B-Blossom-V6.4-Derestricted",
-      "provider_model_id": "qwen3.5-27b-blossom-v6.4-derestricted",
-      "source_ids": [
-        "electronhub-source-5"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-12-01"
-    },
-    {
-      "limits": {
-        "rpm": 5
-      },
-      "model": "qwen3-5-27b-bluestar-v3-derestricted",
-      "model_name": "HuggingFace: Qwen3.5-27B-BlueStar-v3-Derestricted",
-      "provider_model_id": "qwen3.5-27b-bluestar-v3-derestricted",
-      "source_ids": [
-        "electronhub-source-5"
-      ],
-      "verdict": "rejected",
       "verified": "2026-12-01"
     },
     {
@@ -1186,32 +1108,6 @@
       ],
       "verdict": "payment_gated",
       "verified": "2026-12-01"
-    },
-    {
-      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
-      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
-      "model": "step-3-5-flash",
-      "model_name": "Step 3.5 Flash (ElectronHub)",
-      "provider_model_id": "step-3.5-flash",
-      "source_ids": [
-        "electronhub-source-1",
-        "electronhub-source-3"
-      ],
-      "verdict": "payment_gated",
-      "verified": "2026-12-01"
-    },
-    {
-      "conditions": "Free tier plan (no card) grants 5 RPM; model deducts credits from balance",
-      "gate": "Requires credits or paid plan (Starter/Pro/Ultimate)",
-      "model": "step-3-7-flash",
-      "model_name": "Step 3.7 Flash (ElectronHub)",
-      "provider_model_id": "step-3.7-flash",
-      "source_ids": [
-        "electronhub-source-1",
-        "electronhub-source-3"
-      ],
-      "verdict": "payment_gated",
-      "verified": "2026-12-01"
     }
   ],
   "generated_from": "free-reviews",
@@ -1260,7 +1156,7 @@
     }
   ],
   "reviewed_at": "2026-12-01",
-  "reviewed_count": 93,
+  "reviewed_count": 85,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -1271,7 +1167,7 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "payment_gated": 68,
-    "rejected": 25
+    "payment_gated": 63,
+    "rejected": 22
   }
 }

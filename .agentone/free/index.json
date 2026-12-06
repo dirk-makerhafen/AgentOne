@@ -1,14 +1,14 @@
 {
   "_generated_by": "registry.catalog",
   "counts": {
-    "candidates": 744,
-    "free": 301,
-    "needs_followup": 64,
-    "payment_gated": 134,
-    "providers": 82,
-    "rejected": 233,
-    "reviewed": 732,
-    "unreviewed": 12
+    "candidates": 735,
+    "free": 306,
+    "needs_followup": 63,
+    "payment_gated": 129,
+    "providers": 84,
+    "rejected": 224,
+    "reviewed": 722,
+    "unreviewed": 13
   },
   "generated_from": "free-reviews",
   "providers": [
@@ -39,17 +39,18 @@
       "provider": "ai-horde",
       "reviewed_count": 28,
       "verdicts": {
-        "free": 1,
-        "rejected": 27
+        "free": 3,
+        "rejected": 25
       }
     },
     {
-      "candidate_count": 42,
+      "candidate_count": 43,
       "file": "aihubmix.json",
       "name": "AIHubMix",
       "provider": "aihubmix",
-      "reviewed_count": 42,
+      "reviewed_count": 43,
       "verdicts": {
+        "needs_followup": 1,
         "payment_gated": 35,
         "rejected": 7
       }
@@ -125,7 +126,7 @@
       }
     },
     {
-      "candidate_count": 3,
+      "candidate_count": 4,
       "file": "blaze.json",
       "name": "blaze",
       "provider": "blaze",
@@ -175,13 +176,14 @@
       }
     },
     {
-      "candidate_count": 16,
+      "candidate_count": 15,
       "file": "cohere.json",
       "name": "Cohere",
       "provider": "cohere",
-      "reviewed_count": 16,
+      "reviewed_count": 15,
       "verdicts": {
-        "free": 16
+        "free": 13,
+        "needs_followup": 2
       }
     },
     {
@@ -205,14 +207,14 @@
       }
     },
     {
-      "candidate_count": 94,
+      "candidate_count": 86,
       "file": "electronhub.json",
       "name": "electronhub",
       "provider": "electronhub",
-      "reviewed_count": 93,
+      "reviewed_count": 85,
       "verdicts": {
-        "payment_gated": 68,
-        "rejected": 25
+        "payment_gated": 63,
+        "rejected": 22
       }
     },
     {
@@ -246,13 +248,23 @@
       }
     },
     {
-      "candidate_count": 16,
+      "candidate_count": 1,
+      "file": "freemodel.json",
+      "name": "freemodel",
+      "provider": "freemodel",
+      "reviewed_count": 1,
+      "verdicts": {
+        "free": 1
+      }
+    },
+    {
+      "candidate_count": 15,
       "file": "github-copilot.json",
       "name": "GitHub Copilot",
       "provider": "github-copilot",
-      "reviewed_count": 16,
+      "reviewed_count": 15,
       "verdicts": {
-        "rejected": 16
+        "rejected": 15
       }
     },
     {
@@ -266,13 +278,13 @@
       }
     },
     {
-      "candidate_count": 6,
+      "candidate_count": 2,
       "file": "gizmo.json",
       "name": "gizmo",
       "provider": "gizmo",
-      "reviewed_count": 6,
+      "reviewed_count": 2,
       "verdicts": {
-        "needs_followup": 6
+        "needs_followup": 2
       }
     },
     {
@@ -328,13 +340,23 @@
       }
     },
     {
-      "candidate_count": 38,
+      "candidate_count": 34,
       "file": "inferbase.json",
       "name": "inferbase",
       "provider": "inferbase",
-      "reviewed_count": 38,
+      "reviewed_count": 34,
       "verdicts": {
-        "free": 38
+        "free": 34
+      }
+    },
+    {
+      "candidate_count": 2,
+      "file": "inpherio.json",
+      "name": "Inpherio",
+      "provider": "inpherio",
+      "reviewed_count": 2,
+      "verdicts": {
+        "free": 2
       }
     },
     {
@@ -362,13 +384,13 @@
       "file": "kenari.json",
       "name": "kenari",
       "provider": "kenari",
-      "reviewed_count": 7,
+      "reviewed_count": 6,
       "verdicts": {
-        "free": 7
+        "free": 6
       }
     },
     {
-      "candidate_count": 22,
+      "candidate_count": 23,
       "file": "kilo-code.json",
       "name": "Kilo Gateway",
       "provider": "kilo-code",
@@ -408,13 +430,13 @@
       }
     },
     {
-      "candidate_count": 2,
+      "candidate_count": 1,
       "file": "llm7.json",
       "name": "LLM7.io",
       "provider": "llm7",
-      "reviewed_count": 2,
+      "reviewed_count": 1,
       "verdicts": {
-        "free": 2
+        "free": 1
       }
     },
     {
@@ -538,6 +560,16 @@
       }
     },
     {
+      "candidate_count": 3,
+      "file": "novai.json",
+      "name": "novai",
+      "provider": "novai",
+      "reviewed_count": 3,
+      "verdicts": {
+        "free": 3
+      }
+    },
+    {
       "candidate_count": 1,
       "file": "novita-ai.json",
       "name": "NovitaAI",
@@ -554,12 +586,12 @@
       "provider": "nvidia-nim",
       "reviewed_count": 33,
       "verdicts": {
-        "free": 13,
-        "rejected": 20
+        "free": 14,
+        "rejected": 19
       }
     },
     {
-      "candidate_count": 1,
+      "candidate_count": 2,
       "file": "opencode-go.json",
       "name": "OpenCode Go",
       "provider": "opencode-go",
@@ -569,7 +601,7 @@
       }
     },
     {
-      "candidate_count": 17,
+      "candidate_count": 19,
       "file": "opencode-zen.json",
       "name": "OpenCode Zen",
       "provider": "opencode-zen",
@@ -579,13 +611,13 @@
       }
     },
     {
-      "candidate_count": 34,
+      "candidate_count": 35,
       "file": "openrouter.json",
       "name": "OpenRouter",
       "provider": "openrouter",
-      "reviewed_count": 33,
+      "reviewed_count": 35,
       "verdicts": {
-        "free": 10,
+        "free": 12,
         "rejected": 23
       }
     },
@@ -594,9 +626,9 @@
       "file": "ovhcloud-ai-endpoints.json",
       "name": "OVHcloud AI Endpoints",
       "provider": "ovhcloud-ai-endpoints",
-      "reviewed_count": 11,
+      "reviewed_count": 15,
       "verdicts": {
-        "free": 11
+        "free": 15
       }
     },
     {
@@ -701,13 +733,13 @@
       }
     },
     {
-      "candidate_count": 2,
+      "candidate_count": 1,
       "file": "siliconflow.json",
       "name": "SiliconFlow",
       "provider": "siliconflow",
-      "reviewed_count": 2,
+      "reviewed_count": 1,
       "verdicts": {
-        "free": 2
+        "free": 1
       }
     },
     {
@@ -765,16 +797,6 @@
       "file": "unorouter.json",
       "name": "unorouter",
       "provider": "unorouter",
-      "reviewed_count": 2,
-      "verdicts": {
-        "rejected": 2
-      }
-    },
-    {
-      "candidate_count": 2,
-      "file": "vultr.json",
-      "name": "vultr",
-      "provider": "vultr",
       "reviewed_count": 2,
       "verdicts": {
         "rejected": 2

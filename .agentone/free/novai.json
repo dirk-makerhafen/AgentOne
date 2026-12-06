@@ -1,0 +1,110 @@
+{
+  "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "free",
+      "docs"
+    ],
+    "status": "verified",
+    "value": "https://aiapi-pro.com/v1",
+    "verified": "2026-12-06"
+  },
+  "candidate_count": 3,
+  "candidates": [
+    {
+      "conditions": "Free tier; email account + API key; no card; image generation; 10 free calls/day shared across five free models, 5 RPM, reset 00:00 UTC+8",
+      "limits": {
+        "rpd": 10,
+        "rpm": 5
+      },
+      "model": "cogview-3-flash",
+      "model_name": "CogView 3 Flash (NovAI)",
+      "notes": "One 1024x1024 image per request.",
+      "provider_model_id": "cogview-3-flash",
+      "source_ids": [
+        "free",
+        "transparency",
+        "docs"
+      ],
+      "verdict": "free",
+      "verified": "2026-12-06"
+    },
+    {
+      "conditions": "Free tier; email account + API key; no card; text reasoning model; 10 free calls/day shared across five free models, 5 RPM, reset 00:00 UTC+8",
+      "limits": {
+        "rpd": 10,
+        "rpm": 5
+      },
+      "model": "glm-4-1v-thinking-flash",
+      "model_name": "GLM 4.1V Thinking Flash (NovAI)",
+      "notes": "128K context; visible reasoning steps.",
+      "provider_model_id": "glm-4.1v-thinking-flash",
+      "source_ids": [
+        "free",
+        "transparency",
+        "docs"
+      ],
+      "verdict": "free",
+      "verified": "2026-12-06"
+    },
+    {
+      "conditions": "Free tier; email account + API key; no card; text + vision model; 10 free calls/day shared across five free models, 5 RPM, reset 00:00 UTC+8",
+      "limits": {
+        "rpd": 10,
+        "rpm": 5
+      },
+      "model": "glm-4-6v-flash",
+      "model_name": "GLM 4.6V Flash (NovAI)",
+      "notes": "128K context; may return HTTP 429 under upstream load.",
+      "provider_model_id": "glm-4.6v-flash",
+      "source_ids": [
+        "free",
+        "transparency",
+        "docs"
+      ],
+      "verdict": "free",
+      "verified": "2026-12-06"
+    }
+  ],
+  "generated_from": "free-reviews",
+  "limits": {
+    "rpd": 10,
+    "rpm": 5
+  },
+  "name": "novai",
+  "provider": "novai",
+  "review_sources": [
+    {
+      "accessed": "2026-12-06",
+      "id": "free",
+      "title": "NovAI free tier",
+      "url": "https://www.aiapi-pro.com/free/index.html"
+    },
+    {
+      "accessed": "2026-12-06",
+      "id": "transparency",
+      "title": "NovAI transparency data",
+      "url": "https://www.aiapi-pro.com/transparency.json"
+    },
+    {
+      "accessed": "2026-12-06",
+      "id": "docs",
+      "title": "NovAI API documentation",
+      "url": "https://www.aiapi-pro.com/docs"
+    }
+  ],
+  "reviewed_at": "2026-12-06",
+  "reviewed_count": 3,
+  "schema_version": 1,
+  "sources": [
+    "awesome-free-llm-apis",
+    "freellmapi-catalog",
+    "opencode-live-models",
+    "opencode-models-api",
+    "provider-docs",
+    "provider-models-api"
+  ],
+  "verdicts": {
+    "free": 3
+  }
+}

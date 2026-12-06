@@ -6,7 +6,7 @@
     ],
     "status": "verified",
     "value": "https://aclide.com/v1",
-    "verified": "2026-11-24"
+    "verified": "2026-12-06"
   },
   "candidate_count": 28,
   "candidates": [
@@ -16,10 +16,11 @@
       "provider_model_id": "anthropic/claude-haiku-4.5",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "codestral",
@@ -27,10 +28,11 @@
       "provider_model_id": "mistralai/codestral-2508",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "devstral-medium",
@@ -38,10 +40,11 @@
       "provider_model_id": "mistralai/devstral-medium",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "glm-4-5-airx",
@@ -49,10 +52,11 @@
       "provider_model_id": "z-ai/glm-4.5-airx",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "glm-4-7-flashx",
@@ -60,10 +64,11 @@
       "provider_model_id": "z-ai/glm-4.7-flashx",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "glm-5",
@@ -71,10 +76,11 @@
       "provider_model_id": "z-ai/glm-5",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "glm-5v",
@@ -82,10 +88,11 @@
       "provider_model_id": "z-ai/glm-5v-turbo",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "ministral-14b",
@@ -93,10 +100,11 @@
       "provider_model_id": "mistralai/ministral-14b",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "ministral-3b",
@@ -104,10 +112,11 @@
       "provider_model_id": "mistralai/ministral-3b",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "ministral-8b",
@@ -115,10 +124,11 @@
       "provider_model_id": "mistralai/ministral-8b",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "mistral-medium-3-5",
@@ -126,10 +136,11 @@
       "provider_model_id": "mistralai/mistral-medium-3.5",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "qwen-plus",
@@ -137,10 +148,11 @@
       "provider_model_id": "qwen/qwen-plus-2025-07-28:free",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "qwen3-5-397b-a17b",
@@ -148,10 +160,11 @@
       "provider_model_id": "qwen/qwen3.5-397b-a17b:free",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "qwen3-5-flash",
@@ -159,10 +172,11 @@
       "provider_model_id": "qwen/qwen3.5-flash:free",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "qwen3-5-omni-flash",
@@ -170,10 +184,11 @@
       "provider_model_id": "qwen/qwen3.5-omni-flash:free",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "qwen3-5-omni-plus",
@@ -181,10 +196,11 @@
       "provider_model_id": "qwen/qwen3.5-omni-plus:free",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "qwen3-5-plus",
@@ -192,10 +208,11 @@
       "provider_model_id": "qwen/qwen3.5-plus:free",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "qwen3-6-27b",
@@ -203,10 +220,11 @@
       "provider_model_id": "qwen/qwen3.6-27b:free",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "qwen3-6-35b-a3b",
@@ -214,10 +232,11 @@
       "provider_model_id": "qwen/qwen3.6-35b-a3b:free",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "qwen3-6-max",
@@ -225,10 +244,11 @@
       "provider_model_id": "qwen/qwen3.6-max-preview:free",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "qwen3-6-plus",
@@ -236,10 +256,11 @@
       "provider_model_id": "qwen/qwen3.6-plus:free",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "qwen3-7-max",
@@ -247,10 +268,11 @@
       "provider_model_id": "qwen/qwen3.7-max:free",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "qwen3-7-plus",
@@ -258,10 +280,11 @@
       "provider_model_id": "qwen/qwen3.7-plus:free",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "qwen3-8-max",
@@ -269,10 +292,11 @@
       "provider_model_id": "qwen/qwen3.8-max:free",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "qwen3-coder-plus",
@@ -280,10 +304,11 @@
       "provider_model_id": "qwen/qwen3-coder-plus:free",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "qwen3-max",
@@ -291,10 +316,11 @@
       "provider_model_id": "qwen/qwen3-max:free",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "qwen3-omni-flash",
@@ -302,10 +328,11 @@
       "provider_model_id": "qwen/qwen3-omni-flash:free",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "qwen3-vl-plus",
@@ -313,10 +340,11 @@
       "provider_model_id": "qwen/qwen3-vl-plus:free",
       "source_ids": [
         "project-status",
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     }
   ],
   "generated_from": "free-reviews",
@@ -324,31 +352,31 @@
   "provider": "aclide",
   "review_sources": [
     {
-      "accessed": "2026-11-24",
+      "accessed": "2026-12-06",
       "id": "project-status",
-      "title": "ACLIDE project status (ended)",
+      "title": "ACLIDE homepage project-status notice (project ended; sign-ups and purchases closed)",
       "url": "https://aclide.com/en"
     },
     {
-      "accessed": "2026-11-24",
+      "accessed": "2026-12-06",
       "id": "pricing",
-      "title": "ACLIDE pricing and free plan",
+      "title": "ACLIDE pricing and Free plan",
       "url": "https://aclide.com/en/pricing"
     },
     {
-      "accessed": "2026-11-24",
+      "accessed": "2026-12-06",
       "id": "models",
-      "title": "ACLIDE model catalog",
+      "title": "ACLIDE official model catalog and availability status",
       "url": "https://aclide.com/en/models"
     },
     {
-      "accessed": "2026-11-24",
+      "accessed": "2026-12-06",
       "id": "documentation",
-      "title": "ACLIDE API documentation",
+      "title": "ACLIDE API documentation (base URL and endpoints)",
       "url": "https://aclide.com/en/documentation"
     }
   ],
-  "reviewed_at": "2026-11-24",
+  "reviewed_at": "2026-12-06",
   "reviewed_count": 28,
   "schema_version": 1,
   "sources": [

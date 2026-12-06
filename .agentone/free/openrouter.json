@@ -1,15 +1,16 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Quickstart examples use https://openrouter.ai/api/v1; the public models catalog is served at the same base.",
     "source_ids": [
       "quickstart",
       "models-api"
     ],
     "status": "verified",
     "value": "https://openrouter.ai/api/v1",
-    "verified": "2026-11-24"
+    "verified": "2026-12-06"
   },
-  "candidate_count": 34,
+  "candidate_count": 35,
   "candidates": [
     {
       "model": "dolphin-mistral-24b-venice-edition",
@@ -19,36 +20,35 @@
         "models-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free tier; OpenRouter account + API key; no card required; subject to account-wide free-model caps (20 RPM, 50 RPD; 1000 RPD after a lifetime purchase of at least 10 credits)",
+      "conditions": "Free :free variant; OpenRouter account + API key required; no card required to use free models (purchasing >=10 credits raises daily free limit); subject to account-wide free-model limits (20 RPM, 50 RPD, or 1000 RPD after >=10 lifetime credits purchased)",
       "model": "ernie-5-5-flash",
       "model_name": "ernie-5-5-flash",
       "provider_model_id": "baidu/ernie-5.5-flash-preview:free",
       "source_ids": [
         "models-api",
         "limits",
-        "free-variant"
+        "free-variant",
+        "quickstart"
       ],
       "verdict": "free",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free tier; OpenRouter account + API key; no card required; subject to account-wide free-model caps (20 RPM, 50 RPD; 1000 RPD after a lifetime purchase of at least 10 credits)",
-      "limits": {
-        "rpd": 50
-      },
+      "conditions": "Free :free variant; OpenRouter account + API key required; no card required to use free models (purchasing >=10 credits raises daily free limit); subject to account-wide free-model limits (20 RPM, 50 RPD, or 1000 RPD after >=10 lifetime credits purchased)",
       "model": "flint",
-      "model_name": "Flint v1.0 (Free)",
-      "provider_model_id": "recursive/flint-v1.0:free",
+      "model_name": "flint",
+      "provider_model_id": "recursive/flint-v1.1:free",
       "source_ids": [
         "models-api",
         "limits",
-        "free-variant"
+        "free-variant",
+        "quickstart"
       ],
       "verdict": "free",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "flux-2-flex",
@@ -58,7 +58,7 @@
         "models-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "flux-2-klein-4b",
@@ -68,7 +68,7 @@
         "models-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "flux-2-max",
@@ -78,7 +78,7 @@
         "models-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "flux-2-pro",
@@ -88,23 +88,25 @@
         "models-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free tier; OpenRouter account + API key; no card required; subject to account-wide free-model caps (20 RPM, 50 RPD; 1000 RPD after a lifetime purchase of at least 10 credits)",
+      "conditions": "Free :free variant; OpenRouter account + API key required; no card required to use free models (purchasing >=10 credits raises daily free limit); subject to account-wide free-model limits (20 RPM, 50 RPD, or 1000 RPD after >=10 lifetime credits purchased)",
       "model": "free",
       "model_name": "Free Models Router",
+      "notes": "Router model that selects among available free models; same account-wide free-model limits apply.",
       "provider_model_id": "openrouter/free",
       "source_ids": [
         "models-api",
         "limits",
-        "free-variant"
+        "free-variant",
+        "quickstart"
       ],
       "verdict": "free",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free tier; OpenRouter account + API key; no card required; subject to account-wide free-model caps (20 RPM, 50 RPD; 1000 RPD after a lifetime purchase of at least 10 credits)",
+      "conditions": "Free :free variant; OpenRouter account + API key required; no card required to use free models (purchasing >=10 credits raises daily free limit); subject to account-wide free-model limits (20 RPM, 50 RPD, or 1000 RPD after >=10 lifetime credits purchased)",
       "limits": {
         "rpd": 50,
         "rpm": 20
@@ -115,13 +117,14 @@
       "source_ids": [
         "models-api",
         "limits",
-        "free-variant"
+        "free-variant",
+        "quickstart"
       ],
       "verdict": "free",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free tier; OpenRouter account + API key; no card required; subject to account-wide free-model caps (20 RPM, 50 RPD; 1000 RPD after a lifetime purchase of at least 10 credits)",
+      "conditions": "Free :free variant; OpenRouter account + API key required; no card required to use free models (purchasing >=10 credits raises daily free limit); subject to account-wide free-model limits (20 RPM, 50 RPD, or 1000 RPD after >=10 lifetime credits purchased)",
       "limits": {
         "rpd": 50,
         "rpm": 20
@@ -132,10 +135,11 @@
       "source_ids": [
         "models-api",
         "limits",
-        "free-variant"
+        "free-variant",
+        "quickstart"
       ],
       "verdict": "free",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "glm-4-5-air",
@@ -145,7 +149,7 @@
         "models-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "gpt-oss-120b",
@@ -155,7 +159,7 @@
         "models-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "gpt-oss-20b",
@@ -165,7 +169,7 @@
         "models-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "kimi-k2",
@@ -175,7 +179,7 @@
         "models-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "lfm-2-5-1-2b",
@@ -185,23 +189,24 @@
         "models-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free tier; OpenRouter account + API key; no card required; subject to account-wide free-model caps (20 RPM, 50 RPD; 1000 RPD after a lifetime purchase of at least 10 credits)",
+      "conditions": "Free :free variant; OpenRouter account + API key required; no card required to use free models (purchasing >=10 credits raises daily free limit); subject to account-wide free-model limits (20 RPM, 50 RPD, or 1000 RPD after >=10 lifetime credits purchased)",
       "model": "lfm-3-1-7b",
       "model_name": "lfm-3-1-7b",
       "provider_model_id": "liquid/lfm-3-1.7b:free",
       "source_ids": [
         "models-api",
         "limits",
-        "free-variant"
+        "free-variant",
+        "quickstart"
       ],
       "verdict": "free",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free tier; OpenRouter account + API key; no card required; subject to account-wide free-model caps (20 RPM, 50 RPD; 1000 RPD after a lifetime purchase of at least 10 credits)",
+      "conditions": "Free :free variant; OpenRouter account + API key required; no card required to use free models (purchasing >=10 credits raises daily free limit); subject to account-wide free-model limits (20 RPM, 50 RPD, or 1000 RPD after >=10 lifetime credits purchased)",
       "limits": {
         "rpd": 50,
         "rpm": 20
@@ -212,27 +217,30 @@
       "source_ids": [
         "models-api",
         "limits",
-        "free-variant"
+        "free-variant",
+        "quickstart"
       ],
       "verdict": "free",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free tier; OpenRouter account + API key; no card required; subject to account-wide free-model caps (20 RPM, 50 RPD; 1000 RPD after a lifetime purchase of at least 10 credits)",
+      "conditions": "Free :free variant; OpenRouter account + API key required; no card required to use free models (purchasing >=10 credits raises daily free limit); subject to account-wide free-model limits (20 RPM, 50 RPD, or 1000 RPD after >=10 lifetime credits purchased)",
       "limits": {
         "rpd": 50,
         "rpm": 20
       },
       "model": "nemotron-3-5-super-vl",
       "model_name": "Nemotron 3.5 Super VL (Free)",
+      "notes": "Free :free route is present in the public models catalog; provider terms/data-use policies may still apply.",
       "provider_model_id": "nvidia/nemotron-3.5-super-vl:free",
       "source_ids": [
         "models-api",
         "limits",
-        "free-variant"
+        "free-variant",
+        "quickstart"
       ],
       "verdict": "free",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "nemotron-3-nano-30b-a3b",
@@ -242,10 +250,10 @@
         "models-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free tier; OpenRouter account + API key; no card required; subject to account-wide free-model caps (20 RPM, 50 RPD; 1000 RPD after a lifetime purchase of at least 10 credits)",
+      "conditions": "Free :free variant; OpenRouter account + API key required; no card required to use free models (purchasing >=10 credits raises daily free limit); subject to account-wide free-model limits (20 RPM, 50 RPD, or 1000 RPD after >=10 lifetime credits purchased)",
       "limits": {
         "rpd": 50,
         "rpm": 20
@@ -256,13 +264,14 @@
       "source_ids": [
         "models-api",
         "limits",
-        "free-variant"
+        "free-variant",
+        "quickstart"
       ],
       "verdict": "free",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free tier; OpenRouter account + API key; no card required; subject to account-wide free-model caps (20 RPM, 50 RPD; 1000 RPD after a lifetime purchase of at least 10 credits)",
+      "conditions": "Free :free variant; OpenRouter account + API key required; no card required to use free models (purchasing >=10 credits raises daily free limit); subject to account-wide free-model limits (20 RPM, 50 RPD, or 1000 RPD after >=10 lifetime credits purchased)",
       "limits": {
         "rpd": 50,
         "rpm": 20
@@ -273,10 +282,11 @@
       "source_ids": [
         "models-api",
         "limits",
-        "free-variant"
+        "free-variant",
+        "quickstart"
       ],
       "verdict": "free",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "nemotron-nano-12b-v2-vl",
@@ -286,7 +296,21 @@
         "models-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
+    },
+    {
+      "conditions": "Free :free variant; OpenRouter account + API key required; no card required to use free models (purchasing >=10 credits raises daily free limit); subject to account-wide free-model limits (20 RPM, 50 RPD, or 1000 RPD after >=10 lifetime credits purchased)",
+      "model": "particle-1",
+      "model_name": "particle-1",
+      "provider_model_id": "particle-ai/particle-1:free",
+      "source_ids": [
+        "models-api",
+        "limits",
+        "free-variant",
+        "quickstart"
+      ],
+      "verdict": "free",
+      "verified": "2026-12-06"
     },
     {
       "model": "qwen3-4b",
@@ -296,7 +320,7 @@
         "models-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "qwen3-6-plus",
@@ -306,7 +330,7 @@
         "models-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "qwen3-coder",
@@ -316,7 +340,7 @@
         "models-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "qwen3-next-80b-a3b",
@@ -326,7 +350,7 @@
         "models-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "riverflow",
@@ -336,7 +360,7 @@
         "models-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "riverflow-v2-max",
@@ -346,7 +370,7 @@
         "models-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "riverflow-v2-standard",
@@ -356,7 +380,7 @@
         "models-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "seedream-4-5",
@@ -366,7 +390,7 @@
         "models-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "step-3-5-flash",
@@ -376,12 +400,21 @@
         "models-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
+      "conditions": "Free :free variant; OpenRouter account + API key required; no card required to use free models (purchasing >=10 credits raises daily free limit); subject to account-wide free-model limits (20 RPM, 50 RPD, or 1000 RPD after >=10 lifetime credits purchased)",
       "model": "toolcall",
       "model_name": "toolcall",
-      "provider_model_id": "scaledown/toolcall:free"
+      "provider_model_id": "scaledown/toolcall:free",
+      "source_ids": [
+        "models-api",
+        "limits",
+        "free-variant",
+        "quickstart"
+      ],
+      "verdict": "free",
+      "verified": "2026-12-06"
     },
     {
       "model": "trinity-large",
@@ -391,7 +424,7 @@
         "models-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "trinity-mini",
@@ -401,7 +434,7 @@
         "models-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     }
   ],
   "generated_from": "free-reviews",
@@ -413,32 +446,32 @@
   "provider": "openrouter",
   "review_sources": [
     {
-      "accessed": "2026-11-24",
+      "accessed": "2026-12-06",
       "id": "limits",
       "title": "OpenRouter limits",
-      "url": "https://openrouter.ai/docs/api_reference/limits.md"
+      "url": "https://openrouter.ai/docs/api-reference/limits"
     },
     {
-      "accessed": "2026-11-24",
+      "accessed": "2026-12-06",
       "id": "free-variant",
       "title": "OpenRouter free variant",
-      "url": "https://openrouter.ai/docs/guides/routing/model-variants/free.md"
+      "url": "https://openrouter.ai/docs/guides/routing/model-variants/free"
     },
     {
-      "accessed": "2026-11-24",
+      "accessed": "2026-12-06",
       "id": "models-api",
       "title": "OpenRouter models API",
       "url": "https://openrouter.ai/api/v1/models"
     },
     {
-      "accessed": "2026-11-24",
+      "accessed": "2026-12-06",
       "id": "quickstart",
       "title": "OpenRouter quickstart",
       "url": "https://openrouter.ai/docs/quickstart"
     }
   ],
-  "reviewed_at": "2026-11-24",
-  "reviewed_count": 33,
+  "reviewed_at": "2026-12-06",
+  "reviewed_count": 35,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -449,7 +482,7 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 10,
+    "free": 12,
     "rejected": 23
   }
 }

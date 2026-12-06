@@ -1,174 +1,195 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Provider metadata lists https://api.githubcopilot.com as an OpenAI-compatible Copilot endpoint, but GitHub's official Copilot plans/docs do not document a standalone free public model API for normal users; access is tied to Copilot product entitlements.",
     "source_ids": [
-      "github-copilot-pricing"
+      "plans"
     ],
     "status": "unverifiable",
-    "value": "N/A — no standalone free API",
-    "verified": "2026-11-26"
+    "value": "https://api.githubcopilot.com",
+    "verified": "2026-12-06"
   },
-  "candidate_count": 16,
+  "candidate_count": 15,
   "candidates": [
     {
       "model": "claude-haiku-4-5",
       "model_name": "Claude Haiku 4.5",
       "provider_model_id": "claude-haiku-4.5",
       "source_ids": [
-        "github-copilot-pricing"
+        "plans",
+        "individual-billing",
+        "supported-models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-06"
     },
     {
       "model": "claude-opus-4-5",
       "model_name": "Claude Opus 4.5",
       "provider_model_id": "claude-opus-4.5",
       "source_ids": [
-        "github-copilot-pricing"
+        "plans",
+        "individual-billing",
+        "supported-models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-06"
     },
     {
       "model": "claude-opus-4-6",
       "model_name": "Claude Opus 4.6",
       "provider_model_id": "claude-opus-4.6",
       "source_ids": [
-        "github-copilot-pricing"
+        "plans",
+        "individual-billing",
+        "supported-models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-06"
     },
     {
       "model": "claude-opus-41",
       "model_name": "Claude Opus 4.1",
       "provider_model_id": "claude-opus-41",
       "source_ids": [
-        "github-copilot-pricing"
+        "plans",
+        "individual-billing",
+        "supported-models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-06"
     },
     {
       "model": "claude-sonnet-4-5",
       "model_name": "Claude Sonnet 4.5",
       "provider_model_id": "claude-sonnet-4.5",
       "source_ids": [
-        "github-copilot-pricing"
+        "plans",
+        "individual-billing",
+        "supported-models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-06"
     },
     {
       "model": "claude-sonnet-4-6",
       "model_name": "Claude Sonnet 4.6",
       "provider_model_id": "claude-sonnet-4.6",
       "source_ids": [
-        "github-copilot-pricing"
+        "plans",
+        "individual-billing",
+        "supported-models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
-    },
-    {
-      "model": "gemini-2-5-pro",
-      "model_name": "Gemini 2.5 Pro",
-      "provider_model_id": "gemini-2.5-pro",
-      "source_ids": [
-        "github-copilot-pricing"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-06"
     },
     {
       "model": "gemini-3-1-pro",
       "model_name": "Gemini 3.1 Pro Preview",
       "provider_model_id": "gemini-3.1-pro-preview",
       "source_ids": [
-        "github-copilot-pricing"
+        "plans",
+        "individual-billing",
+        "supported-models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-06"
     },
     {
       "model": "gemini-3-flash",
       "model_name": "Gemini 3 Flash",
       "provider_model_id": "gemini-3-flash-preview",
       "source_ids": [
-        "github-copilot-pricing"
+        "plans",
+        "individual-billing",
+        "supported-models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-06"
     },
     {
       "model": "gemini-3-pro",
       "model_name": "Gemini 3 Pro Preview",
       "provider_model_id": "gemini-3-pro-preview",
       "source_ids": [
-        "github-copilot-pricing"
+        "plans",
+        "individual-billing",
+        "supported-models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-06"
     },
     {
       "model": "gpt-5-2",
       "model_name": "GPT-5.2",
       "provider_model_id": "gpt-5.2",
       "source_ids": [
-        "github-copilot-pricing"
+        "plans",
+        "individual-billing",
+        "supported-models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-06"
     },
     {
       "model": "gpt-5-2-codex",
       "model_name": "GPT-5.2-Codex",
       "provider_model_id": "gpt-5.2-codex",
       "source_ids": [
-        "github-copilot-pricing"
+        "plans",
+        "individual-billing",
+        "supported-models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-06"
     },
     {
       "model": "gpt-5-3-codex",
       "model_name": "GPT-5.3-Codex",
       "provider_model_id": "gpt-5.3-codex",
       "source_ids": [
-        "github-copilot-pricing"
+        "plans",
+        "individual-billing",
+        "supported-models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-06"
     },
     {
       "model": "gpt-5-4",
       "model_name": "GPT-5.4",
       "provider_model_id": "gpt-5.4",
       "source_ids": [
-        "github-copilot-pricing"
+        "plans",
+        "individual-billing",
+        "supported-models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-06"
     },
     {
       "model": "gpt-5-4-mini",
       "model_name": "GPT-5.4 mini",
       "provider_model_id": "gpt-5.4-mini",
       "source_ids": [
-        "github-copilot-pricing"
+        "plans",
+        "individual-billing",
+        "supported-models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-06"
     },
     {
       "model": "grok-code-fast-1",
       "model_name": "Grok Code Fast 1",
       "provider_model_id": "grok-code-fast-1",
       "source_ids": [
-        "github-copilot-pricing"
+        "plans",
+        "individual-billing",
+        "supported-models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-06"
     }
   ],
   "generated_from": "free-reviews",
@@ -176,20 +197,26 @@
   "provider": "github-copilot",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "github-copilot-pricing",
-      "title": "GitHub Copilot — Pricing",
-      "url": "https://github.com/pricing/copilot"
+      "accessed": "2026-12-06",
+      "id": "plans",
+      "title": "GitHub Docs — Plans for GitHub Copilot",
+      "url": "https://docs.github.com/en/copilot/get-started/plans"
     },
     {
-      "accessed": "2026-11-26",
-      "id": "github-copilot-docs",
-      "title": "GitHub Copilot — Documentation",
-      "url": "https://docs.github.com/en/copilot/about-github-copilot"
+      "accessed": "2026-12-06",
+      "id": "individual-billing",
+      "title": "GitHub Docs — Usage-based billing for individuals",
+      "url": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
+    },
+    {
+      "accessed": "2026-12-06",
+      "id": "supported-models",
+      "title": "GitHub Docs — Supported AI models in GitHub Copilot",
+      "url": "https://docs.github.com/en/copilot/reference/ai-models/supported-models"
     }
   ],
-  "reviewed_at": "2026-11-26",
-  "reviewed_count": 16,
+  "reviewed_at": "2026-12-06",
+  "reviewed_count": 15,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -200,6 +227,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "rejected": 16
+    "rejected": 15
   }
 }

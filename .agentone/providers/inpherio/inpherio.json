@@ -8,10 +8,19 @@
   "category": "inference_provider",
   "country": "GB",
   "description": "Permanent free tier, no credit card: any account with a verified email can call the models marked Free*, up to 100 free calls a day across them. A UK marketplace where independent hosts serve open models on their own GPUs and Macs. OpenAI SDK-compatible.",
+  "doc": "https://inpherio.co.uk/api-reference",
   "flag": "🇬🇧",
   "footnote_ref": 18,
   "model_count": 2,
   "name": "Inpherio",
+  "research_sources": [
+    "https://inpherio.co.uk/free-models",
+    "https://inpherio.co.uk/free-terms",
+    "https://inpherio.co.uk/api-reference",
+    "https://inpherio.co.uk/models/granite3.3:2b",
+    "https://inpherio.co.uk/models/qwen3.5:2b"
+  ],
+  "setup_instructions": "1. Create an account at https://inpherio.co.uk/register and verify your email address (no card).\n2. Create an API key in the dashboard under API Keys.\n3. Point an OpenAI-compatible client at https://inpherio.co.uk/v1 and call a model marked Free*, such as `qwen3.5:2b`.",
   "slug": "inpherio",
   "sources": [
     {

@@ -1,19 +1,19 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
-    "notes": "OpenAI-compatible gateway; official docs and free model catalog confirm https://aihubmix.com/v1",
+    "notes": "Official quick start documents https://aihubmix.com/v1 (backup domain https://api.inferera.com)",
     "source_ids": [
       "quickstart"
     ],
     "status": "verified",
     "value": "https://aihubmix.com/v1",
-    "verified": "2026-11-24"
+    "verified": "2026-12-06"
   },
-  "candidate_count": 42,
+  "candidate_count": 43,
   "candidates": [
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -25,11 +25,11 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -41,7 +41,7 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "coding-glm-4-7",
@@ -49,14 +49,14 @@
       "provider_model_id": "coding-glm-4.7",
       "source_ids": [
         "free-models",
-        "docs-free"
+        "models-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -68,11 +68,11 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -84,11 +84,11 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -100,14 +100,14 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
-        "rpd": 100,
-        "rpm": 10
+        "rpd": 50,
+        "rpm": 5
       },
       "model": "coding-glm-5-3",
       "model_name": "coding-glm-5-3",
@@ -116,14 +116,14 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
-        "rpd": 100,
-        "rpm": 10
+        "rpd": 50,
+        "rpm": 5
       },
       "model": "coding-glm-5-3-flash",
       "model_name": "coding-glm-5-3-flash",
@@ -132,14 +132,14 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
-        "rpd": 100,
-        "rpm": 10
+        "rpd": 50,
+        "rpm": 5
       },
       "model": "coding-glm-5-4",
       "model_name": "coding-glm-5-4",
@@ -148,11 +148,11 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -164,11 +164,11 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -180,11 +180,11 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -196,11 +196,11 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -212,11 +212,11 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -228,11 +228,11 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -244,11 +244,11 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -260,11 +260,11 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -276,27 +276,27 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
       },
       "model": "flint",
       "model_name": "flint",
-      "provider_model_id": "flint-v1.0-free",
+      "provider_model_id": "flint-latest-free",
       "source_ids": [
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -308,11 +308,11 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -324,11 +324,11 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -340,11 +340,11 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -356,11 +356,11 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 50,
         "rpm": 5
@@ -372,11 +372,11 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -388,11 +388,11 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -404,11 +404,11 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -420,66 +420,66 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "llama-3-1-405b",
       "model_name": "llama-3-1-405b",
       "provider_model_id": "meta-llama/llama-3.1-405b-instruct:free",
       "source_ids": [
-        "free-models",
-        "model-catalog"
+        "models-api",
+        "free-models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "llama-3-1-70b",
       "model_name": "llama-3-1-70b",
       "provider_model_id": "meta-llama/llama-3.1-70b-instruct:free",
       "source_ids": [
-        "free-models",
-        "model-catalog"
+        "models-api",
+        "free-models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "llama-3-1-8b",
       "model_name": "llama-3-1-8b",
       "provider_model_id": "meta-llama/llama-3.1-8b-instruct:free",
       "source_ids": [
-        "free-models",
-        "model-catalog"
+        "models-api",
+        "free-models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "llama-3-2-11b-vision",
       "model_name": "llama-3-2-11b-vision",
       "provider_model_id": "meta-llama/llama-3.2-11b-vision-instruct:free",
       "source_ids": [
-        "free-models",
-        "model-catalog"
+        "models-api",
+        "free-models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "llama-3-2-3b",
       "model_name": "llama-3-2-3b",
       "provider_model_id": "meta-llama/llama-3.2-3b-instruct:free",
       "source_ids": [
-        "free-models",
-        "model-catalog"
+        "models-api",
+        "free-models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -491,22 +491,22 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
       "model": "mistral-7b",
       "model_name": "mistral-7b",
       "provider_model_id": "mistralai/mistral-7b-instruct:free",
       "source_ids": [
-        "free-models",
-        "model-catalog"
+        "models-api",
+        "free-models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -518,11 +518,11 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -534,11 +534,11 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -550,11 +550,11 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -566,11 +566,11 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -582,11 +582,11 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -598,27 +598,39 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
-      "limits": {
-        "rpd": 50,
-        "rpm": 5
-      },
       "model": "qwen3-6-plus",
       "model_name": "qwen3-6-plus",
       "provider_model_id": "qwen3.6-plus-preview-free",
       "source_ids": [
+        "free-models",
+        "models-api",
+        "qwen-model"
+      ],
+      "verdict": "needs_followup",
+      "verified": "2026-12-06"
+    },
+    {
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
+      "limits": {
+        "rpd": 100,
+        "rpm": 10
+      },
+      "model": "tinsel-alpha",
+      "model_name": "tinsel-alpha",
+      "provider_model_id": "tinsel-alpha-free",
+      "source_ids": [
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -630,11 +642,11 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     },
     {
-      "conditions": "Free model ($0/M input+output); 10 one-time trial calls without payment; permanent daily quotas require a one-time $1 top-up; account + API key; no card for trial calls",
-      "gate": "One-time $1 top-up required to unlock permanent daily quotas (10 trial calls available without payment)",
+      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
+      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
         "rpd": 100,
         "rpm": 10
@@ -646,45 +658,43 @@
         "free-models"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-24"
+      "verified": "2026-12-06"
     }
   ],
   "generated_from": "free-reviews",
   "limits": {
-    "rpd": 100,
-    "rpm": 10,
     "tpd": 1000000
   },
   "name": "AIHubMix",
   "provider": "aihubmix",
   "review_sources": [
     {
-      "accessed": "2026-11-24",
+      "accessed": "2026-12-06",
       "id": "free-models",
       "title": "AIHubMix free models",
       "url": "https://aihubmix.com/models/free"
     },
     {
-      "accessed": "2026-11-24",
-      "id": "model-catalog",
-      "title": "AIHubMix model catalog",
-      "url": "https://aihubmix.com/models"
+      "accessed": "2026-12-06",
+      "id": "models-api",
+      "title": "AIHubMix public model API",
+      "url": "https://aihubmix.com/api/v1/models"
     },
     {
-      "accessed": "2026-11-24",
-      "id": "docs-free",
-      "title": "Free AI models on AIHubMix",
-      "url": "https://docs.aihubmix.com/en/blogs/free-ai-models"
+      "accessed": "2026-12-06",
+      "id": "qwen-model",
+      "title": "Qwen3.6 Plus Preview (free) model page",
+      "url": "https://aihubmix.com/model/qwen3.6-plus-preview-free"
     },
     {
-      "accessed": "2026-11-24",
+      "accessed": "2026-12-06",
       "id": "quickstart",
       "title": "AIHubMix quick start",
       "url": "https://docs.aihubmix.com/en/quick-start"
     }
   ],
-  "reviewed_at": "2026-11-24",
-  "reviewed_count": 42,
+  "reviewed_at": "2026-12-06",
+  "reviewed_count": 43,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -695,6 +705,7 @@
     "provider-models-api"
   ],
   "verdicts": {
+    "needs_followup": 1,
     "payment_gated": 35,
     "rejected": 7
   }

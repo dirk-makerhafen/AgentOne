@@ -1,0 +1,103 @@
+{
+  "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "free-models",
+      "api-reference"
+    ],
+    "status": "verified",
+    "value": "https://inpherio.co.uk/v1",
+    "verified": "2026-12-06"
+  },
+  "candidate_count": 2,
+  "candidates": [
+    {
+      "conditions": "Free* model; verified-email account + API key; no card; 15 calls/hour for this model; free replies capped at 300 tokens; one free request at a time",
+      "limits": {
+        "rpd": 100,
+        "rph": 15
+      },
+      "model": "granite3-3",
+      "model_name": "granite3.3:2b",
+      "notes": "Free status and per-model limit can change; the 100 calls/day cap is shared across free models.",
+      "provider_model_id": "granite3.3:2b",
+      "source_ids": [
+        "granite",
+        "free-models",
+        "free-terms"
+      ],
+      "verdict": "free",
+      "verified": "2026-12-06"
+    },
+    {
+      "conditions": "Free* model; verified-email account + API key; no card; 30 calls/hour for this model; free replies capped at 1000 tokens; one free request at a time",
+      "limits": {
+        "rpd": 100,
+        "rph": 30
+      },
+      "model": "qwen3-5",
+      "model_name": "qwen3.5:2b",
+      "notes": "Text + vision + reasoning model; the 100 calls/day cap is shared across free models.",
+      "provider_model_id": "qwen3.5:2b",
+      "source_ids": [
+        "qwen",
+        "free-models",
+        "free-terms"
+      ],
+      "verdict": "free",
+      "verified": "2026-12-06"
+    }
+  ],
+  "generated_from": "free-reviews",
+  "limits": {
+    "rpd": 100
+  },
+  "name": "Inpherio",
+  "provider": "inpherio",
+  "review_sources": [
+    {
+      "accessed": "2026-12-06",
+      "id": "free-models",
+      "title": "Inpherio free models",
+      "url": "https://inpherio.co.uk/free-models"
+    },
+    {
+      "accessed": "2026-12-06",
+      "id": "free-terms",
+      "title": "Inpherio free usage terms",
+      "url": "https://inpherio.co.uk/free-terms"
+    },
+    {
+      "accessed": "2026-12-06",
+      "id": "api-reference",
+      "title": "Inpherio API reference",
+      "url": "https://inpherio.co.uk/api-reference"
+    },
+    {
+      "accessed": "2026-12-06",
+      "id": "granite",
+      "title": "Inpherio granite3.3:2b model page",
+      "url": "https://inpherio.co.uk/models/granite3.3:2b"
+    },
+    {
+      "accessed": "2026-12-06",
+      "id": "qwen",
+      "title": "Inpherio qwen3.5:2b model page",
+      "url": "https://inpherio.co.uk/models/qwen3.5:2b"
+    }
+  ],
+  "reviewed_at": "2026-12-06",
+  "reviewed_count": 2,
+  "schema_version": 1,
+  "sources": [
+    "awesome-free-llm-apis",
+    "freellmapi-catalog",
+    "opencode-live-models",
+    "opencode-models-api",
+    "provider-docs",
+    "provider-models-api"
+  ],
+  "verdicts": {
+    "free": 2
+  }
+}
