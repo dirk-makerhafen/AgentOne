@@ -44,8 +44,6 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | baichuan4-air | ~430 |
 | baichuan4 | ~380 |
 | baichuan-m2 | ~250 |
-| baichuan-m2-32b | ~270 |
-| beam | 60 |
 | behemoth-x-123b | ~300 |
 | bge-multilingual-gemma2 | ~640 |
 | bge-m3 | ~600 |
@@ -53,6 +51,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | bodybuilder | ~420 |
 | cerebras-gpt-111m-instruction-gguf | ~750 |
 | ch-at | ~450 |
+| chatterbox |  |
 | chroma | ~500 |
 | claude-3-5-haiku | 454 |
 | claude-3-5-sonnet | 187 |
@@ -100,6 +99,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | coding-minimax-m3 | 106 |
 | cogito-v2-1-671b | ~200 |
 | cogito-2-1 | ~210 |
+| cogview-3-flash |  |
 | command-a-translate | ~520 |
 | command-a-vision | ~530 |
 | command-a-plus | 322 |
@@ -120,7 +120,6 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | deepseek-math | ~600 |
 | deepseek-ocr | ~600 |
 | deepseek-r1 | 241 |
-| deepseek-r1-0528-qwen3-8b | ~350 |
 | deepseek-r1-distill-llama-70b | 329 |
 | deepseek-r1t-chimera | ~200 |
 | deepseek-r1t2-chimera | ~185 |
@@ -149,8 +148,6 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | devstral-2 | ~450 |
 | devstral-small-2 | ~480 |
 | diffusiongemma-26b-a4b-it | 390 |
-| dmind-1 | ~300 |
-| dmind-1-mini | ~400 |
 | dots-3-note | ~400 |
 | dots-ocr | ~550 |
 | doubao-1-5-pro | ~280 |
@@ -167,6 +164,8 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | doubao-seed-code | ~280 |
 | sana | ~550 |
 | elevenlabs-music | ~600 |
+| hunyuan-ocr |  |
+| qwen-2-audio-7b |  |
 | ernie-4-5-300b-a47b | ~730 |
 | ernie-4-5-300b-a47b-paddle | ~735 |
 | ernie-4-5-vl-28b-a3b | ~620 |
@@ -178,14 +177,9 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | eva-llama-3-33-70b | ~330 |
 | eva-qwen2-5-32b | ~380 |
 | eva-qwen2-5-72b | ~300 |
-| exa-answer | ~450 |
-| exa-research | ~430 |
-| exa-research-pro | ~410 |
 | flint-40b | ~400 |
 | flint | ~420 |
 | flux-1-schnell | ~500 |
-| flux-kontext-max | ~450 |
-| flux-kontext-pro | ~460 |
 | flux-2-klein-9b | ~470 |
 | flux-2-dev | ~460 |
 | flux-2-flex | ~450 |
@@ -199,7 +193,6 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | gemini-2-0-flash-lite | 327 |
 | gemini-2-0-flash-lite-001 | 327 |
 | gemini-2-5-flash | 214 |
-| gemini-2-5-flash-nothinking | ~240 |
 | gemini-2-5-flash-preview-tts | ~300 |
 | gemini-3-flash | 92 |
 | gemini-3-pro | 68 |
@@ -295,6 +288,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | glm-4-7-flash | 279 |
 | olafangensan-glm-4-7-flash-heretic | ~285 |
 | glm-5-1 | 117 |
+| glm-5-3 | 45 |
 | glm-4-9b | ~560 |
 | glm-4-5 | 156 |
 | glm-4-5-airx | ~205 |
@@ -310,7 +304,6 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | glm-4-7-n | ~260 |
 | glm-5 | 111 |
 | glm-5-2 | 79 |
-| glm-5-3 | 45 |
 | glm-5-3-flash | 50 |
 | glm-5v | 250 |
 | glm-z1-32b | ~400 |
@@ -330,6 +323,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | gpt-4o | 380 |
 | gpt-4o-audio | ~390 |
 | gpt-4o-mini | 440 |
+| gpt-4o-mini-tts |  |
 | gpt-4o-search | ~385 |
 | gpt-5 | 94 |
 | gpt-5-image | ~230 |
@@ -367,6 +361,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | gpt-image-1-5 | ~220 |
 | gpt-oss-120b | 219 |
 | gpt-oss | ~260 |
+| granite3-3 |  |
 | grayline-qwen3-8b | ~355 |
 | grok-3 | 118 |
 | grok-4 | 153 |
@@ -395,7 +390,6 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | hermes-4-70b | ~270 |
 | hermes-4-3-36b | ~250 |
 | hermes-4-405b | ~230 |
-| hungerg | ~650 |
 | hunter-alpha | ~620 |
 | hunyuan-a13b | ~240 |
 | hunyuan-mt-7b | ~500 |
@@ -406,7 +400,6 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | granite-4-0-h-micro | ~620 |
 | iceman | ~650 |
 | iceman-contributor | ~660 |
-| imagen-4-0-fast-generate-001 | ~340 |
 | imagen-4 | ~300 |
 | impish-bloodmoon-12b | ~520 |
 | impish-llama-4b | ~620 |
@@ -433,13 +426,13 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | free | ~500 |
 | frontier | ~90 |
 | small | ~600 |
+| kimi-k2 | 108 |
 | k2p5 | 114 |
 | kimi-k2-5 | 114 |
 | kimi-k2-5-nvfp4 | ~118 |
 | kimi-k2p5 | 114 |
 | kimi-k3-nvidia-direct | ~26 |
 | kimi-for-coding | ~100 |
-| kimi-k2 | 108 |
 | kimi-k3 | 24 |
 | kling | ~400 |
 | kokoro | ~650 |
@@ -498,7 +491,6 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | lucid-origin | ~350 |
 | lucidnova-rf1-100b | ~300 |
 | lucidquery-nexus-coder | ~350 |
-| lyria | ~500 |
 | maestro | ~400 |
 | ctx | ~450 |
 | magistral-small | 448 |
@@ -559,6 +551,8 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | mistral-small-creative | ~300 |
 | mistral-7b | 734 |
 | mistral-large-3 | 310 |
+| mistral-large-4 | 140 |
+| mistral-large-4-1t-a52b |  |
 | mistral-tiny | ~650 |
 | mixtral-8x22b | 652 |
 | mixtral-8x7b | 666 |
@@ -600,7 +594,6 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | nex-n2-5-mini | ~440 |
 | nex-n2-5-pro | ~260 |
 | north-mini-code-1-0 | 348 |
-| north-small-translate | ~520 |
 | north-mini-code | ~350 |
 | nova-2-lite | 217 |
 | nova-2-pro | 149 |
@@ -610,6 +603,10 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | nemotron-nano-9b | 305 |
 | llama-3-3-nemotron-super-49b | 285 |
 | llama-3-1-nemotron-ultra-253b | 280 |
+| nvr-tts-en-us |  |
+| nvr-tts-de-de |  |
+| nvr-tts-it-it |  |
+| nvr-tts-es-es |  |
 | o1 | 227 |
 | o1-pro | 288 |
 | o3 | 161 |
@@ -649,6 +646,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | plugsky-lite | ~480 |
 | plugsky-micro | ~580 |
 | pythia-70m-deduped-f16-gguf | ~750 |
+| qwen2-5-vl-72b | 362 |
 | qwen2-5-vl-7b | 527 |
 | qwen-3-235b-a22b | 167 |
 | qwen3-coder-480b-a35b | ~305 |
@@ -679,7 +677,6 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | qwen2-5-14b | ~390 |
 | qwen2-5-32b | ~330 |
 | qwen2-5-7b | 466 |
-| qwen2-5-vl-72b | 362 |
 | qwen3-0-6b-iq4-xs | ~730 |
 | qwen3-14b | 308 |
 | qwen3-30b-a3b | 277 |
@@ -697,6 +694,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | qwen3-embedding-8b | ~620 |
 | qwen3-max | 176 |
 | qwen3-omni-flash | ~320 |
+| qwen3-tts |  |
 | qwen3-vl-235b-a22b | 201 |
 | qwen3-vl-30b-a3b | 318 |
 | qwen3-vl-32b | 210 |
@@ -722,9 +720,6 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | qwen3-5-plus | ~115 |
 | qwen3-5-122b-a10b | 126 |
 | qwen3-5-27b | 127 |
-| qwen3-5-27b-anko | ~140 |
-| qwen3-5-27b-blossom-v6-4-derestricted | ~145 |
-| qwen3-5-27b-bluestar-v3-derestricted | ~150 |
 | qwen3-5-4b | 387 |
 | qwen3-5 | ~90 |
 | qwen3-6-27b | 116 |
@@ -782,7 +777,6 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | skyfall-31b | ~510 |
 | skyfall-36b | ~500 |
 | r1v4-lite | ~480 |
-| solar-mini4 | 290 |
 | solar-pro-3 | ~230 |
 | solar-pro3 | ~230 |
 | sonar | ~540 |
@@ -794,24 +788,25 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | simba-3-5 | ~450 |
 | spotlight | ~500 |
 | step-3-5-flash | 109 |
-| step-3-7-flash | 307 |
 | step-5 | 228 |
 | step-3 | 478 |
+| subq-savant-1-4 |  |
 | router | ~600 |
 | hunyuan-2-0 | ~120 |
 | cydonia-24b | ~500 |
 | magidonia-24b | ~500 |
 | thea-rp-3b-25r | ~660 |
 | thedrummer-behemoth-128b-v3-q4-k-m | ~390 |
+| tinsel-alpha |  |
 | tiny-aya-earth | ~700 |
 | tiny-aya-fire | ~700 |
 | tiny-aya-global | ~690 |
 | tiny-aya-water | ~705 |
 | tng-r1t-chimera | ~450 |
 | tongyi-deepresearch-30b-a3b | ~300 |
+| toolcall |  |
 | trinity-large | 491 |
 | trinity-mini | ~600 |
-| humain-tts | ~620 |
 | typhoon-v2-5-30b-a3b | ~330 |
 | ui-tars-1-5-7b | ~440 |
 | dolphin-mistral-24b-venice-edition | ~475 |
@@ -825,7 +820,9 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | veo-3-1-fast-generate | ~400 |
 | veo-3 | ~370 |
 | veo-3-1 | ~360 |
+| vibevoice |  |
 | virtuoso-large | ~500 |
+| voxtral-mini-tts-3-0 |  |
 | voxtral-small-24b | ~400 |
 | voxtral-small | ~420 |
 | voyage-4 | ~550 |
@@ -835,5 +832,4 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | weaver | ~550 |
 | xiaomi-mimo-v2-6-flash | 144 |
 | xiaomi-mimo-v2-6-pro | ~125 |
-| xing4-0-29b | ~400 |
 | z-image | ~400 |
