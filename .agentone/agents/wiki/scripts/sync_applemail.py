@@ -8,13 +8,29 @@ import os
 from pathlib import Path
 import re
 import shutil
-from subprocess import PIPE, Popen
+from subprocess import PIPE, Popen, run
 import textwrap
 import unicodedata
 import email.utils
 import html2text
 import yaml
 from bs4 import BeautifulSoup  # pip install beautifulsoup4
+
+
+def _run_git(args, cwd):
+    '''Run git and raise on failure so errors surface in the UI.
+
+    ``Popen`` with an unchecked return code used to leave the working tree
+    dirty while the tool still reported success.
+    '''
+    proc = run(['git'] + args, cwd=cwd, capture_output=True, text=True)
+    if proc.returncode != 0:
+        detail = (proc.stderr or proc.stdout or '').strip()
+        raise RuntimeError(
+            f"git {' '.join(args[:2])} failed (exit {proc.returncode}): {detail}"
+        )
+    return proc
+
 
 def clean_filename(raw: str, max_len: int = 150, fallback: str = "unnamed") -> str:
     '''Return an ASCII-only, filesystem- and pipeline-safe file/folder name.
@@ -103,7 +119,15 @@ def sync(account: str, target_folder, git_autocommit=True) -> list[str]|str:
     stateFilePath = OUTPUT_PATH/  f".{account}_min_ts.txt"
     if not stateFilePath.exists():
         stateFilePath.write_text(f"%s" % int(datetime.datetime.now().timestamp() - (26*365*24*60*60)))
-    
+
+    # Accumulate across every loop iteration: a window walk can span several
+    # AppleScript passes, and files from earlier passes must still be
+    # committed and returned (resetting this inside the loop lost them).
+    result_files: list[tuple[datetime.datetime, Path]] = []
+    timestamps = []
+    applescript_failed = False
+    applescript_error = None
+
     while True:
         script = f'''
         set exportFolderPath to "{WORKING_PATH.as_posix()}/"
@@ -221,12 +245,19 @@ def sync(account: str, target_folder, git_autocommit=True) -> list[str]|str:
         stdout, stderr = p.communicate(textwrap.dedent(script))
         print("APPLESCRIPT RESULTS")
         print(stdout, stderr)
+        # A non-zero exit is a real failure; per-mailbox ``log`` warnings only
+        # write to stderr and must not abort the window walk.
+        applescript_failed = p.returncode != 0
+        if applescript_failed:
+            applescript_error = stderr.strip() or f"osascript exited with status {p.returncode}"
         eml_files = list(WORKING_PATH.rglob('*.eml'))
-        if not eml_files and stderr.strip() != "":
-            return f"{account}: ERROR running applescript\n{stderr.strip()}"
-        
-        result_files: list[tuple[datetime.datetime, Path]] = []
-        timestamps = []
+        if applescript_failed and not eml_files:
+            # Nothing usable came out of this pass. Stop looping and let the
+            # commit block below persist whatever earlier passes produced;
+            # the error is reported at the end (or ignored if we still have
+            # files, since imported mails should not be lost).
+            break
+
         try:
             to_ignore = [l.strip() for l in (OUTPUT_PATH / "ignore.txt").read_text().splitlines() if l.strip()]
         except:
@@ -470,6 +501,11 @@ def sync(account: str, target_folder, git_autocommit=True) -> list[str]|str:
         if timestamps:
             timestamp = int(sorted(timestamps)[-1] - (2*3600))
             _break = True
+        elif applescript_failed:
+            # Incomplete export and nothing parseable to advance from: do not
+            # move the checkpoint or this window would be skipped. Stop the
+            # loop; a later run retries it and the duplicate check dedups.
+            break
         else:
             timestamp = int(float(stateFilePath.read_text()) + (180*24*60*60))
 
@@ -481,14 +517,22 @@ def sync(account: str, target_folder, git_autocommit=True) -> list[str]|str:
             break
 
     if git_autocommit and result_files:
-        paths = [p.as_posix() for _, p in result_files]
-        for i in range(0, len(paths), 10):
-            batch = paths[i:i + 10]
-            p = Popen(['git', 'add'] + batch, universal_newlines=True, cwd=OUTPUT_PATH)
-            p.communicate()
-        p = Popen(['git', 'commit', '-m', f"{len(result_files)} new raw files added"], universal_newlines=True, cwd=OUTPUT_PATH)
-        p.communicate()
-          
+        # Each exported mail folder is committed in full (message.eml,
+        # message.md, attachments/), plus the sync checkpoint. Passing the
+        # paths to git commit scopes the commit, so work another agent may
+        # have staged concurrently is never swept in.
+        mail_dirs = sorted({p.parent.as_posix() for _, p in result_files})
+        commit_paths = mail_dirs + [stateFilePath.as_posix()]
+        for i in range(0, len(commit_paths), 10):
+            _run_git(['add', '--'] + commit_paths[i:i + 10], OUTPUT_PATH)
+        _run_git(
+            ['commit', '-m', f"{len(result_files)} new raw files added", '--'] + commit_paths,
+            OUTPUT_PATH,
+        )
+
+    if applescript_error and not result_files:
+        return f"{account}: ERROR running applescript\n{applescript_error}"
+
     return [p.as_posix() for _, p in sorted(result_files, key=lambda x: x[0])]
 
 
