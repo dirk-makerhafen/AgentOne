@@ -26,6 +26,18 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         subparsers = parser.add_subparsers(dest="subcommand", required=True, help="Available subcommands")
         parser_setup = subparsers.add_parser("setup", help="Guides through the initial server setup.")
+        parser_setup.add_argument(
+            "--noinput",
+            "--non-interactive",
+            dest="noinput",
+            action="store_true",
+            help="Use built-in defaults and never prompt (for unattended installs).",
+        )
+        parser_setup.add_argument(
+            "--interactive",
+            action="store_true",
+            help="Force the prompts even when stdin is not a terminal.",
+        )
         parser_run = subparsers.add_parser("run", help="Runs the server components (Daphne, Celery).")
         parser_update = subparsers.add_parser("update", help="Update AgentOne to the latest version.")
         parser_update.add_argument("--check", action="store_true", help="Show version and remote status only, without updating.")
@@ -171,7 +183,19 @@ class Command(BaseCommand):
     def handle_setup(self, **options):
         import secrets
 
+        # The installer and any scripted run must be able to complete without
+        # a terminal.  Prompting happens only when stdin is a real TTY (or the
+        # caller explicitly asks for it with --interactive).
+        self._noinput = bool(options.get("noinput")) or (
+            not options.get("interactive") and not self._stdin_is_tty()
+        )
+
         self.stdout.write(self.style.SUCCESS("--- AgentOne Server Setup ---\n"))
+        if self._noinput:
+            self.stdout.write(self.style.WARNING(
+                "Non-interactive mode: using defaults (SQLite, "
+                "redis://localhost:6379/1, 0.0.0.0:7999, self-signed TLS)."
+            ))
 
         db_config = self._ask_database()
         redis_url = self._ask("Redis URL", "redis://localhost:6379/1")
@@ -203,6 +227,18 @@ class Command(BaseCommand):
         self.stdout.write(self.style.WARNING(
             f"Run '{runtime_env.current_python()} manage.py server run' to start the server."
         ))
+
+    @staticmethod
+    def _stdin_is_tty() -> bool:
+        """Whether stdin can answer prompts (False for pipes, CI and DEVNULL)."""
+        stream = sys.stdin
+        try:
+            return stream is not None and stream.isatty()
+        except (AttributeError, ValueError):
+            return False
+
+    def _non_interactive(self) -> bool:
+        return bool(getattr(self, "_noinput", False))
 
     def _check_terminal_backend(self):
         """Report whether the persistent-terminal backend (tmux + libtmux) is ready."""
@@ -271,20 +307,41 @@ class Command(BaseCommand):
     # ------------------------------------------------------------------
 
     def _ask(self, question, default=None):
+        fallback = default if default is not None else ""
+        if self._non_interactive():
+            return fallback
         if default is not None:
             prompt = f"  {question} [{self.style.SUCCESS(default)}]: "
         else:
             prompt = f"  {question}: "
-        answer = input(prompt).strip()
-        return answer if answer else (default or "")
+        try:
+            answer = input(prompt).strip()
+        except EOFError:
+            # A closed stdin (curl | bash, CI, systemd) must degrade to the
+            # default instead of crashing the whole setup.
+            self.stdout.write()
+            return fallback
+        return answer if answer else fallback
 
     def _ask_password(self, question):
-        return input(f"  {question}: ").strip()
+        if self._non_interactive():
+            return ""
+        try:
+            return input(f"  {question}: ").strip()
+        except EOFError:
+            self.stdout.write()
+            return ""
 
     def _ask_yes_no(self, question, default=True):
+        if self._non_interactive():
+            return default
         hint = "Y/n" if default else "y/N"
         prompt = f"  {question} [{self.style.SUCCESS(hint)}]: "
-        answer = input(prompt).strip().lower()
+        try:
+            answer = input(prompt).strip().lower()
+        except EOFError:
+            self.stdout.write()
+            return default
         if not answer:
             return default
         return answer.startswith("y")

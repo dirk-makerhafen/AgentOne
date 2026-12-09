@@ -88,6 +88,89 @@ def _write_config(tmp_path, settings, db_config):
     return text, namespace["DATABASES"]["default"]
 
 
+def test_setup_noinput_uses_defaults_without_touching_stdin(monkeypatch):
+    """Piped/CI installs must never block on a prompt."""
+
+    def explode(*args, **kwargs):
+        raise AssertionError("input() must not be called in non-interactive mode")
+
+    monkeypatch.setattr("builtins.input", explode)
+    cmd = _command()
+    cmd._noinput = True
+
+    assert cmd._ask("Redis URL", "redis://localhost:6379/1") == "redis://localhost:6379/1"
+    assert cmd._ask("MySQL user", None) == ""
+    assert cmd._ask_password("Admin password") == ""
+    assert cmd._ask_yes_no("Generate TLS", default=True) is True
+    assert cmd._ask_yes_no("Create superuser", default=False) is False
+
+
+def test_setup_eof_falls_back_to_defaults(monkeypatch):
+    """A closed stdin (e.g. `curl | python3 -`) degrades to defaults."""
+
+    def closed(*args, **kwargs):
+        raise EOFError
+
+    monkeypatch.setattr("builtins.input", closed)
+    cmd = _command()
+    cmd._noinput = False
+
+    assert cmd._ask("HTTP listen port", "7999") == "7999"
+    assert cmd._ask_password("Admin password") == ""
+    assert cmd._ask_yes_no("Generate TLS", default=True) is True
+
+
+def test_setup_detects_non_tty_stdin(monkeypatch):
+    class NotATty:
+        def isatty(self):
+            return False
+
+    monkeypatch.setattr("sys.stdin", NotATty())
+    assert Command._stdin_is_tty() is False
+
+
+def test_handle_setup_noinput_never_prompts(monkeypatch):
+    """The full setup path must not call input() when --noinput/non-TTY."""
+
+    def explode(*args, **kwargs):
+        raise AssertionError("input() must not be called")
+
+    monkeypatch.setattr("builtins.input", explode)
+
+    cmd = _command()
+    written = {}
+    steps = []
+
+    monkeypatch.setattr(cmd, "_write_local_config", lambda *a, **k: written.update({"called": True}))
+    monkeypatch.setattr(cmd, "generate_self_signed_cert", lambda: steps.append("cert"))
+    monkeypatch.setattr(cmd, "_configure_database", lambda db: steps.append("configure"))
+    monkeypatch.setattr(cmd, "_run_migrations", lambda: steps.append("migrate"))
+    monkeypatch.setattr(cmd, "_create_superuser_if_needed", lambda: steps.append("superuser"))
+    monkeypatch.setattr(cmd, "_check_terminal_backend", lambda: steps.append("terminals"))
+
+    cmd.handle_setup(noinput=True, interactive=False)
+
+    assert written == {"called": True}
+    assert steps == ["cert", "configure", "migrate", "superuser", "terminals"]
+
+
+def test_handle_setup_auto_detects_non_tty(monkeypatch):
+    monkeypatch.setattr(Command, "_stdin_is_tty", staticmethod(lambda: False))
+    monkeypatch.setattr("builtins.input", lambda *a, **k: (_ for _ in ()).throw(AssertionError))
+
+    cmd = _command()
+    monkeypatch.setattr(cmd, "_write_local_config", lambda *a, **k: None)
+    monkeypatch.setattr(cmd, "generate_self_signed_cert", lambda: None)
+    monkeypatch.setattr(cmd, "_configure_database", lambda db: None)
+    monkeypatch.setattr(cmd, "_run_migrations", lambda: None)
+    monkeypatch.setattr(cmd, "_create_superuser_if_needed", lambda: None)
+    monkeypatch.setattr(cmd, "_check_terminal_backend", lambda: None)
+
+    cmd.handle_setup(noinput=False, interactive=False)
+
+    assert cmd._noinput is True
+
+
 def test_sqlite_setup_writes_concurrency_options(monkeypatch, settings, tmp_path):
     """SQLite must be configured for multiple writer processes.
 

@@ -18,10 +18,17 @@ Flags:
     --dir DIR           target directory
     --branch BRANCH     branch to check out
     --skip-setup        do not run `manage.py server setup`
+    --interactive       force the setup wizard even when stdin is not a TTY
+    --non-interactive   never prompt; generate a working config from defaults
     --skip-browser      do not download the Camoufox browser build
     --skip-terminal-binaries
                         do not download psmux (Windows) for terminal_* tools
     --with-browser      deprecated no-op (the browser is installed by default)
+
+The installer is unattended by default whenever stdin is not a terminal (for
+example ``curl … | python3 -``): the setup step then writes a working SQLite
+configuration, generates the TLS certificate and creates an ``admin`` account
+with a random password instead of asking questions.
 """
 
 from __future__ import annotations
@@ -60,17 +67,49 @@ def _quote(path: Path) -> str:
     return f'"{text}"' if " " in text else text
 
 
-def _run(args, *, cwd: Path | None = None, capture: bool = False) -> str:
-    """Run a command with an argument list (never a shell)."""
-    command = [str(part) for part in args]
+def stdin_is_tty() -> bool:
+    """Whether stdin can answer prompts (False for pipes, CI and DEVNULL)."""
+    stream = sys.stdin
     try:
-        result = subprocess.run(
-            command,
-            cwd=str(cwd) if cwd else None,
-            check=True,
-            text=True,
-            capture_output=capture,
-        )
+        return stream is not None and stream.isatty()
+    except (AttributeError, ValueError):
+        return False
+
+
+def _prompt_free_env() -> dict[str, str]:
+    """Environment that stops child tools from waiting for terminal input.
+
+    ``pip``, ``git`` and package build backends all have their own prompt paths
+    (credential prompts, keyring, overwrite questions).  A plain installer run
+    must fail fast instead of hanging on an invisible question.
+    """
+    env = os.environ.copy()
+    env.setdefault("PIP_NO_INPUT", "1")
+    env.setdefault("PIP_DISABLE_PIP_VERSION_CHECK", "1")
+    env.setdefault("GIT_TERMINAL_PROMPT", "0")
+    env.setdefault("DEBIAN_FRONTEND", "noninteractive")
+    return env
+
+
+def _run(args, *, cwd: Path | None = None, capture: bool = False, interactive: bool = False) -> str:
+    """Run a command with an argument list (never a shell).
+
+    Commands are non-interactive by default: stdin is ``/dev/null`` and the
+    environment disables tool prompts.  Only the setup wizard opts in with
+    ``interactive=True`` so it can read answers from the terminal.
+    """
+    command = [str(part) for part in args]
+    kwargs = {
+        "cwd": str(cwd) if cwd else None,
+        "check": True,
+        "text": True,
+        "capture_output": capture,
+    }
+    if not interactive:
+        kwargs["stdin"] = subprocess.DEVNULL
+        kwargs["env"] = _prompt_free_env()
+    try:
+        result = subprocess.run(command, **kwargs)
     except FileNotFoundError as exc:
         raise InstallError(f"Command not found: {command[0]}") from exc
     except subprocess.CalledProcessError as exc:
@@ -188,8 +227,18 @@ def install(args: argparse.Namespace) -> None:
         prepare_terminal_bins(target)
 
     if not args.skip_setup and not (target / "config" / "settings_local.py").exists():
-        info("Interactive setup (database, Redis, listen address, TLS)")
-        _run([python, "manage.py", "server", "setup"], cwd=target)
+        # Only ask questions when a person is actually at the terminal.  Piped
+        # installs (`curl … | python3 -`), CI and systemd runs use the defaults
+        # so the installer can complete unattended.
+        interactive = bool(args.interactive) or (
+            not args.non_interactive and stdin_is_tty()
+        )
+        if interactive:
+            info("Interactive setup (database, Redis, listen address, TLS)")
+            _run([python, "manage.py", "server", "setup", "--interactive"], cwd=target, interactive=True)
+        else:
+            info("Non-interactive setup (SQLite, Redis localhost, TLS, admin account)")
+            _run([python, "manage.py", "server", "setup", "--noinput"], cwd=target)
 
     info("Migrating database")
     _run([python, "manage.py", "migrate", "--noinput"], cwd=target)
@@ -198,7 +247,7 @@ def install(args: argparse.Namespace) -> None:
     _run([python, "manage.py", "collectstatic", "--noinput"], cwd=target)
 
     info("Reloading manifests")
-    _run([python, "manage.py", "reload_all"], cwd=target)
+    _run([python, "manage.py", "reload_all", str(target)], cwd=target)
 
     if args.with_browser:
         note("--with-browser is deprecated; the Camoufox browser is now installed by default.")
@@ -233,7 +282,20 @@ def parse_args(argv=None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(prog="install.py", description="Install AgentOne from GitHub.")
     parser.add_argument("--dir", default=DEFAULT_DIR, help="target directory (default: ./AgentOne)")
     parser.add_argument("--branch", default=DEFAULT_BRANCH, help="branch to check out (default: main)")
-    parser.add_argument("--skip-setup", action="store_true", help="do not run the interactive setup wizard")
+    parser.add_argument("--skip-setup", action="store_true", help="do not run the setup wizard")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--interactive",
+        action="store_true",
+        help="force the setup wizard even when stdin is not a terminal",
+    )
+    mode.add_argument(
+        "--non-interactive",
+        "--no-input",
+        dest="non_interactive",
+        action="store_true",
+        help="never prompt; generate a working config from defaults",
+    )
     parser.add_argument("--skip-browser", action="store_true", help="do not download the Camoufox browser build")
     parser.add_argument(
         "--with-browser",

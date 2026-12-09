@@ -44,4 +44,12 @@ else
     exit 1
 fi
 
-exec "$python" "$installer" "$@"
+# When this script is itself piped (`curl … | bash`) stdin is the shell script,
+# not the terminal.  Detach the Python installer from it so it can never
+# consume leftover lines or block on an invisible prompt: non-TTY runs use the
+# unattended defaults.
+if [[ -t 0 ]]; then
+    exec "$python" "$installer" "$@"
+else
+    exec "$python" "$installer" "$@" </dev/null
+fi

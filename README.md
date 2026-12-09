@@ -21,10 +21,10 @@ AgentOne is a Django-based autonomous agent framework with real-time Web UI, sch
 ## Quick start
 
 One-line installer (clones the repo, creates `venv/`, installs dependencies,
-downloads the Camoufox browser and Windows terminal binaries as needed, runs
-the interactive setup, migrates, collects static files and reloads manifests).
-It is a single standard-library Python script, so it works on Linux, macOS and
-Windows — no shell or extra packages needed:
+downloads the Camoufox browser and Windows terminal binaries as needed, sets up
+configuration, migrates, collects static files and reloads manifests). It is a
+single standard-library Python script, so it works on Linux, macOS and Windows
+— no shell or extra packages needed:
 
 ```bash
 # Linux / macOS
@@ -35,6 +35,12 @@ curl -fsSL https://raw.githubusercontent.com/dirk-makerhafen/AgentOne/main/insta
 # Windows PowerShell
 irm https://raw.githubusercontent.com/dirk-makerhafen/AgentOne/main/install.py | python -
 ```
+
+A piped/non-TTY run is unattended: setup uses SQLite, Redis on localhost,
+`0.0.0.0:7999`, generates the TLS certificate and creates an `admin` account
+with a random password (printed at the end). In a terminal the installer asks
+the usual setup questions; pass `--non-interactive` to force defaults or
+`--interactive` to force the wizard.
 
 From an existing checkout: `python3 install.py --dir /srv/AgentOne --branch main`
 (or `python install.py ...` on Windows). The browser build is downloaded by
@@ -50,12 +56,12 @@ Manual install:
 python3 -m venv venv
 venv/bin/python -m pip install -r requirements.txt
 
-# Interactive setup — database, Redis, TLS certificate
+# Setup — interactive wizard, or add --noinput for unattended defaults
 venv/bin/python manage.py server setup
 
-venv/bin/python manage.py migrate
-venv/bin/python manage.py collectstatic
-venv/bin/python manage.py reload_all
+venv/bin/python manage.py migrate --noinput
+venv/bin/python manage.py collectstatic --noinput
+venv/bin/python manage.py reload_all .
 
 # Run (starts Daphne + Celery worker + Celery beat + browser daemon)
 venv/bin/python manage.py server run

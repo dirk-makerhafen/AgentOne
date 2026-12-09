@@ -24,7 +24,7 @@ def fake_environment(monkeypatch, tmp_path, *, existing=True):
 
     calls = []
 
-    def fake_run(args, *, cwd=None, capture=False):
+    def fake_run(args, *, cwd=None, capture=False, interactive=False):
         command = [str(part) for part in args]
         calls.append((command, cwd))
         if command[:2] == ["git", "clone"]:
@@ -55,7 +55,10 @@ def test_install_runs_full_bootstrap(monkeypatch, tmp_path):
     assert ["pip", "install", "--upgrade", "pip"] in [rest[1:] for rest in pip]
     assert any(cmd[1:5] == ["manage.py", "migrate", "--noinput"] for cmd in commands)
     assert any(cmd[1:5] == ["manage.py", "collectstatic", "--noinput"] for cmd in commands)
-    assert any(cmd[1:] == ["manage.py", "reload_all"] for cmd in commands)
+    assert any(
+        cmd[1:3] == ["manage.py", "reload_all"] and Path(cmd[3]).resolve() == target.resolve()
+        for cmd in commands
+    )
     assert not any(cmd[1:4] == ["manage.py", "server", "setup"] for cmd in commands)
     assert all(cwd == target for _, cwd in calls)
 
@@ -69,6 +72,7 @@ def test_install_runs_full_bootstrap(monkeypatch, tmp_path):
 
 def test_fresh_checkout_is_cloned_and_set_up(monkeypatch, tmp_path):
     calls, target = fake_environment(monkeypatch, tmp_path, existing=False)
+    monkeypatch.setattr(installer, "stdin_is_tty", lambda: True)
 
     assert installer.main(["--dir", str(target), "--branch", "develop"]) == 0
 
@@ -76,6 +80,38 @@ def test_fresh_checkout_is_cloned_and_set_up(monkeypatch, tmp_path):
     assert clone[:3] == ["git", "clone", "--branch"]
     assert "develop" in clone
     assert any(cmd[1:4] == ["manage.py", "server", "setup"] for cmd in _commands(calls))
+
+
+def test_non_tty_install_never_prompts(monkeypatch, tmp_path):
+    """`curl | bash` runs must not reach the interactive setup wizard."""
+    calls, target = fake_environment(monkeypatch, tmp_path, existing=False)
+    monkeypatch.setattr(installer, "stdin_is_tty", lambda: False)
+
+    assert installer.main(["--dir", str(target)]) == 0
+
+    setup = next(cmd for cmd in _commands(calls) if cmd[1:4] == ["manage.py", "server", "setup"])
+    assert "--noinput" in setup
+
+
+def test_explicit_interactive_forces_wizard(monkeypatch, tmp_path):
+    calls, target = fake_environment(monkeypatch, tmp_path, existing=False)
+    monkeypatch.setattr(installer, "stdin_is_tty", lambda: False)
+
+    assert installer.main(["--dir", str(target), "--interactive"]) == 0
+
+    setup = next(cmd for cmd in _commands(calls) if cmd[1:4] == ["manage.py", "server", "setup"])
+    assert "--noinput" not in setup
+    assert "--interactive" in setup
+
+
+def test_explicit_non_interactive_skips_prompts(monkeypatch, tmp_path):
+    calls, target = fake_environment(monkeypatch, tmp_path, existing=False)
+    monkeypatch.setattr(installer, "stdin_is_tty", lambda: True)
+
+    assert installer.main(["--dir", str(target), "--non-interactive"]) == 0
+
+    setup = next(cmd for cmd in _commands(calls) if cmd[1:4] == ["manage.py", "server", "setup"])
+    assert "--noinput" in setup
 
 
 def test_non_empty_non_git_directory_is_refused(monkeypatch, tmp_path):
@@ -169,3 +205,34 @@ def test_ensure_venv_creates_environment(monkeypatch, tmp_path):
 
     assert created == [{"with_pip": True}]
     assert python.exists()
+
+
+def test_stdin_is_tty_is_safe_for_closed_stdin(monkeypatch):
+    class Closed:
+        def isatty(self):
+            raise ValueError("I/O operation on closed file")
+
+    monkeypatch.setattr(installer.sys, "stdin", Closed())
+    assert installer.stdin_is_tty() is False
+    monkeypatch.setattr(installer.sys, "stdin", None)
+    assert installer.stdin_is_tty() is False
+
+
+def test_prompt_free_env_disables_tool_prompts(monkeypatch):
+    monkeypatch.delenv("PIP_NO_INPUT", raising=False)
+    monkeypatch.delenv("GIT_TERMINAL_PROMPT", raising=False)
+
+    env = installer._prompt_free_env()
+
+    assert env["PIP_NO_INPUT"] == "1"
+    assert env["GIT_TERMINAL_PROMPT"] == "0"
+    assert env["DEBIAN_FRONTEND"] == "noninteractive"
+
+
+def test_run_does_not_wait_for_input(tmp_path):
+    """A child that asks a question must fail fast, never hang the installer."""
+    with pytest.raises(installer.InstallError):
+        installer._run(
+            [installer.sys.executable, "-c", "input('yes/no? ')"],
+            cwd=tmp_path,
+        )
