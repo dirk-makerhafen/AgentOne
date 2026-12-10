@@ -17,9 +17,9 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | duo-chat-gpt-5-4 | 56 |
 | duo-chat-gpt-5-4-mini | 155 |
 | duo-chat-gpt-5-4-nano | 251 |
-| duo-chat-haiku-4-5 | 218 |
-| duo-chat-opus-4-5 | 67 |
-| duo-chat-opus-4-6 | 35 |
+| duo-chat-haiku-4-5 |  |
+| duo-chat-opus-4-5 |  |
+| duo-chat-opus-4-6 |  |
 | duo-chat-sonnet-4-5 | 104 |
 | duo-chat-sonnet-4-6 | 74 |
 | agents-a1 | ~320 |
@@ -47,7 +47,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | behemoth-x-123b | ~300 |
 | bge-multilingual-gemma2 | ~640 |
 | bge-m3 | ~600 |
-| big-pickle | ~360 |
+| big-pickle |  |
 | bodybuilder | ~420 |
 | cerebras-gpt-111m-instruction-gguf | ~750 |
 | ch-at | ~450 |
@@ -64,12 +64,12 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | claude-4-5-opus | 67 |
 | claude-4-5-sonnet | 104 |
 | claude-haiku-4-5 | 218 |
-| claude-4-opus | 193 |
+| claude-4-opus |  |
 | claude-opus-4-1 | 152 |
-| claude-opus-41 | 152 |
+| claude-opus-41 |  |
 | claude-opus-4-5 | 67 |
-| claude-opus-45 | 67 |
-| claude-opus4-5 | 67 |
+| claude-opus-45 |  |
+| claude-opus4-5 |  |
 | claude-opus-4-6 | 35 |
 | claude-opus4-6 | 35 |
 | claude-opus-4-6-think | ~40 |
@@ -86,7 +86,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | codestral | ~330 |
 | coding-minimax-m2-1 | 157 |
 | coding-glm-4-6 | 174 |
-| coding-glm-4-7 | 135 |
+| coding-glm-4-7 |  |
 | coding-glm-5-1 | 117 |
 | coding-glm-5-2 | 79 |
 | coding-glm-5-3 | 45 |
@@ -216,13 +216,13 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | gemini-embedding-2 | ~550 |
 | gemini-flash | ~100 |
 | gemini-flash-lite | ~230 |
-| gemini-live-2-5-flash | ~280 |
-| gemini-live-2-5-flash-preview-native-audio | ~300 |
+| gemini-live-2-5-flash |  |
+| gemini-live-2-5-flash-preview-native-audio |  |
 | gemini-pro | 667 |
 | gemini-robotics-er-2 | ~400 |
 | gemini-2-5-flash-image | ~280 |
 | gemini-2-5-flash-lite | 422 |
-| gemini-2-5-flash-nothink | ~240 |
+| gemini-2-5-flash-nothink |  |
 | gemini-2-5-pro | 125 |
 | gemini-3-1-pro | 47 |
 | gemini-deep-research | ~130 |
@@ -273,9 +273,9 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | glm-4-32b | ~440 |
 | glm-4-1v-thinking-flash | ~450 |
 | glm-4-1v-thinking-flashx | ~455 |
-| glm-4p5 | 156 |
+| glm-4p5 |  |
 | glm-4-5-air | 205 |
-| glm-4p5-air | 205 |
+| glm-4p5-air |  |
 | glm-4-5-air-derestricted | ~210 |
 | glm-4-5-air-derestricted-iceblink-reextract | ~215 |
 | glm-4-5-air-derestricted-iceblink | ~215 |
@@ -284,7 +284,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | glm-4-5-air-derestricted-steam-reextract | ~218 |
 | glm-4-5v | 498 |
 | glm-4-6-derestricted | ~180 |
-| glm-4p7 | 135 |
+| glm-4p7 |  |
 | glm-4-7-flash | 279 |
 | olafangensan-glm-4-7-flash-heretic | ~285 |
 | glm-5-1 | 117 |
@@ -299,7 +299,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | glm-4-6v-flash | ~445 |
 | glm-4-6v-flashx | ~450 |
 | glm-4-7 | 135 |
-| glm4-7 | 135 |
+| glm4-7 |  |
 | glm-4-7-flashx | ~285 |
 | glm-4-7-n | ~260 |
 | glm-5 | 111 |
@@ -427,10 +427,10 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | frontier | ~90 |
 | small | ~600 |
 | kimi-k2 | 108 |
-| k2p5 | 114 |
+| k2p5 |  |
 | kimi-k2-5 | 114 |
-| kimi-k2-5-nvfp4 | ~118 |
-| kimi-k2p5 | 114 |
+| kimi-k2-5-nvfp4 |  |
+| kimi-k2p5 |  |
 | kimi-k3-nvidia-direct | ~26 |
 | kimi-for-coding | ~100 |
 | kimi-k3 | 24 |
@@ -447,7 +447,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | lfm2-8b-a1b | ~380 |
 | lfm-2-5-1-2b | ~640 |
 | lfm-3-1-7b | ~350 |
-| ling-1t | ~50 |
+| ling-1t |  |
 | ling-3-0-flash-sante | ~180 |
 | ling-3-0-flash-vl | ~200 |
 | ling-flash-2-0 | 463 |
@@ -513,7 +513,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | minimax-m21 | 157 |
 | minimax-m2-1-lightning | ~165 |
 | minimax-m25 | 170 |
-| minimax-m2-5-lightning | ~175 |
+| minimax-m2-5-lightning |  |
 | minimax-m27 | 171 |
 | minimax-m3 | 106 |
 | minimax-m3-1-flash | 80 |
@@ -592,7 +592,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | nemotron-3-super | ~270 |
 | nemotron-3-super-120b | ~270 |
 | nemotron-3-ultra-550b-a55b0 | ~135 |
-| nemotron-nano-v2-12b | ~310 |
+| nemotron-nano-v2-12b |  |
 | nex-n2-5-mini | ~440 |
 | nex-n2-5-pro | ~260 |
 | north-mini-code-1-0 | 348 |
@@ -634,7 +634,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | paddleocr-vl-1-5 | ~570 |
 | pangu-pro-moe | ~300 |
 | particle-1 | 257 |
-| sonar-deep-research | ~270 |
+| sonar-deep-research |  |
 | microsoft-phi-4 | 425 |
 | phi-4 | 425 |
 | phi-4-mini | 550 |
@@ -650,7 +650,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | pythia-70m-deduped-f16-gguf | ~750 |
 | qwen2-5-vl-72b | 362 |
 | qwen2-5-vl-7b | 527 |
-| qwen-3-235b-a22b | 167 |
+| qwen-3-235b-a22b |  |
 | qwen3-coder-480b-a35b | ~305 |
 | qwen3-next-80b | ~230 |
 | qwen-3-5-9b | 291 |
@@ -683,10 +683,10 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | qwen3-14b | 308 |
 | qwen3-30b-a3b | 277 |
 | qwen3-32b | 245 |
-| qwen3-4b | ~400 |
+| qwen3-4b |  |
 | qwen3-8b | ~350 |
 | qwen3-coder | 306 |
-| qwen3-coder-30b | ~350 |
+| qwen3-coder-30b |  |
 | qwen3-coder-30-a3b | ~355 |
 | qwen3-coder-30b-a3b | ~350 |
 | qwen3-coder-flash | ~320 |
@@ -721,7 +721,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | qwen3-5-plus | ~115 |
 | qwen3-5-122b-a10b | 126 |
 | qwen3-5-27b | 127 |
-| qwen3-5-4b | 387 |
+| qwen3-5-4b |  |
 | qwen3-5 | ~90 |
 | qwen3-6-27b | 116 |
 | qwen3-6-35b-a3b | 179 |
@@ -751,7 +751,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | relace-apply-3 | ~480 |
 | relace-search | ~530 |
 | remm-slerp-l2-13b | ~490 |
-| ring-1t | ~165 |
+| ring-1t |  |
 | ring-flash-2-0 | 497 |
 | riva-translate-4b | ~610 |
 | riverflow | ~430 |
@@ -779,7 +779,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | skyfall-36b | ~500 |
 | r1v4-lite | ~480 |
 | solar-pro-3 | ~230 |
-| solar-pro3 | ~230 |
+| solar-pro3 |  |
 | sonar | ~540 |
 | sonar-pro | ~440 |
 | sonar-pro-search | ~450 |
