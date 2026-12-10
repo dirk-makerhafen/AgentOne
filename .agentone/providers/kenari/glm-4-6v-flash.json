@@ -1,0 +1,82 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GLM 4.6V Flash (Kenari)",
+    "glm-4-6v-flash:free"
+  ],
+  "catalog_enabled": true,
+  "catalog_intelligence_rank": 65,
+  "catalog_quirks": [
+    {
+      "body": "50 successful free requests/day shared; 5 RPM; no top-up. Normal and streaming text tests passed November 8, 2026. Tools, vision and long-context capability are not independently tested and remain disabled. Provider-reported identity is not independent weight verification. https://kenari.id/en/docs/free-models",
+      "severity": "info",
+      "slug": "nov08-kenari-glm-4-6v-flash-free",
+      "title": "Shared renewable free allowance"
+    }
+  ],
+  "catalog_size_label": "Gateway",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-10T03:33:14Z",
+  "context_window": 128000,
+  "generated_from": "free-candidates",
+  "leaderboard_rank_estimated": "~445",
+  "model": "glm-4-6v-flash",
+  "name": "GLM 4.6V Flash (Kenari)",
+  "provider": "kenari",
+  "provider_model_ids": [
+    "glm-4-6v-flash:free"
+  ],
+  "quota_label": "50 successful free requests/day shared; 5 RPM; no top-up",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": 128000,
+        "displayName": "GLM 4.6V Flash (Kenari)",
+        "enabled": true,
+        "intelligenceRank": 65,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "modelId": "glm-4-6v-flash:free",
+        "monthlyTokenBudget": "50 successful free requests/day shared; 5 RPM; no top-up",
+        "platform": "kenari",
+        "premiumSince": "2026-11-08T12:22:28.505Z",
+        "quirks": [
+          {
+            "body": "50 successful free requests/day shared; 5 RPM; no top-up. Normal and streaming text tests passed November 8, 2026. Tools, vision and long-context capability are not independently tested and remain disabled. Provider-reported identity is not independent weight verification. https://kenari.id/en/docs/free-models",
+            "severity": "info",
+            "slug": "nov08-kenari-glm-4-6v-flash-free",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "50 successful free requests/day shared; 5 RPM; no top-up. Normal and streaming text tests passed November 8, 2026. Tools, vision and long-context capability are not independently tested and remain disabled. Provider-reported identity is not independent weight verification. https://kenari.id/en/docs/free-models",
+            "severity": "info",
+            "slug": "nov08-kenari-glm-4-6v-flash-free",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "sizeLabel": "Gateway",
+        "speedRank": 10,
+        "supportsTools": false,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "kenari",
+      "raw_id": "glm-4-6v-flash:free",
+      "source": "freellmapi-catalog"
+    }
+  ],
+  "tool_call": false,
+  "variants": [
+    "glm-4-6v-flash:free"
+  ]
+}

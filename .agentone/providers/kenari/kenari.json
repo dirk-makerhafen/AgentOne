@@ -4,11 +4,11 @@
     "kenari"
   ],
   "api_key_url": "https://kenari.id",
-  "catalog_updated_at": "2026-12-06T22:39:32Z",
+  "catalog_updated_at": "2026-12-10T03:33:14Z",
   "description": "Kenari is an Indonesian AI API gateway offering 78+ models with a free tier of 50 requests/day and 5 RPM across 16 free models.",
   "doc": "https://kenari.id/en/docs",
   "generated_from": "free-candidates",
-  "model_count": 7,
+  "model_count": 8,
   "name": "kenari",
   "research_sources": "https://kenari.id/en/docs/models, https://kenari.id/api/public/pricing",
   "setup_instructions": "Sign up at kenari.id, create an API key from the dashboard, and use the kenari API base URL. Free models require no balance.",
@@ -17,6 +17,11 @@
     {
       "provider": "kenari",
       "raw_id": "flint-v1-0:free",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "kenari",
+      "raw_id": "glm-4-6v-flash:free",
       "source": "freellmapi-catalog"
     },
     {

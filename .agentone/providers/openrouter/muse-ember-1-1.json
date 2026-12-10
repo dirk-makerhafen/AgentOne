@@ -1,28 +1,32 @@
 {
   "_generated_by": "registry.catalog",
   "aliases": [
-    "Baidu: ERNIE-5.5-Flash-Preview (free)",
-    "baidu/ernie-5.5-flash-preview:free"
+    "Meta: Muse Ember 1.1 (free)",
+    "meta/muse-ember-1.1:free"
   ],
   "api_bases": [
     "https://openrouter.ai/api/v1/models"
   ],
   "architecture": {
     "input_modalities": [
-      "text"
+      "text",
+      "image",
+      "video",
+      "file",
+      "audio"
     ],
     "instruct_type": null,
-    "modality": "text->text",
+    "modality": "text+image+file+audio+video->text",
     "output_modalities": [
       "text"
     ],
     "tokenizer": "Other"
   },
-  "canonical_slug": "baidu/ernie-5.5-flash-preview-20261110",
-  "catalog_updated_at": "2026-12-06T22:39:32Z",
-  "context_length": 1024000,
-  "created": 1794333533,
-  "description": "ERNIE 5.5 Flash Preview is the latest foundation model in the ERNIE family, with comprehensive improvements in coding, agentic capabilities, knowledge work, and deep research. It has 280 billion total...",
+  "canonical_slug": "meta/muse-ember-1.1-20261208",
+  "catalog_updated_at": "2026-12-10T03:33:14Z",
+  "context_length": 1048576,
+  "created": 1796741635,
+  "description": "Muse Ember 1.1 is a lightweight execution model from Meta and the successor to [Muse Ember](/meta/muse-ember). It is suited for high-volume coding and agent work, such as coding subtasks, document...",
   "endpoints": [
     "/api/v1/chat/completions",
     "/api/v1/completions",
@@ -30,40 +34,42 @@
     "/api/v1/responses"
   ],
   "generated_from": "free-candidates",
-  "hugging_face_id": "baidu/ERNIE-5.5-Flash-Preview",
-  "is_open_weight": true,
-  "leaderboard_rank": 55,
+  "is_open_weight": false,
   "links": {
-    "details": "/api/v1/models/baidu/ernie-5.5-flash-preview-20261110/endpoints"
+    "details": "/api/v1/models/meta/muse-ember-1.1-20261208/endpoints"
   },
-  "model": "ernie-5-5-flash",
+  "model": "muse-ember-1-1",
   "pricing": {
     "completion": "0",
     "prompt": "0"
   },
   "provider": "openrouter",
   "provider_model_ids": [
-    "baidu/ernie-5.5-flash-preview:free"
+    "meta/muse-ember-1.1:free"
   ],
   "raw": {
     "provider-models-api": [
       {
         "architecture": {
           "input_modalities": [
-            "text"
+            "text",
+            "image",
+            "video",
+            "file",
+            "audio"
           ],
           "instruct_type": null,
-          "modality": "text->text",
+          "modality": "text+image+file+audio+video->text",
           "output_modalities": [
             "text"
           ],
           "tokenizer": "Other"
         },
-        "canonical_slug": "baidu/ernie-5.5-flash-preview-20261110",
-        "context_length": 1024000,
-        "created": 1794333533,
+        "canonical_slug": "meta/muse-ember-1.1-20261208",
+        "context_length": 1048576,
+        "created": 1796741635,
         "default_parameters": {},
-        "description": "ERNIE 5.5 Flash Preview is the latest foundation model in the ERNIE family, with comprehensive improvements in coding, agentic capabilities, knowledge work, and deep research. It has 280 billion total...",
+        "description": "Muse Ember 1.1 is a lightweight execution model from Meta and the successor to [Muse Ember](/meta/muse-ember). It is suited for high-volume coding and agent work, such as coding subtasks, document...",
         "endpoints": [
           "/api/v1/chat/completions",
           "/api/v1/completions",
@@ -71,28 +77,29 @@
           "/api/v1/responses"
         ],
         "expiration_date": null,
-        "hugging_face_id": "baidu/ERNIE-5.5-Flash-Preview",
-        "id": "baidu/ernie-5.5-flash-preview:free",
-        "is_open_weight": true,
+        "hugging_face_id": null,
+        "id": "meta/muse-ember-1.1:free",
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
-          "details": "/api/v1/models/baidu/ernie-5.5-flash-preview-20261110/endpoints"
+          "details": "/api/v1/models/meta/muse-ember-1.1-20261208/endpoints"
         },
-        "name": "Baidu: ERNIE-5.5-Flash-Preview (free)",
+        "name": "Meta: Muse Ember 1.1 (free)",
         "per_request_limits": null,
         "pricing": {
           "completion": "0",
           "prompt": "0"
         },
         "reasoning": {
-          "default_effort": "high",
-          "default_enabled": true,
-          "mandatory": false,
+          "default_effort": "max",
+          "mandatory": true,
           "supported_efforts": [
+            "max",
+            "xhigh",
             "high",
             "medium",
             "low",
-            "none"
+            "minimal"
           ]
         },
         "supported_parameters": [
@@ -100,37 +107,41 @@
           "max_tokens",
           "reasoning",
           "reasoning_effort",
+          "repetition_penalty",
           "response_format",
+          "seed",
           "structured_outputs",
           "temperature",
           "tool_choice",
           "tools",
+          "top_k",
           "top_p"
         ],
         "supported_voices": null,
         "top_provider": {
-          "context_length": 1024000,
+          "context_length": 1048576,
           "is_moderated": false,
-          "max_completion_tokens": 921600
+          "max_completion_tokens": 524288
         }
       }
     ]
   },
   "reasoning": {
-    "default_effort": "high",
-    "default_enabled": true,
-    "mandatory": false,
+    "default_effort": "max",
+    "mandatory": true,
     "supported_efforts": [
+      "max",
+      "xhigh",
       "high",
       "medium",
       "low",
-      "none"
+      "minimal"
     ]
   },
   "sources": [
     {
       "provider": "openrouter",
-      "raw_id": "baidu/ernie-5.5-flash-preview:free",
+      "raw_id": "meta/muse-ember-1.1:free",
       "source": "provider-models-api"
     }
   ],
@@ -139,19 +150,22 @@
     "max_tokens",
     "reasoning",
     "reasoning_effort",
+    "repetition_penalty",
     "response_format",
+    "seed",
     "structured_outputs",
     "temperature",
     "tool_choice",
     "tools",
+    "top_k",
     "top_p"
   ],
   "top_provider": {
-    "context_length": 1024000,
+    "context_length": 1048576,
     "is_moderated": false,
-    "max_completion_tokens": 921600
+    "max_completion_tokens": 524288
   },
   "variants": [
-    "baidu/ernie-5.5-flash-preview:free"
+    "meta/muse-ember-1.1:free"
   ]
 }

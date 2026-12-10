@@ -1,14 +1,20 @@
 {
   "_generated_by": "registry.catalog",
   "aliases": [
-    "Flint 40B Free",
-    "flint-40b-free"
+    "Flint 1.1 Free",
+    "flint-v1.1-free"
   ],
   "api": {
     "chat-completions": {
       "base_url": "https://opencode.ai/inference/openai/v1",
       "capabilities": {
         "tools": {
+          "choice": [
+            "auto",
+            "none",
+            "required",
+            "tool"
+          ],
           "updates": []
         }
       },
@@ -25,29 +31,18 @@
     "https://opencode.ai/inference/openai/v1",
     "https://opencode.ai/zen/v1/models"
   ],
-  "canonical_id": "recursive/flint",
   "capabilities": {
     "effort_updates": false,
     "reasoning": {
-      "effort": [
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max"
-      ],
       "supported": true
     },
-    "structured_output": true,
     "system_updates": false,
     "temperature": true,
     "tools": {
       "supported": true
-    },
-    "top_k": true,
-    "top_p": true
+    }
   },
-  "catalog_updated_at": "2026-11-29T15:33:29Z",
+  "catalog_updated_at": "2026-12-10T03:33:14Z",
   "context_window": 262144,
   "cost": {
     "text": {
@@ -62,19 +57,17 @@
       }
     }
   },
-  "created": 1795966407,
-  "description": "Open-weight mixture-of-experts model with about 2.5B active parameters for local coding agents",
+  "created": 1796873590,
+  "description": "Recursive's mixture-of-experts coding model, tuned for harness support and tool calling, free for a limited time",
   "family": "flint-free",
   "generated_from": "free-candidates",
-  "knowledge": "2026-06",
-  "knowledge_cutoff": "2026-06",
-  "last_updated": "2026-10-21",
-  "leaderboard_rank_estimated": "~400",
+  "last_updated": "2026-12-09",
+  "leaderboard_rank_estimated": "~420",
   "limit": {
     "context": 262144,
-    "output": 65536
+    "output": 262144
   },
-  "max_output_tokens": 65536,
+  "max_output_tokens": 262144,
   "modalities": {
     "input": [
       "text"
@@ -83,14 +76,14 @@
       "text"
     ]
   },
-  "model": "flint-40b",
-  "name": "Flint 40B Free",
+  "model": "flint",
+  "name": "Flint 1.1 Free",
   "object": "model",
-  "open_weights": true,
+  "open_weights": false,
   "owned_by": "opencode",
   "provider": "opencode-zen",
   "provider_model_ids": [
-    "flint-40b-free"
+    "flint-v1.1-free"
   ],
   "raw": {
     "opencode-live-models": [
@@ -100,6 +93,12 @@
             "base_url": "https://opencode.ai/inference/openai/v1",
             "capabilities": {
               "tools": {
+                "choice": [
+                  "auto",
+                  "none",
+                  "required",
+                  "tool"
+                ],
                 "updates": []
               }
             },
@@ -112,27 +111,16 @@
             }
           }
         },
-        "canonical_id": "recursive/flint",
         "capabilities": {
           "effort_updates": false,
           "reasoning": {
-            "effort": [
-              "low",
-              "medium",
-              "high",
-              "xhigh",
-              "max"
-            ],
             "supported": true
           },
-          "structured_output": true,
           "system_updates": false,
           "temperature": true,
           "tools": {
             "supported": true
-          },
-          "top_k": true,
-          "top_p": true
+          }
         },
         "cost": {
           "text": {
@@ -147,15 +135,14 @@
             }
           }
         },
-        "created": 1795966403,
-        "description": "Open-weight mixture-of-experts model with about 2.5B active parameters for local coding agents",
+        "created": 1796873584,
+        "description": "Recursive's mixture-of-experts coding model, tuned for harness support and tool calling, free for a limited time",
         "family": "flint-free",
-        "id": "flint-40b-free",
-        "knowledge": "2026-06",
-        "last_updated": "2026-10-21",
+        "id": "flint-v1.1-free",
+        "last_updated": "2026-12-09",
         "limit": {
           "context": 262144,
-          "output": 65536
+          "output": 262144
         },
         "modalities": {
           "input": [
@@ -165,12 +152,12 @@
             "text"
           ]
         },
-        "name": "Flint 40B Free",
+        "name": "Flint 1.1 Free",
         "object": "model",
-        "open_weights": true,
+        "open_weights": false,
         "owned_by": "opencode",
         "recommended_api": "chat-completions",
-        "release_date": "2026-10-21",
+        "release_date": "2026-12-09",
         "type": "chat"
       }
     ],
@@ -181,6 +168,12 @@
             "base_url": "https://opencode.ai/inference/openai/v1",
             "capabilities": {
               "tools": {
+                "choice": [
+                  "auto",
+                  "none",
+                  "required",
+                  "tool"
+                ],
                 "updates": []
               }
             },
@@ -193,27 +186,16 @@
             }
           }
         },
-        "canonical_id": "recursive/flint",
         "capabilities": {
           "effort_updates": false,
           "reasoning": {
-            "effort": [
-              "low",
-              "medium",
-              "high",
-              "xhigh",
-              "max"
-            ],
             "supported": true
           },
-          "structured_output": true,
           "system_updates": false,
           "temperature": true,
           "tools": {
             "supported": true
-          },
-          "top_k": true,
-          "top_p": true
+          }
         },
         "cost": {
           "text": {
@@ -228,15 +210,14 @@
             }
           }
         },
-        "created": 1795966407,
-        "description": "Open-weight mixture-of-experts model with about 2.5B active parameters for local coding agents",
+        "created": 1796873590,
+        "description": "Recursive's mixture-of-experts coding model, tuned for harness support and tool calling, free for a limited time",
         "family": "flint-free",
-        "id": "flint-40b-free",
-        "knowledge": "2026-06",
-        "last_updated": "2026-10-21",
+        "id": "flint-v1.1-free",
+        "last_updated": "2026-12-09",
         "limit": {
           "context": 262144,
-          "output": 65536
+          "output": 262144
         },
         "modalities": {
           "input": [
@@ -246,48 +227,35 @@
             "text"
           ]
         },
-        "name": "Flint 40B Free",
+        "name": "Flint 1.1 Free",
         "object": "model",
-        "open_weights": true,
+        "open_weights": false,
         "owned_by": "opencode",
         "recommended_api": "chat-completions",
-        "release_date": "2026-10-21",
+        "release_date": "2026-12-09",
         "type": "chat"
       }
     ]
   },
   "reasoning": true,
-  "reasoning_options": [
-    {
-      "type": "effort",
-      "values": [
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max"
-      ]
-    }
-  ],
   "recommended_api": "chat-completions",
-  "release_date": "2026-10-21",
+  "release_date": "2026-12-09",
   "sources": [
     {
       "provider": "opencode-zen",
-      "raw_id": "flint-40b-free",
+      "raw_id": "flint-v1.1-free",
       "source": "opencode-live-models"
     },
     {
       "provider": "opencode-zen",
-      "raw_id": "flint-40b-free",
+      "raw_id": "flint-v1.1-free",
       "source": "provider-models-api"
     }
   ],
-  "structured_output": true,
   "temperature": true,
   "tool_call": true,
   "type": "chat",
   "variants": [
-    "flint-40b-free"
+    "flint-v1.1-free"
   ]
 }

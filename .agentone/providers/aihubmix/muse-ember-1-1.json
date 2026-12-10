@@ -1,39 +1,39 @@
 {
   "_generated_by": "registry.catalog",
   "aliases": [
-    "tinsel-alpha-free"
+    "muse-ember-1.1-free"
   ],
   "api_bases": [
     "https://aihubmix.com/v1/models"
   ],
-  "catalog_updated_at": "2026-12-06T22:39:32Z",
+  "catalog_updated_at": "2026-12-10T03:33:14Z",
   "created": 1626777600,
   "generated_from": "free-candidates",
-  "model": "tinsel-alpha",
+  "model": "muse-ember-1-1",
   "object": "model",
-  "owned_by": "Stealth",
+  "owned_by": "Meta",
   "provider": "aihubmix",
   "provider_model_ids": [
-    "tinsel-alpha-free"
+    "muse-ember-1.1-free"
   ],
   "raw": {
     "provider-models-api": [
       {
         "created": 1626777600,
-        "id": "tinsel-alpha-free",
+        "id": "muse-ember-1.1-free",
         "object": "model",
-        "owned_by": "Stealth"
+        "owned_by": "Meta"
       }
     ]
   },
   "sources": [
     {
       "provider": "aihubmix",
-      "raw_id": "tinsel-alpha-free",
+      "raw_id": "muse-ember-1.1-free",
       "source": "provider-models-api"
     }
   ],
   "variants": [
-    "tinsel-alpha-free"
+    "muse-ember-1.1-free"
   ]
 }

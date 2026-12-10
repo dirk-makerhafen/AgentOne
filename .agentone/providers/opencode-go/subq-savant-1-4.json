@@ -52,7 +52,7 @@
     "top_k": false,
     "top_p": true
   },
-  "catalog_updated_at": "2026-12-06T22:39:32Z",
+  "catalog_updated_at": "2026-12-10T03:33:14Z",
   "cost": {
     "text": {
       "input": {
@@ -72,7 +72,7 @@
   "generated_from": "free-candidates",
   "go": {
     "featured": true,
-    "limited_regions": false,
+    "limited_regions": true,
     "monthly_usage": null,
     "training": false,
     "zdr": false
@@ -163,12 +163,12 @@
             }
           }
         },
-        "created": 1796596768,
+        "created": 1796873590,
         "description": "Subquadratic's long-context reasoning model that reads up to 4M tokens in one request, with tool calling, structured outputs, and image and PDF input",
         "family": "subq-savant",
         "go": {
           "featured": true,
-          "limited_regions": false,
+          "limited_regions": true,
           "monthly_usage": null,
           "training": false,
           "zdr": false

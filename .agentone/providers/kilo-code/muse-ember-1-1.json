@@ -1,8 +1,8 @@
 {
   "_generated_by": "registry.catalog",
   "aliases": [
-    "Baidu: ERNIE-5.5-Flash-Preview (free)",
-    "baidu/ernie-5.5-flash-preview:free"
+    "Meta: Muse Ember 1.1 (free)",
+    "meta/muse-ember-1.1:free"
   ],
   "api_bases": [
     "https://api.kilo.ai/api/gateway",
@@ -10,35 +10,43 @@
   ],
   "architecture": {
     "input_modalities": [
-      "text"
+      "text",
+      "image",
+      "video",
+      "file",
+      "audio",
+      "pdf"
     ],
-    "modality": "text->text",
+    "modality": "text+image+file+audio+video->text",
     "output_modalities": [
       "text"
     ],
     "tokenizer": "Other"
   },
-  "catalog_updated_at": "2026-11-27T20:38:30Z",
-  "context_length": 1024000,
-  "created": 1794333533,
-  "description": "ERNIE 5.5 Flash Preview is the latest foundation model in the ERNIE family, with comprehensive improvements in coding, agentic capabilities, knowledge work, and deep research. It has 280 billion total...",
+  "catalog_updated_at": "2026-12-10T03:33:14Z",
+  "context_length": 1048576,
+  "created": 1796741635,
+  "description": "Muse Ember 1.1 is a lightweight execution model from Meta and the successor to [Muse Ember](/meta/muse-ember). It is suited for high-volume coding and agent work, such as coding subtasks, document...",
   "generated_from": "free-candidates",
   "inference_provider_ids": [
-    "baidu"
+    "google-vertex",
+    "meta"
   ],
   "isFree": true,
-  "leaderboard_rank": 55,
   "mayTrainOnYourPrompts": true,
-  "model": "ernie-5-5-flash",
+  "model": "muse-ember-1-1",
   "opencode": {
+    "ai_sdk_provider": "openai",
     "reasoning_options": [
       {
         "type": "effort",
         "values": [
-          "none",
+          "minimal",
           "low",
           "medium",
-          "high"
+          "high",
+          "xhigh",
+          "max"
         ]
       }
     ],
@@ -55,16 +63,28 @@
           "enabled": true
         }
       },
+      "max": {
+        "reasoning": {
+          "effort": "max",
+          "enabled": true
+        }
+      },
       "medium": {
         "reasoning": {
           "effort": "medium",
           "enabled": true
         }
       },
-      "none": {
+      "minimal": {
         "reasoning": {
-          "effort": "none",
-          "enabled": false
+          "effort": "minimal",
+          "enabled": true
+        }
+      },
+      "xhigh": {
+        "reasoning": {
+          "effort": "xhigh",
+          "enabled": true
         }
       }
     }
@@ -76,41 +96,50 @@
   },
   "provider": "kilo-code",
   "provider_model_ids": [
-    "baidu/ernie-5.5-flash-preview:free"
+    "meta/muse-ember-1.1:free"
   ],
   "raw": {
     "provider-models-api": [
       {
         "architecture": {
           "input_modalities": [
-            "text"
+            "text",
+            "image",
+            "video",
+            "file",
+            "audio",
+            "pdf"
           ],
-          "modality": "text->text",
+          "modality": "text+image+file+audio+video->text",
           "output_modalities": [
             "text"
           ],
           "tokenizer": "Other"
         },
-        "context_length": 1024000,
-        "created": 1794333533,
-        "description": "ERNIE 5.5 Flash Preview is the latest foundation model in the ERNIE family, with comprehensive improvements in coding, agentic capabilities, knowledge work, and deep research. It has 280 billion total...",
+        "context_length": 1048576,
+        "created": 1796741635,
+        "description": "Muse Ember 1.1 is a lightweight execution model from Meta and the successor to [Muse Ember](/meta/muse-ember). It is suited for high-volume coding and agent work, such as coding subtasks, document...",
         "expiration_date": null,
-        "id": "baidu/ernie-5.5-flash-preview:free",
+        "id": "meta/muse-ember-1.1:free",
         "inference_provider_ids": [
-          "baidu"
+          "google-vertex",
+          "meta"
         ],
         "isFree": true,
         "mayTrainOnYourPrompts": true,
-        "name": "Baidu: ERNIE-5.5-Flash-Preview (free)",
+        "name": "Meta: Muse Ember 1.1 (free)",
         "opencode": {
+          "ai_sdk_provider": "openai",
           "reasoning_options": [
             {
               "type": "effort",
               "values": [
-                "none",
+                "minimal",
                 "low",
                 "medium",
-                "high"
+                "high",
+                "xhigh",
+                "max"
               ]
             }
           ],
@@ -127,16 +156,28 @@
                 "enabled": true
               }
             },
+            "max": {
+              "reasoning": {
+                "effort": "max",
+                "enabled": true
+              }
+            },
             "medium": {
               "reasoning": {
                 "effort": "medium",
                 "enabled": true
               }
             },
-            "none": {
+            "minimal": {
               "reasoning": {
-                "effort": "none",
-                "enabled": false
+                "effort": "minimal",
+                "enabled": true
+              }
+            },
+            "xhigh": {
+              "reasoning": {
+                "effort": "xhigh",
+                "enabled": true
               }
             }
           }
@@ -152,17 +193,20 @@
           "max_tokens",
           "reasoning",
           "reasoning_effort",
+          "repetition_penalty",
           "response_format",
+          "seed",
           "structured_outputs",
           "temperature",
           "tool_choice",
           "tools",
+          "top_k",
           "top_p"
         ],
         "top_provider": {
-          "context_length": 1024000,
+          "context_length": 1048576,
           "is_moderated": false,
-          "max_completion_tokens": 921600
+          "max_completion_tokens": 524288
         }
       }
     ]
@@ -170,7 +214,7 @@
   "sources": [
     {
       "provider": "kilo-code",
-      "raw_id": "baidu/ernie-5.5-flash-preview:free",
+      "raw_id": "meta/muse-ember-1.1:free",
       "source": "provider-models-api"
     }
   ],
@@ -179,19 +223,22 @@
     "max_tokens",
     "reasoning",
     "reasoning_effort",
+    "repetition_penalty",
     "response_format",
+    "seed",
     "structured_outputs",
     "temperature",
     "tool_choice",
     "tools",
+    "top_k",
     "top_p"
   ],
   "top_provider": {
-    "context_length": 1024000,
+    "context_length": 1048576,
     "is_moderated": false,
-    "max_completion_tokens": 921600
+    "max_completion_tokens": 524288
   },
   "variants": [
-    "baidu/ernie-5.5-flash-preview:free"
+    "meta/muse-ember-1.1:free"
   ]
 }

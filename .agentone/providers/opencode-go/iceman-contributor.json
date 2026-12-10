@@ -12,6 +12,9 @@
           "updates": []
         }
       },
+      "compatibility": {
+        "reasoning_field": "reasoning_details"
+      },
       "sdk": {
         "aisdk": "@ai-sdk/openai-compatible",
         "opencodeai": "@opencode/ai/providers/openai-compatible"
@@ -31,7 +34,7 @@
       "supported": true
     }
   },
-  "catalog_updated_at": "2026-11-29T15:33:29Z",
+  "catalog_updated_at": "2026-12-10T03:33:14Z",
   "cost": {
     "text": {
       "input": {
@@ -88,6 +91,9 @@
                 "updates": []
               }
             },
+            "compatibility": {
+              "reasoning_field": "reasoning_details"
+            },
             "sdk": {
               "aisdk": "@ai-sdk/openai-compatible",
               "opencodeai": "@opencode/ai/providers/openai-compatible"
@@ -117,7 +123,7 @@
             }
           }
         },
-        "created": 1795966407,
+        "created": 1796873590,
         "description": "Stealth model, free for a limited time",
         "go": {
           "featured": false,

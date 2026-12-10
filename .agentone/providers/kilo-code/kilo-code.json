@@ -64,8 +64,8 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_updated_at": "2026-12-06T22:39:16Z",
-  "catalog_version": "2026.12.06",
+  "catalog_updated_at": "2026-12-10T03:33:02Z",
+  "catalog_version": "2026.12.09",
   "category": "inference_provider",
   "country": "US",
   "description": "Free models with no credit card and no API key required. `kilo-auto/free` auto-router dynamically routes to models in the free pool.",
@@ -75,7 +75,7 @@
   ],
   "flag": "🇺🇸",
   "footnote_ref": 5,
-  "model_count": 248,
+  "model_count": 249,
   "name": "Kilo Gateway",
   "npm": "@ai-sdk/openai-compatible",
   "setup_instructions": "1. Sign up at https://app.kilo.ai (email, Google, GitHub, Apple, Discord, LinkedIn, or SSO) 2. Go to https://app.kilo.ai/profile and copy your API key from the bottom of the page 3. Set the KILO_API_KEY environment variable to your key 4. Send requests to https://ai-gateway.kilo.ai/api/v1 using any OpenAI-compatible client (e.g. OpenAI SDK, Vercel AI SDK, or cURL with Authorization: Bearer header)",

@@ -1,159 +1,241 @@
 {
   "_generated_by": "registry.catalog",
   "aliases": [
-    "LiquidAI: LFM3-1.7B (free)",
+    "LFM3 1.7B (Kilo)",
     "liquid/lfm-3-1.7b:free"
   ],
-  "api_bases": [
-    "https://api.kilo.ai/api/gateway",
-    "https://api.kilo.ai/api/gateway/v1/models"
-  ],
-  "architecture": {
-    "input_modalities": [
-      "text"
+  "candidate_evidence": {
+    "aliases": [
+      "LiquidAI: LFM3-1.7B (free)"
     ],
-    "modality": "text->text",
-    "output_modalities": [
-      "text"
+    "api_bases": [
+      "https://api.kilo.ai/api/gateway",
+      "https://api.kilo.ai/api/gateway/v1/models"
     ],
-    "tokenizer": "Other"
-  },
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_length": 262144,
-  "created": 1794009477,
-  "description": "A compact 1.7B-parameter text model with a 256K-token context, post-trained for agents, tool calling, and structured outputs. It reasons before it answers. Prompts and outputs may be retained and used...",
-  "generated_from": "free-candidates",
-  "inference_provider_ids": [
-    "liquid"
-  ],
-  "isFree": true,
-  "leaderboard_rank_estimated": "~350",
-  "mayTrainOnYourPrompts": true,
-  "model": "lfm-3-1-7b",
-  "opencode": {
-    "reasoning_options": [],
-    "variants": {
-      "thinking": {
-        "reasoning": {
-          "effort": "high",
-          "enabled": true
+    "facts": {
+      "architecture": {
+        "input_modalities": [
+          "text"
+        ],
+        "modality": "text->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Other"
+      },
+      "context_length": 262144,
+      "created": 1794009477,
+      "description": "A compact 1.7B-parameter text model with a 256K-token context, post-trained for agents, tool calling, and structured outputs. It reasons before it answers. Prompts and outputs may be retained and used...",
+      "inference_provider_ids": [
+        "liquid"
+      ],
+      "isFree": true,
+      "mayTrainOnYourPrompts": true,
+      "opencode": {
+        "reasoning_options": [],
+        "variants": {
+          "thinking": {
+            "reasoning": {
+              "effort": "high",
+              "enabled": true
+            }
+          }
         }
+      },
+      "pricing": {
+        "completion": "0",
+        "discount": 0,
+        "prompt": "0"
+      },
+      "reasoning_vision_hint": false,
+      "supported_parameters": [
+        "frequency_penalty",
+        "include_reasoning",
+        "logprobs",
+        "max_completion_tokens",
+        "max_tokens",
+        "min_p",
+        "presence_penalty",
+        "reasoning",
+        "repetition_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_logprobs",
+        "top_p"
+      ],
+      "top_provider": {
+        "context_length": 262144,
+        "is_moderated": false,
+        "max_completion_tokens": 8192
       }
+    },
+    "raw": {
+      "freellmapi-catalog": [
+        {
+          "contextWindow": 262144,
+          "displayName": "LFM3 1.7B (Kilo)",
+          "enabled": true,
+          "intelligenceRank": 65,
+          "limits": {
+            "rpd": null,
+            "rpm": null,
+            "tpd": null,
+            "tpm": null
+          },
+          "modelId": "liquid/lfm-3-1.7b:free",
+          "monthlyTokenBudget": "Keyless zero-price route; shared capacity and rate limits",
+          "platform": "kilo",
+          "premiumSince": "2026-11-08T12:22:28.505Z",
+          "quirks": [
+            {
+              "body": "Keyless zero-price route; shared capacity and rate limits. Normal and streaming text tests passed November 8, 2026. Tools, vision and long-context capability are not independently tested and remain disabled. Provider-reported identity is not independent weight verification. Free-route prompts/outputs may be retained or used by the upstream; review data terms. https://kilo.ai/docs/gateway/usage-and-billing",
+              "severity": "info",
+              "slug": "nov08-kilo-liquid-lfm-3-1-7b-free",
+              "title": "Shared renewable free allowance"
+            }
+          ],
+          "quirks_resolved": [
+            {
+              "body": "Routes anonymously — the catalog ships a keyless sentinel row and calls work with no account or key.",
+              "severity": "info",
+              "slug": "keyless-anonymous",
+              "title": "No API key required"
+            },
+            {
+              "body": "Keyless zero-price route; shared capacity and rate limits. Normal and streaming text tests passed November 8, 2026. Tools, vision and long-context capability are not independently tested and remain disabled. Provider-reported identity is not independent weight verification. Free-route prompts/outputs may be retained or used by the upstream; review data terms. https://kilo.ai/docs/gateway/usage-and-billing",
+              "severity": "info",
+              "slug": "nov08-kilo-liquid-lfm-3-1-7b-free",
+              "title": "Shared renewable free allowance"
+            }
+          ],
+          "sizeLabel": "1.7B",
+          "speedRank": 10,
+          "supportsTools": false,
+          "supportsVision": false
+        }
+      ],
+      "provider-models-api": [
+        {
+          "architecture": {
+            "input_modalities": [
+              "text"
+            ],
+            "modality": "text->text",
+            "output_modalities": [
+              "text"
+            ],
+            "tokenizer": "Other"
+          },
+          "context_length": 262144,
+          "created": 1794009477,
+          "description": "A compact 1.7B-parameter text model with a 256K-token context, post-trained for agents, tool calling, and structured outputs. It reasons before it answers. Prompts and outputs may be retained and used...",
+          "expiration_date": null,
+          "id": "liquid/lfm-3-1.7b:free",
+          "inference_provider_ids": [
+            "liquid"
+          ],
+          "isFree": true,
+          "mayTrainOnYourPrompts": true,
+          "name": "LiquidAI: LFM3-1.7B (free)",
+          "opencode": {
+            "reasoning_options": [],
+            "variants": {
+              "thinking": {
+                "reasoning": {
+                  "effort": "high",
+                  "enabled": true
+                }
+              }
+            }
+          },
+          "per_request_limits": null,
+          "pricing": {
+            "completion": "0",
+            "discount": 0,
+            "prompt": "0"
+          },
+          "supported_parameters": [
+            "frequency_penalty",
+            "include_reasoning",
+            "logprobs",
+            "max_completion_tokens",
+            "max_tokens",
+            "min_p",
+            "presence_penalty",
+            "reasoning",
+            "repetition_penalty",
+            "response_format",
+            "seed",
+            "stop",
+            "structured_outputs",
+            "temperature",
+            "tool_choice",
+            "tools",
+            "top_k",
+            "top_logprobs",
+            "top_p"
+          ],
+          "top_provider": {
+            "context_length": 262144,
+            "is_moderated": false,
+            "max_completion_tokens": 8192
+          }
+        }
+      ]
+    },
+    "sources": [
+      {
+        "provider": "kilo-code",
+        "raw_id": "liquid/lfm-3-1.7b:free",
+        "source": "provider-models-api"
+      }
+    ],
+    "variants": [
+      "liquid/lfm-3-1.7b:free"
+    ]
+  },
+  "catalog_enabled": true,
+  "catalog_intelligence_rank": 65,
+  "catalog_quirks": [
+    {
+      "body": "Routes anonymously — the catalog ships a keyless sentinel row and calls work with no account or key.",
+      "severity": "info",
+      "slug": "keyless-anonymous",
+      "title": "No API key required"
+    },
+    {
+      "body": "Keyless zero-price route; shared capacity and rate limits. Normal and streaming text tests passed November 8, 2026. Tools, vision and long-context capability are not independently tested and remain disabled. Provider-reported identity is not independent weight verification. Free-route prompts/outputs may be retained or used by the upstream; review data terms. https://kilo.ai/docs/gateway/usage-and-billing",
+      "severity": "info",
+      "slug": "nov08-kilo-liquid-lfm-3-1-7b-free",
+      "title": "Shared renewable free allowance"
     }
-  },
-  "pricing": {
-    "completion": "0",
-    "discount": 0,
-    "prompt": "0"
-  },
+  ],
+  "catalog_size_label": "1.7B",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-10T03:33:14Z",
+  "context_window": 262144,
+  "leaderboard_rank_estimated": "~350",
+  "model": "lfm-3-1-7b",
+  "name": "LFM3 1.7B (Kilo)",
+  "premium_since": "2026-11-08T12:22:28.505Z",
   "provider": "kilo-code",
+  "provider_model_id": "liquid/lfm-3-1.7b:free",
   "provider_model_ids": [
     "liquid/lfm-3-1.7b:free"
   ],
-  "raw": {
-    "provider-models-api": [
-      {
-        "architecture": {
-          "input_modalities": [
-            "text"
-          ],
-          "modality": "text->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "Other"
-        },
-        "context_length": 262144,
-        "created": 1794009477,
-        "description": "A compact 1.7B-parameter text model with a 256K-token context, post-trained for agents, tool calling, and structured outputs. It reasons before it answers. Prompts and outputs may be retained and used...",
-        "expiration_date": null,
-        "id": "liquid/lfm-3-1.7b:free",
-        "inference_provider_ids": [
-          "liquid"
-        ],
-        "isFree": true,
-        "mayTrainOnYourPrompts": true,
-        "name": "LiquidAI: LFM3-1.7B (free)",
-        "opencode": {
-          "reasoning_options": [],
-          "variants": {
-            "thinking": {
-              "reasoning": {
-                "effort": "high",
-                "enabled": true
-              }
-            }
-          }
-        },
-        "per_request_limits": null,
-        "pricing": {
-          "completion": "0",
-          "discount": 0,
-          "prompt": "0"
-        },
-        "supported_parameters": [
-          "frequency_penalty",
-          "include_reasoning",
-          "logprobs",
-          "max_completion_tokens",
-          "max_tokens",
-          "min_p",
-          "presence_penalty",
-          "reasoning",
-          "repetition_penalty",
-          "response_format",
-          "seed",
-          "stop",
-          "structured_outputs",
-          "temperature",
-          "tool_choice",
-          "tools",
-          "top_k",
-          "top_logprobs",
-          "top_p"
-        ],
-        "top_provider": {
-          "context_length": 262144,
-          "is_moderated": false,
-          "max_completion_tokens": 8192
-        }
-      }
-    ]
-  },
+  "quota_label": "Keyless zero-price route; shared capacity and rate limits",
   "sources": [
     {
-      "provider": "kilo-code",
+      "provider": "kilo",
       "raw_id": "liquid/lfm-3-1.7b:free",
-      "source": "provider-models-api"
+      "source": "freellmapi-catalog"
     }
   ],
-  "supported_parameters": [
-    "frequency_penalty",
-    "include_reasoning",
-    "logprobs",
-    "max_completion_tokens",
-    "max_tokens",
-    "min_p",
-    "presence_penalty",
-    "reasoning",
-    "repetition_penalty",
-    "response_format",
-    "seed",
-    "stop",
-    "structured_outputs",
-    "temperature",
-    "tool_choice",
-    "tools",
-    "top_k",
-    "top_logprobs",
-    "top_p"
-  ],
-  "top_provider": {
-    "context_length": 262144,
-    "is_moderated": false,
-    "max_completion_tokens": 8192
-  },
-  "variants": [
-    "liquid/lfm-3-1.7b:free"
-  ]
+  "tool_call": false
 }

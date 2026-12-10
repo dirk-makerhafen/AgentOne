@@ -1,0 +1,205 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Muse Ember 1.1 Free",
+    "muse-ember-1.1-free"
+  ],
+  "api": {
+    "responses": {
+      "base_url": "https://opencode.ai/inference/go/openai/v1",
+      "capabilities": {
+        "tools": {
+          "updates": []
+        }
+      },
+      "sdk": {
+        "aisdk": "@ai-sdk/openai",
+        "opencodeai": "@opencode/ai/providers/openai/responses"
+      }
+    }
+  },
+  "api_bases": [
+    "https://opencode.ai/zen/go/v1/models"
+  ],
+  "canonical_id": "meta/muse-ember-1.1",
+  "capabilities": {
+    "effort_updates": false,
+    "reasoning": {
+      "effort": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supported": true
+    },
+    "structured_output": true,
+    "system_updates": false,
+    "temperature": true,
+    "tools": {
+      "supported": true
+    },
+    "top_k": false,
+    "top_p": true
+  },
+  "catalog_updated_at": "2026-12-10T03:33:14Z",
+  "cost": {
+    "text": {
+      "input": {
+        "cache": {
+          "read": 0
+        },
+        "price": 0
+      },
+      "output": {
+        "price": 0
+      }
+    }
+  },
+  "created": 1796873590,
+  "description": "Muse Ember 1.1 is Meta's efficient reasoning model for agent work, free for a limited time",
+  "family": "muse-ember-free",
+  "generated_from": "free-candidates",
+  "go": {
+    "featured": false,
+    "limited_regions": true,
+    "monthly_usage": null,
+    "training": false,
+    "zdr": false
+  },
+  "last_updated": "2026-12-09",
+  "limit": {
+    "context": 1048576,
+    "output": 270000
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image/jpeg",
+      "image/png",
+      "image/gif",
+      "image/webp",
+      "video/mp4",
+      "application/pdf"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "model": "muse-ember-1-1",
+  "object": "model",
+  "open_weights": false,
+  "owned_by": "opencode",
+  "provider": "opencode-go",
+  "provider_model_ids": [
+    "muse-ember-1.1-free"
+  ],
+  "raw": {
+    "provider-models-api": [
+      {
+        "api": {
+          "responses": {
+            "base_url": "https://opencode.ai/inference/go/openai/v1",
+            "capabilities": {
+              "tools": {
+                "updates": []
+              }
+            },
+            "sdk": {
+              "aisdk": "@ai-sdk/openai",
+              "opencodeai": "@opencode/ai/providers/openai/responses"
+            }
+          }
+        },
+        "canonical_id": "meta/muse-ember-1.1",
+        "capabilities": {
+          "effort_updates": false,
+          "reasoning": {
+            "effort": [
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "supported": true
+          },
+          "structured_output": true,
+          "system_updates": false,
+          "temperature": true,
+          "tools": {
+            "supported": true
+          },
+          "top_k": false,
+          "top_p": true
+        },
+        "cost": {
+          "text": {
+            "input": {
+              "cache": {
+                "read": 0
+              },
+              "price": 0
+            },
+            "output": {
+              "price": 0
+            }
+          }
+        },
+        "created": 1796873590,
+        "description": "Muse Ember 1.1 is Meta's efficient reasoning model for agent work, free for a limited time",
+        "family": "muse-ember-free",
+        "go": {
+          "featured": false,
+          "limited_regions": true,
+          "monthly_usage": null,
+          "training": false,
+          "zdr": false
+        },
+        "id": "muse-ember-1.1-free",
+        "last_updated": "2026-12-09",
+        "limit": {
+          "context": 1048576,
+          "output": 270000
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image/jpeg",
+            "image/png",
+            "image/gif",
+            "image/webp",
+            "video/mp4",
+            "application/pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "name": "Muse Ember 1.1 Free",
+        "object": "model",
+        "open_weights": false,
+        "owned_by": "opencode",
+        "recommended_api": "responses",
+        "release_date": "2026-12-09",
+        "type": "chat"
+      }
+    ]
+  },
+  "recommended_api": "responses",
+  "release_date": "2026-12-09",
+  "sources": [
+    {
+      "provider": "opencode-go",
+      "raw_id": "muse-ember-1.1-free",
+      "source": "provider-models-api"
+    }
+  ],
+  "type": "chat",
+  "variants": [
+    "muse-ember-1.1-free"
+  ]
+}

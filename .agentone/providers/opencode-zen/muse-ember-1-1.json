@@ -1,8 +1,8 @@
 {
   "_generated_by": "registry.catalog",
   "aliases": [
-    "Tinsel Alpha Free",
-    "tinsel-alpha-free"
+    "Muse Ember 1.1 Free",
+    "muse-ember-1.1-free"
   ],
   "api": {
     "responses": {
@@ -22,10 +22,16 @@
     "https://opencode.ai/inference/openai/v1",
     "https://opencode.ai/zen/v1/models"
   ],
+  "canonical_id": "meta/muse-ember-1.1",
   "capabilities": {
     "effort_updates": false,
     "reasoning": {
       "effort": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
         "max"
       ],
       "supported": true
@@ -35,9 +41,11 @@
     "temperature": true,
     "tools": {
       "supported": true
-    }
+    },
+    "top_k": false,
+    "top_p": true
   },
-  "catalog_updated_at": "2026-12-06T22:39:32Z",
+  "catalog_updated_at": "2026-12-10T03:33:14Z",
   "context_window": 1048576,
   "cost": {
     "text": {
@@ -52,35 +60,38 @@
       }
     }
   },
-  "created": 1796596768,
-  "description": "Stealth reasoning model, free for a limited time",
+  "created": 1796873590,
+  "description": "Muse Ember 1.1 is Meta's efficient reasoning model for agent work, free for a limited time",
+  "family": "muse-ember-free",
   "generated_from": "free-candidates",
-  "last_updated": "2026-12-04",
+  "last_updated": "2026-12-08",
   "limit": {
     "context": 1048576,
-    "output": 524288
+    "output": 270000
   },
-  "max_output_tokens": 524288,
+  "max_output_tokens": 270000,
   "modalities": {
     "input": [
       "text",
-      "image",
-      "video",
-      "audio",
+      "image/jpeg",
+      "image/png",
+      "image/gif",
+      "image/webp",
+      "video/mp4",
       "application/pdf"
     ],
     "output": [
       "text"
     ]
   },
-  "model": "tinsel-alpha",
-  "name": "Tinsel Alpha Free",
+  "model": "muse-ember-1-1",
+  "name": "Muse Ember 1.1 Free",
   "object": "model",
   "open_weights": false,
   "owned_by": "opencode",
   "provider": "opencode-zen",
   "provider_model_ids": [
-    "tinsel-alpha-free"
+    "muse-ember-1.1-free"
   ],
   "raw": {
     "opencode-live-models": [
@@ -99,10 +110,16 @@
             }
           }
         },
+        "canonical_id": "meta/muse-ember-1.1",
         "capabilities": {
           "effort_updates": false,
           "reasoning": {
             "effort": [
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
               "max"
             ],
             "supported": true
@@ -112,7 +129,9 @@
           "temperature": true,
           "tools": {
             "supported": true
-          }
+          },
+          "top_k": false,
+          "top_p": true
         },
         "cost": {
           "text": {
@@ -127,32 +146,35 @@
             }
           }
         },
-        "created": 1796596763,
-        "description": "Stealth reasoning model, free for a limited time",
-        "id": "tinsel-alpha-free",
-        "last_updated": "2026-12-04",
+        "created": 1796873584,
+        "description": "Muse Ember 1.1 is Meta's efficient reasoning model for agent work, free for a limited time",
+        "family": "muse-ember-free",
+        "id": "muse-ember-1.1-free",
+        "last_updated": "2026-12-08",
         "limit": {
           "context": 1048576,
-          "output": 524288
+          "output": 270000
         },
         "modalities": {
           "input": [
             "text",
-            "image",
-            "video",
-            "audio",
+            "image/jpeg",
+            "image/png",
+            "image/gif",
+            "image/webp",
+            "video/mp4",
             "application/pdf"
           ],
           "output": [
             "text"
           ]
         },
-        "name": "Tinsel Alpha Free",
+        "name": "Muse Ember 1.1 Free",
         "object": "model",
         "open_weights": false,
         "owned_by": "opencode",
         "recommended_api": "responses",
-        "release_date": "2026-12-04",
+        "release_date": "2026-12-08",
         "type": "chat"
       }
     ],
@@ -172,10 +194,16 @@
             }
           }
         },
+        "canonical_id": "meta/muse-ember-1.1",
         "capabilities": {
           "effort_updates": false,
           "reasoning": {
             "effort": [
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
               "max"
             ],
             "supported": true
@@ -185,7 +213,9 @@
           "temperature": true,
           "tools": {
             "supported": true
-          }
+          },
+          "top_k": false,
+          "top_p": true
         },
         "cost": {
           "text": {
@@ -200,32 +230,35 @@
             }
           }
         },
-        "created": 1796596768,
-        "description": "Stealth reasoning model, free for a limited time",
-        "id": "tinsel-alpha-free",
-        "last_updated": "2026-12-04",
+        "created": 1796873590,
+        "description": "Muse Ember 1.1 is Meta's efficient reasoning model for agent work, free for a limited time",
+        "family": "muse-ember-free",
+        "id": "muse-ember-1.1-free",
+        "last_updated": "2026-12-08",
         "limit": {
           "context": 1048576,
-          "output": 524288
+          "output": 270000
         },
         "modalities": {
           "input": [
             "text",
-            "image",
-            "video",
-            "audio",
+            "image/jpeg",
+            "image/png",
+            "image/gif",
+            "image/webp",
+            "video/mp4",
             "application/pdf"
           ],
           "output": [
             "text"
           ]
         },
-        "name": "Tinsel Alpha Free",
+        "name": "Muse Ember 1.1 Free",
         "object": "model",
         "open_weights": false,
         "owned_by": "opencode",
         "recommended_api": "responses",
-        "release_date": "2026-12-04",
+        "release_date": "2026-12-08",
         "type": "chat"
       }
     ]
@@ -235,21 +268,26 @@
     {
       "type": "effort",
       "values": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
         "max"
       ]
     }
   ],
   "recommended_api": "responses",
-  "release_date": "2026-12-04",
+  "release_date": "2026-12-08",
   "sources": [
     {
       "provider": "opencode-zen",
-      "raw_id": "tinsel-alpha-free",
+      "raw_id": "muse-ember-1.1-free",
       "source": "opencode-live-models"
     },
     {
       "provider": "opencode-zen",
-      "raw_id": "tinsel-alpha-free",
+      "raw_id": "muse-ember-1.1-free",
       "source": "provider-models-api"
     }
   ],
@@ -258,6 +296,6 @@
   "tool_call": true,
   "type": "chat",
   "variants": [
-    "tinsel-alpha-free"
+    "muse-ember-1.1-free"
   ]
 }

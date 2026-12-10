@@ -1,0 +1,33 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "rime"
+  ],
+  "api_key_url": "https://app.rime.ai/tokens/",
+  "catalog_updated_at": "2026-12-10T03:33:14Z",
+  "description": "Rime is a text-to-speech (TTS) API provider (not an LLM chat/completion provider) offering the Coda v2 and Mist v3 voice models over HTTP, WebSockets and gRPC. The Free plan is a standing $0/month tier with $50 of usage every month (renewing monthly, no rollover) across all Rime models and no credit card required; an account and API token are required.",
+  "doc": "https://docs.rime.ai/docs/quickstart-five-minute",
+  "generated_from": "free-candidates",
+  "model_count": 2,
+  "name": "rime",
+  "research_sources": [
+    "https://www.rime.ai/pricing",
+    "https://docs.rime.ai/docs/quickstart-five-minute",
+    "https://docs.rime.ai/docs/introduction"
+  ],
+  "setup_instructions": "1. Create a free account at https://app.rime.ai/signup/ (no card required). 2. Create an API token at https://app.rime.ai/tokens/ and set it as `RIME_API_KEY`. 3. POST TTS requests (`speaker` + `text`) to the per-model host: https://coda.api.rime.ai/ for Coda v2 or https://mist.api.rime.ai/ for Mist v3 — the host selects the model.",
+  "slug": "rime",
+  "sources": [
+    {
+      "provider": "rime",
+      "raw_id": "coda",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "rime",
+      "raw_id": "mistv3",
+      "source": "freellmapi-catalog"
+    }
+  ],
+  "url": "https://www.rime.ai"
+}

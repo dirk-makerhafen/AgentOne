@@ -1,0 +1,79 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Mist v3 (Rime)",
+    "mistv3"
+  ],
+  "catalog_enabled": true,
+  "catalog_intelligence_rank": 220,
+  "catalog_quirks": [
+    {
+      "body": "$50/month shared across all Rime models; no card. WAV at 24 kHz; English; up to 1,000 characters. Standard OpenAI voice names map to a tested native voice. Requires app v0.16.22 or newer. Live tested 2026-11-08; grant renews on the documented schedule, not once per model. https://www.rime.ai/pricing",
+      "severity": "info",
+      "slug": "nov08-rime-mistv3",
+      "title": "Shared renewable free allowance"
+    }
+  ],
+  "catalog_size_label": "TTS",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-10T03:33:14Z",
+  "generated_from": "free-candidates",
+  "model": "mistv3",
+  "name": "Mist v3 (Rime)",
+  "provider": "rime",
+  "provider_model_ids": [
+    "mistv3"
+  ],
+  "quota_label": "$50/month shared across all Rime models; no card",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": null,
+        "displayName": "Mist v3 (Rime)",
+        "enabled": true,
+        "intelligenceRank": 220,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "mediaNote": "WAV at 24 kHz; English; up to 1,000 characters. Standard OpenAI voice names map to a tested native voice.",
+        "modality": "audio",
+        "modelId": "mistv3",
+        "monthlyTokenBudget": "$50/month shared across all Rime models; no card",
+        "platform": "rime",
+        "premiumSince": "2026-11-08T12:22:28.505Z",
+        "quirks": [
+          {
+            "body": "$50/month shared across all Rime models; no card. WAV at 24 kHz; English; up to 1,000 characters. Standard OpenAI voice names map to a tested native voice. Requires app v0.16.22 or newer. Live tested 2026-11-08; grant renews on the documented schedule, not once per model. https://www.rime.ai/pricing",
+            "severity": "info",
+            "slug": "nov08-rime-mistv3",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "$50/month shared across all Rime models; no card. WAV at 24 kHz; English; up to 1,000 characters. Standard OpenAI voice names map to a tested native voice. Requires app v0.16.22 or newer. Live tested 2026-11-08; grant renews on the documented schedule, not once per model. https://www.rime.ai/pricing",
+            "severity": "info",
+            "slug": "nov08-rime-mistv3",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "sizeLabel": "TTS",
+        "speedRank": 10,
+        "supportsTools": false,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "rime",
+      "raw_id": "mistv3",
+      "source": "freellmapi-catalog"
+    }
+  ],
+  "tool_call": false
+}

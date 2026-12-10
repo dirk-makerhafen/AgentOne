@@ -34,8 +34,8 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_updated_at": "2026-12-06T22:39:16Z",
-  "catalog_version": "2026.12.06",
+  "catalog_updated_at": "2026-12-10T03:33:02Z",
+  "catalog_version": "2026.12.09",
   "description": "Mistral AI provides frontier open-weight and proprietary language models via an OpenAI-compatible REST API at api.mistral.ai/v1. The API supports chat completions, embeddings, audio, and batch processing. Free-tier access is available through the Mistral Free plan with shared monthly usage limits per account.",
   "developer": "Mistral AI",
   "doc": "https://docs.mistral.ai/api",

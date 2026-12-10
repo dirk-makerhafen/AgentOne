@@ -1,0 +1,80 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "DeepSeek V4 Flash (FreeInference)",
+    "deepseek-v4-flash"
+  ],
+  "catalog_enabled": true,
+  "catalog_intelligence_rank": 50,
+  "catalog_quirks": [
+    {
+      "body": "Free research/education API. Shared account quota resets at 00:00 UTC; no fixed amount is published. Prompts and responses are logged for research and anonymized data may be published; do not send sensitive data. Access may require approval. Normal and streaming chat passed through the app adapter November 7, 2026. Returned identity and context are provider asserted, not independent weight or long-context verification. Tools and vision remain disabled without tests. Requires app v0.16.21+ for this DeepSeek route. https://doc.freeinference.org/agents https://freeinference.org/terms",
+      "severity": "warning",
+      "slug": "nov07-freeinference-deepseek-v4-flash",
+      "title": "Research service: logged requests; shared daily quota"
+    }
+  ],
+  "catalog_size_label": "Gateway",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-10T03:33:14Z",
+  "context_window": 1000000,
+  "generated_from": "free-candidates",
+  "leaderboard_id": "deepseek-v4-flash",
+  "leaderboard_rank": 102,
+  "model": "deepseek-v4-flash",
+  "name": "DeepSeek V4 Flash (FreeInference)",
+  "provider": "freeinference",
+  "provider_model_ids": [
+    "deepseek-v4-flash"
+  ],
+  "quota_label": "Shared daily research quota; resets 00:00 UTC",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": 1000000,
+        "displayName": "DeepSeek V4 Flash (FreeInference)",
+        "enabled": true,
+        "intelligenceRank": 50,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "modelId": "deepseek-v4-flash",
+        "monthlyTokenBudget": "Shared daily research quota; resets 00:00 UTC",
+        "platform": "freeinference",
+        "premiumSince": "2026-11-07T09:16:53.789Z",
+        "quirks": [
+          {
+            "body": "Free research/education API. Shared account quota resets at 00:00 UTC; no fixed amount is published. Prompts and responses are logged for research and anonymized data may be published; do not send sensitive data. Access may require approval. Normal and streaming chat passed through the app adapter November 7, 2026. Returned identity and context are provider asserted, not independent weight or long-context verification. Tools and vision remain disabled without tests. Requires app v0.16.21+ for this DeepSeek route. https://doc.freeinference.org/agents https://freeinference.org/terms",
+            "severity": "warning",
+            "slug": "nov07-freeinference-deepseek-v4-flash",
+            "title": "Research service: logged requests; shared daily quota"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "Free research/education API. Shared account quota resets at 00:00 UTC; no fixed amount is published. Prompts and responses are logged for research and anonymized data may be published; do not send sensitive data. Access may require approval. Normal and streaming chat passed through the app adapter November 7, 2026. Returned identity and context are provider asserted, not independent weight or long-context verification. Tools and vision remain disabled without tests. Requires app v0.16.21+ for this DeepSeek route. https://doc.freeinference.org/agents https://freeinference.org/terms",
+            "severity": "warning",
+            "slug": "nov07-freeinference-deepseek-v4-flash",
+            "title": "Research service: logged requests; shared daily quota"
+          }
+        ],
+        "sizeLabel": "Gateway",
+        "speedRank": 10,
+        "supportsTools": false,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "freeinference",
+      "raw_id": "deepseek-v4-flash",
+      "source": "freellmapi-catalog"
+    }
+  ],
+  "tool_call": false
+}

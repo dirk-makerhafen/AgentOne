@@ -1,204 +1,286 @@
 {
   "_generated_by": "registry.catalog",
   "aliases": [
-    "LiquidAI: LFM3-1.7B (free)",
+    "LFM3 1.7B (OpenRouter)",
     "liquid/lfm-3-1.7b:free"
   ],
-  "api_bases": [
-    "https://openrouter.ai/api/v1/models"
-  ],
-  "architecture": {
-    "input_modalities": [
-      "text"
+  "candidate_evidence": {
+    "aliases": [
+      "LiquidAI: LFM3-1.7B (free)"
     ],
-    "instruct_type": null,
-    "modality": "text->text",
-    "output_modalities": [
-      "text"
+    "api_bases": [
+      "https://openrouter.ai/api/v1/models"
     ],
-    "tokenizer": "Other"
-  },
-  "benchmarks": {
-    "artificial_analysis": {
-      "agentic_index": null,
-      "coding_index": null,
-      "cyber_index": null,
-      "decision_index": null,
-      "economics_index": 16,
-      "engineering_index": 16,
-      "finance_and_accounting_index": 17,
-      "healthcare_and_medical_index": null,
-      "intelligence_index": 6,
-      "legal_index": 16,
-      "multilingual_index": null,
-      "openness_index": 39,
-      "strategy_and_ops_index": 9
+    "facts": {
+      "architecture": {
+        "input_modalities": [
+          "text"
+        ],
+        "instruct_type": null,
+        "modality": "text->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Other"
+      },
+      "benchmarks": {
+        "artificial_analysis": {
+          "agentic_index": null,
+          "coding_index": null,
+          "cyber_index": null,
+          "decision_index": null,
+          "economics_index": 16,
+          "engineering_index": 16,
+          "finance_and_accounting_index": 17,
+          "healthcare_and_medical_index": null,
+          "intelligence_index": 6,
+          "legal_index": 16,
+          "multilingual_index": null,
+          "openness_index": 39,
+          "strategy_and_ops_index": 9
+        },
+        "design_arena": []
+      },
+      "canonical_slug": "liquid/lfm-3-1.7b-20261106",
+      "context_length": 262144,
+      "created": 1794009477,
+      "default_parameters": {
+        "repetition_penalty": 1.1,
+        "temperature": 0.1,
+        "top_k": 50
+      },
+      "description": "A compact 1.7B-parameter text model with a 256K-token context, post-trained for agents, tool calling, and structured outputs. It reasons before it answers. Prompts and outputs may be retained and used...",
+      "endpoints": [
+        "/api/v1/chat/completions",
+        "/api/v1/completions",
+        "/api/v1/messages",
+        "/api/v1/responses"
+      ],
+      "hugging_face_id": "LiquidAI/LFM3-1.7B",
+      "is_open_weight": true,
+      "links": {
+        "details": "/api/v1/models/liquid/lfm-3-1.7b-20261106/endpoints"
+      },
+      "pricing": {
+        "completion": "0",
+        "prompt": "0"
+      },
+      "reasoning": {
+        "mandatory": true
+      },
+      "reasoning_vision_hint": false,
+      "supported_parameters": [
+        "frequency_penalty",
+        "include_reasoning",
+        "logprobs",
+        "max_completion_tokens",
+        "max_tokens",
+        "min_p",
+        "presence_penalty",
+        "reasoning",
+        "repetition_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_logprobs",
+        "top_p"
+      ],
+      "top_provider": {
+        "context_length": 262144,
+        "is_moderated": false,
+        "max_completion_tokens": 8192
+      }
     },
-    "design_arena": []
+    "raw": {
+      "freellmapi-catalog": [
+        {
+          "contextWindow": 262144,
+          "displayName": "LFM3 1.7B (OpenRouter)",
+          "enabled": true,
+          "intelligenceRank": 65,
+          "limits": {
+            "rpd": null,
+            "rpm": null,
+            "tpd": null,
+            "tpm": null
+          },
+          "modelId": "liquid/lfm-3-1.7b:free",
+          "monthlyTokenBudget": "Ongoing zero-price :free route; shared daily free-model quota",
+          "platform": "openrouter",
+          "premiumSince": "2026-11-08T12:22:28.505Z",
+          "quirks": [
+            {
+              "body": "Ongoing zero-price :free route; shared daily free-model quota. Normal and streaming text tests passed November 8, 2026. Tools, vision and long-context capability are not independently tested and remain disabled. Provider-reported identity is not independent weight verification. Free-route prompts/outputs may be retained or used by the upstream; review data terms. https://openrouter.ai/docs/api_reference/limits",
+              "severity": "info",
+              "slug": "nov08-openrouter-liquid-lfm-3-1-7b-free",
+              "title": "Shared renewable free allowance"
+            }
+          ],
+          "quirks_resolved": [
+            {
+              "body": "OpenRouter’s :free daily cap (50/day, or 1000/day once you have ever bought $10 of credits) is shared across ALL :free models on the account, not per model. Per-row rpd values here are therefore optimistic; the router’s cooldown handling absorbs the shared 429s.",
+              "severity": "info",
+              "slug": "or-free-cap-account-wide",
+              "title": "Daily :free cap is account-wide"
+            },
+            {
+              "body": "Ongoing zero-price :free route; shared daily free-model quota. Normal and streaming text tests passed November 8, 2026. Tools, vision and long-context capability are not independently tested and remain disabled. Provider-reported identity is not independent weight verification. Free-route prompts/outputs may be retained or used by the upstream; review data terms. https://openrouter.ai/docs/api_reference/limits",
+              "severity": "info",
+              "slug": "nov08-openrouter-liquid-lfm-3-1-7b-free",
+              "title": "Shared renewable free allowance"
+            }
+          ],
+          "sizeLabel": "1.7B",
+          "speedRank": 10,
+          "supportsTools": false,
+          "supportsVision": false
+        }
+      ],
+      "provider-models-api": [
+        {
+          "architecture": {
+            "input_modalities": [
+              "text"
+            ],
+            "instruct_type": null,
+            "modality": "text->text",
+            "output_modalities": [
+              "text"
+            ],
+            "tokenizer": "Other"
+          },
+          "benchmarks": {
+            "artificial_analysis": {
+              "agentic_index": null,
+              "coding_index": null,
+              "cyber_index": null,
+              "decision_index": null,
+              "economics_index": 16,
+              "engineering_index": 16,
+              "finance_and_accounting_index": 17,
+              "healthcare_and_medical_index": null,
+              "intelligence_index": 6,
+              "legal_index": 16,
+              "multilingual_index": null,
+              "openness_index": 39,
+              "strategy_and_ops_index": 9
+            },
+            "design_arena": []
+          },
+          "canonical_slug": "liquid/lfm-3-1.7b-20261106",
+          "context_length": 262144,
+          "created": 1794009477,
+          "default_parameters": {
+            "repetition_penalty": 1.1,
+            "temperature": 0.1,
+            "top_k": 50
+          },
+          "description": "A compact 1.7B-parameter text model with a 256K-token context, post-trained for agents, tool calling, and structured outputs. It reasons before it answers. Prompts and outputs may be retained and used...",
+          "endpoints": [
+            "/api/v1/chat/completions",
+            "/api/v1/completions",
+            "/api/v1/messages",
+            "/api/v1/responses"
+          ],
+          "expiration_date": null,
+          "hugging_face_id": "LiquidAI/LFM3-1.7B",
+          "id": "liquid/lfm-3-1.7b:free",
+          "is_open_weight": true,
+          "knowledge_cutoff": null,
+          "links": {
+            "details": "/api/v1/models/liquid/lfm-3-1.7b-20261106/endpoints"
+          },
+          "name": "LiquidAI: LFM3-1.7B (free)",
+          "per_request_limits": null,
+          "pricing": {
+            "completion": "0",
+            "prompt": "0"
+          },
+          "reasoning": {
+            "mandatory": true
+          },
+          "supported_parameters": [
+            "frequency_penalty",
+            "include_reasoning",
+            "logprobs",
+            "max_completion_tokens",
+            "max_tokens",
+            "min_p",
+            "presence_penalty",
+            "reasoning",
+            "repetition_penalty",
+            "response_format",
+            "seed",
+            "stop",
+            "structured_outputs",
+            "temperature",
+            "tool_choice",
+            "tools",
+            "top_k",
+            "top_logprobs",
+            "top_p"
+          ],
+          "supported_voices": null,
+          "top_provider": {
+            "context_length": 262144,
+            "is_moderated": false,
+            "max_completion_tokens": 8192
+          }
+        }
+      ]
+    },
+    "sources": [
+      {
+        "provider": "openrouter",
+        "raw_id": "liquid/lfm-3-1.7b:free",
+        "source": "provider-models-api"
+      }
+    ],
+    "variants": [
+      "liquid/lfm-3-1.7b:free"
+    ]
   },
-  "canonical_slug": "liquid/lfm-3-1.7b-20261106",
-  "catalog_updated_at": "2026-12-06T22:39:32Z",
-  "context_length": 262144,
-  "created": 1794009477,
-  "default_parameters": {
-    "repetition_penalty": 1.1,
-    "temperature": 0.1,
-    "top_k": 50
-  },
-  "description": "A compact 1.7B-parameter text model with a 256K-token context, post-trained for agents, tool calling, and structured outputs. It reasons before it answers. Prompts and outputs may be retained and used...",
-  "endpoints": [
-    "/api/v1/chat/completions",
-    "/api/v1/completions",
-    "/api/v1/messages",
-    "/api/v1/responses"
+  "catalog_enabled": true,
+  "catalog_intelligence_rank": 65,
+  "catalog_quirks": [
+    {
+      "body": "OpenRouter’s :free daily cap (50/day, or 1000/day once you have ever bought $10 of credits) is shared across ALL :free models on the account, not per model. Per-row rpd values here are therefore optimistic; the router’s cooldown handling absorbs the shared 429s.",
+      "severity": "info",
+      "slug": "or-free-cap-account-wide",
+      "title": "Daily :free cap is account-wide"
+    },
+    {
+      "body": "Ongoing zero-price :free route; shared daily free-model quota. Normal and streaming text tests passed November 8, 2026. Tools, vision and long-context capability are not independently tested and remain disabled. Provider-reported identity is not independent weight verification. Free-route prompts/outputs may be retained or used by the upstream; review data terms. https://openrouter.ai/docs/api_reference/limits",
+      "severity": "info",
+      "slug": "nov08-openrouter-liquid-lfm-3-1-7b-free",
+      "title": "Shared renewable free allowance"
+    }
   ],
-  "generated_from": "free-candidates",
-  "hugging_face_id": "LiquidAI/LFM3-1.7B",
-  "is_open_weight": true,
+  "catalog_size_label": "1.7B",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-10T03:33:14Z",
+  "context_window": 262144,
   "leaderboard_rank_estimated": "~350",
-  "links": {
-    "details": "/api/v1/models/liquid/lfm-3-1.7b-20261106/endpoints"
-  },
   "model": "lfm-3-1-7b",
-  "pricing": {
-    "completion": "0",
-    "prompt": "0"
-  },
+  "name": "LFM3 1.7B (OpenRouter)",
+  "premium_since": "2026-11-08T12:22:28.505Z",
   "provider": "openrouter",
+  "provider_model_id": "liquid/lfm-3-1.7b:free",
   "provider_model_ids": [
     "liquid/lfm-3-1.7b:free"
   ],
-  "raw": {
-    "provider-models-api": [
-      {
-        "architecture": {
-          "input_modalities": [
-            "text"
-          ],
-          "instruct_type": null,
-          "modality": "text->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "Other"
-        },
-        "benchmarks": {
-          "artificial_analysis": {
-            "agentic_index": null,
-            "coding_index": null,
-            "cyber_index": null,
-            "decision_index": null,
-            "economics_index": 16,
-            "engineering_index": 16,
-            "finance_and_accounting_index": 17,
-            "healthcare_and_medical_index": null,
-            "intelligence_index": 6,
-            "legal_index": 16,
-            "multilingual_index": null,
-            "openness_index": 39,
-            "strategy_and_ops_index": 9
-          },
-          "design_arena": []
-        },
-        "canonical_slug": "liquid/lfm-3-1.7b-20261106",
-        "context_length": 262144,
-        "created": 1794009477,
-        "default_parameters": {
-          "repetition_penalty": 1.1,
-          "temperature": 0.1,
-          "top_k": 50
-        },
-        "description": "A compact 1.7B-parameter text model with a 256K-token context, post-trained for agents, tool calling, and structured outputs. It reasons before it answers. Prompts and outputs may be retained and used...",
-        "endpoints": [
-          "/api/v1/chat/completions",
-          "/api/v1/completions",
-          "/api/v1/messages",
-          "/api/v1/responses"
-        ],
-        "expiration_date": null,
-        "hugging_face_id": "LiquidAI/LFM3-1.7B",
-        "id": "liquid/lfm-3-1.7b:free",
-        "is_open_weight": true,
-        "knowledge_cutoff": null,
-        "links": {
-          "details": "/api/v1/models/liquid/lfm-3-1.7b-20261106/endpoints"
-        },
-        "name": "LiquidAI: LFM3-1.7B (free)",
-        "per_request_limits": null,
-        "pricing": {
-          "completion": "0",
-          "prompt": "0"
-        },
-        "reasoning": {
-          "mandatory": true
-        },
-        "supported_parameters": [
-          "frequency_penalty",
-          "include_reasoning",
-          "logprobs",
-          "max_completion_tokens",
-          "max_tokens",
-          "min_p",
-          "presence_penalty",
-          "reasoning",
-          "repetition_penalty",
-          "response_format",
-          "seed",
-          "stop",
-          "structured_outputs",
-          "temperature",
-          "tool_choice",
-          "tools",
-          "top_k",
-          "top_logprobs",
-          "top_p"
-        ],
-        "supported_voices": null,
-        "top_provider": {
-          "context_length": 262144,
-          "is_moderated": false,
-          "max_completion_tokens": 8192
-        }
-      }
-    ]
-  },
-  "reasoning": {
-    "mandatory": true
-  },
+  "quota_label": "Ongoing zero-price :free route; shared daily free-model quota",
   "sources": [
     {
       "provider": "openrouter",
       "raw_id": "liquid/lfm-3-1.7b:free",
-      "source": "provider-models-api"
+      "source": "freellmapi-catalog"
     }
   ],
-  "supported_parameters": [
-    "frequency_penalty",
-    "include_reasoning",
-    "logprobs",
-    "max_completion_tokens",
-    "max_tokens",
-    "min_p",
-    "presence_penalty",
-    "reasoning",
-    "repetition_penalty",
-    "response_format",
-    "seed",
-    "stop",
-    "structured_outputs",
-    "temperature",
-    "tool_choice",
-    "tools",
-    "top_k",
-    "top_logprobs",
-    "top_p"
-  ],
-  "top_provider": {
-    "context_length": 262144,
-    "is_moderated": false,
-    "max_completion_tokens": 8192
-  },
-  "variants": [
-    "liquid/lfm-3-1.7b:free"
-  ]
+  "tool_call": false
 }

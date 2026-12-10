@@ -1,0 +1,27 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "freeinference"
+  ],
+  "catalog_updated_at": "2026-12-10T03:33:14Z",
+  "description": "FreeInference is a free, OpenAI-compatible LLM inference service (an experimental research service) that gives every registered account access to selected open models such as DeepSeek V4 Flash at no charge. Usage counts against a daily quota that renews at 00:00 UTC; the quota amount is not fixed and auto-adjusts with usage and load, and prompts/responses may be logged for research (anonymized) — do not send sensitive data.",
+  "doc": "https://doc.freeinference.org/quickstart.html",
+  "generated_from": "free-candidates",
+  "model_count": 1,
+  "name": "freeinference",
+  "research_sources": [
+    "https://doc.freeinference.org/quickstart.html",
+    "https://doc.freeinference.org/models.html",
+    "https://freeinference.org/terms"
+  ],
+  "setup_instructions": "1. Register at https://freeinference.org/signup and create an `hyi-...` API key on the dashboard API Keys page. 2. Set `FREEINFERENCE_API_KEY` and point an OpenAI-compatible client at https://freeinference.org/v1. 3. Use model IDs exactly as listed by `GET /v1/models` (e.g. `deepseek-v4-flash` has Free access).",
+  "slug": "freeinference",
+  "sources": [
+    {
+      "provider": "freeinference",
+      "raw_id": "deepseek-v4-flash",
+      "source": "freellmapi-catalog"
+    }
+  ],
+  "url": "https://freeinference.org"
+}
