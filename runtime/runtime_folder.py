@@ -26,9 +26,11 @@ def _base() -> Path:
 
 
 def _scope_for(tdv: object) -> ScopeRef:
-    parent_project = getattr(
-        getattr(tdv, "task_definition", None), "parent_project", None
-    )
+    task_definition = getattr(tdv, "task_definition", None)
+    parent_workspace = getattr(task_definition, "parent_workspace", None)
+    if parent_workspace is not None:
+        return ScopeRef.for_workspace(parent_workspace)
+    parent_project = getattr(task_definition, "parent_project", None)
     if parent_project is not None:
         return ScopeRef.for_project(parent_project)
     return ScopeRef.global_scope()
@@ -165,7 +167,19 @@ class RuntimeFolder:
         group = (getattr(td, "group_name", "") or "").strip()
         parent_agent = getattr(td, "parent_agent", None)
         parent_project = getattr(td, "parent_project", None)
+        parent_workspace = getattr(td, "parent_workspace", None)
         parent_skill = getattr(td, "parent_skill", None)
+        if parent_workspace is not None:
+            try:
+                manifest_dir = parent_workspace.get_agentone_dir().as_posix()
+            except Exception:  # pylint: disable=broad-exception-caught
+                manifest_dir = getattr(parent_workspace, "agentone_dir", "") or ""
+            if manifest_dir:
+                base = Path(manifest_dir).expanduser() / "workflows"
+                candidate = base / group if group else base
+                if candidate.is_dir():
+                    return candidate
+                return base / group if group else base
         if parent_agent is not None:
             manifest_dir = getattr(parent_agent, "manifest_dir", "") or ""
             if not manifest_dir:

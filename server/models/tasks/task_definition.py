@@ -21,6 +21,7 @@ class TaskDefinition(BaseModel):
     parent_skill = models.ForeignKey("server.SkillModel",default=None,null=True,blank=True,on_delete=models.CASCADE,related_name="related_task_definitions")
     parent_agent = models.ForeignKey("server.AgentModel",default=None,null=True,blank=True,on_delete=models.CASCADE,related_name="related_task_definitions")
     parent_project = models.ForeignKey("server.Project",default=None,null=True,blank=True,on_delete=models.CASCADE,related_name="related_task_definitions")
+    parent_workspace = models.ForeignKey("server.WorkspaceModel",default=None,null=True,blank=True,on_delete=models.CASCADE,related_name="related_task_definitions")
     parent_generation = models.ForeignKey("server.ScriptsGeneration",default=None,null=True,blank=True,on_delete=models.CASCADE,related_name="related_task_definitions")
 
     name = models.CharField(max_length=255)
@@ -35,11 +36,12 @@ class TaskDefinition(BaseModel):
         "parent_skill",
         "parent_agent",
         "parent_project",
+        "parent_workspace",
         "parent_generation",
     ])
     
     class Meta:
-        unique_together = ["parent_skill", "parent_agent", "parent_project", "name"]
+        unique_together = ["parent_skill", "parent_agent", "parent_project", "parent_workspace", "name"]
 
     def save(self, *args: Any, **kwargs: Any) -> None:
         """Prevent updates to existing TaskDefinition instances."""

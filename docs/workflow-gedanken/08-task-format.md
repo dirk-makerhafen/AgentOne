@@ -1,19 +1,25 @@
+---
+type: concept
+status: draft
+updated: 2026-12-10
+tags: [workflow, format, task-md, draft]
+---
 
-# Task-Format — `task.md`
+# Task Format — `task.md`
 
-## 1. Ziel
+## 1. Goal
 
-Eine **Task** ist eine kleine, benannte Einheit mit:
+A **task** is a small, named unit with:
 
-- klaren **Eingaben**,
-- einem oder mehreren **Ergebnissen**,
-- genau einer **Umsetzung**: `prompt`, `agent` oder `script`.
+- declared **inputs**,
+- one or more **outputs**,
+- exactly one **implementation**: `prompt`, `agent` or `script`.
 
-`invoke_task` liest `task.md`, prüft die Eingaben und ruft die passende
-Umsetzung auf. Verkettung, Schleifen und Bedingungen sind **nicht** Teil
-einer Task — das ist ein Workflow.
+`invoke_task` reads `task.md`, validates the inputs and runs the matching
+implementation. Chaining, loops and conditions are **not** part of a task —
+that is a workflow.
 
-## 2. Verzeichnisstruktur
+## 2. Layout and ids
 
 ```text
 workflows/
@@ -28,51 +34,64 @@ workflows/
       lint_timeline_item.py
 ```
 
-- Tasks liegen unter `workflows/<domain>/<task>/task.md`.
-- Task-ID = `<domain>/<task>`, z. B. `timeline/summary_create`.
-- Implementierungsdateien liegen neben `task.md`.
-- `aufgaben/` bleibt für menschliche Aufgaben, Prompts und Braindumps.
-  Es ist keine Task-Quelle.
+- Tasks live under `workflows/<domain>/<task>/task.md`, relative to the
+  scope's manifest directory (for a workspace: `<workspace>/.agentone/`).
+- The task id is the path without the filename: `timeline/summary_create`.
+- Implementation files live next to `task.md`.
 
-`invoke_task("timeline/summary_create")` löst also gegen
-`workflows/timeline/summary_create/task.md` auf.
+`invoke_task("timeline/summary_create")` therefore resolves to
+`workflows/timeline/summary_create/task.md`.
 
-## 3. Die drei Task-Typen
+### Definition ids
 
-| Typ | Umsetzung | Body | Typischer Einsatz |
+The same grammar applies to `task.md` and `workflow.md`:
+
+- one or more segments separated by `/`, e.g. `timeline/summary_create` or
+  `timeline/daily/ingest`,
+- each segment matches `[a-z][a-z0-9_]*`,
+- the folder path mirrors the id segment by segment.
+
+`TaskDefinition.name` stores the full id, `group_name` stores everything
+before the last segment. The full id is the lookup key because
+`unique_together` covers `name` but not `group_name`, so two domains may not
+both own a `check`.
+
+## 3. The three task types
+
+| Type | Implementation | Body | Typical use |
 |---|---|---|---|
-| `prompt` | genau ein LLM-Aufruf, keine Tools | Prompt | Klassifizieren, zusammenfassen, kurze Antworten |
-| `agent` | Agent-Session mit Tools | Instruktionen | Dateien lesen/schreiben, recherchieren |
-| `script` | Skript als Subprozess | Shell- oder Python-Skript | deterministische Arbeit |
+| `prompt` | exactly one LLM call, no tools | prompt | classify, summarise, short answers |
+| `agent` | agent session with tools | instructions | read/write files, research |
+| `script` | subprocess | shell or Python script | deterministic work |
 
-Die Unterscheidung ist bewusst grob. `prompt` ist billig und
-vorhersagbar; `agent` darf handeln; `script` ist reproduzierbar.
+The split is deliberately coarse. `prompt` is cheap and predictable;
+`agent` may act; `script` is reproducible.
 
-In allen drei Fällen ist der **Body die Implementierung**:
+In all three cases the **body is the implementation**:
 
-- `prompt`/`agent`: Prosa, in der `{{eingabe}}` ersetzt wird.
-- `script`: ein Shell- oder Python-Skript, das Eingaben als
-  Umgebungsvariablen liest.
+- `prompt`/`agent`: prose in which `{{input}}` is substituted.
+- `script`: a shell or Python script that reads inputs from environment
+  variables.
 
-## 4. Gemeinsames Schema
+## 4. Common schema
 
 ```yaml
 ---
 type: agent
-title: Timeline-Eintrag erstellen          # optional, für UI
-description: Erzeugt aus einer Raw-Datei einen Timeline-Eintrag.
+title: Create timeline entry                 # optional, for the UI
+description: Turns a raw file into a timeline entry.
 
 inputs:
   raw_file:
     type: path
-    description: Pfad zur Raw-Datei
+    description: Path to the raw file
     required: true
 
 output:
   type: path
-  description: Pfad des erzeugten Timeline-Eintrags
+  description: Path of the created timeline entry
 
-# oder mehrere benannte Ausgaben:
+# or several named outputs:
 # outputs:
 #   summary:
 #     type: path
@@ -80,213 +99,244 @@ output:
 #     type: list[str]
 
 # optional:
-timeout: 300            # Sekunden
-cwd: workspace          # workspace (Default) | task
-shell: bash             # nur script; bash (Default) | zsh | sh | python3
-model: default          # nur prompt/agent
-tools: []               # nur agent, leer = Default
+timeout: 300            # seconds
+cwd: workspace          # workspace (default) | task
+shell: bash             # script only; bash (default) | zsh | sh | python3
+model: default          # prompt/agent only; v1 accepts only "default"
+tools: []               # agent only; [] = no tools, omitted = inherited
 ---
-Body: Prompt, Instruktionen oder Skript.
+Body: prompt, instructions or script.
 ```
 
-### Feldübersicht
+### Field reference
 
-| Feld | Pflicht | Bedeutung |
+| Field | Required | Meaning |
 |---|---|---|
-| `type` | ja | `prompt`, `agent` oder `script` |
-| `inputs` | nein | Map von Eingaben; leer/fehlend = keine |
-| `output` | nein | Eine unbenannte Ausgabe; fehlend = `none` |
-| `outputs` | nein | Mehrere benannte Ausgaben; alternativ zu `output` |
-| `title` | nein | Kurzer Name für die GUI |
-| `description` | nein | Ein Satz für die GUI |
-| `timeout` | nein | Standard 300 s |
-| `cwd` | nein | Arbeitsverzeichnis; Default `workspace` |
-| `model` | nein | Nur `prompt`/`agent` |
-| `tools` | nein | Nur `agent`; Allowlist |
-| `shell` | nein | Nur `script`; `bash` (Default), `zsh`, `sh`, `python3` |
+| `type` | yes | `prompt`, `agent` or `script` |
+| `inputs` | no | map of inputs; empty/absent = none |
+| `output` | no | one unnamed output; absent = `none` |
+| `outputs` | no | several named outputs; alternative to `output` |
+| `title` | no | short name for the GUI |
+| `description` | no | one sentence for the GUI |
+| `timeout` | no | seconds; default 300, 1800 for `agent` |
+| `cwd` | no | `script` only; `workspace` (default) or `task` |
+| `model` | no | `prompt`/`agent` only; v1 accepts only `default` (= session model) |
+| `tools` | no | `agent` only; allowlist; absent = inherited tools, `[]` = no tools |
+| `max_steps` | no | `agent` only; upper bound for agent steps |
+| `shell` | no | `script` only; `bash` (default), `zsh`, `sh`, `python3` |
 
-Höchstens eines von `output` und `outputs` ist erlaubt; beide gleichzeitig
-sind ein Fehler. Fehlt beides, ist das Ergebnis leer (`none`).
+At most one of `output` and `outputs` is allowed; both together are an error.
+If neither is set, the result is empty (`none`).
 
-Ein `call`-Feld gibt es **nicht**. Bei `script` steht der Befehl im Body.
+Unknown frontmatter keys (Obsidian fields such as `updated`, `tags` or
+`status`) are ignored and are not an error.
 
-## 5. Eingaben
+There is **no** `call` field. For `script` the command lives in the body.
 
-`inputs` ist **immer eine Map**, auch bei nur einer Eingabe. Das vermeidet
-Sonderfälle und macht die GUI einfach.
+A task has no `steps`, no `when`, no `retry` and no `needs`. Retry and
+`on_error` are workflow concerns (`09-workflow-format.md` §6).
+
+## 5. Inputs
+
+`inputs` is **always a map**, even with a single input. That avoids special
+cases and keeps the GUI simple.
 
 ```yaml
 inputs:
   raw_file:
     type: path
-    description: Pfad zur Raw-Datei
+    description: Path to the raw file
     required: true
   limit:
     type: int
-    description: Maximale Anzahl
+    description: Maximum number
     required: false
     default: 50
 ```
 
-### Typen (v1)
+### Required and default
 
-| Typ | Bedeutung | Beispiel |
+- `required` absent → the input is required.
+- `required: true` → required.
+- `default` set → optional; if the input is missing, `default` applies.
+- `required: false` without `default` → optional, value is `null`.
+
+There is no dedicated `null` type. `null` only means "not set" and only occurs
+on optional inputs.
+
+### Types (v1)
+
+| Type | Meaning | Example |
 |---|---|---|
-| `str` | Text | `"Hallo"` |
-| `path` | Datei-/Ordnerpfad | `raw/…/message.md` |
-| `int` | Ganzzahl | `50` |
-| `bool` | Wahrheitswert | `true` |
-| `list[path]` | Liste von Pfaden | `["a.md", "b.md"]` |
-| `list[str]` | Liste von Texten | `["a", "b"]` |
-| `json` | beliebiges JSON | `{...}` |
+| `str` | text | `"Hallo"` |
+| `path` | file/folder path | `raw/…/message.md` |
+| `int` | integer | `50` |
+| `bool` | boolean | `true` |
+| `list[path]` | list of paths | `["a.md", "b.md"]` |
+| `list[str]` | list of strings | `["a", "b"]` |
+| `json` | arbitrary JSON | `{...}` |
 
-### Reservierte Eingaben
+### Reserved names
 
-Diese drei Werte sind immer verfügbar und werden **nicht** deklariert:
+These values are always available and are **not** declared. The table covers
+`task.md` and `workflow.md`; which names are available depends on the
+definition type.
 
-| Name | Bedeutung |
-|---|---|
-| `workspace_root` | absoluter Pfad zur Workspace-Wurzel |
-| `task_dir` | absoluter Pfad zum Task-Ordner |
-| `task_id` | z. B. `timeline/summary_create` |
+| Name | Applies to | Meaning |
+|---|---|---|
+| `workspace_root` | both | absolute path to the workspace root |
+| `task_dir` | `task.md` | absolute path to the task folder |
+| `task_id` | `task.md` | e.g. `timeline/summary_create` |
+| `workflow_dir` | `workflow.md` | absolute path to the workflow folder |
+| `workflow_id` | `workflow.md` | e.g. `timeline/ingest_raw_files` |
 
-`workspace_root` kann beim Aufruf überschrieben werden (Tests, andere
-Workspaces). Deklariert man einen reservierten Namen trotzdem als Eingabe,
-ist das ein Fehler — der Braindump `find_unlinked_raw_files` macht das
-noch mit `wiki_root`.
+Inside a `script` body they are called `WORKSPACE_ROOT`, `TASK_DIR` and
+`TASK_ID` (see §7). `workflow.md` has no script body; there only the
+`{{ }}` names exist.
 
-### Pfade
+`workspace_root` can be overridden at the call site (tests, other
+workspaces). Declaring a reserved name as an input anyway is an error.
 
-`path`-Werte werden **so übergeben, wie sie angegeben sind**. Relative Pfade
-sind relativ zur Workspace-Wurzel, weil alle Task-Typen standardmäßig im
-Workspace laufen (`cwd: workspace`). Für Dateien neben `task.md` gibt es
-`{{task_dir}}` bzw. `$TASK_DIR`.
+### Paths
 
-## 6. Ausgabe
+`path` values are passed **as given**; the runner does not turn them into
+absolute paths. The body resolves relative paths against its working
+directory:
 
-Eine Task hat entweder **eine unbenannte** Ausgabe (`output`) oder
-**mehrere benannte** (`outputs`). Beides gleichzeitig ist ein Fehler.
+- `cwd: workspace` (default) → relative to the workspace root.
+- `cwd: task` → relative to the task folder.
 
-### Eine Ausgabe
+For files next to `task.md` use `{{task_dir}}` or `$TASK_DIR`.
+`path` inputs are not checked for existence (§11).
+
+## 6. Outputs
+
+A task has either **one unnamed** output (`output`) or **several named** ones
+(`outputs`). Both at once is an error.
+
+### One output
 
 ```yaml
 output:
   type: list[path]
-  description: Raw-Dateien ohne Timeline-Eintrag
+  description: Raw files without a timeline entry
 ```
 
-stdout bzw. LLM-Antwort werden direkt nach `type` geparst.
+stdout or the LLM answer is parsed directly into `type`.
 
-### Mehrere Ausgaben
+### Several outputs
 
 ```yaml
 outputs:
   summary:
     type: path
-    description: Erzeugte Timeline-Datei
+    description: Created timeline file
   issues:
     type: list[str]
-    description: Gefundene Probleme; leer = ok
+    description: Problems found; empty = ok
 ```
 
-Jede Ausgabe hat `type` und `description`. stdout bzw. LLM-Antwort müssen
-dann ein **JSON-Objekt mit genau diesen Schlüsseln** sein; jeder Wert wird
-nach seinem Typ geparst.
+Every output has `type` and `description`. stdout or the LLM answer must then
+be a **JSON object with exactly these keys**; every value is parsed by its
+type.
 
 Script:
 
 ```bash
 python3 "$TASK_DIR/create_summary.py" "$TASK_INPUT_RAW_FILE"
-# stdout: {"summary": "timeline/.../x.md", "issues": ["link fehlt"]}
+# stdout: {"summary": "timeline/.../x.md", "issues": ["link missing"]}
 ```
 
-Prompt/Agent (am Ende des Bodys):
+Prompt/agent (at the end of the body):
 
 ```text
-Antworte ausschließlich mit JSON, ohne Code-Fences:
+Answer with JSON only, without code fences:
 {"category": "...", "confidence": 0}
 ```
 
-Alle deklarierten Ausgaben sind Pflicht. Optionale Ausgaben
-(`required: false`, Default `null`) sind später möglich.
+All declared outputs are mandatory. Optional outputs may come later.
 
-### Typen
+This strictness applies to **tasks**. A workflow result may be incomplete:
+outputs that reference skipped or failed steps are `null` (see
+`09-workflow-format.md` §7 and §8).
+
+### Types
 
 `none`, `str`, `path`, `int`, `bool`, `list[path]`, `list[str]`, `json`.
-`none` ist nur bei `output` sinnvoll; benannte Ausgaben brauchen einen
-echten Typ.
+`none` only makes sense for `output`; named outputs need a real type.
 
 ### Parsing
 
-| Typ | eine Ausgabe (`output`) | benannte Ausgabe (`outputs`) |
+| Type | one output (`output`) | named output (`outputs`) |
 |---|---|---|
-| `none` | Inhalt egal; nur Erfolg zählt | nicht erlaubt |
-| `str` | stdout / LLM-Antwort, getrimmt | JSON-String |
-| `path` | getrimmt, als Pfad validiert | JSON-String |
-| `int` / `bool` | geparst | JSON-Zahl / JSON-Boolean |
-| `list[path]` / `list[str]` | JSON-Array; sonst eine Zeile pro Element | JSON-Array |
+| `none` | content irrelevant; only success counts | not allowed |
+| `str` | stdout / LLM answer, trimmed | JSON string |
+| `path` | trimmed, validated as a path | JSON string |
+| `int` / `bool` | parsed | JSON number / JSON boolean |
+| `list[path]` / `list[str]` | JSON array; otherwise one line per item | JSON array |
 | `json` | JSON | JSON |
 
-Bei `outputs` gewinnt immer JSON. Zeilenlisten gibt es nur bei einer
-einzelnen Ausgabe.
+With `outputs`, JSON always wins. Line lists only exist for a single output.
 
-Bei `prompt` und `agent` sollte der Body mit einer klaren
-Rückgabeanweisung enden, z. B.:
+One surrounding code fence (`` ```json … ``` ``) and surrounding blank lines
+are removed. That is normalisation, not repair: missing keys, broken JSON or
+extra text still lead to `ok=False`.
+
+For `prompt` and `agent` the body should end with a clear return instruction,
+for example:
 
 ```text
-Gib am Ende ausschließlich den Pfad der erzeugten Datei aus.
+At the end, print only the path of the created file.
 ```
 
-`invoke_task` hängt **keine** Rückgabeanweisung automatisch an. Der Body
-bleibt vollständig sichtbar und ist allein dafür verantwortlich, was am
-Ende ausgegeben wird.
+`invoke_task` does **not** append a return instruction. The body stays fully
+visible and is solely responsible for what it prints.
 
-### Rückgabe
+### Result
 
 ```python
-result.outputs          # immer dict, z. B. {"summary": Path(...), "issues": [...]}
-result.output           # nur bei genau einer Ausgabe; sonst Fehler
+result.outputs          # always a dict, e.g. {"summary": Path(...), "issues": [...]}
+result.output           # only with exactly one output; otherwise an error
 ```
 
-Bei `output` heißt der Schlüssel in `outputs` `result`. Ohne Ausgabe ist
-`outputs` leer und `output` ist `None`.
+With `output` the key in `outputs` is `result`. Without an output, `outputs`
+is empty and `output` is `None`.
 
+## 7. Script tasks
 
-## 7. Script-Tasks
-
-Der Body ist ein vollständiges Skript. Standardmäßig läuft es mit Bash;
-mit `shell: python3` ist der Body Python. Kurze Dinge stehen direkt drin;
-alles Längere wird als Datei daneben aufgerufen.
+The body is a complete script. By default it runs with bash; with
+`shell: python3` the body is Python. Short things go inline; anything longer
+is called from a file next to `task.md`.
 
 ```yaml
 ---
 type: script
-title: Timeline-Eintrag linten
+title: Lint a timeline entry
 inputs:
   timeline_item:
     type: path
-    description: Pfad zum Timeline-Eintrag
+    description: Path to the timeline entry
 output:
   type: str
-  description: Lint-Ergebnisse
+  description: Lint results
 shell: bash
 ---
 python3 "$TASK_DIR/lint_timeline_item.py" "$TASK_INPUT_TIMELINE_ITEM"
 ```
 
-Ein zweites Beispiel, das nur einen Befehl enthält:
+A second example with a single command:
 
 ```yaml
 ---
 type: script
 output:
   type: list[path]
-  description: Raw-Dateien ohne Timeline-Eintrag
+  description: Raw files without a timeline entry
 ---
 python3 "$TASK_DIR/get_unlinked_raw_files.py" "$WORKSPACE_ROOT"
 ```
 
-Kurzes Python direkt im Body:
+Short Python inline:
 
 ```yaml
 ---
@@ -298,52 +348,62 @@ inputs:
     description: Text
 output:
   type: str
-  description: Großgeschriebener Text
+  description: Uppercased text
 ---
 import os
 
 print(os.environ["TASK_INPUT_TEXT"].upper())
 ```
 
-### Regeln
+### Rules
 
-- Der Body wird als Skript ausgeführt, nicht zeilenweise interpretiert.
-- `shell` wählt den Interpreter: `bash` (Default), `zsh`, `sh` oder
+- The body runs as a script, not line by line.
+- `shell` selects the interpreter: `bash` (default), `zsh`, `sh` or
   `python3`.
-- Bei `bash`, `zsh` und `sh` setzt der Runner `-euo pipefail` (bei `sh`
-  nur `-eu`). Bei `python3` gibt es keine solchen Flags; Fehler signalisiert
-  das Skript über einen Exit-Code ≠ 0.
-- Arbeitsverzeichnis: `workspace` (Default, entspricht
-  `workspace_root`) oder `task` (`cwd: task`).
-- stdout ist das Ergebnis, stderr ist Log.
-- Exit-Code ≠ 0 → Task fehlgeschlagen.
-- Bei Shell-Interpretern sind Pipes, Redirects, Schleifen und `&&` erlaubt.
-  Bei `python3` gilt normales Python.
-- Längere Logik gehört in eine Datei neben `task.md` (Python, Shell, was
-  passt) und wird aus dem Body aufgerufen.
+- For `bash`, `zsh` and `sh` the runner sets `-euo pipefail` (`sh` only
+  `-eu`). `python3` gets no such flags; the script signals failure with a
+  non-zero exit code.
+- Working directory: `workspace` (default, equals `workspace_root`) or
+  `task` (`cwd: task`).
+- stdout is the result, stderr is log.
+- Exit code ≠ 0 → task failed.
+- With shell interpreters pipes, redirects, loops and `&&` are allowed. With
+  `python3` normal Python applies.
+- Longer logic belongs in a file next to `task.md` (Python, shell, whatever
+  fits) and is called from the body.
 
-### Eingaben im Script-Body
+### How the body runs
 
-Eingaben kommen **nicht** als `{{platzhalter}}`, sondern als
-Umgebungsvariablen:
+The body is written to a temporary file and started with the chosen
+interpreter — not as a `-c` snippet. Therefore:
 
-| Variable | Inhalt |
+- `bash`/`zsh`/`sh`: `$0` is the temp file, `TASK_DIR` stays the real task
+  folder.
+- `python3`: `__file__` points at the temp file. To import from the task
+  folder use `sys.path.insert(0, os.environ["TASK_DIR"])`.
+- stdin is empty and closed. Inputs arrive exclusively via `TASK_INPUT_*`.
+
+### Inputs in the script body
+
+Inputs arrive **not** as `{{placeholder}}` but as environment variables:
+
+| Variable | Content |
 |---|---|
-| `TASK_INPUT_<NAME>` | Wert der Eingabe, Name in Großbuchstaben |
-| `WORKSPACE_ROOT` | absoluter Pfad zur Workspace-Wurzel |
-| `TASK_DIR` | absoluter Pfad zum Task-Ordner |
-| `TASK_ID` | z. B. `timeline/summary_create` |
+| `TASK_INPUT_<NAME>` | value of the input, name uppercased |
+| `WORKSPACE_ROOT` | absolute path to the workspace root |
+| `TASK_DIR` | absolute path to the task folder |
+| `TASK_ID` | e.g. `timeline/summary_create` |
 
-Darstellung der Werte:
+Value rendering:
 
-| Typ | Darstellung |
+| Type | Rendering |
 |---|---|
-| `str`, `path`, `int` | unverändert als Text |
+| `str`, `path`, `int` | unchanged as text |
 | `bool` | `true` / `false` |
-| `list[path]`, `list[str]` | ein Element pro Zeile |
-| `json` | JSON-Text |
+| `list[path]`, `list[str]` | one item per line |
+| `json` | JSON text |
 
-Bei `shell: python3` liest du sie über `os.environ`:
+With `shell: python3` you read them via `os.environ`:
 
 ```python
 import os
@@ -352,7 +412,7 @@ text = os.environ["TASK_INPUT_TEXT"]
 files = os.environ["TASK_INPUT_FILES"].splitlines()
 ```
 
-Beispiel mit Liste:
+Example with a list:
 
 ```bash
 while IFS= read -r file; do
@@ -360,21 +420,21 @@ while IFS= read -r file; do
 done <<< "$TASK_INPUT_FILES"
 ```
 
-**Warum keine `{{platzhalter}}` im Script-Body?** In Prosa ist Einsetzen
-natürlich; in einem Skript gibt es bereits Variablen und Quoting.
-Zwei Mechanismen für dasselbe wären fehleranfällig. So bleibt der Body ein
-normales Skript, das man auch allein testen kann.
+**Why no `{{placeholder}}` in the script body?** In prose, substitution is
+natural; in a script there are already variables and quoting. Two mechanisms
+for the same thing would be error-prone. This way the body stays a normal
+script that can also be tested on its own.
 
-### Kurzinline oder Datei?
+### Inline or file?
 
-| Situation | Ort |
+| Situation | Place |
 |---|---|
-| Ein Befehl, ein paar Flags | direkt im Body |
-| `mkdir`, `cp`, `rm`, kleine Schleife | direkt im Body |
-| Argumente parsen, JSON verarbeiten, Tests | Datei daneben |
-| Wiederverwendung durch andere Tasks | Datei daneben |
+| One command, a few flags | inline in the body |
+| `mkdir`, `cp`, `rm`, a small loop | inline in the body |
+| Parse arguments, process JSON, tests | file next to it |
+| Reuse by other tasks | file next to it |
 
-## 8. Prompt- und Agent-Tasks
+## 8. Prompt and agent tasks
 
 ### `prompt`
 
@@ -384,22 +444,25 @@ type: prompt
 inputs:
   text:
     type: str
-    description: Zu klassifizierender Text
+    description: Text to classify
 output:
   type: str
-  description: Eine von fünf Kategorien
+  description: One of five categories
 ---
-Klassifiziere den folgenden Text in genau eine Kategorie:
-rechnung, anfrage, newsletter, interne_notiz, sonstiges.
+Classify the following text into exactly one category:
+invoice, request, newsletter, internal_note, other.
 
 {{text}}
 
-Gib nur die Kategorie aus.
+Print only the category.
 ```
 
-- Genau ein LLM-Aufruf.
-- Keine Tools, kein Dateisystem, keine Session.
-- Body wird mit den Eingaben gerendert.
+- Exactly one LLM call.
+- No tools, no filesystem, no session.
+- The body is rendered with the inputs.
+- A literal `{{` is written `\{{`. The renderer removes the backslash and
+  leaves the rest unchanged — so prompt examples and Jinja/Mustache snippets
+  stay intact in the body.
 
 ### `agent`
 
@@ -409,78 +472,116 @@ type: agent
 inputs:
   raw_file:
     type: path
-    description: Pfad zur Raw-Datei
+    description: Path to the raw file
 output:
   type: path
-  description: Pfad des neuen Timeline-Eintrags
+  description: Path of the new timeline entry
 ---
-Lies {{raw_file}} und erstelle daraus einen Timeline-Eintrag unter
-timeline/<Jahr>/<Monat>/<Tag>/.
+Read {{raw_file}} and create a timeline entry from it under
+timeline/<year>/<month>/<day>/.
 
-Halte dich an die bestehenden Timeline-Konventionen.
-Ändere niemals Dateien unter raw/.
-Gib am Ende ausschließlich den Pfad der neuen Datei aus.
+Follow the existing timeline conventions.
+Never change files under raw/.
+At the end, print only the path of the new file.
 ```
 
-- Agent-Session mit Werkzeugen.
-- Arbeitsverzeichnis ist die Workspace-Wurzel.
-- Body ist die Instruktion.
+- Agent session with tools.
+- Working directory is the workspace root.
+- The body is the instruction.
 - Optional: `model`, `tools`, `max_steps`.
-- `tools` ist vorerst die einzige Einschränkung. Explizite Schreibbereiche
-  können später dazukommen; bis dahin gelten die Regeln aus den Prompts und
-  `regeln.md`.
+- Every agent step gets a **fresh child session**. There is no fork of the
+  caller's chat and no shared context between steps; the instruction must
+  carry everything the agent needs.
+- `model` is the session model in v1: the field is accepted only as
+  `default`. Explicit model ids and quality tiers are later.
+- `tools` absent means the inherited tool set; `tools: []` means **no**
+  tools.
+- `tools` is the only restriction for now. Explicit write boundaries may come
+  later; until then the prompt and `regeln.md` rules apply.
 
 ## 9. `invoke_task`
 
-> **Status: Definition, keine Implementierung.** Es gibt bewusst noch keinen
-> Code. Die Umsetzung soll später ein Agent bauen, der die agentone-Harness
-> baut. Bis dahin ist dieser Abschnitt die Referenz.
+`invoke_task` is the single entry point for `task.md` and `workflow.md`.
+There is **no blocking variant**: the return value is an `AgentTaskCall`,
+exactly like a framework task. If you need the value, return the call from a
+task (auto-await) or call `call.get_result()`.
 
 ```python
-result = invoke_task(
+call = invoke_task(
     "timeline/summary_create",
+    session=session,
     raw_file="raw/emails/.../message.md",
 )
-print(result.output)
 ```
 
-### Signatur
+### Signature
 
 ```python
 def invoke_task(
     task: str,
     *,
+    session: Session,
     workspace_root: Path | None = None,
     **inputs,
-) -> TaskResult:
+) -> AgentTaskCall:
     ...
 ```
 
-- `task`: ID (`timeline/summary_create`) oder Pfad zum Task-Ordner. Der
-  Name ist historisch; `invoke_task` löst auch Workflow-IDs gegen
-  `workflow.md` auf.
-- `workspace_root`: Default ist die Workspace-Wurzel (in der Regel das
-  Repo-Verzeichnis).
-- `**inputs`: müssen zu den deklarierten Eingaben passen.
+- `task`: id (`timeline/summary_create`) or path to the definition folder.
+  The name is historical; `invoke_task` also resolves workflow ids against
+  `workflow.md`.
+- `session`: the session the run belongs to. There is no default; cron, CLI
+  and tools pass their own session.
+- `workspace_root`: defaults to the session's workspace root.
+- `**inputs`: must match the declared inputs.
 
-### Ablauf
+### Bound tool variant
 
-```text
-1. task.md finden und Frontmatter + Body laden
-2. Schema validieren (type, inputs, output/outputs, Body)
-3. Eingaben prüfen: required, Typen, Defaults, unbekannte Namen
-4. Body vorbereiten:
-   - prompt/agent: {{platzhalter}} rendern
-   - script: Body als Skript bereitstellen, Eingaben als Umgebungsvariablen
-5. je nach type ausführen:
-   - script: Subprozess
-   - prompt: ein LLM-Call
-   - agent: Agent-Session
-6. Ergebnis gemäß `output`/`outputs` parsen und validieren
-7. TaskResult zurückgeben
+For agents there is a thin wrapper carrying `_session`:
+
+```python
+def workflow_run(_session: Session, task: str, **inputs) -> AgentTaskCall:
+    return invoke_task(task, session=_session, **inputs)
 ```
 
-### Ergebnis
+The wrapper only passes the session through. It is allowlisted per agent in
+the manifest; `invoke_task` itself is not a task-allowlist question.
+
+### Pipeline
+
+```text
+1. Resolve the definition (task.md or workflow.md)
+2. Register the folder in the install repo, derive the tree SHA,
+   get_or_create TaskDefinition / TaskDefinitionVersion
+3. Validate the schema (type, inputs, output/outputs, body)
+4. Validate the inputs: required, types, defaults, unknown names
+5. Create and dispatch the AgentTaskCall on the pinned version
+```
+
+The install repo is the existing content-addressed store
+(`registry/install_repo.py`): the definition folder is synced into the
+scope's install repo and its git tree SHA becomes
+`TaskDefinitionVersion.commit`. At run time the folder is extracted from
+there into `<scope>/var/cache/runtime/<tdv_pk>/`
+(`runtime/runtime_folder.py`), on demand, with the usual `.last_used`
+cleanup. No new cache directory and no new garbage collector.
+
+### Re-invocation
+
+The root call is looked up by `TaskInstance` (the framework dedupes on
+definition version, session, session version and arguments) plus the call
+arguments. If such a call exists and is still active or ended successfully,
+it is returned unchanged — a retried or double-clicked invocation resumes
+the existing run instead of starting a second one. A failed root call
+produces a new call; explicit replay/force options belong to the UI.
+
+Step calls are compiled deterministically from step ids and resolved inputs,
+so the reuse extends to the whole tree: an interrupted run continues with
+the calls that already exist.
+
+### Result
+
+The call ends with a `TaskResult`:
 
 ```python
 @dataclass
@@ -492,6 +593,8 @@ class TaskResult:
     stdout: str
     stderr: str
     error: str | None
+    failed_steps: list[str]      # workflows only
+    step_counts: dict[str, int]  # workflows only
     duration_s: float
 
     @property
@@ -499,93 +602,117 @@ class TaskResult:
         ...
 ```
 
-`outputs` ist immer ein Dict. Bei `output` heißt der einzige Schlüssel
-`result`; ohne Ausgabe ist es leer. `output` ist eine Bequemlichkeit für
-genau eine Ausgabe und wirft bei mehreren einen Fehler. `stdout`/`stderr`
-bleiben für Debugging erhalten. Ein Workflow verkettet
-`result.outputs["name"]` mit dem nächsten Task.
+`outputs` is always a dict. With `output` the only key is `result`; without
+an output it is empty. `output` is a convenience for exactly one output and
+raises with several. For `prompt`/`agent`, `stdout` holds the raw answer
+text (`stderr` is usually empty); for `script` the real process streams.
 
-## 10. Fehler
+`failed_steps` lists the ids of steps that ended in failure, including
+tolerated ones (`on_error: continue`). `step_counts` counts steps per
+outcome: `succeeded`, `failed`, `skipped`, `cancelled`.
 
-| Situation | Verhalten |
+`ok` is `False` when the run failed; a workflow whose only failures were
+tolerated keeps `ok = True` and still lists them in `failed_steps`. A
+workflow chains `result.outputs["name"]` into the next task.
+
+## 10. Errors
+
+| Situation | Behaviour |
 |---|---|
-| `task.md` fehlt | Fehler vor der Ausführung |
-| unbekannter Task-Typ | Fehler vor der Ausführung |
-| Pflicht-Eingabe fehlt | Fehler vor der Ausführung |
-| unbekannter Platzhalter | Fehler vor der Ausführung |
-| `output` und `outputs` gleichzeitig | Fehler vor der Ausführung |
-| Ausgabe-Schlüssel fehlt oder ist überzählig | `ok=False` |
-| reservierter Name als Eingabe | Fehler vor der Ausführung |
-| Script-Exit ≠ 0 | `ok=False`, stderr im Fehler |
-| Timeout | `ok=False` |
-| Ausgabe nicht parsebar | `ok=False` |
-| LLM/Agent liefert nichts | `ok=False` |
+| `task.md` missing | error before dispatch |
+| unknown task type | error before dispatch |
+| required input missing | error before dispatch |
+| unknown placeholder | error before dispatch |
+| `output` and `outputs` together | error before dispatch |
+| output key missing or extra | `ok=False` |
+| reserved name as input | error before dispatch |
+| script exit ≠ 0 | `ok=False`, stderr in the error |
+| timeout | `ok=False` |
+| output not parsable | `ok=False` |
+| LLM/agent returns nothing | `ok=False` |
 
-Definition-Fehler (fehlende Datei, falsches Schema) dürfen eine Exception
-auslösen. Laufzeitfehler landen im `TaskResult`, damit ein Workflow
-entscheiden kann.
+Definition errors (missing file, wrong schema) may raise. Runtime errors land
+in the `TaskResult` so a workflow can decide.
 
-Bei ungültigem JSON wird **nicht** automatisch nachgefasst. Der Schritt
-endet mit `ok=False`. Retries und Reparaturversuche kommen später.
+Invalid JSON is **not** repaired automatically. The step ends with
+`ok=False`. A workflow can retry it; there is no content repair (asking the
+LLM again for JSON).
 
-## 11. Validierung
+## 11. Validation
 
-`invoke_task` prüft vor dem Start:
+`invoke_task` checks before dispatch:
 
-- `type` ist bekannt,
-- `inputs` ist eine Map, jeder Eintrag hat `type` und `description`,
-- höchstens eines von `output` und `outputs` ist gesetzt; beide zusammen
-  sind ein Fehler,
-- jede Ausgabe hat einen bekannten Typ,
-- `outputs` ist eine nicht-leere Map, jeder Eintrag hat `type` und
-  `description`,
-- `script` hat einen nicht-leeren Body,
-- `prompt`/`agent` haben einen nicht-leeren Body,
-- alle `{{platzhalter}}` sind deklariert oder reserviert (nur prompt/agent),
-- Pflicht-Eingaben sind vorhanden,
-- keine unbekannten Eingaben,
-- kein reservierter Name ist deklariert.
+- `type` is known,
+- `inputs` is a map, every entry has `type` and `description`,
+- at most one of `output` and `outputs` is set; both together are an error,
+- every output has a known type,
+- `outputs` is a non-empty map, every entry has `type` and `description`,
+- `script` has a non-empty body,
+- `prompt`/`agent` have a non-empty body,
+- `shell`/`cwd` only for `script`, `model`/`tools`/`max_steps` only for
+  `prompt`/`agent`,
+- `max_steps` is an integer ≥ 1,
+- `timeout` is an integer ≥ 1,
+- all `{{placeholders}}` are declared or reserved (prompt/agent only);
+  brackets escaped with `\{{` do not count as placeholders,
+- required inputs are present,
+- no unknown inputs,
+- no reserved name is declared,
+- the id matches the grammar in §2.
 
-`path`-Eingaben werden **nicht** auf Existenz geprüft. Ob eine Datei
-vorhanden ist, entscheidet die Task selbst.
+`path` inputs are **not** checked for existence. Whether a file exists is up
+to the task.
 
-Optional später:
+Optional later:
 
-- `path`-Ausgaben existieren nach dem Lauf,
-- `enum`-Werte,
-- `pattern` für Strings.
+- `path` outputs exist after the run,
+- `enum` values,
+- `pattern` for strings.
 
-## 12. Mapping der vorhandenen Braindumps
+## 12. Examples from existing flows
 
-| Braindump | Kanonischer Typ | Anmerkung |
+The names come from an external wiki store. The table is illustrative, not
+normative; it shows how existing flows fall into the format.
+
+| Flow | Canonical type | Note |
 |---|---|---|
-| `find_unlinked_raw_files` | `script` | Body ruft Python auf; Braindump nutzt noch `wiki_root`, reserviert ist `workspace_root` |
-| `summary_create` | `agent` | Body ist der Prompt; Output `path` |
-| `summary_doublecheck` | `agent` | Input `timeline_item`; Output `str` oder `none` |
-| `summary_lint` | `script` | Body ruft `$TASK_DIR/lint_timeline_item.py` auf |
-| `daily_summary_create` | `agent` | Input `date`; Output `path` |
-| `daily_summary_doublecheck` | `agent` | Input `summary`/`date`; Output `str` |
-| `monthly_summary_create` | `agent` | Input `month`; Output `path` |
-| `monthly_summary_doublecheck` | `agent` | Input `summary`/`month`; Output `str` |
-| `index_files_update` | `script` | vermutlich `create_index_files.py` |
-| `index_file_doublecheck` | `agent` | Prüft einen Index; Output Report |
-| `ingest_raw_files` | **Workflow** | Braindump enthält eine Schleife, keine Task |
-| `ingest_raw_file` | offen | `task.py` wirkt wie ein falsch benanntes `task.md` |
+| `find_unlinked_raw_files` | `script` | body calls Python |
+| `summary_create` | `agent` | body is the prompt; output `path` |
+| `summary_doublecheck` | `agent` | input `timeline_item`; output `str` or `none` |
+| `summary_lint` | `script` | body calls `$TASK_DIR/lint_timeline_item.py` |
+| `daily_summary_create` | `agent` | input `date`; output `path` |
+| `daily_summary_doublecheck` | `agent` | input `summary`/`date`; output `str` |
+| `monthly_summary_create` | `agent` | input `month`; output `path` |
+| `monthly_summary_doublecheck` | `agent` | input `summary`/`month`; output `str` |
+| `index_files_update` | `script` | probably `create_index_files.py` |
+| `index_file_doublecheck` | `agent` | checks an index; output report |
+| `ingest_raw_files` | **workflow** | contains a loop, so a workflow |
+| `ingest_raw_file` | open | `task.py` looks like a misnamed `task.md` |
 
-Die Aufteilung ist ein Vorschlag. Besonders `index_files_update` und
-`index_file_doublecheck` können auch mehrere Tasks werden.
+The split is a proposal. In particular `index_files_update` and
+`index_file_doublecheck` may also become several tasks.
 
-## 13. Entschieden
+## 13. Decisions
 
-Die früheren offenen Fragen sind beantwortet. Die verbindliche Fassung
-steht in `07-entscheidungen.md` (D13).
-
-| Frage | Entscheidung |
+| Question | Decision |
 |---|---|
-| `inputs` vs. `input` | nur `inputs` |
-| Output-Vertrag automatisch anhängen | nein; der Body enthält die Rückgabeanweisung |
-| JSON-Retry | nein; ungültiges JSON → `ok=False` |
-| Agent-Guardrails | `tools` reicht vorerst; Schreibbereiche später |
-| Pfadauflösung | relativ zur Workspace-Wurzel |
-| `path`-Existenz prüfen | nein, nicht standardmäßig |
-| Interpreter | `bash`, `zsh`, `sh`, `python3` |
+| `inputs` vs. `input` | only `inputs` |
+| appending a return contract | no; the body contains the return instruction |
+| JSON retry | no; invalid JSON → `ok=False` |
+| agent guardrails | `tools` is enough for now; write boundaries later |
+| path resolution | as given; relative to the body's working directory |
+| check `path` existence | no, not by default |
+| interpreter | `bash`, `zsh`, `sh`, `python3` |
+| API shape | `invoke_task` returns an `AgentTaskCall`; no blocking variant |
+| session | explicit parameter; the tool wrapper passes `_session` through |
+| versioning | install-repo tree SHA plus runtime snapshot per run (v1) |
+| snapshot storage | install repo + `var/cache/runtime/<tdv_pk>/`, no new cache |
+| reserved names | see §5; applies to `task.md` and `workflow.md` |
+| definition ids | `/`-separated `[a-z][a-z0-9_]*` segments, nested allowed |
+| `tools` semantics | absent = inherited; `[]` = no tools |
+| `model` | session model in v1; only `default` accepted |
+| agent session | fresh child session per step, never a fork |
+| skipped steps | own terminal state `ENDED_SKIPPED` |
+| failed `map` item | one failed item fails the step; tolerance belongs in the task |
+| gates | mapped onto `ask_user` (`HALTED_APPROVAL`) |
+| re-invocation | reuses the existing calls for the same instance and args |

@@ -78,6 +78,49 @@ class CallScheduler:
     # ------------------------------------------------------------------
 
     @staticmethod
+    def _ref_failure_policy(task_call_id: int) -> str:
+        """How a call reacts when an argument reference does not succeed.
+
+        ``cancel`` (default) — existing behaviour: stop/cancel the dependent.
+        ``skip``   — end the dependent ``ENDED_SKIPPED`` (workflow parse stage).
+        ``wait``   — ignore the failure and keep waiting; the call runs once
+                     every reference ended (``workflow_collect`` with its
+                     ``tolerate_missing_refs`` behaviour).
+
+        The policy is read from the call arguments (``__on_ref_failure__``) so
+        it travels with the call and survives restarts.
+        """
+        from server.models.tasks.agent_task_call import AgentTaskCall
+
+        args = (
+            AgentTaskCall.objects.filter(pk=task_call_id)
+            .values_list("carguments_json", flat=True)
+            .first()
+        )
+        value = args.get("__on_ref_failure__") if isinstance(args, dict) else None
+        return value if value in ("cancel", "skip", "wait") else "cancel"
+
+    @staticmethod
+    def _skip_dependent(
+        task_call_id: int, last_taskrun_id: int, status_detail: TaskCallStatusDetail
+    ) -> None:
+        """End *task_call_id* ``ENDED_SKIPPED`` and propagate."""
+        if TaskCallStateMachine.skip(task_call_id):
+            CallScheduler._on_taskcall_ended(task_call_id, last_taskrun_id, status_detail)
+            return
+        CallScheduler._cancel_safe(task_call_id, last_taskrun_id, status_detail)
+
+    @staticmethod
+    def _wait_if_refs_pending(task_call_id: int) -> None:
+        """Continue only when every argument reference has ended."""
+        from server.models.tasks.agent_task_call import AgentTaskCall
+
+        tc = AgentTaskCall.objects.get(pk=task_call_id)
+        if tc.taskcall_arg_references.exclude(status=TaskCallStatus.ENDED).exists():
+            return
+        CallScheduler.on_all_arg_reference_tasks_ended(task_call_id)
+
+    @staticmethod
     def on_arg_reference_task_ended(
         task_call_id: int,
         last_taskrun_id: int,
@@ -87,12 +130,28 @@ class CallScheduler:
         Called when one of the argument-reference tasks has finished.
 
         If the referenced task was stopped or failed, this call is also
-        stopped/cancelled.  Otherwise, once **all** argument references have
-        ended, :meth:`on_all_arg_reference_tasks_ended` is invoked.
+        stopped/cancelled — unless its ``__on_ref_failure__`` policy says
+        ``wait`` (gatherer) or ``skip`` (workflow parse stage).  A skipped
+        prerequisite skips the dependent.  Otherwise, once **all** argument
+        references have ended, :meth:`on_all_arg_reference_tasks_ended` is
+        invoked.
         """
         print("required_task_call_ended", task_call_id)
+        policy = CallScheduler._ref_failure_policy(task_call_id)
+
+        if related_call_status == TaskCallStatusDetail.ENDED_SKIPPED:
+            if policy == "wait":
+                CallScheduler._wait_if_refs_pending(task_call_id)
+                return
+            CallScheduler._skip_dependent(
+                task_call_id, last_taskrun_id, TaskCallStatusDetail.ENDED_SKIPPED
+            )
+            return
 
         if related_call_status == TaskCallStatusDetail.ENDED_STOPPED:
+            if policy == "wait":
+                CallScheduler._wait_if_refs_pending(task_call_id)
+                return
             if TaskCallStateMachine.stop(task_call_id, TaskCallStatusDetail.WAITING_DEPENDENCY):
                 CallScheduler._on_taskcall_ended(
                     task_call_id, last_taskrun_id, TaskCallStatusDetail.ENDED_STOPPED
@@ -105,6 +164,14 @@ class CallScheduler:
                 "required_task_call NOT ENDED_SUCCESS, TaskCallStatusDetail.ENDED_CANCELLED",
                 related_call_status,
             )
+            if policy == "wait":
+                CallScheduler._wait_if_refs_pending(task_call_id)
+                return
+            if policy == "skip":
+                CallScheduler._skip_dependent(
+                    task_call_id, last_taskrun_id, TaskCallStatusDetail.ENDED_SKIPPED
+                )
+                return
             if TaskCallStateMachine.cancel(task_call_id, TaskCallStatusDetail.WAITING_DEPENDENCY):
                 CallScheduler._on_taskcall_ended(
                     task_call_id, last_taskrun_id, TaskCallStatusDetail.ENDED_CANCELLED
@@ -115,11 +182,7 @@ class CallScheduler:
                 CallScheduler._cancel_safe(task_call_id, last_taskrun_id, TaskCallStatusDetail.ENDED_CANCELLED)
             return
 
-        tc = AgentTaskCall.objects.get(pk=task_call_id)
-        # Check if ANY of the tasks it lists as arguments are still unfinished
-        if tc.taskcall_arg_references.exclude(status=TaskCallStatus.ENDED).exists():
-            return  # Still waiting for other arguments
-        CallScheduler.on_all_arg_reference_tasks_ended(task_call_id)
+        CallScheduler._wait_if_refs_pending(task_call_id)
 
     @staticmethod
     def on_all_arg_reference_tasks_ended(task_call_id: int) -> None:
@@ -140,26 +203,45 @@ class CallScheduler:
         print("all_required_task_calls_ended", task_call_id)
 
         tc = AgentTaskCall.objects.get(pk=task_call_id)
+        policy = CallScheduler._ref_failure_policy(task_call_id)
+
+        # A skipped dependency skips this call too (unless it is a gatherer).
+        if policy != "wait" and tc.taskcall_arg_references.filter(
+            status_detail=TaskCallStatusDetail.ENDED_SKIPPED
+        ).exists():
+            CallScheduler._skip_dependent(
+                task_call_id, 0, TaskCallStatusDetail.ENDED_SKIPPED
+            )
+            return
 
         # Verify ALL arg references ended successfully.  If any dependency
         # failed, was cancelled, or stopped, this call must not proceed.
         # (The per-dependency callback in on_arg_reference_task_ended handles
         # the common case, but a race where a later dependency succeeds after
         # an earlier one failed can reach here with mixed outcomes.)
-        failed_refs = tc.taskcall_arg_references.filter(
-            status=TaskCallStatus.ENDED
-        ).exclude(
-            status_detail=TaskCallStatusDetail.ENDED_SUCCESS
-        )
-        if failed_refs.exists():
-            print(
-                f"  # DEPENDENCY FAILED: call {task_call_id} has "
-                f"{failed_refs.count()} failed/cancelled arg refs, cancelling"
+        if policy != "wait":
+            failed_refs = tc.taskcall_arg_references.filter(
+                status=TaskCallStatus.ENDED
+            ).exclude(
+                status_detail__in=[
+                    TaskCallStatusDetail.ENDED_SUCCESS,
+                    TaskCallStatusDetail.ENDED_SKIPPED,
+                ]
             )
-            CallScheduler._cancel_safe(
-                task_call_id, 0, TaskCallStatusDetail.ENDED_CANCELLED
-            )
-            return
+            if failed_refs.exists():
+                print(
+                    f"  # DEPENDENCY FAILED: call {task_call_id} has "
+                    f"{failed_refs.count()} failed/cancelled arg refs"
+                )
+                if policy == "skip":
+                    CallScheduler._skip_dependent(
+                        task_call_id, 0, TaskCallStatusDetail.ENDED_SKIPPED
+                    )
+                else:
+                    CallScheduler._cancel_safe(
+                        task_call_id, 0, TaskCallStatusDetail.ENDED_CANCELLED
+                    )
+                return
 
         # --- Guardrail checks ---
         CallScheduler._guardrail_shell_check(task_call_id)
@@ -472,10 +554,11 @@ class CallScheduler:
 
     @staticmethod
     def _question_gate_check(task_call_id: int) -> None:
-        """Park valid ``ask_user`` calls so the user can answer them."""
+        """Park valid ``ask_user``/``workflow_gate`` calls for the user."""
         from server.models.tasks.agent_task_call import AgentTaskCall
         from runtime.user_questions import (
             ASK_USER_TOOL_NAME,
+            WORKFLOW_GATE_TASK_NAME,
             normalize_questions,
             validate_questions,
         )
@@ -486,22 +569,23 @@ class CallScheduler:
             return
 
         task_name = getattr(tc.task_definition, "name", "") if tc.task_definition else ""
-        if task_name != ASK_USER_TOOL_NAME:
+        if task_name not in (ASK_USER_TOOL_NAME, WORKFLOW_GATE_TASK_NAME):
             return
         if tc.requires_approval:
             return
 
+        is_gate = task_name == WORKFLOW_GATE_TASK_NAME
         args = dict(tc.carguments_json or {})
         # Resolve any GenericContent references in the stored arguments
         args = resolve_generic_content_refs(args)
-        ok, reason = validate_questions(args.get("questions"))
+        ok, reason = validate_questions(args.get("questions"), gate=is_gate)
         if not ok:
             print(f"  # ASK_USER: invalid questions, letting tool report: {reason[:80]}")
             return
 
         # Never trust LLM-supplied answers — the user answers via the card.
         args.pop("answers", None)
-        count = len(normalize_questions(args.get("questions")))
+        count = len(normalize_questions(args.get("questions"), gate=is_gate))
         tc.atomic_update(
             carguments_json=args,
             requires_approval=True,
@@ -530,6 +614,7 @@ class CallScheduler:
         from server.models.tasks.agent_task_call import AgentTaskCall
         from runtime.user_questions import (
             ASK_USER_TOOL_NAME,
+            WORKFLOW_GATE_TASK_NAME,
             all_answered,
             normalize_questions,
             validate_answers,
@@ -542,14 +627,15 @@ class CallScheduler:
         if call.status_detail != TaskCallStatusDetail.HALTED_APPROVAL:
             return False, "This question is no longer awaiting answers."
         task_name = call.task_definition.name if call.task_definition else ""
-        if task_name != ASK_USER_TOOL_NAME:
+        if task_name not in (ASK_USER_TOOL_NAME, WORKFLOW_GATE_TASK_NAME):
             return False, "This call is not a user question."
+        is_gate = task_name == WORKFLOW_GATE_TASK_NAME
 
         args = dict(call.carguments_json or {})
         # Resolve any GenericContent references in the stored arguments
         args = resolve_generic_content_refs(args)
-        questions = normalize_questions(args.get("questions"))
-        ok, reason = validate_questions(args.get("questions"))
+        questions = normalize_questions(args.get("questions"), gate=is_gate)
+        ok, reason = validate_questions(args.get("questions"), gate=is_gate)
         if not ok:
             return False, f"Invalid questions: {reason}"
 
@@ -1113,7 +1199,19 @@ class CallScheduler:
 
         from server.models.tasks.agent_task_run import AgentTaskRun
 
-        taskrun = AgentTaskRun.create(agent_task_call=taskcall, args=args, kwargs=kwargs)
+        taskrun = AgentTaskRun.create(
+            agent_task_call=taskcall,
+            args=args,
+            kwargs=kwargs,
+            # The call is the source of truth for scheduling options: a call
+            # may override the definition's tolerance/limits (e.g. a workflow
+            # step with ``on_error: continue`` sets ``max_subtask_errors=1``).
+            time_limit=taskcall.time_limit,
+            max_subtask_errors=taskcall.max_subtask_errors,
+            max_subtask_error_rate=taskcall.max_subtask_error_rate,
+            limit_subtask_parallel_runs=taskcall.limit_subtask_parallel_runs,
+            limit_per_instance_parallel_runs=taskcall.limit_per_instance_parallel_runs,
+        )
         if taskrun is None:
             task_name = (
                 taskcall.task_definition.name
@@ -1431,7 +1529,7 @@ class CallScheduler:
             ).exclude(status=TaskCallStatus.ENDED).exists()
             if not refs_pending and TaskCallStateMachine.schedule_retry(call.pk, call.retry_delay, call.max_retries):
                 return
-            if TaskCallStateMachine.fail(call.pk):
+            if TaskCallStateMachine.fail(call.pk, result_run_id=taskrun_id):
                 CallScheduler._on_taskcall_ended(
                     call.pk, taskrun_id, TaskCallStatusDetail.ENDED_FAILURE_EXCEPTION
                 )

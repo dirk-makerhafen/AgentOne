@@ -80,6 +80,15 @@ _VALID_TRANSITIONS: frozenset[tuple[TaskCallStatusDetail, TaskCallStatusDetail]]
     (TaskCallStatusDetail.WAITING_DEPENDENCY, TaskCallStatusDetail.ENDED_CANCELLED),
     (TaskCallStatusDetail.WAITING_SUBTASKS_OR_HOOKS,    TaskCallStatusDetail.ENDED_CANCELLED),
 
+    # Skip: a step condition was false or a dependency was skipped.  Terminal,
+    # never retried, and not a failure (workflow layer).
+    (TaskCallStatusDetail.NEW,                TaskCallStatusDetail.ENDED_SKIPPED),
+    (TaskCallStatusDetail.WAITING_RETRY,      TaskCallStatusDetail.ENDED_SKIPPED),
+    (TaskCallStatusDetail.WAITING_DEPENDENCY, TaskCallStatusDetail.ENDED_SKIPPED),
+    (TaskCallStatusDetail.WAITING_QUEUE,      TaskCallStatusDetail.ENDED_SKIPPED),
+    (TaskCallStatusDetail.ACTIVE_QUEUED,      TaskCallStatusDetail.ENDED_SKIPPED),
+    (TaskCallStatusDetail.ACTIVE_RUNNING,     TaskCallStatusDetail.ENDED_SKIPPED),
+
     # Direct cancel from NEW/WAITING_RETRY (no need to chain through WAITING_DEPENDENCY)
     (TaskCallStatusDetail.NEW,                TaskCallStatusDetail.ENDED_CANCELLED),
     (TaskCallStatusDetail.WAITING_RETRY,      TaskCallStatusDetail.ENDED_CANCELLED),
@@ -445,8 +454,13 @@ class TaskCallStateMachine:
         return updated
 
     @staticmethod
-    def fail(call_id: int) -> bool:
-        """``ACTIVE_RUNNING`` **or** ``WAITING_SUBTASKS_OR_HOOKS`` → ``ENDED_FAILURE_EXCEPTION`` (retries exhausted)."""
+    def fail(call_id: int, result_run_id: int | None = None) -> bool:
+        """``ACTIVE_RUNNING`` **or** ``WAITING_SUBTASKS_OR_HOOKS`` → ``ENDED_FAILURE_EXCEPTION`` (retries exhausted).
+
+        With *result_run_id* the failed call keeps a resolvable result, so a
+        workflow failure still exposes its full ``TaskResult`` (``ok=False``,
+        ``failed_steps``) instead of ending with ``None``.
+        """
         from server.models.tasks.agent_task_call import AgentTaskCall
 
         fields = {
@@ -455,6 +469,8 @@ class TaskCallStateMachine:
             "ended_at": timezone.now(),
             "updated_at": timezone.now(),
         }
+        if result_run_id is not None:
+            fields["taskcall_result_run_id"] = result_run_id
         previous = _snapshot_fields(call_id, fields)
         updated = AgentTaskCall.objects.filter(
             pk=call_id,
@@ -512,6 +528,39 @@ class TaskCallStateMachine:
             to_detail=TaskCallStatusDetail.ENDED_STOPPED,
             extra={"ended_at": timezone.now()},
         )
+
+    @staticmethod
+    def skip(call_id: int) -> bool:
+        """``*`` → ``ENDED_SKIPPED``.
+
+        A step whose ``when`` is false, or a dependent whose prerequisite was
+        skipped.  Skipping is terminal and is *not* a failure: no retry, no
+        error tolerance, dependents skip too.  Accepts every non-terminal
+        state in one atomic update, mirroring :meth:`wait_for_hooks`.
+        """
+        from server.models.tasks.agent_task_call import AgentTaskCall
+
+        fields = {
+            "status": TaskCallStatus.ENDED,
+            "status_detail": TaskCallStatusDetail.ENDED_SKIPPED,
+            "ended_at": timezone.now(),
+            "updated_at": timezone.now(),
+        }
+        previous = _snapshot_fields(call_id, fields)
+        updated = AgentTaskCall.objects.filter(
+            pk=call_id,
+            status_detail__in=[
+                TaskCallStatusDetail.NEW,
+                TaskCallStatusDetail.WAITING_RETRY,
+                TaskCallStatusDetail.WAITING_DEPENDENCY,
+                TaskCallStatusDetail.WAITING_QUEUE,
+                TaskCallStatusDetail.ACTIVE_QUEUED,
+                TaskCallStatusDetail.ACTIVE_RUNNING,
+            ],
+        ).update(**fields) > 0
+        if updated:
+            _publish_call_event(call_id, "update", data=fields, previous=previous)
+        return updated
 
     @staticmethod
     def rate_limit(call_id: int) -> bool:

@@ -132,11 +132,14 @@ class InstallRepo:
     def for_task_definition_version(cls, tdv: object) -> "InstallRepo":
         """Resolve the install repo that owns *tdv*.
 
-        Inspects ``tdv.task_definition.parent_project`` to decide global vs
-        per-project.
+        Inspects ``tdv.task_definition.parent_workspace`` / ``parent_project``
+        to decide global vs per-workspace vs per-project.
         """
-        parent_project = getattr(getattr(tdv, "task_definition", None),
-                                 "parent_project", None)
+        task_definition = getattr(tdv, "task_definition", None)
+        parent_workspace = getattr(task_definition, "parent_workspace", None)
+        if parent_workspace is not None:
+            return cls.for_workspace(parent_workspace)
+        parent_project = getattr(task_definition, "parent_project", None)
         if parent_project is not None:
             return cls.for_project(parent_project)
         return cls.for_global()

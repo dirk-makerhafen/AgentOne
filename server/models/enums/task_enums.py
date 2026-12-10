@@ -11,6 +11,13 @@ class TaskExecutionMode(models.TextChoices):
     CHAIN = "CHAIN"  # sequential t1 -> t2 -> t3
     GROUP = "GROUP"  # parallel [a,b,c] -> join
     MAP = "MAP"  # legacy: not dispatchable; use the core `map` task instead
+    # Workflow layer: one task.md (prompt/agent/script) executed by
+    # ``runtime.workflows.execute``; the definition is the authorization unit
+    # and is not resolved through the session's task allowlist.
+    WORKFLOW_TASK = "WORKFLOW_TASK"
+    # Workflow layer: a workflow.md graph compiled into AgentTaskCalls at run
+    # time.
+    WORKFLOW = "WORKFLOW"
 
 
 class TaskSchedulerStrategy(models.TextChoices):
@@ -28,8 +35,8 @@ class TaskType(models.TextChoices):
     COMMAND = "COMMAND"  # user commands like /stop, /retry
     TASK = "TASK"  # normal function – core business logic
     TOOL = "TOOL"  # LLM-callable, optional bound/unbound
-    WEBAPI = "WEBAPI"  # JSON API
-    WEBVIEW = "WEBVIEW"  # HTML VIEW
+    WEBAPI = "WEBAPI"  # JSON API       # may be deprecated, not used for long time.
+    WEBVIEW = "WEBVIEW"  # HTML VIEW    # may be deprecated, not used for long time.
 
 
 class TaskCallStatus(models.TextChoices):
@@ -66,6 +73,9 @@ class TaskCallStatusDetail(models.TextChoices):
     ENDED_FAILURE_LOGIC = "ENDED_FAILURE_LOGIC", "Logical/Quality Failure"
     ENDED_CANCELLED = "ENDED_CANCELLED", "Cancelled before launch"
     ENDED_STOPPED = "ENDED_STOPPED", "Stopped after launch"
+    # Skipped by a step condition or because a dependency was skipped.  Not a
+    # failure, never retried, and it does not count against error tolerance.
+    ENDED_SKIPPED = "ENDED_SKIPPED", "Skipped by condition or dependency"
 
 
 class TaskRunStatus(models.TextChoices):

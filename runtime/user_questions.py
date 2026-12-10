@@ -33,10 +33,16 @@ MIN_OPTIONS = 2
 MAX_HEADER_LEN = 12
 
 ASK_USER_TOOL_NAME = "ask_user"
+#: Workflow human gate — parks like ``ask_user`` but has no fixed action limit.
+WORKFLOW_GATE_TASK_NAME = "workflow_gate"
 
 
-def normalize_questions(questions: Any) -> list[dict[str, Any]]:
-    """Return the canonical form of *questions* (assumes valid)."""
+def normalize_questions(questions: Any, *, gate: bool = False) -> list[dict[str, Any]]:
+    """Return the canonical form of *questions* (assumes valid).
+
+    With ``gate`` the header is optional and not truncated to the LLM-facing
+    twelve characters.
+    """
     normalized: list[dict[str, Any]] = []
     for q in questions or []:
         if not isinstance(q, dict):
@@ -49,17 +55,22 @@ def normalize_questions(questions: Any) -> list[dict[str, Any]]:
                 "label": str(o.get("label", "")),
                 "description": str(o.get("description", "")),
             })
+        header = str(q.get("header", ""))
         normalized.append({
             "question": str(q.get("question", "")),
-            "header": str(q.get("header", ""))[:MAX_HEADER_LEN],
+            "header": header if gate else header[:MAX_HEADER_LEN],
             "options": options,
             "multiSelect": bool(q.get("multiSelect", False)),
         })
     return normalized
 
 
-def validate_questions(questions: Any) -> tuple[bool, str]:
-    """Check the LLM-supplied ``questions`` argument.
+def validate_questions(questions: Any, *, gate: bool = False) -> tuple[bool, str]:
+    """Check the ``questions`` argument.
+
+    The LLM-facing ``ask_user`` tool is strict (1–4 questions, 2–4 options
+    each, short header).  A workflow gate bypasses those limits: at least one
+    action, no upper bound, and a free-text title instead of a header.
 
     Returns:
         ``(True, "")`` when valid, else ``(False, reason)`` describing the
@@ -67,7 +78,7 @@ def validate_questions(questions: Any) -> tuple[bool, str]:
     """
     if not isinstance(questions, list) or not questions:
         return False, "questions must be a non-empty list of 1-4 questions."
-    if len(questions) > MAX_QUESTIONS:
+    if not gate and len(questions) > MAX_QUESTIONS:
         return False, (
             f"Ask at most {MAX_QUESTIONS} questions per call "
             f"(got {len(questions)}). Split the rest into a follow-up call."
@@ -79,13 +90,16 @@ def validate_questions(questions: Any) -> tuple[bool, str]:
         if not str(q.get("question", "")).strip():
             return False, f"{where} needs a non-empty question text."
         options = q.get("options")
-        if not isinstance(options, list) or not (
-            MIN_OPTIONS <= len(options) <= MAX_OPTIONS
-        ):
+        count = len(options) if isinstance(options, list) else 0
+        if not isinstance(options, list):
+            return False, f"{where} needs a list of options."
+        if gate:
+            if count < 1:
+                return False, f"{where} needs at least one option."
+        elif not (MIN_OPTIONS <= count <= MAX_OPTIONS):
             return False, (
                 f"{where} needs {MIN_OPTIONS}-{MAX_OPTIONS} options "
-                "(got "
-                f"{len(options) if isinstance(options, list) else 'none'})."
+                f"(got {count if count else 'none'})."
             )
         for j, o in enumerate(options):
             if not isinstance(o, dict) or not str(o.get("label", "")).strip():

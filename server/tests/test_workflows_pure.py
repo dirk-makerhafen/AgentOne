@@ -1,0 +1,592 @@
+"""Pure tests for the workflow layer: parsing, validation, references, types.
+
+No database and no scheduler — these cover the authoring contract from
+``docs/workflow-gedanken/08-task-format.md`` and ``09-workflow-format.md``.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from runtime.workflows import expressions, references, types, validate
+from runtime.workflows.definitions import TaskDef
+from runtime.workflows.errors import DefinitionError, WorkflowValidationError
+from runtime.workflows.parser import load_definition, parse_workflow_file
+
+
+# ---------------------------------------------------------------------------
+# helpers
+# ---------------------------------------------------------------------------
+
+def write_task(folder: Path, frontmatter: str, body: str = "Do the thing.") -> Path:
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / "task.md"
+    path.write_text(f"---\n{frontmatter.strip()}\n---\n{body}\n", encoding="utf-8")
+    return path
+
+
+def write_workflow(folder: Path, frontmatter: str, steps: str, prose: str = "") -> Path:
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / "workflow.md"
+    path.write_text(
+        f"---\n{frontmatter.strip()}\n---\n{prose}\n\n```yaml\n{steps.strip()}\n```\n",
+        encoding="utf-8",
+    )
+    return path
+
+
+def make_task(tmp_path: Path, name: str, frontmatter: str, body: str = "Do it.") -> TaskDef:
+    folder = tmp_path / "workflows" / name
+    write_task(folder, frontmatter, body)
+    definition = load_definition(folder)
+    definition.id = name
+    return definition
+
+
+def fake_resolver(mapping):
+    def resolve(target_id: str):
+        if target_id not in mapping:
+            raise WorkflowValidationError(f"unknown target {target_id}")
+        return mapping[target_id]
+
+    return resolve
+
+
+# ---------------------------------------------------------------------------
+# parsing
+# ---------------------------------------------------------------------------
+
+def test_parse_task_inputs_and_output(tmp_path):
+    folder = tmp_path / "workflows" / "timeline" / "summary_create"
+    write_task(
+        folder,
+        """
+type: agent
+title: Create entry
+description: Turns a raw file into a timeline entry.
+inputs:
+  raw_file:
+    type: path
+    description: Path to the raw file
+    required: true
+  limit:
+    type: int
+    description: Maximum number
+    required: false
+    default: 50
+output:
+  type: path
+  description: Created file
+""",
+    )
+    definition = load_definition(folder)
+    assert definition.type == "agent"
+    assert definition.id == "timeline/summary_create"
+    assert definition.inputs["raw_file"].required is True
+    assert definition.inputs["limit"].default == 50
+    assert definition.inputs["limit"].required is False
+    assert definition.output.type == "path"
+    validate.validate_task(definition)
+
+
+def test_parse_named_outputs_and_rejects_output_together(tmp_path):
+    folder = tmp_path / "workflows" / "x" / "y"
+    write_task(
+        folder,
+        """
+type: prompt
+outputs:
+  summary:
+    type: path
+    description: file
+  issues:
+    type: list[str]
+    description: problems
+""",
+    )
+    definition = load_definition(folder)
+    assert set(definition.outputs) == {"summary", "issues"}
+    assert definition.has_exactly_one_output is False
+
+    write_task(
+        folder,
+        """
+type: prompt
+output:
+  type: str
+outputs:
+  a:
+    type: str
+""",
+    )
+    with pytest.raises(WorkflowValidationError):
+        load_definition(folder)
+
+
+def test_folder_with_both_files_is_rejected(tmp_path):
+    folder = tmp_path / "workflows" / "a" / "b"
+    write_task(folder, "type: prompt")
+    (folder / "workflow.md").write_text("---\ntype: workflow\n---\n", encoding="utf-8")
+    with pytest.raises(DefinitionError):
+        load_definition(folder)
+
+
+def test_workflow_requires_exactly_one_steps_block(tmp_path):
+    folder = tmp_path / "workflows" / "a" / "b"
+    path = write_workflow(
+        folder,
+        "type: workflow\noutputs:\n  out:\n    type: str\n    from: \"{{ steps.one.output }}\"",
+        "steps:\n  - id: one\n    task: a/one",
+    )
+    text = path.read_text(encoding="utf-8")
+    path.write_text(
+        text + "\n```yaml\nsteps:\n  - id: two\n    task: a/one\n```\n", encoding="utf-8"
+    )
+    with pytest.raises(WorkflowValidationError):
+        parse_workflow_file(path, "a/b")
+
+    path.write_text(text, encoding="utf-8")
+    definition = parse_workflow_file(path, "a/b")
+    assert [step.id for step in definition.steps] == ["one"]
+
+
+def test_workflow_without_steps_block_is_rejected(tmp_path):
+    folder = tmp_path / "workflows" / "a" / "b"
+    folder.mkdir(parents=True)
+    path = folder / "workflow.md"
+    path.write_text("---\ntype: workflow\n---\njust prose\n", encoding="utf-8")
+    with pytest.raises(WorkflowValidationError):
+        parse_workflow_file(path, "a/b")
+
+
+# ---------------------------------------------------------------------------
+# workflow validation
+# ---------------------------------------------------------------------------
+
+def build_workflow(tmp_path, steps: str, frontmatter: str = "type: workflow", prose: str = ""):
+    folder = tmp_path / "workflows" / "demo" / "run"
+    path = write_workflow(folder, frontmatter, steps, prose=prose)
+    return parse_workflow_file(path, "demo/run")
+
+
+def base_tasks(tmp_path):
+    find = make_task(
+        tmp_path,
+        "demo/find",
+        """
+type: script
+output:
+  type: list[path]
+""",
+        "echo x",
+    )
+    create = make_task(
+        tmp_path,
+        "demo/create",
+        """
+type: agent
+inputs:
+  raw_file:
+    type: path
+    description: raw
+output:
+  type: path
+""",
+        "Read {{raw_file}}",
+    )
+    report = make_task(
+        tmp_path,
+        "demo/report",
+        """
+type: script
+inputs:
+  results:
+    type: list[path]
+    description: results
+output:
+  type: str
+""",
+        "echo x",
+    )
+    return {"demo/find": find, "demo/create": create, "demo/report": report}
+
+
+def test_valid_workflow_compiles_graph(tmp_path):
+    tasks = base_tasks(tmp_path)
+    definition = build_workflow(
+        tmp_path,
+        """
+steps:
+  - id: find
+    task: demo/find
+  - id: create
+    task: demo/create
+    map: "{{ steps.find.output }}"
+    as: raw_file
+    inputs:
+      raw_file: "{{ raw_file }}"
+  - id: report
+    task: demo/report
+    inputs:
+      results: "{{ steps.create.output }}"
+""",
+    )
+    validate.validate_workflow(definition, fake_resolver(tasks))
+    create = definition.step_by_id("create")
+    assert create.element_type == "path"
+    assert definition.step_by_id("report").output_type == "str"
+
+
+def test_duplicate_step_ids_are_rejected(tmp_path):
+    tasks = base_tasks(tmp_path)
+    definition = build_workflow(
+        tmp_path,
+        """
+steps:
+  - id: find
+    task: demo/find
+  - id: find
+    task: demo/find
+""",
+    )
+    with pytest.raises(WorkflowValidationError):
+        validate.validate_workflow(definition, fake_resolver(tasks))
+
+
+def test_map_without_as_is_rejected(tmp_path):
+    tasks = base_tasks(tmp_path)
+    definition = build_workflow(
+        tmp_path,
+        """
+steps:
+  - id: find
+    task: demo/find
+  - id: create
+    task: demo/create
+    map: "{{ steps.find.output }}"
+    inputs:
+      raw_file: "x"
+""",
+    )
+    with pytest.raises(WorkflowValidationError):
+        validate.validate_workflow(definition, fake_resolver(tasks))
+
+
+def test_on_error_continue_on_map_is_rejected(tmp_path):
+    tasks = base_tasks(tmp_path)
+    definition = build_workflow(
+        tmp_path,
+        """
+steps:
+  - id: find
+    task: demo/find
+  - id: create
+    task: demo/create
+    map: "{{ steps.find.output }}"
+    as: raw_file
+    on_error: continue
+    inputs:
+      raw_file: "{{ raw_file }}"
+""",
+    )
+    with pytest.raises(WorkflowValidationError):
+        validate.validate_workflow(definition, fake_resolver(tasks))
+
+
+def test_unknown_step_input_is_rejected(tmp_path):
+    tasks = base_tasks(tmp_path)
+    definition = build_workflow(
+        tmp_path,
+        """
+steps:
+  - id: find
+    task: demo/find
+    inputs:
+      nope: 1
+""",
+    )
+    with pytest.raises(WorkflowValidationError):
+        validate.validate_workflow(definition, fake_resolver(tasks))
+
+
+def test_unknown_reference_is_rejected(tmp_path):
+    tasks = base_tasks(tmp_path)
+    definition = build_workflow(
+        tmp_path,
+        """
+steps:
+  - id: report
+    task: demo/report
+    inputs:
+      results: "{{ steps.ghost.output }}"
+""",
+    )
+    with pytest.raises(WorkflowValidationError):
+        validate.validate_workflow(definition, fake_resolver(tasks))
+
+
+def test_cycle_is_rejected(tmp_path):
+    tasks = base_tasks(tmp_path)
+    definition = build_workflow(
+        tmp_path,
+        """
+steps:
+  - id: a
+    task: demo/report
+    needs: [b]
+    inputs:
+      results: []
+  - id: b
+    task: demo/report
+    needs: [a]
+    inputs:
+      results: []
+""",
+    )
+    with pytest.raises(WorkflowValidationError):
+        validate.validate_workflow(definition, fake_resolver(tasks))
+
+
+def test_type_mismatch_is_rejected(tmp_path):
+    tasks = base_tasks(tmp_path)
+    definition = build_workflow(
+        tmp_path,
+        """
+steps:
+  - id: find
+    task: demo/find
+  - id: report
+    task: demo/report
+    inputs:
+      results: "{{ steps.find.output }}"
+""",
+    )
+    # Both are list[path], so this one is fine.
+    validate.validate_workflow(definition, fake_resolver(tasks))
+
+    definition = build_workflow(
+        tmp_path,
+        """
+steps:
+  - id: find
+    task: demo/find
+  - id: create
+    task: demo/create
+    inputs:
+      raw_file: "{{ steps.find.output }}"
+""",
+    )
+    with pytest.raises(WorkflowValidationError):
+        validate.validate_workflow(definition, fake_resolver(tasks))
+
+
+def test_gate_validation(tmp_path):
+    definition = build_workflow(
+        tmp_path,
+        """
+steps:
+  - id: review
+    gate:
+      title: "Review"
+      instructions: "Check it"
+      actions:
+        - id: approve
+          label: "Approve"
+""",
+    )
+    validate.validate_workflow(definition, fake_resolver({}))
+    gate = definition.step_by_id("review")
+    assert gate.reference_types()["outputs.decision"] == "str"
+
+
+def test_gate_rejects_duplicate_actions_and_map(tmp_path):
+    definition = build_workflow(
+        tmp_path,
+        """
+steps:
+  - id: review
+    gate:
+      actions:
+        - id: ok
+          label: "OK"
+        - id: ok
+          label: "Again"
+""",
+    )
+    with pytest.raises(WorkflowValidationError):
+        validate.validate_workflow(definition, fake_resolver({}))
+
+    definition = build_workflow(
+        tmp_path,
+        """
+steps:
+  - id: review
+    gate:
+      actions:
+        - id: ok
+          label: "OK"
+    map: "{{ inputs.things }}"
+    as: thing
+""",
+    )
+    with pytest.raises(WorkflowValidationError):
+        validate.validate_workflow(definition, fake_resolver({}))
+
+
+def test_gate_normalization_with_many_and_one_action():
+    from runtime.workflows.definitions import GateAction, GateDef
+    from runtime.workflows.gates import gate_call_kwargs, normalize_decision
+    from runtime.user_questions import validate_questions
+
+    actions = [
+        GateAction(id=f"a{i}", label=f"Action {i}", description="")
+        for i in range(6)
+    ]
+    gate = GateDef(title="Review amount 12.50", instructions="Check it", actions=tuple(actions))
+    question = gate_call_kwargs(gate, "Review amount 12.50", "Check it", step_id="review")
+    self_ok, reason = validate_questions(question["questions"], gate=True)
+    assert self_ok, reason
+    # The LLM-facing limits would reject six options.
+    strict_ok, _ = validate_questions(question["questions"])
+    assert strict_ok is False
+
+    single = GateDef(title="OK?", actions=(GateAction(id="ok", label="OK"),))
+    single_kwargs = gate_call_kwargs(single, "OK?", "", step_id="s")
+    assert validate_questions(single_kwargs["questions"], gate=True)[0] is True
+    assert validate_questions(single_kwargs["questions"])[0] is False
+
+    decided = normalize_decision(
+        question["questions"], question["actions"], {question["questions"][0]["question"]: "Action 3"},
+        allow_free_text=False,
+    )
+    assert decided == {"decision": "a3", "comment": ""}
+    free = normalize_decision(
+        question["questions"], question["actions"],
+        {question["questions"][0]["question"]: "needs a second opinion"},
+        allow_free_text=True,
+    )
+    assert free == {"decision": None, "comment": "needs a second opinion"}
+
+
+def test_task_validation_rules(tmp_path):
+    folder = tmp_path / "workflows" / "a" / "b"
+    write_task(folder, "type: script\nshell: perl")
+    definition = load_definition(folder)
+    definition.id = "a/b"
+    with pytest.raises(WorkflowValidationError):
+        validate.validate_task(definition)
+
+    write_task(
+        folder,
+        "type: script\ninputs:\n  workspace_root:\n    type: path\n    description: x",
+        "echo hi",
+    )
+    definition = load_definition(folder)
+    definition.id = "a/b"
+    with pytest.raises(WorkflowValidationError):
+        validate.validate_task(definition)
+
+    write_task(folder, "type: prompt\nmodel: gpt-4o", "Hi {{name}}")
+    definition = load_definition(folder)
+    definition.id = "a/b"
+    with pytest.raises(WorkflowValidationError):
+        validate.validate_task(definition)
+
+
+# ---------------------------------------------------------------------------
+# references
+# ---------------------------------------------------------------------------
+
+def test_single_reference_keeps_type():
+    value = "{{ steps.find.output }}"
+    assert references.render(value, lambda expr: [1, 2, 3]) == [1, 2, 3]
+
+
+def test_interpolation_renders_text():
+    value = "File {{ raw_file }} at {{ workspace_root }}"
+    rendered = references.render(
+        value, lambda expr: {"raw_file": "a.md", "workspace_root": "/w"}[expr]
+    )
+    assert rendered == "File a.md at /w"
+
+
+def test_escaped_braces_stay_literal():
+    assert references.render(r"Literal \{{ x }} here", lambda expr: "NO") == "Literal {{ x }} here"
+
+
+def test_unterminated_reference_raises():
+    with pytest.raises(references.ReferenceError):
+        references.split_template("broken {{ nope")
+
+
+def test_parse_reference_shapes():
+    ref = references.parse_reference("steps.summary_create.outputs.issues")
+    assert ref.kind == "step"
+    assert ref.step_id == "summary_create"
+    assert ref.output_name == "issues"
+    assert references.parse_reference("inputs.limit").kind == "input"
+    with pytest.raises(references.ReferenceError):
+        references.parse_reference("steps.x.y")
+
+
+# ---------------------------------------------------------------------------
+# expressions
+# ---------------------------------------------------------------------------
+
+def test_expression_comparison_and_logic():
+    env = {"steps.check.outputs.status": "ok", "inputs.limit": 5}
+    result = expressions.evaluate(
+        "steps.check.outputs.status == 'ok' and inputs.limit >= 5", env.get
+    )
+    assert result is True
+    assert expressions.evaluate("not (inputs.limit < 5)", env.get) is True
+
+
+def test_expression_rejects_calls_and_arithmetic():
+    with pytest.raises(expressions.ExpressionError):
+        expressions.evaluate("len(items) > 1", lambda expr: [])
+    with pytest.raises(expressions.ExpressionError):
+        expressions.evaluate("1 + 2", lambda expr: 1)
+
+
+def test_expression_requires_boolean():
+    with pytest.raises(expressions.ExpressionError):
+        expressions.evaluate("'text'", lambda expr: "text")
+
+
+# ---------------------------------------------------------------------------
+# types
+# ---------------------------------------------------------------------------
+
+def test_parse_single_types():
+    assert types.parse_single("  hello \n", "str") == "hello"
+    assert types.parse_single("42", "int") == 42
+    assert types.parse_single("true", "bool") is True
+    assert types.parse_single('["a", "b"]', "list[str]") == ["a", "b"]
+    assert types.parse_single("a\nb\n", "list[str]") == ["a", "b"]
+    assert types.parse_single("```json\n{\"a\": 1}\n```", "json") == {"a": 1}
+
+
+def test_parse_named_requires_exact_keys():
+    text = '{"summary": "a.md", "issues": []}'
+    assert types.parse_named(text, {"summary": "path", "issues": "list[str]"}) == {
+        "summary": "a.md",
+        "issues": [],
+    }
+    with pytest.raises(types.TypeMismatch):
+        types.parse_named('{"summary": "a.md"}', {"summary": "path", "issues": "list[str]"})
+    with pytest.raises(types.TypeMismatch):
+        types.parse_named('{"summary": "a.md", "issues": []} ', {"summary": "path"})
+
+
+def test_code_fence_only_stripped_once():
+    text = "```json\n```json\n{}\n```\n```"
+    with pytest.raises(types.TypeMismatch):
+        types.parse_json(text)
+
+
+def test_render_env_value():
+    assert types.render_env_value(["a", "b"], "list[str]") == "a\nb"
+    assert types.render_env_value(True, "bool") == "true"
+    assert types.render_env_value({"a": 1}, "json") == '{"a": 1}'

@@ -16,6 +16,11 @@ from django.utils import timezone
 
 from runtime.context_manager import ContextTracker
 from runtime.rate_limiter import RateLimitError
+from runtime.workflows.results import (
+    FAIL_SENTINEL as _FAIL_SENTINEL,
+    SKIP_SENTINEL as _SKIP_SENTINEL,
+    clean_sentinels as _clean_sentinels,
+)
 from server.models.base_model import BaseModel
 from server.models.content import GenericContent, pack_large_string
 from server.models.enums.task_enums import TaskExecutionMode, TaskRunStatus, TaskType
@@ -201,7 +206,19 @@ class AgentTaskRun(BaseModel):
                 session = self.session_version.get_runtime()
                 session._current_taskrun = self
 
-                if self.task_definition_version.task_execution_mode == TaskExecutionMode.CHAIN:
+                mode = self.task_definition_version.task_execution_mode
+                if mode in (
+                    TaskExecutionMode.WORKFLOW,
+                    TaskExecutionMode.WORKFLOW_TASK,
+                ):
+                    # Workflow definitions are their own authorization unit:
+                    # the run reads the pinned definition and compiles it.  No
+                    # session task-allowlist lookup, no BoundTask.call().
+                    from runtime.workflows.execute import execute_definition
+
+                    result = execute_definition(self)
+
+                elif mode == TaskExecutionMode.CHAIN:
                     next_step_arguments = self.arguments_json
                     for sub_task_instance in self.task_instance.child_instances.all():
                         next_step_arguments = sub_task_instance.apply_async(
@@ -210,7 +227,7 @@ class AgentTaskRun(BaseModel):
                         new_sub_task_calls.append(next_step_arguments)
                     result = new_sub_task_calls[-1]
 
-                elif self.task_definition_version.task_execution_mode == TaskExecutionMode.GROUP:
+                elif mode == TaskExecutionMode.GROUP:
                     for sub_task_instance in self.task_instance.child_instances.all():
                         call = sub_task_instance.apply_async(kwargs=self.arguments_json)
                         new_sub_task_calls.append(call)
@@ -226,13 +243,27 @@ class AgentTaskRun(BaseModel):
                     elif self.task_definition_version.task_type == TaskType.COMMAND:
                         bound_task = session.get_command(task_definition.name)
                     if not bound_task:
-                        raise Exception(
-                            f"Unsupported task type '{self.task_definition_version.task_type}'"
+                        # ``create()`` already resolved the version (live scope
+                        # or the call's pinned version).  Run that version
+                        # directly instead of failing: pinned/internal calls
+                        # (workflow helpers, version-pinned sessions) are
+                        # legitimately absent from the allowlist.
+                        from runtime.tasks.bound_task import BoundTask
+
+                        bound_task = BoundTask(
+                            session=session,
+                            task_definition_version=self.task_definition_version,
                         )
 
                     args, kwargs = self._resolve_run_arguments(timeout=0)
                     result = bound_task.call(*args, **kwargs)
-          
+
+                if isinstance(result, dict) and (
+                    result.get(_SKIP_SENTINEL) or result.get(_FAIL_SENTINEL)
+                ):
+                    self._finish_sentinel(result)
+                    return
+
                 self.result_json, ref_pks = self._create_result_json(result=result)
                 self.taskrun_result_references.set(ref_pks)
 
@@ -265,6 +296,37 @@ class AgentTaskRun(BaseModel):
                 TaskRunStateMachine.fail(
                     self.pk, extra={"result_json": exception_json}
                 ) 
+
+    def _finish_sentinel(self, result: dict[str, Any]) -> None:
+        """Finalise a helper run that asked for ``skipped`` or ``failed``.
+
+        Workflow helpers cannot decide a call's status directly (they only
+        return a value), so they return a sentinel.  The sentinel keys are
+        stripped before the value is stored; the run then ends ``SUCCESS`` +
+        call ``ENDED_SKIPPED`` or ``FAILURE`` with the full result body kept in
+        ``result_json``.
+        """
+        from runtime.tasks.call_fsm import TaskCallStateMachine
+        from runtime.tasks.call_scheduler import CallScheduler
+        from runtime.tasks.run_fsm import TaskRunStateMachine
+        from server.models.enums.task_enums import TaskCallStatusDetail
+
+        cleaned = _clean_sentinels(result)
+        self.result_json, ref_pks = self._create_result_json(result=cleaned)
+        self.taskrun_result_references.set(ref_pks)
+
+        if result.get(_SKIP_SENTINEL):
+            self.status = TaskRunStatus.SUCCESS
+            TaskRunStateMachine.succeed(self.pk, extra={"result_json": self.result_json})
+            if TaskCallStateMachine.skip(self.agent_task_call_id):
+                CallScheduler._on_taskcall_ended(
+                    self.agent_task_call_id, self.pk, TaskCallStatusDetail.ENDED_SKIPPED
+                )
+            return
+
+        self.status = TaskRunStatus.FAILURE
+        TaskRunStateMachine.fail(self.pk, extra={"result_json": self.result_json})
+        CallScheduler.on_taskrun_ended(self.pk, TaskRunStatus.FAILURE)
 
     def _try_continuation_repoint(self, ref_pks: list[int]) -> bool:
         """Flatten a chain whose awaited tail step returned a continuation call.
@@ -376,6 +438,13 @@ class AgentTaskRun(BaseModel):
                     if obj["_type"] == "AgentTaskCall":
                         a = AgentTaskCall.objects.get(pk=obj["pk"])
                         if not a.taskcall_result_run:
+                            from server.models.enums.task_enums import TaskCallStatus
+
+                            if str(a.status) == str(TaskCallStatus.ENDED):
+                                # The referenced call ended without a result
+                                # (skipped/cancelled).  A tolerant dependent
+                                # still runs and receives ``null``.
+                                return None
                             raise ValueError(
                                 f"Dispatcher Error: AgentTaskRun attempted to be created with "
                                 f"AgentTaskCall {a.pk} as an argument, but its result_run is "
@@ -597,7 +666,7 @@ class AgentTaskRun(BaseModel):
         subtimeout = timeout
         while True:
             if self.status in [TaskRunStatus.SUCCESS, TaskRunStatus.FAILURE]:
-                if self.result_json:
+                if self.result_json is not None:
                     return _get_recursive(
                         data=self.result_json,
                         timeout=subtimeout,

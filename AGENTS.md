@@ -22,6 +22,7 @@ Quick reference for developers working on AgentOne. See also:
 - [docs/terminals.md](docs/terminals.md) — persistent tmux terminals + external CLI agents (tools, allowlist, guardrails, UI tab)
 - [docs/browser.md](docs/browser.md) — Camoufox browser capability (daemon, session/tab scope, approvals, config)
 - [docs/self-improvement.md](docs/self-improvement.md) — reflection → playbook → capability/harness loop, `memoryPlaybook` injection
+- [docs/workflow-gedanken/README.md](docs/workflow-gedanken/README.md) — workflow layer (`task.md` / `workflow.md`) engine: parser, lazy registration, `invoke_task`, skip/gate semantics
 
 ## Directory ownership
 
@@ -30,7 +31,7 @@ Quick reference for developers working on AgentOne. See also:
 | `config/` | Django settings, ASGI/WSGI, Celery app, URL routes |
 | `server/` | Core Django app: models (~30), admin, Celery tasks, migrations |
 | `registry/` | YAML manifest loader, install repo management, upstream source sync; legacy decorators (dead) |
-| `runtime/` | Agent/session/task runtime wrappers, state machines, rate limiter; `runtime/browser/` holds the Camoufox daemon + client; `runtime/workitems/` holds the WorkItem FSM + verifier |
+| `runtime/` | Agent/session/task runtime wrappers, state machines, rate limiter; `runtime/browser/` holds the Camoufox daemon + client; `runtime/workitems/` holds the WorkItem FSM + verifier; `runtime/workflows/` holds the `task.md`/`workflow.md` engine (parse, register, compile, execute) |
 | `launcher/` | Launcher service for remote agent management; supervises the browser daemon |
 | `webui/` | Web UI: Django templates + htmx + SSE — views, components, sidebar, chat, settings, overlays |
 | `old/` | Dead legacy code — do not touch |

@@ -1,29 +1,27 @@
 ---
-type: konzept
-status: entwurf
-updated: 2026-12-09
-tags: [workflow, format, markdown, yaml, promises, entwurf]
+type: concept
+status: draft
+updated: 2026-12-10
+tags: [workflow, format, markdown, yaml, promises, draft]
 ---
 
-# Workflow-Format — `workflow.md`
+# Workflow Format — `workflow.md`
 
-> **Status: Entwurf.** Es gibt noch keinen Code. Diese Datei beschreibt, wie
-> ein Workflow aussieht und wie er sich verhält. Die Task-Definition steht
-> in `08-task-format.md`.
+> **Status: implemented.** The engine lives in `runtime/workflows/` and the
+> helper tasks in `.agentone/scripts/workflows/`. This file is the format
+> contract; the implementation notes are in `README.md` §17.
 
-## 1. Ziel
+## 1. Goal
 
-Ein **Workflow** ist ein gerichteter Graph von Task-Aufrufen. Er beschreibt
-nur:
+A **workflow** is a directed graph of task calls. It only describes:
 
-- welche Schritte es gibt,
-- wie sie über Ein- und Ausgaben zusammenhängen,
-- welche Ergebnisse der Workflow nach außen gibt.
+- which steps exist,
+- how they are connected through inputs and outputs,
+- which results the workflow exposes.
 
-Die fachliche Arbeit steckt in den Tasks. Der Workflow ist Datenfluss, kein
-Programm.
+The domain work lives in the tasks. A workflow is data flow, not a program.
 
-## 2. Datei und Aufbau
+## 2. File and structure
 
 ```text
 workflows/
@@ -34,49 +32,51 @@ workflows/
       task.md
 ```
 
-- `workflow.md` besteht aus Frontmatter und Body.
-- Frontmatter: Metadaten, Ein- und Ausgaben.
-- Body: Prosa und **genau ein** YAML-Block mit `steps`.
-- Ein Ordner enthält `task.md` **oder** `workflow.md`, nicht beides.
-- Workflow-ID = `<domain>/<name>`, z. B. `timeline/ingest_raw_files`.
+- `workflow.md` consists of frontmatter and body.
+- Frontmatter: metadata, inputs and outputs.
+- Body: prose and **exactly one** YAML block with `steps` and optional
+  `defaults` (see §6).
+- A folder contains `task.md` **or** `workflow.md`, not both.
+- The workflow id is `<domain>/<name>`, e.g. `timeline/ingest_raw_files`.
+  The id grammar is in `08-task-format.md` §2 and is identical for both
+  definition types.
 
-Der Body ist bewusst Markdown: Die Datei bleibt in Obsidian lesbar, die
-Beschreibung steht neben dem Graphen, und die GUI kann den YAML-Block als
-Formular bearbeiten.
+The body is deliberately Markdown: the file stays readable in Obsidian, the
+description sits next to the graph, and the GUI can edit the YAML block as a
+form.
 
-### Warum eine Liste und keine Map?
+### Why a list and not a map?
 
-`steps` ist eine geordnete Liste mit `id`, kein Mapping mit der ID als Key.
+`steps` is an ordered list with `id`, not a mapping keyed by id.
 
-- YAML-Sequenzen sind explizit geordnet, Mappings laut Spec nicht.
-- Doppelte `id` sind sichtbar und validierbar. Doppelte Mapping-Keys sind
-  ungültiges YAML, werden von manchen Loadern aber still überschrieben.
-- Die GUI bearbeitet natürlicherweise ein Array von Knoten.
-- Später können Gruppen oder verschachtelte Blöcke als weitere Listeneinträge
-  dazukommen.
-- Die Ausführungsreihenfolge kommt weiterhin aus den Referenzen; die
-  Listenreihenfolge ist für Menschen, Fehlermeldungen und die GUI.
+- YAML sequences are explicitly ordered; mappings are not, per spec.
+- Duplicate `id`s are visible and validatable. Duplicate mapping keys are
+  invalid YAML but some loaders silently overwrite them.
+- The GUI naturally edits an array of nodes.
+- Groups or nested blocks can later be added as further list entries.
+- Execution order still comes from the references; the list order is for
+  humans, error messages and the GUI.
 
-## 3. Beispiel: Raw → Timeline
+## 3. Example: raw → timeline
 
 Frontmatter:
 
 ```yaml
 ---
 type: workflow
-title: Raw-Dateien in Timeline überführen
-description: Erstellt für unverlinkte Raw-Dateien Summaries und prüft sie.
+title: Turn raw files into timeline entries
+description: Creates and checks summaries for unlinked raw files.
 
 inputs:
   limit:
     type: int
-    description: Maximale Anzahl Raw-Dateien
+    description: Maximum number of raw files
     default: 50
 
 outputs:
   summaries:
     type: list[path]
-    description: Erzeugte Timeline-Dateien
+    description: Created timeline files
     from: "{{ steps.create.output }}"
 ---
 ```
@@ -84,10 +84,10 @@ outputs:
 Body:
 
 ````markdown
-# Raw-Dateien verarbeiten
+# Process raw files
 
-Sucht unverlinkte Raw-Dateien, erstellt pro Datei eine Summary und prüft
-sie anschließend.
+Finds unlinked raw files, creates one summary per file and checks them
+afterwards.
 
 ```yaml
 steps:
@@ -117,20 +117,20 @@ steps:
 ```
 ````
 
-Die vier Schritte sind:
+The four steps:
 
-| Schritt | Art | Bedeutung |
+| Step | Kind | Meaning |
 |---|---|---|
-| `find` | Task | liefert eine Liste unverlinkter Raw-Dateien |
-| `create` | Fan-out | eine Summary pro Datei |
-| `verify` | Fan-out | eine Prüfung pro Summary |
-| `report` | Join | ein Bericht über alle Prüfungen |
+| `find` | task | returns a list of unlinked raw files |
+| `create` | fan-out | one summary per file |
+| `verify` | fan-out | one check per summary |
+| `report` | join | one report over all checks |
 
-## 4. Referenzen sind Promises
+## 4. References are promises
 
-Das Laufzeitmodell ist das des Frameworks: Jede Referenz auf eine
-Schritt-Ausgabe ist ein Future. Der Scheduler startet einen Schritt erst,
-wenn alle seine Referenzen aufgelöst sind.
+The runtime model is the framework's: every reference to a step output is a
+future. The scheduler starts a step only when all its references are
+resolved.
 
 ```python
 call = llm_query_tool.delay(messages=msgs)
@@ -140,7 +140,7 @@ summary = process_summary_task.delay(
 )
 ```
 
-wird zu:
+becomes:
 
 ```yaml
 steps:
@@ -156,63 +156,72 @@ steps:
       summary_result: "{{ steps.call.output }}"
 ```
 
-Es gibt kein `.delay()`. Die Referenz selbst erzeugt die Kante:
+There is no `.delay()`. The reference itself creates the edge:
 
-- `process` wartet auf `call`.
-- Unabhängige Schritte laufen parallel.
-- Ein Schritt mit zwei Referenzen wartet auf beide.
+- `process` waits for `call`.
+- Independent steps run in parallel.
+- A step with two references waits for both.
 
 ### Syntax
 
-| Referenz | Bedeutung |
+| Reference | Meaning |
 |---|---|
-| `{{ inputs.name }}` | Eingabe des Workflows |
-| `{{ steps.id.output }}` | einzige Ausgabe eines Schritts |
-| `{{ steps.id.outputs.name }}` | benannte Ausgabe eines Schritts |
-| `{{ var }}` | Element einer `map`-Schleife |
-| `{{ workspace_root }}` | absoluter Pfad zur Workspace-Wurzel |
-| `{{ workflow_dir }}` | absoluter Pfad zum Workflow-Ordner |
+| `{{ inputs.name }}` | workflow input |
+| `{{ steps.id.output }}` | the single output of a step |
+| `{{ steps.id.outputs.name }}` | a named output of a step |
+| `{{ var }}` | element of a `map` loop |
+| `{{ workspace_root }}` | absolute path to the workspace root |
+| `{{ workflow_dir }}` | absolute path to the workflow folder |
+| `{{ workflow_id }}` | e.g. `timeline/ingest_raw_files` |
 
-### Typen bleiben erhalten
+The reserved names are fully defined in `08-task-format.md` §5. They are not
+declared and must not appear as inputs.
 
-Steht eine Referenz **allein** in einem Wert, wird der Typ übernommen:
+A literal `{{` is written `\{{`. This applies wherever `{{ }}` is rendered,
+including gate texts.
+
+### Types are preserved
+
+If a reference stands **alone** in a value, its type is kept:
 
 ```yaml
 inputs:
-  files: "{{ steps.find.output }}"      # bleibt list[path]
+  files: "{{ steps.find.output }}"      # stays list[path]
 ```
 
-Steht sie in einem größeren Text, wird sie interpoliert:
+If it sits inside a larger text, it is interpolated:
 
 ```yaml
 inputs:
-  label: "Datei {{ raw_file }}"
+  label: "File {{ raw_file }}"
 ```
 
-### Ausdrücke in `when`
+### Expressions in `when`
 
-Nur `when` kennt Vergleiche. Der Wert ist ein `{{ ... }}`-Ausdruck, der zu
-einem Boolean ausgewertet wird:
+Only `when` knows comparisons. The value is a `{{ ... }}` expression that
+evaluates to a boolean:
 
 ```yaml
 when: "{{ steps.check.outputs.status == 'ok' }}"
 ```
 
-Erlaubt sind:
+Allowed are:
 
-- Referenzen wie oben,
+- references as above,
 - `==`, `!=`, `<`, `<=`, `>`, `>=`,
-- `and`, `or`, `not` und Klammern,
-- Literale: Strings, Zahlen, `true`, `false`, `null`.
+- `and`, `or`, `not` and parentheses,
+- literals: strings, numbers, `true`, `false`, `null`.
 
-Nicht erlaubt sind Arithmetik, Funktionsaufrufe und Zuweisungen. Wer mehr
-braucht, macht es in einer Task.
+Arithmetic, function calls and assignments are not allowed. If you need
+more, do it in a task.
 
-## 5. Fan-out und Join
+`when` on a `map` step is evaluated **once before the fan-out** and must not
+reference the element (`as`). Per element is the task's decision.
 
-`map` erwartet eine Liste. Für jedes Element läuft der Schritt einmal. Das
-ist die deklarative Form von
-`map(lambda raw_file: summary_create(raw_file=raw_file), dateien)`.
+## 5. Fan-out and join
+
+`map` expects a list. The step runs once per element. That is the declarative
+form of `map(lambda raw_file: summary_create(raw_file=raw_file), files)`.
 
 ```yaml
   - id: create
@@ -224,38 +233,41 @@ ist die deklarative Form von
       raw_file: "{{ raw_file }}"
 ```
 
-- `as` ist Pflicht und benennt das Element (der Parameter der Map-Funktion).
-- `concurrency` ist optional und steuert, wie viele Läufe gleichzeitig
-  aktiv sein dürfen (siehe unten).
-- Die Ausgabe des Schritts wird zur Liste:
-  - deklariert die Task `output: path`, ist `steps.create.output` vom Typ
+- `as` is required and names the element (the parameter of the map function).
+- `concurrency` is optional and controls how many runs may be active at the
+  same time (see below).
+- The step output becomes a list:
+  - if the task declares `output: path`, `steps.create.output` has type
     `list[path]`.
-  - deklariert sie `outputs: {issues: list[str]}`, ist
-    `steps.create.outputs.issues` vom Typ `list[list[str]]`.
-- Eine leere Liste startet null Läufe; die Ausgabe ist eine leere Liste.
-- Die Ergebnisliste folgt der **Eingabereihenfolge**, nicht der
-  Fertigstellungsreihenfolge: `output[i]` gehört zu `input[i]`.
-- Die Liste ist erst vollständig, wenn **alle** Läufe fertig sind. Der
-  nachfolgende Schritt wartet also auf den ganzen Stapel. Das ist ein
-  Barrier-Join, kein Streaming.
+  - if it declares `outputs: {issues: list[str]}`, then
+    `steps.create.outputs.issues` has type `list[list[str]]`.
+- `map` may point at `steps.<id>.output` or `steps.<id>.outputs.<name>`; the
+  referenced value must be a list.
+- A step with several outputs has no `output`. There the name must always be
+  given.
+- An empty list starts zero runs; the output is an empty list.
+- The result list follows the **input order**, not the completion order:
+  `output[i]` belongs to `input[i]`.
+- The list is only complete when **all** runs are done. The following step
+  therefore waits for the whole batch. That is a barrier join, not
+  streaming.
 
-Deshalb heißt das Feld `map` und nicht `for_each`: Es entsteht ein
-geordnetes Ergebnis, das downstream gejoint werden kann. `for_each` würde
-eine reine Nebenwirkungsschleife ohne Rückgabe suggerieren.
+That is why the field is called `map` and not `for_each`: an ordered result
+emerges that can be joined downstream. `for_each` would suggest a pure
+side-effect loop without a return value.
 
-### Reihenfolge und Parallelität
+### Order and parallelism
 
-Die Eingabeliste ist die verbindliche Reihenfolge. Sie gilt für den Start
-der Läufe **und** für die Ergebnisliste, unabhängig davon, wann einzelne
-Läufe fertig werden.
+The input list is the binding order. It applies to the *admission* of runs
+**and** to the result list, regardless of when individual runs finish.
 
-`concurrency` ist eine ganze Zahl ≥ 1 und gilt nur bei `map`:
+`concurrency` is an integer ≥ 1 and only valid on `map`:
 
-| Wert | Bedeutung |
+| Value | Meaning |
 |---|---|
-| `1` (Default) | streng nacheinander; Lauf `i+1` startet erst, wenn `i` fertig ist |
-| `N > 1` | höchstens `N` Läufe gleichzeitig; gestartet wird in Eingabereihenfolge |
-| fehlt | wie `1` |
+| `1` (default) | strictly sequential; run `i+1` starts only after `i` is done |
+| `N > 1` | at most `N` runs at a time; admission follows input order |
+| absent | same as `1` |
 
 ```yaml
   - id: create
@@ -265,65 +277,70 @@ Läufe fertig werden.
     concurrency: 4
 ```
 
-- Auch bei `N > 1` startet kein Lauf `i+1` vor Lauf `i`. Die Reihenfolge
-  bleibt also erhalten; nur die Ausführung darf überlappen.
-- Die Ergebnisliste ist immer `output[i]` zu `input[i]`.
-- Ein Barrier-Join wartet auf alle Läufe, egal wie viele parallel liefen.
-- `retry` gilt pro Lauf, nicht für den ganzen Stapel.
-- Scheitert ein Lauf endgültig, scheitert der `map`-Schritt. Bei
-  `concurrency > 1` dürfen andere Läufe noch zu Ende laufen; die Ausgabe
-  des Schritts fehlt.
-- Ein boolesches `parallel` gibt es nicht. `concurrency: 1` ist der
-  Ausschalter, `concurrency: N` erlaubt zusätzlich die Begrenzung.
+- With `N > 1`, runs may overlap. Admission still follows input order: no
+  run is started before all earlier ones have been started. Completion order
+  is free, so the scheduler cannot promise that run `i` finishes before
+  `i+1` starts.
+- The result list is always `output[i]` to `input[i]`.
+- A barrier join waits for all runs, no matter how many ran in parallel.
+- `retry` applies per run, not to the whole batch.
+- If a run fails, the `map` step fails and has no output. That is the loop
+  rule: a loop that raises does not return a half-filled list. Runs already
+  in flight may finish; their results are discarded.
+- Per-element tolerance is a data decision: let the task return
+  `outputs: {ok, error}` and evaluate it in the next step.
+- `on_error: continue` is **not** allowed on a `map` step. Item tolerance is
+  the task's job; a second policy layer would make the result ambiguous.
+- Each `map` step gets its own task instance. That way two `map` steps on the
+  same task do not overlap.
+- There is no boolean `parallel`. `concurrency: 1` is the off switch,
+  `concurrency: N` adds the limit.
 
 ### Join
 
-Ein Schritt, der eine Liste als Liste konsumiert, läuft einmal und wartet
-auf alle Elemente:
+A step that consumes a list as a list runs once and waits for all elements:
 
 ```yaml
   - id: report
     task: timeline/report_checks
     inputs:
-      results: "{{ steps.verify.output }}"   # list[str] → ein Lauf
+      results: "{{ steps.verify.output }}"   # list[str] → one run
 ```
 
-Ein Schritt, der ein einzelnes Element erwartet, braucht `map`:
+A step that expects a single element needs `map`:
 
 ```yaml
   - id: verify
     task: timeline/summary_doublecheck
-    map: "{{ steps.create.output }}"    # list[path] → N Läufe
+    map: "{{ steps.create.output }}"    # list[path] → N runs
     as: summary
     inputs:
       timeline_item: "{{ summary }}"
 ```
 
-Ein `list[path]` an einen `path`-Eingang zu übergeben ist ein Typfehler.
-Es gibt keine implizite Fan-out-Magie.
+Passing a `list[path]` to a `path` input is a type error. There is no
+implicit fan-out magic.
 
-v1 wartet immer auf **alle** Elemente. Andere Join-Modi (`any`, `n_of_m`)
-kommen später.
+v1 always waits for **all** elements. Other join modes (`any`, `n_of_m`)
+come later.
 
-### Reihenfolge ohne Datenfluss
+### Order without data flow
 
-`needs` erzeugt eine Kante, ohne einen Wert zu übergeben:
+`needs` creates an edge without passing a value:
 
 ```yaml
   - id: sync
-    task: buchhaltung/sync_timeline
+    task: accounting/sync_timeline
     needs: [create]
 ```
 
-Das ist für Schritte gedacht, die nach einem anderen laufen müssen, dessen
-Ausgabe aber nicht brauchen. Reiner Datenfluss würde dort keine Kante
-erzeugen.
+That is for steps that must run after another one but do not need its
+output. Pure data flow would not create an edge there.
 
-### Verschachtelung: Subworkflows
+### Nesting: subworkflows
 
-Eine `map`-Ebene reicht für die meisten Fälle. Braucht man zwei Ebenen,
-wird die innere Schleife ein Subworkflow. Beispiel: pro Tag mehrere
-Raw-Dateien verarbeiten.
+One `map` level covers most cases. If you need two levels, the inner loop
+becomes a subworkflow. Example: process several raw files per day.
 
 `workflows/timeline/day_ingest/workflow.md`:
 
@@ -351,7 +368,7 @@ steps:
       raw_file: "{{ raw_file }}"
 ```
 
-Eltern-Workflow:
+Parent workflow:
 
 ```yaml
 steps:
@@ -363,40 +380,56 @@ steps:
       day: "{{ day }}"
 ```
 
-Die äußere `map` startet pro Tag einen Subworkflow-Run; darin läuft die
-innere `map` pro Datei. Vorteile:
+The outer `map` starts one subworkflow run per day; inside, the inner `map`
+runs per file. A subworkflow step has `outputs` (the named outputs of the
+subworkflow). `steps.<id>.output` only exists if the subworkflow declares
+exactly one output. Advantages:
 
-- Der Scope bleibt eindeutig: `day` gilt außen, `raw_file` innen.
-- Die GUI kann in jeden Subworkflow-Run hineinschauen.
-- Der Tages-Workflow ist wiederverwendbar.
+- The scope stays clear: `day` applies outside, `raw_file` inside.
+- The GUI can look into every subworkflow run.
+- The day workflow is reusable.
 
-Der Preis: eine zusätzliche Datei, und die Ausgabe ist verschachtelt
-(`steps.days.outputs.summaries` ist `list[list[path]]`). Wenn man eine
-flache Liste braucht, kommt später ein `flatten`-Schritt oder eine Option.
+The price: an extra file, and the output is nested
+(`steps.days.outputs.summaries` is `list[list[path]]`). If you need a flat
+list, a `flatten` step or option comes later.
 
-Die Alternative wäre eine `steps`-Liste innerhalb eines `map`-Schritts.
-Das spart eine Datei, macht aber Scoping, IDs, Fehlermeldungen und die GUI
-deutlich komplexer. Für v1 reichen Subworkflows.
+The alternative would be a `steps` list inside a `map` step. That saves a
+file but makes scoping, ids, error messages and the GUI much more complex.
+For v1, subworkflows are enough.
 
-## 6. Schritte
+## 6. Steps
 
-| Feld | Pflicht | Bedeutung |
+| Field | Required | Meaning |
 |---|---|---|
-| `id` | ja | eindeutig im Workflow; `[a-z][a-z0-9_]*` |
-| `task` | eins von drei | Task-ID |
-| `workflow` | eins von drei | Subworkflow-ID |
-| `gate` | eins von drei | menschlicher Prüfschritt |
-| `inputs` | nein | Map aus Literalen und Referenzen |
-| `map` | nein | Referenz auf eine Liste |
-| `as` | bei `map` | Name des Elements |
-| `concurrency` | nein | nur `map`; ganze Zahl ≥ 1, Default 1 |
-| `needs` | nein | Liste von Schritt-IDs |
-| `when` | nein | boolescher Ausdruck |
-| `retry` | nein | Versuche und Verzögerung |
-| `on_error` | nein | `fail` / `continue` |
+| `id` | yes | unique in the workflow; `[a-z][a-z0-9_]*` |
+| `task` | one of three | task id |
+| `workflow` | one of three | subworkflow id |
+| `gate` | one of three | human review step |
+| `inputs` | no | map of literals and references |
+| `map` | no | reference to a list |
+| `as` | with `map` | name of the element |
+| `concurrency` | no | `map` only; integer ≥ 1, default 1 |
+| `needs` | no | list of step ids |
+| `when` | no | boolean expression |
+| `retry` | no | attempts and delay |
+| `on_error` | no | `fail` / `continue` |
+| `timeout` | no | seconds; overrides the task's `timeout` |
 
-`task`, `workflow` und `gate` schließen sich aus. Ein Subworkflow benutzt
-dieselbe Ein-/Ausgabensyntax:
+`task`, `workflow` and `gate` are mutually exclusive.
+
+`map`, `as` and `concurrency` only apply to `task` and `workflow`.
+`retry` and `on_error` also only apply to `task` and `workflow`; a gate is
+not retried and `on_error` cannot skip it. `when` is allowed on all three
+kinds.
+
+`timeout` applies to `task` and `workflow`. On a `map` step it applies per
+item run. It is the only place where a workflow can give a step more (or
+less) time than its `task.md` default.
+
+Retry on a `workflow` step is allowed. Retrying a whole subworkflow can
+repeat side effects; that is the author's call, not a restriction.
+
+A subworkflow uses the same input/output syntax:
 
 ```yaml
   - id: day
@@ -405,9 +438,11 @@ dieselbe Ein-/Ausgabensyntax:
       date: "{{ item.date }}"
 ```
 
-### Workflow-Vorgaben
+### Workflow defaults
 
-`defaults` gilt für alle Schritte; ein Schritt kann es überschreiben:
+`defaults` lives in the same YAML block as `steps`, not in the frontmatter.
+It applies to all steps; a step can override it. Only `retry` and
+`on_error` are allowed inside:
 
 ```yaml
 defaults:
@@ -418,47 +453,48 @@ defaults:
 
 steps:
   - id: sync
-    task: buchhaltung/sync_timeline
+    task: accounting/sync_timeline
     retry:
       attempts: 3
     on_error: continue
 ```
 
-- `retry.attempts` ist die Gesamtzahl der Versuche inklusive des ersten.
-  Default ist `1` (kein Retry).
-- `retry.delay` sind Sekunden zwischen den Versuchen. Default ist `0`.
-- `on_error: fail` lässt den Workflow scheitern (Default).
-- `on_error: continue` markiert den Schritt als fehlgeschlagen, lässt den
-  Workflow aber weiterlaufen. Abhängige Schritte, die seine Ausgaben
-  brauchen, werden übersprungen.
+- `retry.attempts` is the total number of attempts including the first.
+  Default is `1` (no retry).
+- `retry.delay` is seconds between attempts. Default is `0`.
+- `attempts: 1` disables retry even when `defaults` specifies one.
+- `on_error: fail` lets the workflow fail (default).
+- `on_error: continue` marks the step as failed but lets the workflow
+  continue. Dependent steps that need its outputs are skipped.
 
-## 7. Ein- und Ausgaben
+## 7. Inputs and outputs
 
-### Eingaben
+### Inputs
 
-`inputs` funktioniert wie bei Tasks: Map, jeder Eintrag mit `type`,
-`description` und optional `default`. Typen und reservierte Namen sind in
-`08-task-format.md` definiert (`workspace_root`, `workflow_dir`).
+`inputs` works like tasks: a map, every entry with `type`, `description` and
+optional `default`. Types, required/default rules and reserved names are in
+`08-task-format.md` §5; for workflows `workspace_root`, `workflow_dir` and
+`workflow_id` apply.
 
-### Ausgaben
+### Outputs
 
-Ein Workflow hat immer **benannte** Ausgaben. Es gibt kein stdout, aus dem
-ein einzelner Wert gelesen werden könnte. Jede Ausgabe bindet eine
-Referenz:
+A workflow always has **named** outputs. There is no stdout from which a
+single value could be read. Every output binds a reference:
 
 ```yaml
 outputs:
   summaries:
     type: list[path]
-    description: Erzeugte Timeline-Dateien
+    description: Created timeline files
     from: "{{ steps.create.output }}"
 ```
 
-- `type` und `description` wie bei Tasks.
-- `from` ist Pflicht und muss zum Typ passen.
-- Ohne `outputs` liefert der Workflow ein leeres Ergebnis.
+- `type` and `description` as with tasks.
+- `from` is required and must match the type.
+- `from` may also point at `inputs.*`.
+- Without `outputs` the workflow returns an empty result.
 
-Ein Workflow mit einer einzigen Ausgabe benutzt trotzdem `outputs`:
+A workflow with a single output still uses `outputs`:
 
 ```yaml
 outputs:
@@ -467,194 +503,255 @@ outputs:
     from: "{{ steps.create.output }}"
 ```
 
-## 8. Ausführung und Fehler
+If `from` references a skipped or failed step, the key is present with value
+`null`. Declared outputs are never missing, so a consumer always sees the
+same shape; `null` is the only exception to the declared type and only
+occurs for skipped or failed branches. A failed run still returns this
+result: `ok` is false and `failed_steps` names the step.
 
-Vor dem Start prüft der Runner:
+## 8. Execution and errors
 
-- jede `id` ist eindeutig,
-- genau eines von `task`, `workflow` oder `gate` ist gesetzt,
-- alle Referenzen zeigen auf existierende Schritte oder Eingaben,
-- der Graph ist zyklusfrei,
-- `map` hat `as`,
-- `concurrency` ist eine ganze Zahl ≥ 1 und nur bei `map` gesetzt,
-- `when` ist ein boolescher Ausdruck,
-- ein Gate hat mindestens eine Aktion und eindeutige Aktions-IDs,
-- die Typen passen zusammen,
-- `from` jeder Workflow-Ausgabe ist gültig.
+Before dispatch the runner checks:
 
-Zur Laufzeit:
+- every `id` is unique,
+- exactly one of `task`, `workflow` or `gate` is set,
+- all references point at existing steps or inputs,
+- the graph is acyclic,
+- `map` has `as`,
+- `concurrency` is an integer ≥ 1 and only set with `map`,
+- `timeout` is an integer ≥ 1,
+- `when` is a boolean expression,
+- a gate has at least one action and unique action ids,
+- the types match,
+- every workflow output's `from` is valid,
+- every `task` and `workflow` id resolves; the passed inputs exist and match
+  the declared types,
+- `on_error: continue` is not on a `map` step,
+- a gate has neither `retry` nor `on_error` nor `map`.
 
-- Ein Schritt startet, sobald alle Referenzen und `needs` erfüllt sind.
-- Unabhängige Schritte laufen parallel.
-- `map` startet seine Läufe in Eingabereihenfolge und höchstens
-  `concurrency` gleichzeitig. Die Ergebnisse bleiben in Eingabereihenfolge.
-- Ist `when` falsch, wird der Schritt `skipped`. Seine Ausgaben fehlen;
-  abhängige Schritte werden übersprungen.
-- `retry` wiederholt einen fehlgeschlagenen Schritt bis zu `attempts` Mal,
-  bevor er endgültig als fehlgeschlagen gilt.
-- Schlägt ein Schritt fehl, starten seine abhängigen Schritte nicht
-  (`blocked`); unabhängige Zweige laufen weiter.
-- Mit `on_error: continue` scheitert der Workflow nicht an diesem Schritt.
-  Seine Ausgaben fehlen trotzdem.
-- Der Workflow endet `failed`, wenn ein Schritt ohne `on_error: continue`
-  fehlgeschlagen ist. Ausgaben, die auf fehlgeschlagene Schritte verweisen,
-  fehlen.
-- Es gibt kein Rollback. Geschriebene Artefakte bleiben liegen; Aufräumen
-  ist eine eigene Task oder ein späterer Lauf.
+At run time:
 
-Die Zustände entsprechen `01-modell.md`: `queued`, `running`, `waiting`,
-`succeeded`, `failed`, `skipped`, `cancelled`.
+- A step starts as soon as all references and `needs` are satisfied.
+- Independent steps run in parallel.
+- `map` admits its runs in input order and at most `concurrency` at a time.
+  Results stay in input order. One failed run fails the step.
+- If `when` is false, the step ends `skipped`. Its outputs are `null`;
+  dependent steps are skipped.
+- `retry` repeats a failed step up to `attempts` times before it counts as
+  finally failed.
+- If a step fails, its dependents do not start; they end `cancelled`.
+  Independent branches keep running.
+- With `on_error: continue` the workflow does not fail because of that step.
+  Its outputs are still `null`, and it appears in the result's
+  `failed_steps`.
+- The workflow ends `failed` if a step without `on_error: continue` failed.
+  Its result is still returned, with `null` for outputs that reference the
+  failed step, so the failure is visible instead of the run disappearing.
+- There is no rollback. Written artifacts stay; cleaning up is a separate
+  task or a later run.
 
-### Menschliche Gates
+The visible states are a simplification of the framework states:
 
-Ein Gate ist **immer ein Mensch**. Eine Prüfung durch ein LLM ist kein
-Gate, sondern eine normale Task vom Typ `prompt` oder `agent`. Sie liefert
-ein Ergebnis, und `when` entscheidet damit weiter. Dafür braucht es keine
-neue Syntax:
+| Display | Framework (`AgentTaskCall`) |
+|---|---|
+| `queued` | `WAITING_QUEUE` / `ACTIVE_QUEUED` |
+| `running` | `ACTIVE_RUNNING` |
+| `waiting` | `WAITING_DEPENDENCY`, `WAITING_SUBTASKS_OR_HOOKS`, `WAITING_RATELIMIT` |
+| `waiting` (gate) | `HALTED_APPROVAL` |
+| `succeeded` | `ENDED_SUCCESS` |
+| `failed` | `ENDED_FAILURE_EXCEPTION` / `ENDED_FAILURE_LOGIC` |
+| `skipped` | `ENDED_SKIPPED` |
+| `cancelled` | `ENDED_CANCELLED` / `ENDED_STOPPED` |
+
+`skipped` is its own terminal state: not retried and not a failure.
+`cancelled` means "should have run but was aborted" — the state of dependents
+whose prerequisite failed or was stopped.
+
+The result also carries `step_counts` (`succeeded`, `failed`, `skipped`,
+`cancelled`, one per step) and `failed_steps` (failed step ids, including
+tolerated ones). `ok` stays `True` when the only failures were tolerated.
+
+### Human gates
+
+A gate is **always a human**. A check by an LLM is not a gate but a normal
+task of type `prompt` or `agent`. It returns a result and `when` decides what
+happens next. That needs no new syntax:
 
 ```yaml
 steps:
   - id: process
-    task: buchhaltung/process_entry
+    task: accounting/process_entry
 
   - id: check
-    task: buchhaltung/check_entry
+    task: accounting/check_entry
     inputs:
       entry: "{{ steps.process.output }}"
 
   - id: book
-    task: buchhaltung/book_entry
+    task: accounting/book_entry
     needs: [check]
     when: "{{ steps.check.outputs.decision == 'approve' }}"
 ```
 
-`check_entry` ist eine gewöhnliche Task mit `outputs.decision` (z. B.
-`outputs: {decision: {type: str}}`). Die Prüfung ist damit automatisierbar,
-protokollierbar und wiederholbar. Ein `enum` für `decision` ist erst
-später Teil der Validierung (D13); v1 vergleicht den String.
+`check_entry` is an ordinary task with `outputs.decision` (e.g.
+`outputs: {decision: {type: str}}`). The check is therefore automatable,
+loggable and repeatable. An `enum` for `decision` is only part of validation
+later; v1 compares the string.
 
-Ein Gate dagegen hält den Run in `waiting`, bis ein Mensch entscheidet.
-Die Aktionen sind frei definierbar; es gibt kein festes `approve`/`reject`:
+A gate, by contrast, parks the run at `HALTED_APPROVAL` until a human
+decides. The actions are freely definable; there is no fixed
+`approve`/`reject`:
 
 ```yaml
 steps:
   - id: process
-    task: buchhaltung/process_entry
+    task: accounting/process_entry
     inputs:
       entry: "{{ inputs.entry }}"
 
   - id: review
     gate:
-      title: "Beleg {{ inputs.partner }} prüfen"
-      assignee: role:office
+      title: "Review receipt {{ inputs.partner }}"
       instructions: |
-        Prüfe Betrag, Partner und Beleg.
-        Betrag: {{ inputs.amount }}
+        Check amount, partner and receipt.
+        Amount: {{ inputs.amount }}
+      allow_free_text: false
       actions:
         - id: approve
-          label: "Freigeben"
-          description: "Bucht {{ inputs.amount }} an {{ inputs.partner }}."
+          label: "Approve"
+          description: "Books {{ inputs.amount }} to {{ inputs.partner }}."
         - id: reject
-          label: "Ablehnen"
-          description: "Weist den Beleg zurück."
+          label: "Reject"
+          description: "Returns the receipt."
         - id: clarify
-          label: "Rückfrage"
-          description: "Fragt bei {{ inputs.partner }} nach."
+          label: "Ask back"
+          description: "Asks {{ inputs.partner }}."
     inputs:
       partner: "{{ steps.process.outputs.partner }}"
       amount: "{{ steps.process.outputs.amount }}"
 
   - id: book
-    task: buchhaltung/book_entry
+    task: accounting/book_entry
     needs: [review]
     when: "{{ steps.review.outputs.decision == 'approve' }}"
     inputs:
       entry: "{{ steps.process.output }}"
 ```
 
-- Der Run geht in `waiting`, bis ein Mensch eine Aktion wählt.
-- `actions` ist eine geordnete Liste. Jede Aktion wird ein Button, in
-  dieser Reihenfolge.
-- `id` ist Pflicht und eindeutig; es ist zugleich der Wert von `decision`.
-- `label` ist der Button-Text, `description` ein optionaler Erklärtext
-  darunter oder im Bestätigungsdialog.
-- `actions` muss mindestens einen Eintrag haben.
-- Das Gate liefert `decision` (die ID der gewählten Aktion) und `comment`
-  (`str`, kann leer sein).
-- `title`, `instructions`, `label` und `description` dürfen `{{ }}`
-  enthalten. Sie werden gegen die **Eingaben des Gates** gerendert.
-- Die Eingaben des Gates werden zuerst im Workflow-Scope aufgelöst
-  (`{{ steps.process.outputs.partner }}`), danach stehen sie im Gate-Text
-  als `{{ inputs.partner }}` zur Verfügung.
-- `assignee`, Rollen, Fristen und weitere Aktionen kommen später.
-- Ein Gate hat eine `id` und zählt wie ein Schritt im Graphen.
+- The run parks at `HALTED_APPROVAL` until a human picks an action.
+- `actions` is an ordered list. Every action becomes a button, in that order.
+- `id` is required and unique; it is also the value of `decision`.
+- `label` is the button text, `description` an optional explanation below it
+  or in the confirmation dialog.
+- `actions` must have at least one entry; the definition has no fixed upper
+  limit (the UI shows the buttons stacked).
+- `allow_free_text` is optional and defaults to `false`. `true` adds a
+  free-text field next to the actions. A free-text answer sets
+  `decision: null` and puts the text into `comment`, so `when` comparisons
+  against an action id are simply false and the branch is skipped unless the
+  workflow handles `null` explicitly.
+- A gate implicitly has the outputs `decision` (`str` or `null`, the id of
+  the chosen action) and `comment` (`str`, may be empty), reachable as
+  `steps.<id>.outputs.decision` and `steps.<id>.outputs.comment`. There is no
+  `output`.
+- `title` is free text for the card and **not** a 12-character header.
+- `title`, `instructions`, `label` and `description` may contain `{{ }}`.
+  They are rendered against the **gate's inputs**.
+- The gate's inputs are resolved first in the workflow scope
+  (`{{ steps.process.outputs.partner }}`); afterwards they are available in
+  the gate text as `{{ inputs.partner }}`.
+- `assignee`, roles, deadlines and further actions come later.
+- A gate has an `id` and counts as a step in the graph.
 
-Damit lassen sich auch komplexere Fragen stellen: mehrere Optionen mit
-eigenen Texten, und die Beschreibung zeigt die konkreten Werte des Falls.
+That also allows more complex questions: several options with their own
+texts, and the description shows the concrete values of the case.
 
-## 9. Task oder Workflow?
+The `ask_user` tool gets the same switch (`allow_free_text`, default `true`
+to keep its current behaviour). The gate normalizer passes `false` unless the
+gate opts in.
+
+## 9. Task or workflow?
 
 | | Task | Workflow |
 |---|---|---|
-| Datei | `task.md` | `workflow.md` |
+| File | `task.md` | `workflow.md` |
 | `type` | `prompt`, `agent`, `script` | `workflow` |
-| Body | Prompt, Instruktion oder Shell | Prosa plus YAML-Block |
-| Ergebnis | stdout, LLM-Antwort oder Agent-Ergebnis | `outputs` mit `from` |
-| Ruft auf | — | Tasks und Subworkflows |
-| GUI | Formular für Ein-/Ausgaben | Graph aus Schritten und Kanten |
+| Body | prompt, instruction or shell | prose plus YAML block |
+| Result | stdout, LLM answer or agent result | `outputs` with `from` |
+| Calls | — | tasks and subworkflows |
+| GUI | form for inputs/outputs | graph of steps and edges |
 
-Ein Workflow ist damit die Komposition; eine Task bleibt die kleinste
-ausführbare Einheit.
+A workflow is therefore the composition; a task stays the smallest executable
+unit.
 
-### Eine API für beides
+### One API for both
 
-Es gibt keinen zweiten Einstiegspunkt. `invoke_task` nimmt eine Task- oder
-Workflow-ID entgegen und löst sie gegen `workflows/` auf:
+There is no second entry point. `invoke_task` accepts a task or workflow id
+and resolves it against `workflows/`:
 
 ```python
-result = invoke_task(
+call = invoke_task(
     "timeline/ingest_raw_files",
-    day="2026-12-09",
+    session=session,
+    limit=10,
 )
 ```
 
-Der Unterschied liegt nur in der Datei: `task.md` führt eine Task aus,
-`workflow.md` startet einen Run mit mehreren Schritten. Das Ergebnis bleibt
-ein `TaskResult` mit `outputs`. So kann ein Workflow einen anderen Workflow
-genauso aufrufen wie eine Task, und der Aufrufer muss die beiden Formen
-nicht unterscheiden.
+The difference is only the file: `task.md` runs a task, `workflow.md` starts
+a run with several steps. The call always returns an `AgentTaskCall`; its
+result is a `TaskResult` with `outputs`. That way a workflow can call another
+workflow exactly like a task, and the caller does not have to distinguish the
+two forms.
 
-## 10. Was v1 nicht kann
+Calling the same definition again with the same session and inputs returns
+the existing run while it is active or after it succeeded, so a retried
+dispatch resumes instead of duplicating side effects. Replay/force options
+belong to the UI.
 
-- verschachtelte `map`-Schleifen (dafür Subworkflows),
-- andere Join-Modi als „alle abwarten“ (`any`, `n_of_m`),
-- Versionierung und Pinning,
-- Trigger, Zeitpläne und Run-Speicherung (Aufgabe des Frameworks).
+## 10. What v1 cannot do
 
-Diese Punkte kommen später, ohne das Grundmodell zu ändern.
+- nested `map` loops (use subworkflows),
+- join modes other than "wait for all" (`any`, `n_of_m`),
+- pinning in the GUI — definitions are frozen per run anyway,
+- triggers, schedules and run storage (the framework's job),
+- a workflow-wide concurrency budget; `concurrency` is per step.
 
-## 11. Entschieden
+These points come later without changing the core model.
 
-Die früheren offenen Fragen sind beantwortet. Die verbindliche Fassung
-steht in `07-entscheidungen.md` (D14).
+## 11. Decisions
 
-| Frage | Entscheidung |
+| Question | Decision |
 |---|---|
-| `when` | auch Vergleiche, `and`/`or`/`not`, Literale |
-| `retry` / `on_error` | pro Schritt und als Workflow-Vorgabe (`defaults`) |
-| `needs` | bleibt für Reihenfolge ohne Datenfluss |
-| Verschachtelung | v1 über Subworkflows; echte verschachtelte `map`s später |
-| Join | immer alle abwarten; `any`/`n_of_m` später |
-| Reihenfolge | `map` startet und liefert in Eingabereihenfolge |
-| Parallelität | `concurrency`, Default 1; kein boolesches `parallel` |
-| Gates | frei definierbare Aktionen mit `id`, `label`, `description` (D15) |
-| Trigger | gehören dem Framework, nicht `workflow.md` |
-| Run-Speicher | gehört dem Framework |
-| API | ein `invoke_task` für Tasks und Workflows |
+| `when` | comparisons too, `and`/`or`/`not`, literals |
+| `when` on `map` | once before fan-out, without `as` |
+| `retry` / `on_error` | per step and as a workflow default (`defaults`) |
+| `defaults` | inside the `steps` block, only `retry` and `on_error` |
+| `needs` | stays for ordering without data flow; `__needs__` argument key |
+| nesting | v1 via subworkflows; real nested `map`s later |
+| join | always wait for all; `any`/`n_of_m` later |
+| order | `map` admits and returns in input order |
+| parallelism | `concurrency`, default 1; no boolean `parallel` |
+| failed `map` item | one failed run fails the step; tolerance belongs in the task |
+| `on_error` on `map` | not allowed; item tolerance is built in |
+| step timeout | optional `timeout` per step, per item on `map` |
+| retry on `workflow` | allowed; duplicate side effects are the author's call |
+| gates | freely definable actions with `id`, `label`, `description` |
+| gate state | `HALTED_APPROVAL`, like `ask_user` |
+| gate outputs | implicitly `decision` and `comment` |
+| gate free text | `allow_free_text`, default `false`; text → `decision: null` |
+| gate upper bound | no fixed limit in the definition; the UI decides |
+| skipped steps | own terminal state `ENDED_SKIPPED` |
+| skipped output | key present with `null` |
+| failed dependents | `cancelled` |
+| versioning | install-repo tree SHA plus runtime snapshot per run (v1); pinning UI later |
+| re-invocation | reuses the existing run for the same session and inputs |
+| triggers | belong to the framework, not `workflow.md` |
+| run storage | belongs to the framework |
+| API | one `invoke_task` for tasks and workflows |
 
-## 12. Mapping des Braindumps `ingest_raw_files`
+## 12. Example: a loop becomes `map`
 
-Der Braindump enthält bereits eine Schleife:
+The classic case is a loop over files:
 
 ```text
 files = get_unlinked_raw_files
@@ -663,28 +760,7 @@ for f in files:
     summary_doublecheck
 ```
 
-Als Workflow:
-
-```yaml
-steps:
-  - id: find
-    task: timeline/find_unlinked_raw_files
-
-  - id: create
-    task: timeline/summary_create
-    map: "{{ steps.find.output }}"
-    as: raw_file
-    inputs:
-      raw_file: "{{ raw_file }}"
-
-  - id: verify
-    task: timeline/summary_doublecheck
-    map: "{{ steps.create.output }}"
-    as: summary
-    inputs:
-      timeline_item: "{{ summary }}"
-```
-
-Das ist die direkte Übersetzung: `for f in files` wird zu `map`; die
-beiden Aufrufe im Schleifenkörper werden zu zwei Schritten, und
-`verify` wartet über die Referenz auf `create`.
+As a workflow, the full example is in §3: `find` returns the list, `map`
+turns the loop into one step, and `verify` waits on `create` through its
+reference. `for f in files` becomes `map`, the two calls in the loop body
+become two steps.

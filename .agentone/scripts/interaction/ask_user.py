@@ -61,6 +61,7 @@ def ask_user(
     _session: Session,
     questions: list[AskQuestion],
     answers: Optional[dict[str, Any]] = None,
+    allow_free_text: bool = True,
 ) -> tuple[bool, dict[str, Any]]:
     """Ask the user questions; resume with their answers.
 
@@ -72,6 +73,9 @@ def ask_user(
         answers: Reserved for the user's answers. DO NOT supply this
             argument — it is filled in by the question card before your
             call is allowed to execute.
+        allow_free_text: Whether the card offers a free-text answer next to
+            the options. Defaults to true ("Other"). Set false when only the
+            listed options are acceptable.
 
     Returns:
         ``(True, {"status": "success", "answers": ..., "summary": ...})``
@@ -79,6 +83,7 @@ def ask_user(
         "error", "message": ...})`` when the call is malformed or the user
         declined (proceed with best judgment in that case).
     """
+    del allow_free_text  # rendered by the card; answers arrive pre-merged
     ok, reason = validate_questions(questions)
     if not ok:
         return False, {"status": "error", "message": reason}

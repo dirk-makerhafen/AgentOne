@@ -106,6 +106,9 @@ class OrderedSetPipelineTest(AgentMdTestMixin, TestCase):
             return_value=self.SCRIPTS_DIR,
         )
         self.rf_patcher.start()
+        # A failure in the rest of setUp skips tearDown, which used to leak the
+        # class-level patch into every later test (BoundTask/RuntimeFolder).
+        self.addCleanup(self.rf_patcher.stop)
         CollectionItem.objects.all().delete()
 
     def tearDown(self):

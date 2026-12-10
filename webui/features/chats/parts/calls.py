@@ -127,6 +127,7 @@ _ICONS = {
     "await_subsession": "⇢",
     "call_assistant": "⇢",
     "ask_user": "?",
+    "workflow_gate": "?",
     "map": "⋔",
     "final_result": "✓",
     "load_skill": "✦",
@@ -150,6 +151,7 @@ _SHORT_STATUS = {
     "ENDED_FAILURE_LOGIC": "failed",
     "ENDED_CANCELLED": "cancelled",
     "ENDED_STOPPED": "stopped",
+    "ENDED_SKIPPED": "skipped",
 }
 
 

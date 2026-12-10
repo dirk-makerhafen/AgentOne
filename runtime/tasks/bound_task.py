@@ -69,8 +69,15 @@ class BoundTask:
         If the task definition is *bound* the session is passed as the first
         argument.
         """
-        # Chain/group/map tasks have no Python file — they execute via AgentTaskRun.apply()
-        if self.task_definition_version.task_execution_mode in ("CHAIN", "GROUP", "MAP"):
+        # Chain/group/map and workflow tasks have no Python file — they execute
+        # via AgentTaskRun.apply()
+        if self.task_definition_version.task_execution_mode in (
+            "CHAIN",
+            "GROUP",
+            "MAP",
+            "WORKFLOW",
+            "WORKFLOW_TASK",
+        ):
             raise TypeError(
                 f"Task '{self.task_definition.name}' has execution_mode="
                 f"{self.task_definition_version.task_execution_mode} "

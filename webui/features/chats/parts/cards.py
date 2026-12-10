@@ -21,7 +21,11 @@ from typing import Any
 
 from django.utils import timezone
 
-from runtime.user_questions import ASK_USER_TOOL_NAME, normalize_questions
+from runtime.user_questions import (
+    ASK_USER_TOOL_NAME,
+    WORKFLOW_GATE_TASK_NAME,
+    normalize_questions,
+)
 from server.models.content import resolve_generic_content_refs
 from server.models.enums.task_enums import TaskCallStatusDetail
 from server.models.tasks.agent_task_call import AgentTaskCall
@@ -93,14 +97,18 @@ def _queue_rows(calls: list[AgentTaskCall], model_name: str) -> list[dict[str, A
 
 
 def _question_items(calls: list[AgentTaskCall]) -> list[dict[str, Any]]:
-    """Flatten every pending ``ask_user`` call into template-ready questions."""
+    """Flatten every pending ``ask_user``/gate call into template-ready questions."""
     items: list[dict[str, Any]] = []
     for call in calls:
         args = call.carguments_json or {}
         # Resolve any GenericContent references in the stored arguments
         args = resolve_generic_content_refs(args)
         answers = args.get("answers") or {}
-        for qidx, question in enumerate(normalize_questions(args.get("questions"))):
+        is_gate = _task_name(call) == WORKFLOW_GATE_TASK_NAME
+        allow_free_text = bool(args.get("allow_free_text", True))
+        for qidx, question in enumerate(
+            normalize_questions(args.get("questions"), gate=is_gate)
+        ):
             raw = answers.get(question["question"])
             if isinstance(raw, list):
                 answer_text = ", ".join(str(value) for value in raw)
@@ -115,9 +123,11 @@ def _question_items(calls: list[AgentTaskCall]) -> list[dict[str, Any]]:
                     "header": question["header"],
                     "question": question["question"],
                     "multi": question["multiSelect"],
+                    "allow_free_text": allow_free_text,
                     "options": [
                         {
                             "oidx": oidx,
+                            "index": oidx,
                             "label": option["label"],
                             "description": option["description"],
                         }
@@ -360,8 +370,14 @@ def build_chat_cards(session_model) -> dict[str, Any]:
         call for call in calls
         if call.status_detail == TaskCallStatusDetail.WAITING_RATELIMIT
     ]
-    question_calls = [call for call in halted if _task_name(call) == ASK_USER_TOOL_NAME]
-    approval_calls = [call for call in halted if _task_name(call) != ASK_USER_TOOL_NAME]
+    question_calls = [
+        call for call in halted
+        if _task_name(call) in (ASK_USER_TOOL_NAME, WORKFLOW_GATE_TASK_NAME)
+    ]
+    approval_calls = [
+        call for call in halted
+        if _task_name(call) not in (ASK_USER_TOOL_NAME, WORKFLOW_GATE_TASK_NAME)
+    ]
 
     model_name = ""
     turn_limit = {"active": False, "current": 0, "maximum": 0}

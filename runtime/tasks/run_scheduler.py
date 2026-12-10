@@ -127,7 +127,11 @@ class RunScheduler:
         :meth:`all_taskrun_result_references_ended` is invoked.
         """
         run = AgentTaskRun.objects.filter(pk=taskrun_id).first()
-        if result_taskcall_status != TaskCallStatusDetail.ENDED_SUCCESS:
+        if result_taskcall_status == TaskCallStatusDetail.ENDED_SKIPPED:
+            # A skipped result is not a failure: the run resolves with a null
+            # result once every reference has ended (workflow skip semantics).
+            pass
+        elif result_taskcall_status != TaskCallStatusDetail.ENDED_SUCCESS:
             if not RunScheduler._tolerance_configured(run):
                 if TaskRunStateMachine.fail(taskrun_id):
                     CallScheduler.on_taskrun_ended(taskrun_id, TaskRunStatus.FAILURE)
@@ -154,7 +158,10 @@ class RunScheduler:
         )
         total = refs.count()
         failed = refs.exclude(
-            status_detail=TaskCallStatusDetail.ENDED_SUCCESS,
+            status_detail__in=[
+                TaskCallStatusDetail.ENDED_SUCCESS,
+                TaskCallStatusDetail.ENDED_SKIPPED,
+            ],
         ).count()
         run = AgentTaskRun.objects.filter(pk=taskrun_id).first()
         if failed and not RunScheduler._errors_tolerated(run, total, failed):
