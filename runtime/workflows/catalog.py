@@ -1,12 +1,13 @@
 """Catalog of workflow definitions on disk, for the Flows UI.
 
-Definitions are folders under ``<scope>/workflows/<domain>/<name>/`` holding
-exactly one of ``task.md`` / ``workflow.md``.  The user scope
-(``~/.agentone``) is editable from the UI; the repo's global scope is listed
-read-only.  Nothing here touches the database.
+Definitions are folders under a scope's workflows folder holding exactly one of
+``task.md`` / ``workflow.md``.  User and global scopes are always listed; when
+``database=True`` the catalog also reads every project and workspace scope (and
+their ``workflow_dir`` overrides).  Only the user scope is editable from the UI
+for now; the repo, projects and workspaces are read-only here.
 
-Saving validates the source in a temporary folder before anything is written,
-so a broken draft never replaces a working definition.
+Saving validates the source in a temporary folder before anything is written, so
+a broken draft never replaces a working definition.
 """
 from __future__ import annotations
 
@@ -33,11 +34,20 @@ _DOMAIN_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 
 @dataclass(frozen=True)
 class DefinitionRoot:
-    """One ``workflows/`` folder that definitions are read from."""
+    """One workflows folder that definitions are read from.
 
-    scope: str  # "user" | "global"
+    ``key`` is stable for links (``user``, ``global``, ``project:<pk>``,
+    ``workspace:<pk>``); ``scope`` is the kind.  ``project`` / ``workspace``
+    hold the owner row for display only.
+    """
+
+    key: str
+    scope: str  # "user" | "global" | "project" | "workspace"
+    label: str
     path: Path
     editable: bool
+    project: Any = None
+    workspace: Any = None
 
 
 @dataclass
@@ -53,16 +63,115 @@ class DefinitionInfo:
     step_count: int = 0
     error: str | None = None
     inputs: list[dict[str, Any]] = field(default_factory=list)
+    scope_key: str = ""
+    scope_label: str = ""
+
+
+@dataclass
+class DefinitionGroup:
+    """Definitions from one root, for the Flows catalog."""
+
+    root: DefinitionRoot
+    definitions: list[DefinitionInfo]
 
 
 def definition_roots() -> list[DefinitionRoot]:
-    """Search order for definitions: the user scope first, then global."""
+    """The non-database search roots: the editable user scope, then global."""
     user = ScopeRef.user_scope()
     global_scope = ScopeRef.global_scope()
     return [
-        DefinitionRoot("user", registry.workflows_root(user), editable=True),
-        DefinitionRoot("global", registry.workflows_root(global_scope), editable=False),
+        DefinitionRoot(
+            "user", "user", "User", registry.workflows_root(user), editable=True
+        ),
+        DefinitionRoot(
+            "global", "global", "Global", registry.workflows_root(global_scope), editable=False
+        ),
     ]
+
+
+def scoped_roots() -> list[DefinitionRoot]:
+    """Project and workspace roots (requires the database).
+
+    Projects are listed before workspaces.  Display de-duplication keeps the
+    project when a workspace inherits its folder; search de-duplication keeps
+    the workspace because it is the more specific scope.
+    """
+    from server.models.project import Project
+    from server.models.workspace import WorkspaceModel
+
+    roots: list[DefinitionRoot] = []
+    for project in Project.objects.order_by("name", "pk"):
+        scope = ScopeRef.for_project(project)
+        roots.append(
+            DefinitionRoot(
+                f"project:{project.pk}",
+                "project",
+                f"Project · {project.name}",
+                scope.workflows_dir(),
+                editable=False,
+                project=project,
+            )
+        )
+    for workspace in WorkspaceModel.objects.select_related("parent_project").order_by("name", "pk"):
+        scope = ScopeRef.for_workspace(workspace)
+        roots.append(
+            DefinitionRoot(
+                f"workspace:{workspace.pk}",
+                "workspace",
+                f"Workspace · {workspace.name}",
+                scope.workflows_dir(),
+                editable=False,
+                workspace=workspace,
+            )
+        )
+    return roots
+
+
+def _dedupe_roots(roots: list[DefinitionRoot]) -> list[DefinitionRoot]:
+    """Drop duplicate folders in order (first occurrence wins)."""
+    seen: set[str] = set()
+    unique: list[DefinitionRoot] = []
+    for root in roots:
+        try:
+            key = str(Path(root.path).expanduser().resolve())
+        except OSError:
+            key = str(root.path)
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(root)
+    return unique
+
+
+def display_roots(*, database: bool = False) -> list[DefinitionRoot]:
+    """Global, user, then every project/workspace, for the catalog page."""
+    roots = [*definition_roots()[::-1]]
+    if database:
+        roots.extend(scoped_roots())
+    return _dedupe_roots(roots)
+
+
+def search_roots(*, database: bool = False) -> list[DefinitionRoot]:
+    """Most-specific first, matching the engine's resolution order."""
+    roots: list[DefinitionRoot] = []
+    if database:
+        roots.extend(reversed(scoped_roots()))
+    roots.extend(definition_roots())
+    return _dedupe_roots(roots)
+
+
+def all_roots(*, database: bool = False) -> list[DefinitionRoot]:
+    """Backwards-compatible alias for :func:`display_roots`."""
+    return display_roots(database=database)
+
+
+def root_by_key(key: str, *, database: bool = True) -> DefinitionRoot | None:
+    if not key:
+        return None
+    for root in display_roots(database=database):
+        if root.key == key:
+            return root
+    return None
 
 
 def editable_root() -> DefinitionRoot:
@@ -77,22 +186,46 @@ def _id_for(folder: Path, root: Path) -> str:
     return Path(folder).relative_to(root).as_posix()
 
 
-def list_definitions() -> list[DefinitionInfo]:
+def _folders(root: DefinitionRoot) -> list[Path]:
+    if not root.path.is_dir():
+        return []
+    return sorted(
+        {path.parent for name in (TASK_FILE, WORKFLOW_FILE) for path in root.path.rglob(name)}
+    )
+
+
+def list_definitions(
+    *, database: bool = False, roots: list[DefinitionRoot] | None = None
+) -> list[DefinitionInfo]:
     """Every definition in every root; the first root wins on id clashes."""
     seen: set[str] = set()
     infos: list[DefinitionInfo] = []
-    for root in definition_roots():
-        if not root.path.is_dir():
-            continue
-        for folder in sorted(
-            {path.parent for name in (TASK_FILE, WORKFLOW_FILE) for path in root.path.rglob(name)}
-        ):
+    for root in roots if roots is not None else search_roots(database=database):
+        for folder in _folders(root):
             definition_id = _id_for(folder, root.path)
             if definition_id in seen:
                 continue
             seen.add(definition_id)
             infos.append(describe(folder, definition_id, root))
     return infos
+
+
+def list_groups(*, database: bool = False) -> list[DefinitionGroup]:
+    """Definitions grouped by root, without id shadowing.
+
+    Empty scopes are omitted.  This is what the catalog page shows so the same
+    id can be inspected in two scopes before filtering exists.
+    """
+    groups: list[DefinitionGroup] = []
+    for root in display_roots(database=database):
+        definitions = [describe(folder, _id_for(folder, root.path), root) for folder in _folders(root)]
+        if definitions:
+            groups.append(DefinitionGroup(root=root, definitions=definitions))
+    return groups
+
+
+def flatten_groups(groups: list[DefinitionGroup]) -> list[DefinitionInfo]:
+    return [info for group in groups for info in group.definitions]
 
 
 def describe(folder: Path, definition_id: str, root: DefinitionRoot) -> DefinitionInfo:
@@ -106,6 +239,8 @@ def describe(folder: Path, definition_id: str, root: DefinitionRoot) -> Definiti
         scope=root.scope,
         folder=folder,
         editable=root.editable,
+        scope_key=root.key,
+        scope_label=root.label,
     )
     try:
         definition = load_definition(folder)
@@ -122,13 +257,25 @@ def describe(folder: Path, definition_id: str, root: DefinitionRoot) -> Definiti
     return info
 
 
-def find(definition_id: str) -> DefinitionInfo:
+def find(
+    definition_id: str, *, database: bool = False, roots: list[DefinitionRoot] | None = None
+) -> DefinitionInfo:
     """The definition with *definition_id*, from the first root that has it."""
-    for root in definition_roots():
+    for root in roots if roots is not None else search_roots(database=database):
         folder = root.path / definition_id
         if (folder / TASK_FILE).is_file() or (folder / WORKFLOW_FILE).is_file():
             return describe(folder, definition_id, root)
     raise DefinitionError(f"workflow definition {definition_id!r} not found")
+
+
+def find_in_root(definition_id: str, root: DefinitionRoot | None) -> DefinitionInfo:
+    """The definition with *definition_id* in exactly *root*."""
+    folder = root.path / definition_id if root is not None else None
+    if folder is None or not (
+        (folder / TASK_FILE).is_file() or (folder / WORKFLOW_FILE).is_file()
+    ):
+        raise DefinitionError(f"workflow definition {definition_id!r} not found")
+    return describe(folder, definition_id, root)
 
 
 def read_source(folder: Path) -> str:

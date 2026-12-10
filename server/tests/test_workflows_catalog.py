@@ -158,3 +158,72 @@ def test_every_template_validates(home):
     assert {info.id for info in catalog.list_definitions()} == {
         "demo/t_script", "demo/t_prompt", "demo/t_agent", "demo/t_workflow",
     }
+
+
+@pytest.mark.django_db
+def test_groups_include_project_and_workspace_folders(home, tmp_path):
+    from server.models.project import Project
+    from server.models.workspace import WorkspaceModel
+
+    project_path = tmp_path / "project"
+    project_path.mkdir()
+    workspace_path = tmp_path / "workspace"
+    workspace_path.mkdir()
+
+    project = Project.objects.create(
+        name="Group Project", workflow_dir=str(project_path / "public" / "flows")
+    )
+    workspace = WorkspaceModel.objects.create(
+        name="Group Workspace",
+        path=str(workspace_path),
+        parent_project=project,
+        agentone_dir=str(tmp_path / "agentone" / "ws"),
+        workflow_dir=str(workspace_path / "flows"),
+    )
+
+    project_folder = project_path / "public" / "flows" / "demo" / "project_task"
+    project_folder.mkdir(parents=True)
+    (project_folder / "task.md").write_text(catalog.template_source("script"), encoding="utf-8")
+    workspace_folder = workspace_path / "flows" / "demo" / "workspace_task"
+    workspace_folder.mkdir(parents=True)
+    (workspace_folder / "task.md").write_text(catalog.template_source("script"), encoding="utf-8")
+
+    groups = {group.root.label: group for group in catalog.list_groups(database=True)}
+
+    assert "Project · Group Project" in groups
+    assert [info.id for info in groups["Project · Group Project"].definitions] == ["demo/project_task"]
+    assert "Workspace · Group Workspace" in groups
+    assert [info.id for info in groups["Workspace · Group Workspace"].definitions] == ["demo/workspace_task"]
+
+    root = catalog.root_by_key(f"workspace:{workspace.pk}", database=True)
+    info = catalog.find_in_root("demo/workspace_task", root)
+    assert info.scope == "workspace"
+    assert info.scope_label == "Workspace · Group Workspace"
+    assert info.editable is False
+
+
+@pytest.mark.django_db
+def test_workspace_inheriting_the_project_folder_is_listed_once(home, tmp_path):
+    from server.models.project import Project
+    from server.models.workspace import WorkspaceModel
+
+    project_path = tmp_path / "project"
+    project_path.mkdir()
+    project = Project.objects.create(
+        name="Shared Project", workflow_dir=str(project_path / "flows")
+    )
+    workspace = WorkspaceModel.objects.create(
+        name="Inheriting Workspace",
+        path=str(tmp_path / "workspace"),
+        parent_project=project,
+        agentone_dir=str(tmp_path / "agentone" / "ws"),
+    )
+    folder = project_path / "flows" / "demo" / "shared"
+    folder.mkdir(parents=True)
+    (folder / "task.md").write_text(catalog.template_source("script"), encoding="utf-8")
+
+    labels = [group.root.label for group in catalog.list_groups(database=True)]
+
+    assert "Project · Shared Project" in labels
+    assert "Workspace · Inheriting Workspace" not in labels
+    assert catalog.root_by_key(f"workspace:{workspace.pk}", database=True) is None

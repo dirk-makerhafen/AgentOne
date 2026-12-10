@@ -221,6 +221,8 @@ def definition_card(info) -> dict[str, Any]:
         "kind": info.kind,
         "kind_label": kind_label,
         "scope": info.scope,
+        "scope_key": info.scope_key,
+        "scope_label": info.scope_label,
         "editable": info.editable,
         "error": info.error or "",
         "step_count": info.step_count,

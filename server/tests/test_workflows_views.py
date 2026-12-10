@@ -8,6 +8,7 @@ messages and redirects the browser relies on.
 from __future__ import annotations
 
 import shutil
+from pathlib import Path
 
 from django.test import override_settings
 from django.urls import reverse
@@ -62,6 +63,67 @@ class FlowsViewTests(HomeDefinitionFixture):
         self.assertIn("demo/record", body)
         self.assertIn("demo/review_then_record", body)
         self.assertIn("New workflow", body)
+
+    def test_definitions_show_workspace_scope_and_scope_aware_detail(self):
+        self.workspace.workflow_dir = "public/flows"
+        self.workspace.save()
+        folder = Path(self.workspace.path) / "public" / "flows" / "demo" / "scoped"
+        folder.mkdir(parents=True)
+        (folder / "task.md").write_text(
+            "---\ntype: script\ntitle: Scoped task\noutput:\n  type: str\n  description: text\n---\nprintf 'x\\n'\n",
+            encoding="utf-8",
+        )
+
+        page = self.client.get(reverse("webui:flow_definitions"))
+        self.assertEqual(page.status_code, 200)
+        body = page.content.decode()
+        self.assertIn(f"Workspace · {self.workspace.name}", body)
+        self.assertIn("demo/scoped", body)
+        self.assertIn(f"?scope=workspace%3A{self.workspace.pk}", body)
+
+        detail = self.client.get(
+            reverse("webui:flow_definition", args=["demo/scoped"]),
+            {"scope": f"workspace:{self.workspace.pk}"},
+        )
+        self.assertEqual(detail.status_code, 200)
+        detail_body = detail.content.decode()
+        self.assertIn("Scoped task", detail_body)
+        self.assertIn("This definition is read-only here.", detail_body)
+        self.assertIn("not wired up yet", detail_body)
+        self.assertNotIn("Start run", detail_body)
+
+    def test_same_id_in_two_scopes_opens_the_selected_one(self):
+        self.write_definition(
+            "demo/dup",
+            "task",
+            "type: script\ntitle: User copy\noutput:\n  type: str\n  description: text",
+            "printf 'user\\n'",
+        )
+        self.workspace.workflow_dir = "public/flows"
+        self.workspace.save()
+        folder = Path(self.workspace.path) / "public" / "flows" / "demo" / "dup"
+        folder.mkdir(parents=True)
+        (folder / "task.md").write_text(
+            "---\ntype: script\ntitle: Workspace copy\noutput:\n  type: str\n  description: text\n---\nprintf 'ws\\n'\n",
+            encoding="utf-8",
+        )
+
+        page = self.client.get(reverse("webui:flow_definitions")).content.decode()
+        self.assertIn("User copy", page)
+        self.assertIn("Workspace copy", page)
+
+        user_detail = self.client.get(
+            reverse("webui:flow_definition", args=["demo/dup"]), {"scope": "user"}
+        ).content.decode()
+        self.assertIn("<title>User copy · Flows · AgentOne</title>", user_detail)
+        self.assertNotIn("<title>Workspace copy · Flows · AgentOne</title>", user_detail)
+
+        workspace_detail = self.client.get(
+            reverse("webui:flow_definition", args=["demo/dup"]),
+            {"scope": f"workspace:{self.workspace.pk}"},
+        ).content.decode()
+        self.assertIn("<title>Workspace copy · Flows · AgentOne</title>", workspace_detail)
+        self.assertNotIn("<title>User copy · Flows · AgentOne</title>", workspace_detail)
 
     def test_new_definition_page_loads_a_template(self):
         response = self.client.get(reverse("webui:flow_definition_new"), {"kind": "workflow"})
@@ -164,7 +226,9 @@ class FlowsViewTests(HomeDefinitionFixture):
         url = reverse("webui:flow_definition_run", args=["demo/needs_word"])
         response = self.under_dispatch(self.client.post, url, {})
         self.assertEqual(response.status_code, 302)
-        self.assertEqual(response["Location"], reverse("webui:flow_definition", args=["demo/needs_word"]))
+        self.assertEqual(
+            response["Location"], reverse("webui:flow_definition", args=["demo/needs_word"]) + "?scope=user"
+        )
         self.assertFalse(
             AgentTaskCall.objects.filter(task_definition__name="demo/needs_word").exists()
         )

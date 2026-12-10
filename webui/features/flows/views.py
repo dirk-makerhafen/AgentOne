@@ -7,6 +7,7 @@ own session; pause, resume, stop and re-run act on that session and call.
 from __future__ import annotations
 
 import json
+from urllib.parse import urlencode
 
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect
@@ -43,16 +44,22 @@ def _pop_flash(request) -> dict | None:
     return request.session.pop(FLASH_KEY, None)
 
 
-def _definition_or_404(definition_id: str):
+def _definition_or_404(definition_id: str, scope_key: str | None = None):
     try:
         validate.validate_definition_id(definition_id)
-        return catalog.find(definition_id)
+        if scope_key:
+            root = catalog.root_by_key(scope_key, database=True)
+            if root is None:
+                raise Http404(f"unknown definition scope {scope_key!r}")
+            return catalog.find_in_root(definition_id, root)
+        return catalog.find(definition_id, database=True)
     except (DefinitionError, WorkflowValidationError) as exc:
         raise Http404(str(exc)) from exc
 
 
-def _definition_url(definition_id: str) -> str:
-    return reverse("webui:flow_definition", args=[definition_id])
+def _definition_url(definition_id: str, scope_key: str | None = None) -> str:
+    url = reverse("webui:flow_definition", args=[definition_id])
+    return f"{url}?{urlencode({'scope': scope_key})}" if scope_key else url
 
 
 def _run_root_or_404(run_id: int) -> AgentTaskCall:
@@ -153,6 +160,7 @@ def _render_definition(request, info, *, source: str, error: str = ""):
         "definition_error": definition_error,
         "inputs": info.inputs,
         "outputs": outputs,
+        "runnable": info.scope in ("user", "global"),
         "layers": layers,
         "steps": steps,
         "recent_runs": [
@@ -276,12 +284,18 @@ def gate_answer(request, run_id: int, call_id: int):
 # ---------------------------------------------------------------------------
 
 def definitions(request):
-    cards = [presenters.definition_card(info) for info in catalog.list_definitions()]
+    groups = [
+        {
+            "root": group.root,
+            "cards": [presenters.definition_card(info) for info in group.definitions],
+        }
+        for group in catalog.list_groups(database=True)
+    ]
     return render_page(
         request,
         "flows",
         "flows/definitions.html",
-        {"cards": cards, "flash": _pop_flash(request)},
+        {"groups": groups, "flash": _pop_flash(request)},
     )
 
 
@@ -314,32 +328,39 @@ def definition_new(request):
 
 
 def definition_detail(request, definition_id: str):
-    info = _definition_or_404(definition_id)
+    info = _definition_or_404(definition_id, request.GET.get("scope"))
     return _render_definition(request, info, source=catalog.read_source(info.folder))
 
 
 @require_POST
 def definition_save(request, definition_id: str):
-    info = _definition_or_404(definition_id)
+    info = _definition_or_404(definition_id, request.POST.get("scope"))
     if not info.editable:
-        _flash(request, "This definition belongs to the repo and is read-only here.", error=True)
-        return redirect(_definition_url(definition_id))
+        _flash(request, "This definition is read-only here.", error=True)
+        return redirect(_definition_url(definition_id, info.scope_key))
     source = request.POST.get("source", "")
     try:
         catalog.save_definition(definition_id, catalog.kind_from_source(source), source)
     except (WorkflowValidationError, DefinitionError) as exc:
         return _render_definition(request, info, source=source, error=str(exc))
     _flash(request, "Saved.")
-    return redirect(_definition_url(definition_id))
+    return redirect(_definition_url(definition_id, info.scope_key))
 
 
 @require_POST
 def definition_run(request, definition_id: str):
-    info = _definition_or_404(definition_id)
+    info = _definition_or_404(definition_id, request.POST.get("scope"))
+    if info.scope not in ("user", "global"):
+        _flash(
+            request,
+            "This definition belongs to a project or workspace; runs from there are not wired up yet.",
+            error=True,
+        )
+        return redirect(_definition_url(definition_id, info.scope_key))
     try:
         inputs = _inputs_from_post(info.inputs, request.POST)
         root = runs.start_run(definition_id, inputs)
     except (WorkflowValidationError, DefinitionError, runs.RunError) as exc:
         _flash(request, f"Could not start: {exc}", error=True)
-        return redirect(_definition_url(definition_id))
+        return redirect(_definition_url(definition_id, info.scope_key))
     return redirect("webui:flow_run", run_id=root.pk)

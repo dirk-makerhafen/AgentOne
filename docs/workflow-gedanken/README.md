@@ -980,14 +980,17 @@ The rail's **Flows** entry (`/app/flows`) replaces the old "Data flows" link
 for this feature. The legacy collections pages still exist by URL but are no
 longer linked from the rail or the section list.
 
-- **Definitions.** Each definition is a `task.md` or `workflow.md` under
-  `~/.agentone/workflows/<domain>/<name>/` (user scope, editable) or
-  `<repo>/.agentone/workflows/...` (global scope, read-only). The catalog is
-  `runtime/workflows/catalog.py`; the UI can list, create from a template,
-  edit and save. Saving parses and validates the source in a temporary folder
-  first, so an invalid draft never replaces a working definition. Kind is
-  inferred from `type:` in the frontmatter, and changing kind removes the
-  other of the two files.
+- **Definitions.** Each definition is a `task.md` or `workflow.md` under a
+  scope's workflows folder: `~/.agentone/workflows/<domain>/<name>/` (user
+  scope, editable), `<repo>/.agentone/workflows/...` (global scope), or a
+  project/workspace folder (its `workflow_dir`, else `workflows/`). The catalog
+  is `runtime/workflows/catalog.py`; the UI lists every scope in its own
+  section, labelled with the owning project/workspace, and shows the source,
+  steps and outputs. Only the user scope is editable; repo, project and
+  workspace definitions are read-only for now. Saving parses and validates the
+  source in a temporary folder first, so an invalid draft never replaces a
+  working definition. Kind is inferred from `type:` in the frontmatter, and
+  changing kind removes the other of the two files.
 - **Runs.** Starting a definition creates a fresh `WORKFLOW_RUN` session on the
   AgentOne home workspace, so every run has its own call subtree, event scope
   and session folder. Re-run starts another session with the same inputs.

@@ -26,7 +26,7 @@ def build_sidebar_context(request, project_id, ctx):
             ],
             "sidebar_definitions": [
                 presenters.definition_card(info)
-                for info in catalog.list_definitions()[:SIDEBAR_DEFINITIONS]
+                for info in catalog.flatten_groups(catalog.list_groups(database=True))[:SIDEBAR_DEFINITIONS]
             ],
             "sidebar_observable_keys": RUN_KEYS,
         }

@@ -8,7 +8,7 @@
         <div class="main-view-title">
             {{ info.title }}
             <span class="flow-chip flow-chip-{% if info.kind == 'workflow' %}workflow{% else %}task{% endif %}">{{ info.kind_label }}</span>
-            {% if not info.editable %}<span class="webui-muted-note">read-only · repo</span>{% endif %}
+            <span class="webui-muted-note">{% if not info.editable %}read-only · {% endif %}{{ info.scope_label }}</span>
         </div>
         <div class="main-view-actions">
             <a class="webui-action-btn" href="{% url 'webui:flow_definitions' %}">Definitions</a>
@@ -35,9 +35,12 @@
 
                     <section class="detail-card" id="run">
                         <div class="detail-card-title">Run it</div>
-                        {% if inputs %}
+                        {% if not runnable %}
+                        <div class="flow-note">This definition belongs to {{ info.scope_label|lower }}. Runs from project and workspace scopes are not wired up yet; use the definition from the workspace when that lands.</div>
+                        {% elif inputs %}
                         <form method="post" action="{% url 'webui:flow_definition_run' info.id %}" class="flow-run-form">
                             {% csrf_token %}
+                            <input type="hidden" name="scope" value="{{ info.scope_key }}">
                             {% for input in inputs %}
                             <label class="flow-field-block">
                                 <span class="flow-field-name">{{ input.name }} <span class="flow-muted">{{ input.type }}{% if input.required %} · required{% endif %}</span></span>
@@ -60,6 +63,7 @@
                         {% else %}
                         <form method="post" action="{% url 'webui:flow_definition_run' info.id %}">
                             {% csrf_token %}
+                            <input type="hidden" name="scope" value="{{ info.scope_key }}">
                             <button class="webui-primary-btn" type="submit"{% if definition_error %} disabled{% endif %}>Start run</button>
                         </form>
                         {% endif %}
@@ -89,6 +93,7 @@
                 <div class="flow-col-side">
                     <form class="detail-card flow-editor-form" method="post" action="{% url 'webui:flow_definition_save' info.id %}">
                         {% csrf_token %}
+                        <input type="hidden" name="scope" value="{{ info.scope_key }}">
                         <div class="detail-card-title">Source</div>
                         {% if error %}<div class="webui-error flow-form-error" role="alert">{{ error }}</div>{% endif %}
                         <textarea name="source" class="flow-source" rows="30" spellcheck="false"{% if not info.editable %} readonly{% endif %}>{{ source }}</textarea>
@@ -96,7 +101,7 @@
                         <div class="flow-muted">Saved only if it validates. Kind follows <code>type:</code>.</div>
                         <button class="webui-primary-btn" type="submit">Save</button>
                         {% else %}
-                        <div class="flow-muted">Repo definitions are read-only here.</div>
+                        <div class="flow-muted">This definition is read-only here.</div>
                         {% endif %}
                     </form>
                 </div>

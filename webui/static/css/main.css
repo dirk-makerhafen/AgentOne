@@ -4682,3 +4682,6 @@ textarea.ws-current-input{resize:vertical;line-height:1.5;}
 .flow-outputs{margin:4px 0 0 16px;font-size:13px;}
 .flow-result,.flow-inputs{padding-bottom:4px;}
 @media (max-width:900px){.flow-two-col{grid-template-columns:1fr;}}
+.flow-scope-group{margin:0 0 20px;}
+.flow-scope-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:0 0 8px;padding:0 0 5px;border-bottom:1px solid var(--border-subtle);}
+.flow-scope-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);}
