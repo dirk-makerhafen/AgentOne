@@ -199,7 +199,10 @@ def test_groups_include_project_and_workspace_folders(home, tmp_path):
     info = catalog.find_in_root("demo/workspace_task", root)
     assert info.scope == "workspace"
     assert info.scope_label == "Workspace · Group Workspace"
-    assert info.editable is False
+    assert info.editable is True
+    assert info.scope_path == str(workspace_path / "flows")
+    assert info.workspace_id == workspace.pk
+    assert info.workspace_name == "Group Workspace"
 
 
 @pytest.mark.django_db
@@ -227,3 +230,39 @@ def test_workspace_inheriting_the_project_folder_is_listed_once(home, tmp_path):
     assert "Project · Shared Project" in labels
     assert "Workspace · Inheriting Workspace" not in labels
     assert catalog.root_by_key(f"workspace:{workspace.pk}", database=True) is None
+
+
+@pytest.mark.django_db
+def test_create_and_save_in_a_workspace_root(home, tmp_path):
+    from server.models.workspace import WorkspaceModel
+
+    workspace_path = tmp_path / "workspace"
+    workspace_path.mkdir()
+    workspace = WorkspaceModel.objects.create(
+        name="Writable Workspace",
+        path=str(workspace_path),
+        agentone_dir=str(tmp_path / "agentone" / "ws"),
+        workflow_dir=str(workspace_path / "flows"),
+    )
+    root = catalog.root_by_key(f"workspace:{workspace.pk}", database=True)
+    roots = catalog.search_roots(database=True)
+
+    definition_id = catalog.create_definition(
+        "demo",
+        "scoped",
+        catalog.KIND_TASK,
+        catalog.template_source("script"),
+        root=root,
+        roots=roots,
+    )
+
+    assert definition_id == "demo/scoped"
+    target = workspace_path / "flows" / "demo" / "scoped" / "task.md"
+    assert target.is_file()
+    assert not (home / "workflows" / "demo" / "scoped").exists()
+
+    updated = catalog.template_source("script").replace("Hello", "Hi")
+    catalog.save_definition(
+        definition_id, catalog.KIND_TASK, updated, root=root, roots=roots
+    )
+    assert target.read_text(encoding="utf-8") == updated

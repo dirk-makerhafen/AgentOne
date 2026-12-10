@@ -62,6 +62,23 @@ def _definition_url(definition_id: str, scope_key: str | None = None) -> str:
     return f"{url}?{urlencode({'scope': scope_key})}" if scope_key else url
 
 
+def _scope_options() -> list[dict]:
+    """Scopes a new definition can be written to, in display order."""
+    return [
+        {"key": root.key, "label": root.label, "path": root.path.as_posix()}
+        for root in catalog.editable_roots(database=True)
+    ]
+
+
+def _selected_root(scope_key: str | None):
+    """The requested editable root, falling back to the user scope."""
+    key = (scope_key or "user").strip() or "user"
+    root = catalog.root_by_key(key, database=True)
+    if root is None or not root.editable:
+        root = catalog.root_by_key("user", database=True)
+    return root
+
+
 def _run_root_or_404(run_id: int) -> AgentTaskCall:
     from server.models.enums.task_enums import TaskExecutionMode
 
@@ -172,7 +189,20 @@ def _render_definition(request, info, *, source: str, error: str = ""):
     return render_page(request, "flows", "flows/definition.html", context)
 
 
-def _new_context(*, domain: str, name: str, kind: str, task_type: str, source: str, error: str = "") -> dict:
+def _template_sources() -> dict[str, str]:
+    """Every starter template, keyed by task type or ``workflow``."""
+    sources = {
+        value: catalog.template_source(catalog.KIND_TASK, value) for value in catalog.TASK_TYPES
+    }
+    sources[catalog.KIND_WORKFLOW] = catalog.template_source(catalog.KIND_WORKFLOW)
+    return sources
+
+
+def _new_context(
+    *, domain: str, name: str, kind: str, task_type: str, source: str, error: str = "", scope_key: str = "user"
+) -> dict:
+    options = _scope_options()
+    scope_path = next((option["path"] for option in options if option["key"] == scope_key), "")
     return {
         "domain": domain,
         "name": name,
@@ -180,7 +210,11 @@ def _new_context(*, domain: str, name: str, kind: str, task_type: str, source: s
         "task_type": task_type,
         "source": source,
         "error": error,
+        "scope_key": scope_key,
+        "scope_options": options,
+        "scope_path": scope_path,
         "task_types": catalog.TASK_TYPES,
+        "templates": _template_sources(),
     }
 
 
@@ -306,15 +340,29 @@ def definition_new(request):
         source = request.POST.get("source", "")
         kind = catalog.kind_from_source(source)
         task_type = request.POST.get("task_type", "script")
+        root = _selected_root(request.POST.get("scope"))
         try:
-            definition_id = catalog.create_definition(domain, name, kind, source)
+            definition_id = catalog.create_definition(
+                domain,
+                name,
+                kind,
+                source,
+                root=root,
+                roots=catalog.search_roots(database=True),
+            )
         except (WorkflowValidationError, DefinitionError) as exc:
             context = _new_context(
-                domain=domain, name=name, kind=kind, task_type=task_type, source=source, error=str(exc)
+                domain=domain,
+                name=name,
+                kind=kind,
+                task_type=task_type,
+                source=source,
+                error=str(exc),
+                scope_key=root.key,
             )
             return render_page(request, "flows", "flows/definition_new.html", context)
         _flash(request, f"Created {definition_id}.")
-        return redirect("webui:flow_definition", definition_id=definition_id)
+        return redirect(_definition_url(definition_id, root.key))
 
     kind = request.GET.get("kind", catalog.KIND_WORKFLOW)
     if kind not in (catalog.KIND_TASK, catalog.KIND_WORKFLOW):
@@ -322,8 +370,11 @@ def definition_new(request):
     task_type = request.GET.get("type", "script")
     if task_type not in catalog.TASK_TYPES:
         task_type = "script"
+    root = _selected_root(request.GET.get("scope"))
     source = catalog.template_source(kind, task_type)
-    context = _new_context(domain="", name="", kind=kind, task_type=task_type, source=source)
+    context = _new_context(
+        domain="", name="", kind=kind, task_type=task_type, source=source, scope_key=root.key
+    )
     return render_page(request, "flows", "flows/definition_new.html", context)
 
 
@@ -339,8 +390,15 @@ def definition_save(request, definition_id: str):
         _flash(request, "This definition is read-only here.", error=True)
         return redirect(_definition_url(definition_id, info.scope_key))
     source = request.POST.get("source", "")
+    root = catalog.root_by_key(info.scope_key, database=True)
     try:
-        catalog.save_definition(definition_id, catalog.kind_from_source(source), source)
+        catalog.save_definition(
+            definition_id,
+            catalog.kind_from_source(source),
+            source,
+            root=root,
+            roots=catalog.search_roots(database=True),
+        )
     except (WorkflowValidationError, DefinitionError) as exc:
         return _render_definition(request, info, source=source, error=str(exc))
     _flash(request, "Saved.")

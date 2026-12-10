@@ -986,11 +986,13 @@ longer linked from the rail or the section list.
   project/workspace folder (its `workflow_dir`, else `workflows/`). The catalog
   is `runtime/workflows/catalog.py`; the UI lists every scope in its own
   section, labelled with the owning project/workspace, and shows the source,
-  steps and outputs. Only the user scope is editable; repo, project and
-  workspace definitions are read-only for now. Saving parses and validates the
-  source in a temporary folder first, so an invalid draft never replaces a
-  working definition. Kind is inferred from `type:` in the frontmatter, and
-  changing kind removes the other of the two files.
+  steps, outputs, location and storage folder. User, project and workspace
+  definitions are editable; repo definitions are read-only. A new definition
+  can be saved to the user home, a project or a workspace. Saving parses and
+  validates the source in a temporary folder first, so an invalid draft never
+  replaces a working definition. Kind is inferred from `type:` in the
+  frontmatter, and changing kind removes the other of the two files. Runs from
+  project/workspace scopes are not wired up yet.
 - **Runs.** Starting a definition creates a fresh `WORKFLOW_RUN` session on the
   AgentOne home workspace, so every run has its own call subtree, event scope
   and session folder. Re-run starts another session with the same inputs.

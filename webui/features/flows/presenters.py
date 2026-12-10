@@ -209,6 +209,13 @@ def definition_layers(definition) -> tuple[list[list[dict[str, Any]]], list[dict
     return layers, steps
 
 
+def _definition_file(info) -> str:
+    for name in ("task.md", "workflow.md"):
+        if (info.folder / name).is_file():
+            return name
+    return ""
+
+
 def definition_card(info) -> dict[str, Any]:
     if info.kind == "workflow":
         kind_label = "Workflow"
@@ -223,6 +230,13 @@ def definition_card(info) -> dict[str, Any]:
         "scope": info.scope,
         "scope_key": info.scope_key,
         "scope_label": info.scope_label,
+        "scope_path": info.scope_path,
+        "project_id": info.project_id,
+        "project_name": info.project_name,
+        "workspace_id": info.workspace_id,
+        "workspace_name": info.workspace_name,
+        "folder": info.folder.as_posix(),
+        "file": _definition_file(info),
         "editable": info.editable,
         "error": info.error or "",
         "step_count": info.step_count,

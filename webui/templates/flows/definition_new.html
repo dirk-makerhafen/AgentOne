@@ -12,30 +12,8 @@
     </header>
     <div class="main-view-body">
         <div class="main-view-content">
-            <form class="detail-card flow-template-picker" method="get" action="{% url 'webui:flow_definition_new' %}">
-                <div class="detail-card-title">Start from a template</div>
-                <div class="flow-inline-fields">
-                    <label>Kind
-                        <select name="kind">
-                            <option value="workflow"{% if kind == 'workflow' %} selected{% endif %}>Workflow</option>
-                            <option value="task"{% if kind == 'task' %} selected{% endif %}>Task</option>
-                        </select>
-                    </label>
-                    <label>Task type
-                        <select name="type">
-                            {% for value in task_types %}
-                            <option value="{{ value }}"{% if value == task_type %} selected{% endif %}>{{ value }}</option>
-                            {% endfor %}
-                        </select>
-                    </label>
-                    <button class="webui-action-btn" type="submit">Load template</button>
-                </div>
-                <div class="flow-muted">Changing the template replaces the source below. Nothing is saved until you press Create.</div>
-            </form>
-
             <form class="detail-card flow-editor-form" method="post" action="{% url 'webui:flow_definition_new' %}">
                 {% csrf_token %}
-                <input type="hidden" name="task_type" value="{{ task_type }}">
                 <div class="detail-card-title">Definition</div>
                 {% if error %}<div class="webui-error flow-form-error" role="alert">{{ error }}</div>{% endif %}
                 <div class="flow-inline-fields">
@@ -45,10 +23,35 @@
                     <label>Name
                         <input type="text" name="name" value="{{ name }}" placeholder="e.g. approve_receipt" required pattern="[a-z][a-z0-9_]*">
                     </label>
+                    <label>Save to
+                        <select id="flow-scope" name="scope">
+                            {% for option in scope_options %}
+                            <option value="{{ option.key }}" data-path="{{ option.path }}"{% if option.key == scope_key %} selected{% endif %}>{{ option.label }}</option>
+                            {% endfor %}
+                        </select>
+                    </label>
                 </div>
-                <label class="flow-field-block">Source
+                <div class="flow-muted" id="flow-scope-path"><code>{{ scope_path }}</code></div>
+                <div class="flow-field-block">
+                    <div class="flow-source-head">
+                        <span class="flow-field-name">Source</span>
+                        <div class="flow-source-tools">
+                            {% if kind == 'task' %}
+                            <label class="flow-type-picker">Task type
+                                <select id="flow-task-type" name="task_type">
+                                    {% for value in task_types %}
+                                    <option value="{{ value }}"{% if value == task_type %} selected{% endif %}>{{ value }}</option>
+                                    {% endfor %}
+                                </select>
+                            </label>
+                            {% else %}
+                            <input type="hidden" name="task_type" value="workflow">
+                            {% endif %}
+                            <button class="webui-action-btn" type="button" id="flow-example">Example</button>
+                        </div>
+                    </div>
                     <textarea name="source" class="flow-source" rows="26" spellcheck="false" required>{{ source }}</textarea>
-                </label>
+                </div>
                 <div class="flow-muted">The source is the definition file: a YAML frontmatter block, then the body.
                     Kind is taken from <code>type:</code>.</div>
                 <button class="webui-primary-btn" type="submit">Create</button>
@@ -56,4 +59,70 @@
         </div>
     </div>
 </div>
+
+{{ templates|json_script:"flow-templates" }}
+<script>
+(function () {
+    var node = document.getElementById('flow-templates');
+    if (!node) return;
+    var templates = JSON.parse(node.textContent);
+    var textarea = document.querySelector('textarea.flow-source');
+    var select = document.getElementById('flow-task-type');
+    var example = document.getElementById('flow-example');
+    var scope = document.getElementById('flow-scope');
+    var scopePath = document.getElementById('flow-scope-path');
+    if (!textarea) return;
+
+    if (scope && scopePath) {
+        scope.addEventListener('change', function () {
+            var option = scope.options[scope.selectedIndex];
+            scopePath.textContent = '';
+            var code = document.createElement('code');
+            code.textContent = option ? (option.getAttribute('data-path') || '') : '';
+            scopePath.appendChild(code);
+        });
+    }
+
+    var current = select ? select.value : 'workflow';
+
+    function templateFor(value) {
+        return templates[value] || '';
+    }
+
+    function withFrontmatterType(source, taskType) {
+        return source.replace(/^(\s*type\s*:\s*)[^\n]*/m, '$1' + taskType);
+    }
+
+    function applyType(next) {
+        var previous = templateFor(current);
+        if (textarea.value === previous) {
+            textarea.value = templateFor(next);
+        } else {
+            textarea.value = withFrontmatterType(textarea.value, next);
+        }
+        current = next;
+    }
+
+    if (select) {
+        select.addEventListener('change', function () {
+            applyType(select.value);
+        });
+    }
+
+    if (example) {
+        example.addEventListener('click', function () {
+            var next = select ? select.value : 'workflow';
+            var source = templateFor(next);
+            if (!source) return;
+            if (textarea.value && textarea.value !== source
+                && !window.confirm('Replace the source with the example?')) {
+                return;
+            }
+            textarea.value = source;
+            current = next;
+            if (select) select.value = next;
+        });
+    }
+})();
+</script>
 {% endblock %}

@@ -11,6 +11,7 @@
             <span class="webui-muted-note">{% if not info.editable %}read-only · {% endif %}{{ info.scope_label }}</span>
         </div>
         <div class="main-view-actions">
+            {% if info.editable %}<a class="webui-action-btn" href="#flow-source">Edit</a>{% endif %}
             <a class="webui-action-btn" href="{% url 'webui:flow_definitions' %}">Definitions</a>
             <a class="webui-action-btn" href="{% url 'webui:flows' %}">Runs</a>
         </div>
@@ -26,6 +27,20 @@
 
             <div class="flow-two-col">
                 <div class="flow-col-main">
+                    <section class="detail-card flow-location">
+                        <div class="detail-card-title">Location</div>
+                        <div class="detail-row"><span class="detail-row-label">Scope</span><span class="detail-row-value">{{ info.scope_label }}</span></div>
+                        {% if info.project_id %}
+                        <div class="detail-row"><span class="detail-row-label">Project</span><span class="detail-row-value"><a class="webui-link" href="{% url 'webui:project' info.project_id %}">{{ info.project_name }}</a></span></div>
+                        {% endif %}
+                        {% if info.workspace_id %}
+                        <div class="detail-row"><span class="detail-row-label">Workspace</span><span class="detail-row-value"><a class="webui-link" href="{% url 'webui:workspace' info.workspace_id %}">{{ info.workspace_name }}</a></span></div>
+                        {% endif %}
+                        <div class="detail-row"><span class="detail-row-label">File</span><span class="detail-row-value"><code>{{ info.file }}</code></span></div>
+                        <div class="flow-result-label">Folder</div>
+                        <pre class="flow-pre flow-location-path">{{ info.folder }}</pre>
+                    </section>
+
                     {% if layers %}
                     <section class="detail-card flow-graph-card">
                         <div class="detail-card-title">Steps</div>
@@ -91,7 +106,7 @@
                 </div>
 
                 <div class="flow-col-side">
-                    <form class="detail-card flow-editor-form" method="post" action="{% url 'webui:flow_definition_save' info.id %}">
+                    <form class="detail-card flow-editor-form" id="flow-source" method="post" action="{% url 'webui:flow_definition_save' info.id %}">
                         {% csrf_token %}
                         <input type="hidden" name="scope" value="{{ info.scope_key }}">
                         <div class="detail-card-title">Source</div>

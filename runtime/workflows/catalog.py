@@ -65,6 +65,11 @@ class DefinitionInfo:
     inputs: list[dict[str, Any]] = field(default_factory=list)
     scope_key: str = ""
     scope_label: str = ""
+    scope_path: str = ""
+    project_id: int | None = None
+    project_name: str = ""
+    workspace_id: int | None = None
+    workspace_name: str = ""
 
 
 @dataclass
@@ -108,7 +113,7 @@ def scoped_roots() -> list[DefinitionRoot]:
                 "project",
                 f"Project · {project.name}",
                 scope.workflows_dir(),
-                editable=False,
+                editable=True,
                 project=project,
             )
         )
@@ -120,7 +125,7 @@ def scoped_roots() -> list[DefinitionRoot]:
                 "workspace",
                 f"Workspace · {workspace.name}",
                 scope.workflows_dir(),
-                editable=False,
+                editable=True,
                 workspace=workspace,
             )
         )
@@ -172,6 +177,11 @@ def root_by_key(key: str, *, database: bool = True) -> DefinitionRoot | None:
         if root.key == key:
             return root
     return None
+
+
+def editable_roots(*, database: bool = False) -> list[DefinitionRoot]:
+    """Roots a new definition may be written to (everything but global)."""
+    return [root for root in display_roots(database=database) if root.editable]
 
 
 def editable_root() -> DefinitionRoot:
@@ -241,6 +251,11 @@ def describe(folder: Path, definition_id: str, root: DefinitionRoot) -> Definiti
         editable=root.editable,
         scope_key=root.key,
         scope_label=root.label,
+        scope_path=Path(root.path).as_posix(),
+        project_id=getattr(root.project, "pk", None) if root.project is not None else None,
+        project_name=getattr(root.project, "name", "") if root.project is not None else "",
+        workspace_id=getattr(root.workspace, "pk", None) if root.workspace is not None else None,
+        workspace_name=getattr(root.workspace, "name", "") if root.workspace is not None else "",
     )
     try:
         definition = load_definition(folder)
@@ -301,9 +316,10 @@ def kind_from_source(source: str) -> str:
     return KIND_WORKFLOW if str(metadata.get("type") or "").strip().lower() == KIND_WORKFLOW else KIND_TASK
 
 
-def _resolver():
+def _resolver(roots: list[DefinitionRoot] | None = None):
     """Resolve workflow targets across every root, in search order."""
-    resolvers = [registry.local_resolver(root.path) for root in definition_roots()]
+    candidates = roots if roots is not None else definition_roots()
+    resolvers = [registry.local_resolver(root.path) for root in candidates]
 
     def resolve(target_id: str) -> Definition | None:
         for resolver in resolvers:
@@ -315,7 +331,9 @@ def _resolver():
     return resolve
 
 
-def validate_source(definition_id: str, kind: str, source: str) -> Definition:
+def validate_source(
+    definition_id: str, kind: str, source: str, *, roots: list[DefinitionRoot] | None = None
+) -> Definition:
     """Parse and validate *source* as the definition *definition_id*.
 
     Works in a temporary folder, so nothing is written.  Raises
@@ -337,35 +355,51 @@ def validate_source(definition_id: str, kind: str, source: str) -> Definition:
         if isinstance(definition, TaskDef):
             validate.validate_task(definition)
         else:
-            validate.validate_workflow(definition, _resolver())
+            validate.validate_workflow(definition, _resolver(roots))
         return definition
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
 
 
-def save_definition(definition_id: str, kind: str, source: str) -> Definition:
-    """Validate and write *source* into the editable root.
+def save_definition(
+    definition_id: str,
+    kind: str,
+    source: str,
+    *,
+    root: DefinitionRoot | None = None,
+    roots: list[DefinitionRoot] | None = None,
+) -> Definition:
+    """Validate and write *source* into *root* (default: the user scope).
 
-    Replaces an existing definition of the same id in the user scope.  When
-    the kind changes, the other file is removed so the folder keeps exactly
-    one definition file.
+    Replaces an existing definition of the same id in that scope.  When the
+    kind changes, the other file is removed so the folder keeps exactly one
+    definition file.
     """
-    definition = validate_source(definition_id, kind, source)
-    root = editable_root()
-    folder = root.path / definition_id
+    target = root or editable_root()
+    resolver_roots = roots if roots is not None else [target, *definition_roots()]
+    definition = validate_source(definition_id, kind, source, roots=resolver_roots)
+    folder = target.path / definition_id
     folder.mkdir(parents=True, exist_ok=True)
-    target = folder / _file_name(kind)
-    temporary = target.with_suffix(target.suffix + ".tmp")
+    target_file = folder / _file_name(kind)
+    temporary = target_file.with_suffix(target_file.suffix + ".tmp")
     temporary.write_text(source, encoding="utf-8")
-    os.replace(temporary, target)
+    os.replace(temporary, target_file)
     other = folder / _file_name(KIND_TASK if kind == KIND_WORKFLOW else KIND_WORKFLOW)
     if other.is_file():
         other.unlink()
     return definition
 
 
-def create_definition(domain: str, name: str, kind: str, source: str) -> str:
-    """Create ``<domain>/<name>``; refuses ids that already exist anywhere."""
+def create_definition(
+    domain: str,
+    name: str,
+    kind: str,
+    source: str,
+    *,
+    root: DefinitionRoot | None = None,
+    roots: list[DefinitionRoot] | None = None,
+) -> str:
+    """Create ``<domain>/<name>`` in *root* (default: the user scope)."""
     domain = (domain or "").strip()
     name = (name or "").strip()
     if not _DOMAIN_RE.match(domain) or not _DOMAIN_RE.match(name):
@@ -374,10 +408,12 @@ def create_definition(domain: str, name: str, kind: str, source: str) -> str:
             "starting with a letter"
         )
     definition_id = f"{domain}/{name}"
-    for root in definition_roots():
-        if (root.path / definition_id).exists():
+    target = root or editable_root()
+    existing = [target] if root is not None else definition_roots()
+    for candidate in existing:
+        if (candidate.path / definition_id).exists():
             raise WorkflowValidationError(f"{definition_id} already exists")
-    save_definition(definition_id, kind, source)
+    save_definition(definition_id, kind, source, root=target, roots=roots)
     return definition_id
 
 

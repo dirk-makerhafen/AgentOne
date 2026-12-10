@@ -4685,3 +4685,13 @@ textarea.ws-current-input{resize:vertical;line-height:1.5;}
 .flow-scope-group{margin:0 0 20px;}
 .flow-scope-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:0 0 8px;padding:0 0 5px;border-bottom:1px solid var(--border-subtle);}
 .flow-scope-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);}
+.flow-source-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.flow-source-tools{display:flex;align-items:center;gap:8px;}
+.flow-type-picker{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);}
+.flow-type-picker{white-space:nowrap;}
+.flow-source-tools{flex-wrap:wrap;justify-content:flex-end;}
+@media (max-width:700px){
+  .flow-source-head{flex-direction:column;align-items:stretch;}
+  .flow-source-tools{justify-content:flex-start;}
+}
+.flow-location-path{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;overflow-x:hidden;font-size:11px;margin-top:2px;}

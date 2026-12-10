@@ -88,7 +88,11 @@ class FlowsViewTests(HomeDefinitionFixture):
         self.assertEqual(detail.status_code, 200)
         detail_body = detail.content.decode()
         self.assertIn("Scoped task", detail_body)
-        self.assertIn("This definition is read-only here.", detail_body)
+        self.assertIn("Location", detail_body)
+        self.assertIn(f"Workspace · {self.workspace.name}", detail_body)
+        self.assertIn(str(folder), detail_body)
+        self.assertIn('href="#flow-source"', detail_body)
+        self.assertNotIn("This definition is read-only here.", detail_body)
         self.assertIn("not wired up yet", detail_body)
         self.assertNotIn("Start run", detail_body)
 
@@ -131,6 +135,62 @@ class FlowsViewTests(HomeDefinitionFixture):
         body = response.content.decode()
         self.assertIn("type: workflow", body)
         self.assertIn("New workflow", body)
+        self.assertIn('id="flow-example"', body)
+        self.assertIn('id="flow-templates"', body)
+        self.assertNotIn('name="kind"', body)
+        self.assertNotIn('id="flow-task-type"', body)
+
+    def test_new_definition_can_save_to_a_workspace_scope(self):
+        self.workspace.workflow_dir = "public/flows"
+        self.workspace.save()
+        scope = f"workspace:{self.workspace.pk}"
+        source = (
+            "---\ntype: script\ntitle: Workspace new\noutput:\n  type: str\n  description: text\n---\nprintf 'x\\n'\n"
+        )
+
+        page = self.client.get(
+            reverse("webui:flow_definition_new"), {"kind": "task", "scope": scope}
+        )
+        self.assertEqual(page.status_code, 200)
+        page_body = page.content.decode()
+        self.assertIn('name="scope"', page_body)
+        self.assertIn(f"Workspace · {self.workspace.name}", page_body)
+        self.assertIn(str(Path(self.workspace.path) / "public" / "flows"), page_body)
+
+        response = self.client.post(
+            reverse("webui:flow_definition_new"),
+            {
+                "domain": "demo",
+                "name": "in_ws",
+                "task_type": "script",
+                "scope": scope,
+                "source": source,
+            },
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertIn(f"scope=workspace%3A{self.workspace.pk}", response["Location"])
+        target = Path(self.workspace.path) / "public" / "flows" / "demo" / "in_ws" / "task.md"
+        self.assertTrue(target.is_file())
+        self.assertFalse((self._home() / "workflows" / "demo" / "in_ws").exists())
+
+        detail = self.client.get(
+            reverse("webui:flow_definition", args=["demo/in_ws"]), {"scope": scope}
+        ).content.decode()
+        self.assertIn("Workspace new", detail)
+        self.assertIn(str(target.parent), detail)
+
+    def test_new_task_page_has_a_task_type_picker_and_example(self):
+        response = self.client.get(
+            reverse("webui:flow_definition_new"), {"kind": "task", "type": "prompt"}
+        )
+        self.assertEqual(response.status_code, 200)
+        body = response.content.decode()
+        self.assertIn("New task", body)
+        self.assertIn('id="flow-task-type"', body)
+        self.assertIn('id="flow-example"', body)
+        self.assertIn('id="flow-templates"', body)
+        self.assertNotIn('name="kind"', body)
+        self.assertRegex(body, r'<option value="prompt" selected>prompt</option>')
 
     def test_new_definition_post_creates_the_file(self):
         source = (
@@ -148,7 +208,9 @@ class FlowsViewTests(HomeDefinitionFixture):
             {"domain": "demo", "name": "echo_new", "task_type": "script", "source": source},
         )
         self.assertEqual(response.status_code, 302)
-        self.assertEqual(response["Location"], reverse("webui:flow_definition", args=["demo/echo_new"]))
+        self.assertEqual(
+            response["Location"], reverse("webui:flow_definition", args=["demo/echo_new"]) + "?scope=user"
+        )
         self.assertTrue((self._home() / "workflows" / "demo" / "echo_new" / "task.md").is_file())
 
     def test_new_definition_post_rejects_invalid_source(self):
@@ -168,6 +230,10 @@ class FlowsViewTests(HomeDefinitionFixture):
         self.assertIn("Start run", body)
         self.assertIn("type: workflow", body)
         self.assertIn("Recent runs", body)
+        self.assertIn('href="#flow-source"', body)
+        self.assertIn("Location", body)
+        self.assertIn(str(self._home() / "workflows" / "demo" / "review_then_record"), body)
+        self.assertIn("<code>workflow.md</code>", body)
 
     def test_definition_save_validates_before_writing(self):
         self.define_record()
