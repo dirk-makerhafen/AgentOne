@@ -10,7 +10,7 @@
     "value": "https://openrouter.ai/api/v1",
     "verified": "2026-12-06"
   },
-  "candidate_count": 35,
+  "candidate_count": 34,
   "candidates": [
     {
       "model": "dolphin-mistral-24b-venice-edition",
@@ -290,20 +290,6 @@
       "verified": "2026-12-06"
     },
     {
-      "conditions": "Free :free variant; OpenRouter account + API key required; no card required to use free models (purchasing >=10 credits raises daily free limit); subject to account-wide free-model limits (20 RPM, 50 RPD, or 1000 RPD after >=10 lifetime credits purchased)",
-      "model": "particle-1",
-      "model_name": "particle-1",
-      "provider_model_id": "particle-ai/particle-1:free",
-      "source_ids": [
-        "models-api",
-        "limits",
-        "free-variant",
-        "quickstart"
-      ],
-      "verdict": "free",
-      "verified": "2026-12-06"
-    },
-    {
       "model": "qwen3-4b",
       "model_name": "Qwen3 4B (free)",
       "provider_model_id": "qwen/qwen3-4b:free",
@@ -462,7 +448,7 @@
     }
   ],
   "reviewed_at": "2026-12-06",
-  "reviewed_count": 34,
+  "reviewed_count": 33,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -473,7 +459,7 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 11,
+    "free": 10,
     "rejected": 23
   }
 }

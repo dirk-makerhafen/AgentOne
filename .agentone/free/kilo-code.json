@@ -10,7 +10,7 @@
     "value": "https://ai-gateway.kilo.ai/api/v1",
     "verified": "2026-12-10"
   },
-  "candidate_count": 24,
+  "candidate_count": 23,
   "candidates": [
     {
       "model": "auto",
@@ -294,18 +294,6 @@
       "verified": "2026-12-10"
     },
     {
-      "model": "particle-1",
-      "model_name": "particle-1",
-      "provider_model_id": "particle-ai/particle-1:free",
-      "source_ids": [
-        "kilo-api-models",
-        "kilo-legacy-api-models",
-        "kilo-gateway-docs"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-12-10"
-    },
-    {
       "model": "step-3-5-flash",
       "model_name": "StepFun: Step 3.5 Flash",
       "provider_model_id": "stepfun/step-3.5-flash",
@@ -396,7 +384,7 @@
     }
   ],
   "reviewed_at": "2026-12-10",
-  "reviewed_count": 24,
+  "reviewed_count": 23,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -409,6 +397,6 @@
   "verdicts": {
     "free": 11,
     "payment_gated": 1,
-    "rejected": 12
+    "rejected": 11
   }
 }

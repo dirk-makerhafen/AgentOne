@@ -1,13 +1,13 @@
 {
   "_generated_by": "registry.catalog",
   "counts": {
-    "candidates": 740,
-    "free": 272,
+    "candidates": 738,
+    "free": 271,
     "needs_followup": 37,
     "payment_gated": 164,
     "providers": 86,
-    "rejected": 266,
-    "reviewed": 739,
+    "rejected": 265,
+    "reviewed": 737,
     "unreviewed": 1
   },
   "generated_from": "free-reviews",
@@ -406,15 +406,15 @@
       }
     },
     {
-      "candidate_count": 24,
+      "candidate_count": 23,
       "file": "kilo-code.json",
       "name": "Kilo Gateway",
       "provider": "kilo-code",
-      "reviewed_count": 24,
+      "reviewed_count": 23,
       "verdicts": {
         "free": 11,
         "payment_gated": 1,
-        "rejected": 12
+        "rejected": 11
       }
     },
     {
@@ -634,13 +634,13 @@
       }
     },
     {
-      "candidate_count": 35,
+      "candidate_count": 34,
       "file": "openrouter.json",
       "name": "OpenRouter",
       "provider": "openrouter",
-      "reviewed_count": 34,
+      "reviewed_count": 33,
       "verdicts": {
-        "free": 11,
+        "free": 10,
         "rejected": 23
       }
     },
