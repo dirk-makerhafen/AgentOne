@@ -212,6 +212,14 @@
         return isThreadSwap(evt) || !!chatThreadComponent(target);
     }
 
+    function isOlderPaging(evt) {
+        if (!evt || !evt.detail) return false;
+        var elt = evt.detail.elt;
+        var target = evt.detail.target;
+        return !!((elt && elt.closest && elt.closest('.webui-load-older'))
+            || (target && target.closest && target.closest('.webui-load-older')));
+    }
+
     function nearBottom(el) {
         if (!el) return true;
         return el.scrollHeight - el.scrollTop - el.clientHeight < 200;
@@ -451,7 +459,9 @@
     document.addEventListener('htmx:afterSwap', function (evt) {
         if (!isThreadAreaSwap(evt)) return;
         var el = threadEl();
-        if (el && wasNearBottom) {
+        // Older-page requests keep the reader anchored at the seam; the
+        // dedicated preservation block below adjusts the scroll offset.
+        if (el && wasNearBottom && !isOlderPaging(evt)) {
             scheduleScrollToBottom();
         }
     });
@@ -526,7 +536,8 @@
             if (el) restoreOpenCards(el);
             // Placeholder-loaded thread (e.g. boosted nav) appears after settle;
             // ensure we land at the bottom on first render when appropriate.
-            if (el && wasNearBottom) scheduleScrollToBottom();
+            // Older-page swaps keep their seam anchor instead.
+            if (el && wasNearBottom && !isOlderPaging(evt)) scheduleScrollToBottom();
             // After a self-swap (incl. outerHTML), evt.target can be the detached
             // node; scan the live thread/wrapper too so placeholders actually load.
             ensureComponentPlaceholders(el || threadWrapper() || document);
@@ -2208,33 +2219,46 @@
 (function () {
     'use strict';
     var saved = null;
+    var savedHeight = 0;
     var wasAtBottom = false;
-    var skipRestore = false;
+    var olderPaging = false;
     function threadEl() {
         return document.querySelector("[data-component='chat-thread'] #thread")
             || document.querySelector('#thread');
     }
     document.addEventListener('htmx:beforeSwap', function (evt) {
         var elt = evt && evt.detail && evt.detail.elt;
-        skipRestore = !!(elt && elt.closest && elt.closest('.webui-load-older'));
+        olderPaging = !!(elt && elt.closest && elt.closest('.webui-load-older'));
         var el = threadEl();
         if (el) {
             saved = el.scrollTop;
+            savedHeight = el.scrollHeight;
             wasAtBottom = (el.scrollHeight - el.scrollTop - el.clientHeight) < 40;
         }
     });
     document.addEventListener('htmx:afterSwap', function () {
         window.setTimeout(function () {
-            if (!skipRestore) {
-                var el = threadEl();
-                if (el) {
-                    if (wasAtBottom) el.scrollTop = el.scrollHeight;
-                    else if (saved !== null) el.scrollTop = saved;
+            var el = threadEl();
+            if (el) {
+                if (olderPaging) {
+                    // A page of history was inserted above the seam.  Move the
+                    // scroll offset down by exactly the inserted height so the
+                    // content that was on screen before stays put, then pull it
+                    // back a little so the faded seam is visible at the top.
+                    var delta = el.scrollHeight - savedHeight;
+                    var seam = el.querySelector('.webui-load-older-seam');
+                    var reveal = seam ? seam.offsetHeight + 10 : 0;
+                    el.scrollTop = Math.max(0, (saved || 0) + Math.max(delta, 0) - reveal);
+                } else if (wasAtBottom) {
+                    el.scrollTop = el.scrollHeight;
+                } else if (saved !== null) {
+                    el.scrollTop = saved;
                 }
             }
             saved = null;
+            savedHeight = 0;
             wasAtBottom = false;
-            skipRestore = false;
+            olderPaging = false;
         }, 0);
     });
 })();

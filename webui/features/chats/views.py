@@ -37,6 +37,8 @@ from webui.features.chats.parts.thread import (
     build_call_detail,
     build_query_detail,
     build_thread,
+    build_thread_older,
+    first_message_pk,
 )
 from webui.core.layout import default_agent, panel_open_default, render_page, send_key, unique_session_name
 from webui.core.components import render_fragment
@@ -129,6 +131,48 @@ def thread_fragment(request, session_id: int):
     if request.GET.get("full") == "1":
         return render(request, "chats/parts/thread.html", context)
     return render(request, "chats/parts/thread_inner.html", context)
+
+
+def thread_older(request, session_id: int):
+    """Return one page of history older than the current top message.
+
+    The response replaces the clicked control in place: a fresh button (if more
+    history remains), the older rows, and a marker for the seam where the old
+    button was.  Nothing else in the thread is re-rendered, so the reader keeps
+    their scroll position and the loaded page lands above it.
+    """
+    from runtime.observable_queries import subscribe
+
+    session_model = get_object_or_404(SessionModel, pk=session_id)
+    before = _int_param(request.GET.get("before"))
+    raw_limit = request.GET.get("limit", "")
+    limit = int(raw_limit) if raw_limit.isdigit() else DEFAULT_LIMIT
+    limit = max(1, min(limit, 2000))
+    if before is None:
+        return HttpResponse(status=204)
+    rows, has_older, first_pk = build_thread_older(session_model, before, limit=limit)
+    keys = (
+        f"Message.session:{session_id}",
+        f"Query.session:{session_id}",
+        f"Response.session:{session_id}",
+    )
+    subscribe(keys)
+    return render_fragment(
+        request,
+        "chats/parts/thread_older.html",
+        {
+            "session": session_model,
+            "rows": rows,
+            "thread_has_older": has_older,
+            "thread_first_pk": first_pk or first_message_pk(rows),
+            "thread_older_limit": limit,
+            # Rendered rows are freshly inlined; they do not need htmx's
+            # preserve pantry (and should not collide with a later thread swap).
+            "component_inline": True,
+            "component_no_preserve": True,
+        },
+        keys=keys,
+    )
 
 
 def query_detail(request, query_id: int):

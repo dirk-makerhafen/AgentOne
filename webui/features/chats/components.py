@@ -77,7 +77,11 @@ def _build_chat_header(request, pk, params):
 
 
 def _build_chat_thread(request, pk, params):
-    from webui.features.chats.parts.thread import DEFAULT_LIMIT, build_thread
+    from webui.features.chats.parts.thread import (
+        DEFAULT_LIMIT,
+        build_thread,
+        thread_paging_context,
+    )
 
     # Subscribe before the thread query: keys are a pure function of the pk.
     subscribe(
@@ -94,26 +98,15 @@ def _build_chat_thread(request, pk, params):
     around = _int(params.get("around"), None)
     rows = build_thread(session, limit=limit, around_pk=around)
 
-    from server.models.message import Message
-
-    try:
-        total_messages = Message.objects.filter(session=session).count()
-    except Exception:  # pylint: disable=broad-exception-caught
-        total_messages = len(rows)
-    displayed_messages = sum(1 for row in rows if row.kind == "message")
-
     context = {
         "session": session,
         "rows": rows,
-        "thread_limit": limit,
-        "thread_around": around,
-        "thread_has_older": total_messages > displayed_messages,
-        "thread_older_limit": min(limit + DEFAULT_LIMIT, 2000),
         # Inline child message/query/response components so a thread refetch (e.g.
         # SSE reset on reload) returns a complete thread in one response instead of
         # fanning out placeholders that must each load separately.
         "inline_children": True,
     }
+    context.update(thread_paging_context(session, rows, limit, around))
     return ComponentData(
         context,
         (

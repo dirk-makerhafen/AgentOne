@@ -705,37 +705,8 @@ def _query_anchor_pk(query: Query, messages: list[Message], index_by_pk: dict[in
     return anchor_pk
 
 
-def build_thread(
-    session_model,
-    limit: int = DEFAULT_LIMIT,
-    end_pk: int | None = None,
-    around_pk: int | None = None,
-) -> list[Row]:
-    """Return the last *limit* turns as a flat list of :class:`Row` objects.
-
-    ``end_pk`` caps the window at (and includes) that message, which lets the
-    chat table-of-contents jump to an older compaction boundary.
-
-    ``around_pk`` is a scroll anchor, not a cut-off: the anchor is kept together
-    with the newest messages so scrolling down from a jump still reaches the
-    end of the conversation.
-    """
-    ordered_pks = _chain_ordered_pks(session_model, end_pk)
-    selected_pks = ordered_pks[-limit:]
-    if around_pk is not None:
-        pk_index = {pk: index for index, pk in enumerate(ordered_pks)}
-        index = pk_index.get(around_pk)
-        if index is not None and index < len(ordered_pks) - limit:
-            # Anchor is older than the tail.  Include its preceding context and
-            # everything up to the newest message when that stays bounded; for
-            # very long conversations keep the tail plus the anchor window so
-            # the jump target and the latest messages are both reachable.
-            start = max(0, index - max(1, limit // 2) + 1)
-            if len(ordered_pks) - start <= limit * 2:
-                selected_pks = ordered_pks[start:]
-            else:
-                wanted = set(ordered_pks[start:index + 1]) | set(selected_pks)
-                selected_pks = [pk for pk in ordered_pks if pk in wanted]
+def _build_rows(session_model, selected_pks: list[int]) -> list[Row]:
+    """Render the rows for the message pks in *selected_pks* (conversation order)."""
     if not selected_pks:
         return []
 
@@ -816,6 +787,86 @@ def build_thread(
                     )
                 )
     return rows
+
+
+def build_thread(
+    session_model,
+    limit: int = DEFAULT_LIMIT,
+    end_pk: int | None = None,
+    around_pk: int | None = None,
+) -> list[Row]:
+    """Return the last *limit* turns as a flat list of :class:`Row` objects.
+
+    ``end_pk`` caps the window at (and includes) that message, which lets the
+    chat table-of-contents jump to an older compaction boundary.
+
+    ``around_pk`` is a scroll anchor, not a cut-off: the anchor is kept together
+    with the newest messages so scrolling down from a jump still reaches the
+    end of the conversation.
+    """
+    ordered_pks = _chain_ordered_pks(session_model, end_pk)
+    selected_pks = ordered_pks[-limit:]
+    if around_pk is not None:
+        pk_index = {pk: index for index, pk in enumerate(ordered_pks)}
+        index = pk_index.get(around_pk)
+        if index is not None and index < len(ordered_pks) - limit:
+            # Anchor is older than the tail.  Include its preceding context and
+            # everything up to the newest message when that stays bounded; for
+            # very long conversations keep the tail plus the anchor window so
+            # the jump target and the latest messages are both reachable.
+            start = max(0, index - max(1, limit // 2) + 1)
+            if len(ordered_pks) - start <= limit * 2:
+                selected_pks = ordered_pks[start:]
+            else:
+                wanted = set(ordered_pks[start:index + 1]) | set(selected_pks)
+                selected_pks = [pk for pk in ordered_pks if pk in wanted]
+    return _build_rows(session_model, selected_pks)
+
+
+def build_thread_older(
+    session_model,
+    before_pk: int,
+    limit: int = DEFAULT_LIMIT,
+) -> tuple[list[Row], bool, int | None]:
+    """Return one page of rows strictly older than *before_pk*.
+
+    Also returns whether even older rows remain and the pk of the oldest row in
+    this page, which the next "load older" request uses as its cursor.
+    """
+    ordered_pks = _chain_ordered_pks(session_model)
+    try:
+        index = ordered_pks.index(before_pk)
+    except ValueError:
+        index = 0
+    older_pks = ordered_pks[:index]
+    selected_pks = older_pks[-max(1, limit):]
+    rows = _build_rows(session_model, selected_pks)
+    first_pk = selected_pks[0] if selected_pks else None
+    return rows, len(older_pks) > len(selected_pks), first_pk
+
+
+def first_message_pk(rows: list[Row]) -> int | None:
+    """The pk of the oldest message row in *rows* (the older-page cursor)."""
+    for row in rows:
+        if row.kind == "message":
+            return row.obj.pk
+    return None
+
+
+def thread_paging_context(session_model, rows: list[Row], limit: int, around=None) -> dict:
+    """Paging fields shared by the full-page and component thread renders."""
+    try:
+        total_messages = Message.objects.filter(session=session_model).count()
+    except Exception:  # pylint: disable=broad-exception-caught
+        total_messages = len(rows)
+    displayed_messages = sum(1 for row in rows if row.kind == "message")
+    return {
+        "thread_limit": limit,
+        "thread_around": around,
+        "thread_has_older": total_messages > displayed_messages,
+        "thread_first_pk": first_message_pk(rows),
+        "thread_older_limit": DEFAULT_LIMIT,
+    }
 
 
 def build_query_detail(query: Query) -> list[dict[str, Any]]:

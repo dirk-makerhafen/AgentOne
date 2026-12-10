@@ -1,0 +1,10 @@
+{% load webui %}
+{% for row in rows %}
+    {% if row.kind == "message" %}
+        {% component "chat-message" row.obj.pk %}
+    {% elif row.kind == "query" %}
+        {% component "chat-query" row.obj.pk %}
+    {% else %}
+        {% component "chat-response" row.obj.pk %}
+    {% endif %}
+{% endfor %}

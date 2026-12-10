@@ -9,7 +9,11 @@ from django.urls import reverse
 from server.models.message import Message
 from server.models.sessions.session import SessionModel
 from server.models.settings import ReasoningEffort
-from webui.features.chats.parts.thread import DEFAULT_LIMIT, build_thread
+from webui.features.chats.parts.thread import (
+    DEFAULT_LIMIT,
+    build_thread,
+    thread_paging_context,
+)
 
 log = logging.getLogger(__name__)
 
@@ -30,24 +34,17 @@ def session_context(
 ) -> dict:
     limit = max(1, min(int(limit), 2000))
     rows = build_thread(session_model, limit=limit, around_pk=around)
-    try:
-        total_messages = Message.objects.filter(session=session_model).count()
-    except Exception:  # pylint: disable=broad-exception-caught
-        total_messages = len(rows)
-    displayed_messages = sum(1 for row in rows if row.kind == "message")
-    return {
+    context = {
         "session": session_model,
         "rows": rows,
-        "thread_limit": limit,
-        "thread_around": around,
-        "thread_has_older": total_messages > displayed_messages,
-        "thread_older_limit": min(limit + DEFAULT_LIMIT, 2000),
         "toc_segments": compaction_segments(session_model),
         "sse_url": f"{reverse('webui:sse')}?scope=session:{session_model.pk}",
         # Thread fragments rendered directly (send, actions, legacy endpoints) should
         # return complete message content, not placeholders that fan out per child.
         "component_inline": True,
     }
+    context.update(thread_paging_context(session_model, rows, limit, around))
+    return context
 
 
 def _fmt_tokens(value) -> str:

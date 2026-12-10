@@ -1,0 +1,12 @@
+<div class="webui-load-older" data-load-older>
+    <button class="webui-action-btn webui-load-older-btn" type="button"
+            hx-get="{% url 'webui:thread_older' session.pk %}?before={{ thread_first_pk }}&amp;limit={{ thread_older_limit }}"
+            hx-target="closest [data-load-older]"
+            hx-swap="outerHTML"
+            hx-disabled-elt="this">
+        <span class="webui-load-older-label">Load older messages</span>
+        <span class="webui-load-older-status">
+            <span class="webui-load-older-spinner" aria-hidden="true"></span>Loading…
+        </span>
+    </button>
+</div>

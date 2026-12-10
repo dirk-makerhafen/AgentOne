@@ -1180,9 +1180,44 @@ def test_thread_fragment_full_page_and_load_older(client):
         {"limit": "2", "full": "1"},
     )
     assert b'id="thread"' in full.content
-    # "Load older" button uses thread_older_limit = min(limit + DEFAULT_LIMIT, 2000)
-    # where DEFAULT_LIMIT=120, so it becomes 122
-    assert b'?limit=122' in full.content
+    # "Load older" fetches one fixed-size page (DEFAULT_LIMIT) below the oldest
+    # displayed message, so it passes that message pk as the cursor.
+    assert b"?before=" in full.content
+    assert b"&amp;limit=120" in full.content
+
+
+@pytest.mark.django_db
+def test_thread_older_returns_only_the_older_page(client):
+    from server.models.message import Message
+
+    session, version = _session_with_version("older-paging")
+    messages = [
+        Message.objects.create(session=session, session_version=version, role="user")
+        for _ in range(3)
+    ]
+    newest, middle, oldest = messages[2], messages[1], messages[0]
+
+    response = client.get(
+        reverse("webui:thread_older", args=[session.pk]),
+        {"before": newest.pk, "limit": "1"},
+    )
+    assert response.status_code == 200
+    content = response.content
+    assert b"Older messages loaded" in content
+    # Only the page below the cursor is rendered, and the next cursor is the
+    # oldest row of that page.
+    assert f'data-pk="{middle.pk}"'.encode() in content
+    assert f'data-pk="{oldest.pk}"'.encode() not in content
+    assert f'?before={middle.pk}'.encode() in content
+
+    last = client.get(
+        reverse("webui:thread_older", args=[session.pk]),
+        {"before": middle.pk, "limit": "1"},
+    )
+    assert last.status_code == 200
+    assert f'data-pk="{oldest.pk}"'.encode() in last.content
+    # Nothing older remains, so no fresh control is emitted.
+    assert b"webui-load-older-btn" not in last.content
 
 
 @pytest.mark.django_db

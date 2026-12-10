@@ -1,0 +1,8 @@
+{% if thread_has_older %}
+    {% include "chats/parts/thread_load_older.html" %}
+{% endif %}
+{% include "chats/parts/thread_rows.html" %}
+<div class="webui-load-older-seam" aria-hidden="true">
+    <div class="webui-load-older-rule"><span>Older messages loaded</span></div>
+    <span class="webui-load-older-ghost">Load older messages</span>
+</div>

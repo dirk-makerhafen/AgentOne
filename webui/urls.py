@@ -48,6 +48,7 @@ urlpatterns = [
     path("chat/new", chats_views.new_chat, name="new_chat"),
     path("chat/<int:session_id>", chats_views.chat_page, name="chat"),
     path("chat/<int:session_id>/thread", chats_views.thread_fragment, name="thread"),
+    path("chat/<int:session_id>/thread/older", chats_views.thread_older, name="thread_older"),
     path("chat/<int:session_id>/send", chats_views.send_message, name="send"),
     path("chat/<int:session_id>/header", chats_views.chat_header, name="chat_header"),
     path("chat/<int:session_id>/composer-footer", chats_views.chat_composer_footer, name="chat_composer_footer"),

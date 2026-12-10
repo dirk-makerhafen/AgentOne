@@ -1995,6 +1995,89 @@ a.kanban-card-title:hover { color: var(--accent-text); }
     padding: 6px 0 14px;
 }
 
+/* htmx marks the button .htmx-request for the duration of the fetch, so the
+   label swaps to a spinner immediately instead of looking inert. */
+.webui-load-older-btn .webui-load-older-status { display: none; }
+.webui-load-older-btn.htmx-request .webui-load-older-label { display: none; }
+.webui-load-older-btn.htmx-request .webui-load-older-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.webui-load-older-btn:disabled { cursor: progress; opacity: .75; }
+.webui-load-older-spinner {
+    width: 11px;
+    height: 11px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent, var(--text));
+    border-radius: 50%;
+    animation: spin .6s linear infinite;
+    flex-shrink: 0;
+}
+
+/* The clicked control sits at the seam between the freshly prepended page and
+   the content that was already on screen.  It fades away after a few seconds
+   and leaves a quiet divider behind.  The seam keeps a fixed height so the
+   fade never shifts the rows below it. */
+.webui-load-older-seam {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    margin: 2px 0;
+}
+.webui-load-older-ghost {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    border: 1px solid var(--border2, var(--border));
+    border-radius: 7px;
+    background: var(--surface, var(--code-bg));
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    animation: webui-load-older-ghost 2.6s ease .2s forwards;
+}
+@keyframes webui-load-older-ghost {
+    0%, 30% { opacity: 1; }
+    100% { opacity: 0; }
+}
+.webui-load-older-rule {
+    position: absolute;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0;
+    animation: webui-load-older-rule 2.6s ease .2s forwards;
+}
+.webui-load-older-rule::before,
+.webui-load-older-rule::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border-subtle, var(--border));
+}
+@keyframes webui-load-older-rule {
+    0%, 30% { opacity: 0; }
+    100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .webui-load-older-ghost { display: none; animation: none; }
+    .webui-load-older-rule { opacity: 1; animation: none; }
+}
+
 .webui-card {
     margin: 12px 0;
     border: 1px solid var(--border2, var(--border));
