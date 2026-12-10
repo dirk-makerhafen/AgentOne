@@ -16,6 +16,7 @@ from server.models.enums.message_enums import (
     MessageType,
 )
 from server.models.queries.response import Response
+from runtime.observable_keys import id_values, relation_key, row_key
 _JINJA_ENV = Environment(loader=BaseLoader())
 
 
@@ -38,7 +39,12 @@ class Message(BaseModel):
     hide_from_context: bool = models.BooleanField(default=False)
     pin_to_context: bool = models.BooleanField(default=False)
 
-
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        for field in ("session", "session_version", "prev_message"):
+            for value in id_values(self, previous, field):
+                keys.append(relation_key(self, field, value))
+        return keys
 
     def add_part( self, type: str, content_type: MessageContentType, content: Any, template_data: Any = None, tool_call: Any = None) -> MessagePart:
         """Create and return a new :class:`MessagePart` attached to this message.
@@ -133,6 +139,13 @@ class MessagePart(BaseModel):
     template_data: GenericContent | None = models.ForeignKey( GenericContent, default=None, null=True, blank=True, on_delete=models.SET_DEFAULT, related_name="conversation_message_parts_template")
 
     tool_call: models.OneToOneField | None = models.OneToOneField( "server.AgentTaskCall", on_delete=models.CASCADE, default=None, blank=True, null=True)
+
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        for field in ("message", "tool_call"):
+            for value in id_values(self, previous, field):
+                keys.append(relation_key(self, field, value))
+        return keys
 
     def to_string(self):
         if self.content_type == MessageContentType.TEMPLATE:

@@ -26,13 +26,32 @@ class ResponseObservables(ObservableBase):
     def by_query(self, query_id: int) -> ObservableList:
         model = self._model()
         return self._list(
-            model.objects.filter(query_id=query_id),
+            model.objects.select_related(
+                "query__apikey",
+                "session",
+                "session__parent_project",
+                "session__parent_session",
+                "session_version__agent",
+                "session_version__workspace",
+            )
+            .filter(query_id=query_id)
+            .order_by("pk"),
             relation_key(model, "query", query_id),
         )
 
     def by_pk(self, pk: int) -> ObservableList:
         model = self._model()
-        return self._list(model.objects.filter(pk=pk), pk_key(model, pk))
+        return self._list(
+            model.objects.select_related(
+                "session",
+                "session__parent_project",
+                "session__parent_session",
+                "session_version__agent",
+                "session_version__workspace",
+                "query__apikey",
+            ).filter(pk=pk),
+            pk_key(model, pk),
+        )
 
     def unfinished(self) -> ObservableList:
         """Responses still in flight (queued or streaming), newest first.

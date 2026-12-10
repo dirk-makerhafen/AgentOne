@@ -626,11 +626,11 @@ See: [`ui-rewrite.md`](ui-rewrite.md), [`observables-migration.md`](observables-
 | File | Content |
 |---|---|
 | `webui/core/components.py` | Component registry, render modes, ETag/cache, placeholders |
-| `webui/core/events.py` | Per-tab event socket (`/app/ws/events/`) and watch handling |
+| `webui/core/events.py` | Per-tab event socket (`/app/ws/events/`) and gap detection |
 | `webui/core/layout.py` | Page shell/layout helpers |
 | `webui/features/chats/*` | Chat page, components, sidebar integration |
 | `webui/static/webui/ws-events.js` | WebSocket/EventSource shim for htmx SSE triggers |
-| `webui/static/webui/app.js` | Client watch-set sync, component fetch behavior |
+| `webui/static/webui/app.js` | Client id/generation headers, component fetch behavior |
 
 ---
 

@@ -6,6 +6,7 @@ from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import QuerySet
 
+from runtime.observable_keys import id_values, relation_key, root_key, row_key, val, values_for
 from runtime.agents.agent import Agent
 from server.models.base_model import BaseModel
 
@@ -81,6 +82,18 @@ class AgentModel(BaseModel):
             details=details,
         )
         self.refresh_from_db()
+
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        archived = values_for(self.is_archived, previous, "is_archived")
+        for field in ("parent_skill", "parent_agent", "parent_project"):
+            for value in id_values(self, previous, field):
+                base = relation_key(self, field, value)
+                keys.append(base)
+                keys.extend(f"{base}@is_archived:{val(flag)}" for flag in archived)
+        if not (self.parent_skill_id or self.parent_agent_id or self.parent_project_id):
+            keys.extend(f"{root_key(self)}@is_archived:{val(flag)}" for flag in archived)
+        return keys
 
     def save(self, *args: Any, **kwargs: Any) -> None:
         """Prevent updates to existing AgentModel instances."""

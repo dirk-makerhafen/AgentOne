@@ -23,6 +23,7 @@ from django.core.exceptions import ValidationError
 from django.db import models
 
 from server.models.base_model import BaseModel
+from runtime.observable_keys import id_values, relation_key, row_key
 
 
 class QueryTemplateVersion(BaseModel):
@@ -56,6 +57,13 @@ class QueryTemplateVersion(BaseModel):
         blank=True,
         help_text="How the version was created: panel, tool, restore, ...",
     )
+
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        for field in ("content", "created_by_session"):
+            for value in id_values(self, previous, field):
+                keys.append(relation_key(self, field, value))
+        return keys
 
     def save(self, *args: Any, **kwargs: Any) -> None:
         """Prevent updates to existing version rows (append-only history)."""
@@ -94,6 +102,12 @@ class SessionQueryTemplate(BaseModel):
                 name="uniq_session_template_name",
             ),
         ]
+
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        for value in id_values(self, previous, "session"):
+            keys.append(relation_key(self, "session", value))
+        return keys
 
     def __str__(self) -> str:
         return f"<SessionQueryTemplate[{self.pk}] session={self.session_id} name={self.name}>"

@@ -15,6 +15,7 @@ from runtime.context_manager import ContextTracker
 from server.models.base_model import BaseModel
 from server.models.tasks.agent_task_call import AgentTaskCall
 from server.models.tasks.task_definition_version import TaskDefinitionVersion
+from runtime.observable_keys import id_values, relation_key, row_key
 
 if TYPE_CHECKING:
     from server.models.sessions.session_version import SessionVersionModel
@@ -71,13 +72,6 @@ class TaskInstance(BaseModel):
     taskinstances_before_run_hooks = models.ManyToManyField("self",help_text="",symmetrical=False,blank=True,related_name="rev_taskinstances_hook_before_run")
     taskinstances_after_run_hooks = models.ManyToManyField("self",help_text="",symmetrical=False,blank=True,related_name="rev_taskinstances_hook_after_run")
 
-    observable_fields = set([
-        "pk",
-        "task_definition_version",
-        "session",
-        "session_version",
-    ])
-
     class Meta:
         constraints = [
             models.UniqueConstraint(
@@ -91,6 +85,12 @@ class TaskInstance(BaseModel):
             ),
         ]
 
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        for field in ("task_definition_version", "session", "session_version"):
+            for value in id_values(self, previous, field):
+                keys.append(relation_key(self, field, value))
+        return keys
     @property
     def task_type(self) -> str:
         """Return the task type from the linked definition version."""

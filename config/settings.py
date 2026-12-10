@@ -166,6 +166,7 @@ MIDDLEWARE = (
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'webui.middleware.UserTimezoneMiddleware',
+    'webui.middleware.ObservationMiddleware',
     'webui.middleware.WebuiLoginRequiredMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',

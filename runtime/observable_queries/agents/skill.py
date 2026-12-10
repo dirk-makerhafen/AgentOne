@@ -23,7 +23,11 @@ class SkillObservables(ObservableBase):
     def root(self, *, archived: bool = False) -> ObservableList:
         model = self._model()
         return self._list(
-            model.objects.filter(is_archived=archived).order_by("name"),
+            model.objects.filter(is_archived=archived)
+            .select_related(
+                "parent_agent", "parent_skill", "parent_project", "latest_skill_version"
+            )
+            .order_by("name"),
             "SkillModel",
         )
 
@@ -31,7 +35,9 @@ class SkillObservables(ObservableBase):
         model = self._model()
         return self._list(
             model.objects.filter(parent_project_id=project_id, is_archived=archived)
-            .select_related("parent_project")
+            .select_related(
+                "parent_agent", "parent_skill", "parent_project", "latest_skill_version"
+            )
             .order_by("name"),
             f"{relation_key(model, 'parent_project', project_id)}"
             f"@is_archived:{_archived(archived)}",

@@ -29,6 +29,7 @@ from django.core.exceptions import ValidationError
 from django.db import models
 
 from server.models.base_model import BaseModel
+from runtime.observable_keys import id_values, relation_key, row_key
 
 
 class AdhocToolVersion(BaseModel):
@@ -80,6 +81,13 @@ class AdhocToolVersion(BaseModel):
         help_text="How the version was created: tool, migrate, ...",
     )
 
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        for field in ("content", "created_by_session"):
+            for value in id_values(self, previous, field):
+                keys.append(relation_key(self, field, value))
+        return keys
+
     def save(self, *args: Any, **kwargs: Any) -> None:
         """Prevent updates to existing version rows (append-only history)."""
         if self.pk:
@@ -117,6 +125,13 @@ class SessionAdhocTool(BaseModel):
                 name="uniq_session_adhoc_tool_name",
             ),
         ]
+
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        for field in ("session", "version"):
+            for value in id_values(self, previous, field):
+                keys.append(relation_key(self, field, value))
+        return keys
 
     def __str__(self) -> str:
         return f"<SessionAdhocTool[{self.pk}] session={self.session_id} name={self.name}>"

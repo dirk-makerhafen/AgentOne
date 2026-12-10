@@ -29,6 +29,7 @@ from server.models.queries.query import Query
 from server.models.queries.response import Response
 from server.models.tasks.agent_task_call import AgentTaskCall
 from server.tasks.task_dispatcher import celery_delay
+from runtime.observable_keys import id_values, relation_key, row_key
 
 if TYPE_CHECKING:
     from runtime.session.session import Session
@@ -72,14 +73,12 @@ class AgentTaskRun(BaseModel):
     status = models.CharField(choices=TaskRunStatus.choices, default=TaskRunStatus.NEW, max_length=61,db_index=True)
     result_json = models.JSONField(default=None, null=True)
 
-    observable_fields = set([
-        "pk",
-        "agent_task_call",
-        "task_instance",
-        "task_definition_version",
-        "session_version",                       
-    ])
-
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        for field in ("agent_task_call", "task_instance", "session", "session_version"):
+            for value in id_values(self, previous, field):
+                keys.append(relation_key(self, field, value))
+        return keys
     @classmethod
     def create(
         cls,

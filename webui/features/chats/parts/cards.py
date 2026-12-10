@@ -343,21 +343,12 @@ def _ratelimit_info(session_model, calls: list[AgentTaskCall]) -> dict[str, Any]
 
 def build_chat_cards(session_model) -> dict[str, Any]:
     """Return the status-card context for *session_model*."""
-    # Only the parked/halted calls can ever appear on a status card, so filter
-    # at the DB level instead of hydrating every call of (potentially huge)
-    # sessions — 60k+ calls here would otherwise dominate render time.
-    calls = list(
-        AgentTaskCall.objects.filter(
-            session=session_model,
-            status_detail__in=(
-                TaskCallStatusDetail.WAITING_QUEUE,
-                TaskCallStatusDetail.HALTED_APPROVAL,
-                TaskCallStatusDetail.WAITING_RATELIMIT,
-            ),
-        )
-        .select_related("task_definition", "task_definition_version__task_definition")
-        .order_by("created_at")
-    )
+    # Only the parked/halted calls can ever appear on a status card; the API
+    # filters that subset in SQL so a huge finished-call history is never
+    # hydrated.
+    from runtime.observable_queries.conversation import TaskCallObservables
+
+    calls = list(TaskCallObservables().parked(session_model.pk).rows)
     queued = [
         call for call in calls
         if call.status_detail == TaskCallStatusDetail.WAITING_QUEUE and _is_user_queue_call(call)

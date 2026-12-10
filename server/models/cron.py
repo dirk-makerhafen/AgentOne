@@ -7,6 +7,7 @@ from django.db import models
 
 from server.models.base_model import BaseModel
 from server.models.content import GenericContent
+from runtime.observable_keys import id_values, relation_key, root_key, row_key, val, values_for
 
 
 class Cronjob(BaseModel):
@@ -52,6 +53,22 @@ class Cronjob(BaseModel):
     next_run_at: datetime | None = models.DateTimeField(null=True, blank=True, default=None)
     last_status: str = models.CharField(max_length=50, blank=True, default="")
     total_runs: int = models.IntegerField(default=0)
+
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        archived = values_for(self.is_archived, previous, "is_archived")
+        for value in id_values(self, previous, "agent"):
+            base = relation_key(self, "agent", value)
+            keys.append(base)
+            keys.extend(f"{base}@is_archived:{val(flag)}" for flag in archived)
+        for field in ("parent_project", "workspace"):
+            for value in id_values(self, previous, field):
+                base = relation_key(self, field, value)
+                keys.append(base)
+                keys.extend(f"{base}@is_archived:{val(flag)}" for flag in archived)
+        if self.parent_project_id is None:
+            keys.extend(f"{root_key(self)}@is_archived:{val(flag)}" for flag in archived)
+        return keys
 
     def _schedule_changed(self, update_fields) -> bool:
         """Return whether ``schedule`` differs from the stored row."""

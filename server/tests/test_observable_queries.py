@@ -506,3 +506,158 @@ def test_work_item_lists_expose_the_terminal_filter():
     terminal = WorkItemObservables().by_project(project.pk, terminal=True)
     assert {row.pk for row in terminal.rows} == {live.pk, done.pk}
     _assert_subscribed(terminal, done)
+
+
+# ---------------------------------------------------------------------------
+# observe-before-read
+# ---------------------------------------------------------------------------
+
+@pytest.fixture
+def fake_redis():
+    import fakeredis
+    from unittest.mock import patch
+
+    try:  # fakeredis/redis-py compatibility, see test_observables.py
+        import fakeredis._clients._setup as _fakeredis_setup
+
+        _fakeredis_setup._get_args_to_warn = lambda method: set()
+    except Exception:  # pragma: no cover
+        pass
+    redis = fakeredis.FakeStrictRedis(decode_responses=True)
+    with patch("server.models.observables.get_redis", return_value=redis):
+        yield redis
+
+
+@pytest.mark.django_db
+def test_observable_list_subscribes_before_querying(fake_redis, monkeypatch):
+    """The tab must be watching before the SELECT runs (no lost-event window)."""
+    from django.db import connection
+
+    from runtime.observable_queries import Observer, activate
+    from runtime.observable_queries.sessions import SessionObservables
+    from server.models import observables
+
+    events = []
+    real_register = observables.register_keys
+
+    def recording(client_id, generation, keys):
+        events.append("register")
+        return real_register(client_id, generation, keys)
+
+    monkeypatch.setattr(observables, "register_keys", recording)
+
+    class Recorder:
+        def __call__(self, execute, sql, params, many, context):
+            events.append("query")
+            return execute(sql, params, many, context)
+
+    with activate(Observer("client-order1", 1)), connection.execute_wrapper(Recorder()):
+        SessionObservables().root()
+
+    assert events.index("register") < events.index("query")
+    assert "SessionModel.root@is_archived:false" in observables.watch_keys("client-order1")
+    assert fake_redis.smembers("agentone:sse:keys:SessionModel.root@is_archived:false") == {
+        "client-order1"
+    }
+
+
+@pytest.mark.django_db
+def test_reads_without_an_observer_do_not_touch_redis(monkeypatch):
+    from runtime.observable_queries.sessions import SessionObservables
+    from server.models import observables
+
+    def fail():
+        raise AssertionError("no observer is active, Redis must not be touched")
+
+    monkeypatch.setattr(observables, "get_redis", fail)
+    result = SessionObservables().root()
+    assert isinstance(result, ObservableList)
+
+
+# ---------------------------------------------------------------------------
+# API shapes added for the UI migration
+# ---------------------------------------------------------------------------
+
+@pytest.mark.django_db
+def test_task_call_lists_use_published_keys():
+    from server.models.enums.task_enums import TaskCallStatus, TaskCallStatusDetail
+    from server.models.tasks.agent_task_call import AgentTaskCall
+    from server.tests.dc_test_helpers import create_completed_call, create_task
+
+    agent, version = create_agent("query-call-agent")
+    session, sv = create_session(agent, version)
+    task = create_task("query-call-task", agent=agent)
+    call = create_completed_call(agent, task, session, sv)
+
+    AgentTaskCall.objects.filter(pk=call.pk).update(
+        status=TaskCallStatus.ACTIVE, status_detail=TaskCallStatusDetail.WAITING_QUEUE
+    )
+    call.refresh_from_db()
+
+    parked = TaskCallObservables().parked(session.pk)
+    assert [row.pk for row in parked.rows] == [call.pk]
+    _assert_subscribed(parked, call)
+
+    running = TaskCallObservables().running([session.pk])
+    assert [row.pk for row in running.rows] == [call.pk]
+    _assert_subscribed(running, call)
+
+    AgentTaskCall.objects.filter(pk=call.pk).update(
+        status_detail=TaskCallStatusDetail.HALTED_APPROVAL, requires_approval=True
+    )
+    call.refresh_from_db()
+    approvals = TaskCallObservables().stopped_for_approval([session.pk])
+    assert approvals.value == frozenset({session.pk})
+    assert not (set(approvals.keys) - _published(call))
+
+
+@pytest.mark.django_db
+def test_workspace_lists_and_by_pk_use_published_keys():
+    from server.models.project import Project
+    from server.models.workspace import WorkspaceModel
+
+    workspace = WorkspaceModel.objects.create(name="query-ws", path="/tmp/query-ws")
+    project = Project.objects.create(name="query-ws-project")
+    child = WorkspaceModel.objects.create(
+        name="query-ws-child", path="/tmp/query-ws/child", parent_project=project
+    )
+
+    everything = WorkspaceObservables().all()
+    assert {row.pk for row in everything.rows} == {workspace.pk, child.pk}
+    _assert_subscribed(everything, workspace)
+
+    by_pk = WorkspaceObservables().by_pk(child.pk)
+    assert [row.pk for row in by_pk.rows] == [child.pk]
+    _assert_subscribed(by_pk, child)
+
+
+@pytest.mark.django_db
+def test_row_lookups_for_ui_cards_use_published_keys():
+    from server.models.collections.data_collection import DataCollection
+    from server.models.providers.ai_model import AiModel
+
+    model = AiModel.objects.create(name="query-model", slug="query-model")
+    _assert_subscribed(AiModelObservables().by_pk(model.pk), model)
+
+    collection = DataCollection.objects.create(name="query-collection")
+    _assert_subscribed(CollectionObservables().by_pk(collection.pk), collection)
+
+
+@pytest.mark.django_db
+def test_session_by_agent_uses_the_bare_session_key():
+    from server.models.enums.session_enums import SessionType
+
+    agent, version = create_agent("query-assistant-agent")
+    session, _sv = create_session(agent, version)
+
+    result = SessionObservables().by_agent(
+        agent.name,
+        workspace_id=version.latest_workspace_id
+        if hasattr(version, "latest_workspace_id")
+        else getattr(version, "workspace_id", None),
+        exclude_types=(SessionType.SUBTASK_FORK,),
+        limit=20,
+    )
+    assert session.pk in {row.pk for row in result.rows}
+    assert result.keys == ("SessionModel",)
+    _assert_subscribed(result, session)

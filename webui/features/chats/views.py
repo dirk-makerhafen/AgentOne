@@ -220,11 +220,15 @@ def inspect_history_item(request, session_id: int):
 
 def response_detail(request, response_id: int):
     """Lazily render a response card's body (for streaming tokens)."""
+    from runtime.observable_queries import subscribe
+
+    subscribe((f"Response:{response_id}",))
     response = get_object_or_404(Response, pk=response_id)
     return render_fragment(
         request,
         "chats/parts/response_detail.html",
         {"response": response},
+        keys=(f"Response:{response.pk}",),
     )
 
 
@@ -303,12 +307,30 @@ def chat_header(request, session_id: int):
 
 
 def _composer_actions_response(request, session_model: SessionModel):
+    from runtime.observable_queries import subscribe
+
+    subscribe(
+        (
+            f"SessionModel:{session_model.pk}",
+            f"SessionRoute.session:{session_model.pk}",
+            f"AgentTaskCall.session:{session_model.pk}",
+        )
+    )
     context = {
         "session": session_model,
         "send_key": send_key(),
     }
     context.update(composer_state(session_model))
-    return render_fragment(request, "chats/parts/composer_actions.html", context)
+    return render_fragment(
+        request,
+        "chats/parts/composer_actions.html",
+        context,
+        keys=(
+            f"SessionModel:{session_model.pk}",
+            f"SessionRoute.session:{session_model.pk}",
+            f"AgentTaskCall.session:{session_model.pk}",
+        ),
+    )
 
 
 def _composer_footer_response(request, session_model: SessionModel):
@@ -380,11 +402,23 @@ def chat_panel_body(request, session_id: int, tab: str):
     URL when it processes the node, so patching ``hx-get`` in place (what the
     old JS did) left SSE refreshes pointed at the tab rendered on page load.
     """
+    from runtime.observable_queries import subscribe
+
     session_model = get_object_or_404(SessionModel, pk=session_id)
+    subscribe(
+        (
+            f"SessionModel:{session_id}",
+            f"AgentTaskCall.session:{session_id}",
+        )
+    )
     return render_fragment(
         request,
         "chats/rightbar_body.html",
         _panel_context(session_model, tab, request),
+        keys=(
+            f"SessionModel:{session_model.pk}",
+            f"AgentTaskCall.session:{session_model.pk}",
+        ),
     )
 
 

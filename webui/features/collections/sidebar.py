@@ -1,15 +1,17 @@
-from server.models.collections.data_collection import DataCollection
+from runtime.observable_queries.work import CollectionObservables
 
 
 def build_sidebar_context(request, project_id, ctx):
-    ctx["sidebar_collections"] = list(
-        DataCollection.objects.select_related("parent_project").order_by("name")
+    result = CollectionObservables().root()
+    ctx["sidebar_collections"] = list(result.rows)
+    # Rows render the parent project name.
+    ctx["sidebar_observable_keys"] = tuple(
+        dict.fromkeys((*result.keys, "Project"))
     )
 
 
 def sidebar_keys(context):
-    # Rows render the parent project name.
-    return ("DataCollection", "Project")
+    return context.get("sidebar_observable_keys", ("DataCollection", "Project"))
 
 
 def register_sidebar_component():

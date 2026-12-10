@@ -1,17 +1,14 @@
 """Project model representing a code / workspace project."""
 from __future__ import annotations
-from datetime import datetime
 from pathlib import Path
 from django.db import models
-from server.models.observables import ObservableMixin
+from server.models.base_model import BaseModel
+from runtime.observable_keys import root_key, row_key
 
 
-class Project(ObservableMixin, models.Model):
+class Project(BaseModel):
     """A named project with an optional primary workspace folder."""
 
-
-    created_at: datetime = models.DateTimeField(auto_now_add=True)
-    updated_at: datetime = models.DateTimeField(auto_now=True)
 
     name: str = models.CharField(default="", max_length=255, help_text="")
     description: str = models.TextField(default="", max_length=10000, help_text="")
@@ -39,6 +36,8 @@ class Project(ObservableMixin, models.Model):
         on_delete=models.SET_NULL, related_name="primary_for_projects",
     )
 
+    def observable_keys(self, previous=None):
+        return [row_key(self, self.pk), root_key(self)]
     @property
     def path(self) -> str:
         """Return the primary workspace folder (read-only ``path`` alias).

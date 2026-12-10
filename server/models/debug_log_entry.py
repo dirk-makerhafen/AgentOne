@@ -7,6 +7,7 @@ from django.core.exceptions import ValidationError
 from django.db import models
 
 from server.models.base_model import BaseModel
+from runtime.observable_keys import id_values, relation_key, row_key
 
 
 class DebugLogEntry(BaseModel):
@@ -22,6 +23,12 @@ class DebugLogEntry(BaseModel):
     status: str = models.CharField(max_length=16)
 
     data: Any = models.JSONField(default=None, null=True, blank=True)
+
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        for value in id_values(self, previous, "session"):
+            keys.append(relation_key(self, "session", value))
+        return keys
 
     def save(self, *args: Any, **kwargs: Any) -> Any:
         """Raise :class:`ValidationError` on update; delegate to super on create."""

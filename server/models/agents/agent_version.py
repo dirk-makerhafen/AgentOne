@@ -20,6 +20,7 @@ from server.models.settings import SettingsModel
 from server.models.skills.skill_version import SkillModelVersion
 from server.models.tasks.task_definition_version import TaskDefinitionVersion
 from server.models.workspace import WorkspaceModel
+from runtime.observable_keys import id_values, relation_key, row_key
 
 if TYPE_CHECKING:
     from server.models.sessions.session_version import SessionVersionModel
@@ -88,6 +89,12 @@ class AgentVersionModel(BaseModel):
 
     class Meta:
         unique_together = ("agent", "version_number")
+
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        for value in id_values(self, previous, "agent"):
+            keys.append(relation_key(self, "agent", value))
+        return keys
 
     def get_or_create_session(
         self,

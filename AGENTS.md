@@ -126,20 +126,24 @@ filter transition publishes both the old and the new value.
 Each tab receives those keys over **one WebSocket** (`/app/ws/events/`,
 `EventsConsumer` in `webui/core/events.py`, routed in `config/asgi.py`).
 `webui/static/webui/ws-events.js` supplies an EventSource-shaped
-`htmx.createEventSource` so htmx's `sse:` triggers stay unchanged; watch sets
-are still POSTed to `/app/sse/watch`. Do not switch this back to `EventSource`:
+`htmx.createEventSource` so htmx's `sse:` triggers stay unchanged. The watch
+set is registered server-side: `render_page` starts a page generation, every
+read through `runtime/observable_queries` subscribes before its SELECT, and
+component/fragment responses register `ComponentData.keys` before they are
+sent. There is no client-side watch POST. Do not switch this back to `EventSource`:
 Chrome counts SSE streams against the six-per-origin HTTP/1.1 pool, which
 starves new tabs once five or six are open. The legacy HTTP `/app/sse/` view is
 kept only as a fallback.
 
-Client registry (Redis): `agentone:sse:watch:<client>` (JSON key list, TTL 60s),
-`agentone:sse:keys:<key>` (SET of client ids), `agentone:sse:<client>`
-(channel), `agentone:sse:seen:<client>` (reconnect marker). Each browser tab
-injects `?client=<id>` into the `<body>` SSE connection, derives its watch set
-from the rendered `hx-trigger="sse:…"` attributes, and debounces
-`POST /app/sse/watch` when the set changes. `webui/events.py` streams only that
-tab's events; a reconnect emits `reset`, which every live component also listens
-for.
+Client registry (Redis): `agentone:sse:watch:<client>` (ZSET key -> page
+generation, TTL 60s), `agentone:sse:keys:<key>` (SET of client ids),
+`agentone:sse:gen:<client>`, `agentone:sse:seq` (global publish sequence) and
+`agentone:sse:seq:<client>` (sequence the page was rendered at). The page
+render generates the client id, starts a generation and registers the inline
+components' keys; later requests carry `X-AgentOne-Client`/`X-AgentOne-Gen`.
+`webui/core/events.py` streams only that tab's events; on connect it sends
+`reset` when `take_missed()` sees a write that happened while the tab was not
+subscribed.
 
 Components are render-on-demand (`webui/components.py`): `GET /app/c/<name>[/<pk>]`
 answers `private, no-cache` + ETag (→ `204` when unchanged), or
@@ -153,12 +157,12 @@ destroys an already-loaded child. See `docs/observables-migration.md` and
 
 | File | Role |
 |---|---|
-| `runtime/observable_keys.py` | write-side key builders + dispatch table |
-| `runtime/observable_queries/` | read-side `ObservableList` / `ObservableValue` API (no queryset escapes) |
+| `runtime/observable_keys.py` | key grammar helpers (`row_key`, `relation_key`, `root_key`, transitions) |
+| `runtime/observable_queries/` | read-side `ObservableList` / `ObservableValue` API + observe-before-read (`observer.py`) |
 | `server/models/observables.py` | `ObservableMixin`, Redis client registry, `publish_model_event`, `_fan_out` |
-| `webui/events.py` | per-tab SSE stream + `/app/sse/watch` |
-| `webui/components.py` | component registry, ETag/cache policy, placeholders |
-| `webui/static/webui/app.js` | client id, watch-set sync, `If-None-Match`, thread swaps |
+| `webui/core/events.py` | per-tab event socket (HTTP SSE fallback) |
+| `webui/core/components.py` | component registry, ETag/cache policy, placeholders, key registration |
+| `webui/static/webui/app.js` | client id/generation headers, `If-None-Match`, thread swaps |
 | `webui/static/webui/ws-events.js` | EventSource-shaped WebSocket shim used by htmx's `sse` extension |
 
 Skills provide specialized instructions and workflows for specific tasks.

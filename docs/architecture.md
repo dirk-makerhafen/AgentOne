@@ -4,7 +4,7 @@
 
 ## System overview
 
-AgentOne is structured as a Django monolith with Celery for async task execution. The UI is server-rendered: `webui/` renders Django templates, htmx fetches independently cached components/fragments over HTTP, and a per-tab event socket (`/app/ws/events/`, watch registration via `POST /app/sse/watch`) forwards Redis pub/sub events so only components that rendered a key refetch.
+AgentOne is structured as a Django monolith with Celery for async task execution. The UI is server-rendered: `webui/` renders Django templates, htmx fetches independently cached components/fragments over HTTP, and a per-tab event socket (`/app/ws/events/`) forwards Redis pub/sub events so only components that rendered a key refetch; subscriptions are registered server-side by the renders themselves.
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
@@ -88,7 +88,7 @@ Most models follow a **definition/version split**:
 
 - Server-rendered Django templates with htmx component/fragment requests (`GET /app/c/...`, section sidebars, and feature fragments).
 - Components carry observable keys and ETags; unchanged responses can return `204` so the client preserves DOM state.
-- Live updates: per-tab WebSocket at `ws(/wss) /app/ws/events/` (see `webui/core/events.py`, `webui/static/webui/ws-events.js`) delivers event names from Redis pub/sub; the client syncs watched keys via `POST /app/sse/watch`.
+- Live updates: per-tab WebSocket at `ws(/wss) /app/ws/events/` (see `webui/core/events.py`, `webui/static/webui/ws-events.js`) delivers event names from Redis pub/sub; the server registers the watched keys while rendering.
 - For details, see [`ui-rewrite.md`](ui-rewrite.md), [`observables-migration.md`](observables-migration.md), and [`htmx-sse.md`](htmx-sse.md).
 
 ### Rightbar assistant sessions

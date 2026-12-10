@@ -1,6 +1,7 @@
 """AgentTaskCall model — represents a single invocation of a task definition."""
 from __future__ import annotations
 
+import logging
 import time
 import traceback
 from pathlib import Path
@@ -13,6 +14,7 @@ from django.db.models import F, Q
 from django.utils import timezone
 
 from runtime.context_manager import ContextTracker
+from runtime.observable_keys import id_values, relation_key, row_key
 from server.models.base_model import BaseModel
 from server.models.content import GenericContent, pack_large_string
 from server.models.enums.task_enums import TaskCallStatus, TaskCallStatusDetail
@@ -23,6 +25,8 @@ from server.models.queries.response import Response
 if TYPE_CHECKING:
     from server.models.tasks.task_instance import TaskInstance
     from server.models.tasks.agent_task_run import AgentTaskRun
+
+log = logging.getLogger(__name__)
 
 
 def pending_rate_limit_call_ids(
@@ -109,6 +113,52 @@ class AgentTaskCall(BaseModel):
         related_name="session_child_task_calls",
         default=None, null=True, blank=True
     )
+
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        for field in (
+            "session",
+            "session_version",
+            "task_instance",
+            "task_definition",
+            "cronjob",
+            "parent_taskrun",
+        ):
+            for value in id_values(self, previous, field):
+                keys.append(relation_key(self, field, value))
+
+        # A descendant's change must invalidate every ancestor's rendered
+        # sub-call tree.  Cards subscribe to their own ``AgentTaskCall:<pk>``
+        # trigger, and delegated sub-calls can live in another session, so
+        # publishing only the descendant's own keys never reaches the parent
+        # chat.
+        if getattr(self, "parent_taskrun_id", None):
+            try:
+                ancestors = self.get_ancestor_call_pks()
+            except Exception:  # pylint: disable=broad-exception-caught
+                log.exception(
+                    "Could not resolve ancestor call keys for AgentTaskCall %s", self.pk
+                )
+                ancestors = []
+            keys.extend(f"AgentTaskCall:{pk}" for pk in ancestors)
+            # The right-bar Calls panel subscribes per session, so a delegated
+            # child session's calls must refresh the parent panel too.
+            if ancestors:
+                try:
+                    session_ids = (
+                        AgentTaskCall.objects.filter(pk__in=ancestors)
+                        .values_list("session_id", flat=True)
+                        .distinct()
+                    )
+                    keys.extend(
+                        f"AgentTaskCall.session:{sid}" for sid in session_ids if sid
+                    )
+                except Exception:  # pylint: disable=broad-exception-caught
+                    log.exception(
+                        "Could not resolve ancestor session keys for AgentTaskCall %s",
+                        self.pk,
+                    )
+        return keys
 
     @classmethod
     def create(

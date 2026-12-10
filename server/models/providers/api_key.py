@@ -16,6 +16,7 @@ from server.models.providers.status import (
     status_summary as _status_summary,
 )
 from server.models.queries.response import Response
+from runtime.observable_keys import id_values, relation_key, row_key
 
 
 # Cooldown defaults (seconds) for provider rate-limits (429/503) that carry
@@ -68,6 +69,11 @@ class ApiKey(HealthTrackedModel, BaseModel):  # pylint: disable=too-many-instanc
     # already passed (re-slammed while still throttling) multiplies the wait.
     rate_limit_hits = models.IntegerField(default=0)
 
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        for value in id_values(self, previous, "api_provider"):
+            keys.append(relation_key(self, "api_provider", value))
+        return keys
     @property
     def is_free_only(self) -> bool:
         """Whether this key may only call free endpoints (budget == 0)."""

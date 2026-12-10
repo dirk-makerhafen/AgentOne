@@ -5,6 +5,15 @@ from typing import TYPE_CHECKING, Any
 from django.db import models
 from django.db.models import QuerySet
 
+from runtime.observable_keys import (
+    id_values,
+    previous_value,
+    relation_key,
+    root_key,
+    row_key,
+    val,
+    values_for,
+)
 from server.models.base_model import BaseModel
 from server.models.enums.session_enums import SessionType
 from server.models.message import Message
@@ -84,6 +93,33 @@ class SessionModel(BaseModel):
         """Return a runtime Session wrapper for this model."""
         from runtime.session.session import Session
         return Session(session_model=self)
+
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        archived = values_for(self.is_archived, previous, "is_archived")
+        for field in ("parent_session", "parent_project"):
+            for value in id_values(self, previous, field):
+                base = relation_key(self, field, value)
+                keys.append(base)
+                keys.extend(f"{base}@is_archived:{val(flag)}" for flag in archived)
+
+        # A row that used to be a root must also invalidate the root lists it
+        # just left.  ``previous_value`` falls back to the current parent, so an
+        # unchanged child never publishes root keys (subagent writes are hot).
+        was_root = self.parent_session_id is None or previous_value(
+            previous, "parent_session", self.parent_session_id
+        ) is None
+        if was_root:
+            keys.extend(f"{root_key(self)}@is_archived:{val(flag)}" for flag in archived)
+            for project in id_values(self, previous, "parent_project"):
+                base = f"{root_key(self)}@project:{project}"
+                keys.extend(f"{base}@is_archived:{val(flag)}" for flag in archived)
+
+        keys.extend(
+            f"{type(self).__name__}@is_active:{val(flag)}"
+            for flag in values_for(self.is_active, previous, "is_active")
+        )
+        return keys
 
     def save(self, *args: Any, **kwargs: Any) -> None:
         # Mutual exclusivity: is_archived and is_active must never both be True.

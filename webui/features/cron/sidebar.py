@@ -1,17 +1,19 @@
-from server.models.cron import Cronjob
+from runtime.observable_queries.work import CronjobObservables
 
 
 def build_sidebar_context(request, project_id, ctx):
-    qs = Cronjob.objects.filter(is_archived=False)
-    if project_id is not None:
-        qs = qs.filter(parent_project_id=project_id)
-    ctx["sidebar_cronjobs"] = list(
-        qs.select_related("agent", "parent_project").order_by("-is_active", "name")
+    observations = CronjobObservables()
+    result = (
+        observations.by_project(project_id, archived=False)
+        if project_id is not None
+        else observations.root(archived=False)
     )
+    ctx["sidebar_cronjobs"] = list(result.rows)
+    ctx["sidebar_observable_keys"] = result.keys
 
 
 def sidebar_keys(context):
-    return ("Cronjob",)
+    return context.get("sidebar_observable_keys", ("Cronjob",))
 
 
 def register_sidebar_component():

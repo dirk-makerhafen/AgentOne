@@ -25,7 +25,18 @@ class QueryObservables(ObservableBase):
 
     def by_pk(self, pk: int) -> ObservableList:
         model = self._model()
-        return self._list(model.objects.filter(pk=pk), pk_key(model, pk))
+        return self._list(
+            model.objects.select_related(
+                "session",
+                "session__parent_project",
+                "session__parent_session",
+                "session_version__agent",
+                "session_version__workspace",
+                "apikey",
+                "trigger_message",
+            ).filter(pk=pk),
+            pk_key(model, pk),
+        )
 
     def unfinished(self) -> ObservableList:
         """Queries still in flight (queued or streaming), newest first.

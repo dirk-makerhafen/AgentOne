@@ -14,10 +14,20 @@ import json
 from unittest.mock import MagicMock, patch
 
 import fakeredis
+
+# fakeredis 2.39 + redis-py 8.2 under Python 3.12: inspecting a wrapped
+# ``__init__`` crashes while collecting deprecated-argument names.  The client
+# itself works; only that introspection is broken.
+try:  # pragma: no cover - environment compatibility
+    import fakeredis._clients._setup as _fakeredis_setup
+
+    _fakeredis_setup._get_args_to_warn = lambda method: set()
+except Exception:  # pragma: no cover
+    pass
 import pytest
 from django.apps import apps
 
-from runtime.observable_keys import _BUILDERS, observable_keys
+from runtime.observable_keys import observable_keys
 from server.models import observables
 from server.models.enums.message_enums import MessageRole
 from server.models.workitems.enums import WorkItemStatus
@@ -203,11 +213,16 @@ def test_every_key_is_safe_inside_an_htmx_trigger():
             assert _no_htmx_metacharacters(key), key
 
 
-def test_every_model_with_a_read_api_has_an_explicit_builder():
-    # Explicit API models (must have key builders)
-    api_models = {
+def test_models_with_live_lists_override_observable_keys():
+    """A model whose lists need relation/filter keys must declare them itself.
+
+    Everything else inherits the row-only default from ``ObservableMixin``.
+    """
+    models = {model.__name__: model for model in _server_models()}
+    must_override = {
         "SessionModel",
         "Message",
+        "MessagePart",
         "Query",
         "Response",
         "AgentTaskCall",
@@ -222,96 +237,68 @@ def test_every_model_with_a_read_api_has_an_explicit_builder():
         "Project",
         "WorkspaceModel",
         "ApiProvider",
-        "AiModel",
+        "AiModelOffering",
         "TerminalSession",
-    }
-    missing = sorted(name for name in api_models if name not in _BUILDERS)
-    assert missing == []
-
-
-def test_registry_covers_every_server_model():
-    # Row-only models
-    row_only = {
-        "AdhocToolVersion",
-        "AgentTaskRun",
-        "ApiKey",
-        "DebugLogEntry",
-        "GenericContent",
-        "MessagePart",
-        "QueryMessage",
-        "QueryMessagePart",
-        "QueryTemplateVersion",
-        "ScriptsGeneration",
-        "SessionAdhocTool",
-        "SessionQueryTemplate",
-        "SessionVersionModel",
-        "SettingsModel",
-        "System",
         "TaskDefinition",
         "TaskDefinitionVersion",
         "TaskInstance",
+        "AgentTaskRun",
+        "SessionVersionModel",
+        "ApiKey",
+        "SettingsModel",
+        "SessionRoute",
     }
-    api_models = {
-        "SessionModel",
-        "Message",
-        "Query",
-        "Response",
-        "AgentTaskCall",
-        "AgentModel",
-        "AgentVersionModel",
-        "SkillModel",
-        "SkillModelVersion",
-        "Cronjob",
-        "DataCollection",
-        "CollectionItem",
-        "WorkItem",
-        "Project",
-        "WorkspaceModel",
-        "ApiProvider",
-        "AiModel",
-        "TerminalSession",
-    }
-    known = set(_BUILDERS) | api_models | row_only
     missing = sorted(
-        model.__name__ for model in _server_models() if model.__name__ not in known
+        name for name in must_override
+        if name in models and "observable_keys" not in models[name].__dict__
     )
-    # GenericContent / ScriptsGeneration are row-only fallbacks.
-    assert missing in ([], ["GenericContent", "ScriptsGeneration"])
+    assert missing == []
+    assert not [name for name in must_override if name not in models]
 
 
 # ---------------------------------------------------------------------------
 # Redis client registry
 # ---------------------------------------------------------------------------
 
-def test_register_client_replaces_the_watch_set(fake_redis):
-    observables.register_client("client-aaaa", ["A:1", "B:2"])
+def _registry(fake_redis, client_id="client-x", keys=("A:1", "B:2"), generation=1):
+    fake_redis.set(f"agentone:sse:gen:{client_id}", generation)
+    return observables.register_keys(client_id, generation, list(keys))
+
+
+def test_register_keys_adds_to_the_watch_set(fake_redis):
+    observed = _registry(fake_redis, "client-aaaa")
+    assert observed == ["A:1", "B:2"]
     assert observables.watch_keys("client-aaaa") == ["A:1", "B:2"]
     assert fake_redis.smembers("agentone:sse:keys:A:1") == {"client-aaaa"}
 
-    observables.register_client("client-aaaa", ["B:2", "C:3"])
-    assert observables.watch_keys("client-aaaa") == ["B:2", "C:3"]
-    assert fake_redis.smembers("agentone:sse:keys:A:1") == set()
+    _registry(fake_redis, "client-aaaa", ["B:2", "C:3"])
+    assert observables.watch_keys("client-aaaa") == ["A:1", "B:2", "C:3"]
     assert fake_redis.smembers("agentone:sse:keys:C:3") == {"client-aaaa"}
 
 
-def test_register_client_deduplicates_and_rejects_oversized_keys(fake_redis):
-    stored = observables.register_client(
-        "client-bbbb", ["A:1", "A:1", "", "x" * 201]
-    )
+def test_register_keys_deduplicates_and_rejects_oversized_keys(fake_redis):
+    stored = _registry(fake_redis, "client-bbbb", ["A:1", "A:1", "", "x" * 201])
     assert stored == ["A:1"]
 
 
-def test_register_client_drops_keys_that_cannot_be_sse_event_names(fake_redis):
+def test_register_keys_drops_keys_that_cannot_be_sse_event_names(fake_redis):
     """Keys are used verbatim in hx-trigger tokens; no whitespace/comma/brackets."""
-    stored = observables.register_client(
-        "client-safe", ["A:1", "A:2 with space", "A:3,extra", "A:[4]", "B.root"]
+    stored = _registry(
+        fake_redis, "client-safe", ["A:1", "A:2 with space", "A:3,extra", "A:[4]", "B.root"]
     )
     assert stored == ["A:1", "B.root"]
     assert fake_redis.smembers("agentone:sse:keys:A:2 with space") == set()
 
 
+def test_register_keys_ignores_a_superseded_generation(fake_redis):
+    """A late request from the page the tab navigated away from must not register."""
+    fake_redis.set("agentone:sse:gen:client-stale", 5)
+    assert observables.register_keys("client-stale", 4, ["Old:1"]) == []
+    assert observables.watch_keys("client-stale") == []
+
+
 def test_watch_ttl_and_heartbeat(fake_redis):
-    observables.register_client("client-cccc", ["A:1"])
+    _registry(fake_redis, "client-cccc")
     assert 0 < fake_redis.ttl("agentone:sse:watch:client-cccc") <= observables.WATCH_TTL
 
     fake_redis.expire("agentone:sse:watch:client-cccc", 1)
@@ -319,8 +306,20 @@ def test_watch_ttl_and_heartbeat(fake_redis):
     assert fake_redis.ttl("agentone:sse:watch:client-cccc") > 1
 
 
+def test_begin_generation_prunes_the_previous_page(fake_redis):
+    fake_redis.set("agentone:sse:gen:client-nav", 0)
+    generation = observables.begin_generation("client-nav")
+    observables.register_keys("client-nav", generation, ["Old:1", "Shared:1"])
+
+    generation = observables.begin_generation("client-nav")
+    assert generation == 2
+    assert observables.watch_keys("client-nav") == []
+    assert fake_redis.smembers("agentone:sse:keys:Old:1") == set()
+    assert fake_redis.smembers("agentone:sse:keys:Shared:1") == set()
+
+
 def test_reset_client_clears_the_reverse_index(fake_redis):
-    observables.register_client("client-dddd", ["A:1", "B:2"])
+    _registry(fake_redis, "client-dddd")
     observables.reset_client("client-dddd")
     assert observables.watch_keys("client-dddd") == []
     assert fake_redis.smembers("agentone:sse:keys:A:1") == set()
@@ -328,7 +327,7 @@ def test_reset_client_clears_the_reverse_index(fake_redis):
 
 def test_reset_client_keeps_a_live_reconnects_registration(fake_redis):
     """Cleanup must not unsubscribe a replacement stream that already owns the key set."""
-    observables.register_client("client-reconnect", ["A:1"])
+    _registry(fake_redis, "client-reconnect", ["A:1"])
     pubsub = fake_redis.pubsub()
     pubsub.subscribe("agentone:sse:client-reconnect")
     pubsub.get_message(ignore_subscribe_messages=True, timeout=0.1)
@@ -342,9 +341,14 @@ def test_reset_client_keeps_a_live_reconnects_registration(fake_redis):
     assert fake_redis.smembers("agentone:sse:keys:A:1") == set()
 
 
-def test_mark_seen_returns_true_only_on_reconnect(fake_redis):
-    assert observables.mark_seen("client-eeee") is False
-    assert observables.mark_seen("client-eeee") is True
+def test_take_missed_reports_writes_since_the_render(fake_redis):
+    observables.note_render("client-eeee")
+    assert observables.take_missed("client-eeee") is False
+
+    fake_redis.incr(observables.SEQ_KEY)
+    assert observables.take_missed("client-eeee") is True
+    # Consuming the marker must not report the same gap twice.
+    assert observables.take_missed("client-eeee") is False
 
 
 # ---------------------------------------------------------------------------
@@ -352,8 +356,8 @@ def test_mark_seen_returns_true_only_on_reconnect(fake_redis):
 # ---------------------------------------------------------------------------
 
 def test_fan_out_only_reaches_watching_clients(fake_redis):
-    observables.register_client("client-one", ["Message.session:1"])
-    observables.register_client("client-two", ["Message.session:2"])
+    _registry(fake_redis, "client-one", ["Message.session:1"])
+    _registry(fake_redis, "client-two", ["Message.session:2"])
 
     one = fake_redis.pubsub()
     two = fake_redis.pubsub()
@@ -380,7 +384,7 @@ def test_fan_out_only_reaches_watching_clients(fake_redis):
 
 
 def test_fan_out_prunes_dead_clients(fake_redis):
-    observables.register_client("client-dead", ["A:1"])
+    _registry(fake_redis, "client-dead", ["A:1"])
     fake_redis.delete("agentone:sse:watch:client-dead")
 
     observables._fan_out(["A:1"], {"model": "A", "pk": 1, "action": "update", "data": None})
@@ -517,7 +521,7 @@ def test_publish_by_pk_rebuilds_keys_from_the_row(monkeypatch):
 
     published = {}
 
-    def fake_notify(self, action="update", previous=None):
+    def fake_notify(self, action="update", previous=None, data=None):
         published["keys"] = observable_keys(self)
         published["action"] = action
         published["pk"] = self.pk

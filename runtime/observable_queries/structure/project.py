@@ -18,7 +18,10 @@ class ProjectObservables(ObservableBase):
 
     def root(self) -> ObservableList:
         model = self._model()
-        return self._list(model.objects.order_by("name"), root_key(model))
+        return self._list(
+            model.objects.select_related("main_workspace").order_by("name"),
+            root_key(model),
+        )
 
     def by_pk(self, pk: int) -> ObservableList:
         model = self._model()

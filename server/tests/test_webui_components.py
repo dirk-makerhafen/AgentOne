@@ -940,3 +940,99 @@ def test_leaf_chat_components_watch_only_their_own_row(client):
     )
     assert f"Response:{response.pk}" in response_keys
     assert f"Response.session:{session.pk}" not in response_keys
+
+
+# ---------------------------------------------------------------------------
+# server-side subscription of rendered keys
+# ---------------------------------------------------------------------------
+
+@pytest.fixture
+def fake_redis():
+    import fakeredis
+    from unittest.mock import patch
+
+    try:  # fakeredis/redis-py compatibility, see test_observables.py
+        import fakeredis._clients._setup as _fakeredis_setup
+
+        _fakeredis_setup._get_args_to_warn = lambda method: set()
+    except Exception:  # pragma: no cover
+        pass
+    redis = fakeredis.FakeStrictRedis(decode_responses=True)
+    with patch("server.models.observables.get_redis", return_value=redis):
+        yield redis
+
+
+def test_page_render_registers_the_inline_component_keys(client, fake_redis, monkeypatch):
+    """A full document subscribes its inline components before they are sent."""
+    agent, version, session, sv, message = _chat_session("subscribe-page")
+    monkeypatch.setattr("webui.core.layout._new_client_id", lambda: "client-page01")
+
+    response = client.get(reverse("webui:chat", args=[session.pk]))
+
+    assert response.status_code == 200
+    from server.models.observables import watch_keys
+
+    watched = set(watch_keys("client-page01"))
+    assert f"SessionModel:{session.pk}" in watched
+    assert f"Message.session:{session.pk}" in watched
+    assert response["X-AgentOne-Gen"] == fake_redis.get(
+        "agentone:sse:gen:client-page01"
+    )
+
+
+def test_component_request_registers_its_keys_for_the_tab(client, fake_redis):
+    agent, version, session, sv, message = _chat_session("subscribe-component")
+
+    response = client.get(
+        component_url("chat-message", message.pk),
+        HTTP_HX_REQUEST="true",
+        HTTP_X_AGENTONE_CLIENT="client-comp01",
+        HTTP_X_AGENTONE_GEN="1",
+    )
+
+    assert response.status_code == 200
+    from server.models.observables import watch_keys
+
+    watched = set(watch_keys("client-comp01"))
+    assert f"Message:{message.pk}" in watched
+    assert f"MessagePart.message:{message.pk}" in watched
+    assert "Message" not in watched  # per-row keys only, no bare-model fan-out
+
+
+def test_workitems_board_fragment_uses_scoped_keys(client):
+    """The kanban fragment listens on the project-scoped list key, not `WorkItem`."""
+    from server.models.project import Project
+    from server.models.workitems.work_item import WorkItem
+
+    project = Project.objects.create(name="board-scope-project")
+    WorkItem.objects.create(title="scoped item", project=project)
+
+    response = client.get(
+        reverse("webui:workitems_board"),
+        {"project": project.pk},
+        HTTP_HX_REQUEST="true",
+    )
+
+    body = response.content.decode()
+    assert response.status_code == 200
+    assert f"sse:WorkItem.project:{project.pk}" in body
+    assert "sse:reset" in body
+
+
+def test_section_sidebar_registers_the_api_keys(client, fake_redis):
+    """Sidebars take their subscription from the ObservableList they rendered."""
+    from server.tests.dc_test_helpers import create_agent
+
+    create_agent("sidebar-keys-agent")
+    response = client.get(
+        reverse("webui:agents_sidebar"),
+        HTTP_HX_REQUEST="true",
+        HTTP_X_AGENTONE_CLIENT="client-side01",
+        HTTP_X_AGENTONE_GEN="1",
+    )
+
+    assert response.status_code == 200
+    from server.models.observables import watch_keys
+
+    watched = set(watch_keys("client-side01"))
+    assert {"AgentModel", "Project.root"} <= watched

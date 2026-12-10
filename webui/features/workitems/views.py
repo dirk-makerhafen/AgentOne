@@ -5,6 +5,7 @@ from __future__ import annotations
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
+from runtime.observable_queries.structure import ProjectObservables
 from server.models.agents.agent import AgentModel
 from server.models.project import Project
 from server.models.workitems.enums import WorkItemStatus
@@ -17,7 +18,6 @@ from webui.features.workitems.board import (
     count_by_status,
     group_by_status,
     item_row,
-    scoped_queryset,
     status_label,
 )
 from webui.core.assistants import assistant_overview_context
@@ -50,10 +50,15 @@ def _board_context(request) -> dict:
     project_id = int(raw_project) if raw_project.isdigit() else None
     show_terminal = request.GET.get("terminal") == "1"
 
-    items = [
-        item_row(item)
-        for item in scoped_queryset(project_id, include_terminal=show_terminal)
-    ]
+    from runtime.observable_queries.work import WorkItemObservables
+
+    observations = WorkItemObservables()
+    result = (
+        observations.by_project(project_id, terminal=show_terminal)
+        if project_id is not None
+        else observations.root(terminal=show_terminal)
+    )
+    items = [item_row(item) for item in result.rows]
     if not show_terminal:
         items = [
             row
@@ -85,12 +90,16 @@ def _board_context(request) -> dict:
         "only_actionable": request.GET.get("actionable") == "1",
         "assignee_options": agent_filter_options(project_id),
         "scope_label": scope_label,
-        "projects": list(Project.objects.order_by("name")),
+        "projects": list(ProjectObservables().root().rows),
         "agent_options": [
             {"id": agent.pk, "label": agent.name}
             for agent in AgentModel.objects.filter(is_archived=False).order_by("name")
         ],
         "board_qs": _board_qs(request),
+        # Scope-specific keys: the board gains/loses items only for its project
+        # and its terminal filter.  A bare ``WorkItem`` would refetch on every
+        # unrelated work-item write.
+        "board_keys": tuple(dict.fromkeys((*result.keys, "AgentModel", "Project.root"))),
     }
 
 
@@ -128,9 +137,9 @@ def workitems_board(request):
     """
     if request.headers.get("HX-Request") != "true":
         return workitems(request)
-    return render_fragment(
-        request, "workitems/parts/board.html", _board_context(request)
-    )
+    # The board context builds an ``ObservableList``; it subscribed to the
+    # scoped keys before its query, so no extra keys are needed here.
+    return render_fragment(request, "workitems/parts/board.html", _board_context(request))
 
 
 def workitem_detail(request, workitem_id: int):

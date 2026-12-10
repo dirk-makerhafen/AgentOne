@@ -10,6 +10,7 @@ from server.models.agents.agent import AgentModel
 from server.models.agents.agent_version import AgentVersionModel
 from server.models.base_model import BaseModel
 from server.models.sessions.session import SessionModel
+from runtime.observable_keys import id_values, relation_key, row_key
 
 AGENT_INSTANCE_VERSION_RUNTIME_CLASS_INSTANCE_CACHE = LRUCache(maxsize=1024)
 
@@ -33,6 +34,13 @@ class SessionVersionModel(BaseModel):
     child_session_versions = models.ManyToManyField("self", related_name="parent_session_versions", default=None, blank=True, symmetrical=False)
     session_settings = models.ForeignKey("server.SettingsModel",on_delete=models.SET_NULL,default=None,null=True,blank=True,related_name="related_instance_versions")
     version_number = models.IntegerField(default=0)
+
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        for field in ("session", "agent", "parent_session", "workspace"):
+            for value in id_values(self, previous, field):
+                keys.append(relation_key(self, field, value))
+        return keys
 
     def get_runtime(self):
         """Return a runtime Session wrapper pinned to this version."""

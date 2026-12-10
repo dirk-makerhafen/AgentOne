@@ -19,6 +19,14 @@ from typing import Any
 
 from django.db import models
 
+from runtime.observable_keys import (
+    id_values,
+    previous_value,
+    relation_key,
+    root_key,
+    row_key,
+    val,
+)
 from server.models.base_model import BaseModel
 from server.models.workitems.enums import WorkItemStatus, WorkItemVerifyStatus
 
@@ -121,6 +129,33 @@ class WorkItem(BaseModel):
 
     class Meta:
         ordering = ["-priority", "created_at"]
+
+    def observable_keys(self, previous=None):
+        terminal_statuses = {
+            WorkItemStatus.DONE.value,
+            WorkItemStatus.CANCELLED.value,
+        }
+        statuses = [val(self.status)]
+        prev_status = previous_value(previous, "status")
+        if prev_status is not None:
+            statuses.append(val(prev_status))
+        terminal = []
+        for status in dict.fromkeys(statuses):
+            is_terminal = status in terminal_statuses
+            if is_terminal not in terminal:
+                terminal.append(is_terminal)
+
+        keys = [row_key(self, self.pk)]
+        for field in ("parent", "assigned_agent", "executor_session", "root_task"):
+            for value in id_values(self, previous, field):
+                keys.append(relation_key(self, field, value))
+        if self.project_id is None:
+            keys.extend(f"{root_key(self)}@terminal:{val(flag)}" for flag in terminal)
+        for project in id_values(self, previous, "project"):
+            base = relation_key(self, "project", project)
+            keys.append(base)
+            keys.extend(f"{base}@terminal:{val(flag)}" for flag in terminal)
+        return keys
 
     def __str__(self) -> str:
         return f"WorkItem #{self.pk} [{self.status}] {self.title[:60]}"

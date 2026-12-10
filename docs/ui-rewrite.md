@@ -12,7 +12,7 @@
 ## What ships
 
 - **Server-rendered pages and fragments** under `/app/` using Django templates + htmx 2.x.
-- **Per-tab event socket:** `ws(s) /app/ws/events/` (see `webui/core/events.py`, `webui/static/webui/ws-events.js`). The client syncs watched observable keys via `POST /app/sse/watch`. Events carry key names/hints; components refetch their own fragment URLs.
+- **Per-tab event socket:** `ws(s) /app/ws/events/` (see `webui/core/events.py`, `webui/static/webui/ws-events.js`). The server registers the observable keys each render read (client id + page generation travel as headers). Events carry key names/hints; components refetch their own fragment URLs.
 - **Component system:** `webui/core/components.py` registers cacheable components (two render modes: `full` for document loads, `htmx` for fragment refetches with placeholders). Live components use `Cache-Control: private, no-cache` + ETag (`204` when unchanged); immutable components can be cached long-term.
 - **Chat:** server-rendered thread, composer, panels (details/workspace/settings/capabilities/tasks/calls/subagents/templates/todos/terminals), SSE-driven refreshes; markdown sanitized server-side (`nh3`).
 - **Management areas:** agents, projects, workspaces, skills, cron, collections, workitems (including board), insights, logs, settings — rendered as `webui` pages/components.

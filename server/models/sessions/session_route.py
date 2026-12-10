@@ -12,6 +12,7 @@ from __future__ import annotations
 from django.db import models
 
 from server.models.base_model import BaseModel
+from runtime.observable_keys import id_values, relation_key, row_key
 
 
 class SessionRoute(BaseModel):
@@ -53,6 +54,13 @@ class SessionRoute(BaseModel):
     class Meta:
         verbose_name = "session route"
         verbose_name_plural = "session routes"
+
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        for field in ("session", "offering", "api_key"):
+            for value in id_values(self, previous, field):
+                keys.append(relation_key(self, field, value))
+        return keys
 
     def __str__(self) -> str:
         offering = self.offering

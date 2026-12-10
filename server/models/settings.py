@@ -10,6 +10,7 @@ from django.core.exceptions import ValidationError
 from server.models.base_model import BaseModel
 from server.models.content import GenericContent
 from server.models.enums.task_enums import TaskSchedulerStrategy
+from runtime.observable_keys import id_values, relation_key, row_key
 
 
 class AgentToolCallSyntax(models.TextChoices):
@@ -193,6 +194,13 @@ class SettingsModel(BaseModel):
 
     extra_settings: Any = models.JSONField(default=None, null=True, blank=True)
     commit: str = models.TextField(max_length=1024, default="")
+
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        for field in ("aimodel", "task_prompt", "system_prompt", "session_bootstrap", "preferred_api_key"):
+            for value in id_values(self, previous, field):
+                keys.append(relation_key(self, field, value))
+        return keys
 
     def save(self, *args: Any, **kwargs: Any) -> Any:
         """Raise :class:`ValidationError` on update; delegate to super on create."""

@@ -59,17 +59,24 @@
     <script src="{% static_v 'webui/insights.js' %}" defer></script>
     {% block head %}{% endblock %}
 </head>
-<body hx-boost="true" hx-ext="sse" data-ws-url="{% url 'webui:events_ws' %}" data-sse-watch-url="{% url 'webui:sse_watch' %}">
+<body hx-boost="true" hx-ext="sse" data-ws-url="{% url 'webui:events_ws' %}" data-client-id="{{ client_id|default:'' }}" data-generation="{{ generation|default:0 }}">
 <script>
 (function () {
     try {
-        // One event socket per document, not per stored id: duplicated tabs
-        // copy sessionStorage and would otherwise share a channel/watch set.
-        var clientId = (window.crypto && crypto.randomUUID)
-            ? crypto.randomUUID()
-            : 'c' + Date.now() + Math.random().toString(36).slice(2);
-        window.agentoneClientId = clientId;
+        // One event socket per document.  The id is generated server-side for
+        // the document render so inline components can register their keys
+        // before this socket even opens; duplicated tabs still get distinct
+        // ids.  The fallback keeps login/standalone pages working.
         var body = document.body;
+        var clientId = body.getAttribute('data-client-id') || '';
+        if (!clientId) {
+            clientId = (window.crypto && crypto.randomUUID)
+                ? crypto.randomUUID()
+                : 'c' + Date.now() + Math.random().toString(36).slice(2);
+            body.setAttribute('data-client-id', clientId);
+        }
+        window.agentoneClientId = clientId;
+        window.agentoneGeneration = body.getAttribute('data-generation') || '0';
         var base = body.getAttribute('data-ws-url') || '/app/ws/events/';
         body.setAttribute(
             'sse-connect',

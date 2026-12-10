@@ -3,14 +3,13 @@ from __future__ import annotations
 
 import random
 import re
-from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 from django.core.exceptions import ValidationError
 from django.db import models
 from server.models.base_model import BaseModel
-from server.models.observables import ObservableMixin
+from runtime.observable_keys import id_values, relation_key, root_key, row_key
 
 
 WORKSPACE_COLOR_PALETTE = [
@@ -42,12 +41,9 @@ def validate_workspace_color(value: str) -> None:
         raise ValidationError("Color must be a #rrggbb hex string.")
 
 
-class WorkspaceModel(ObservableMixin, models.Model):
+class WorkspaceModel(BaseModel):
     """A named workspace bound to a filesystem path."""
 
-
-    created_at: datetime = models.DateTimeField(auto_now_add=True)
-    updated_at: datetime = models.DateTimeField(auto_now=True)
 
     name: str = models.CharField(default="", max_length=4096, help_text="")
     description: str = models.TextField(default="", max_length=10000, help_text="")
@@ -89,10 +85,18 @@ class WorkspaceModel(ObservableMixin, models.Model):
     # location *type* is not stored; only the resulting directory.
     agentone_dir: str = models.CharField(max_length=4096, default="", blank=False)
 
-    def save(self, *args, **kwargs) -> None:
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        for value in id_values(self, previous, "parent_project"):
+            keys.append(relation_key(self, "parent_project", value))
+        if self.parent_project_id is None:
+            keys.append(root_key(self))
+        return keys
+
+    def save(self, *args, **kwargs):
         if not (self.agentone_dir or "").strip():
             self.agentone_dir = self.get_agentone_dir().as_posix()
-        super().save(*args, **kwargs)
+        return super().save(*args, **kwargs)
 
     def get_agentone_dir(self) -> Path:
         """Return this workspace's manifest directory (no writes).

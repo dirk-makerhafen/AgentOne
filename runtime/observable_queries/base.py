@@ -15,6 +15,23 @@ from typing import Any
 
 from django.db.models import Model, QuerySet
 
+from runtime.observable_keys import relation_key, root_key, row_key
+from runtime.observable_queries.observer import subscribe
+
+#: Read-side alias for the shared key grammar.  Both sides build the same
+#: strings, so a list cannot subscribe to a spelling the writer never emits.
+pk_key = row_key
+
+__all__ = [
+    "ObservableBase",
+    "ObservableList",
+    "ObservableValue",
+    "RowObservables",
+    "pk_key",
+    "relation_key",
+    "root_key",
+]
+
 
 @dataclass(frozen=True)
 class ObservableList:
@@ -33,30 +50,22 @@ class ObservableValue:
     keys: tuple[str, ...]
 
 
-def pk_key(model: type[Model] | str, pk: int) -> str:
-    name = model if isinstance(model, str) else model.__name__
-    return f"{name}:{pk}"
-
-
-def relation_key(model: type[Model] | str, field: str, value: int) -> str:
-    name = model if isinstance(model, str) else model.__name__
-    return f"{name}.{field}:{value}"
-
-
-def root_key(model: type[Model] | str) -> str:
-    name = model if isinstance(model, str) else model.__name__
-    return f"{name}.root"
-
-
 class ObservableBase:
     """Helpers shared by all domain APIs."""
 
     model: type[Model] | None = None
 
     def _list(self, queryset: QuerySet, *keys: str) -> ObservableList:
+        # Keys are known before the rows (they are a pure function of the
+        # method's arguments) and querysets are lazy, so subscribing here
+        # closes the read/registration race: the tab is watching before the
+        # SELECT runs.
+        subscribe(keys)
         return ObservableList(queryset.model, tuple(queryset), tuple(keys))
 
-    def _value(self, value: Any, *keys: str) -> ObservableValue:
+    def _value(self, compute: Any, *keys: str) -> ObservableValue:
+        subscribe(keys)
+        value = compute() if callable(compute) else compute
         return ObservableValue(value, tuple(keys))
 
 

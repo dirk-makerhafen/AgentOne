@@ -20,8 +20,14 @@ class SessionObservables(ObservableBase):
 
         return SessionModel
 
-    def root(self, *, archived: bool = False, project_id: int | None = None) -> ObservableList:
-        """Top-level conversations, optionally scoped to one project."""
+    def root(
+        self,
+        *,
+        archived: bool = False,
+        project_id: int | None = None,
+        search: str | None = None,
+    ) -> ObservableList:
+        """Top-level conversations, optionally project-scoped and name-filtered."""
         from server.models.enums.session_enums import SessionType
 
         model = self._model()
@@ -34,6 +40,8 @@ class SessionObservables(ObservableBase):
         if project_id is not None:
             queryset = queryset.filter(parent_project_id=project_id)
             keys = [f"{root_key(model)}@project:{project_id}@is_archived:{str(archived).lower()}"]
+        if search:
+            queryset = queryset.filter(name__icontains=search)
         return self._list(
             queryset.select_related(
                 "latest_session_version__agent",
@@ -59,6 +67,39 @@ class SessionObservables(ObservableBase):
             relation_key(model, "parent_project", project_id),
         )
 
+    def by_agent(
+        self,
+        agent_name: str,
+        *,
+        workspace_id: int | None = None,
+        project_id: int | None = None,
+        exclude_types=(),
+        limit: int | None = None,
+    ) -> ObservableList:
+        """Sessions of one agent in one runtime scope (assistant history panels).
+
+        Subscribes to the bare ``SessionModel`` key: any session write can change
+        membership (a new chat, a rename, a type change), and these panels are
+        small.
+        """
+        model = self._model()
+        queryset = model.objects.filter(
+            latest_session_version__agent__name=agent_name,
+            parent_project_id=project_id,
+        )
+        if workspace_id is not None:
+            queryset = queryset.filter(
+                latest_session_version__workspace_id=workspace_id
+            )
+        if exclude_types:
+            queryset = queryset.exclude(session_type__in=tuple(exclude_types))
+        queryset = queryset.select_related("latest_session_version__agent").order_by(
+            "-created_at"
+        )
+        if limit is not None:
+            queryset = queryset[:limit]
+        return self._list(queryset, "SessionModel")
+
     def by_pk(self, pk: int) -> ObservableList:
         model = self._model()
         return self._list(model.objects.filter(pk=pk), pk_key(model, pk))
@@ -67,9 +108,12 @@ class SessionObservables(ObservableBase):
         from server.models.enums.session_enums import SessionType
 
         model = self._model()
-        count = model.objects.filter(
-            parent_session__isnull=False,
-            is_active=True,
-            session_type=SessionType.SESSION,
-        ).count()
+
+        def count() -> int:
+            return model.objects.filter(
+                parent_session__isnull=False,
+                is_active=True,
+                session_type=SessionType.SESSION,
+            ).count()
+
         return self._value(count, "SessionModel@is_active:true")

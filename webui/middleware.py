@@ -35,6 +35,32 @@ from django.http import HttpResponse
 from django.utils import timezone
 
 
+class ObservationMiddleware:
+    """Make the tab's client id/generation current for this request.
+
+    The browser sends both headers on every htmx request (and on boosted
+    navigation).  Reads through ``runtime.observable_queries`` then subscribe
+    before they query.  A request without the headers (first document render,
+    management command, script) simply has no active observer; the page render
+    creates one for the first document.
+    """
+
+    CLIENT_RE = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        from runtime.observable_queries.observer import Observer, activate
+
+        client_id = request.headers.get("X-AgentOne-Client", "")
+        generation = request.headers.get("X-AgentOne-Gen", "")
+        if not self.CLIENT_RE.match(client_id) or not generation.isdigit():
+            return self.get_response(request)
+        with activate(Observer(client_id, int(generation))):
+            return self.get_response(request)
+
+
 class WebuiLoginRequiredMiddleware:
     """Redirect anonymous requests for ``/app/`` to the login page."""
 

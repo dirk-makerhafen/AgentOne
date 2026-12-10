@@ -166,6 +166,7 @@ def _overview_scope(kind: str, project: Project | None):
 def _sessions_for_scope(
     assistant_name: str, project: Project | None, workspace
 ) -> list[SessionModel]:
+    from runtime.observable_queries.sessions import SessionObservables
     from server.models.enums.session_enums import SessionType
 
     # One-off forks (auto-title, reflection, compaction, delegates) inherit the
@@ -173,21 +174,21 @@ def _sessions_for_scope(
     # in the panel's history and can even be auto-selected as the "latest" chat.
     # Real assistant chats stay visible even when they are `subsession` children.
     return list(
-        SessionModel.objects.filter(
-            latest_session_version__agent__name=assistant_name,
-            latest_session_version__workspace=workspace,
-            parent_project=project,
-        ).exclude(
-            session_type__in=(
+        SessionObservables()
+        .by_agent(
+            assistant_name,
+            workspace_id=getattr(workspace, "pk", None),
+            project_id=project.pk if project is not None else None,
+            exclude_types=(
                 SessionType.SUBTASK_DELEGATE,
                 SessionType.SUBTASK_FORK,
                 SessionType.SUBTASK_COMPACT,
                 SessionType.SUBTASK_HOOK,
                 SessionType.TEST,
-            )
+            ),
+            limit=20,
         )
-        .select_related("latest_session_version__agent")
-        .order_by("-created_at")[:20]
+        .rows
     )
 
 

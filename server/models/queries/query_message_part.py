@@ -12,6 +12,7 @@ from jinja2 import BaseLoader, Environment
 from server.models.base_model import BaseModel
 from server.models.content import GenericContent, IMAGE_TOKEN_ESTIMATE, resolve_generic_content_refs
 from server.models.enums.message_enums import MessageContentType, MessagePartType, MessageRole
+from runtime.observable_keys import id_values, relation_key, row_key
 
 _JINJA_ENV = Environment(loader=BaseLoader())
 cache = LRUCache(maxsize=100000)
@@ -67,6 +68,12 @@ class QueryMessagePart(BaseModel):
     template_data = models.ForeignKey( GenericContent, default=None, null=True, blank=True, on_delete=models.SET_DEFAULT, related_name="query_message_parts_template_data")
     content_type = EnumField(MessageContentType, default=MessageContentType.TEXT)
 
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        for field in ("query_message", "source_message_part"):
+            for value in id_values(self, previous, field):
+                keys.append(relation_key(self, field, value))
+        return keys
     @property
     def has_toolcalls(self):
         if self.source_message_part and self.source_message_part.tool_call:

@@ -17,6 +17,7 @@ from server.models.providers.status import (
 )
 from server.models.queries.query import Query
 from server.models.queries.response import Response
+from runtime.observable_keys import root_key, row_key
 
 
 class ApiProvider(HealthTrackedModel, BaseModel):
@@ -93,7 +94,8 @@ class ApiProvider(HealthTrackedModel, BaseModel):
     limit_tokens_per_week = models.IntegerField(default=0)
     limit_tokens_per_month = models.IntegerField(default=0)
 
-
+    def observable_keys(self, previous=None):
+        return [row_key(self, self.pk), root_key(self)]
     @property
     def total_llm_queries(self) -> int:
         """Total number of queries made through this provider."""

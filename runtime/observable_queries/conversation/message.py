@@ -24,5 +24,36 @@ class MessageObservables(ObservableBase):
         )
 
     def by_pk(self, pk: int) -> ObservableList:
+        """One message with everything a chat row renders.
+
+        ``by_session`` deliberately does not prefetch: a thread query must stay
+        windowed (see ``webui/features/chats/parts/thread.py``), while a single
+        message row needs its parts, their content and tool calls in one go.
+        """
+        from django.db.models import Prefetch
+
+        from server.models.message import MessagePart
+
         model = self._model()
-        return self._list(model.objects.filter(pk=pk), pk_key(model, pk))
+        return self._list(
+            model.objects.filter(pk=pk)
+            .select_related(
+                "session",
+                "session__parent_session",
+                "session__parent_session__latest_session_version__agent",
+                "response",
+            )
+            .prefetch_related(
+                Prefetch(
+                    "parts",
+                    queryset=MessagePart.objects.select_related(
+                        "content",
+                        "template_data",
+                        "tool_call",
+                        "tool_call__task_definition",
+                        "tool_call__task_definition_version__task_definition",
+                    ).order_by("pk"),
+                )
+            ),
+            pk_key(model, pk),
+        )

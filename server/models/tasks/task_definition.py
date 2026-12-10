@@ -8,6 +8,7 @@ from django.db import models
 from server.models.base_model import BaseModel
 
 from server.models.tasks.task_definition_version import TaskDefinitionVersion
+from runtime.observable_keys import id_values, relation_key, row_key
 
 
 class TaskDefinition(BaseModel):
@@ -31,17 +32,15 @@ class TaskDefinition(BaseModel):
     access_posture = models.CharField(max_length=16, default=None, null=True, blank=True, choices=[("read", "read"), ("write", "write")])
     latest_task_version = models.ForeignKey(TaskDefinitionVersion,default=None,null=True,on_delete=models.SET_NULL,related_name="related_newest_task")
 
-    observable_fields = set([
-        "pk",
-        "parent_skill",
-        "parent_agent",
-        "parent_project",
-        "parent_workspace",
-        "parent_generation",
-    ])
-    
     class Meta:
         unique_together = ["parent_skill", "parent_agent", "parent_project", "parent_workspace", "name"]
+
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        for field in ("parent_skill", "parent_agent", "parent_project", "parent_generation"):
+            for value in id_values(self, previous, field):
+                keys.append(relation_key(self, field, value))
+        return keys
 
     def save(self, *args: Any, **kwargs: Any) -> None:
         """Prevent updates to existing TaskDefinition instances."""

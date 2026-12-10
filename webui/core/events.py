@@ -1,6 +1,8 @@
 """Per-tab event stream between the ORM fan-out and htmx.
 
-A tab registers the observable keys it currently renders (``POST /app/sse/watch``);
+A tab subscribes to the observable keys it renders **server-side**: the page
+render and every component/fragment request register the keys they read under
+that tab's page generation (see ``runtime/observable_queries.observer``).
 ``publish_model_event`` fans out to exactly those tabs.  The stream carries
 event *names* (the key) and a small JSON hint, never rendered HTML, so a dropped
 event can only cost one refetch.
@@ -29,15 +31,13 @@ import redis as redis_sync
 import redis.asyncio as aioredis
 from channels.generic.websocket import AsyncWebsocketConsumer
 from django.conf import settings
-from django.http import HttpResponseBadRequest, JsonResponse, StreamingHttpResponse
+from django.http import HttpResponseBadRequest, StreamingHttpResponse
 from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.http import require_POST
 
 from server.models.observables import (
     CLIENT_PREFIX,
-    mark_seen,
-    register_client,
     reset_client,
+    take_missed,
     touch_client,
 )
 
@@ -45,11 +45,6 @@ log = logging.getLogger(__name__)
 
 HEARTBEAT_SECONDS = 15.0
 CLIENT_RE = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
-# A chat page can legitimately render hundreds of keys (80 sidebar session
-# rows plus a 120-message thread already exceeds 500).  Reject only clearly
-# abusive payloads; a rejection here leaves the tab subscribed to its *old*
-# view, because heartbeats keep that registration's TTL alive.
-MAX_WATCH_KEYS = 5000
 
 
 def _frame(event: str, data: str) -> str:
@@ -81,7 +76,7 @@ def _sync_event_stream(client_id: str):
     try:
         yield "retry: 3000\n\n"
         yield ": connected\n\n"
-        if mark_seen(client_id):
+        if take_missed(client_id):
             yield _frame("reset", "{}")
         while True:
             try:
@@ -123,7 +118,7 @@ async def _async_event_stream(client_id: str):
     try:
         yield "retry: 3000\n\n"
         yield ": connected\n\n"
-        if mark_seen(client_id):
+        if take_missed(client_id):
             yield _frame("reset", "{}")
         while True:
             try:
@@ -163,8 +158,9 @@ class EventsConsumer(AsyncWebsocketConsumer):
 
     Authentication is handled by ``AuthMiddlewareStack`` in ``config/asgi.py``;
     the client id only identifies which per-tab pubsub channel to follow.  The
-    watch set is still registered by ``POST /app/sse/watch`` (a short request),
-    so reconnect cleanup behaves exactly as it does for the HTTP stream.
+    watch set was registered by the page/component renders that produced this
+    tab's DOM, so reconnect cleanup behaves exactly as it does for the HTTP
+    stream.
     """
 
     async def connect(self) -> None:
@@ -196,10 +192,12 @@ class EventsConsumer(AsyncWebsocketConsumer):
             return
 
         await self.accept()
-        # A reconnect within SEEN_TTL means the tab already has DOM rendered;
-        # tell it to refetch everything before it goes stale.  Send this before
-        # starting the reader so a live event can't overtake the reset frame.
-        if await asyncio.to_thread(mark_seen, client_id):
+        # If anything was published since this document was rendered (or since
+        # the previous connection), the tab may have missed it: tell every live
+        # component to refetch.  Send before starting the reader so a live
+        # event cannot overtake the reset frame.  The probe is cheap and exact
+        # enough: it only fires when a write actually happened in the gap.
+        if await asyncio.to_thread(take_missed, client_id):
             await self.send(text_data=_ws_message("reset", "{}"))
         self._reader = asyncio.create_task(self._read_pubsub())
 
@@ -283,28 +281,3 @@ async def sse_stream(request):
     response["Cache-Control"] = "no-cache, no-transform"
     response["X-Accel-Buffering"] = "no"
     return response
-
-
-@require_POST
-def sse_watch(request):
-    """Replace the set of keys this tab wants (idempotent, debounced client-side)."""
-    if not request.user.is_authenticated:
-        return JsonResponse({"error": "authentication required"}, status=403)
-
-    try:
-        payload = json.loads(request.body or b"{}")
-    except ValueError:
-        return JsonResponse({"error": "invalid json"}, status=400)
-
-    client_id = payload.get("client") or ""
-    if not isinstance(client_id, str) or not CLIENT_RE.match(client_id):
-        return JsonResponse({"error": "invalid client id"}, status=400)
-
-    keys = payload.get("keys") or []
-    if not isinstance(keys, list) or len(keys) > MAX_WATCH_KEYS:
-        return JsonResponse({"error": "invalid keys"}, status=400)
-    keys = [key for key in keys if isinstance(key, str)]
-
-    # Echo what was actually stored: register_client drops malformed keys.
-    stored = register_client(client_id, keys)
-    return JsonResponse({"keys": stored})

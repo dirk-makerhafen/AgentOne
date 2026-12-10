@@ -174,25 +174,13 @@ def _call_context(session_ids: list[int]) -> tuple[dict[int, Any], set[int]]:
     """Latest running call and approval-needing sessions, in two queries."""
     if not session_ids:
         return {}, set()
-    from server.models.enums.task_enums import TaskCallStatus, TaskCallStatusDetail
-    from server.models.tasks.agent_task_call import AgentTaskCall
+    from runtime.observable_queries.conversation import TaskCallObservables
 
+    observations = TaskCallObservables()
     running: dict[int, Any] = {}
-    calls = (
-        AgentTaskCall.objects.filter(session_id__in=session_ids, status=TaskCallStatus.ACTIVE)
-        .select_related("task_definition")
-        .order_by("-created_at", "-pk")
-    )
-    for call in calls:
+    for call in observations.running(session_ids).rows:
         running.setdefault(call.session_id, call)
-
-    approval = set(
-        AgentTaskCall.objects.filter(
-            session_id__in=session_ids,
-            requires_approval=True,
-            status_detail=TaskCallStatusDetail.HALTED_APPROVAL,
-        ).values_list("session_id", flat=True)
-    )
+    approval = set(observations.stopped_for_approval(session_ids).value)
     return running, approval
 
 
@@ -317,60 +305,28 @@ def build_activity() -> ActivityData:
 
 def build_activity_row(pk: int, kind: str) -> tuple[ActivityItem | None, tuple[str, ...]]:
     """Rebuild one activity row and the SSE keys it alone should watch."""
-    from server.models.queries.query import Query
-    from server.models.queries.response import Response, ResponseStatus
+    from server.models.queries.response import ResponseStatus
 
     query = response = None
     if kind == "query":
-        query = (
-            Query.objects.select_related(
-                "session",
-                "session__parent_project",
-                "session__parent_session",
-                "session_version__agent",
-                "session_version__workspace",
-                "session_version__parent_session",
-                "trigger_message",
-            )
-            .filter(pk=pk)
-            .first()
-        )
-        if query is None:
+        query_result = QueryObservables().by_pk(pk)
+        if not query_result.rows:
             return None, ()
-        response = (
-            Response.objects.filter(
-                query_id=pk,
-                status__in=(ResponseStatus.WAITING, ResponseStatus.ACTIVE),
-            )
-            .select_related(
-                "session",
-                "session__parent_project",
-                "session__parent_session",
-                "session_version__agent",
-                "session_version__workspace",
-                "session_version__parent_session",
-            )
-            .order_by("-created_at", "-pk")
-            .first()
-        )
-        if response is None:
-            response = query.related_response.order_by("-pk").first()
+        query = query_result.rows[0]
+        response_result = ResponseObservables().by_query(pk)
+        live = [
+            row for row in response_result.rows
+            if row.status in (ResponseStatus.WAITING, ResponseStatus.ACTIVE)
+        ]
+        if live:
+            response = max(live, key=lambda row: (row.created_at, row.pk))
+        elif response_result.rows:
+            response = response_result.rows[-1]
     else:
-        response = (
-            Response.objects.select_related(
-                "query",
-                "session",
-                "session__parent_project",
-                "session__parent_session",
-                "session_version__agent",
-                "session_version__workspace",
-                "session_version__parent_session",
-            )
-            .filter(pk=pk)
-            .first()
-        )
-        if response is None:
+        response_result = ResponseObservables().by_pk(pk)
+        if not response_result.rows:
             return None, ()
+        response = response_result.rows[0]
 
     owner = query or response
     session_pk = owner.session_id

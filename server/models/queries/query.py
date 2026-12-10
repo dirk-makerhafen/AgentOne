@@ -13,6 +13,7 @@ from server.models.message import Message
 from server.models.queries.query_message import QueryMessage
 from server.models.queries.query_message_part import estimate_openai_tokens
 from runtime.tool_result_budget import enforce_turn_budget
+from runtime.observable_keys import id_values, relation_key, row_key
 
 
 cache = LRUCache(maxsize=10000)
@@ -94,6 +95,12 @@ class Query(BaseModel):
     status = EnumField(QueryStatus, default=QueryStatus.WAITING, db_index=True)
     tokens = models.IntegerField(default=None, blank=True, null=True)
 
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        for field in ("session", "session_version", "trigger_message"):
+            for value in id_values(self, previous, field):
+                keys.append(relation_key(self, field, value))
+        return keys
     @property
     def response(self):
         """Return the related Response for this query."""

@@ -1,17 +1,23 @@
-from server.models.agents.agent import AgentModel
+from runtime.observable_queries.agents import AgentObservables
 
 
 def build_sidebar_context(request, project_id, ctx):
-    qs = AgentModel.objects.filter(is_archived=False)
-    if project_id is not None:
-        qs = qs.filter(parent_project_id=project_id)
-    ctx["sidebar_agents"] = list(
-        qs.select_related("latest_agent_version", "parent_project").order_by("name")
+    observations = AgentObservables()
+    result = (
+        observations.by_parent_project(project_id, archived=False)
+        if project_id is not None
+        else observations.root(archived=False)
+    )
+    ctx["sidebar_agents"] = list(result.rows)
+    # Rows render their parent agent's name as well, which is not in the list
+    # scope; the bare model key covers every agent write.
+    ctx["sidebar_observable_keys"] = tuple(
+        dict.fromkeys((*result.keys, "AgentModel", "Project.root"))
     )
 
 
 def sidebar_keys(context):
-    return ("AgentModel", "Project.root")
+    return context.get("sidebar_observable_keys", ("AgentModel", "Project.root"))
 
 
 def register_sidebar_component():

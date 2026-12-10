@@ -203,11 +203,53 @@ def render_page(request, section: str, template: str, context: dict | None = Non
     # Only the live conversation is volatile.  The Chats list must keep its
     # htmx history snapshot so back/forward restores the list, not a refetch.
     ctx["disable_history"] = template == "chats/detail.html"
-    response = render(request, template, ctx)
+
+    from runtime.observable_queries.observer import Observer, activate, current
+
+    observer = current()
+    client_id = observer.client_id if observer else _new_client_id()
+    generation = _begin_generation(client_id)
+    # Snapshot the publish sequence this render is based on.  The event stream
+    # compares it when it connects and asks for a reset if anything was
+    # published in the meantime, so a write that lands between the render and
+    # the socket opening is refetched instead of being lost.
+    _note_render(client_id)
+    ctx["client_id"] = client_id
+    ctx["generation"] = generation
+    with activate(Observer(client_id, generation)):
+        response = render(request, template, ctx)
     patch_vary_headers(response, ("HX-Request",))
     response["Cache-Control"] = "private, no-cache"
+    if generation:
+        response["X-AgentOne-Gen"] = str(generation)
     _gzip_html(request, response)
     return response
+
+
+def _new_client_id() -> str:
+    import uuid
+
+    return uuid.uuid4().hex
+
+
+def _begin_generation(client_id: str) -> int:
+    """Start a new page generation for this tab (best effort)."""
+    try:
+        from server.models.observables import begin_generation
+
+        return begin_generation(client_id)
+    except Exception:  # pylint: disable=broad-exception-caught
+        log.exception("Could not begin observable generation for %s", client_id)
+        return 0
+
+
+def _note_render(client_id: str) -> None:
+    try:
+        from server.models.observables import note_render
+
+        note_render(client_id)
+    except Exception:  # pylint: disable=broad-exception-caught
+        log.exception("Could not record render sequence for %s", client_id)
 
 
 def _gzip_html(request, response, *, minimum: int = 1024) -> None:

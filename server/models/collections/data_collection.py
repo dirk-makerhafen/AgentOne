@@ -4,6 +4,7 @@ from __future__ import annotations
 from django.db import models
 
 from server.models.base_model import BaseModel
+from runtime.observable_keys import id_values, relation_key, root_key, row_key
 
 
 
@@ -72,6 +73,14 @@ class DataCollection(BaseModel):
                 name="uniq_dc_scope_name",
             ),
         ]
+
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        for value in id_values(self, previous, "parent_project"):
+            keys.append(relation_key(self, "parent_project", value))
+        if self.parent_project_id is None:
+            keys.append(root_key(self))
+        return keys
 
     def save(self, *args, **kwargs):
         """Keep the portable uniqueness scope synchronized with its project FK."""

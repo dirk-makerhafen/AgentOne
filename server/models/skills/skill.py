@@ -6,6 +6,7 @@ from django.db import models
 
 from server.models.observables import ObservableMixin
 from server.models.skills.skill_version import SkillModelVersion
+from runtime.observable_keys import id_values, relation_key, root_key, row_key, val, values_for
 
 
 class SkillModel(ObservableMixin, models.Model):
@@ -28,6 +29,17 @@ class SkillModel(ObservableMixin, models.Model):
     # row (and all its versions) is kept so history stays intact.
     is_archived: bool = models.BooleanField(default=False)
 
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        archived = values_for(self.is_archived, previous, "is_archived")
+        for field in ("parent_agent", "parent_project", "parent_skill"):
+            for value in id_values(self, previous, field):
+                base = relation_key(self, field, value)
+                keys.append(base)
+                keys.extend(f"{base}@is_archived:{val(flag)}" for flag in archived)
+        if not (self.parent_agent_id or self.parent_project_id or self.parent_skill_id):
+            keys.extend(f"{root_key(self)}@is_archived:{val(flag)}" for flag in archived)
+        return keys
 
     def refresh_from_disk(self, details=None) -> None:
         """Reload this skill (and child scripts) from disk."""

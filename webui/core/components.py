@@ -52,6 +52,8 @@ from django.utils.html import escape
 from django.utils.safestring import mark_safe
 from django.views.decorators.http import require_GET
 
+from runtime.observable_queries.observer import subscribe
+
 __all__ = [
     "ComponentData",
     "HX_DISINHERIT",
@@ -204,6 +206,7 @@ def render_fragment(
     template_name: str,
     context: dict[str, Any] | None = None,
     *,
+    keys: tuple[str, ...] = (),
     status: int = 200,
 ) -> HttpResponse:
     """Render a small live fragment with the same ETag contract as components.
@@ -218,8 +221,13 @@ def render_fragment(
     sends it back as ``If-None-Match`` with ``X-AgentOne-ETag: 1``.  An unchanged
     fragment therefore answers ``204`` and htmx leaves the live DOM (and focus)
     alone; browser-native revalidation still gets the full body.
+
+    ``keys`` are the observable keys of any hand-written ``sse:`` trigger in
+    the fragment.  They are registered for the active tab before the response
+    is sent, so no client-side watch sync is needed.
     """
     html = render_to_string(template_name, context or {}, request=request)
+    subscribe(keys)
     etag = _etag(html)
 
     response = HttpResponse()
@@ -342,6 +350,7 @@ def _render_into(
     # in the fragment and loses nested ones whose parents were restored first.
     context["component_no_preserve"] = no_preserve
     html = render_to_string(spec.template, context, request=request)
+    subscribe(() if data.immutable else _collect_keys(data))
     return html, data
 
 
@@ -365,6 +374,7 @@ def _render_request(request, name: str, pk: int | None, params: dict[str, Any]) 
     context["component_no_preserve"] = inline_children and not full
     html = render_to_string(spec.template, context, request=request)
     keys = () if data.immutable else _collect_keys(data)
+    subscribe(keys)
 
     response = HttpResponse()
     response["Vary"] = "Cookie, X-AgentOne-ETag"

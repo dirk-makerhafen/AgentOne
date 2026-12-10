@@ -148,54 +148,40 @@ def visible_child_session_ids(parent_id: int, *, include_archived: bool) -> list
 
 
 def build_sidebar_context(request, project_id, ctx):
+    from runtime.observable_queries.sessions import SessionObservables
+
     show_archived = request.GET.get("archived") == "1"
     query = (request.GET.get("q") or "").strip()
-    qs = SessionModel.objects.filter(
-        parent_session__isnull=True,
-        session_type=SessionType.SESSION,
-        is_archived=show_archived,
-    ).select_related(
-        "latest_session_version__agent",
-        "latest_session_version__workspace",
-        "parent_project",
+    observations = SessionObservables()
+    result = observations.root(
+        archived=show_archived,
+        project_id=project_id,
+        search=query or None,
     )
-    if project_id is not None:
-        qs = qs.filter(parent_project_id=project_id)
-    if query:
-        qs = qs.filter(Q(name__icontains=query))
-    sessions = list(
-        qs.order_by("-is_pinned", "-last_active_at", "-created_at")[:SIDEBAR_LIMIT]
-    )
-    ctx["sidebar_sessions"] = sessions
+    ctx["sidebar_sessions"] = list(result.rows[:SIDEBAR_LIMIT])
     # Like chat-thread, the sidebar is a list container: inlining its rows on a
     # whole-container refetch (SSE reset/reconnect) avoids N placeholder loads.
     ctx["inline_children"] = True
     ctx["show_archived"] = show_archived
     ctx["archived_flag"] = "true" if show_archived else "false"
     ctx["q"] = query
-    ctx["subagent_count"] = SessionModel.objects.filter(
-        parent_session__isnull=False,
-        is_active=True,
-        session_type=SessionType.SESSION,
-    ).count()
+    subagents = observations.active_subagent_count()
+    ctx["subagent_count"] = subagents.value
     ctx["projects"] = ctx["sidebar_projects"]
+    # The active/approval indicators are rendered and observed by each
+    # chat-sidebar-session row (Query.session:<pk> / AgentTaskCall.session:<pk>).
+    # The shared frame only needs the root list, the subagent badge and the
+    # project names rendered by each row.
+    ctx["sidebar_observable_keys"] = tuple(
+        dict.fromkeys((*result.keys, *subagents.keys, "Project.root"))
+    )
 
 
 def sidebar_keys(context):
-    archived = "true" if context.get("show_archived") else "false"
-    # The active/approval indicators are rendered and observed by each
-    # chat-sidebar-session row (Query.session:<pk> / AgentTaskCall.session:<pk>).
-    # Bare Query/AgentTaskCall here would refetch the whole sidebar for writes
-    # to unrelated sessions; the shared frame only needs Project.root.
-    keys = [
-        f"SessionModel.root@is_archived:{archived}",
-        "SessionModel@is_active:true",
-        "Project.root",
-    ]
-    project_id = context.get("sidebar_project_id")
-    if project_id:
-        keys.append(f"SessionModel.root@project:{project_id}@is_archived:{archived}")
-    return tuple(keys)
+    return context.get(
+        "sidebar_observable_keys",
+        ("SessionModel.root@is_archived:false", "SessionModel@is_active:true", "Project.root"),
+    )
 
 
 def register_sidebar_component(section="chats"):

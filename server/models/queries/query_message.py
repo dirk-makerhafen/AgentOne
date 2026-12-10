@@ -15,6 +15,7 @@ from server.models.enums.message_enums import MessageContentType, MessagePartTyp
 from server.models.message import Message, MessagePart
 from server.models.queries.query_message_part import QueryMessagePart, estimate_openai_tokens
 from runtime.tool_result_budget import persist_tool_result
+from runtime.observable_keys import id_values, relation_key, row_key
 if TYPE_CHECKING:
     from server.models.tasks.agent_task_call import AgentTaskCall
 
@@ -76,6 +77,12 @@ class QueryMessage(BaseModel):
     role = EnumField(MessageRole, default=None)
     tokens = models.IntegerField(default=None, blank=True, null=True)
 
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        for field in ("query", "source_message"):
+            for value in id_values(self, previous, field):
+                keys.append(relation_key(self, field, value))
+        return keys
     @property
     def has_toolcalls(self):
         # pk order == part creation order (explicit: DB gives no guarantee).

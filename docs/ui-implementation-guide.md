@@ -20,7 +20,7 @@ ORM write
                            └─ GET /app/c/<name>[/<pk>][?params&render=htmx]
                                 └─ ComponentData(context, keys, immutable)
                                      └─ ETag → 204 (unchanged) or HTML → outerHTML swap
-                                          └─ app.js re-derives the tab's watch set from the new DOM
+                                          └─ component/fragment render registers its keys before the response
 ```
 
 Two invariants make this safe:
@@ -92,9 +92,11 @@ Every navigation target must also render as a real page (deep link, reload, new 
 
 ## 4. SSE rules
 
-- The endpoint is `GET /app/sse/?client=<id>`; `app.js` injects the per-document id into `<body>` before htmx processes the page. One stream per tab, one watch set per tab.
-- The watch set is derived from rendered `sse:` triggers and replaced by `debounced` `POST /app/sse/watch`. Never hardcode a client-side key list; a missed/failed POST must not be cached as synced.
-- A failed POST leaves the tab subscribed to its previous view; periodic forced re-posts (30 s, tab visibility) heal races with reconnect cleanup. Do not add an “unsubscribe on unmatched event” fallback.
+- The endpoint is `/app/ws/events/?client=<id>` (`GET /app/sse/` remains only as a WSGI fallback). The page render generates the per-document id, starts a generation and puts both on `<body>`; htmx requests send `X-AgentOne-Client` / `X-AgentOne-Gen`.
+- The subscription is **server-authoritative**. Reads through `runtime.observable_queries` register their keys before the query; component/fragment responses register `ComponentData.keys` before they are sent. There is no client-side watch POST and no DOM scan.
+- Hand-rolled queries inside a builder must call `subscribe(keys)` before they read. A key that is not registered server-side will never fire.
+- A page render (full or boosted) bumps the generation and prunes the previous page's keys. Late registrations from the old page are ignored.
+- A new socket compares the global publish sequence with the render's snapshot (`take_missed`); if anything was published in between it sends `reset`, which refetches every live component. Do not add an “unsubscribe on unmatched event” fallback.
 - Query-string `client` is an opaque channel address only. Never use it to widen a queryset — component URLs re-resolve their own scope on every request.
 - The stream emits event names (keys) and a small JSON hint. It must never emit HTML. A reconnect emits `sse:reset`; every live component listens for it.
 - Key grammar (from `runtime/observable_keys.py`):
@@ -196,7 +198,7 @@ venv/bin/python -m pytest webui/tests.py server/tests/test_webui_components.py \
 - [ ] Boosted navigation, sidebar load/persistence, and back/forward restore work.
 - [ ] Streaming turn updates message, query/tool cards, chat header/composer, and context ring.
 - [ ] Lazy details (query prompt, tool detail) load on first expand and survive a thread swap.
-- [ ] No console errors from htmx preserve, SSE source cleanup, or failed `/app/sse/watch` posts.
+- [ ] No console errors from htmx preserve or SSE source cleanup.
 
 ---
 

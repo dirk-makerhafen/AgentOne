@@ -16,6 +16,7 @@ from django.utils import timezone
 
 from server.models.base_model import BaseModel
 from server.models.providers.health import HealthTrackedModel
+from runtime.observable_keys import id_values, relation_key, row_key
 
 
 class AiModelOffering(HealthTrackedModel, BaseModel):
@@ -87,6 +88,13 @@ class AiModelOffering(HealthTrackedModel, BaseModel):
         "audio", "video", "knowledge_cutoff", "filesize", "total_parameters",
         "active_parameters", "quantization",
     }
+
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        for field in ("api_provider", "model"):
+            for value in id_values(self, previous, field):
+                keys.append(relation_key(self, field, value))
+        return keys
 
     def __init__(self, *args, **kwargs):
         self._legacy = {}

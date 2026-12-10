@@ -6,6 +6,7 @@ from django.core.exceptions import ValidationError
 from django.db import models
 
 from server.models.observables import ObservableMixin
+from runtime.observable_keys import id_values, relation_key, row_key
 
 
 class SkillModelVersion(ObservableMixin, models.Model):
@@ -21,6 +22,12 @@ class SkillModelVersion(ObservableMixin, models.Model):
 
     path = models.CharField(default="", max_length=255, help_text="")
     version_number = models.IntegerField(default=0)
+
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        for value in id_values(self, previous, "skill"):
+            keys.append(relation_key(self, "skill", value))
+        return keys
 
     def save(self, *args: Any, **kwargs: Any) -> None:
         """Prevent updates to existing SkillModelVersion instances."""

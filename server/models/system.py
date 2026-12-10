@@ -6,6 +6,7 @@ from datetime import datetime
 from django.db import models
 
 from server.models.base_model import BaseModel
+from runtime.observable_keys import root_key, row_key
 
 
 class SystemStatus(models.TextChoices):
@@ -51,6 +52,9 @@ class System(BaseModel):
     )
     executor_url: str = models.URLField( max_length=1024, blank=True, help_text="URL of the remote executor API (e.g., http://1.2.3.4:8000).")
     executor_api_key: str = models.CharField( max_length=255, blank=True, help_text="API key for the remote executor.")
+
+    def observable_keys(self, previous=None):
+        return [row_key(self, self.pk), root_key(self)]
 
     def __str__(self) -> str:
         """Return a string identifying the system and its current status."""

@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Any
+from django.http import Http404
 
+from runtime.observable_queries import subscribe
 from webui.core.components import ComponentData, ComponentSpec, register
 
 
@@ -46,33 +47,6 @@ def _session(pk: int):
     ).get(pk=pk)
 
 
-def _message(pk: int):
-    from django.db.models import Prefetch
-
-    from server.models.message import Message, MessagePart
-
-    return (
-        Message.objects.select_related(
-            "response",
-            "session__parent_session",
-            "session__parent_session__latest_session_version__agent",
-        )
-        .prefetch_related(
-            Prefetch(
-                "parts",
-                queryset=MessagePart.objects.select_related(
-                    "content",
-                    "template_data",
-                    "tool_call",
-                    "tool_call__task_definition",
-                    "tool_call__task_definition_version__task_definition",
-                ).order_by("pk"),
-            )
-        )
-        .get(pk=pk)
-    )
-
-
 def _build_chat_header(request, pk, params):
     from webui.features.chats.views import _header_context
 
@@ -105,6 +79,15 @@ def _build_chat_header(request, pk, params):
 def _build_chat_thread(request, pk, params):
     from webui.features.chats.parts.thread import DEFAULT_LIMIT, build_thread
 
+    # Subscribe before the thread query: keys are a pure function of the pk.
+    subscribe(
+        (
+            f"Message.session:{pk}",
+            f"Query.session:{pk}",
+            f"Response.session:{pk}",
+            f"SessionModel:{pk}",
+        )
+    )
     session = _session(pk)
     limit = _int(params.get("limit"), DEFAULT_LIMIT)
     limit = max(1, min(limit, 2000))
@@ -152,6 +135,16 @@ def _build_chat_cards(request, pk, params):
     """
     from webui.features.chats.parts.cards import build_chat_cards
 
+    subscribe(
+        (
+            f"AgentTaskCall.session:{pk}",
+            f"SessionModel:{pk}",
+            "ApiProvider",
+            "ApiKey",
+            "AiModel",
+            f"SessionRoute.session:{pk}",
+        )
+    )
     session = _session(pk)
     return ComponentData(
         {"session": session, "cards": build_chat_cards(session)},
@@ -173,19 +166,30 @@ def _build_chat_cards(request, pk, params):
 
 
 def _build_chat_message(request, pk, params):
+    from runtime.observable_queries.conversation import MessageObservables
     from webui.features.chats.parts.thread import _message_row
 
-    message = _message(pk)
+    subscribe((f"Message:{pk}", f"MessagePart.message:{pk}"))
+    result = MessageObservables().by_pk(pk)
+    if not result.rows:
+        raise Http404(f"no message {pk}")
+    message = result.rows[0]
     row = _message_row(message)
     session = message.session
-    keys = [f"Message:{pk}", f"MessagePart.message:{pk}"]
+    keys = [*result.keys, f"MessagePart.message:{pk}"]
     # The message footer renders the linked response's status and token count.
     if message.response_id:
         keys.append(f"Response:{message.response_id}")
-    # Tool-call state is deliberately NOT a dependency here: a running tool's
-    # sub-task events would otherwise replace the entire message row (body,
-    # thinking, every card).  The live parts own their keys instead:
-    # ``chat-tool-summary`` (status chip) and ``chat-tool-subcalls`` (flow).
+    # Tool-call state is deliberately NOT a dependency of this component: a
+    # running tool's sub-task events would otherwise replace the entire message
+    # row (body, thinking, every card).  The live detail pane inside each tool
+    # card subscribes to ``AgentTaskCall:<call pk>`` instead; register those
+    # keys here because the trigger lives on a plain element in the template,
+    # not on a component wrapper.  They are registered, not returned.
+    if session.is_active:
+        subscribe(
+            f"AgentTaskCall:{tool['pk']}" for tool in row.tools if tool.get("pk")
+        )
     return ComponentData(
         # ``live`` gates the raw tool-card SSE trigger: an immutable message
         # must not keep observing its call after the session has ended.
@@ -197,27 +201,39 @@ def _build_chat_message(request, pk, params):
 
 
 def _build_chat_query(request, pk, params):
+    from runtime.observable_queries.conversation import (
+        QueryObservables,
+        ResponseObservables,
+    )
     from runtime.query_failures import query_failure
-    from server.models.queries.query import Query
     from webui.features.chats.parts.thread import Row
 
-    query = Query.objects.select_related("session", "apikey").get(pk=pk)
-    response = query.related_response.order_by("-pk").first()
+    subscribe((f"Query:{pk}", f"Response.query:{pk}"))
+    query_result = QueryObservables().by_pk(pk)
+    if not query_result.rows:
+        raise Http404(f"no query {pk}")
+    query = query_result.rows[0]
+    response_result = ResponseObservables().by_query(pk)
+    response = response_result.rows[-1] if response_result.rows else None
     row = Row("query", query, response=response)
     return ComponentData(
         {"row": row, "session": query.session, "failure": query_failure(query, response)},
-        (f"Query:{pk}", f"Response.query:{pk}"),
+        tuple(dict.fromkeys((*query_result.keys, *response_result.keys))),
         immutable=_terminal_query(query),
         reset=False,
     )
 
 
 def _build_chat_response(request, pk, params):
-    from server.models.queries.response import Response
+    from runtime.observable_queries.conversation import ResponseObservables
     from webui.core.markdown import render_markdown
     from webui.features.chats.parts.thread import Row
 
-    response = Response.objects.select_related("session", "query__apikey").get(pk=pk)
+    subscribe((f"Response:{pk}",))
+    result = ResponseObservables().by_pk(pk)
+    if not result.rows:
+        raise Http404(f"no response {pk}")
+    response = result.rows[0]
     row = Row(
         "response",
         response,
@@ -226,7 +242,7 @@ def _build_chat_response(request, pk, params):
     )
     return ComponentData(
         {"row": row, "session": response.session},
-        (f"Response:{pk}",),
+        result.keys,
         immutable=_terminal_response(response),
         reset=False,
     )
@@ -235,6 +251,7 @@ def _build_chat_response(request, pk, params):
 def _build_chat_toc(request, pk, params):
     from webui.features.chats.session_ui import compaction_segments
 
+    subscribe((f"Message.session:{pk}",))
     session = _session(pk)
     return ComponentData(
         {"session": session, "toc_segments": compaction_segments(session)},
@@ -281,6 +298,15 @@ def _build_chat_sidebar_session(request, pk, params):
     from server.models.tasks.agent_task_call import AgentTaskCall
     from webui.features.chats.sidebar import SESSION_TREE_MAX_DEPTH, with_chat_turn_count
 
+    subscribe(
+        (
+            f"SessionModel:{pk}",
+            f"Message.session:{pk}",
+            f"Query.session:{pk}",
+            f"AgentTaskCall.session:{pk}",
+            "Project.root",
+        )
+    )
     session = (
         with_chat_turn_count(
             SessionModel.objects.select_related(
@@ -345,19 +371,17 @@ def _build_chat_sidebar_session(request, pk, params):
 
 
 def _card_call(pk: int):
-    """Load one call with everything the tool card renders.
+    """Load one call (and its observable keys) with everything a tool card renders.
 
     ``parent_taskrun`` is needed so the sub-call flow can walk the tree in
     depth-first order without an N+1 query per row.
     """
-    from server.models.tasks.agent_task_call import AgentTaskCall
+    from runtime.observable_queries.conversation import TaskCallObservables
 
-    return AgentTaskCall.objects.select_related(
-        "session",
-        "task_definition",
-        "task_definition_version__task_definition",
-        "parent_taskrun",
-    ).get(pk=pk)
+    result = TaskCallObservables().by_pk(pk)
+    if not result.rows:
+        raise Http404(f"no task call {pk}")
+    return result.rows[0], result.keys
 
 
 def _call_is_live(call) -> bool:
@@ -366,25 +390,27 @@ def _call_is_live(call) -> bool:
 
 def _build_chat_tool_summary(request, pk, params):
     """The tool card's summary row (name, status, sub-task chip, duration)."""
+    subscribe((f"AgentTaskCall:{pk}",))
     from webui.features.chats.parts.thread import _tool_entry_for_call
 
-    call = _card_call(pk)
+    call, keys = _card_call(pk)
     return ComponentData(
         {"part": _tool_entry_for_call(call)},
-        (f"AgentTaskCall:{pk}",),
+        keys,
         immutable=not _call_is_live(call),
     )
 
 
 def _build_chat_tool_subcalls(request, pk, params):
     """The live sub-task flow inside an expanded tool card."""
+    subscribe((f"AgentTaskCall:{pk}",))
     from webui.features.chats.parts.thread import build_call_subcalls
 
-    call = _card_call(pk)
+    call, keys = _card_call(pk)
     full = str(params.get("full", "")).lower() in ("1", "true", "yes")
     return ComponentData(
         build_call_subcalls(call, full=full),
-        (f"AgentTaskCall:{pk}",),
+        keys,
         immutable=not _call_is_live(call),
     )
 

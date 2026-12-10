@@ -8,14 +8,19 @@ those tabs.
 Structures
 ----------
 
-``agentone:sse:watch:<client>``  STRING  JSON list of keys  (TTL, heartbeat)
+``agentone:sse:watch:<client>``  ZSET    key -> generation  (TTL, heartbeat)
 ``agentone:sse:keys:<key>``      SET     client ids         (reverse index)
+``agentone:sse:gen:<client>``    STRING  current page generation
+``agentone:sse:seq``             STRING  global publish sequence
+``agentone:sse:seq:<client>``    STRING  sequence a page was rendered at
 ``agentone:sse:<client>``        CHANNEL one per connected tab
-``agentone:sse:seen:<client>``   STRING  reconnect marker
 
-The watch string is authoritative. Connected tabs refresh its TTL on every
-heartbeat; a hard-killed tab expires within ``WATCH_TTL`` and its reverse-index
-entries are pruned lazily during the next fan-out.
+The watch set is server-authoritative: a page render starts a new generation,
+every rendered component registers the keys it read under that generation, and
+starting the next generation prunes the previous one.  The browser never
+decides what to watch.  Heartbeats refresh the TTLs; a hard-killed tab expires
+within ``WATCH_TTL`` and its reverse-index entries are pruned during the next
+fan-out.
 """
 from __future__ import annotations
 
@@ -35,26 +40,15 @@ log = logging.getLogger(__name__)
 WATCH_PREFIX = "agentone:sse:watch:"
 KEYS_PREFIX = "agentone:sse:keys:"
 CLIENT_PREFIX = "agentone:sse:"
-SEEN_PREFIX = "agentone:sse:seen:"
+GEN_PREFIX = "agentone:sse:gen:"
+SEQ_KEY = "agentone:sse:seq"
+SEQ_PREFIX = "agentone:sse:seq:"
 
 #: Seconds a watch registration survives without a heartbeat.
 WATCH_TTL = 60
-#: Seconds after which a reconnect is treated as a fresh connection again.
-SEEN_TTL = 300
 #: Reverse-index sets expire too; every heartbeat refreshes them alongside the
-#: watch string, so a live tab can never be dropped by the TTL.
+#: watch set, so a live tab can never be dropped by the TTL.
 KEYS_TTL = 300
-
-#: Fields that lists may filter on; their previous value is captured on save so
-#: a transition publishes both sides (e.g. archived true *and* false).
-OBSERVABLE_FILTER_FIELDS = frozenset({
-    "is_active",
-    "is_archived",
-    "is_pinned",
-    "session_type",
-    "status",
-    "verify_status",
-})
 
 _client: redis.Redis | None = None
 
@@ -84,39 +78,69 @@ def _watch_key(client_id: str) -> str:
 
 
 def watch_keys(client_id: str) -> list[str]:
-    raw = get_redis().get(_watch_key(client_id))
-    if not raw:
-        return []
-    try:
-        return json.loads(raw)
-    except ValueError:
-        return []
+    return get_redis().zrange(_watch_key(client_id), 0, -1)
 
 
-def register_client(client_id: str, keys: list[str]) -> list[str]:
-    """Replace one tab's watch set and update the reverse index.
+_SAFE_KEY = re.compile(r"^[^\s,\[\]]+$")
 
-    Returns the keys that were actually stored (deduplicated, whitespace-free).
-    Keys containing whitespace, commas or brackets cannot be SSE event names
-    inside an ``hx-trigger`` token, so they are dropped at this boundary.
-    """
-    safe_key = re.compile(r"^[^\s,\[\]]+$")
-    keys = [
+
+def _safe_keys(keys) -> list[str]:
+    """Drop keys that cannot be SSE event names inside an ``hx-trigger``."""
+    return [
         key for key in dict.fromkeys(keys)
-        if key and len(key) <= 200 and safe_key.match(key)
+        if key and len(key) <= 200 and _SAFE_KEY.match(key)
     ]
-    r = get_redis()
-    previous = set(watch_keys(client_id))
-    current = set(keys)
 
+
+def begin_generation(client_id: str) -> int:
+    """Start a new page render for one tab and prune the previous one.
+
+    Keys registered under an older generation are removed from the reverse
+    index, so navigating away from a page cannot leave the tab subscribed to
+    it.  Returns the new generation.
+    """
+    r = get_redis()
+    generation = int(r.incr(GEN_PREFIX + client_id))
+    # The generation key outlives the watch set, but a hard expiry could reset
+    # the counter below keys that are still registered.  Never go backwards.
+    top = r.zrange(_watch_key(client_id), -1, -1, withscores=True)
+    if top and int(top[0][1]) >= generation:
+        generation = int(top[0][1]) + 1
+        r.set(GEN_PREFIX + client_id, generation)
+    r.expire(GEN_PREFIX + client_id, WATCH_TTL * 10)
+    if generation > 1:
+        stale = [
+            key for key, score in r.zrange(_watch_key(client_id), 0, -1, withscores=True)
+            if int(score) < generation
+        ]
+        if stale:
+            with r.pipeline() as pipe:
+                for key in stale:
+                    pipe.srem(KEYS_PREFIX + key, client_id)
+                pipe.zremrangebyscore(_watch_key(client_id), "-inf", generation - 1)
+                pipe.execute()
+    return generation
+
+
+def register_keys(client_id: str, generation: int, keys) -> list[str]:
+    """Subscribe one tab to the keys a component rendered, under ``generation``.
+
+    Registrations from an older generation are ignored: they belong to a page
+    the tab already navigated away from.  Returns the keys actually stored.
+    """
+    keys = _safe_keys(keys)
+    if not keys:
+        return []
+    r = get_redis()
+    current = r.get(GEN_PREFIX + client_id)
+    if current is not None and int(current) > int(generation):
+        return []
     with r.pipeline() as pipe:
-        for key in previous - current:
-            pipe.srem(KEYS_PREFIX + key, client_id)
-        for key in current - previous:
+        pipe.zadd(_watch_key(client_id), {key: generation for key in keys})
+        pipe.expire(_watch_key(client_id), WATCH_TTL)
+        for key in keys:
             pipe.sadd(KEYS_PREFIX + key, client_id)
             pipe.expire(KEYS_PREFIX + key, KEYS_TTL)
-        pipe.set(_watch_key(client_id), json.dumps(sorted(current)), ex=WATCH_TTL)
-        pipe.set(SEEN_PREFIX + client_id, "1", ex=SEEN_TTL)
         pipe.execute()
     return keys
 
@@ -126,6 +150,7 @@ def touch_client(client_id: str) -> None:
     try:
         r = get_redis()
         r.expire(_watch_key(client_id), WATCH_TTL)
+        r.expire(GEN_PREFIX + client_id, WATCH_TTL * 10)
         with r.pipeline() as pipe:
             for key in watch_keys(client_id):
                 pipe.expire(KEYS_PREFIX + key, KEYS_TTL)
@@ -139,9 +164,10 @@ def reset_client(client_id: str) -> None:
 
     A reconnect may start before the dying stream's ``finally`` runs.  In that
     case the registration belongs to the *new* stream now: deleting it here
-    would leave a live EventSource subscribed to nothing until its next DOM
-    swap.  The caller unsubscribes its own pubsub first, so any remaining
-    subscribers on this channel are the newer connection.
+    would leave a live connection subscribed to nothing until its reset
+    refetch registers the rendered components again.  The caller unsubscribes
+    its own pubsub first, so any remaining subscribers on this channel are the
+    newer connection.
     """
     try:
         r = get_redis()
@@ -152,14 +178,40 @@ def reset_client(client_id: str) -> None:
         for key in watch_keys(client_id):
             r.srem(KEYS_PREFIX + key, client_id)
         r.delete(_watch_key(client_id))
+        r.delete(GEN_PREFIX + client_id)
+        r.delete(SEQ_PREFIX + client_id)
     except Exception:  # pylint: disable=broad-exception-caught
         log.exception("Failed to reset watch set for %s", client_id)
 
 
-def mark_seen(client_id: str) -> bool:
-    """Return True when this tab had a recent connection (i.e. a reconnect)."""
-    r = get_redis()
-    return not bool(r.set(SEEN_PREFIX + client_id, "1", ex=SEEN_TTL, nx=True))
+def note_render(client_id: str) -> None:
+    """Record the publish sequence this page render read at."""
+    try:
+        r = get_redis()
+        r.set(SEQ_PREFIX + client_id, r.get(SEQ_KEY) or 0, ex=WATCH_TTL * 100)
+    except Exception:  # pylint: disable=broad-exception-caught
+        log.exception("Could not record render sequence for %s", client_id)
+
+
+def take_missed(client_id: str) -> bool:
+    """Consume the "events may have been published while disconnected" marker.
+
+    The socket subscribes before calling this, so anything published after it
+    is delivered live.  Anything published between the page render (which
+    snapshotted the sequence) and this call was lost; returning True makes the
+    stream send ``reset`` so every live component refetches.
+    """
+    try:
+        r = get_redis()
+        current = int(r.get(SEQ_KEY) or 0)
+        stored = int(r.get(SEQ_PREFIX + client_id) or 0)
+        r.set(SEQ_PREFIX + client_id, current, ex=WATCH_TTL * 100)
+        return current > stored
+    except Exception:  # pylint: disable=broad-exception-caught
+        log.exception("Could not compare render sequence for %s", client_id)
+        # Unknown state is safer to treat as missed: one refetch, never a
+        # silently stale tab.
+        return True
 
 
 # ---------------------------------------------------------------------------
@@ -193,6 +245,7 @@ def publish_model_event(
 def _fan_out(keys: list[str], envelope: dict[str, Any]) -> None:
     try:
         r = get_redis()
+        r.incr(SEQ_KEY)
         with r.pipeline() as pipe:
             for key in keys:
                 pipe.smembers(KEYS_PREFIX + key)
@@ -232,7 +285,11 @@ def _fan_out(keys: list[str], envelope: dict[str, Any]) -> None:
 # ---------------------------------------------------------------------------
 
 def _previous_state(instance: Any) -> dict[str, Any]:
-    """Snapshot the values ``instance`` had before the pending write."""
+    """Changed fields and their values before the pending write.
+
+    Only entries in this dict are transitions; ``observable_keys`` falls back
+    to the current value for everything else, so no field list is needed here.
+    """
     getter = getattr(instance, "get_dirty_fields", None)
     if getter is None:
         return {}
@@ -240,15 +297,7 @@ def _previous_state(instance: Any) -> dict[str, Any]:
         dirty = getter(check_relationship=True)
     except Exception:  # pylint: disable=broad-exception-caught
         return {}
-
-    state: dict[str, Any] = {}
-    for field in instance._meta.concrete_fields:
-        if not (field.is_relation or field.name in OBSERVABLE_FILTER_FIELDS):
-            continue
-        state[field.attname] = _norm(
-            dirty.get(field.name, getattr(instance, field.attname))
-        )
-    return state
+    return {name: _norm(value) for name, value in dirty.items()}
 
 
 def _state_of(instance: Any, field_names) -> dict[str, Any]:
@@ -265,6 +314,18 @@ def _state_of(instance: Any, field_names) -> dict[str, Any]:
 
 class ObservableMixin:
     """Publish explicit keys whenever a row is created, changed or deleted."""
+
+    # pylint: disable-next=unused-argument
+
+    def observable_keys(self, previous: dict[str, Any] | None = None) -> list[str]:
+        """Keys this row invalidates.  Default: the row itself.
+
+        Override per model; see ``runtime.observable_keys`` for the grammar and
+        the ``values_for``/``id_values`` helpers for transitions.
+        """
+        from runtime.observable_keys import row_key
+
+        return [row_key(self, self.pk)]
 
     def notify_observers(
         self,
@@ -375,15 +436,11 @@ class ObservableMixin:
         """Publish an event for a row touched by ``QuerySet.update()``."""
         if pk is None:
             return
-        attnames = [
-            field.attname
-            for field in cls._meta.concrete_fields
-            if field.is_relation or field.name in OBSERVABLE_FILTER_FIELDS
-        ]
-        row = cls.objects.filter(pk=pk).values("pk", *attnames).first()
-        if row is None:
+        try:
+            row = cls.objects.get(pk=pk)
+        except cls.DoesNotExist:
             return
         try:
-            cls(**row).notify_observers(action, previous=previous)
+            row.notify_observers(action, previous=previous, data=data)
         except Exception:  # pylint: disable=broad-exception-caught
             log.exception("Failed to publish %s pk=%s", cls.__name__, pk)

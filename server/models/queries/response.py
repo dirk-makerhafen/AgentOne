@@ -6,6 +6,7 @@ from django.db import models
 from django_enum import EnumField
 
 from server.models.base_model import BaseModel
+from runtime.observable_keys import id_values, relation_key, row_key
 
 
 class ResponseStatus(models.TextChoices):
@@ -55,6 +56,12 @@ class Response(BaseModel):
     error_type = models.CharField(max_length=64, default="", blank=True, db_index=True)
     error_message = models.TextField(default="", blank=True, max_length=50000)
 
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        for field in ("query", "session", "session_version"):
+            for value in id_values(self, previous, field):
+                keys.append(relation_key(self, field, value))
+        return keys
 
     def save(self, *args: Any, **kwargs: Any) -> None:
         """Save the response and optionally recalibrate query token estimates.

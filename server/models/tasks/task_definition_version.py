@@ -8,6 +8,7 @@ from sortedm2m.fields import SortedManyToManyField
 
 from server.models.base_model import BaseModel
 from server.models.enums.task_enums import TaskExecutionMode, TaskType
+from runtime.observable_keys import id_values, relation_key, row_key
 
 
 class TaskDefinitionVersion(BaseModel):
@@ -44,6 +45,12 @@ class TaskDefinitionVersion(BaseModel):
     child_tasks = SortedManyToManyField("self", help_text="", symmetrical=False, blank=True, related_name="parent_tasks")
 
  
+
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        for value in id_values(self, previous, "task_definition"):
+            keys.append(relation_key(self, "task_definition", value))
+        return keys
     @property
     def task_instances(self):
         """Return related TaskInstance queryset."""

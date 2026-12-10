@@ -41,80 +41,6 @@
         if (window.console && console.error) console.error('client id setup failed:', err);
     }
 
-    function watchUrl() {
-        return (document.body && document.body.getAttribute('data-sse-watch-url')) || '/app/sse/watch';
-    }
-
-    function collectWatchKeys() {
-        var keys = Object.create(null);
-        function add(raw) {
-            if (!raw) return;
-            raw.split(',').forEach(function (part) {
-                part = part.trim();
-                if (part.slice(0, 4) !== 'sse:') return;
-                var name = part.slice(4).split(/\s+/)[0];
-                if (name && name !== 'reset') keys[name] = 1;
-            });
-        }
-        function addSwap(raw) {
-            if (!raw) return;
-            raw.split(',').forEach(function (name) {
-                name = name.trim();
-                if (name) keys[name] = 1;
-            });
-        }
-        document.querySelectorAll('[hx-trigger], [data-hx-trigger]').forEach(function (el) {
-            add(el.getAttribute('hx-trigger'));
-            add(el.getAttribute('data-hx-trigger'));
-        });
-        document.querySelectorAll('[sse-swap], [data-sse-swap]').forEach(function (el) {
-            addSwap(el.getAttribute('sse-swap'));
-            addSwap(el.getAttribute('data-sse-swap'));
-        });
-        return Object.keys(keys).sort();
-    }
-
-    var lastWatchPayload = '';   // last attempt, for debounce dedupe
-    var lastSyncedPayload = '';  // last payload the server actually accepted
-    var watchTimer = null;
-    var watchRetryTimer = null;
-
-    function syncWatch(force) {
-        if (!clientId) return;
-        var payload = JSON.stringify({ client: clientId, keys: collectWatchKeys() });
-        if (!force && payload === lastWatchPayload) return;
-        lastWatchPayload = payload;
-        clearTimeout(watchRetryTimer);
-        fetch(watchUrl(), {
-            method: 'POST',
-            credentials: 'same-origin',
-            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrfToken() },
-            body: payload
-        }).then(function (response) {
-            if (!response.ok) {
-                var error = new Error('watch sync rejected: HTTP ' + response.status);
-                error.status = response.status;
-                throw error;
-            }
-            lastSyncedPayload = payload;
-        }).catch(function (err) {
-            // The server still holds the previous watch set, and heartbeats
-            // keep its TTL alive.  Caching the failed payload would leave this
-            // tab subscribed to the old view indefinitely.
-            lastWatchPayload = lastSyncedPayload;
-            if (window.console && console.error) console.error('watch sync failed:', err);
-            // A 4xx means these bytes were rejected; retrying them verbatim
-            // cannot help.  The next DOM change will build a fresh payload.
-            if (err && err.status && err.status < 500) return;
-            watchRetryTimer = setTimeout(function () { syncWatch(true); }, 5000);
-        });
-    }
-
-    function scheduleWatch() {
-        clearTimeout(watchTimer);
-        watchTimer = setTimeout(syncWatch, 150);
-    }
-
     function markActiveRows() {
         var path = location.pathname.replace(/\/$/, '');
         document.querySelectorAll('a[data-session-id], [data-sidebar-active-key]').forEach(function (el) {
@@ -175,6 +101,12 @@
         if (token && evt.detail && evt.detail.headers) {
             evt.detail.headers['X-CSRFToken'] = token;
         }
+        // The server registers the keys a component read under this tab's
+        // page generation; the browser never posts a watch set.
+        if (evt.detail && evt.detail.headers && window.agentoneClientId) {
+            evt.detail.headers['X-AgentOne-Client'] = window.agentoneClientId;
+            evt.detail.headers['X-AgentOne-Gen'] = String(window.agentoneGeneration || '0');
+        }
         var elt = evt.detail && evt.detail.elt;
         var etag = elt && elt.getAttribute
             ? elt.getAttribute('data-component-etag')
@@ -217,6 +149,12 @@
         var detail = evt.detail || {};
         var xhr = detail.xhr;
         if (!xhr) return;
+        // Page renders (full and boosted) bump the observable generation; it
+        // is carried on the response so components requested afterwards
+        // register under the new page, and late requests from the old one are
+        // ignored by the server.
+        var generation = xhr.getResponseHeader('X-AgentOne-Gen');
+        if (generation) window.agentoneGeneration = generation;
         var verb = (detail.requestConfig && detail.requestConfig.verb) || 'get';
         if (String(verb).toLowerCase() !== 'get') return;
         var path = requestPath(evt);
@@ -588,7 +526,6 @@
             restoreProviderOpenState();
         }
         markActiveRows();
-        scheduleWatch();
         // evt.target can be a detached node after outerHTML swaps; always scan the
         // live document so newly inserted placeholders (e.g. thread children after a
         // reset/refetch) get their load requests.
@@ -601,24 +538,11 @@
 
     document.addEventListener('htmx:sseOpen', function () {
         document.documentElement.classList.remove('sse-down');
-        lastWatchPayload = '';
-        scheduleWatch();
     });
 
     document.addEventListener('DOMContentLoaded', function () {
         scrollToBottom(threadEl());
         markActiveRows();
-        scheduleWatch();
-        // Re-post even when nothing changed.  There is no "unsubscribe on an
-        // event I no longer render" fallback: a stream that died while a
-        // replacement was registering, or a watch set lost to a racing
-        // cleanup, would otherwise leave this tab silently unsubscribed.
-        window.setInterval(function () {
-            if (!document.hidden) syncWatch(true);
-        }, 30000);
-        document.addEventListener('visibilitychange', function () {
-            if (!document.hidden) syncWatch(true);
-        });
         ensureComponentPlaceholders(document);
         var ta = document.querySelector('.composer-chat-message');
         if (ta) {
@@ -1775,7 +1699,6 @@
         initContent(document);
         initEntry();
         ensureComponentPlaceholders(document);
-        scheduleWatch();
     });
 
     document.addEventListener('htmx:beforeRequest', function (evt) {

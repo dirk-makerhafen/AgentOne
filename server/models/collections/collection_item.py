@@ -8,6 +8,7 @@ from __future__ import annotations
 from django.db import models
 
 from server.models.base_model import BaseModel
+from runtime.observable_keys import id_values, relation_key, row_key
 
 
 class CollectionItem(BaseModel):
@@ -50,6 +51,13 @@ class CollectionItem(BaseModel):
             models.Index(fields=["score"]),
             models.Index(fields=["collection", "score"]),
         ]
+
+    def observable_keys(self, previous=None):
+        keys = [row_key(self, self.pk)]
+        for field in ("collection", "source_call", "source_item", "dispatch_source_call"):
+            for value in id_values(self, previous, field):
+                keys.append(relation_key(self, field, value))
+        return keys
 
     def __str__(self) -> str:
         return f"[{self.collection.name}] {self.member} (score={self.score})"

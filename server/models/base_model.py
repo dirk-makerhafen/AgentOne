@@ -16,7 +16,7 @@ class BaseModel(ObservableMixin, DirtyFieldsMixin, models.Model):
     """Abstract base model providing created/updated timestamps and dirty-field
     tracking for partial updates."""
 
-    created_at: datetime = models.DateTimeField(db_index=True, editable=False, auto_now_add=True)
+    created_at: datetime = models.DateTimeField(editable=False, auto_now_add=True)
     updated_at: datetime = models.DateTimeField(editable=False, auto_now=True)
 
     class Meta:
