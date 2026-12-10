@@ -177,7 +177,6 @@ def _render_definition(request, info, *, source: str, error: str = ""):
         "definition_error": definition_error,
         "inputs": info.inputs,
         "outputs": outputs,
-        "runnable": info.scope in ("user", "global"),
         "layers": layers,
         "steps": steps,
         "recent_runs": [
@@ -408,16 +407,29 @@ def definition_save(request, definition_id: str):
 @require_POST
 def definition_run(request, definition_id: str):
     info = _definition_or_404(definition_id, request.POST.get("scope"))
-    if info.scope not in ("user", "global"):
-        _flash(
-            request,
-            "This definition belongs to a project or workspace; runs from there are not wired up yet.",
-            error=True,
-        )
-        return redirect(_definition_url(definition_id, info.scope_key))
     try:
         inputs = _inputs_from_post(info.inputs, request.POST)
-        root = runs.start_run(definition_id, inputs)
+        workspace = None
+        project = None
+        if info.scope == "workspace":
+            from server.models.workspace import WorkspaceModel
+
+            workspace = WorkspaceModel.objects.filter(pk=info.workspace_id).first()
+            if workspace is None:
+                raise runs.RunError("the owning workspace no longer exists")
+        elif info.scope == "project":
+            from server.models.project import Project
+
+            project = Project.objects.filter(pk=info.project_id).first()
+            if project is None:
+                raise runs.RunError("the owning project no longer exists")
+        root = runs.start_run(
+            definition_id,
+            inputs,
+            workspace=workspace,
+            project=project,
+            definition_path=info.folder.as_posix(),
+        )
     except (WorkflowValidationError, DefinitionError, runs.RunError) as exc:
         _flash(request, f"Could not start: {exc}", error=True)
         return redirect(_definition_url(definition_id, info.scope_key))

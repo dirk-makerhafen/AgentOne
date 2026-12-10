@@ -13,6 +13,7 @@ from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from server.models.agents.agent import AgentModel
+from server.models.enums.session_enums import SessionType
 from server.models.project import Project
 from server.models.sessions.session import SessionModel
 from server.models.workspace import (
@@ -345,6 +346,7 @@ def workspace_detail(request, workspace_id: int):
     )
     sessions = list(
         SessionModel.objects.filter(latest_session_version__workspace=workspace)
+        .exclude(session_type=SessionType.WORKFLOW_RUN)
         .select_related("latest_session_version__agent")
         .order_by("-last_active_at")[:30]
     )

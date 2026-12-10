@@ -1,12 +1,15 @@
 """Workflow runs as sessions: start, pause, resume, stop, re-run, gate answers.
 
-Every run gets its own ``WORKFLOW_RUN`` session on the AgentOne home workspace.
-That makes the existing controls apply to exactly one run:
+Every run gets its own ``WORKFLOW_RUN`` session.  A definition from a
+project/workspace folder runs on that workspace (the project's primary
+workspace for project-level definitions), so its steps resolve in the same
+scope; user and global definitions keep the AgentOne home workspace.  That
+makes the existing controls apply to exactly one run:
 
 * pause/resume  → ``Session.pause()`` / ``resume()`` (no new task runs start,
   running steps finish, agent subsessions pause too);
 * stop          → ``stop_generation()`` on the run and its subsessions;
-* re-run        → a new session, so nothing is reused from the old run.
+* re-run        → a new session with the same workspace and inputs.
 """
 from __future__ import annotations
 
@@ -39,14 +42,35 @@ def _run_agent():
     return agent
 
 
-def start_run(definition_id: str, inputs: dict[str, Any] | None = None):
-    """Start *definition_id* in a fresh run session; return its root call."""
+def start_run(
+    definition_id: str,
+    inputs: dict[str, Any] | None = None,
+    *,
+    workspace=None,
+    project=None,
+    definition_path: str | None = None,
+):
+    """Start *definition_id* in a fresh run session; return its root call.
+
+    *workspace* (a workspace row) wins; otherwise *project* falls back to its
+    primary workspace, then the AgentOne home workspace.  *definition_path*
+    pins the exact folder/file being run, so a project card cannot accidentally
+    execute a same-id workspace copy.
+    """
     from server.models.enums.session_enums import SessionType
     from server.models.sessions.session import SessionModel
     from runtime.workspace.workspaces import Workspaces
 
     agent = _run_agent()
-    workspace = Workspaces.agentone_home_workspace()
+    if workspace is None and project is not None:
+        workspace = getattr(project, "main_workspace", None)
+        if workspace is None and hasattr(project, "workspaces"):
+            workspace = project.workspaces.order_by("pk").first()
+        if workspace is None:
+            raise RunError(f"project {getattr(project, 'name', '?')!r} has no workspace to run in")
+    workspace = workspace or Workspaces.agentone_home_workspace()
+    if project is None:
+        project = getattr(workspace, "parent_project", None)
     name = f"flow:{definition_id}:{uuid.uuid4().hex[:8]}"
     session_version = agent.latest_agent_version.get_or_create_session(
         name=name,
@@ -56,9 +80,11 @@ def start_run(definition_id: str, inputs: dict[str, Any] | None = None):
         session_type=SessionType.WORKFLOW_RUN,
     )
     session_model = SessionModel.objects.get(pk=session_version.session_id)
+    if project is not None and session_model.parent_project_id != project.pk:
+        session_model.atomic_update(parent_project=project)
     try:
         return dispatch.invoke_task(
-            definition_id,
+            definition_path or definition_id,
             session=session_model.get_runtime(),
             **(inputs or {}),
         )
@@ -113,8 +139,21 @@ def rerun(root_call):
     definition_id = root_call.task_definition.name
     arguments = root_call.carguments_json or {}
     inputs = {key: value for key, value in arguments.items() if key not in RESERVED_ARGUMENTS}
+    workspace = getattr(
+        getattr(root_call.session, "latest_session_version", None), "workspace", None
+    )
+    project = getattr(root_call.session, "parent_project", None)
+    definition_path = getattr(
+        getattr(root_call, "task_definition_version", None), "path", None
+    )
     try:
-        return start_run(definition_id, inputs)
+        return start_run(
+            definition_id,
+            inputs,
+            workspace=workspace,
+            project=project,
+            definition_path=definition_path,
+        )
     except DefinitionError as exc:
         raise RunError(str(exc)) from exc
 

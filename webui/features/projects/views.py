@@ -6,6 +6,7 @@ from django.db.models import Count
 from django.shortcuts import get_object_or_404, redirect
 from django.views.decorators.http import require_POST
 
+from server.models.enums.session_enums import SessionType
 from server.models.project import Project
 from server.models.workspace import WorkspaceModel
 from webui.core.assistants import assistant_overview_context, assistant_panel_context
@@ -55,7 +56,8 @@ def project_detail(request, project_id: int):
         "workspaces": list(project.workspaces.order_by("name")),
         "agents": list(project.child_agents.select_related("latest_agent_version").order_by("name")),
         "sessions": list(
-            project.child_sessions.select_related("latest_session_version__agent")
+            project.child_sessions.exclude(session_type=SessionType.WORKFLOW_RUN)
+            .select_related("latest_session_version__agent")
             .order_by("-last_active_at")[:30]
         ),
         "crons": list(project.child_crons.filter(is_archived=False).order_by("name")),

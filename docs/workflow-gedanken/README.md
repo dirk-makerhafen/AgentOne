@@ -991,14 +991,15 @@ longer linked from the rail or the section list.
   can be saved to the user home, a project or a workspace. Saving parses and
   validates the source in a temporary folder first, so an invalid draft never
   replaces a working definition. Kind is inferred from `type:` in the
-  frontmatter, and changing kind removes the other of the two files. Runs from
-  project/workspace scopes are not wired up yet.
-- **Runs.** Starting a definition creates a fresh `WORKFLOW_RUN` session on the
-  AgentOne home workspace, so every run has its own call subtree, event scope
-  and session folder. Re-run starts another session with the same inputs.
-  Start, pause, resume, stop and re-run live in
-  `runtime/workflows/runs.py`; the run view model is
-  `runtime/workflows/inspect.py`.
+  frontmatter, and changing kind removes the other of the two files.
+- **Runs.** Starting a definition creates a fresh `WORKFLOW_RUN` session on its
+  owning workspace — the workspace itself, or the project's primary workspace
+  for project-level definitions; user/global definitions stay on the AgentOne
+  home workspace. That keeps the run's steps in the same scope and gives every
+  run its own call subtree, event scope and session folder. Re-run starts
+  another session on the same workspace with the same inputs. Start, pause,
+  resume, stop and re-run live in `runtime/workflows/runs.py`; the run view
+  model is `runtime/workflows/inspect.py`.
 - **Pause/resume reuse the session controls.** Pausing holds new work: steps
   already running finish, and a gate answered while paused stays queued until
   resume. Agent subsessions inherit the pause.

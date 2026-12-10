@@ -50,9 +50,7 @@
 
                     <section class="detail-card" id="run">
                         <div class="detail-card-title">Run it</div>
-                        {% if not runnable %}
-                        <div class="flow-note">This definition belongs to {{ info.scope_label|lower }}. Runs from project and workspace scopes are not wired up yet; use the definition from the workspace when that lands.</div>
-                        {% elif inputs %}
+                        {% if inputs %}
                         <form method="post" action="{% url 'webui:flow_definition_run' info.id %}" class="flow-run-form">
                             {% csrf_token %}
                             <input type="hidden" name="scope" value="{{ info.scope_key }}">

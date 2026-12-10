@@ -96,7 +96,8 @@ def test_registry_resolves_a_project_definition_from_a_workspace_session(tmp_pat
         "---\ntype: workflow\n---\n\n```yaml\nsteps:\n  - id: gate\n    gate:\n      title: Review\n      actions:\n        - id: approve\n          label: Approve\n```\n",
         encoding="utf-8",
     )
-    session = SimpleNamespace(workspace=workspace, model=SimpleNamespace(parent_project=project))
+    # The session row has no direct project pointer; the workspace owns it.
+    session = SimpleNamespace(workspace=workspace, model=SimpleNamespace(parent_project=None))
 
     resolved = registry.resolve("demo/review", session=session)
 

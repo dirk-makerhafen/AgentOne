@@ -14,6 +14,7 @@ from django.test import override_settings
 from django.urls import reverse
 
 from runtime.workflows import inspect as flow_inspect
+from runtime.workflows import runs
 from server.models.enums.session_enums import SessionType
 from server.models.enums.task_enums import TaskCallStatusDetail
 from server.models.sessions.session import SessionModel
@@ -93,8 +94,89 @@ class FlowsViewTests(HomeDefinitionFixture):
         self.assertIn(str(folder), detail_body)
         self.assertIn('data-flow-edit', detail_body)
         self.assertNotIn("This definition is read-only here.", detail_body)
-        self.assertIn("not wired up yet", detail_body)
-        self.assertNotIn("Start run", detail_body)
+        self.assertIn("Start run", detail_body)
+
+    def test_run_from_a_workspace_definition_uses_that_workspace(self):
+        self.workspace.workflow_dir = "public/flows"
+        self.workspace.save()
+        folder = Path(self.workspace.path) / "public" / "flows" / "demo" / "ws_task"
+        folder.mkdir(parents=True)
+        (folder / "task.md").write_text(
+            "---\ntype: script\ntitle: Workspace task\noutput:\n  type: str\n  description: text\n---\nprintf 'ws\\n'\n",
+            encoding="utf-8",
+        )
+        scope = f"workspace:{self.workspace.pk}"
+        url = reverse("webui:flow_definition_run", args=["demo/ws_task"])
+
+        response = self.under_dispatch(self.client.post, url, {"scope": scope})
+        self.assertEqual(response.status_code, 302)
+
+        root = AgentTaskCall.objects.get(
+            task_definition__name="demo/ws_task", parent_taskrun__isnull=True
+        )
+        self.assertEqual(root.session.latest_session_version.workspace_id, self.workspace.pk)
+
+        again = self.under_dispatch(runs.rerun, root)
+        self.assertEqual(
+            again.session.latest_session_version.workspace_id, self.workspace.pk
+        )
+        self.assertNotEqual(again.session_id, root.session_id)
+
+    def test_workspace_run_uses_the_selected_copy_of_a_duplicate_id(self):
+        self.write_definition(
+            "demo/dup_run",
+            "task",
+            "type: script\ntitle: User run copy\noutput:\n  type: str\n  description: text",
+            "printf 'user\\n'",
+        )
+        self.workspace.workflow_dir = "public/flows"
+        self.workspace.save()
+        folder = Path(self.workspace.path) / "public" / "flows" / "demo" / "dup_run"
+        folder.mkdir(parents=True)
+        (folder / "task.md").write_text(
+            "---\ntype: script\ntitle: Workspace run copy\noutput:\n  type: str\n  description: text\n---\nprintf 'ws\\n'\n",
+            encoding="utf-8",
+        )
+
+        url = reverse("webui:flow_definition_run", args=["demo/dup_run"])
+        response = self.under_dispatch(
+            self.client.post, url, {"scope": f"workspace:{self.workspace.pk}"}
+        )
+        self.assertEqual(response.status_code, 302)
+
+        root = AgentTaskCall.objects.get(
+            task_definition__name="demo/dup_run", parent_taskrun__isnull=True
+        )
+        self.assertEqual(flow_inspect.load_run(root.pk).title, "Workspace run copy")
+
+    def test_run_from_a_project_definition_uses_its_primary_workspace(self):
+        from server.models.project import Project
+
+        project = Project.objects.create(
+            name="Run project",
+            main_workspace=self.workspace,
+            workflow_dir="project-flows",
+        )
+        self.workspace.parent_project = project
+        self.workspace.save()
+        folder = Path(self.workspace.path) / "project-flows" / "demo" / "project_task"
+        folder.mkdir(parents=True)
+        (folder / "task.md").write_text(
+            "---\ntype: script\ntitle: Project task\noutput:\n  type: str\n  description: text\n---\nprintf 'project\\n'\n",
+            encoding="utf-8",
+        )
+
+        url = reverse("webui:flow_definition_run", args=["demo/project_task"])
+        response = self.under_dispatch(
+            self.client.post, url, {"scope": f"project:{project.pk}"}
+        )
+        self.assertEqual(response.status_code, 302)
+
+        root = AgentTaskCall.objects.get(
+            task_definition__name="demo/project_task", parent_taskrun__isnull=True
+        )
+        self.assertEqual(root.session.latest_session_version.workspace_id, self.workspace.pk)
+        self.assertEqual(root.session.parent_project_id, project.pk)
 
     def test_same_id_in_two_scopes_opens_the_selected_one(self):
         self.write_definition(

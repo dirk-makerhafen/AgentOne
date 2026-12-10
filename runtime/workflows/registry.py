@@ -38,9 +38,18 @@ def scope_candidates(session: Any = None) -> list[ScopeRef]:
         scopes.append(ScopeRef.for_workspace(workspace))
     project = None
     try:
-        project = getattr(getattr(session, "model", None), "parent_project", None)
+        project = session.get_project()
     except Exception:  # pylint: disable=broad-exception-caught
         project = None
+    if project is None:
+        try:
+            project = getattr(getattr(session, "model", None), "parent_project", None)
+        except Exception:  # pylint: disable=broad-exception-caught
+            project = None
+    # A session on a project-owned workspace belongs to that project even when
+    # the row's own project pointer was never stamped.
+    if project is None and workspace is not None:
+        project = getattr(workspace, "parent_project", None)
     if project is not None:
         scopes.append(ScopeRef.for_project(project))
     scopes.append(ScopeRef.user_scope())
