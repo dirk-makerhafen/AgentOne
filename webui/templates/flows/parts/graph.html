@@ -1,0 +1,19 @@
+{% load webui %}
+<div class="flow-graph-layers">
+    {% for layer in layers %}
+    <div class="flow-layer">
+        {% for node in layer %}
+        <a class="flow-node flow-node-{% if node.status %}{{ node.status }}{% else %}idle{% endif %}" href="#step-{{ node.id }}">
+            <span class="flow-node-kind">{{ node.kind }}{% if node.is_map %} · map{% endif %}</span>
+            <span class="flow-node-id">{{ node.id }}</span>
+            {% if node.target %}<span class="flow-node-target">{{ node.target }}</span>{% endif %}
+            {% if node.status_label %}<span class="flow-node-status">{{ node.status_label }}</span>{% endif %}
+            {% if node.when %}<span class="flow-node-when" title="{{ node.when }}">conditional</span>{% endif %}
+        </a>
+        {% endfor %}
+    </div>
+    {% if not forloop.last %}<div class="flow-arrow" aria-hidden="true">→</div>{% endif %}
+    {% empty %}
+    <div class="insights-empty">No steps.</div>
+    {% endfor %}
+</div>

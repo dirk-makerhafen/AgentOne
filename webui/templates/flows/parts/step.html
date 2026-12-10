@@ -1,0 +1,72 @@
+{% load webui %}
+<details class="flow-step flow-step-{{ step.status }}" id="step-{{ step.id }}"{% if step.open %} open{% endif %}>
+    <summary>
+        <span class="flow-chip flow-chip-{{ step.status }}">{{ step.status_label }}</span>
+        <span class="flow-step-id">{{ step.id }}</span>
+        <span class="flow-muted">{{ step.kind_label }}{% if step.target %} · {{ step.target }}{% endif %}{% if step.is_map %} · {{ step.item_done }}/{{ step.item_total }} items{% endif %}</span>
+        {% if step.duration %}<span class="flow-muted flow-step-time">{{ step.duration }}</span>{% endif %}
+    </summary>
+    <div class="flow-step-body">
+        {% if step.needs %}<div class="flow-muted">after {{ step.needs|join:", " }}</div>{% endif %}
+        {% if step.when %}<div class="flow-muted">runs when <code>{{ step.when }}</code></div>{% endif %}
+
+        {% if step.gate %}
+            {% if step.gate.answerable %}
+            <div class="flow-decision">
+                <div class="flow-decision-question">{{ step.gate.question }}</div>
+                <form method="post" action="{% url 'webui:flow_gate_answer' run_pk step.gate.call_pk %}" class="flow-decision-actions">
+                    {% csrf_token %}
+                    {% for option in step.gate.options %}
+                    <button class="webui-primary-btn" type="submit" name="label" value="{{ option.label }}" title="{{ option.description }}">{{ option.label }}</button>
+                    {% endfor %}
+                    {% if step.gate.allow_free_text %}
+                    <input type="text" name="text" class="flow-decision-text" placeholder="Or write a comment…" aria-label="Comment">
+                    <button class="webui-action-btn" type="submit">Send comment</button>
+                    {% endif %}
+                </form>
+            </div>
+            {% else %}
+            <div class="flow-muted">Decision: {{ step.output|default:"—" }}</div>
+            {% endif %}
+        {% endif %}
+
+        {% if step.is_map and step.items %}
+        <table class="flow-items">
+            <thead><tr><th>#</th><th>Status</th><th>Output</th></tr></thead>
+            <tbody>
+                {% for item in step.items %}
+                <tr class="flow-item-{{ item.status }}">
+                    <td>{{ item.index }}</td>
+                    <td><span class="flow-chip flow-chip-{{ item.status }}">{{ item.status_label }}</span></td>
+                    <td>{% if item.error %}<span class="flow-error-inline">{{ item.error }}</span>{% else %}{{ item.output }}{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% elif step.output %}
+        <div class="flow-result-label">Output</div>
+        <pre class="flow-pre">{{ step.output }}</pre>
+        {% endif %}
+
+        {% if step.error %}<div class="flow-error">{{ step.error }}</div>{% endif %}
+
+        {% if step.stdout or step.stderr %}
+        <details class="flow-raw">
+            <summary>Script output</summary>
+            {% if step.stdout %}<div class="flow-result-label">stdout</div><pre class="flow-pre">{{ step.stdout }}</pre>{% endif %}
+            {% if step.stderr %}<div class="flow-result-label">stderr</div><pre class="flow-pre">{{ step.stderr }}</pre>{% endif %}
+        </details>
+        {% endif %}
+
+        {% if step.result_text %}
+        <details class="flow-raw">
+            <summary>Raw result</summary>
+            <pre class="flow-pre">{{ step.result_text }}</pre>
+        </details>
+        {% endif %}
+
+        {% if step.child_session_pk %}
+        <a class="webui-link" href="{% url 'webui:chat' step.child_session_pk %}">Open the agent session</a>
+        {% endif %}
+    </div>
+</details>

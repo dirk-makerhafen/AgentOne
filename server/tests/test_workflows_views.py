@@ -1,0 +1,258 @@
+"""HTTP-level tests for the Flows UI: pages, forms and run controls.
+
+These drive the real Django test client against definitions in the AgentOne
+home scope (where run sessions resolve them).  The engine itself is covered by
+``test_workflows_runs``; here the contract is the routes, status codes, flash
+messages and redirects the browser relies on.
+"""
+from __future__ import annotations
+
+import shutil
+
+from django.test import override_settings
+from django.urls import reverse
+
+from runtime.workflows import inspect as flow_inspect
+from server.models.enums.session_enums import SessionType
+from server.models.enums.task_enums import TaskCallStatusDetail
+from server.models.sessions.session import SessionModel
+from server.models.tasks.agent_task_call import AgentTaskCall
+from server.tests.test_workflows_runs import HomeDefinitionFixture
+
+
+@override_settings(WEBUI_LOGIN_REQUIRED=False)
+class FlowsViewTests(HomeDefinitionFixture):
+    """Pages and actions exposed under ``/app/flows``."""
+
+    # -- runs list ------------------------------------------------------
+
+    def test_run_list_page_renders_with_live_list(self):
+        response = self.client.get(reverse("webui:flows"))
+        self.assertEqual(response.status_code, 200)
+        body = response.content.decode()
+        self.assertIn('id="flow-runs"', body)
+        self.assertIn("Flows", body)
+        self.assertIn("No active runs", body)
+
+    def test_run_list_fragment_is_htmx_only(self):
+        fragment = self.client.get(reverse("webui:flow_runs"), HTTP_HX_REQUEST="true")
+        self.assertEqual(fragment.status_code, 200)
+        self.assertNotIn("<!DOCTYPE", fragment.content.decode())
+        self.assertIn('id="flow-runs"', fragment.content.decode())
+
+        page = self.client.get(reverse("webui:flow_runs"))
+        self.assertIn("<!DOCTYPE", page.content.decode())
+
+    def test_run_list_shows_a_started_run(self):
+        self.define_review_then_record()
+        root = self.start("demo/review_then_record")
+        response = self.client.get(reverse("webui:flows"), {"state": "all"})
+        body = response.content.decode()
+        self.assertIn(f"/app/flows/runs/{root.pk}", body)
+        self.assertIn("demo/review_then_record", body)
+
+    # -- definitions ----------------------------------------------------
+
+    def test_definitions_page_lists_tasks_and_workflows(self):
+        self.define_record()
+        self.define_review_then_record()
+        response = self.client.get(reverse("webui:flow_definitions"))
+        self.assertEqual(response.status_code, 200)
+        body = response.content.decode()
+        self.assertIn("demo/record", body)
+        self.assertIn("demo/review_then_record", body)
+        self.assertIn("New workflow", body)
+
+    def test_new_definition_page_loads_a_template(self):
+        response = self.client.get(reverse("webui:flow_definition_new"), {"kind": "workflow"})
+        self.assertEqual(response.status_code, 200)
+        body = response.content.decode()
+        self.assertIn("type: workflow", body)
+        self.assertIn("New workflow", body)
+
+    def test_new_definition_post_creates_the_file(self):
+        source = (
+            "---\n"
+            "type: script\n"
+            "title: Echo\n"
+            "output:\n"
+            "  type: str\n"
+            "  description: text\n"
+            "---\n"
+            "printf 'hi\\n'\n"
+        )
+        response = self.client.post(
+            reverse("webui:flow_definition_new"),
+            {"domain": "demo", "name": "echo_new", "task_type": "script", "source": source},
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response["Location"], reverse("webui:flow_definition", args=["demo/echo_new"]))
+        self.assertTrue((self._home() / "workflows" / "demo" / "echo_new" / "task.md").is_file())
+
+    def test_new_definition_post_rejects_invalid_source(self):
+        response = self.client.post(
+            reverse("webui:flow_definition_new"),
+            {"domain": "demo", "name": "broken", "task_type": "script", "source": "   "},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("empty", response.content.decode())
+        self.assertFalse((self._home() / "workflows" / "demo" / "broken").exists())
+
+    def test_definition_detail_shows_source_run_form_and_recent_runs(self):
+        self.define_review_then_record()
+        response = self.client.get(reverse("webui:flow_definition", args=["demo/review_then_record"]))
+        self.assertEqual(response.status_code, 200)
+        body = response.content.decode()
+        self.assertIn("Start run", body)
+        self.assertIn("type: workflow", body)
+        self.assertIn("Recent runs", body)
+
+    def test_definition_save_validates_before_writing(self):
+        self.define_record()
+        url = reverse("webui:flow_definition_save", args=["demo/record"])
+        path = self._home() / "workflows" / "demo" / "record" / "task.md"
+        original = path.read_text()
+
+        invalid = self.client.post(url, {"source": "---\ntype: script\ninputs: [\n---\n"})
+        self.assertEqual(invalid.status_code, 200)
+        self.assertIn("role=\"alert\"", invalid.content.decode())
+        self.assertEqual(path.read_text(), original)
+
+        valid = original.replace("recorded", "changed")
+        saved = self.client.post(url, {"source": valid})
+        self.assertEqual(saved.status_code, 302)
+        self.assertIn("changed", path.read_text())
+
+    def test_definition_save_refuses_repo_definitions(self):
+        from runtime.workflows import catalog
+
+        root = catalog.definition_roots()[1]
+        folder = root.path / "demo" / "repo_only"
+        folder.mkdir(parents=True)
+        (folder / "task.md").write_text(
+            "---\ntype: script\noutput:\n  type: str\n  description: text\n---\nprintf 'x\\n'\n",
+            encoding="utf-8",
+        )
+        self.addCleanup(lambda: shutil.rmtree(folder.parent, ignore_errors=True))
+
+        url = reverse("webui:flow_definition_save", args=["demo/repo_only"])
+        response = self.client.post(url, {"source": "---\ntype: script\n---\nprintf 'y\\n'\n"})
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("read-only", self.client.get(url.replace("/save", "")).content.decode())
+
+    # -- starting and controlling runs ----------------------------------
+
+    def test_start_run_from_definition_redirects_to_the_run(self):
+        self.define_review_then_record()
+        url = reverse("webui:flow_definition_run", args=["demo/review_then_record"])
+        response = self.under_dispatch(self.client.post, url, {})
+        self.assertEqual(response.status_code, 302)
+
+        root = AgentTaskCall.objects.get(
+            task_definition__name="demo/review_then_record", parent_taskrun__isnull=True
+        )
+        self.assertEqual(response["Location"], reverse("webui:flow_run", args=[root.pk]))
+        self.assertEqual(root.session.session_type, SessionType.WORKFLOW_RUN)
+
+    def test_start_run_requires_declared_inputs(self):
+        self.write_definition(
+            "demo/needs_word",
+            "task",
+            "type: script\ninputs:\n  word:\n    type: str\n    description: word\n    required: true\noutput:\n  type: str\n  description: text",
+            "printf '%s\\n' \"$TASK_INPUT_WORD\"",
+        )
+        url = reverse("webui:flow_definition_run", args=["demo/needs_word"])
+        response = self.under_dispatch(self.client.post, url, {})
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response["Location"], reverse("webui:flow_definition", args=["demo/needs_word"]))
+        self.assertFalse(
+            AgentTaskCall.objects.filter(task_definition__name="demo/needs_word").exists()
+        )
+
+    def test_run_detail_and_body_fragment_render(self):
+        self.define_review_then_record()
+        root = self.start("demo/review_then_record")
+
+        page = self.client.get(reverse("webui:flow_run", args=[root.pk]))
+        self.assertEqual(page.status_code, 200)
+        body = page.content.decode()
+        self.assertIn('id="flow-run-body"', body)
+        self.assertIn("demo/review_then_record", body)
+        self.assertIn("Review", body)
+
+        fragment = self.client.get(reverse("webui:flow_run_body", args=[root.pk]), HTTP_HX_REQUEST="true")
+        self.assertEqual(fragment.status_code, 200)
+        self.assertNotIn("<!DOCTYPE", fragment.content.decode())
+        self.assertIn('id="flow-run-body"', fragment.content.decode())
+
+    def test_run_detail_404s_for_unknown_run(self):
+        response = self.client.get(reverse("webui:flow_run", args=[999999]))
+        self.assertEqual(response.status_code, 404)
+
+    def test_pause_and_resume_actions_toggle_the_session(self):
+        self.define_review_then_record()
+        root = self.start("demo/review_then_record")
+        pause_url = reverse("webui:flow_run_action", args=[root.pk, "pause"])
+        resume_url = reverse("webui:flow_run_action", args=[root.pk, "resume"])
+
+        paused = self.client.post(pause_url)
+        self.assertEqual(paused.status_code, 302)
+        self.assertTrue(SessionModel.objects.get(pk=root.session_id).is_paused)
+
+        resumed = self.under_dispatch(self.client.post, resume_url)
+        self.assertEqual(resumed.status_code, 302)
+        self.assertFalse(SessionModel.objects.get(pk=root.session_id).is_paused)
+
+    def test_stop_marks_the_run_stopped(self):
+        self.define_review_then_record()
+        root = self.start("demo/review_then_record")
+        url = reverse("webui:flow_run_action", args=[root.pk, "stop"])
+        response = self.client.post(url)
+        self.assertEqual(response.status_code, 302)
+
+        root.refresh_from_db()
+        self.assertEqual(root.status_detail, TaskCallStatusDetail.ENDED_STOPPED)
+        self.assertEqual(flow_inspect.load_run(root.pk).status, "stopped")
+
+    def test_rerun_redirects_to_a_new_run(self):
+        self.define_review_then_record()
+        root = self.start("demo/review_then_record")
+        url = reverse("webui:flow_run_action", args=[root.pk, "rerun"])
+        response = self.under_dispatch(self.client.post, url)
+        self.assertEqual(response.status_code, 302)
+        self.assertNotEqual(response["Location"], reverse("webui:flow_run", args=[root.pk]))
+        self.assertEqual(
+            AgentTaskCall.objects.filter(
+                task_definition__name="demo/review_then_record", parent_taskrun__isnull=True
+            ).count(),
+            2,
+        )
+
+    def test_gate_answer_by_label_from_the_run_page(self):
+        self.define_review_then_record()
+        root = self.start("demo/review_then_record")
+        gate = self.gate_call(root)
+        url = reverse("webui:flow_gate_answer", args=[root.pk, gate.pk])
+        response = self.under_dispatch(self.client.post, url, {"label": "Approve"})
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response["Location"], reverse("webui:flow_run", args=[root.pk]))
+
+        root.refresh_from_db()
+        self.assertEqual(flow_inspect.load_run(root.pk).status, "done")
+
+    def test_gate_answer_rejects_empty_choice(self):
+        self.define_review_then_record()
+        root = self.start("demo/review_then_record")
+        gate = self.gate_call(root)
+        url = reverse("webui:flow_gate_answer", args=[root.pk, gate.pk])
+        response = self.under_dispatch(self.client.post, url, {"label": "", "text": "   "})
+        self.assertEqual(response.status_code, 302)
+        root.refresh_from_db()
+        self.assertNotEqual(flow_inspect.load_run(root.pk).status, "done")
+
+    # -- helpers ---------------------------------------------------------
+
+    def _home(self):
+        from runtime.paths import agentone_home
+
+        return agentone_home()

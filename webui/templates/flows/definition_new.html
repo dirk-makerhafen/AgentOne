@@ -1,0 +1,59 @@
+{% extends "layout/page.html" %}
+{% load webui %}
+{% block title %}New definition · Flows · AgentOne{% endblock %}
+
+{% block main %}
+<div class="main-view">
+    <header class="main-view-header">
+        <div class="main-view-title">New {% if kind == 'workflow' %}workflow{% else %}task{% endif %}</div>
+        <div class="main-view-actions">
+            <a class="webui-action-btn" href="{% url 'webui:flow_definitions' %}">Definitions</a>
+        </div>
+    </header>
+    <div class="main-view-body">
+        <div class="main-view-content">
+            <form class="detail-card flow-template-picker" method="get" action="{% url 'webui:flow_definition_new' %}">
+                <div class="detail-card-title">Start from a template</div>
+                <div class="flow-inline-fields">
+                    <label>Kind
+                        <select name="kind">
+                            <option value="workflow"{% if kind == 'workflow' %} selected{% endif %}>Workflow</option>
+                            <option value="task"{% if kind == 'task' %} selected{% endif %}>Task</option>
+                        </select>
+                    </label>
+                    <label>Task type
+                        <select name="type">
+                            {% for value in task_types %}
+                            <option value="{{ value }}"{% if value == task_type %} selected{% endif %}>{{ value }}</option>
+                            {% endfor %}
+                        </select>
+                    </label>
+                    <button class="webui-action-btn" type="submit">Load template</button>
+                </div>
+                <div class="flow-muted">Changing the template replaces the source below. Nothing is saved until you press Create.</div>
+            </form>
+
+            <form class="detail-card flow-editor-form" method="post" action="{% url 'webui:flow_definition_new' %}">
+                {% csrf_token %}
+                <input type="hidden" name="task_type" value="{{ task_type }}">
+                <div class="detail-card-title">Definition</div>
+                {% if error %}<div class="webui-error flow-form-error" role="alert">{{ error }}</div>{% endif %}
+                <div class="flow-inline-fields">
+                    <label>Domain
+                        <input type="text" name="domain" value="{{ domain }}" placeholder="e.g. invoices" required pattern="[a-z][a-z0-9_]*">
+                    </label>
+                    <label>Name
+                        <input type="text" name="name" value="{{ name }}" placeholder="e.g. approve_receipt" required pattern="[a-z][a-z0-9_]*">
+                    </label>
+                </div>
+                <label class="flow-field-block">Source
+                    <textarea name="source" class="flow-source" rows="26" spellcheck="false" required>{{ source }}</textarea>
+                </label>
+                <div class="flow-muted">The source is the definition file: a YAML frontmatter block, then the body.
+                    Kind is taken from <code>type:</code>.</div>
+                <button class="webui-primary-btn" type="submit">Create</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

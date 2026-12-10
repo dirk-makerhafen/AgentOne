@@ -1,0 +1,160 @@
+"""Catalog of workflow definitions for the Flows UI (files only, no database)."""
+from __future__ import annotations
+
+import pytest
+
+from runtime.workflows import catalog
+from runtime.workflows.errors import WorkflowValidationError
+
+
+@pytest.fixture
+def home(tmp_path, monkeypatch):
+    monkeypatch.setenv("AGENTONE_HOME", str(tmp_path / "home"))
+    monkeypatch.setenv("AGENTONE_ROOT", str(tmp_path / "repo" / ".agentone"))
+    (tmp_path / "repo" / ".agentone").mkdir(parents=True)
+    return tmp_path / "home"
+
+
+GATE_WORKFLOW = """---
+type: workflow
+title: Approve things
+outputs:
+  decision:
+    type: str
+    description: decision
+    from: "{{ steps.review.outputs.decision }}"
+---
+
+```yaml
+steps:
+  - id: review
+    gate:
+      title: Review
+      instructions: Decide.
+      actions:
+        - id: approve
+          label: Approve
+        - id: reject
+          label: Reject
+```
+"""
+
+
+def test_create_workflow_writes_a_valid_definition(home):
+    definition_id = catalog.create_definition("demo", "approve", catalog.KIND_WORKFLOW, GATE_WORKFLOW)
+
+    assert definition_id == "demo/approve"
+    folder = home / "workflows" / "demo" / "approve"
+    assert (folder / "workflow.md").read_text(encoding="utf-8") == GATE_WORKFLOW
+    info = catalog.find("demo/approve")
+    assert info.kind == "workflow"
+    assert info.title == "Approve things"
+    assert info.step_count == 1
+    assert info.editable is True
+    assert info.error is None
+
+
+def test_invalid_source_is_rejected_and_nothing_is_written(home):
+    broken = GATE_WORKFLOW.replace("from: \"{{ steps.review.outputs.decision }}\"", "from: \"{{ steps.ghost.output }}\"")
+
+    with pytest.raises(WorkflowValidationError):
+        catalog.create_definition("demo", "broken", catalog.KIND_WORKFLOW, broken)
+    assert not (home / "workflows" / "demo" / "broken").exists()
+
+
+def test_existing_definition_is_not_overwritten_by_create(home):
+    catalog.create_definition("demo", "approve", catalog.KIND_WORKFLOW, GATE_WORKFLOW)
+
+    with pytest.raises(WorkflowValidationError, match="already exists"):
+        catalog.create_definition("demo", "approve", catalog.KIND_WORKFLOW, GATE_WORKFLOW)
+
+
+@pytest.mark.parametrize("domain,name", [("Demo", "x"), ("demo", "1bad"), ("de mo", "x"), ("", "x")])
+def test_ids_must_be_lowercase_segments(home, domain, name):
+    with pytest.raises(WorkflowValidationError):
+        catalog.create_definition(domain, name, catalog.KIND_TASK, catalog.template_source("script"))
+
+
+def test_save_replaces_source_and_drops_the_other_kind_file(home):
+    catalog.create_definition("demo", "shout", catalog.KIND_TASK, catalog.template_source("script"))
+    folder = home / "workflows" / "demo" / "shout"
+    assert (folder / "task.md").is_file()
+
+    catalog.save_definition("demo/shout", catalog.KIND_WORKFLOW, GATE_WORKFLOW)
+
+    assert (folder / "workflow.md").is_file()
+    assert not (folder / "task.md").exists()
+    assert catalog.find("demo/shout").kind == "workflow"
+
+
+def test_list_shows_user_definitions_and_reads_inputs(home):
+    catalog.create_definition("demo", "shout", catalog.KIND_TASK, catalog.template_source("script"))
+    catalog.create_definition("demo", "approve", catalog.KIND_WORKFLOW, GATE_WORKFLOW)
+
+    infos = {info.id: info for info in catalog.list_definitions()}
+
+    assert set(infos) == {"demo/shout", "demo/approve"}
+    assert infos["demo/shout"].type == "script"
+    assert [field["name"] for field in infos["demo/shout"].inputs] == ["name"]
+    assert infos["demo/shout"].inputs[0]["required"] is True
+
+
+def test_broken_folder_is_listed_with_its_error(home):
+    folder = home / "workflows" / "demo" / "broken"
+    folder.mkdir(parents=True)
+    (folder / "task.md").write_text("no frontmatter here", encoding="utf-8")
+
+    infos = {info.id: info for info in catalog.list_definitions()}
+
+    assert infos["demo/broken"].error
+
+
+def test_graph_layers_group_steps_by_dependency(home):
+    source = """---
+type: workflow
+outputs:
+  decision:
+    type: str
+    description: decision
+    from: "{{ steps.last.outputs.decision }}"
+---
+
+```yaml
+steps:
+  - id: first
+    gate:
+      title: First
+      actions:
+        - id: ok
+          label: OK
+  - id: second
+    needs: [first]
+    gate:
+      title: Second
+      actions:
+        - id: ok
+          label: OK
+  - id: last
+    needs: [second]
+    gate:
+      title: Last
+      actions:
+        - id: ok
+          label: OK
+```
+"""
+    catalog.create_definition("demo", "chain", catalog.KIND_WORKFLOW, source)
+    from runtime.workflows.parser import load_definition
+
+    definition = load_definition(home / "workflows" / "demo" / "chain")
+    assert catalog.graph_layers(definition) == [["first"], ["second"], ["last"]]
+
+
+def test_every_template_validates(home):
+    catalog.create_definition("demo", "t_script", catalog.KIND_TASK, catalog.template_source("script"))
+    catalog.create_definition("demo", "t_prompt", catalog.KIND_TASK, catalog.template_source("prompt", "prompt"))
+    catalog.create_definition("demo", "t_agent", catalog.KIND_TASK, catalog.template_source("agent", "agent"))
+    catalog.create_definition("demo", "t_workflow", catalog.KIND_WORKFLOW, catalog.template_source("workflow"))
+    assert {info.id for info in catalog.list_definitions()} == {
+        "demo/t_script", "demo/t_prompt", "demo/t_agent", "demo/t_workflow",
+    }

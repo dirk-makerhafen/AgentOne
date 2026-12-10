@@ -942,7 +942,12 @@ Shipped in this tree:
 | `ENDED_SKIPPED`, skip propagation, tolerant gatherer | `call_fsm`, `call_scheduler`, `run_scheduler` |
 | Gates (park at `HALTED_APPROVAL`, answer → `decision`/`comment`) | `workflow_gate` + question card |
 | Offline `manage.py workflow list|validate` | `server/management/commands/workflow.py` |
-| Tests | `server/tests/test_workflows_pure.py`, `server/tests/test_workflows_execution.py` |
+| Definition catalog (list, validate-before-save, templates) | `runtime/workflows/catalog.py` |
+| Run controls (start, pause, resume, stop, re-run, gate answers) | `runtime/workflows/runs.py` |
+| Run read model (layers, steps, map items, outputs) | `runtime/workflows/inspect.py` |
+| Live run queries + observable keys | `runtime/observable_queries/flows.py` |
+| Flows UI (`/app/flows`) | `webui/features/flows/`, `webui/templates/flows/` |
+| Tests | `server/tests/test_workflows_{pure,execution,catalog,runs,views}.py` |
 
 Deliberate deviations from the plan above:
 
@@ -969,6 +974,44 @@ Deliberate deviations from the plan above:
   run id, so `call.get_result()` returns the full `TaskResult` (or the
   failing ref) instead of `None`.
 
+### Flows UI
+
+The rail's **Flows** entry (`/app/flows`) replaces the old "Data flows" link
+for this feature. The legacy collections pages still exist by URL but are no
+longer linked from the rail or the section list.
+
+- **Definitions.** Each definition is a `task.md` or `workflow.md` under
+  `~/.agentone/workflows/<domain>/<name>/` (user scope, editable) or
+  `<repo>/.agentone/workflows/...` (global scope, read-only). The catalog is
+  `runtime/workflows/catalog.py`; the UI can list, create from a template,
+  edit and save. Saving parses and validates the source in a temporary folder
+  first, so an invalid draft never replaces a working definition. Kind is
+  inferred from `type:` in the frontmatter, and changing kind removes the
+  other of the two files.
+- **Runs.** Starting a definition creates a fresh `WORKFLOW_RUN` session on the
+  AgentOne home workspace, so every run has its own call subtree, event scope
+  and session folder. Re-run starts another session with the same inputs.
+  Start, pause, resume, stop and re-run live in
+  `runtime/workflows/runs.py`; the run view model is
+  `runtime/workflows/inspect.py`.
+- **Pause/resume reuse the session controls.** Pausing holds new work: steps
+  already running finish, and a gate answered while paused stays queued until
+  resume. Agent subsessions inherit the pause.
+- **Stop ends the root first.** The root call is set to `ENDED_STOPPED`
+  before the subtree is cancelled, so a user stop reads as *stopped*, not as a
+  failure, and the cancel cascade cannot flip it to failed.
+- **Gates** are answered from the run page (`runs.answer_gate`): one of the
+  action labels, or a free-text comment. The answer becomes the step's
+  `decision` / `comment` output.
+- **Live refresh.** The run list subscribes to `AgentTaskCall` and
+  `SessionModel`; the run body subscribes to `AgentTaskCall:<root>` and
+  `SessionModel:<session_pk>`. Both are server-registered through the normal
+  `render_fragment`/`render_page` path (no client-side watch POST).
+
+Run-control and view tests: `server/tests/test_workflows_runs.py` (session
+isolation, pause holds/resumes, stop, re-run, map progress, gates) and
+`server/tests/test_workflows_views.py` (routes, forms, validation, actions).
+
 Still deferred: pre-registration through `load_scope_dir` /
-`load_scripts_manifest`, a dedicated gate card, nested `map`, run lists, and
-UI for pinning.
+`load_scripts_manifest`, a dedicated gate card, nested `map`, and UI for
+pinning definition versions.

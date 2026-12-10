@@ -1,0 +1,107 @@
+{% extends "layout/page.html" %}
+{% load webui %}
+{% block title %}{{ info.title }} · Flows · AgentOne{% endblock %}
+
+{% block main %}
+<div class="main-view">
+    <header class="main-view-header">
+        <div class="main-view-title">
+            {{ info.title }}
+            <span class="flow-chip flow-chip-{% if info.kind == 'workflow' %}workflow{% else %}task{% endif %}">{{ info.kind_label }}</span>
+            {% if not info.editable %}<span class="webui-muted-note">read-only · repo</span>{% endif %}
+        </div>
+        <div class="main-view-actions">
+            <a class="webui-action-btn" href="{% url 'webui:flow_definitions' %}">Definitions</a>
+            <a class="webui-action-btn" href="{% url 'webui:flows' %}">Runs</a>
+        </div>
+    </header>
+    <div class="main-view-body">
+        <div class="main-view-content flow-definition">
+            {% include "flows/parts/flash.html" %}
+            <div class="flow-id-line"><code>{{ info.id }}</code>{% if info.description %} — {{ info.description }}{% endif %}</div>
+
+            {% if definition_error %}
+            <div class="webui-error flow-form-error" role="alert">This definition does not parse: {{ definition_error }}</div>
+            {% endif %}
+
+            <div class="flow-two-col">
+                <div class="flow-col-main">
+                    {% if layers %}
+                    <section class="detail-card flow-graph-card">
+                        <div class="detail-card-title">Steps</div>
+                        {% include "flows/parts/graph.html" %}
+                    </section>
+                    {% endif %}
+
+                    <section class="detail-card" id="run">
+                        <div class="detail-card-title">Run it</div>
+                        {% if inputs %}
+                        <form method="post" action="{% url 'webui:flow_definition_run' info.id %}" class="flow-run-form">
+                            {% csrf_token %}
+                            {% for input in inputs %}
+                            <label class="flow-field-block">
+                                <span class="flow-field-name">{{ input.name }} <span class="flow-muted">{{ input.type }}{% if input.required %} · required{% endif %}</span></span>
+                                {% if input.description %}<span class="flow-muted">{{ input.description }}</span>{% endif %}
+                                {% if input.boolean %}
+                                <select name="{{ input.name }}">
+                                    <option value="">default</option>
+                                    <option value="true">true</option>
+                                    <option value="false">false</option>
+                                </select>
+                                {% elif input.multiline %}
+                                <textarea name="{{ input.name }}" rows="3" placeholder="one per line">{{ input.default }}</textarea>
+                                {% else %}
+                                <input type="text" name="{{ input.name }}" value="{{ input.default }}"{% if input.required %} required{% endif %}>
+                                {% endif %}
+                            </label>
+                            {% endfor %}
+                            <button class="webui-primary-btn" type="submit"{% if definition_error %} disabled{% endif %}>Start run</button>
+                        </form>
+                        {% else %}
+                        <form method="post" action="{% url 'webui:flow_definition_run' info.id %}">
+                            {% csrf_token %}
+                            <button class="webui-primary-btn" type="submit"{% if definition_error %} disabled{% endif %}>Start run</button>
+                        </form>
+                        {% endif %}
+                        {% if outputs %}
+                        <div class="flow-result-label">Returns</div>
+                        <ul class="flow-outputs">
+                            {% for output in outputs %}
+                            <li><code>{{ output.name }}</code> <span class="flow-muted">{{ output.type }}{% if output.description %} — {{ output.description }}{% endif %}</span></li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                    </section>
+
+                    <section class="detail-card">
+                        <div class="detail-card-title">Recent runs</div>
+                        {% for run in recent_runs %}
+                        <a class="flow-run-link" href="{% url 'webui:flow_run' run.pk %}">
+                            <span class="flow-chip flow-chip-{{ run.status }}">{{ run.status_label }}</span>
+                            <span class="flow-muted">{{ run.started|reltime }} · {{ run.duration }}{% if run.total %} · {{ run.done }}/{{ run.total }} steps{% endif %}</span>
+                        </a>
+                        {% empty %}
+                        <div class="insights-empty">No runs yet.</div>
+                        {% endfor %}
+                    </section>
+                </div>
+
+                <div class="flow-col-side">
+                    <form class="detail-card flow-editor-form" method="post" action="{% url 'webui:flow_definition_save' info.id %}">
+                        {% csrf_token %}
+                        <div class="detail-card-title">Source</div>
+                        {% if error %}<div class="webui-error flow-form-error" role="alert">{{ error }}</div>{% endif %}
+                        <textarea name="source" class="flow-source" rows="30" spellcheck="false"{% if not info.editable %} readonly{% endif %}>{{ source }}</textarea>
+                        {% if info.editable %}
+                        <div class="flow-muted">Saved only if it validates. Kind follows <code>type:</code>.</div>
+                        <button class="webui-primary-btn" type="submit">Save</button>
+                        {% else %}
+                        <div class="flow-muted">Repo definitions are read-only here.</div>
+                        {% endif %}
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

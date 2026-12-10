@@ -1,0 +1,3 @@
+{% if flash %}
+<div class="flow-flash{% if flash.error %} error{% endif %}" role="status">{{ flash.text }}</div>
+{% endif %}

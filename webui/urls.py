@@ -8,6 +8,7 @@ from webui.features.chats import views as chats_views
 from webui.features.collections import views as collections_views
 from webui.features.cron import views as cron_views
 from webui.features.dashboard import views as dashboard_views
+from webui.features.flows import views as flows_views
 from webui.features.insights import views as insights_views
 from webui.features.logs import views as logs_views
 from webui.features.memory import views as memory_views
@@ -37,6 +38,7 @@ urlpatterns = [
     path("skills/sidebar", section_sidebar, {"section": "skills"}, name="skills_sidebar"),
     path("cron/sidebar", section_sidebar, {"section": "cron"}, name="cron_sidebar"),
     path("collections/sidebar", section_sidebar, {"section": "collections"}, name="collections_sidebar"),
+    path("flows/sidebar", section_sidebar, {"section": "flows"}, name="flows_sidebar"),
     path("workitems/sidebar", section_sidebar, {"section": "workitems"}, name="workitems_sidebar"),
     path("memory/sidebar", section_sidebar, {"section": "memory"}, name="memory_sidebar"),
     path("insights/sidebar", section_sidebar, {"section": "insights"}, name="insights_sidebar"),
@@ -128,6 +130,18 @@ urlpatterns = [
     path("collections/<int:collection_id>/edit", collections_views.collection_edit, name="collection_edit"),
     path("collections/<int:collection_id>/delete", collections_views.collection_delete, name="collection_delete"),
     path("collections/<int:collection_id>/reprocess", collections_views.collection_reprocess, name="collection_reprocess"),
+    # Flows (workflow definitions and runs) -------------------------------
+    path("flows", flows_views.flows, name="flows"),
+    path("flows/runs/live", flows_views.flow_runs, name="flow_runs"),
+    path("flows/definitions", flows_views.definitions, name="flow_definitions"),
+    path("flows/definitions/new", flows_views.definition_new, name="flow_definition_new"),
+    path("flows/definitions/<path:definition_id>/save", flows_views.definition_save, name="flow_definition_save"),
+    path("flows/definitions/<path:definition_id>/run", flows_views.definition_run, name="flow_definition_run"),
+    path("flows/definitions/<path:definition_id>", flows_views.definition_detail, name="flow_definition"),
+    path("flows/runs/<int:run_id>", flows_views.run_detail, name="flow_run"),
+    path("flows/runs/<int:run_id>/live", flows_views.run_body, name="flow_run_body"),
+    path("flows/runs/<int:run_id>/<str:action>", flows_views.run_action, name="flow_run_action"),
+    path("flows/runs/<int:run_id>/gates/<int:call_id>/answer", flows_views.gate_answer, name="flow_gate_answer"),
     # Work items ----------------------------------------------------------
     path("workitems", workitems_views.workitems, name="workitems"),
     path("workitems/board", workitems_views.workitems_board, name="workitems_board"),

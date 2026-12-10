@@ -491,6 +491,7 @@ def register_feature_components():
     from webui.features.skills import sidebar as skills_sidebar
     from webui.features.cron import sidebar as cron_sidebar
     from webui.features.collections import sidebar as collections_sidebar
+    from webui.features.flows import sidebar as flows_sidebar
     from webui.features.workitems import sidebar as workitems_sidebar
     from webui.features.memory import sidebar as memory_sidebar
     from webui.features.insights import sidebar as insights_sidebar
@@ -507,6 +508,7 @@ def register_feature_components():
     skills_sidebar.register_sidebar_component()
     cron_sidebar.register_sidebar_component()
     collections_sidebar.register_sidebar_component()
+    flows_sidebar.register_sidebar_component()
     workitems_sidebar.register_sidebar_component()
     memory_sidebar.register_sidebar_component()
     insights_sidebar.register_sidebar_component()

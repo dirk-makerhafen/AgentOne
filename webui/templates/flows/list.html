@@ -1,0 +1,21 @@
+{% extends "layout/page.html" %}
+{% load webui %}
+{% block title %}Flows · AgentOne{% endblock %}
+
+{% block main %}
+<div class="main-view">
+    <header class="main-view-header">
+        <div class="main-view-title">Flows</div>
+        <div class="main-view-actions">
+            <a class="webui-action-btn" href="{% url 'webui:flow_definitions' %}">Definitions</a>
+            <a class="webui-primary-btn" href="{% url 'webui:flow_definition_new' %}?kind=workflow">＋ New workflow</a>
+        </div>
+    </header>
+    <div class="main-view-body">
+        <div class="main-view-content">
+            {% include "flows/parts/flash.html" %}
+            {% include "flows/parts/runs.html" %}
+        </div>
+    </div>
+</div>
+{% endblock %}

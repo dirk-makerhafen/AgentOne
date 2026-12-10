@@ -1,0 +1,265 @@
+"""Display shaping for the Flows UI: plain dicts for the templates.
+
+The run model (``runtime.workflows.inspect``) says *what* happened; this module
+says how it is labelled and coloured.  Status names are the same everywhere
+(``done``, ``failed``, ``waiting``, ...), so the CSS class is the status itself.
+"""
+from __future__ import annotations
+
+import json
+from typing import Any
+
+from django.utils import timezone
+
+from runtime.workflows.inspect import ENDED, RunView, StepView, detail_status
+
+_LABELS = {
+    "done": "done",
+    "failed": "failed",
+    "skipped": "skipped",
+    "stopped": "stopped",
+    "waiting": "needs you",
+    "paused": "paused",
+    "running": "running",
+    "queued": "queued",
+    "pending": "pending",
+}
+_TEXT_LIMIT = 4000
+_SUMMARY_LIMIT = 300
+
+
+def status_label(status: str) -> str:
+    return _LABELS.get(status, status or "unknown")
+
+
+def text_of(value: Any, limit: int = _TEXT_LIMIT) -> str:
+    """A value as readable text, cut to *limit* characters."""
+    if value is None:
+        return ""
+    if isinstance(value, str):
+        text = value
+    else:
+        text = json.dumps(value, indent=2, ensure_ascii=False, default=str)
+    if len(text) <= limit:
+        return text
+    return text[:limit] + "\n… (truncated)"
+
+
+def duration_text(started, ended=None) -> str:
+    if started is None:
+        return ""
+    end = ended or timezone.now()
+    seconds = max(int((end - started).total_seconds()), 0)
+    minutes, secs = divmod(seconds, 60)
+    hours, minutes = divmod(minutes, 60)
+    if hours:
+        return f"{hours}h {minutes}m"
+    if minutes:
+        return f"{minutes}m {secs}s"
+    return f"{secs}s"
+
+
+def percent(done: int, total: int) -> int:
+    if not total:
+        return 0
+    return min(100, int(round(100 * done / total)))
+
+
+def node(step_id: str, step: StepView | None, definition_steps: dict[str, Any] | None = None) -> dict[str, Any]:
+    """One box of the step graph (run status when *step* is given)."""
+    spec = (definition_steps or {}).get(step_id, {})
+    status = step.status if step else ""
+    kind = step.kind if step else spec.get("kind", "task")
+    target = (step.target if step else spec.get("target", "")) or ""
+    return {
+        "id": step_id,
+        "kind": kind,
+        "target": "" if kind == "gate" else target,
+        "status": status,
+        "status_label": status_label(status) if status else "",
+        "needs": (step.needs if step else spec.get("needs", [])),
+        "when": (step.when if step else spec.get("when")),
+        "is_map": (step.is_map if step else spec.get("map", False)),
+        "active": status in ("waiting", "paused", "running", "queued"),
+    }
+
+
+def _item(item) -> dict[str, Any]:
+    return {
+        "pk": item.pk,
+        "index": item.index + 1,
+        "status": item.status,
+        "status_label": status_label(item.status),
+        "error": item.error or "",
+        "output": text_of((item.result or {}).get("output"), _SUMMARY_LIMIT),
+    }
+
+
+def _primary_output(outputs: dict[str, Any]) -> str:
+    """The value a step is best summarised by: its result, else its decision."""
+    for key in ("result", "decision"):
+        if key in outputs:
+            return text_of(outputs[key], _SUMMARY_LIMIT)
+    return ""
+
+
+def step_dict(step: StepView) -> dict[str, Any]:
+    result = step.result or {}
+    outputs = result.get("outputs") or {}
+    gate = None
+    if step.gate is not None:
+        gate = {
+            "call_pk": step.gate.call_pk,
+            "status": step.gate.status,
+            "question": step.gate.question,
+            "options": step.gate.options,
+            "allow_free_text": step.gate.allow_free_text,
+            "answerable": step.gate.status == "waiting",
+        }
+    return {
+        "id": step.id,
+        "kind": step.kind,
+        "kind_label": {"gate": "decision", "workflow": "workflow"}.get(step.kind, "task"),
+        "target": step.target,
+        "status": step.status,
+        "status_label": status_label(step.status),
+        "when": step.when,
+        "needs": step.needs,
+        "is_map": step.is_map,
+        "as_name": step.as_name,
+        "items": [_item(item) for item in step.items],
+        "item_done": sum(1 for item in step.items if item.status in ENDED),
+        "item_total": len(step.items),
+        "error": step.error or "",
+        "ok": result.get("ok") if result else None,
+        "output": _primary_output(outputs),
+        "result_text": text_of(result),
+        "stdout": text_of(result.get("stdout"), 1500),
+        "stderr": text_of(result.get("stderr"), 1500),
+        "child_session_pk": step.child_session_pk,
+        "gate": gate,
+        "open": step.status in ("failed", "waiting", "running", "paused", "stopped"),
+        "duration": duration_text(step.started_at, step.ended_at) if step.status in ENDED else "",
+    }
+
+
+def run_dict(view: RunView) -> dict[str, Any]:
+    ended = view.status in ENDED
+    steps = {step.id: step for step in view.steps}
+    result = view.result or {}
+    outputs = result.get("outputs") or {}
+    return {
+        "pk": view.pk,
+        "title": view.title,
+        "definition_id": view.definition_id,
+        "kind": view.kind,
+        "status": view.status,
+        "status_label": status_label(view.status),
+        "paused": view.paused,
+        "ended": ended,
+        "can_pause": not ended and not view.paused,
+        "can_resume": not ended and view.paused,
+        "can_stop": not ended,
+        "done": view.done,
+        "total": view.total,
+        "percent": percent(view.done, view.total),
+        "started": view.created_at,
+        "duration": duration_text(view.created_at, view.ended_at),
+        "session_pk": view.session_pk,
+        "inputs": [{"name": key, "value": text_of(value, _SUMMARY_LIMIT)} for key, value in view.inputs.items()],
+        "outputs": [{"name": key, "value": text_of(value)} for key, value in outputs.items()],
+        "failed_steps": result.get("failed_steps", []),
+        "error": result.get("error") or "",
+        "result_ok": result.get("ok"),
+        "layers": [[node(sid, steps.get(sid)) for sid in layer] for layer in view.layers],
+        "steps": [step_dict(step) for step in view.steps],
+        "single_task": view.kind == "task",
+    }
+
+
+def definition_layers(definition) -> tuple[list[list[dict[str, Any]]], list[dict[str, Any]]]:
+    """Static graph of a workflow definition (no run status)."""
+    from runtime.workflows.catalog import graph_layers
+    from runtime.workflows.definitions import WorkflowDef
+
+    if not isinstance(definition, WorkflowDef):
+        return [], []
+    by_id = {
+        step.id: {
+            "kind": step.kind,
+            "target": step.target or "",
+            "needs": list(step.needs),
+            "when": step.when,
+            "map": step.is_map,
+        }
+        for step in definition.steps
+    }
+    layers = [[node(sid, None, by_id) for sid in layer] for layer in graph_layers(definition)]
+    steps = [
+        {
+            "id": sid,
+            "kind": spec["kind"],
+            "target": spec["target"],
+            "needs": spec["needs"],
+            "when": spec["when"],
+            "map": spec["map"],
+        }
+        for sid, spec in by_id.items()
+    ]
+    return layers, steps
+
+
+def definition_card(info) -> dict[str, Any]:
+    if info.kind == "workflow":
+        kind_label = "Workflow"
+    else:
+        kind_label = f"Task · {info.type or 'task'}"
+    return {
+        "id": info.id,
+        "title": info.title or info.id,
+        "description": info.description,
+        "kind": info.kind,
+        "kind_label": kind_label,
+        "scope": info.scope,
+        "editable": info.editable,
+        "error": info.error or "",
+        "step_count": info.step_count,
+        "input_count": len(info.inputs),
+    }
+
+
+def run_summary(root, summary: dict[str, int], paused: bool) -> dict[str, Any]:
+    """One row of the run list, from the root call and its grouped counts."""
+    from server.models.enums.task_enums import TaskCallStatus
+
+    ended = root.status == TaskCallStatus.ENDED
+    if ended:
+        status = detail_status(root.status_detail)
+    elif paused:
+        status = "paused"
+    elif summary.get("waiting"):
+        status = "waiting"
+    elif summary.get("running"):
+        status = "running"
+    else:
+        status = "queued"
+    done = summary.get("done", 0)
+    total = summary.get("total", 0)
+    return {
+        "pk": root.pk,
+        "definition_id": root.task_definition.name if root.task_definition_id else "",
+        "status": status,
+        "status_label": status_label(status),
+        "ended": ended,
+        "paused": paused,
+        "can_pause": not ended and not paused,
+        "can_resume": not ended and paused,
+        "can_stop": not ended,
+        "done": done,
+        "total": total,
+        "percent": percent(done, total),
+        "waiting": summary.get("waiting", 0),
+        "started": root.created_at,
+        "duration": duration_text(root.created_at, root.ended_at),
+        "session_pk": root.session_id,
+    }

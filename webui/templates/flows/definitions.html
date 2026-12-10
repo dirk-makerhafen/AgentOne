@@ -1,0 +1,47 @@
+{% extends "layout/page.html" %}
+{% load webui %}
+{% block title %}Flow definitions · AgentOne{% endblock %}
+
+{% block main %}
+<div class="main-view">
+    <header class="main-view-header">
+        <div class="main-view-title">Definitions</div>
+        <div class="main-view-actions">
+            <a class="webui-action-btn" href="{% url 'webui:flows' %}">Runs</a>
+            <a class="webui-action-btn" href="{% url 'webui:flow_definition_new' %}?kind=task&amp;type=script">＋ New task</a>
+            <a class="webui-primary-btn" href="{% url 'webui:flow_definition_new' %}?kind=workflow">＋ New workflow</a>
+        </div>
+    </header>
+    <div class="main-view-body">
+        <div class="main-view-content">
+            {% include "flows/parts/flash.html" %}
+            <p class="flow-muted flow-intro">
+                A <strong>task</strong> is one unit of work (a script, a prompt or an agent).
+                A <strong>workflow</strong> connects tasks and decisions into steps.
+                Definitions you create live in your AgentOne home; the repo's definitions are read-only here.
+            </p>
+            <div class="flow-cards">
+                {% for card in cards %}
+                <a class="flow-card{% if card.error %} broken{% endif %}" href="{% url 'webui:flow_definition' card.id %}">
+                    <div class="flow-card-head">
+                        <span class="flow-chip flow-chip-{% if card.kind == 'workflow' %}workflow{% else %}task{% endif %}">{{ card.kind_label }}</span>
+                        <span class="flow-muted">{% if card.editable %}home{% else %}repo{% endif %}</span>
+                    </div>
+                    <div class="flow-card-title">{{ card.title }}</div>
+                    <div class="flow-card-id">{{ card.id }}</div>
+                    {% if card.description %}<div class="flow-card-text">{{ card.description }}</div>{% endif %}
+                    <div class="flow-card-foot flow-muted">
+                        {% if card.error %}<span class="flow-error-inline">Does not parse: {{ card.error|truncatechars:90 }}</span>
+                        {% elif card.kind == 'workflow' %}{{ card.step_count }} step{{ card.step_count|pluralize }}
+                        {% endif %}
+                        {% if card.input_count %}· {{ card.input_count }} input{{ card.input_count|pluralize }}{% endif %}
+                    </div>
+                </a>
+                {% empty %}
+                <div class="insights-empty">No definitions yet. Create a task or a workflow to start.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

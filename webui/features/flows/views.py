@@ -1,0 +1,345 @@
+"""Flows: workflow definitions (create, edit, run) and workflow runs (inspect, control).
+
+A definition is a ``task.md`` or ``workflow.md`` file; editing validates the
+source first, so a saved definition always parses.  A run is a root call in its
+own session; pause, resume, stop and re-run act on that session and call.
+"""
+from __future__ import annotations
+
+import json
+
+from django.http import Http404
+from django.shortcuts import get_object_or_404, redirect
+from django.urls import reverse
+from django.views.decorators.http import require_POST
+
+from runtime.observable_queries.flows import FlowObservables
+from runtime.workflows import catalog, runs
+from runtime.workflows import inspect as flow_inspect
+from runtime.workflows import validate
+from runtime.workflows.errors import DefinitionError, WorkflowValidationError
+from runtime.workflows.parser import load_definition
+from server.models.enums.task_enums import TaskCallStatus
+from server.models.sessions.session import SessionModel
+from server.models.tasks.agent_task_call import AgentTaskCall
+from webui.core.components import render_fragment
+from webui.core.layout import render_page
+from webui.features.flows import presenters
+
+FLASH_KEY = "flows_flash"
+STATES = ("active", "finished", "all")
+_RUN_LIST_LIMIT = 200
+
+
+# ---------------------------------------------------------------------------
+# helpers
+# ---------------------------------------------------------------------------
+
+def _flash(request, text: str, *, error: bool = False) -> None:
+    request.session[FLASH_KEY] = {"text": text, "error": error}
+
+
+def _pop_flash(request) -> dict | None:
+    return request.session.pop(FLASH_KEY, None)
+
+
+def _definition_or_404(definition_id: str):
+    try:
+        validate.validate_definition_id(definition_id)
+        return catalog.find(definition_id)
+    except (DefinitionError, WorkflowValidationError) as exc:
+        raise Http404(str(exc)) from exc
+
+
+def _definition_url(definition_id: str) -> str:
+    return reverse("webui:flow_definition", args=[definition_id])
+
+
+def _run_root_or_404(run_id: int) -> AgentTaskCall:
+    from server.models.enums.task_enums import TaskExecutionMode
+
+    return get_object_or_404(
+        AgentTaskCall.objects.select_related("task_definition", "session"),
+        pk=run_id,
+        parent_taskrun__isnull=True,
+        task_definition_version__task_execution_mode__in=(
+            str(TaskExecutionMode.WORKFLOW),
+            str(TaskExecutionMode.WORKFLOW_TASK),
+        ),
+    )
+
+
+def _runs_context(request) -> dict:
+    state = request.GET.get("state", "active")
+    if state not in STATES:
+        state = "active"
+    observed = FlowObservables()
+    rows = list(observed.runs(limit=_RUN_LIST_LIMIT).rows)
+    summaries = observed.run_summaries([row.pk for row in rows]).value
+    paused = set(
+        SessionModel.objects.filter(pk__in=[row.session_id for row in rows], is_paused=True)
+        .values_list("pk", flat=True)
+    )
+    all_runs = [
+        presenters.run_summary(row, summaries.get(row.pk, {}), row.session_id in paused)
+        for row in rows
+    ]
+    active = [run for run in all_runs if not run["ended"]]
+    finished = [run for run in all_runs if run["ended"]]
+    shown = {"active": active, "finished": finished, "all": all_runs}[state]
+    return {
+        "runs": shown,
+        "state": state,
+        "counts": {"active": len(active), "finished": len(finished), "all": len(all_runs)},
+        "live_keys": ["AgentTaskCall", "SessionModel"],
+    }
+
+
+def _inputs_from_post(fields: list[dict], post) -> dict:
+    values: dict = {}
+    for field in fields:
+        name = field["name"]
+        raw = (post.get(name) or "").strip()
+        if field["boolean"]:
+            if raw in ("true", "false"):
+                values[name] = raw == "true"
+            continue
+        if field["type"].startswith("list["):
+            items = [line.strip() for line in (post.get(name) or "").splitlines() if line.strip()]
+            if items:
+                values[name] = items
+            continue
+        if field["type"] == "json":
+            if raw:
+                try:
+                    values[name] = json.loads(raw)
+                except ValueError as exc:
+                    raise WorkflowValidationError(f"input {name!r} is not valid JSON") from exc
+            continue
+        if raw:
+            values[name] = raw
+    return values
+
+
+def _outputs_of(definition) -> list[dict]:
+    from runtime.workflows.definitions import TaskDef
+
+    if isinstance(definition, TaskDef):
+        if definition.output is not None:
+            return [{"name": "result", "type": definition.output.type, "description": definition.output.description}]
+        return [{"name": name, "type": spec.type, "description": spec.description} for name, spec in definition.outputs.items()]
+    return [
+        {"name": name, "type": binding.type, "description": binding.description}
+        for name, binding in definition.outputs.items()
+    ]
+
+
+def _render_definition(request, info, *, source: str, error: str = ""):
+    layers: list = []
+    steps: list = []
+    outputs: list = []
+    definition_error = info.error or ""
+    if not definition_error:
+        definition = load_definition(info.folder)
+        layers, steps = presenters.definition_layers(definition)
+        outputs = _outputs_of(definition)
+    observed = FlowObservables()
+    recent = observed.runs_of(info.id, limit=10).rows
+    summaries = observed.run_summaries([row.pk for row in recent]).value
+    context = {
+        "info": presenters.definition_card(info),
+        "source": source,
+        "error": error,
+        "definition_error": definition_error,
+        "inputs": info.inputs,
+        "outputs": outputs,
+        "layers": layers,
+        "steps": steps,
+        "recent_runs": [
+            presenters.run_summary(row, summaries.get(row.pk, {}), False) for row in recent
+        ],
+        "flash": _pop_flash(request),
+        "live_keys": ["AgentTaskCall", "SessionModel"],
+    }
+    return render_page(request, "flows", "flows/definition.html", context)
+
+
+def _new_context(*, domain: str, name: str, kind: str, task_type: str, source: str, error: str = "") -> dict:
+    return {
+        "domain": domain,
+        "name": name,
+        "kind": kind,
+        "task_type": task_type,
+        "source": source,
+        "error": error,
+        "task_types": catalog.TASK_TYPES,
+    }
+
+
+# ---------------------------------------------------------------------------
+# runs
+# ---------------------------------------------------------------------------
+
+def flows(request):
+    context = {"flash": _pop_flash(request), "live_url": reverse("webui:flow_runs")}
+    context.update(_runs_context(request))
+    return render_page(request, "flows", "flows/list.html", context)
+
+
+def flow_runs(request):
+    """Live run list (htmx fragment); a direct visit gets the full page."""
+    if request.headers.get("HX-Request") != "true":
+        return flows(request)
+    return render_fragment(request, "flows/parts/runs.html", _runs_context(request))
+
+
+def run_detail(request, run_id: int):
+    view = flow_inspect.load_run(run_id)
+    if view is None:
+        raise Http404("run not found")
+    context = {
+        "run": presenters.run_dict(view),
+        "flash": _pop_flash(request),
+        "body_url": reverse("webui:flow_run_body", args=[run_id]),
+        "body_keys": [f"AgentTaskCall:{run_id}", f"SessionModel:{view.session_pk}"],
+    }
+    return render_page(request, "flows", "flows/run.html", context, active_id=run_id)
+
+
+def run_body(request, run_id: int):
+    """Live run body (htmx fragment): status, controls, graph and steps."""
+    if request.headers.get("HX-Request") != "true":
+        return run_detail(request, run_id)
+    view = flow_inspect.load_run(run_id)
+    if view is None:
+        raise Http404("run not found")
+    keys = (f"AgentTaskCall:{run_id}", f"SessionModel:{view.session_pk}")
+    context = {
+        "run": presenters.run_dict(view),
+        "body_url": reverse("webui:flow_run_body", args=[run_id]),
+        "body_keys": keys,
+    }
+    return render_fragment(request, "flows/parts/run_body.html", context, keys=keys)
+
+
+@require_POST
+def run_action(request, run_id: int, action: str):
+    root = _run_root_or_404(run_id)
+    ended = root.status == TaskCallStatus.ENDED
+    paused = bool(root.session.is_paused)
+    if action == "pause":
+        if ended or paused:
+            _flash(request, "This run cannot be paused now.", error=True)
+        else:
+            runs.pause_run(root)
+            _flash(request, "Paused. Running steps finish; nothing new starts until you resume.")
+    elif action == "resume":
+        if ended or not paused:
+            _flash(request, "This run is not paused.", error=True)
+        else:
+            runs.resume_run(root)
+            _flash(request, "Resumed.")
+    elif action == "stop":
+        if ended:
+            _flash(request, "This run has already ended.", error=True)
+        else:
+            stopped = runs.stop_run(root)
+            _flash(request, f"Stopped. {stopped} call{'s' if stopped != 1 else ''} cancelled.")
+    elif action == "rerun":
+        try:
+            new_root = runs.rerun(root)
+        except (runs.RunError, DefinitionError, WorkflowValidationError) as exc:
+            _flash(request, f"Could not start again: {exc}", error=True)
+            return redirect("webui:flow_run", run_id=run_id)
+        return redirect("webui:flow_run", run_id=new_root.pk)
+    else:
+        raise Http404("unknown run action")
+    return redirect("webui:flow_run", run_id=run_id)
+
+
+@require_POST
+def gate_answer(request, run_id: int, call_id: int):
+    _run_root_or_404(run_id)
+    gate = get_object_or_404(AgentTaskCall, pk=call_id, session_root_task_id=run_id)
+    ok, reason = runs.answer_gate(
+        gate.pk,
+        label=request.POST.get("label", ""),
+        text=request.POST.get("text", ""),
+    )
+    if not ok:
+        _flash(request, reason, error=True)
+    return redirect("webui:flow_run", run_id=run_id)
+
+
+# ---------------------------------------------------------------------------
+# definitions
+# ---------------------------------------------------------------------------
+
+def definitions(request):
+    cards = [presenters.definition_card(info) for info in catalog.list_definitions()]
+    return render_page(
+        request,
+        "flows",
+        "flows/definitions.html",
+        {"cards": cards, "flash": _pop_flash(request)},
+    )
+
+
+def definition_new(request):
+    if request.method == "POST":
+        domain = request.POST.get("domain", "").strip()
+        name = request.POST.get("name", "").strip()
+        source = request.POST.get("source", "")
+        kind = catalog.kind_from_source(source)
+        task_type = request.POST.get("task_type", "script")
+        try:
+            definition_id = catalog.create_definition(domain, name, kind, source)
+        except (WorkflowValidationError, DefinitionError) as exc:
+            context = _new_context(
+                domain=domain, name=name, kind=kind, task_type=task_type, source=source, error=str(exc)
+            )
+            return render_page(request, "flows", "flows/definition_new.html", context)
+        _flash(request, f"Created {definition_id}.")
+        return redirect("webui:flow_definition", definition_id=definition_id)
+
+    kind = request.GET.get("kind", catalog.KIND_WORKFLOW)
+    if kind not in (catalog.KIND_TASK, catalog.KIND_WORKFLOW):
+        kind = catalog.KIND_WORKFLOW
+    task_type = request.GET.get("type", "script")
+    if task_type not in catalog.TASK_TYPES:
+        task_type = "script"
+    source = catalog.template_source(kind, task_type)
+    context = _new_context(domain="", name="", kind=kind, task_type=task_type, source=source)
+    return render_page(request, "flows", "flows/definition_new.html", context)
+
+
+def definition_detail(request, definition_id: str):
+    info = _definition_or_404(definition_id)
+    return _render_definition(request, info, source=catalog.read_source(info.folder))
+
+
+@require_POST
+def definition_save(request, definition_id: str):
+    info = _definition_or_404(definition_id)
+    if not info.editable:
+        _flash(request, "This definition belongs to the repo and is read-only here.", error=True)
+        return redirect(_definition_url(definition_id))
+    source = request.POST.get("source", "")
+    try:
+        catalog.save_definition(definition_id, catalog.kind_from_source(source), source)
+    except (WorkflowValidationError, DefinitionError) as exc:
+        return _render_definition(request, info, source=source, error=str(exc))
+    _flash(request, "Saved.")
+    return redirect(_definition_url(definition_id))
+
+
+@require_POST
+def definition_run(request, definition_id: str):
+    info = _definition_or_404(definition_id)
+    try:
+        inputs = _inputs_from_post(info.inputs, request.POST)
+        root = runs.start_run(definition_id, inputs)
+    except (WorkflowValidationError, DefinitionError, runs.RunError) as exc:
+        _flash(request, f"Could not start: {exc}", error=True)
+        return redirect(_definition_url(definition_id))
+    return redirect("webui:flow_run", run_id=root.pk)

@@ -152,6 +152,17 @@ def test_url_names_reverse():
     assert reverse("webui:collection_delete", args=[5]) == "/app/collections/5/delete"
     assert reverse("webui:collection_reprocess", args=[5]) == "/app/collections/5/reprocess"
     assert reverse("webui:collection_toggle", args=[5]) == "/app/collections/5/toggle"
+    assert reverse("webui:flows") == "/app/flows"
+    assert reverse("webui:flow_runs") == "/app/flows/runs/live"
+    assert reverse("webui:flow_definitions") == "/app/flows/definitions"
+    assert reverse("webui:flow_definition_new") == "/app/flows/definitions/new"
+    assert reverse("webui:flow_definition", args=["demo/x"]) == "/app/flows/definitions/demo/x"
+    assert reverse("webui:flow_definition_run", args=["demo/x"]) == "/app/flows/definitions/demo/x/run"
+    assert reverse("webui:flow_definition_save", args=["demo/x"]) == "/app/flows/definitions/demo/x/save"
+    assert reverse("webui:flow_run", args=[5]) == "/app/flows/runs/5"
+    assert reverse("webui:flow_run_body", args=[5]) == "/app/flows/runs/5/live"
+    assert reverse("webui:flow_run_action", args=[5, "stop"]) == "/app/flows/runs/5/stop"
+    assert reverse("webui:flow_gate_answer", args=[5, 6]) == "/app/flows/runs/5/gates/6/answer"
     assert reverse("webui:workitems") == "/app/workitems"
     assert reverse("webui:workitems_board") == "/app/workitems/board"
     assert reverse("webui:workitem_create") == "/app/workitems/new"
@@ -301,6 +312,9 @@ def _layout_routes() -> list[str]:
         reverse("webui:skills"),
         reverse("webui:cron"),
         reverse("webui:collections"),
+        reverse("webui:flows"),
+        reverse("webui:flow_definitions"),
+        reverse("webui:flow_definition_new"),
         reverse("webui:workitems"),
         reverse("webui:memory"),
         reverse("webui:memory_playbook"),
