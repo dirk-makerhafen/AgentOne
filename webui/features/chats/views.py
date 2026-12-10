@@ -411,14 +411,15 @@ def chat_panel_body(request, session_id: int, tab: str):
             f"AgentTaskCall.session:{session_id}",
         )
     )
-    return render_fragment(
+    # Deliberately not render_fragment: this endpoint is only fetched by
+    # explicit tab/toggle clicks, never as a self-refresh of the element
+    # showing it. Its ETag/204 optimisation would skip the swap entirely
+    # when a previously visited tab's content was unchanged, leaving the
+    # panel on the wrong tab. The SSE self-refresh uses chat_panel_tab.
+    return render(
         request,
         "chats/rightbar_body.html",
         _panel_context(session_model, tab, request),
-        keys=(
-            f"SessionModel:{session_model.pk}",
-            f"AgentTaskCall.session:{session_model.pk}",
-        ),
     )
 
 

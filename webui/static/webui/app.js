@@ -132,10 +132,18 @@
             detailTarget && detailTarget.querySelector &&
             detailTarget.querySelector('.webui-detail-loading')
         );
-        if (!etag && !isComponentPlaceholder && !isUnrenderedDetailPlaceholder) {
+        // The path-cache ETag may only skip a *self* refresh (elt === target:
+        // an SSE/polling refetch of the element already showing that fragment).
+        // For an explicit navigation to a different element — e.g. a panel tab
+        // button swapping #chat-panel-body — a 204 leaves the target showing
+        // whatever it showed before, so a tab visited once could never be
+        // selected again while its content was unchanged.
+        var isSelfRefresh = !!(elt && target && elt === target);
+        if (!etag && isSelfRefresh && !isComponentPlaceholder && !isUnrenderedDetailPlaceholder) {
             var path = requestPath(evt);
             if (path) etag = fragmentEtags[path] || '';
         }
+        if (etag && !isSelfRefresh) etag = '';
         if (etag && evt.detail && evt.detail.headers) {
             evt.detail.headers['If-None-Match'] = etag;
             // Mark client-side revalidations: the server must ignore a bare

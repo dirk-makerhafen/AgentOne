@@ -1166,6 +1166,30 @@ def test_panel_body_carries_the_visible_tab_refresh_url(client):
 
 
 @pytest.mark.django_db
+def test_panel_body_revisit_is_never_answered_204(client):
+    """Re-selecting a visited tab must always swap, even if unchanged.
+
+    The panel-body endpoint is only fetched by explicit tab clicks. A
+    conditional GET answered 204 (render_fragment's ETag optimisation)
+    made htmx skip the swap, so once every tab had been opened once no
+    tab could be selected again until its content changed.
+    """
+    session, _version = _session_with_version("panel-body-revisit")
+    url = reverse("webui:chat_panel_body", args=[session.pk, "settings"])
+    first = client.get(url)
+    assert first.status_code == 200
+    etag = first.headers.get("ETag") or '"stale"'
+    second = client.get(
+        url,
+        HTTP_IF_NONE_MATCH=etag,
+        HTTP_X_AGENTONE_ETAG="1",
+    )
+    assert second.status_code == 200
+    assert b'id="chat-panel-body"' in second.content
+    assert b'id="settings-name"' in second.content
+
+
+@pytest.mark.django_db
 def test_history_filters_are_one_form_and_can_clear_resolved_view(client):
     """All history controls belong to one form so a toggle keeps every filter.
 
