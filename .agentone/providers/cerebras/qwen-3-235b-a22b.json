@@ -6,7 +6,7 @@
     "qwen-3-235b-a22b-instruct-2507"
   ],
   "attachment": false,
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-12-10T05:05:27Z",
   "context_window": 131000,
   "cost": {
     "input": 0.6,
@@ -16,7 +16,6 @@
   "family": "qwen",
   "knowledge_cutoff": "2025-04",
   "last_updated": "2025-07-22",
-  "leaderboard_rank": 167,
   "max_output_tokens": 32000,
   "modalities": {
     "input": [

@@ -4,7 +4,7 @@
     "Agentic Chat (Claude Opus 4.6)",
     "duo-chat-opus-4-6"
   ],
-  "catalog_updated_at": "2026-11-24T03:40:45Z",
+  "catalog_updated_at": "2026-12-10T05:05:42Z",
   "context_window": 1000000,
   "cost": {
     "cache_read": 0,
@@ -16,7 +16,6 @@
   "generated_from": "free-candidates",
   "knowledge_cutoff": "2025-03-31",
   "last_updated": "2026-02-05",
-  "leaderboard_rank": 35,
   "max_output_tokens": 64000,
   "modalities": {
     "input": [

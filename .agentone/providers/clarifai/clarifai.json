@@ -5,13 +5,13 @@
     "clarifai"
   ],
   "api_base": "https://api.clarifai.com/v2/ext/openai/v1",
-  "catalog_updated_at": "2026-11-29T15:56:34Z",
+  "api_key_url": "https://clarifai.com/settings/account",
+  "catalog_updated_at": "2026-12-10T05:05:27Z",
   "description": "Full-stack AI platform offering pre-built models for computer vision (image recognition, object detection, OCR, visual search), NLP, and generative AI, plus custom model training with transfer learning, workflow chaining, and on-premises deployment. Founded in 2013.",
   "doc": "https://docs.clarifai.com/compute/inference/",
   "env": [
     "CLARIFAI_PAT"
   ],
-  "api_key_url": "https://clarifai.com/settings/account",
   "model_count": 9,
   "name": "Clarifai",
   "npm": "@ai-sdk/openai-compatible",

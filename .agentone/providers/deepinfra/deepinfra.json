@@ -7,7 +7,7 @@
   "api_base": "https://api.deepinfra.com/v1",
   "api_base_source": "sdk-default",
   "api_key_url": "https://deepinfra.com/dash/keys",
-  "catalog_updated_at": "2026-12-02T16:36:46Z",
+  "catalog_updated_at": "2026-12-10T05:05:27Z",
   "description": "DeepInfra is an AI inference cloud providing an OpenAI-compatible API for 200+ open-source models — LLMs, vision, embeddings, image generation, video, speech, and more. Pay-as-you-go pricing with no long-term contracts, private GPU deployments, dedicated GPU clusters (B200/B300), SOC 2 and ISO 27001 certified, and a zero data retention policy.",
   "doc": "https://deepinfra.com/models",
   "env": [

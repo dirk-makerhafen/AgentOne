@@ -6,7 +6,7 @@
   ],
   "api_base": "https://moark.com/v1",
   "api_key_url": "https://moark.ai/dashboard/tokens",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-12-10T05:05:27Z",
   "description": "MoArk AI is a GPU cloud platform offering an OpenAI-compatible serverless API with access to 100+ open-source models including DeepSeek, Qwen, and Flux. New accounts receive 100 free model calls per day with no GPU setup required.",
   "doc": "https://moark.ai/docs/openapi/v1",
   "env": [

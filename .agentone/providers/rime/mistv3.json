@@ -18,6 +18,7 @@
   "catalog_speed_rank": 10,
   "catalog_updated_at": "2026-12-10T03:33:14Z",
   "generated_from": "free-candidates",
+  "leaderboard_rank_estimated": "~450",
   "model": "mistv3",
   "name": "Mist v3 (Rime)",
   "provider": "rime",

@@ -6,7 +6,7 @@
   ],
   "api_base": "https://coding.dashscope.aliyuncs.com/v1",
   "api_key_url": "https://modelstudio.console.aliyun.com/subscription/coding-plan",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-12-10T05:05:27Z",
   "description": "A fixed-fee monthly subscription (Pro Plan at $50/month) that provides access to Qwen, GLM, Kimi, and MiniMax models via an OpenAI-compatible API endpoint for use in AI coding tools. API keys use the sk-sp- prefix and are distinct from the standard pay-as-you-go DashScope keys.",
   "doc": "https://help.aliyun.com/zh/model-studio/coding-plan",
   "env": [

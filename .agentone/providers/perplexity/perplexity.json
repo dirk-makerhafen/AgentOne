@@ -7,7 +7,7 @@
   "api_base": "https://api.perplexity.ai",
   "api_base_source": "sdk-default",
   "api_key_url": "https://console.perplexity.ai/project/keys",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-12-10T05:05:27Z",
   "description": "Perplexity offers a suite of APIs including the Orchestrator API (frontier and open-weight models in OpenAI/Anthropic format), the Agent API (web-grounded answers with built-in citations), the Search API (ranked web results as JSON), and supporting APIs for embeddings, decisions, and monitoring. All APIs use pay-as-you-go pricing with no free tier; projects require API credits before use.",
   "doc": "https://docs.perplexity.ai",
   "env": [

@@ -33,6 +33,7 @@
     "meta"
   ],
   "isFree": true,
+  "leaderboard_rank_estimated": "~160",
   "mayTrainOnYourPrompts": true,
   "model": "muse-ember-1-1",
   "opencode": {

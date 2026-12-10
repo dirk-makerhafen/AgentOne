@@ -7,7 +7,7 @@
   "api_bases": [
     "https://openrouter.ai/api/v1"
   ],
-  "catalog_updated_at": "2026-11-29T15:56:47Z",
+  "catalog_updated_at": "2026-12-10T05:05:42Z",
   "context_window": 32800,
   "cost": {
     "input": 0,

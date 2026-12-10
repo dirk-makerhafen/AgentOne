@@ -79,6 +79,7 @@
   "catalog_size_label": "—",
   "catalog_speed_rank": 10,
   "catalog_updated_at": "2026-12-01T01:30:13Z",
+  "leaderboard_rank_estimated": "~150",
   "model": "mistral-large-4-1t-a52b",
   "name": "mistralai/mistral-large-4-1t-a52b",
   "premium_since": "2026-10-30T08:32:08.411Z",

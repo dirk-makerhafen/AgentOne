@@ -6,7 +6,7 @@
   ],
   "attachment": true,
   "canonical_id": "anthropic/claude-4-opus",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-12-10T05:05:27Z",
   "context_window": 200000,
   "cost": {
     "input": 16.5,
@@ -15,7 +15,6 @@
   "family": "claude-opus",
   "knowledge_cutoff": "2025-03-31",
   "last_updated": "2025-06-12",
-  "leaderboard_rank": 193,
   "max_output_tokens": 32000,
   "modalities": {
     "input": [

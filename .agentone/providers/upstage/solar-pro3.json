@@ -4,7 +4,7 @@
     "solar-pro3"
   ],
   "attachment": false,
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-12-10T05:05:27Z",
   "context_window": 131072,
   "cost": {
     "input": 0.25,
@@ -13,7 +13,6 @@
   "family": "solar-pro",
   "knowledge_cutoff": "2025-03",
   "last_updated": "2026-01",
-  "leaderboard_rank_estimated": "~230",
   "max_output_tokens": 8192,
   "modalities": {
     "input": [

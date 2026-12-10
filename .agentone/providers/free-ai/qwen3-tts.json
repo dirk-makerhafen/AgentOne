@@ -18,6 +18,7 @@
   "catalog_speed_rank": 10,
   "catalog_updated_at": "2026-12-02T16:37:02Z",
   "generated_from": "free-candidates",
+  "leaderboard_rank_estimated": "~400",
   "model": "qwen3-tts",
   "name": "Qwen3 TTS (Free.ai)",
   "provider": "free-ai",

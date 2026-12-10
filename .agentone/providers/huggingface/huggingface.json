@@ -6,7 +6,7 @@
   ],
   "api_base": "https://router.huggingface.co/v1",
   "api_key_url": "https://huggingface.co/settings/tokens",
-  "catalog_updated_at": "2026-12-02T16:36:46Z",
+  "catalog_updated_at": "2026-12-10T05:05:27Z",
   "description": "Hugging Face Inference Providers offers serverless inference for open-source text, image, video, and audio models through an OpenAI-compatible API at https://router.huggingface.co/v1. Routing is powered by OpenRouter, and a single Hugging Face token grants access to the entire stack of models across multiple providers.",
   "doc": "https://huggingface.co/docs/inference-providers",
   "env": [

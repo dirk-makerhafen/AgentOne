@@ -6,7 +6,7 @@
   ],
   "api_base": "http://127.0.0.1:1234/v1",
   "api_key_url": "https://lmstudio.ai/docs/developer/core/authentication",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-12-10T05:05:27Z",
   "description": "LM Studio is a free, cross-platform desktop app (macOS, Windows, Linux) that lets you download and run open LLMs locally. It includes a built-in local API server with OpenAI-compatible endpoints, so you can point any OpenAI client at it for free inference on your own hardware.",
   "doc": "https://lmstudio.ai/docs/developer/rest",
   "env": [

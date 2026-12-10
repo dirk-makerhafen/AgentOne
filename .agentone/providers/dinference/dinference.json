@@ -5,13 +5,13 @@
     "dinference"
   ],
   "api_base": "https://api.dinference.com/v1",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "api_key_url": "https://panel.dinference.com",
+  "catalog_updated_at": "2026-12-10T05:05:27Z",
   "description": "DInference provides a Tokyo-hosted, distributed LLM inference API with OpenAI-compatible endpoints. It offers access to open-weight language models such as GPT OSS and GLM series on a pay-per-use basis, with no credit card required to get started.",
   "doc": "https://dinference.com",
   "env": [
     "DINFERENCE_API_KEY"
   ],
-  "api_key_url": "https://panel.dinference.com",
   "model_count": 3,
   "name": "DInference",
   "npm": "@ai-sdk/openai-compatible",

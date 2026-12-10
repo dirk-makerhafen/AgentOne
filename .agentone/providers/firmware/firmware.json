@@ -6,7 +6,7 @@
   ],
   "api_base": "https://app.frogbot.ai/api/v1",
   "api_key_url": "https://app.frogbot.ai",
-  "catalog_updated_at": "2026-12-06T22:39:16Z",
+  "catalog_updated_at": "2026-12-10T05:05:27Z",
   "description": "Firmware (FrogBot) is an open-source AI app framework with an embedded MIT-licensed AI gateway that provides a single OpenAI-compatible endpoint to route requests across 30+ providers including OpenAI, Anthropic, Google, xAI, Groq, and Amazon Bedrock. The gateway supports chat completions, responses, messages, embeddings, images, audio, video, and reranking through a unified API.",
   "doc": "https://docs.frogbot.ai",
   "env": [

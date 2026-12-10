@@ -6,7 +6,7 @@
   ],
   "api_base": "https://api.siliconflow.cn/v1",
   "api_key_url": "https://cloud.siliconflow.cn/account/ak",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-12-10T05:05:27Z",
   "description": "SiliconFlow (China) provides an OpenAI-compatible API for 100+ large language models. The platform offers free access to select models with no credit card required; API keys are obtained from the console.",
   "doc": "https://docs.siliconflow.cn/en/userguide/quickstart",
   "env": [

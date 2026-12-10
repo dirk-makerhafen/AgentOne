@@ -8,7 +8,7 @@
   ],
   "attachment": false,
   "canonical_id": "qwen/qwen3-coder-480b-a35b-instruct",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-12-10T05:05:27Z",
   "context_window": 262144,
   "cost": {
     "input": 0.3,

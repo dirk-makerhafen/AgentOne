@@ -6,7 +6,7 @@
   ],
   "api_base": "https://api.z.ai/api/coding/paas/v4",
   "api_key_url": "https://z.ai/manage-apikey/apikey-list",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-12-10T05:05:27Z",
   "description": "Z.AI (formerly ZhipuAI) offers a GLM Coding Plan subscription that provides access to frontier GLM models (GLM-5.4, GLM-5.3, GLM-5.3-Flash) for AI-powered coding and office work. The API is OpenAI-compatible and works with tools like Claude Code, Cursor, OpenCode, and others.",
   "doc": "https://docs.z.ai/api-reference/introduction",
   "env": [

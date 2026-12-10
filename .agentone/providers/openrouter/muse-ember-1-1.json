@@ -35,6 +35,7 @@
   ],
   "generated_from": "free-candidates",
   "is_open_weight": false,
+  "leaderboard_rank_estimated": "~160",
   "links": {
     "details": "/api/v1/models/meta/muse-ember-1.1-20261208/endpoints"
   },

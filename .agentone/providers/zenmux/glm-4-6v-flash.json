@@ -270,7 +270,7 @@
     ]
   },
   "canonical_id": "z-ai/glm-4.6v-flash",
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "catalog_updated_at": "2026-12-10T05:05:42Z",
   "context_window": 200000,
   "cost": {
     "cache_read": 0.0043,

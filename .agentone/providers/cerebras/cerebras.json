@@ -6,13 +6,13 @@
   ],
   "api_base": "https://api.cerebras.ai/v1",
   "api_base_source": "sdk-default",
-  "catalog_updated_at": "2026-11-29T15:56:34Z",
+  "api_key_url": "https://cloud.cerebras.ai",
+  "catalog_updated_at": "2026-12-10T05:05:27Z",
   "description": "Wafer-scale AI inference platform offering Shared Inference with a $5 one-time free trial (expires in 30 days). No permanently free tier — Pay as You Go required after trial credits are exhausted. API-compatible with OpenAI SDK.",
   "doc": "https://inference-docs.cerebras.ai/models/overview",
   "env": [
     "CEREBRAS_API_KEY"
   ],
-  "api_key_url": "https://cloud.cerebras.ai",
   "model_count": 3,
   "name": "Cerebras",
   "npm": "@ai-sdk/cerebras",

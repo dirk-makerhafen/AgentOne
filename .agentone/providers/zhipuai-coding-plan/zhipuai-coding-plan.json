@@ -6,7 +6,7 @@
   ],
   "api_base": "https://open.bigmodel.cn/api/coding/paas/v4",
   "api_key_url": "https://bigmodel.cn/apikey/coding-plan-per",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-12-10T05:05:27Z",
   "description": "Zhipu AI's GLM Coding Plan provides a flat-rate subscription for unlimited access to GLM-5.4, GLM-5.3-Flash, and other GLM models via an OpenAI-compatible API. Subscribers get a dedicated API key that draws from their plan quota rather than per-token billing, making it cost-effective for IDE and agent-based coding workflows.",
   "doc": "https://docs.bigmodel.cn/cn/coding-plan/overview",
   "env": [

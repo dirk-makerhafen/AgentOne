@@ -6,7 +6,7 @@
   ],
   "api_base": "https://coding-intl.dashscope.aliyuncs.com/v1",
   "api_key_url": "https://modelstudio.console.alibabacloud.com/ap-southeast-1/settings/api-key",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-12-10T05:05:27Z",
   "description": "Alibaba Cloud Coding Plan provides access to AI coding models (Qwen, GLM, Kimi, MiniMax) through OpenAI-compatible and Anthropic-compatible APIs for use in popular AI coding tools. It offers a fixed monthly subscription ($50/month for Pro) with generous usage limits, serving as a cost-effective alternative to pay-as-you-go billing.",
   "doc": "https://www.alibabacloud.com/help/en/model-studio/coding-plan",
   "env": [

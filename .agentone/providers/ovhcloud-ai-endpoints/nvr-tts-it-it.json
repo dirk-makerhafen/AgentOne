@@ -92,6 +92,7 @@
   "catalog_size_label": "TTS",
   "catalog_speed_rank": 10,
   "catalog_updated_at": "2026-12-02T16:37:02Z",
+  "leaderboard_rank_estimated": "~560",
   "media_note": "WAV · Ongoing free, keyless endpoints; anonymous rate limits apply",
   "model": "nvr-tts-it-it",
   "name": "NVIDIA Riva TTS Italian (OVH AI Endpoints)",

@@ -6,7 +6,7 @@
   ],
   "api_base": "https://api.githubcopilot.com",
   "api_key_url": "https://github.com/settings/tokens",
-  "catalog_updated_at": "2026-12-06T22:39:16Z",
+  "catalog_updated_at": "2026-12-10T05:05:27Z",
   "description": "GitHub Copilot is an AI-powered coding assistant offering code completions, chat, and agentic coding workflows. It provides a free tier (Copilot Free) with limited access to select models, with paid plans starting at $10/month (Copilot Pro). The API at https://api.githubcopilot.com is OpenAI-compatible.",
   "doc": "https://docs.github.com/en/copilot",
   "env": [

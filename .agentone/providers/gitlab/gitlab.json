@@ -4,7 +4,7 @@
     "gitlab"
   ],
   "api_key_url": "https://gitlab.com/-/user_settings/personal_access_tokens",
-  "catalog_updated_at": "2026-11-29T15:56:47Z",
+  "catalog_updated_at": "2026-12-10T05:05:42Z",
   "description": "GitLab Duo provides OpenAI-compatible chat completions through its API, accessible with a personal access token. It offers a selection of LLMs including Claude, GPT, and other models under the duo-chat-* naming convention, available on gitlab.com and self-hosted instances.",
   "doc": "https://docs.gitlab.com/api/chat/",
   "generated_from": "free-candidates",

@@ -10,7 +10,7 @@
   ],
   "attachment": true,
   "canonical_id": "google/gemini-2.5-flash-lite",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-12-10T05:05:27Z",
   "context_window": 1048576,
   "cost": {
     "cache_read": 0.025,

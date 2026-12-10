@@ -80,6 +80,7 @@
   "catalog_size_label": "TTS",
   "catalog_speed_rank": 10,
   "catalog_updated_at": "2026-12-02T16:37:02Z",
+  "leaderboard_rank_estimated": "~420",
   "media_note": "MP3 · Free mode included monthly usage; account-specific limits, not a universal $10 grant",
   "model": "voxtral-mini-tts-3-0",
   "name": "Voxtral Mini TTS 3.0 (Mistral)",

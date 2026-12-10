@@ -21,6 +21,7 @@
   "catalog_speed_rank": 10,
   "catalog_updated_at": "2026-12-02T16:37:02Z",
   "generated_from": "free-candidates",
+  "leaderboard_rank_estimated": "~300",
   "model": "gpt-4o-mini-tts",
   "name": "GPT-4o Mini TTS (ElectronHub)",
   "provider": "electronhub",

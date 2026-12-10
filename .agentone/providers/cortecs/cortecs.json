@@ -6,7 +6,7 @@
   ],
   "api_base": "https://api.cortecs.ai/v1",
   "api_key_url": "https://cortecs.ai/console/credentials",
-  "catalog_updated_at": "2026-11-29T15:56:34Z",
+  "catalog_updated_at": "2026-12-10T05:05:27Z",
   "description": "Cortecs is a European AI gateway and LLM router based in Vienna that provides a unified, GDPR-compliant API to access 150+ models from major providers including OpenAI, Anthropic, Google, and Mistral. It operates as a sovereign cloud with ISO 27001 certification, charging a flat 5% service fee on pay-as-you-go usage with no subscription required.",
   "doc": "https://docs.cortecs.ai/api",
   "env": [

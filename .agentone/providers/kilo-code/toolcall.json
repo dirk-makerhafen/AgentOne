@@ -27,6 +27,7 @@
     "scaledown"
   ],
   "isFree": true,
+  "leaderboard_rank_estimated": "~600",
   "mayTrainOnYourPrompts": true,
   "model": "toolcall",
   "pricing": {

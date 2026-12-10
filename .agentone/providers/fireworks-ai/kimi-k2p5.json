@@ -56,7 +56,7 @@
     ]
   },
   "canonical_id": "accounts/fireworks/models/kimi-k2p5",
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "catalog_updated_at": "2026-12-10T05:05:42Z",
   "context_window": 256000,
   "cost": {
     "cache_read": 0.1,
@@ -70,7 +70,6 @@
   },
   "knowledge_cutoff": "2025-01",
   "last_updated": "2026-01-27",
-  "leaderboard_rank": 114,
   "max_output_tokens": 256000,
   "modalities": {
     "input": [

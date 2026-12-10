@@ -4,7 +4,7 @@
     "Agentic Chat (Claude Haiku 4.5)",
     "duo-chat-haiku-4-5"
   ],
-  "catalog_updated_at": "2026-11-24T03:40:45Z",
+  "catalog_updated_at": "2026-12-10T05:05:42Z",
   "context_window": 200000,
   "cost": {
     "cache_read": 0,
@@ -16,7 +16,6 @@
   "generated_from": "free-candidates",
   "knowledge_cutoff": "2025-02-28",
   "last_updated": "2026-01-08",
-  "leaderboard_rank": 218,
   "max_output_tokens": 64000,
   "modalities": {
     "input": [

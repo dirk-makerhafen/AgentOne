@@ -6,7 +6,7 @@
   ],
   "attachment": false,
   "canonical_id": "accounts/fireworks/models/glm-4p5-air",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-12-10T05:05:27Z",
   "context_window": 131072,
   "cost": {
     "input": 0.22,
@@ -15,7 +15,6 @@
   "family": "glm-air",
   "knowledge_cutoff": "2025-04",
   "last_updated": "2025-08-01",
-  "leaderboard_rank": 205,
   "max_output_tokens": 131072,
   "modalities": {
     "input": [

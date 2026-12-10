@@ -47,7 +47,7 @@
     ]
   },
   "canonical_id": "qwen/qwen3-coder-30b",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-12-10T05:05:42Z",
   "context_window": 262144,
   "cost": {
     "input": 0,
@@ -56,7 +56,6 @@
   "family": "qwen",
   "knowledge_cutoff": "2025-04",
   "last_updated": "2025-07-23",
-  "leaderboard_rank_estimated": "~350",
   "max_output_tokens": 65536,
   "modalities": {
     "input": [

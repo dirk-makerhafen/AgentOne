@@ -48,7 +48,7 @@
       ]
     }
   },
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-12-10T05:05:42Z",
   "context_window": 262144,
   "cost": {
     "cache_read": 0,
@@ -59,7 +59,6 @@
   "family": "kimi-thinking",
   "knowledge_cutoff": "2025-01",
   "last_updated": "2026-01",
-  "leaderboard_rank": 114,
   "max_output_tokens": 32768,
   "modalities": {
     "input": [

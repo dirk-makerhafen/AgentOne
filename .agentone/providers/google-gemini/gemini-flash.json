@@ -72,7 +72,7 @@
       "gemini-flash-latest"
     ]
   },
-  "catalog_updated_at": "2026-11-24T04:00:00Z",
+  "catalog_updated_at": "2026-12-10T05:05:42Z",
   "context_window": 1048576,
   "cost": {
     "cache_read": 0.075,

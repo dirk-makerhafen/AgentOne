@@ -44,7 +44,7 @@
       ]
     }
   },
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "catalog_updated_at": "2026-12-10T05:05:42Z",
   "context_window": 80000,
   "cost": {
     "input": 0,
@@ -53,7 +53,6 @@
   "family": "claude-opus",
   "knowledge_cutoff": "2025-03-31",
   "last_updated": "2025-08-05",
-  "leaderboard_rank": 152,
   "max_output_tokens": 16000,
   "modalities": {
     "input": [
