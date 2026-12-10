@@ -1,11 +1,18 @@
-<div class="sidebar-section"><span>Agents</span></div>
+<div class="sidebar-section agents-sidebar-section"><span>Agents</span>
+    {% if sidebar_hidden_agent_count %}
+    <label class="sidebar-hidden-toggle" title="Show internal and mixin agents">
+        <input type="checkbox" data-agents-show-hidden> Show hidden ({{ sidebar_hidden_agent_count }})
+    </label>
+    {% endif %}
+</div>
 <div class="side-list">
     {% for agent in sidebar_agents %}
     <a class="ws-row{% if agent.pk == active_id %} active{% endif %}" href="{% url 'webui:agent' agent.pk %}"
-       data-sidebar-active-key="{{ agent.pk }}">
+       data-sidebar-active-key="{{ agent.pk }}"{% if agent.sidebar_hidden %} hidden data-hidden-agent{% endif %}>
         <span class="ws-row-info">
             <span class="ws-row-name">
                 {{ agent.name }}
+                {% if agent.sidebar_hidden %}<span class="side-badge">{{ agent.sidebar_visibility }}</span>{% endif %}
                 {% if agent.is_archived %}<span class="side-badge">archived</span>{% endif %}
             </span>
             <span class="ws-row-path">

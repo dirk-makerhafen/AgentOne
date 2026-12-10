@@ -1537,6 +1537,16 @@ a.webui-panel-row:hover { background: var(--hover-bg); }
 }
 .side-link:hover { color: var(--accent-text); }
 .side-list { display: flex; flex-direction: column; gap: 1px; padding: 0 6px 10px; flex: 1; overflow-y: auto; min-height: 0; }
+/* Internal/mixin agents render with `hidden`; `.ws-row{display:flex}` would
+   otherwise override the UA `[hidden]` rule. */
+.ws-row[data-hidden-agent][hidden] { display: none; }
+.agents-sidebar-section { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.sidebar-hidden-toggle {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10px; font-weight: 500; color: var(--muted); cursor: pointer; white-space: nowrap;
+}
+.sidebar-hidden-toggle:hover { color: var(--text); }
+.sidebar-hidden-toggle input { margin: 0; }
 .side-badge {
     display: inline-flex;
     align-items: center;

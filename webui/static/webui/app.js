@@ -1748,6 +1748,30 @@
     });
 })();
 
+// Agents sidebar: internal/mixin rows render `hidden`; the "Show hidden"
+// checkbox reveals them. Preference persisted in localStorage; re-applied
+// after htmx swaps so a re-rendered sidebar keeps the user's choice.
+(function () {
+    'use strict';
+    var KEY = 'agentone:agents:show-hidden';
+    function stored() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+    function apply(show) {
+        document.querySelectorAll('[data-agents-show-hidden]').forEach(function (box) { box.checked = show; });
+        document.querySelectorAll('[data-hidden-agent]').forEach(function (row) {
+            if (show) row.removeAttribute('hidden'); else row.setAttribute('hidden', '');
+        });
+    }
+    document.addEventListener('change', function (evt) {
+        var box = evt.target && evt.target.closest && evt.target.closest('[data-agents-show-hidden]');
+        if (!box) return;
+        try { localStorage.setItem(KEY, box.checked ? '1' : '0'); } catch (e) {}
+        apply(box.checked);
+    });
+    document.addEventListener('htmx:afterSettle', function () { if (stored()) apply(true); });
+    document.addEventListener('DOMContentLoaded', function () { if (stored()) apply(true); });
+    if (document.readyState !== 'loading' && stored()) apply(true);
+})();
+
 // Workspace sidebar tree collapse (persisted in localStorage).
 (function () {
     'use strict';

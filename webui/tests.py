@@ -546,6 +546,59 @@ def test_sidebar_project_filter_scopes_and_persists(client):
 
 
 @pytest.mark.django_db
+def test_agents_sidebar_hides_internal_and_mixin_by_default(client):
+    from bs4 import BeautifulSoup
+
+    from server.models.agents.agent import AgentModel
+    from server.models.agents.agent_version import AgentVersionModel
+
+    def make_agent(name, visibility=None, extends=None):
+        agent = AgentModel.objects.create(name=name)
+        version = None
+        if visibility is not None or extends:
+            version = AgentVersionModel.objects.create(
+                agent=agent, version_number=1, visibility=visibility
+            )
+            if extends:
+                version.extends_agent_versions.add(extends)
+            AgentModel.objects.filter(pk=agent.pk).update(latest_agent_version=version)
+        return agent, version
+
+    make_agent("visible-agent", "user")
+    make_agent("subagent-agent", "subagent")
+    make_agent("no-version-agent")
+    make_agent("internal-agent", "internal")
+    _mixin_agent, mixin_version = make_agent("mixin-agent", "mixin")
+    # A mixin's visibility must not propagate to agents extending it.
+    make_agent("extends-mixin-agent", None, extends=mixin_version)
+
+    response = client.get(reverse("webui:agents_sidebar"))
+    assert response.status_code == 200
+    sidebar = BeautifulSoup(response.content, "html.parser").find(id="sidebar")
+
+    checkbox = sidebar.find("input", attrs={"data-agents-show-hidden": True})
+    assert checkbox is not None
+    assert "Show hidden (2)" in sidebar.get_text()
+
+    hidden_names = {
+        row.get_text().strip().split()[0]
+        for row in sidebar.find_all("a", attrs={"data-hidden-agent": True})
+    }
+    assert hidden_names == {"internal-agent", "mixin-agent"}
+    for row in sidebar.find_all("a", attrs={"data-hidden-agent": True}):
+        assert row.has_attr("hidden")
+    # Hidden rows are still rendered (with a visibility badge) for the toggle.
+    assert "internal" in sidebar.get_text() and "mixin" in sidebar.get_text()
+    visible_rows = [
+        row
+        for row in sidebar.find_all("a", attrs={"data-sidebar-active-key": True})
+        if not row.has_attr("hidden")
+    ]
+    visible_names = {row.get_text().strip().split()[0] for row in visible_rows}
+    assert {"visible-agent", "subagent-agent", "no-version-agent", "extends-mixin-agent"} <= visible_names
+
+
+@pytest.mark.django_db
 def test_chat_action_htmx_header_returns_header_fragment(client):
     from server.models.sessions.session import SessionModel
 
