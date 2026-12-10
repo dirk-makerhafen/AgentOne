@@ -301,6 +301,7 @@ def workspace_create(request):
         color=color,
         description=(request.POST.get("description") or "").strip(),
         parent_project=parent_project,
+        workflow_dir=(request.POST.get("workflow_dir") or "").strip(),
         access=_access_from_post(request),
         local_only=request.POST.get("local_only") == "on",
     )
@@ -448,6 +449,7 @@ def workspace_edit(request, workspace_id: int):
     workspace.description = (request.POST.get("description") or "").strip()
     workspace.path = path
     workspace.color = color
+    workspace.workflow_dir = (request.POST.get("workflow_dir") or "").strip()
     workspace.access = _access_from_post(request)
     workspace.parent_project = parent_project
     workspace.local_only = request.POST.get("local_only") == "on"

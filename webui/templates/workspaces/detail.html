@@ -49,6 +49,11 @@
                         <input id="edit-ws-path" type="text" name="path" value="{{ workspace.path }}" required>
                     </div>
                     <div class="detail-form-row">
+                        <label for="edit-ws-workflows">Workflows folder</label>
+                        <input id="edit-ws-workflows" type="text" name="workflow_dir" value="{{ workspace.workflow_dir }}" placeholder="workflows (relative to the folder, or an absolute path)">
+                        <span class="webui-muted-note">Blank inherits the project's folder, else &lt;.agentone&gt;/workflows.</span>
+                    </div>
+                    <div class="detail-form-row">
                         <label for="edit-ws-project">Project</label>
                         <select id="edit-ws-project" name="parent_project">
                             <option value="">No project</option>
@@ -96,6 +101,7 @@
                     <div class="detail-row"><span class="detail-row-label">Project</span>
                         <span class="detail-row-value">{% if workspace.parent_project %}<a class="webui-link" href="{% url 'webui:project' workspace.parent_project.pk %}">{{ workspace.parent_project.name }}</a>{% else %}—{% endif %}</span>
                     </div>
+                    <div class="detail-row"><span class="detail-row-label">Workflows</span><span class="detail-row-value"><code>{{ workspace.workflow_dir|default:"project / .agentone" }}</code></span></div>
                     <div class="detail-row"><span class="detail-row-label">Color</span><span class="detail-row-value"><code>{{ workspace.color }}</code></span></div>
                     <div class="detail-row"><span class="detail-row-label">Models</span><span class="detail-row-value">{% if workspace.local_only %}Local only (no cloud){% else %}Cloud allowed{% endif %}</span></div>
                     {% if workspace.description %}

@@ -40,6 +40,7 @@ def project_create(request):
     project = Project.objects.create(
         name=name,
         description=(request.POST.get("description") or "").strip(),
+        workflow_dir=(request.POST.get("workflow_dir") or "").strip(),
         git_url=(request.POST.get("git_url") or "").strip(),
         local_only=request.POST.get("local_only") == "on",
     )
@@ -146,6 +147,7 @@ def project_edit(request, project_id: int):
         description=(request.POST.get("description") or "").strip(),
         main_workspace=workspace,
         agentone_dir=manifest.as_posix(),
+        workflow_dir=(request.POST.get("workflow_dir") or "").strip(),
         git_url=git_url,
         local_only=request.POST.get("local_only") == "on",
     )

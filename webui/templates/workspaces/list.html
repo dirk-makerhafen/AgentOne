@@ -26,6 +26,11 @@
                         <input id="ws-path" type="text" name="path" required placeholder="/Users/me/project">
                     </div>
                     <div class="detail-form-row">
+                        <label for="ws-workflows">Workflows folder</label>
+                        <input id="ws-workflows" type="text" name="workflow_dir" placeholder="workflows (relative to the folder, or an absolute path)">
+                        <span class="webui-muted-note">Optional. Leave blank to use the project's folder or &lt;.agentone&gt;/workflows. A relative folder travels with a git-committed workspace.</span>
+                    </div>
+                    <div class="detail-form-row">
                         <label for="ws-project">Project</label>
                         <select id="ws-project" name="parent_project">
                             <option value="">No project</option>

@@ -3786,6 +3786,7 @@ def test_workspace_create_edit_access_roundtrip_and_delete(client, tmp_path):
         "path": str(ws_path),
         "color": "#123456",
         "description": "temporary",
+        "workflow_dir": "public/workflows",
         "storage": "inline",
         "local_only": "on",
         "access_read_default": "ask",
@@ -3805,12 +3806,14 @@ def test_workspace_create_edit_access_roundtrip_and_delete(client, tmp_path):
     assert workspace.access["write"]["default"] == "deny"
     assert workspace.access["write"]["allow"] == ["out/**"]
     assert workspace.local_only is True
+    assert workspace.workflow_dir == "public/workflows"
     assert (ws_path / ".agentone").is_dir()
 
     payload.update(
         {
             "name": "roundtrip-space-edited",
             "description": "edited",
+            "workflow_dir": "flows/agentone",
             "access_read_default": "deny",
             "access_read_allow": "changed/**",
             "access_write_default": "allow",
@@ -3826,6 +3829,7 @@ def test_workspace_create_edit_access_roundtrip_and_delete(client, tmp_path):
     assert workspace.access["read"]["allow"] == ["changed/**"]
     assert workspace.access["write"]["default"] == "allow"
     assert workspace.local_only is False
+    assert workspace.workflow_dir == "flows/agentone"
 
     response = client.post(reverse("webui:workspace_delete", args=[workspace.pk]))
     assert response.status_code == 302
@@ -3844,23 +3848,25 @@ def test_project_create_edit_local_only_roundtrip(client, tmp_path):
     ):
         response = client.post(
             reverse("webui:project_create"),
-            {"name": "local-roundtrip", "description": "first", "local_only": "on"},
+            {"name": "local-roundtrip", "description": "first", "workflow_dir": "public/workflows", "local_only": "on"},
         )
     assert response.status_code == 302
     project = Project.objects.get(name="local-roundtrip")
     assert project.local_only is True
+    assert project.workflow_dir == "public/workflows"
 
     with patch("runtime.paths.central_project_dir", return_value=manifest), patch(
         "runtime.paths.ensure_private_dir"
     ), patch("registry.loader.load_project_folder.load_scope_dir"):
         response = client.post(
             reverse("webui:project_edit", args=[project.pk]),
-            {"name": "local-roundtrip", "description": "second", "local_only": "on"},
+            {"name": "local-roundtrip", "description": "second", "workflow_dir": "flows", "local_only": "on"},
         )
     assert response.status_code == 302
     project.refresh_from_db()
     assert project.description == "second"
     assert project.local_only is True
+    assert project.workflow_dir == "flows"
 
     with patch("runtime.paths.central_project_dir", return_value=manifest), patch(
         "runtime.paths.ensure_private_dir"
@@ -3872,6 +3878,7 @@ def test_project_create_edit_local_only_roundtrip(client, tmp_path):
     assert response.status_code == 302
     project.refresh_from_db()
     assert project.local_only is False
+    assert project.workflow_dir == ""
 
 
 @pytest.mark.django_db

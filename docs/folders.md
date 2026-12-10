@@ -18,6 +18,22 @@ are DB-canonical (created/managed via the Web UI), not manifest files.
 Workspace manifests require `parent_project` to be set, otherwise reload
 warns and skips.
 
+## Workflow definition folders
+
+Workflow definitions (`task.md` / `workflow.md`) live under `workflows/` in the
+scope's manifest dir by default. A project or workspace row may override that
+with `workflow_dir`:
+
+- an absolute path (or `~`) is used as-is;
+- a relative path is anchored at the scope's working folder — the workspace
+  `path`, or the project's primary workspace — so a folder committed to Git,
+  such as `flows/`, travels with the checkout;
+- a workspace with a blank `workflow_dir` inherits its project's folder, else
+  uses `<workspace agentone_dir>/workflows`.
+
+Resolution still walks workspace → project → user → global, so a definition in
+a more specific folder shadows one with the same id in a broader scope.
+
 ## DB-canonical metadata (deprecated files)
 
 - **No `project.md`, no `projects.yaml`, no `workspace.md`.**

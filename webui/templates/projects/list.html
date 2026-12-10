@@ -30,6 +30,11 @@
                         <input id="project-git" type="text" name="git_url">
                     </div>
                     <div class="detail-form-row">
+                        <label for="project-workflows">Workflows folder (optional)</label>
+                        <input id="project-workflows" type="text" name="workflow_dir" placeholder="workflows (relative to the primary workspace, or an absolute path)">
+                        <span class="webui-muted-note">Blank uses &lt;.agentone&gt;/workflows. A relative folder is resolved against the project's primary workspace, so it can be committed with the repo.</span>
+                    </div>
+                    <div class="detail-form-row">
                         <label class="detail-form-check">
                             <input type="checkbox" name="local_only">
                             Local only — never use cloud models in this project

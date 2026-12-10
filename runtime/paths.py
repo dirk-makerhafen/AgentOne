@@ -296,6 +296,25 @@ def _safe_segment(name: str) -> str:
 # ---------------------------------------------------------------------------
 
 
+def custom_scope_dir(value: Any, base: Any, default: Path) -> Path | None:
+    """Resolve a stored custom folder, or ``None`` when unset.
+
+    Absolute values (and ``~``) are used as given.  Relative values are
+    anchored at *base* — the project's or workspace's working folder — so a
+    git-committed folder such as ``workflows`` travels with the checkout.
+    An empty *base* falls back to *default*.
+    """
+    raw = str(value or "").strip()
+    if not raw:
+        return None
+    path = Path(raw).expanduser()
+    if path.is_absolute():
+        return path
+    anchor = str(base or "").strip()
+    root = Path(anchor).expanduser() if anchor else Path(default)
+    return root / path
+
+
 @dataclass(frozen=True)
 class ScopeRef:
     """A manifest scope and all of its derived paths.
@@ -303,13 +322,15 @@ class ScopeRef:
     ``kind`` is ``global`` | ``user`` | ``project`` | ``workspace``.  ``key``
     is the stable filesystem identity used for install repos (``global``,
     ``user``, or the DB pk).  ``manifest_dir`` is where agents/skills/scripts/
-    cronjobs/memory live.
+    cronjobs/memory live.  ``workflow_dir`` overrides where workflow
+    definitions live; ``None`` means ``<manifest_dir>/workflows``.
     """
 
     kind: str
     key: str
     name: str
     manifest_dir: Path
+    workflow_dir: Path | None = None
 
     # -- constructors -------------------------------------------------
 
@@ -330,7 +351,12 @@ class ScopeRef:
             manifest_dir = Path(project.get_agentone_dir()).expanduser()
         except Exception:  # pylint: disable=broad-exception-caught
             manifest_dir = central_project_dir(name)
-        return cls("project", key, name, manifest_dir)
+        workflow_dir = custom_scope_dir(
+            getattr(project, "workflow_dir", ""),
+            getattr(project, "path", ""),
+            manifest_dir,
+        )
+        return cls("project", key, name, manifest_dir, workflow_dir)
 
     @classmethod
     def for_workspace(cls, workspace: Any) -> "ScopeRef":
@@ -341,7 +367,16 @@ class ScopeRef:
             manifest_dir = Path(workspace.get_agentone_dir()).expanduser()
         except Exception:  # pylint: disable=broad-exception-caught
             manifest_dir = central_workspace_dir(name)
-        return cls("workspace", key, name, manifest_dir)
+        # A workspace without its own folder inherits its project's, anchored
+        # at the project folder (not the workspace) so the public tree wins.
+        value = getattr(workspace, "workflow_dir", "")
+        base = getattr(workspace, "path", "")
+        parent = getattr(workspace, "parent_project", None)
+        if not str(value or "").strip() and parent is not None:
+            value = getattr(parent, "workflow_dir", "")
+            base = getattr(parent, "path", "")
+        workflow_dir = custom_scope_dir(value, base, manifest_dir)
+        return cls("workspace", key, name, manifest_dir, workflow_dir)
 
     @classmethod
     def for_manifest(cls, project: Any = None, agent: Any = None) -> "ScopeRef":
@@ -358,6 +393,12 @@ class ScopeRef:
         return cls.global_scope()
 
     # -- paths --------------------------------------------------------
+
+    def workflows_dir(self) -> Path:
+        """Where this scope's ``task.md`` / ``workflow.md`` folders live."""
+        if self.workflow_dir is not None:
+            return self.workflow_dir
+        return self.manifest_dir / "workflows"
 
     def var_dir(self) -> Path:
         """Return this scope's ``var/`` directory.

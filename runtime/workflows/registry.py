@@ -1,8 +1,9 @@
 """Resolve definition ids and paths to parsed definitions in a scope.
 
 v1 resolves the workspace scope first, then project, user and global.  Every
-candidate is the scope's ``workflows/`` folder next to ``agents/``,
-``scripts/`` and ``skills/`` — that is what the install repo syncs.
+candidate is the scope's workflows folder — ``<manifest>/workflows`` by default,
+or a project/workspace ``workflow_dir`` override (absolute, or relative to the
+scope's working folder).
 """
 from __future__ import annotations
 
@@ -45,10 +46,10 @@ def scope_candidates(session: Any = None) -> list[ScopeRef]:
     scopes.append(ScopeRef.user_scope())
     scopes.append(ScopeRef.global_scope())
 
-    seen: set[str] = set()
+    seen: set[tuple[str, str]] = set()
     unique: list[ScopeRef] = []
     for scope in scopes:
-        key = str(scope.manifest_dir)
+        key = (str(scope.manifest_dir), str(scope.workflows_dir()))
         if key in seen:
             continue
         seen.add(key)
@@ -57,7 +58,7 @@ def scope_candidates(session: Any = None) -> list[ScopeRef]:
 
 
 def workflows_root(scope: ScopeRef) -> Path:
-    return Path(scope.manifest_dir).expanduser() / "workflows"
+    return scope.workflows_dir()
 
 
 def resolve(task: str, *, session: Any = None, workspace_root: Any = None) -> ResolvedDefinition:
@@ -111,7 +112,7 @@ def _scope_for_folder(folder: Path, scopes: list[ScopeRef]) -> ScopeRef:
     target = Path(folder).resolve()
     for scope in scopes:
         try:
-            target.relative_to(Path(scope.manifest_dir).expanduser().resolve())
+            target.relative_to(Path(workflows_root(scope)).resolve())
             return scope
         except ValueError:
             continue

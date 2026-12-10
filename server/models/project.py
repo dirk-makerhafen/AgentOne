@@ -21,6 +21,11 @@ class Project(BaseModel):
     # May be any directory; the chosen location type is not stored. Never
     # git-tracked.
     agentone_dir: str = models.CharField(max_length=1024, default="", blank=True)
+    # workflow_dir: where this project's task.md / workflow.md definitions live.
+    # Blank = <agentone_dir>/workflows. Relative values are resolved against the
+    # project folder (its primary workspace), so a public folder in a
+    # git-committed checkout travels with the repository.
+    workflow_dir: str = models.CharField(max_length=1024, default="", blank=True)
     git_url: str = models.CharField(max_length=1024, default="", blank=True)
     git_ref: str = models.CharField(max_length=255, default="", blank=True)
     # Model-routing policy: when True, every session in this project (including

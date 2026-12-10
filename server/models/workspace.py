@@ -84,6 +84,11 @@ class WorkspaceModel(BaseModel):
     # owning project's tree, else the user home (see save()). The chosen
     # location *type* is not stored; only the resulting directory.
     agentone_dir: str = models.CharField(max_length=4096, default="", blank=False)
+    # workflow_dir: where this workspace's task.md / workflow.md definitions
+    # live. Blank = inherit the project's folder when it has one, else
+    # <agentone_dir>/workflows. Relative values resolve against the workspace
+    # folder, so a public folder in a git-committed checkout travels with it.
+    workflow_dir: str = models.CharField(max_length=1024, default="", blank=True)
 
     def observable_keys(self, previous=None):
         keys = [row_key(self, self.pk)]
