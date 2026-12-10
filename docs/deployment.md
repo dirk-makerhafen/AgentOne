@@ -19,8 +19,9 @@ Windows Redis build or WSL is fine; the rest of the app is native-Windows safe.
 ## Bootstrap
 
 The cross-platform installer clones the repo, creates a virtual environment,
-installs dependencies, runs the setup wizard and the initial
-migrate/collectstatic/reload_all. It needs only Python 3.10+ and git:
+installs dependencies, sets up the configuration (unattended when stdin is not
+a terminal) and runs the initial migrate/collectstatic/reload_all. It needs only
+Python 3.10+ and git:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/dirk-makerhafen/AgentOne/main/install.py | python3 -
@@ -28,10 +29,14 @@ curl -fsSL https://raw.githubusercontent.com/dirk-makerhafen/AgentOne/main/insta
 ```
 
 Run `python install.py --help` for `--dir`, `--branch`, `--skip-setup`,
-`--skip-browser`, `--skip-terminal-binaries` and the deprecated `--with-browser`
-no-op. The Camoufox browser build is downloaded by default. `install.sh` remains as a compatibility shim for existing
-links. The rest of this guide assumes you already have a checkout and a
-`config/settings_local.py`.
+`--interactive`, `--non-interactive`, `--skip-browser`,
+`--skip-terminal-binaries` and the deprecated `--with-browser` no-op. When
+stdin is not a terminal (piped/one-line installs) setup runs unattended with
+SQLite and a generated TLS certificate; `--interactive` forces the wizard and
+`--non-interactive` forces the defaults. The Camoufox browser build is
+downloaded by default. `install.sh` remains as a compatibility shim for
+existing links. The rest of this guide assumes you already have a checkout and
+a `config/settings_local.py`.
 
 ## Production setup
 

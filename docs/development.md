@@ -62,7 +62,9 @@ No secrets are stored in version control — `settings_local.py` is gitignored.
 
 ### Setup wizard reference
 
-`python3 manage.py server setup` walks through configuration interactively:
+`python3 manage.py server setup` walks through configuration interactively in a
+terminal. Piped/CI runs (`stdin` is not a TTY) or `--noinput` use the defaults
+in the table below without asking anything; `--interactive` forces the prompts.
 
 | Prompt | Default | Notes |
 |---|---|---|

@@ -20,11 +20,11 @@ import re
 from pathlib import Path
 from typing import Any, Callable
 
-# Lower than Hermes' 100k/200k defaults: AgentOne sessions frequently use
-# small/free-tier models where 200k chars is already most of the window.
-PER_RESULT_CHARS = 20_000
-TURN_BUDGET_CHARS = 80_000
-PREVIEW_CHARS = 1_500
+
+# ~token count = char count / 4
+PER_RESULT_CHARS  =  80_000   # ~20_000 tokens
+TURN_BUDGET_CHARS = 200_000   # ~50_000 tokens
+PREVIEW_CHARS = 5000
 STORAGE_DIRNAME = "tool-output"
 PINNED_TOOLS = frozenset({"filesystem.read"})
 
