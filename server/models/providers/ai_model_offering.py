@@ -42,7 +42,7 @@ class AiModelOffering(HealthTrackedModel, BaseModel):
     name = models.CharField(max_length=512, default="", blank=True)
 
     # Free-tier condition note from ``<provider>.free_models.md``.
-    conditions = models.CharField(max_length=512, default="", blank=True)
+    conditions = models.CharField(max_length=10000, default="", blank=True)
     # Whether this offering is part of a verified free tier.
     is_free = models.BooleanField(default=False)
     # Date of the last free-tier verification (``YYYY-MM-DD``).

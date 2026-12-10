@@ -281,6 +281,58 @@ class ProviderJsonLoaderTest(TestCase):
         self.assertTrue(custom.enabled)
         self.assertTrue(offering.enabled)
 
+    def test_oversized_conditions_truncated_with_warning(self):
+        _write_json(self.providers / "example" / "example.json", _provider("example"))
+        _write_json(self.providers / "example" / "test-model.json", _model("example", "test-model"))
+        _write_json(
+            self.free / "example.json",
+            {
+                "generated_from": "free-reviews",
+                "provider": "example",
+                "candidates": [{
+                    "model": "test-model",
+                    "provider_model_id": "test-model",
+                    "verdict": "free",
+                    "verified": "2026-11-24",
+                    "conditions": "x" * 600,
+                }],
+            },
+        )
+        _, details = self._load()
+        offering = AiModelOffering.objects.get(provider_model_id="test-model")
+        self.assertTrue(offering.is_free)
+        self.assertEqual(len(offering.conditions), 512)
+        warnings = [d for d in details if d.get("action") == "warning"]
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("test-model.json", warnings[0]["path"])
+        self.assertIn(str(self.free / "example.json"), warnings[0]["warning"])
+
+    def test_bad_offering_does_not_abort_load_and_names_file(self):
+        from unittest import mock
+
+        _write_json(self.providers / "example" / "example.json", _provider("example"))
+        _write_json(self.providers / "example" / "bad-model.json", _model("example", "bad-model"))
+        _write_json(
+            self.providers / "example" / "good-model.json",
+            _model("example", "good-model"),
+        )
+        original = AiModelOffering.objects.update_or_create
+
+        def flaky(*args, **kwargs):
+            if kwargs.get("provider_model_id") == "bad-model":
+                raise ValueError("simulated DB failure")
+            return original(*args, **kwargs)
+
+        with mock.patch.object(AiModelOffering.objects, "update_or_create", side_effect=flaky):
+            _, details = self._load()
+        # The good offering still loaded; the bad one is reported with its file.
+        self.assertTrue(AiModelOffering.objects.filter(provider_model_id="good-model").exists())
+        errors = [d for d in details if d.get("action") == "error"]
+        self.assertEqual(len(errors), 1)
+        self.assertIn("bad-model.json", errors[0]["path"])
+        self.assertIn("bad-model.json", errors[0]["error"])
+        self.assertIn("simulated DB failure", errors[0]["error"])
+
     def test_user_managed_provider_fields_preserved(self):
         provider = ApiProvider.objects.create(slug="example", name="Mine", url="https://mine.example/v1")
         # An ApiKey row marks the provider as user-managed.

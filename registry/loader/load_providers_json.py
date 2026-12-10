@@ -18,8 +18,11 @@ is exactly what the insights UI expects.
 from __future__ import annotations
 
 import json
+import logging
 from pathlib import Path
 from typing import Any
+
+from django.db import transaction
 
 from registry.catalog.free import free_markers
 from registry.catalog.normalize import GENERATED_BY
@@ -29,12 +32,20 @@ from registry.loader.load_providers import (
     _is_loopback_url,
     _modalities_to_flags,
 )
+from registry.loader.load_reporting import record_load_issue
 from server.models.providers.ai_model import AiModel as RawModel
 from server.models.providers.ai_model_offering import AiModelOffering
 from server.models.providers.api_provider import ApiProvider
 
+logger = logging.getLogger(__name__)
+
 # Keys from free-tier candidate ``limits:`` objects (lowercase in the feed).
 _CANDIDATE_RATE_LIMIT_MAP = {k.lower(): v for k, v in RATE_LIMIT_MAP.items()}
+
+# ``conditions`` text comes from reviewed verdicts and can exceed the column
+# on MySQL (strict mode rejects the whole load); truncate with a warning
+# naming the source file instead of aborting on DataError 1406.
+_CONDITIONS_MAX_LENGTH = AiModelOffering._meta.get_field("conditions").max_length
 
 
 def _read_json(path: Path) -> dict[str, Any]:
@@ -364,6 +375,7 @@ def load_providers_json(
     # 1. Read every generated record into provider-local groups.
     by_provider: dict[str, dict[str, Any]] = {}
     model_records: dict[str, list[dict[str, Any]]] = {}
+    model_record_paths: dict[str, list[Path]] = {}
     for provider_dir in sorted(p for p in providers_dir.iterdir() if p.is_dir()):
         provider_record = _read_json(provider_dir / f"{provider_dir.name}.json")
         if not _generated(provider_record):
@@ -379,25 +391,44 @@ def load_providers_json(
             if not slug:
                 continue
             model_records.setdefault(slug, []).append(record)
+            model_record_paths.setdefault(slug, []).append(path)
 
     free_verdicts = _load_free_verdicts(free_dir)
 
     # 2. Upsert the provider-independent raw model catalog (one row per slug).
     raw_models: dict[str, RawModel] = {}
     for slug, records in sorted(model_records.items()):
-        defaults = _model_defaults(records)
-        raw, _ = RawModel.objects.update_or_create(slug=slug, defaults=defaults)
-        changed = [f for f, v in defaults.items() if getattr(raw, f) != v]
-        if changed:
-            raw.save(update_fields=changed)
+        try:
+            with transaction.atomic():
+                defaults = _model_defaults(records)
+                raw, _ = RawModel.objects.update_or_create(slug=slug, defaults=defaults)
+                changed = [f for f, v in defaults.items() if getattr(raw, f) != v]
+                if changed:
+                    raw.save(update_fields=changed)
+        except Exception as e:  # pylint: disable=broad-exception-caught
+            record_load_issue(
+                details, f"Raw model {slug}",
+                path=(model_record_paths.get(slug) or [providers_dir])[0],
+                entry=slug, exc=e, type_="model",
+            )
+            continue
         raw_models[slug] = raw
 
     # 3. Upsert providers and their offerings.
     seen_providers: set[str] = set()
     seen_offerings: set[tuple[int, str]] = set()
     count = 0
-    for provider_slug, provider_record in sorted(by_provider.items()):
-        provider = _upsert_provider(provider_slug, provider_record, details)
+    for provider_slug, provider_record in sorted(by_provider.items()):  # pylint: disable=too-many-nested-blocks
+        try:
+            with transaction.atomic():
+                provider = _upsert_provider(provider_slug, provider_record, details)
+        except Exception as e:  # pylint: disable=broad-exception-caught
+            record_load_issue(
+                details, f"Provider {provider_slug}",
+                path=providers_dir / provider_slug / f"{provider_slug}.json",
+                entry=provider_slug, exc=e, type_="provider",
+            )
+            continue
         if provider is None:
             continue
         seen_providers.add(provider_slug)
@@ -419,57 +450,86 @@ def load_providers_json(
                                 "action": "skipped (no model id)"})
                 continue
             for provider_model_id in ids:
-                verdict = free_verdicts.get((provider_slug, provider_model_id)) or {}
-                free_fields = _free_evidence(record, verdict, provider_model_id)
-                if free_fields is None:
-                    # No verdict and no explicit free signal: keep a curated
-                    # value from a previous load instead of wiping it.
-                    previous = AiModelOffering.objects.filter(
-                        api_provider=provider, provider_model_id=provider_model_id
-                    ).first()
-                    free_fields = (
-                        (previous.is_free, previous.conditions, previous.free_verified)
-                        if previous else (False, "", "")
-                    )
-                is_free, conditions, free_verified = free_fields
-                defaults: dict[str, Any] = {
-                    "model": raw,
-                    "name": raw.name,
-                    "is_free": is_free,
-                    "conditions": conditions,
-                    "free_verified": free_verified,
-                    "enabled": True,
-                    "is_cloud": not provider.is_local,
-                }
-                limits = record.get("limit")
-                if isinstance(limits, dict):
-                    # ``limit: {context, output}`` is a context/output cap,
-                    # not a rate limit (those use RPM/TPD/... keys).
-                    context = _as_int(limits.get("context"))
-                    output = _as_int(limits.get("output"))
+                try:
+                    verdict = free_verdicts.get((provider_slug, provider_model_id)) or {}
+                    free_fields = _free_evidence(record, verdict, provider_model_id)
+                    if free_fields is None:
+                        # No verdict and no explicit free signal: keep a curated
+                        # value from a previous load instead of wiping it.
+                        previous = AiModelOffering.objects.filter(
+                            api_provider=provider, provider_model_id=provider_model_id
+                        ).first()
+                        free_fields = (
+                            (previous.is_free, previous.conditions, previous.free_verified)
+                            if previous else (False, "", "")
+                        )
+                    is_free, conditions, free_verified = free_fields
+                    if len(conditions) > _CONDITIONS_MAX_LENGTH:
+                        free_path = (
+                            free_dir / f"{provider_slug}.json" if free_dir is not None else None
+                        )
+                        logger.warning(
+                            "Truncating overlong conditions for %s/%s (%d > %d chars) from %s",
+                            provider_slug, provider_model_id,
+                            len(conditions), _CONDITIONS_MAX_LENGTH, free_path,
+                        )
+                        details.append({
+                            "type": "model",
+                            "name": f"{provider.name}/{provider_model_id}",
+                            "action": "warning",
+                            "path": str(path),
+                            "warning": (
+                                f"conditions truncated from {len(conditions)} to "
+                                f"{_CONDITIONS_MAX_LENGTH} chars (source: {free_path}); "
+                                f"shorten it there or in the review"
+                            ),
+                        })
+                        conditions = conditions[:_CONDITIONS_MAX_LENGTH].rstrip()
+                    defaults: dict[str, Any] = {
+                        "model": raw,
+                        "name": raw.name,
+                        "is_free": is_free,
+                        "conditions": conditions,
+                        "free_verified": free_verified,
+                        "enabled": True,
+                        "is_cloud": not provider.is_local,
+                    }
+                    limits = record.get("limit")
+                    if isinstance(limits, dict):
+                        # ``limit: {context, output}`` is a context/output cap,
+                        # not a rate limit (those use RPM/TPD/... keys).
+                        context = _as_int(limits.get("context"))
+                        output = _as_int(limits.get("output"))
+                        if context:
+                            defaults["context_window_override"] = context
+                        if output:
+                            defaults["max_output_tokens_override"] = output
+                        for key, value in _limit_defaults(limits).items():
+                            defaults[key] = value
+                    for key, value in _limit_defaults(verdict.get("limits")).items():
+                        defaults[key] = value
+                    context = _as_int(record.get("context_window"))
+                    output = _as_int(record.get("max_output_tokens"))
                     if context:
                         defaults["context_window_override"] = context
                     if output:
                         defaults["max_output_tokens_override"] = output
-                    for key, value in _limit_defaults(limits).items():
-                        defaults[key] = value
-                for key, value in _limit_defaults(verdict.get("limits")).items():
-                    defaults[key] = value
-                context = _as_int(record.get("context_window"))
-                output = _as_int(record.get("max_output_tokens"))
-                if context:
-                    defaults["context_window_override"] = context
-                if output:
-                    defaults["max_output_tokens_override"] = output
 
-                offering, created = AiModelOffering.objects.update_or_create(
-                    api_provider=provider,
-                    provider_model_id=provider_model_id,
-                    defaults=defaults,
-                )
-                changed = [f for f, v in defaults.items() if getattr(offering, f) != v]
-                if changed:
-                    offering.save(update_fields=changed)
+                    with transaction.atomic():
+                        offering, created = AiModelOffering.objects.update_or_create(
+                            api_provider=provider,
+                            provider_model_id=provider_model_id,
+                            defaults=defaults,
+                        )
+                        changed = [f for f, v in defaults.items() if getattr(offering, f) != v]
+                        if changed:
+                            offering.save(update_fields=changed)
+                except Exception as e:  # pylint: disable=broad-exception-caught
+                    record_load_issue(
+                        details, f"Model offering {provider_slug}/{provider_model_id}",
+                        path=path, entry=provider_model_id, exc=e, type_="model",
+                    )
+                    continue
                 seen_offerings.add((provider.pk, provider_model_id))
                 details.append({
                     "type": "model",
