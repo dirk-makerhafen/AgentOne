@@ -24,7 +24,7 @@
                  hx-get="{% url 'webui:terminal_output' session.pk terminal.name %}"
                  hx-trigger="load, every 2s"
                  hx-swap="innerHTML">
-                <div class="webui-empty-note">Loading terminal output…</div>
+                <div class="webui-empty-note webui-detail-loading">Loading terminal output…</div>
             </div>
             <form method="post" style="margin-top:6px"
                   hx-post="{% url 'webui:terminal_kill' session.pk terminal.name %}"

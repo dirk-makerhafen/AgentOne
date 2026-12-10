@@ -119,18 +119,20 @@
         var isComponentPlaceholder = !!(elt && elt.getAttribute
             && (elt.getAttribute('hx-trigger') || '').indexOf('load') !== -1
             && elt.hasAttribute('data-component'));
-        // A tool card whose detail pane still contains the loading marker is
-        // also a first render.  Its URL can be cached from an earlier load or
-        // SSE refresh; reusing that ETag answers 204 and leaves "Loading…".
-        // Once the pane has rendered, this marker is gone and normal ETag
+        // A lazy fragment whose element still contains the loading marker is
+        // also a first render (tool-card detail panes, query cards, the
+        // terminal-output poller).  Its URL can be cached from an earlier load
+        // or SSE refresh; reusing that ETag answers 204 and leaves "Loading…".
+        // Once the fragment has rendered, this marker is gone and normal ETag
         // revalidation still prevents needless full-detail swaps.
         var target = evt.detail && evt.detail.target;
         var detailTarget = target && target.classList && target.classList.contains('webui-tool-detail')
             ? target
             : (elt && elt.querySelector ? elt.querySelector('.webui-tool-detail') : null);
         var isUnrenderedDetailPlaceholder = !!(
-            detailTarget && detailTarget.querySelector &&
-            detailTarget.querySelector('.webui-detail-loading')
+            (detailTarget && detailTarget.querySelector &&
+             detailTarget.querySelector('.webui-detail-loading')) ||
+            (elt && elt.querySelector && elt.querySelector('.webui-detail-loading'))
         );
         // The path-cache ETag may only skip a *self* refresh (elt === target:
         // an SSE/polling refetch of the element already showing that fragment).

@@ -3973,6 +3973,9 @@ def test_terminal_tab_shows_liveness_and_kill(client, monkeypatch):
     assert response.status_code == 200
     assert b"build" in response.content
     assert b"tmux live" in response.content
+    # app.js bypasses the ETag path cache while this marker is present, so a
+    # re-rendered terminal poller cannot answer 204 and stay on "Loading…".
+    assert b"webui-detail-loading" in response.content
 
     response = client.post(
         reverse("webui:terminal_kill", args=[session.pk, "build"])
