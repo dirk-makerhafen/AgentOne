@@ -1,69 +1,85 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Official base URL is https://zenmux.ai/api/v1 per the Quick Start protocol table and List Models doc (GET https://zenmux.ai/api/v1/models returned HTTP 200 with 230 models on 2026-12-10). The previously recorded https://api.zenmux.ai/v1 host does not resolve (curl HTTP 000, DNS error on 2026-12-10), so zenmux.ai/api/v1 is the official host; this matches the provider record in .agentone/providers/zenmux/zenmux.json.",
     "source_ids": [
-      "opencode-models-api"
+      "quickstart",
+      "list-models-doc",
+      "models-api"
     ],
     "status": "verified",
-    "value": "https://api.zenmux.ai/v1",
-    "verified": "2026-11-26"
+    "value": "https://zenmux.ai/api/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 5,
   "candidates": [
     {
+      "conditions": "Account + API key; per-token PAYG billing ($0.0218-0.0437/M input, $0.2184-0.4367/M output in the live ZenMux models API) or a paid Builder subscription",
+      "gate": "Paid per-token usage: PAYG prepaid balance or paid Builder Plan (from $20/month) required; this exact ID is the paid FlashX variant (model page: 'the paid version')",
       "model": "glm-4-6v-flash",
       "model_name": "GLM 4.6V FlashX",
-      "notes": "Cannot determine free tier status",
+      "notes": "A separate $0 sibling ID z-ai/glm-4.6v-flash-free exists in the live ZenMux catalog, but the candidate ID z-ai/glm-4.6v-flash is the paid variant, so it is not free as generated.",
       "provider_model_id": "z-ai/glm-4.6v-flash",
       "source_ids": [
-        "opencode-models-api"
+        "models-api",
+        "model-glm-4-6v-flash",
+        "pay-as-you-go",
+        "subscription"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "payment_gated",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Account + API key; $0/M input, $0/M output, $0 cache read and $0 web search through ZenMux itself (live models API and model page, both z-ai and bigmodel providers list $0); model page badges it Active/Free/Rate Limit; no numeric free limit published",
       "model": "glm-4-7-flash",
       "model_name": "GLM 4.7 Flash (Free)",
-      "notes": "Cannot determine free tier status",
+      "notes": "Verified $0 through ZenMux, not only upstream at Z.AI: the official GET https://zenmux.ai/api/v1/models response prices z-ai/glm-4.7-flash-free at $0 for prompt, completion, input_cache_read and web_search. The $0 Builder 'Free' tier itself is Studio Chat only with no API access, so an API key (PAYG or subscription key) is still required to call the API; the model is additionally rate-limited per its Free/Rate Limit badges, with no numeric quota published.",
       "provider_model_id": "z-ai/glm-4.7-flash-free",
       "source_ids": [
-        "opencode-models-api"
+        "models-api",
+        "model-glm-4-7-flash-free",
+        "quickstart"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
       "model": "kat-coder-pro",
       "model_name": "KAT-Coder-Pro-V1",
-      "notes": "Cannot determine free tier status",
       "provider_model_id": "kuaishou/kat-coder-pro-v1",
       "source_ids": [
-        "opencode-models-api"
+        "models-api",
+        "model-kat-coder-pro"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
       "model": "mimo-v2-flash",
       "model_name": "MiMo-V2-Flash",
-      "notes": "Cannot determine free tier status",
       "provider_model_id": "xiaomi/mimo-v2-flash",
       "source_ids": [
-        "opencode-models-api"
+        "models-api",
+        "models-catalogue"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Account + API key; per-token PAYG billing ($0.1/M input, $0.3/M output in the live ZenMux models API and on the model page) or a paid Builder subscription",
+      "gate": "Paid per-token usage: PAYG prepaid balance or paid Builder Plan (from $20/month) required",
       "model": "step-3-5-flash",
       "model_name": "Step 3.5 Flash",
-      "notes": "Cannot determine free tier status",
+      "notes": "Still Active on ZenMux (published 2026-02-02) but priced, not free, and no stepfun/step-3.5-flash-free ID exists in the live catalog; the -free variant in local catalog aliases is not offered by ZenMux today.",
       "provider_model_id": "stepfun/step-3.5-flash",
       "source_ids": [
-        "opencode-models-api"
+        "models-api",
+        "model-step-3-5-flash",
+        "pay-as-you-go",
+        "subscription"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "payment_gated",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -71,13 +87,79 @@
   "provider": "zenmux",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "opencode-models-api",
-      "title": "Zenmux Models API",
-      "url": "https://zenmux.ai"
+      "accessed": "2026-12-10",
+      "id": "homepage",
+      "title": "ZenMux homepage",
+      "url": "https://zenmux.ai/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "quickstart",
+      "title": "ZenMux Quick Start (docs)",
+      "url": "https://zenmux.ai/docs/guide/quickstart.html"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models-api",
+      "title": "ZenMux live models API (GET /api/v1/models)",
+      "url": "https://zenmux.ai/api/v1/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "list-models-doc",
+      "title": "ZenMux List Models API docs",
+      "url": "https://zenmux.ai/docs/api/openai/openai-list-models.html"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-glm-4-7-flash-free",
+      "title": "Z.AI: GLM 4.7 Flash (Free) model page",
+      "url": "https://zenmux.ai/z-ai/glm-4.7-flash-free"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-glm-4-6v-flash",
+      "title": "Z.AI: GLM 4.6V FlashX model page",
+      "url": "https://zenmux.ai/z-ai/glm-4.6v-flash"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-step-3-5-flash",
+      "title": "StepFun: Step 3.5 Flash model page",
+      "url": "https://zenmux.ai/stepfun/step-3.5-flash"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-kat-coder-pro",
+      "title": "KwaiKAT: KAT-Coder-Pro-V1 model page",
+      "url": "https://zenmux.ai/kuaishou/kat-coder-pro-v1"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models-catalogue",
+      "title": "ZenMux models catalogue",
+      "url": "https://zenmux.ai/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "subscription",
+      "title": "ZenMux Subscription Plans (Builder Plan) docs",
+      "url": "https://zenmux.ai/docs/guide/subscription.html"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "pay-as-you-go",
+      "title": "ZenMux Pay As You Go docs",
+      "url": "https://zenmux.ai/docs/guide/pay-as-you-go.html"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "token-packs",
+      "title": "ZenMux Token Packs docs",
+      "url": "https://zenmux.ai/docs/guide/token-pack.html"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 5,
   "schema_version": 1,
   "sources": [
@@ -89,6 +171,8 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "needs_followup": 5
+    "free": 1,
+    "payment_gated": 2,
+    "rejected": 2
   }
 }

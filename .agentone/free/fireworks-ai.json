@@ -1,52 +1,69 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Previous review listed https://api.fireworks.ai/v1. Official OpenAI-compatibility docs give base_url https://api.fireworks.ai/inference/v1 for inference; this matches the provider record (modulo trailing slash).",
     "source_ids": [
-      "fireworks-docs"
+      "openai-compatibility"
     ],
-    "status": "verified",
-    "value": "https://api.fireworks.ai/v1",
-    "verified": "2026-11-26"
+    "status": "changed",
+    "value": "https://api.fireworks.ai/inference/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 1,
   "candidates": [
     {
-      "conditions": "Limited free tier (10 RPM, 1K RPD); most models paid",
-      "gate": "Most models require paid plan",
+      "conditions": "Account + API key; prepaid credits / payment method required. Model page lists per-token pricing (input / cached input / output per 1M tokens) and Serverless: Not Supported (on-demand deployment). The $1 starter credit is a one-time trial credit, not a standing free tier.",
+      "gate": "Prepaid credits and, after the one-time $1 starter credit is depleted, a valid payment method with added credits are required; no standing free tier covers this model",
       "model": "kimi-k2p5",
       "model_name": "Kimi K2.5",
-      "notes": "Free tier exists but limited",
+      "notes": "Current model page lists State: Ready with the exact model path accounts/fireworks/models/kimi-k2p5, so the model is served today but paid-only. Pricing page describes pay-per-token usage drawing down prepaid credits, and the credits FAQ says an account without a payment method is suspended once the $1 credit is finished. The account-quotas 10 RPM figure for accounts with no payment method / no credits is an unpaid-account request-rate throttle, not a free allowance; no 1000 RPD free-tier limit was found in current official docs, so the previous top-level rpm/rpd limits are removed.",
       "provider_model_id": "accounts/fireworks/models/kimi-k2p5",
       "source_ids": [
+        "model-kimi-k2p5",
         "fireworks-pricing",
-        "fireworks-docs"
+        "credits-faq",
+        "account-quotas"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
-  "limits": {
-    "rpd": 1000,
-    "rpm": 10
-  },
   "name": "Fireworks AI",
   "provider": "fireworks-ai",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
+      "accessed": "2026-12-10",
       "id": "fireworks-pricing",
       "title": "Fireworks AI Pricing",
       "url": "https://fireworks.ai/pricing"
     },
     {
-      "accessed": "2026-11-26",
-      "id": "fireworks-docs",
-      "title": "Fireworks AI Documentation",
-      "url": "https://fireworks.ai"
+      "accessed": "2026-12-10",
+      "id": "model-kimi-k2p5",
+      "title": "Kimi K2.5 API & Playground",
+      "url": "https://fireworks.ai/models/fireworks/kimi-k2p5"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "credits-faq",
+      "title": "How do credits work?",
+      "url": "https://docs.fireworks.ai/faq-new/billing-pricing/what-happens-when-i-finish-my-1-dollar-credit"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "account-quotas",
+      "title": "Account quotas",
+      "url": "https://docs.fireworks.ai/guides/quotas_usage/account-quotas"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "openai-compatibility",
+      "title": "OpenAI compatibility",
+      "url": "https://docs.fireworks.ai/tools-sdks/openai-compatibility"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 1,
   "schema_version": 1,
   "sources": [

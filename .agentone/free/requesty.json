@@ -2,100 +2,128 @@
   "_generated_by": "registry.catalog",
   "api_base": {
     "source_ids": [
-      "requesty-docs"
+      "requesty-quickstart",
+      "requesty-models-api"
     ],
     "status": "verified",
     "value": "https://router.requesty.ai/v1",
-    "verified": "2026-11-26"
+    "verified": "2026-12-10"
   },
   "candidate_count": 4,
   "candidates": [
     {
-      "conditions": "200 requests/day free tier; account required",
+      "conditions": "Free tier for new organizations; account + API key required; no credit card required and no paid balance/preload precondition documented; 200 requests/day and 20 requests/minute per organization across all free models combined, resetting daily",
       "limits": {
         "rpd": 200
       },
       "model": "gemma-4-31b-it",
       "model_name": "Gemma 4 31B (Requesty)",
-      "notes": "Router-based free tier",
+      "notes": "Listed as Free/Free in the official free-models docs table and present in the public GET /v1/models list on 2026-12-10 with input_price, cached_price and output_price all 0 (one of only four zero-priced entries in that list). Paying organizations are documented at a higher 1,000 requests/day and 60/minute; the 200/day figure is the new/non-paying organization tier.",
       "provider_model_id": "google/gemma-4-31b-it",
       "source_ids": [
         "requesty-free-models",
-        "requesty-docs"
+        "requesty-pricing",
+        "requesty-free-models-docs",
+        "requesty-models-api"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "200 requests/day free tier; account required",
+      "conditions": "Free tier for new organizations; account + API key required; no credit card required and no paid balance/preload precondition documented; 200 requests/day and 20 requests/minute per organization across all free models combined, resetting daily",
       "limits": {
         "rpd": 200
       },
       "model": "nemotron-3-5-lightning-30b-a3b",
       "model_name": "Nemotron 3.5 Lightning 30B (Requesty)",
-      "notes": "Router-based free tier",
+      "notes": "Listed as Free/Free in the official free-models docs table and present in the public GET /v1/models list on 2026-12-10 with input_price, cached_price and output_price all 0 (one of only four zero-priced entries in that list). Paying organizations are documented at a higher 1,000 requests/day and 60/minute; the 200/day figure is the new/non-paying organization tier.",
       "provider_model_id": "nvidia/nemotron-3.5-lightning-30b-a3b",
       "source_ids": [
         "requesty-free-models",
-        "requesty-docs"
+        "requesty-pricing",
+        "requesty-free-models-docs",
+        "requesty-models-api"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "200 requests/day free tier; account required",
+      "conditions": "Free tier for new organizations; account + API key required; no credit card required and no paid balance/preload precondition documented; 200 requests/day and 20 requests/minute per organization across all free models combined, resetting daily",
       "limits": {
         "rpd": 200
       },
       "model": "nemotron-3-nano-omni-30b-a3b",
       "model_name": "Nemotron 3 Nano Omni Reasoning (Requesty)",
-      "notes": "Router-based free tier",
+      "notes": "Listed as Free/Free in the official free-models docs table and present in the public GET /v1/models list on 2026-12-10 with input_price, cached_price and output_price all 0 (one of only four zero-priced entries in that list). Paying organizations are documented at a higher 1,000 requests/day and 60/minute; the 200/day figure is the new/non-paying organization tier.",
       "provider_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
       "source_ids": [
         "requesty-free-models",
-        "requesty-docs"
+        "requesty-pricing",
+        "requesty-free-models-docs",
+        "requesty-models-api"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "200 requests/day free tier; account required",
+      "conditions": "Free tier for new organizations; account + API key required; no credit card required and no paid balance/preload precondition documented; 200 requests/day and 20 requests/minute per organization across all free models combined, resetting daily",
       "limits": {
         "rpd": 200
       },
       "model": "nemotron-3-ultra-550b-a55b",
       "model_name": "Nemotron 3 Ultra 550B (Requesty)",
-      "notes": "Router-based free tier",
+      "notes": "Listed as Free/Free in the official free-models docs table and present in the public GET /v1/models list on 2026-12-10 with input_price, cached_price and output_price all 0 (one of only four zero-priced entries in that list). Paying organizations are documented at a higher 1,000 requests/day and 60/minute; the 200/day figure is the new/non-paying organization tier.",
       "provider_model_id": "nvidia/nemotron-3-ultra-550b-a55b",
       "source_ids": [
         "requesty-free-models",
-        "requesty-docs"
+        "requesty-pricing",
+        "requesty-free-models-docs",
+        "requesty-models-api"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
   "limits": {
-    "rpd": 200
+    "rpd": 200,
+    "rpm": 20
   },
   "name": "Requesty",
   "provider": "requesty",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
+      "accessed": "2026-12-10",
       "id": "requesty-free-models",
       "title": "Requesty Free Models",
       "url": "https://www.requesty.ai/free-models"
     },
     {
-      "accessed": "2026-11-26",
-      "id": "requesty-docs",
-      "title": "Requesty Documentation",
-      "url": "https://www.requesty.ai"
+      "accessed": "2026-12-10",
+      "id": "requesty-pricing",
+      "title": "Requesty Pricing",
+      "url": "https://www.requesty.ai/pricing"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "requesty-free-models-docs",
+      "title": "Requesty Free Models documentation",
+      "url": "https://docs.requesty.ai/features/free-models.md"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "requesty-models-api",
+      "title": "Requesty public models list (GET /v1/models)",
+      "url": "https://router.requesty.ai/v1/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "requesty-quickstart",
+      "title": "Requesty Quickstart",
+      "url": "https://docs.requesty.ai/quickstart"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 4,
   "schema_version": 1,
   "sources": [

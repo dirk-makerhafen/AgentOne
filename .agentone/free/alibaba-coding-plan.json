@@ -1,102 +1,120 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Corrected from the previous review's https://dashscope.aliyuncs.com/api/v1. The official international Coding Plan overview (last updated Dec 04, 2026) gives https://coding-intl.dashscope.aliyuncs.com/v1 as the OpenAI-compatible Coding Plan base URL (Anthropic-compatible: https://coding-intl.dashscope.aliyuncs.com/apps/anthropic) and states the plan API key (sk-sp-...) and base URL are not interchangeable with the general pay-as-you-go Model Studio key/base URL. This matches the provider record's api_base. The old dashscope.aliyuncs.com/api/v1 value is not the documented Coding Plan endpoint.",
     "source_ids": [
-      "opencode-models-api"
+      "coding-plan-overview",
+      "coding-plan-faq"
     ],
-    "status": "verified",
-    "value": "https://dashscope.aliyuncs.com/api/v1",
-    "verified": "2026-11-26"
+    "status": "changed",
+    "value": "https://coding-intl.dashscope.aliyuncs.com/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 8,
   "candidates": [
     {
       "model": "glm-4-7",
       "model_name": "GLM-4.7",
-      "notes": "Alibaba coding plan",
+      "notes": "Candidate provider_model_id glm-4.7 is absent from the current Coding Plan supported list; the FAQ likewise states Coding Plan supports only listed models and that using other models causes an error. Coding Plan is a standalone subscription separate from Model Studio's general-purpose free-trial program (one-time 90-day free quota on the general pay-as-you-go API, not this endpoint), so no free path exists here.",
       "provider_model_id": "glm-4.7",
       "source_ids": [
-        "opencode-models-api"
+        "coding-plan-overview",
+        "coding-plan-faq",
+        "model-pricing"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
       "model": "glm-5",
       "model_name": "GLM-5",
-      "notes": "Alibaba coding plan",
+      "notes": "The FAQ states Coding Plan is a standalone subscription whose billing/quota does not participate in the free-trial program for general-purpose Model Studio models, and the separate one-time 90-day Model Studio free quota is on the general pay-as-you-go API (different key and endpoint) and is excluded by task 03. Rejected rather than payment_gated because no free lane exists behind the gate.",
       "provider_model_id": "glm-5",
       "source_ids": [
-        "opencode-models-api"
+        "coding-plan-overview",
+        "coding-plan-faq",
+        "model-pricing"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
       "model": "kimi-k2-5",
       "model_name": "Kimi K2.5",
-      "notes": "Alibaba coding plan",
+      "notes": "The FAQ states Coding Plan is a standalone subscription whose billing/quota does not participate in the free-trial program for general-purpose Model Studio models, and the separate one-time 90-day Model Studio free quota is on the general pay-as-you-go API (different key and endpoint) and is excluded by task 03. Rejected rather than payment_gated because no free lane exists behind the gate.",
       "provider_model_id": "kimi-k2.5",
       "source_ids": [
-        "opencode-models-api"
+        "coding-plan-overview",
+        "coding-plan-faq",
+        "model-pricing"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
       "model": "minimax-m2-5",
       "model_name": "MiniMax-M2.5",
-      "notes": "Alibaba coding plan",
+      "notes": "The FAQ states Coding Plan is a standalone subscription whose billing/quota does not participate in the free-trial program for general-purpose Model Studio models, and the separate one-time 90-day Model Studio free quota is on the general pay-as-you-go API (different key and endpoint) and is excluded by task 03. Rejected rather than payment_gated because no free lane exists behind the gate.",
       "provider_model_id": "MiniMax-M2.5",
       "source_ids": [
-        "opencode-models-api"
+        "coding-plan-overview",
+        "coding-plan-faq",
+        "model-pricing"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
       "model": "qwen3-5-plus",
       "model_name": "Qwen3.5 Plus",
-      "notes": "Alibaba coding plan",
+      "notes": "Model Studio pricing lists qwen3.5-plus (International, Singapore) free quota as 'None', and the FAQ states Coding Plan does not participate in the free-trial program for general-purpose models. Rejected rather than payment_gated because no free lane exists behind the gate.",
       "provider_model_id": "qwen3.5-plus",
       "source_ids": [
-        "opencode-models-api"
+        "coding-plan-overview",
+        "coding-plan-faq",
+        "model-pricing"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
       "model": "qwen3-coder-next",
       "model_name": "Qwen3 Coder Next",
-      "notes": "Alibaba coding plan",
+      "notes": "Candidate provider_model_id qwen3-coder-next is absent from the current Coding Plan supported list; the FAQ likewise states Coding Plan supports only listed models and that using other models causes an error. Coding Plan is a standalone subscription separate from Model Studio's general-purpose free-trial program (one-time 90-day free quota on the general pay-as-you-go API, not this endpoint), so no free path exists here.",
       "provider_model_id": "qwen3-coder-next",
       "source_ids": [
-        "opencode-models-api"
+        "coding-plan-overview",
+        "coding-plan-faq",
+        "model-pricing"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
       "model": "qwen3-coder-plus",
       "model_name": "Qwen3 Coder Plus",
-      "notes": "Alibaba coding plan",
+      "notes": "Candidate provider_model_id qwen3-coder-plus is absent from the current Coding Plan supported list; the FAQ likewise states Coding Plan supports only listed models and that using other models causes an error. Coding Plan is a standalone subscription separate from Model Studio's general-purpose free-trial program (one-time 90-day free quota on the general pay-as-you-go API, not this endpoint), so no free path exists here.",
       "provider_model_id": "qwen3-coder-plus",
       "source_ids": [
-        "opencode-models-api"
+        "coding-plan-overview",
+        "coding-plan-faq",
+        "model-pricing"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
       "model": "qwen3-max",
       "model_name": "Qwen3 Max",
-      "notes": "Alibaba coding plan",
+      "notes": "Candidate provider_model_id qwen3-max-2026-01-23 is absent from the current Coding Plan supported list; the FAQ likewise states Coding Plan supports only listed models and that using other models causes an error. Coding Plan is a standalone subscription separate from Model Studio's general-purpose free-trial program (one-time 90-day free quota on the general pay-as-you-go API, not this endpoint), so no free path exists here.",
       "provider_model_id": "qwen3-max-2026-01-23",
       "source_ids": [
-        "opencode-models-api"
+        "coding-plan-overview",
+        "coding-plan-faq",
+        "model-pricing"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -104,13 +122,25 @@
   "provider": "alibaba-coding-plan",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "opencode-models-api",
-      "title": "Alibaba Coding Plan Models",
-      "url": "https://alibabacloud.com"
+      "accessed": "2026-12-10",
+      "id": "coding-plan-overview",
+      "title": "Alibaba Cloud Model Studio: Coding plan overview (Pro $50/month; supported models list; OpenAI-compatible base URL https://coding-intl.dashscope.aliyuncs.com/v1)",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/coding-plan"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "coding-plan-faq",
+      "title": "Alibaba Cloud Model Studio: Coding Plan FAQ (standalone subscription separate from the Model Studio free-trial program; only listed models supported)",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/coding-plan-faq"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-pricing",
+      "title": "Alibaba Cloud Model Studio: Model invocation pricing (general pay-as-you-go API; free quota is a one-time 90-day quota, e.g. 1M tokens in Singapore, not a Coding Plan lane)",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 8,
   "schema_version": 1,
   "sources": [

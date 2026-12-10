@@ -1,27 +1,31 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Historical LLM chat base https://apis.iflow.cn/v1 (provider record) is no longer documented as a current LLM endpoint: current official API Reference documents only the Search API at https://platform.iflow.cn, and the official farewell states the iFlow API service and model library shut down 2026-04-17. Probe 2026-12-10: GET https://apis.iflow.cn/v1/models returned 404; POST /v1/chat/completions returned Invalid apiKey. The previous review value https://api.iflowcn.com/v1 does not resolve in DNS (nor does iflowcn.com) and matched no official iflow.cn documentation.",
     "source_ids": [
-      "opencode-models-api"
+      "farewell",
+      "cli-page",
+      "api-reference"
     ],
-    "status": "verified",
-    "value": "https://api.iflowcn.com/v1",
-    "verified": "2026-11-26"
+    "status": "unverifiable",
+    "value": "https://apis.iflow.cn/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 1,
   "candidates": [
     {
-      "conditions": "Free tier exists but requires payment card",
-      "gate": "Payment card required",
       "model": "qwen3-coder-plus",
       "model_name": "Qwen3-Coder-Plus",
-      "notes": "CC required for free tier",
+      "notes": "Historical free terms contradict the prior review: the farewell states iFlow had provided completely free service to individual users since the first version, and the iFlow CLI page described zero-cost use of frontier models including Qwen3 Coder via the open platform with account login/API key — no official iflow.cn source evidences a payment-card gate. The prior payment_gated/card claim is therefore withdrawn. Probe 2026-12-10: https://apis.iflow.cn/v1/models 404, unauthenticated chat completion returned Invalid apiKey, and https://api.iflowcn.com/v1/models failed DNS resolution.",
       "provider_model_id": "qwen3-coder-plus",
       "source_ids": [
-        "opencode-models-api"
+        "farewell",
+        "cli-page",
+        "api-reference",
+        "credits"
       ],
-      "verdict": "payment_gated",
-      "verified": "2026-11-27"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -29,13 +33,31 @@
   "provider": "iflowcn",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "opencode-models-api",
-      "title": "iFlowCN Models API",
-      "url": "https://iflowcn.com"
+      "accessed": "2026-12-10",
+      "id": "farewell",
+      "title": "见信如面：关于 iFlow CLI 的下一站 (iFlow official farewell, 2026-03-20)",
+      "url": "https://vibex.iflow.cn/t/topic/4819"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "cli-page",
+      "title": "iFlow CLI page — shutdown banner 2026-04-17 and historical free-model description",
+      "url": "https://platform.iflow.cn/en/cli"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "api-reference",
+      "title": "心流开放平台 API Reference — current documented base URL and endpoints (Search API only)",
+      "url": "https://platform.iflow.cn/en/docs/api-reference"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "credits",
+      "title": "心流开放平台 Credits — Search API credit consumption and rate limit",
+      "url": "https://platform.iflow.cn/en/docs/credits"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 1,
   "schema_version": 1,
   "sources": [
@@ -47,6 +69,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "payment_gated": 1
+    "rejected": 1
   }
 }

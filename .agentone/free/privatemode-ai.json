@@ -1,36 +1,33 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Matches the provider record (http://localhost:8080/v1) and the official quickstart: the user runs the Privatemode proxy locally (docker run -p 127.0.0.1:8080:8080 ghcr.io/edgelesssys/privatemode/privatemode-proxy) which encrypts prompts and forwards them, with the user's Privatemode API key, to Privatemode's hosted confidential-computing backend — inference is hosted and billed by Privatemode, not local inference and not BYOK to third-party providers. The documented hosted alternative is https://proxyless-api.privatemode.ai/v1 (proxyless API docs). The prior review's https://api.privatemode.ai/v1 is not a documented public base URL: probed 2026-12-10 it resolves and GET /v1/models returns HTTP 401 'no auth found', and POST /v1/chat/completions returns 'The minimum client version is v1.46. Please upgrade the proxy', i.e. it is the proxy's backend endpoint. GET https://proxyless-api.privatemode.ai/v1/models without a key returned HTTP 401 with the same auth error, confirming the documented hosted endpoint is live and auth-gated.",
     "source_ids": [
-      "opencode-models-api"
+      "quickstart",
+      "proxyless-api"
     ],
     "status": "verified",
-    "value": "https://api.privatemode.ai/v1",
-    "verified": "2026-11-26"
+    "value": "http://localhost:8080/v1",
+    "verified": "2026-12-10"
   },
-  "candidate_count": 2,
+  "candidate_count": 1,
   "candidates": [
     {
+      "conditions": "Account + Privatemode API key from the portal (organization); served hosted via the SDK, the local proxy at http://localhost:8080/v1, or the proxyless endpoint https://proxyless-api.privatemode.ai/v1; usage is billed per token from prepaid credit bought by card (Standard/pay-as-you-go pricing: gpt-oss-120b EUR 0.20 per 1M input tokens, EUR 0.65 per 1M output tokens, plus VAT). Pricing FAQ: 'New organizations start without free credit' and 'New requests are declined until you add credit' when credit runs out.",
+      "gate": "Prepaid credit bought by card required; no standing free API credit for new organizations",
       "model": "gpt-oss-120b",
       "model_name": "gpt-oss-120b",
-      "notes": "PrivateMode AI coding plan",
+      "notes": "Hosted, exact model ID confirmed: docs Models table lists gpt-oss-120b (128k context, /v1/chat/completions) and the pricing pages price it. Not local-only and not BYOK. Source conflict noted: the docs Rate limits and Billing pages describe a named 'Free' tier/plan with per-minute limits (40 requests/min etc.) and say an organization 'stays on the free plan until you enable pay-as-you-go', but no free allowance/credit amount for API use is documented there, while the current pricing page states new organizations start without free credit, credit is bought by card, and requests are declined when credit runs out (free access is the browser Chat, without an account, within limits). Per the verification rules a named free tier without documented no-payment API usage is not counted as free, hence payment_gated rather than free.",
       "provider_model_id": "gpt-oss-120b",
       "source_ids": [
-        "opencode-models-api"
+        "pricing",
+        "docs-pricing",
+        "models",
+        "quickstart",
+        "proxyless-api"
       ],
-      "verdict": "rejected",
-      "verified": "2026-11-27"
-    },
-    {
-      "model": "qwen3-embedding-4b",
-      "model_name": "Qwen3-Embedding 4B",
-      "notes": "PrivateMode AI coding plan",
-      "provider_model_id": "qwen3-embedding-4b",
-      "source_ids": [
-        "opencode-models-api"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verdict": "payment_gated",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -38,14 +35,56 @@
   "provider": "privatemode-ai",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "opencode-models-api",
-      "title": "PrivateMode AI Models",
-      "url": "https://privatemode.ai"
+      "accessed": "2026-12-10",
+      "id": "homepage",
+      "title": "Privatemode AI — always encrypted AI service (API, Chat, Coding)",
+      "url": "https://www.privatemode.ai/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "pricing",
+      "title": "Privatemode AI pricing — pay-as-you-go, per-token prices, FAQ",
+      "url": "https://www.privatemode.ai/pricing"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models",
+      "title": "Privatemode docs — Models (gpt-oss-120b model ID)",
+      "url": "https://docs.privatemode.ai/models/overview/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "quickstart",
+      "title": "Privatemode docs — API quickstart (SDK and local proxy http://localhost:8080/v1)",
+      "url": "https://docs.privatemode.ai/getting-started/api/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "proxyless-api",
+      "title": "Privatemode docs — Proxyless API (hosted https://proxyless-api.privatemode.ai/v1)",
+      "url": "https://docs.privatemode.ai/api/proxyless-api/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "docs-pricing",
+      "title": "Privatemode docs — Pricing (gpt-oss-120b EUR 0.20 input / EUR 0.65 output per 1M tokens)",
+      "url": "https://docs.privatemode.ai/pricing/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "rate-limits",
+      "title": "Privatemode docs — Rate limits by subscription tier (Free / Standard / Enterprise)",
+      "url": "https://docs.privatemode.ai/rate-limits/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "billing",
+      "title": "Privatemode docs — Portal billing (free plan until pay-as-you-go is enabled; payment method required for paid usage)",
+      "url": "https://docs.privatemode.ai/portal/billing/"
     }
   ],
-  "reviewed_at": "2026-11-26",
-  "reviewed_count": 2,
+  "reviewed_at": "2026-12-10",
+  "reviewed_count": 1,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -56,6 +95,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "rejected": 2
+    "payment_gated": 1
   }
 }

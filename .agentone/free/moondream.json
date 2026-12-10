@@ -1,35 +1,54 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Previous review listed https://api.moondream.com/v1, which does not resolve (curl: could not resolve host on 2026-12-10). Official docs give https://api.moondream.ai/v1; probed 2026-12-10: GET /v1/models without auth returned 200, with an invalid bearer key returned 401 Invalid API key, as did POST /v1/chat/completions and /v1/query with invalid keys.",
     "source_ids": [
-      "freellmapi-catalog"
+      "docs-api",
+      "docs-openai"
     ],
-    "status": "unverifiable",
-    "value": "https://api.moondream.com/v1"
+    "status": "changed",
+    "value": "https://api.moondream.ai/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 2,
   "candidates": [
     {
+      "conditions": "Free plan ($0/month); account + API key; $5/month usage credits included for every workspace (standing monthly allowance, not a one-time signup credit); no credit card required to start; usage beyond the monthly credits is billed pay-per-token; no paid subscription required",
+      "limits": {
+        "rps": 2
+      },
       "model": "moondream3",
       "model_name": "Moondream 3 Preview",
-      "notes": "Moondream is local-only",
+      "notes": "Hosted on Moondream Cloud as exact ID moondream3-preview (docs model table and Cloud pricing). Unauthenticated GET https://api.moondream.ai/v1/models on 2026-12-10 returned this model (id moondream/moondream3-preview). The $5/month credit is shared across models; no token allowance is derived from the credit amount.",
       "provider_model_id": "moondream3-preview",
       "source_ids": [
-        "freellmapi-catalog"
+        "pricing",
+        "docs-pricing",
+        "docs-api",
+        "rate-limits",
+        "cloud-announcement"
       ],
-      "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Free plan ($0/month); account + API key; $5/month usage credits included for every workspace (standing monthly allowance, not a one-time signup credit); no credit card required to start; usage beyond the monthly credits is billed pay-per-token; no paid subscription required",
+      "limits": {
+        "rps": 2
+      },
       "model": "moondream3-1-9b-a2b",
       "model_name": "Moondream 3.1 9B A2B",
-      "notes": "Moondream is local-only",
+      "notes": "Hosted on Moondream Cloud as exact ID moondream3.1-9B-A2B (docs model table and Cloud pricing) via the OpenAI-compatible /v1/chat/completions endpoint and the skill endpoints. The $5/month credit is shared across models; no token allowance is derived from the credit amount.",
       "provider_model_id": "moondream3.1-9B-A2B",
       "source_ids": [
-        "freellmapi-catalog"
+        "pricing",
+        "docs-pricing",
+        "docs-api",
+        "rate-limits",
+        "cloud-announcement"
       ],
-      "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -37,13 +56,49 @@
   "provider": "moondream",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "freellmapi-catalog",
-      "title": "Moondream API",
-      "url": "https://freellmapi.com"
+      "accessed": "2026-12-10",
+      "id": "pricing",
+      "title": "Moondream pricing — Free plan and Cloud token pricing",
+      "url": "https://moondream.ai/pricing"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "cloud",
+      "title": "Moondream Cloud — hosted inference, $5 free credits added monthly",
+      "url": "https://moondream.ai/cloud"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "docs-api",
+      "title": "Moondream API docs — base URL and supported model IDs",
+      "url": "https://docs.moondream.ai/api/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "docs-openai",
+      "title": "Moondream OpenAI compatibility — endpoint and public model IDs",
+      "url": "https://docs.moondream.ai/openai"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "docs-pricing",
+      "title": "Moondream Cloud pricing docs — $5.00 in free credits added every month",
+      "url": "https://docs.moondream.ai/pricing"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "rate-limits",
+      "title": "Moondream rate limits — 2 req/sec base tier per model",
+      "url": "https://docs.moondream.ai/rate-limits"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "cloud-announcement",
+      "title": "Announcing Moondream Cloud — $5 in free monthly credits, no credit card required",
+      "url": "https://moondream.ai/blog/announcing-moondream-cloud"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 2,
   "schema_version": 1,
   "sources": [
@@ -55,6 +110,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "rejected": 2
+    "free": 2
   }
 }

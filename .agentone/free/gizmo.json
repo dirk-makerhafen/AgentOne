@@ -1,55 +1,83 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Old api_base https://api.gizmo.com/v1 is unverifiable: api.gizmo.com is NXDOMAIN (curl: Could not resolve host) and gizmo.com is a parked domain-for-sale page, not this vendor. gizmo.ai is an unrelated AI flashcard/learning app (no documented inference API; api.gizmo.ai/v1/models and /api/v1/models returned Cloudflare 530 error 1016). The inference vendor is Gizmo Platforms Inc. at gizmoplatforms.com: its developer docs state 'Use https://api.gizmoplatforms.com/api/v1 as your API base' and 'Sign up (free, no card needed)'. Probes on 2026-12-10: GET https://api.gizmoplatforms.com/api/v1/models without/with invalid key -> 401 Invalid API key (x-gizmo-runtime: cloudflare-worker); same path without /api -> 404 Endpoint not found; unauthenticated POST /api/v1/chat/completions -> 401 Invalid API key. Endpoint is live and key-gated as documented.",
     "source_ids": [
-      "freellmapi-catalog"
+      "developers-docs"
     ],
-    "status": "unverifiable",
-    "value": "https://api.gizmo.com/v1"
+    "status": "changed",
+    "value": "https://api.gizmoplatforms.com/api/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 2,
   "candidates": [
     {
+      "conditions": "Free plan; account + API key; no card required to start. Official model page lists exact Model ID nvidia/nemotron-3.5-lightning:free at $0 input and $0 output per 1M tokens (Free within your plan; zero-cost models stay $0 including the fee), with a 'Use API' route via a Gizmo API key and OpenAI-compatible base https://api.gizmoplatforms.com/api/v1. Shared free-model quota applies (see top-level limits): 1,000 free-model API requests per calendar month resetting in UTC, 20 API requests/minute on Free; admitted requests count even if the provider fails. Paid tools/other paid models used by an agent are billed separately.",
       "limits": {
         "requests_per_month": 1000
       },
       "model": "nemotron-3-5-lightning",
       "model_name": "Nemotron 3.5 Lightning (Gizmo)",
-      "notes": "Cannot determine free tier status",
       "provider_model_id": "nvidia/nemotron-3.5-lightning:free",
       "source_ids": [
-        "freellmapi-catalog"
+        "model-nemotron-3-5-lightning-free",
+        "developers-docs",
+        "pricing"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Free plan; account + API key; no card required to start. Official model page lists exact Model ID nvidia/nemotron-3-ultra-550b-a55b:free at $0 input and $0 output per 1M tokens (Free within your plan; zero-cost models stay $0 including the fee), with a 'Use API' route via a Gizmo API key and OpenAI-compatible base https://api.gizmoplatforms.com/api/v1. Shared free-model quota applies (see top-level limits): 1,000 free-model API requests per calendar month resetting in UTC, 20 API requests/minute on Free; admitted requests count even if the provider fails. Paid tools/other paid models used by an agent are billed separately.",
       "limits": {
         "requests_per_month": 1000
       },
       "model": "nemotron-3-ultra-550b-a55b",
       "model_name": "Nemotron 3 Ultra 550B (Gizmo)",
-      "notes": "Cannot determine free tier status",
       "provider_model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "source_ids": [
-        "freellmapi-catalog"
+        "model-nemotron-3-ultra-550b-a55b-free",
+        "developers-docs",
+        "pricing"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
+  "limits": {
+    "requests_per_month": 1000,
+    "rpm": 20
+  },
   "name": "gizmo",
   "provider": "gizmo",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "freellmapi-catalog",
-      "title": "Gizmo API",
-      "url": "https://freellmapi.com"
+      "accessed": "2026-12-10",
+      "id": "developers-docs",
+      "title": "Gizmo API documentation (Gizmo Platforms Inc.)",
+      "url": "https://gizmoplatforms.com/developers"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "pricing",
+      "title": "Gizmo pricing and plans",
+      "url": "https://gizmoplatforms.com/pricing"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-nemotron-3-5-lightning-free",
+      "title": "Nemotron 3.5 Lightning (free) by NVIDIA - Gizmo model page",
+      "url": "https://gizmoplatforms.com/models/nvidia/nemotron-3.5-lightning%3Afree"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-nemotron-3-ultra-550b-a55b-free",
+      "title": "Nemotron 3 Ultra (free) by NVIDIA - Gizmo model page",
+      "url": "https://gizmoplatforms.com/models/nvidia/nemotron-3-ultra-550b-a55b%3Afree"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 2,
   "schema_version": 1,
   "sources": [
@@ -61,6 +89,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "needs_followup": 2
+    "free": 2
   }
 }

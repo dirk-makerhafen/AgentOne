@@ -2,86 +2,130 @@
   "_generated_by": "registry.catalog",
   "api_base": {
     "source_ids": [
-      "awesome-free-llm-apis"
+      "model-qwen3-5-4b",
+      "model-deepseek-ocr"
     ],
     "status": "verified",
     "value": "https://api.siliconflow.cn/v1",
-    "verified": "2026-11-26"
+    "verified": "2026-12-10"
   },
   "candidate_count": 5,
   "candidates": [
     {
-      "conditions": "Permanently free on SiliconFlow CN platform. Identity verification required.",
+      "conditions": "¥0 (免费 input/output per M tokens) on official siliconflow.cn model page; account + API key; real-name (实名) verification required before free models can be used; fixed per-model rate limits shown in Model Square",
       "model": "deepseek-ocr",
       "model_name": "deepseek-ai/DeepSeek-OCR",
+      "notes": "Official launch news called it 限时免费 (time-limited) in Oct 2025, but the current official model page still lists 免费/免费 with no end date shown.",
       "provider_model_id": "deepseek-ai/DeepSeek-OCR",
       "source_ids": [
-        "awesome-free-llm-apis"
+        "model-deepseek-ocr",
+        "rate-limits",
+        "authentication"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Permanently free on SiliconFlow CN platform. Identity verification required.",
+      "conditions": "¥0 (免费 input/output per M tokens) on official siliconflow.cn pricing page and model page; account + API key; real-name (实名) verification required before free models can be used; fixed per-model rate limits shown in Model Square",
       "model": "hunyuan-mt-7b",
       "model_name": "tencent/Hunyuan-MT-7B",
       "provider_model_id": "tencent/Hunyuan-MT-7B",
       "source_ids": [
-        "awesome-free-llm-apis"
+        "model-hunyuan-mt-7b",
+        "pricing",
+        "rate-limits",
+        "authentication"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Permanently free on SiliconFlow CN platform. Identity verification required.",
       "model": "paddleocr-vl",
       "model_name": "PaddlePaddle/PaddleOCR-VL",
       "provider_model_id": "PaddlePaddle/PaddleOCR-VL",
       "source_ids": [
-        "awesome-free-llm-apis"
+        "pricing",
+        "model-paddleocr-vl-1-5"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Permanently free on SiliconFlow CN platform. Identity verification required.",
+      "conditions": "¥0 (免费 input/output per M tokens) on official siliconflow.cn pricing page and model page; account + API key; real-name (实名) verification required before free models can be used; fixed per-model rate limits shown in Model Square",
       "model": "paddleocr-vl-1-5",
       "model_name": "PaddlePaddle/PaddleOCR-VL-1.5",
       "provider_model_id": "PaddlePaddle/PaddleOCR-VL-1.5",
       "source_ids": [
-        "awesome-free-llm-apis"
+        "model-paddleocr-vl-1-5",
+        "pricing",
+        "rate-limits",
+        "authentication"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Permanently free on SiliconFlow CN platform. Identity verification required.",
+      "conditions": "¥0 (免费 input/output per M tokens) on official siliconflow.cn model page; account + API key; real-name (实名) verification required before free models can be used; fixed per-model rate limits shown in Model Square",
       "model": "qwen3-5-4b",
       "model_name": "Qwen/Qwen3.5-4B",
       "provider_model_id": "Qwen/Qwen3.5-4B",
       "source_ids": [
-        "awesome-free-llm-apis"
+        "model-qwen3-5-4b",
+        "rate-limits",
+        "authentication"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
-  "limits": {
-    "rpd": 10000,
-    "rpm": 60
-  },
   "name": "SiliconFlow (China)",
   "provider": "siliconflow-cn",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "awesome-free-llm-apis",
-      "title": "Awesome Free LLM APIs - SiliconFlow",
-      "url": "https://github.com/best-of-ml/awesome-free-llm-apis"
+      "accessed": "2026-12-10",
+      "id": "pricing",
+      "title": "SiliconFlow model pricing (官方价格页; 百度和腾讯混元分区中 Hunyuan-MT-7B 与 PaddleOCR-VL-1.5 均标 免费/免费, 免费模型示例含 Hunyuan-MT-7B、PaddleOCR-VL-1.5)",
+      "url": "https://www.siliconflow.cn/pricing"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-deepseek-ocr",
+      "title": "DeepSeek-OCR 官方模型页 (在线推理价格: 输入 tokens 免费 / M Tokens, 输出 tokens 免费 / M Tokens; Base URL https://api.siliconflow.cn/v1)",
+      "url": "https://www.siliconflow.cn/models/deepseek-ai%2FDeepSeek-OCR"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-hunyuan-mt-7b",
+      "title": "Hunyuan-MT-7B 官方模型页 (在线推理价格: 输入 tokens 免费 / M Tokens, 输出 tokens 免费 / M Tokens; Base URL https://api.siliconflow.cn/v1)",
+      "url": "https://www.siliconflow.cn/models/tencent%2FHunyuan-MT-7B"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-paddleocr-vl-1-5",
+      "title": "PaddleOCR-VL-1.5 官方模型页 (在线推理价格: 输入 tokens 免费 / M Tokens, 输出 tokens 免费 / M Tokens; Base URL https://api.siliconflow.cn/v1)",
+      "url": "https://www.siliconflow.cn/models/PaddlePaddle%2FPaddleOCR-VL-1.5"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-qwen3-5-4b",
+      "title": "Qwen3.5-4B 官方模型页 (在线推理价格: 输入 tokens 免费 / M Tokens, 输出 tokens 免费 / M Tokens; Base URL https://api.siliconflow.cn/v1)",
+      "url": "https://www.siliconflow.cn/models/Qwen%2FQwen3.5-4B"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "rate-limits",
+      "title": "Rate limits 速率限制 (2.1 免费模型: 实名认证后可用全部免费模型, 费用为0, 限流为固定值; 1.4 类别范围 RPM 1000-10000 / TPM 50000-5000000 仅为语言模型类别区间, 每模型限流见 Models; 无全免费层统一 rpm/rpd)",
+      "url": "https://docs.siliconflow.cn/docs/userguide/faqs/rate-limit-and-upgradation"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "authentication",
+      "title": "实名认证 (个人认证支持身份证、港澳/台湾通行证与居住证、外国人永久居留证等, 支付宝人脸识别; 无上述证件者暂不支持线上个人认证)",
+      "url": "https://docs.siliconflow.cn/docs/userguide/faqs/authentication"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 5,
   "schema_version": 1,
   "sources": [
@@ -93,6 +137,7 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 5
+    "free": 4,
+    "rejected": 1
   }
 }

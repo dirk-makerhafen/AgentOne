@@ -3,10 +3,19 @@
   "aliases": [
     "nabh"
   ],
+  "api_key_url": "https://app.nabh.cloud/api-keys",
   "catalog_updated_at": "2026-12-01T01:30:13Z",
+  "description": "nabh.cloud is a prepaid, OpenAI-compatible LLM API gateway priced in Indian Rupees (1 credit = ₹1). Its standing Free plan gives 50 credits on signup and then 50 credits a month, limited to GPT OSS 20B, with 5 requests/minute and 500 requests/day, and no credit card required.",
+  "doc": "https://nabh.cloud/docs/quickstart/",
   "generated_from": "free-candidates",
   "model_count": 1,
   "name": "nabh",
+  "research_sources": [
+    "https://nabh.cloud/docs/pricing/",
+    "https://nabh.cloud/docs/quickstart/",
+    "https://nabh.cloud/docs/rate-limits/"
+  ],
+  "setup_instructions": "1. Sign up at https://app.nabh.cloud/signup (no card required; 50 free credits). 2. Create an `nbh_...` API key at https://app.nabh.cloud/api-keys. 3. Point an OpenAI-compatible client at https://api.nabh.cloud/v1 and use model `gpt-oss-20b`.",
   "slug": "nabh",
   "sources": [
     {
@@ -14,5 +23,6 @@
       "raw_id": "gpt-oss-20b",
       "source": "freellmapi-catalog"
     }
-  ]
+  ],
+  "url": "https://nabh.cloud"
 }

@@ -1,80 +1,119 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Current official docs use https://api.fastrouter.ai/api/v1 (Welcome quickstart, Free Model Router usage examples, and Chat Completions server https://api.fastrouter.ai). The previously recorded https://go.fastrouter.ai/api/v1 still responded identically on live checks 2026-12-10 (GET /api/v1/models 200; unauthenticated POST /api/v1/chat/completions 401 missing_api_key on both hosts), so this is a documented-canonical-host change, not an outage.",
     "source_ids": [
-      "fastrouter-docs"
+      "welcome",
+      "free-model-router",
+      "chat-completions"
     ],
-    "status": "verified",
-    "value": "https://go.fastrouter.ai/api/v1",
-    "verified": "2026-11-26"
+    "status": "changed",
+    "value": "https://api.fastrouter.ai/api/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 6,
   "candidates": [
     {
-      "conditions": "Free model: 10 requests/org/day per free model. Requires credit balance >$1.",
+      "conditions": ":free slug; account + API key; 10 requests/org/day per free model, reset daily at UTC midnight, no carry-over; organization must have a paid credit balance >$1 (free requests cost $0.00 and do not consume credits, but a paid balance <=$1 blocks access with 402 insufficient_credits)",
+      "gate": "Paid credit balance >$1 required",
+      "limits": {
+        "rpd_model": 10
+      },
       "model": "gemma4-26b",
       "model_name": "gemma4-26b",
+      "notes": "Listed in the official Supported Models table as google/gemma4-26b:free.",
       "provider_model_id": "google/gemma4-26b:free",
       "source_ids": [
-        "fastrouter-docs"
+        "free-model-router",
+        "chat-completions"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "payment_gated",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free model: 10 requests/org/day per free model. Requires credit balance >$1.",
+      "conditions": "Free lane requires the :free slug (openai/gpt-oss-120b:free); account + API key; 10 requests/org/day per free model, reset daily at UTC midnight, no carry-over; organization must have a paid credit balance >$1 (free requests cost $0.00 and do not consume credits, but a paid balance <=$1 blocks access with 402 insufficient_credits)",
+      "gate": "Paid credit balance >$1 required",
+      "limits": {
+        "rpd_model": 10
+      },
       "model": "gpt-oss-120b",
       "model_name": "GPT OSS 120B",
+      "notes": "Candidate ID openai/gpt-oss-120b has no :free suffix and is the standard paid model ID. Official docs designate the free model as openai/gpt-oss-120b:free (Supported Models table; live /api/v1/models lists openai/gpt-oss-120b:free), so free requests must use the suffixed ID. Candidate provider_model_id is copied exactly as generated.",
       "provider_model_id": "openai/gpt-oss-120b",
       "source_ids": [
-        "fastrouter-docs"
+        "free-model-router",
+        "chat-completions"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "payment_gated",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free model: 10 requests/org/day per free model. Requires credit balance >$1.",
+      "conditions": "Free lane requires the :free slug (openai/gpt-oss-20b:free); account + API key; 10 requests/org/day per free model, reset daily at UTC midnight, no carry-over; organization must have a paid credit balance >$1 (free requests cost $0.00 and do not consume credits, but a paid balance <=$1 blocks access with 402 insufficient_credits)",
+      "gate": "Paid credit balance >$1 required",
+      "limits": {
+        "rpd_model": 10
+      },
       "model": "gpt-oss-20b",
       "model_name": "GPT OSS 20B",
+      "notes": "Candidate ID openai/gpt-oss-20b has no :free suffix and is the standard paid model ID. Official docs designate the free model as openai/gpt-oss-20b:free (Supported Models table; live /api/v1/models lists openai/gpt-oss-20b:free), so free requests must use the suffixed ID. Candidate provider_model_id is copied exactly as generated.",
       "provider_model_id": "openai/gpt-oss-20b",
       "source_ids": [
-        "fastrouter-docs"
+        "free-model-router",
+        "chat-completions"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "payment_gated",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free model: 10 requests/org/day per free model. Requires credit balance >$1.",
+      "conditions": ":free slug; account + API key; 10 requests/org/day per free model, reset daily at UTC midnight, no carry-over; organization must have a paid credit balance >$1 (free requests cost $0.00 and do not consume credits, but a paid balance <=$1 blocks access with 402 insufficient_credits)",
+      "gate": "Paid credit balance >$1 required",
+      "limits": {
+        "rpd_model": 10
+      },
       "model": "nemotron-3-nano-30b",
       "model_name": "nemotron-3-nano-30b",
+      "notes": "Listed in the official Supported Models table as nvidia/nemotron-3-nano-30b:free.",
       "provider_model_id": "nvidia/nemotron-3-nano-30b:free",
       "source_ids": [
-        "fastrouter-docs"
+        "free-model-router",
+        "chat-completions"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "payment_gated",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free model: 10 requests/org/day per free model. Requires credit balance >$1.",
+      "conditions": ":free slug; account + API key; 10 requests/org/day per free model, reset daily at UTC midnight, no carry-over; organization must have a paid credit balance >$1 (free requests cost $0.00 and do not consume credits, but a paid balance <=$1 blocks access with 402 insufficient_credits)",
+      "gate": "Paid credit balance >$1 required",
+      "limits": {
+        "rpd_model": 10
+      },
       "model": "nemotron-3-super",
       "model_name": "nemotron-3-super",
+      "notes": "Listed in the official Supported Models table as nvidia/nemotron-3-super:free (Nemotron 3 Super 120B).",
       "provider_model_id": "nvidia/nemotron-3-super:free",
       "source_ids": [
-        "fastrouter-docs"
+        "free-model-router",
+        "chat-completions"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "payment_gated",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free model: 10 requests/org/day per free model. Requires credit balance >$1.",
+      "conditions": ":free slug; account + API key; 10 requests/org/day per free model, reset daily at UTC midnight, no carry-over; organization must have a paid credit balance >$1 (free requests cost $0.00 and do not consume credits, but a paid balance <=$1 blocks access with 402 insufficient_credits)",
+      "gate": "Paid credit balance >$1 required",
+      "limits": {
+        "rpd_model": 10
+      },
       "model": "sarvam-105b",
       "model_name": "sarvam-105b",
+      "notes": "Listed in the official Supported Models table as sarvam/sarvam-105b:free.",
       "provider_model_id": "sarvam/sarvam-105b:free",
       "source_ids": [
-        "fastrouter-docs"
+        "free-model-router",
+        "chat-completions"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "payment_gated",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -82,13 +121,25 @@
   "provider": "fastrouter",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "fastrouter-docs",
-      "title": "FastRouter Free Model Router",
+      "accessed": "2026-12-10",
+      "id": "free-model-router",
+      "title": "FastRouter Free Model Router (:free)",
       "url": "https://docs.fastrouter.ai/explore-features/free-model-router"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "chat-completions",
+      "title": "FastRouter Chat Completions API reference",
+      "url": "https://docs.fastrouter.ai/api-reference/chat-completions"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "welcome",
+      "title": "FastRouter Welcome / quickstart base URL",
+      "url": "https://docs.fastrouter.ai/readme"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 6,
   "schema_version": 1,
   "sources": [
@@ -100,6 +151,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 6
+    "payment_gated": 6
   }
 }

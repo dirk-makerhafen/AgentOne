@@ -1,36 +1,46 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Corrected from the previous review's https://api.moonshot.cn/v1, whose only cited source was the https://kimi.moonshot.cn homepage. The official Kimi Code docs state the OpenAI-compatible Base URL for Kimi Code (China) is https://api.kimi.com/coding/v1, matching the provider record. https://api.moonshot.cn/v1 is the separate Kimi Platform (pay-as-you-go) endpoint, not the Kimi Code membership endpoint.",
     "source_ids": [
-      "opencode-models-api"
+      "kimi-code-models",
+      "kimi-code-overview"
     ],
-    "status": "verified",
-    "value": "https://api.moonshot.cn/v1",
-    "verified": "2026-11-26"
+    "status": "changed",
+    "value": "https://api.kimi.com/coding/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 2,
   "candidates": [
     {
       "model": "k2p5",
       "model_name": "Kimi K2.5",
-      "notes": "Kimi coding plan",
+      "notes": "Rejected rather than payment_gated, consistent with coding-plan precedents this session: there is no standing free lane behind the paid membership gate, and the exact candidate ID k2p5 is absent from the current Kimi Code model list. One-time/promotional credits do not count under task 03; the pay-as-you-go platform bills per token and lists the corresponding K2.5 model as deprecated, so no free API lane was found for this model.",
       "provider_model_id": "k2p5",
       "source_ids": [
-        "opencode-models-api"
+        "membership-pricing",
+        "kimi-code-membership",
+        "kimi-code-models",
+        "platform-model-list",
+        "platform-pricing"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
       "model": "kimi-k2",
       "model_name": "Kimi K2 Thinking",
-      "notes": "Kimi coding plan",
+      "notes": "Rejected rather than payment_gated, consistent with coding-plan precedents this session: there is no standing free lane behind the paid membership gate, and the exact candidate ID kimi-k2-thinking is deprecated/absent from current offerings. One-time/promotional credits do not count under task 03; the pay-as-you-go platform bills per token, so no free API lane was found for this model.",
       "provider_model_id": "kimi-k2-thinking",
       "source_ids": [
-        "opencode-models-api"
+        "membership-pricing",
+        "kimi-code-membership",
+        "kimi-code-models",
+        "platform-model-list",
+        "platform-pricing"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -38,13 +48,43 @@
   "provider": "kimi-for-coding",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "opencode-models-api",
-      "title": "Kimi Coding Models",
-      "url": "https://kimi.moonshot.cn"
+      "accessed": "2026-12-10",
+      "id": "membership-pricing",
+      "title": "Kimi Help Center: Membership Pricing and Plan Overview (China plans Go ¥49/month, Plus ¥99/month, Pro ¥199/month, Max ¥699/month, Ultra ¥1,399/month; Go does not include Kimi Code, Plus and higher do; legacy Andante and higher retain Kimi Code)",
+      "url": "https://www.kimi.com/en/help/membership/membership-pricing"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "kimi-code-membership",
+      "title": "Kimi Code Docs: Membership Benefits (Kimi Code provided together with a Kimi membership subscription; new plans Plus and above, legacy Andante and above; Go tier has no coding quota; Extra Usage only for subscribed members)",
+      "url": "https://www.kimi.com/code/docs/en/kimi-code/membership"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "kimi-code-models",
+      "title": "Kimi Code Docs: Model Configuration (current six model IDs are k3.1-pro, k3.1-pro-highspeed, k3, k3-256k, kimi-for-coding (K2.8 Preview) and kimi-for-coding-highspeed (K2.7 Code HighSpeed); neither k2p5 nor kimi-k2-thinking is listed; OpenAI-compatible Base URL China https://api.kimi.com/coding/v1)",
+      "url": "https://www.kimi.com/code/docs/en/kimi-code/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "kimi-code-overview",
+      "title": "Kimi Help Center: Kimi Code Overview (Kimi Code API OpenAI-compatible China https://api.kimi.com/coding/v1; platform comparison distinguishes Kimi Code membership subscription billing from Kimi Platform at https://api.moonshot.cn/v1 pay-as-you-go)",
+      "url": "https://www.kimi.com/en/help/kimi-code/membership-guide"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "platform-pricing",
+      "title": "Kimi API Platform Docs: Model Inference Pricing (pay-as-you-go per-token billing, no subscription; starting October 31, 2026 K2 series models no longer available to newly registered users, retirement planned by end of December 2026)",
+      "url": "https://platform.kimi.ai/docs/pricing/chat"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "platform-model-list",
+      "title": "Kimi API Platform Docs: Model List (current models kimi-k3.1-pro, kimi-k3.1-pro-highspeed, kimi-k3; Deprecated Models table lists kimi-k2.5 and kimi-k2-thinking as Deprecated)",
+      "url": "https://platform.kimi.ai/docs/models"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 2,
   "schema_version": 1,
   "sources": [

@@ -1,74 +1,87 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "GET /v1/models answered 200 without a key (113 models, all five candidate IDs present, no free_tier field in this response); POST /v1/chat/completions without a key answered 401. Official docs require a Bearer rc_live_ API key for API calls.",
     "source_ids": [
-      "awesome-free-llm-apis"
+      "authentication",
+      "models-overview",
+      "models-api"
     ],
     "status": "verified",
     "value": "https://api.runcrate.ai/v1",
-    "verified": "2026-11-26"
+    "verified": "2026-12-10"
   },
   "candidate_count": 5,
   "candidates": [
     {
-      "conditions": "5 open models free with GitHub sign-in",
+      "conditions": "Free weekly allowance (resets every Monday) with GitHub sign-in (GitHub account at least 30 days old, no card needed) or Google sign-up with a verified credit/debit card on file (one allowance per card); account + API key required; allowance is per workspace and shared by all its keys/members; prompt and reply tokens count; past the allowance requests stop until reset unless Extra usage is on with credit",
       "model": "deepseek-v4-1-flash",
       "model_name": "deepseek-ai/DeepSeek-V4.1-Flash",
-      "notes": "GitHub auth required",
+      "notes": "Official catalog marks free_tier:true (shared_capacity pricing); listed among the five free models and includes the -1017 update on the free page. GET /v1/models lists the exact ID with non-zero list/busy pricing and no free_tier field. No numeric weekly quota is published; the dashboard shows usage and reset time, so no limits are recorded.",
       "provider_model_id": "deepseek-ai/DeepSeek-V4.1-Flash",
       "source_ids": [
-        "awesome-free-llm-apis"
+        "free-inference",
+        "model-catalog",
+        "anthropic-messages"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "5 open models free with GitHub sign-in",
+      "conditions": "Free weekly allowance (resets every Monday) with GitHub sign-in (GitHub account at least 30 days old, no card needed) or Google sign-up with a verified credit/debit card on file (one allowance per card); account + API key required; allowance is per workspace and shared by all its keys/members; prompt and reply tokens count; past the allowance requests stop until reset unless Extra usage is on with credit",
       "model": "glm-5-3",
       "model_name": "zai-org/GLM-5.3",
-      "notes": "GitHub auth required",
+      "notes": "Official catalog marks free_tier:true (shared_capacity pricing); listed among the five free models on the free page. GET /v1/models lists the exact ID with non-zero list/busy pricing and no free_tier field. No numeric weekly quota is published; the dashboard shows usage and reset time, so no limits are recorded.",
       "provider_model_id": "zai-org/GLM-5.3",
       "source_ids": [
-        "awesome-free-llm-apis"
+        "free-inference",
+        "model-catalog",
+        "anthropic-messages"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "5 open models free with GitHub sign-in",
+      "conditions": "Free weekly allowance (resets every Monday) with GitHub sign-in (GitHub account at least 30 days old, no card needed) or Google sign-up with a verified credit/debit card on file (one allowance per card); account + API key required; allowance is per workspace and shared by all its keys/members; prompt and reply tokens count; past the allowance requests stop until reset unless Extra usage is on with credit",
       "model": "glm-5-3-flash",
       "model_name": "zai-org/GLM-5.3-Flash",
-      "notes": "GitHub auth required",
+      "notes": "Official catalog marks free_tier:true (shared_capacity pricing); listed among the five free models on the free page. GET /v1/models lists the exact ID with non-zero list/busy pricing and no free_tier field. No numeric weekly quota is published; the dashboard shows usage and reset time, so no limits are recorded.",
       "provider_model_id": "zai-org/GLM-5.3-Flash",
       "source_ids": [
-        "awesome-free-llm-apis"
+        "free-inference",
+        "model-catalog",
+        "anthropic-messages"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "5 open models free with GitHub sign-in",
+      "conditions": "Free weekly allowance (resets every Monday) with GitHub sign-in (GitHub account at least 30 days old, no card needed) or Google sign-up with a verified credit/debit card on file (one allowance per card); account + API key required; allowance is per workspace and shared by all its keys/members; prompt and reply tokens count; past the allowance requests stop until reset unless Extra usage is on with credit",
       "model": "gpt-oss-120b",
       "model_name": "openai/gpt-oss-120b",
-      "notes": "GitHub auth required",
+      "notes": "Official catalog marks free_tier:true (shared_capacity pricing); listed among the five free models on the free page (the separate -Ultra variant is not free_tier). GET /v1/models lists the exact ID with non-zero list/busy pricing and no free_tier field. No numeric weekly quota is published; the dashboard shows usage and reset time, so no limits are recorded.",
       "provider_model_id": "openai/gpt-oss-120b",
       "source_ids": [
-        "awesome-free-llm-apis"
+        "free-inference",
+        "model-catalog",
+        "anthropic-messages"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "5 open models free with GitHub sign-in",
+      "conditions": "Free weekly allowance (resets every Monday) with GitHub sign-in (GitHub account at least 30 days old, no card needed) or Google sign-up with a verified credit/debit card on file (one allowance per card); account + API key required; allowance is per workspace and shared by all its keys/members; prompt and reply tokens count; past the allowance requests stop until reset unless Extra usage is on with credit",
       "model": "qwen3-8-flash",
       "model_name": "Qwen/Qwen3.8-Flash",
-      "notes": "GitHub auth required",
+      "notes": "Official catalog marks free_tier:true (shared_capacity pricing); listed among the five free models on the free page. GET /v1/models lists the exact ID with non-zero list/busy pricing and no free_tier field. No numeric weekly quota is published; the dashboard shows usage and reset time, so no limits are recorded.",
       "provider_model_id": "Qwen/Qwen3.8-Flash",
       "source_ids": [
-        "awesome-free-llm-apis"
+        "free-inference",
+        "model-catalog",
+        "anthropic-messages"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -76,13 +89,49 @@
   "provider": "runcrate",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "awesome-free-llm-apis",
-      "title": "Awesome Free LLM APIs - Runcrate",
-      "url": "https://github.com/best-of-ml/awesome-free-llm-apis"
+      "accessed": "2026-12-10",
+      "id": "free-inference",
+      "title": "Free Inference for Coding Agents: Open Models, Free With GitHub",
+      "url": "https://www.runcrate.ai/inference/free"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-catalog",
+      "title": "Runcrate model catalog API (free_tier flags)",
+      "url": "https://www.runcrate.ai/api/models/catalog"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "pricing",
+      "title": "Runcrate pricing (live catalog)",
+      "url": "https://www.runcrate.ai/pricing.md"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "authentication",
+      "title": "Runcrate Models API authentication",
+      "url": "https://runcrate.ai/docs/models/authentication"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models-overview",
+      "title": "Runcrate Models API overview",
+      "url": "https://runcrate.ai/docs/models/overview"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "anthropic-messages",
+      "title": "Runcrate Messages API errors (free-tier refusals)",
+      "url": "https://runcrate.ai/docs/models/anthropic-messages"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models-api",
+      "title": "GET https://api.runcrate.ai/v1/models (unauthenticated, 2026-12-10)",
+      "url": "https://api.runcrate.ai/v1/models"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 5,
   "schema_version": 1,
   "sources": [

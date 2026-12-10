@@ -1,29 +1,29 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Changed from https://text.pollinations.ai/openai. Current official docs give Base URL https://gen.pollinations.ai and OpenAI SDK base_url https://gen.pollinations.ai/v1 for text, with image generation on the same host (/image/{prompt}, /v1/images/generations, /image/models). Generation requires a secret sk_ key and a pollen balance (402 INSUFFICIENT_BALANCE possible); there is no documented standing anonymous free allowance on gen — Quest (earned) pollen is restricted until a first purchase (QUEST_POLLEN_RESTRICTED) and referral Quest credit ($2 per referred user who tops up more than $2) is earned credit, not a standing free tier. The legacy text host now lists only openai-fast and appears nowhere in the current gen docs.",
     "source_ids": [
       "pollinations-docs",
-      "pollinations-models",
-      "awesome-free-ai"
+      "pollinations-models"
     ],
-    "status": "verified",
-    "value": "https://text.pollinations.ai/openai",
-    "verified": "2026-11-26"
+    "status": "changed",
+    "value": "https://gen.pollinations.ai/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 1,
   "candidates": [
     {
       "model": "sana",
       "model_name": "DreamShaper 8 LCM (Pollinations, legacy sana alias)",
-      "notes": "Cannot determine free tier status",
+      "notes": "Image modality. On gen, community/tomdacatto/sana (\"Sana Sprint (Free)\") has paid_only=false and pollen pricing with no rates, per_user_rpm=null, but a different ID from the candidate provider_model_id sana, so it cannot be substituted without changing the ID. Legacy anomaly: image.pollinations.ai/models still lists [\"sana\"] today and an anonymous legacy probe returned a JPEG, then an official FREE_LIMIT error (\"1 image every 45 seconds per IP\") — but that legacy host is absent from the current official gen docs/catalog, so sana is not counted free on the canonical gen api_base. Legacy text.pollinations.ai/models contains no sana (text-only stub listing openai-fast).",
       "provider_model_id": "sana",
       "source_ids": [
         "pollinations-docs",
         "pollinations-models",
-        "awesome-free-ai"
+        "pollinations-models-sana-search"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -31,25 +31,31 @@
   "provider": "pollinations",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
+      "accessed": "2026-12-10",
       "id": "pollinations-docs",
-      "title": "Pollinations API Docs",
+      "title": "Pollinations API Docs (gen.pollinations.ai)",
       "url": "https://gen.pollinations.ai/docs"
     },
     {
-      "accessed": "2026-11-26",
+      "accessed": "2026-12-10",
       "id": "pollinations-models",
-      "title": "Pollinations Models Endpoint",
-      "url": "https://text.pollinations.ai/models"
+      "title": "Pollinations live model catalog (gen.pollinations.ai/v1/models)",
+      "url": "https://gen.pollinations.ai/v1/models"
     },
     {
-      "accessed": "2026-11-26",
-      "id": "awesome-free-ai",
-      "title": "Pollinations.AI free tier — awesome-free-ai-coding",
-      "url": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/pollinations/"
+      "accessed": "2026-12-10",
+      "id": "pollinations-models-sana-search",
+      "title": "Pollinations model search for sana with reliability=all",
+      "url": "https://gen.pollinations.ai/v1/models?query=sana&reliability=all"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "pollinations-legacy-image-models",
+      "title": "Legacy Pollinations image models endpoint (image.pollinations.ai/models)",
+      "url": "https://image.pollinations.ai/models"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 1,
   "schema_version": 1,
   "sources": [
@@ -61,6 +67,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "needs_followup": 1
+    "rejected": 1
   }
 }

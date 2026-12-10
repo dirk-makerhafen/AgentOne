@@ -1,262 +1,243 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Current docs list per-model endpoints under https://opencode.ai/inference/openai/v1 (models list at https://opencode.ai/inference/v1/models). The provider file's https://opencode.ai/zen/v1 also served the same unauthenticated models list on 2026-12-10 and zen/v1/chat/completions routed identically to inference/openai/v1/chat/completions (both returned the free-usage-limit error for the shared public-key probe), so zen/v1 remains a working alias, but inference/openai/v1 is the documented canonical base.",
     "source_ids": [
-      "opencode-zen-source-0"
+      "zen-docs",
+      "zen-models-api"
     ],
     "status": "verified",
     "value": "https://opencode.ai/inference/openai/v1",
-    "verified": "2026-11-28"
+    "verified": "2026-12-10"
   },
   "candidate_count": 19,
   "candidates": [
     {
-      "conditions": "Free tier access",
+      "conditions": "Free via the OpenCode client only (api_key \"public\" in OpenCode; docs state free-tier chat models require OpenCode, other clients need paid models or Go); free for a limited time; stealth model, team collecting feedback to improve the model; during the free period collected data may be used to improve the model",
       "model": "big-pickle",
       "model_name": "Big Pickle",
       "provider_model_id": "big-pickle",
       "source_ids": [
-        "opencode-zen-source-0",
-        "opencode-zen-source-1",
-        "opencode-zen-source-2",
-        "opencode-zen-source-3"
+        "zen-docs",
+        "zen-models-api"
       ],
       "verdict": "free",
-      "verified": "2026-11-28"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free via the OpenCode client only (api_key \"public\" in OpenCode; docs state free-tier chat models require OpenCode, other clients need paid models or Go); free for a limited time; provider follows a zero-retention policy and does not use data for model training",
       "model": "deepseek-v4-1-flash",
       "model_name": "DeepSeek V4.1 Flash Free",
       "provider_model_id": "deepseek-v4.1-flash-free",
       "source_ids": [
-        "opencode-zen-source-0",
-        "opencode-zen-source-1",
-        "opencode-zen-source-2",
-        "opencode-zen-source-3"
+        "zen-docs",
+        "zen-models-api"
       ],
       "verdict": "free",
-      "verified": "2026-11-28"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier access",
-      "model": "flint-40b",
-      "model_name": "Flint 40B Free",
-      "provider_model_id": "flint-40b-free",
+      "conditions": "Free via the OpenCode client only (api_key \"public\" in OpenCode; docs state free-tier chat models require OpenCode, other clients need paid models or Go); free for a limited time; team collecting feedback to improve the model; during the free period collected data may be used to improve the model and is retained for 30 days",
+      "model": "flint",
+      "model_name": "Flint 1.1 Free",
+      "notes": "New candidate replacing stale flint-40b from the 2026-11-28 review; current official ID is flint-v1.1-free.",
+      "provider_model_id": "flint-v1.1-free",
       "source_ids": [
-        "opencode-zen-source-0",
-        "opencode-zen-source-1",
-        "opencode-zen-source-2",
-        "opencode-zen-source-3"
+        "zen-docs",
+        "zen-models-api"
       ],
       "verdict": "free",
-      "verified": "2026-11-28"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier access",
       "model": "glm-4-7",
       "model_name": "GLM-4.7",
       "provider_model_id": "glm-4.7",
       "source_ids": [
-        "opencode-zen-source-0",
-        "opencode-zen-source-1",
-        "opencode-zen-source-2",
-        "opencode-zen-source-3"
+        "zen-docs",
+        "zen-models-api"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier access",
       "model": "glm-5",
       "model_name": "GLM-5",
       "provider_model_id": "glm-5",
       "source_ids": [
-        "opencode-zen-source-0",
-        "opencode-zen-source-1",
-        "opencode-zen-source-2",
-        "opencode-zen-source-3"
+        "zen-docs",
+        "zen-models-api"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier access",
       "model": "grok-code",
       "model_name": "Grok Code Fast 1",
       "provider_model_id": "grok-code",
       "source_ids": [
-        "opencode-zen-source-0",
-        "opencode-zen-source-1",
-        "opencode-zen-source-2",
-        "opencode-zen-source-3"
+        "zen-docs",
+        "zen-models-api"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free via the OpenCode client only (api_key \"public\" in OpenCode; docs state free-tier chat models require OpenCode, other clients need paid models or Go); free for a limited time; provider follows a zero-retention policy and does not use data for model training",
       "model": "hy4-flash",
       "model_name": "Hy4 flash Free",
       "provider_model_id": "hy4-flash-free",
       "source_ids": [
-        "opencode-zen-source-0",
-        "opencode-zen-source-1",
-        "opencode-zen-source-2",
-        "opencode-zen-source-3"
+        "zen-docs",
+        "zen-models-api"
       ],
       "verdict": "free",
-      "verified": "2026-11-28"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free via the OpenCode client only (api_key \"public\" in OpenCode; docs state free-tier chat models require OpenCode, other clients need paid models or Go); free for a limited time; stealth model, team collecting feedback to improve the model; during the free period collected data is retained and used to improve the model",
       "model": "iceman",
       "model_name": "Iceman Free",
       "provider_model_id": "iceman-free",
       "source_ids": [
-        "opencode-zen-source-0",
-        "opencode-zen-source-1",
-        "opencode-zen-source-2",
-        "opencode-zen-source-3"
+        "zen-docs",
+        "zen-models-api"
       ],
       "verdict": "free",
-      "verified": "2026-11-28"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free via the OpenCode client only (api_key \"public\" in OpenCode; docs state free-tier chat models require OpenCode, other clients need paid models or Go); free for a limited time; limited-time free Jev 1.13, called via the SystemOne endpoint (https://opencode.ai/inference/systemone/v1/systemone) rather than chat completions; docs price the free variant Free/Free",
       "model": "jev-1-13",
       "model_name": "Jev 1.13 Free",
       "provider_model_id": "jev-1.13-free",
       "source_ids": [
-        "opencode-zen-source-0",
-        "opencode-zen-source-1",
-        "opencode-zen-source-2",
-        "opencode-zen-source-3"
+        "zen-docs",
+        "zen-models-api"
       ],
       "verdict": "free",
-      "verified": "2026-11-28"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free via the OpenCode client only (api_key \"public\" in OpenCode; docs state free-tier chat models require OpenCode, other clients need paid models or Go); free for a limited time; team using the period to collect feedback",
       "model": "mimo-v2-6-flash",
       "model_name": "MiMo-V2.6-Flash Free",
       "provider_model_id": "mimo-v2.6-flash-free",
       "source_ids": [
-        "opencode-zen-source-0",
-        "opencode-zen-source-1",
-        "opencode-zen-source-2",
-        "opencode-zen-source-3"
+        "zen-docs",
+        "zen-models-api"
       ],
       "verdict": "free",
-      "verified": "2026-11-28"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier access",
       "model": "minimax-m2-1",
       "model_name": "MiniMax M2.1",
       "provider_model_id": "minimax-m2.1",
       "source_ids": [
-        "opencode-zen-source-0",
-        "opencode-zen-source-1",
-        "opencode-zen-source-2",
-        "opencode-zen-source-3"
+        "zen-docs",
+        "zen-models-api"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Paid Zen/Console model: listed in the current models endpoint and pricing table at $0.30 input / $1.20 output per 1M tokens (cached read $0.06); paid models can be used from other clients, free-tier models cannot",
+      "gate": "Paid OpenCode Console credits / paid Zen API key required; no free public-key/OpenCode-client lane",
       "model": "minimax-m2-5",
       "model_name": "MiniMax M2.5",
+      "notes": "Docs deprecated-models table lists MiniMax M2.5 deprecated 2026-08-05, but it remains in the live models endpoint and pricing table today, so recorded payment_gated rather than removed.",
       "provider_model_id": "minimax-m2.5",
       "source_ids": [
-        "opencode-zen-source-0",
-        "opencode-zen-source-1",
-        "opencode-zen-source-2",
-        "opencode-zen-source-3"
+        "zen-docs",
+        "zen-models-api"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "payment_gated",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free via the OpenCode client only (api_key \"public\" in OpenCode; docs state free-tier chat models require OpenCode, other clients need paid models or Go); free for a limited time; only available in certain regions and has its own daily request limit (no numeric limit published); not used for model training, data retained for 30 days",
+      "model": "muse-ember-1-1",
+      "model_name": "Muse Ember 1.1 Free",
+      "notes": "New candidate since the 2026-11-28 review; current official ID muse-ember-1.1-free, priced Free/Free with free cached read.",
+      "provider_model_id": "muse-ember-1.1-free",
+      "source_ids": [
+        "zen-docs",
+        "zen-models-api"
+      ],
+      "verdict": "free",
+      "verified": "2026-12-10"
+    },
+    {
+      "conditions": "Free via the OpenCode client only (api_key \"public\" in OpenCode; docs state free-tier chat models require OpenCode, other clients need paid models or Go); free for a limited time; runs on NVIDIA free endpoints under NVIDIA API Trial Terms: trial use only, do not submit personal or confidential data, use is logged for security and to improve NVIDIA products/services (logged session data not linked to identity)",
       "model": "nemotron-3-5-lightning",
       "model_name": "Nemotron 3.5 Lightning Free",
       "provider_model_id": "nemotron-3.5-lightning-free",
       "source_ids": [
-        "opencode-zen-source-0",
-        "opencode-zen-source-1",
-        "opencode-zen-source-2",
-        "opencode-zen-source-3"
+        "zen-docs",
+        "zen-models-api"
       ],
       "verdict": "free",
-      "verified": "2026-11-28"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free via the OpenCode client only (api_key \"public\" in OpenCode; docs state free-tier chat models require OpenCode, other clients need paid models or Go); free for a limited time; runs on NVIDIA free endpoints under NVIDIA API Trial Terms: trial use only, do not submit personal or confidential data, use is logged for security and to improve NVIDIA products/services (logged session data not linked to identity)",
       "model": "nemotron-3-5-super-vl",
       "model_name": "Nemotron 3.5 Super VL Free",
       "provider_model_id": "nemotron-3.5-super-vl-free",
       "source_ids": [
-        "opencode-zen-source-0",
-        "opencode-zen-source-1",
-        "opencode-zen-source-2",
-        "opencode-zen-source-3"
+        "zen-docs",
+        "zen-models-api"
       ],
       "verdict": "free",
-      "verified": "2026-11-28"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier access",
       "model": "nemotron-3-super",
       "model_name": "Nemotron 3 Super Free",
       "provider_model_id": "nemotron-3-super-free",
       "source_ids": [
-        "opencode-zen-source-0",
-        "opencode-zen-source-1",
-        "opencode-zen-source-2",
-        "opencode-zen-source-3"
+        "zen-docs",
+        "zen-models-api"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free via the OpenCode client only (api_key \"public\" in OpenCode; docs state free-tier chat models require OpenCode, other clients need paid models or Go); free for a limited time; stealth model, team collecting feedback to improve the model; during the free period collected data is retained and used to improve the model",
       "model": "seaglass-alpha",
       "model_name": "Seaglass Alpha Free",
       "provider_model_id": "seaglass-alpha-free",
       "source_ids": [
-        "opencode-zen-source-0",
-        "opencode-zen-source-1",
-        "opencode-zen-source-2",
-        "opencode-zen-source-3"
+        "zen-docs",
+        "zen-models-api"
       ],
       "verdict": "free",
-      "verified": "2026-11-28"
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Free via the OpenCode client only (api_key \"public\" in OpenCode; docs state free-tier chat models require OpenCode, other clients need paid models or Go); free for a limited time; has its own daily request limit (no numeric limit published); provider does not use data for model training, but requests are retained and may be reviewed by the provider to detect misuse",
       "model": "subq-savant-1-4",
       "model_name": "SubQ Savant 1.4 Free",
-      "provider_model_id": "subq-savant-1.4-free"
+      "notes": "New candidate since the 2026-11-28 review; current official ID subq-savant-1.4-free, priced Free/Free with free cached read.",
+      "provider_model_id": "subq-savant-1.4-free",
+      "source_ids": [
+        "zen-docs",
+        "zen-models-api"
+      ],
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
-      "model": "tinsel-alpha",
-      "model_name": "Tinsel Alpha Free",
-      "provider_model_id": "tinsel-alpha-free"
-    },
-    {
-      "conditions": "Free tier access",
       "model": "trinity-large",
       "model_name": "Trinity Large Preview",
       "provider_model_id": "trinity-large-preview-free",
       "source_ids": [
-        "opencode-zen-source-0",
-        "opencode-zen-source-1",
-        "opencode-zen-source-2",
-        "opencode-zen-source-3"
+        "zen-docs",
+        "zen-models-api"
       ],
-      "verdict": "free",
-      "verified": "2026-11-28"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -264,32 +245,26 @@
   "provider": "opencode-zen",
   "review_sources": [
     {
-      "accessed": "2026-11-28",
-      "id": "opencode-zen-source-0",
-      "title": "opencode.ai",
-      "url": "https://opencode.ai/zen"
+      "accessed": "2026-12-10",
+      "id": "zen-docs",
+      "title": "OpenCode Zen (Console) models, pricing, free models and privacy",
+      "url": "https://opencode.ai/docs/zen/"
     },
     {
-      "accessed": "2026-11-28",
-      "id": "opencode-zen-source-1",
-      "title": "opencode.ai",
-      "url": "https://opencode.ai/go"
+      "accessed": "2026-12-10",
+      "id": "zen-models-api",
+      "title": "OpenCode Zen unauthenticated models list (probed 2026-12-10; same payload served at the documented https://opencode.ai/inference/v1/models)",
+      "url": "https://opencode.ai/zen/v1/models"
     },
     {
-      "accessed": "2026-11-28",
-      "id": "opencode-zen-source-2",
-      "title": "opencode.ai",
-      "url": "https://opencode.ai/auth"
-    },
-    {
-      "accessed": "2026-11-28",
-      "id": "opencode-zen-source-3",
-      "title": "www.freellms.org",
-      "url": "https://www.freellms.org/providers/opencode"
+      "accessed": "2026-12-10",
+      "id": "models-docs",
+      "title": "OpenCode models docs — free models definition",
+      "url": "https://opencode.ai/docs/models/"
     }
   ],
-  "reviewed_at": "2026-11-28",
-  "reviewed_count": 17,
+  "reviewed_at": "2026-12-10",
+  "reviewed_count": 19,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -300,6 +275,8 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 17
+    "free": 12,
+    "payment_gated": 1,
+    "rejected": 6
   }
 }

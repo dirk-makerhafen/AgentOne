@@ -1,57 +1,71 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Generated candidate base https://api.llmtr.com/v1 does not resolve (DNS failure on 2026-12-10). Official vendor site is llmtr.com; documented and probed base is https://llmtr.com/v1 (GET /v1/models HTTP 200 anonymous, GET /v1/models/<id> HTTP 200, POST /v1/chat/completions without key HTTP 401 Missing API key).",
     "source_ids": [
-      "freellmapi-catalog"
+      "models-api",
+      "chat-docs"
     ],
-    "status": "unverifiable",
-    "value": "https://api.llmtr.com/v1"
+    "status": "changed",
+    "value": "https://llmtr.com/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 4,
   "candidates": [
     {
+      "conditions": "LLMTR account + API key; $0 prompt/completion pricing in live /v1/models; offered free with a daily usage quota (numeric quota not published); no credit deducted for this model",
       "model": "gpt-oss-safeguard-20b",
       "model_name": "GPT OSS Safeguard 20B (LLMTR)",
-      "notes": "Cannot determine free tier status",
+      "notes": "Model page: 'It is offered free with a daily usage quota.' No end date stated. LLMTR errors docs list one-time top-up verification (402 top_up_required/account_verification_required) for some free models; not documented for this ID.",
       "provider_model_id": "openai/gpt-oss-safeguard-20b",
       "source_ids": [
-        "freellmapi-catalog"
+        "models-api",
+        "model-gpt-oss-safeguard-20b"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "LLMTR account + API key; $0.00 per 1M input and output tokens, no credit deducted; daily usage quota (HTTP 429 with Retry-After at limit; numeric quota not published)",
       "model": "nemotron-3-5-super-vl",
       "model_name": "Nemotron 3.5 Super VL (Free)",
-      "notes": "Cannot determine free tier status",
+      "notes": "Exact free ID nvidia/nemotron-3.5-super-vl-free, distinct from metered nvidia/nemotron-3.5-super-vl. Official guide onboarding is account + key only, no balance preload stated. Errors docs list top-up verification for some (other) free models; not documented for this ID.",
       "provider_model_id": "nvidia/nemotron-3.5-super-vl-free",
       "source_ids": [
-        "freellmapi-catalog"
+        "models-api",
+        "model-nemotron-3-5-super-vl-free",
+        "nemotron-vl-free-guide"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "LLMTR account + API key; $0 prompt/completion pricing in live /v1/models; free tier with daily usage quota (numeric quota not published), limited until next day once reached",
       "model": "nemotron-3-ultra-550b-a55b",
       "model_name": "Nemotron 3 Ultra 550B (LLMTR)",
-      "notes": "Cannot determine free tier status",
+      "notes": "Exact free ID nvidia/nemotron-3-ultra-550b-a55b, distinct from metered nvidia/nemotron-3-ultra-550b-a55b-262k ($0.50/$2.20 per 1M). Docs table: free row billing 'Free, daily quota'. No end date stated for the free row. Errors docs list top-up verification for some free models; not documented for this ID.",
       "provider_model_id": "nvidia/nemotron-3-ultra-550b-a55b",
       "source_ids": [
-        "freellmapi-catalog"
+        "models-api",
+        "model-nemotron-3-ultra-550b-a55b",
+        "nemotron-ultra-docs"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "LLMTR account + API key; $0 prompt/completion pricing in live /v1/models; offered free with a daily usage quota renewing daily (numeric quota not published)",
       "model": "qwen3-8-27b",
       "model_name": "Qwen3.8 27B (LLMTR)",
-      "notes": "Cannot determine free tier status",
+      "notes": "Exact ID qwen/qwen3.8-27b-free, distinct from heabsy/qwen3.8-27b-heabsy-free (sponsored row free only until 2026-11-02, with a one-time account_verification_required top-up documented). Model page states Qwen3.8 27B free row runs on quota with no end date set. Errors docs list top-up verification for some free models; not documented for this ID.",
       "provider_model_id": "qwen/qwen3.8-27b-free",
       "source_ids": [
-        "freellmapi-catalog"
+        "models-api",
+        "model-qwen3-8-27b-free",
+        "qwen-daily-quota-blog"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -59,13 +73,67 @@
   "provider": "llmtr",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "freellmapi-catalog",
-      "title": "LLMTR API",
-      "url": "https://freellmapi.com"
+      "accessed": "2026-12-10",
+      "id": "models-api",
+      "title": "LLMTR anonymous model discovery API (GET /v1/models)",
+      "url": "https://llmtr.com/v1/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "chat-docs",
+      "title": "LLMTR Chat Completions gateway docs (POST https://llmtr.com/v1/chat/completions)",
+      "url": "https://llmtr.com/docs/en/gateway/chat-completions/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-gpt-oss-safeguard-20b",
+      "title": "GPT-OSS Safeguard 20B model page (openai/gpt-oss-safeguard-20b)",
+      "url": "https://llmtr.com/en/models/openai/gpt-oss-safeguard-20b"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-nemotron-3-5-super-vl-free",
+      "title": "Nemotron 3.5 Super VL (Free) model page (nvidia/nemotron-3.5-super-vl-free)",
+      "url": "https://llmtr.com/en/models/nvidia/nemotron-3.5-super-vl-free"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-nemotron-3-ultra-550b-a55b",
+      "title": "Nemotron 3 Ultra 550B A55B model page (nvidia/nemotron-3-ultra-550b-a55b)",
+      "url": "https://llmtr.com/en/models/nvidia/nemotron-3-ultra-550b-a55b"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-qwen3-8-27b-free",
+      "title": "Qwen3.8 27B model page (qwen/qwen3.8-27b-free)",
+      "url": "https://llmtr.com/en/models/qwen/qwen3.8-27b-free"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "nemotron-vl-free-guide",
+      "title": "Free Nemotron 3.5 Super VL API guide ($0.00/1M, daily quota, HTTP 429 at limit)",
+      "url": "https://llmtr.com/en/blog/nemotron-3-5-super-vl-ucretsiz-api"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "nemotron-ultra-docs",
+      "title": "Nemotron 3 Ultra docs: free daily-quota row vs metered 262K row",
+      "url": "https://llmtr.com/docs/en/gateway/nemotron-3-ultra-550b-a55b-262k/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "qwen-daily-quota-blog",
+      "title": "qwen/qwen3.8-27b-free daily quota management (official LLMTR blog)",
+      "url": "https://llmtr.com/en/blog/qwen3-8-27b-free-gunluk-kota-ve-rate-limit-yonetimi"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "errors-docs",
+      "title": "LLMTR Errors docs (402 top_up_required / account_verification_required for some free models)",
+      "url": "https://llmtr.com/docs/en/gateway/errors/"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 4,
   "schema_version": 1,
   "sources": [
@@ -77,6 +145,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "needs_followup": 4
+    "free": 4
   }
 }

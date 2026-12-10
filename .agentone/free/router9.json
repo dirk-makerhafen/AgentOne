@@ -1,85 +1,95 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Live unauthenticated GET https://api.router9.com/v1/models returned 200 on 2026-12-10 listing all six candidate IDs; chat completions without a key return 401 Missing authorization header.",
     "source_ids": [
-      "router9-models",
+      "router9-models-doc",
       "router9-credits",
-      "router9-rate-limits"
+      "router9-rate-limiting"
     ],
     "status": "verified",
     "value": "https://api.router9.com/v1",
-    "verified": "2026-11-26"
+    "verified": "2026-12-10"
   },
   "candidate_count": 6,
   "candidates": [
     {
-      "conditions": "Free-tier model accessible on Free plan. Consumes credits proportional to per-model token cost.",
       "model": "deepseek-v4-flash",
       "model_name": "DeepSeek V4 Flash 0731 (Router9)",
       "provider_model_id": "deepseek/deepseek-v4-flash",
       "source_ids": [
-        "router9-models"
+        "router9-model-catalog",
+        "router9-models-doc",
+        "router9-models-api",
+        "router9-credits"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
       "model": "deepseek-v4-pro",
       "model_name": "DeepSeek V4 Pro (Router9)",
       "provider_model_id": "deepseek/deepseek-v4-pro",
       "source_ids": [
-        "router9-models"
+        "router9-model-catalog",
+        "router9-models-doc",
+        "router9-models-api",
+        "router9-credits"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Candidate model; model routing is per-deployment. May be available as free-tier depending on admin configuration. Requires API key.",
       "model": "glm-5-2",
       "model_name": "GLM 5.2 (Router9)",
-      "notes": "Router9 model access is configured per-deployment; only models flagged as free-tier are accessible on Free plan.",
       "provider_model_id": "z-ai/glm-5.2",
       "source_ids": [
-        "router9-models"
+        "router9-model-catalog",
+        "router9-models-doc",
+        "router9-models-api",
+        "router9-credits"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier access",
       "model": "glm-5-3",
       "model_name": "GLM 5.3 (Router9)",
       "provider_model_id": "z-ai/glm-5.3",
       "source_ids": [
-        "router9-credits",
-        "router9-models"
+        "router9-model-catalog",
+        "router9-models-doc",
+        "router9-models-api",
+        "router9-credits"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Candidate model; model routing is per-deployment. May be available as free-tier depending on admin configuration. Requires API key.",
       "model": "qwen3-235b-a22b",
       "model_name": "Qwen3 235B A22B Instruct 2507 (Router9)",
-      "notes": "Router9 model access is configured per-deployment; only models flagged as free-tier are accessible on Free plan.",
       "provider_model_id": "qwen/qwen3-235b-a22b-2507",
       "source_ids": [
-        "router9-models"
+        "router9-model-catalog",
+        "router9-models-doc",
+        "router9-models-api",
+        "router9-credits"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier access",
       "model": "qwen3-8-flash",
       "model_name": "Qwen3.8 Flash (Router9)",
       "provider_model_id": "qwen/qwen3.8-flash",
       "source_ids": [
-        "router9-credits",
-        "router9-models"
+        "router9-model-catalog",
+        "router9-models-doc",
+        "router9-models-api",
+        "router9-credits"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -87,31 +97,49 @@
   "provider": "router9",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "router9-models",
-      "title": "Router9 Models API",
+      "accessed": "2026-12-10",
+      "id": "router9-models-doc",
+      "title": "Router9 Models API — model access by plan",
       "url": "https://www.router9.com/docs/api-reference/models"
     },
     {
-      "accessed": "2026-11-26",
+      "accessed": "2026-12-10",
+      "id": "router9-model-catalog",
+      "title": "Router9 model catalog — price and Free Tier column",
+      "url": "https://www.router9.com/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "router9-models-api",
+      "title": "Router9 live GET /v1/models (public, no authentication)",
+      "url": "https://api.router9.com/v1/models"
+    },
+    {
+      "accessed": "2026-12-10",
       "id": "router9-credits",
-      "title": "Router9 Credits & Usage",
+      "title": "Router9 Credits & Usage — quota by plan",
       "url": "https://www.router9.com/docs/token-plan/credits"
     },
     {
-      "accessed": "2026-11-26",
-      "id": "router9-rate-limits",
-      "title": "Router9 Rate Limiting",
+      "accessed": "2026-12-10",
+      "id": "router9-rate-limiting",
+      "title": "Router9 Rate Limiting — limits by plan",
       "url": "https://www.router9.com/docs/api-reference/rate-limiting"
     },
     {
-      "accessed": "2026-11-26",
-      "id": "freellmapi-router9-septor",
-      "title": "Router9 and Septor Labs — freellmapi-ai integration docs",
-      "url": "https://github.com/RyotaKun/freellmapi-ai/blob/main/docs/router9-septor.md"
+      "accessed": "2026-12-10",
+      "id": "router9-billing",
+      "title": "Router9 Billing & Plans — pricing plans",
+      "url": "https://www.router9.com/docs/token-plan/billing"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "router9-pricing",
+      "title": "Router9 pricing — Free tier models only",
+      "url": "https://www.router9.com/pricing"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 6,
   "schema_version": 1,
   "sources": [
@@ -123,7 +151,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 5,
-    "rejected": 1
+    "rejected": 6
   }
 }

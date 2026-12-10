@@ -24,20 +24,6 @@
     },
     {
       "conditions": "Free :free variant; OpenRouter account + API key required; no card required to use free models (purchasing >=10 credits raises daily free limit); subject to account-wide free-model limits (20 RPM, 50 RPD, or 1000 RPD after >=10 lifetime credits purchased)",
-      "model": "ernie-5-5-flash",
-      "model_name": "ernie-5-5-flash",
-      "provider_model_id": "baidu/ernie-5.5-flash-preview:free",
-      "source_ids": [
-        "models-api",
-        "limits",
-        "free-variant",
-        "quickstart"
-      ],
-      "verdict": "free",
-      "verified": "2026-12-06"
-    },
-    {
-      "conditions": "Free :free variant; OpenRouter account + API key required; no card required to use free models (purchasing >=10 credits raises daily free limit); subject to account-wide free-model limits (20 RPM, 50 RPD, or 1000 RPD after >=10 lifetime credits purchased)",
       "model": "flint",
       "model_name": "flint",
       "provider_model_id": "recursive/flint-v1.1:free",
@@ -194,7 +180,7 @@
     {
       "conditions": "Free :free variant; OpenRouter account + API key required; no card required to use free models (purchasing >=10 credits raises daily free limit); subject to account-wide free-model limits (20 RPM, 50 RPD, or 1000 RPD after >=10 lifetime credits purchased)",
       "model": "lfm-3-1-7b",
-      "model_name": "lfm-3-1-7b",
+      "model_name": "LFM3 1.7B (OpenRouter)",
       "provider_model_id": "liquid/lfm-3-1.7b:free",
       "source_ids": [
         "models-api",
@@ -204,6 +190,11 @@
       ],
       "verdict": "free",
       "verified": "2026-12-06"
+    },
+    {
+      "model": "muse-ember-1-1",
+      "model_name": "muse-ember-1-1",
+      "provider_model_id": "meta/muse-ember-1.1:free"
     },
     {
       "conditions": "Free :free variant; OpenRouter account + API key required; no card required to use free models (purchasing >=10 credits raises daily free limit); subject to account-wide free-model limits (20 RPM, 50 RPD, or 1000 RPD after >=10 lifetime credits purchased)",
@@ -471,7 +462,7 @@
     }
   ],
   "reviewed_at": "2026-12-06",
-  "reviewed_count": 35,
+  "reviewed_count": 34,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -482,7 +473,7 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 12,
+    "free": 11,
     "rejected": 23
   }
 }

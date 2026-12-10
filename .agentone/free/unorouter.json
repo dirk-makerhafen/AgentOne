@@ -2,10 +2,13 @@
   "_generated_by": "registry.catalog",
   "api_base": {
     "source_ids": [
-      "freellmapi-catalog"
+      "quickstart",
+      "platform-api",
+      "v1-models"
     ],
-    "status": "unverifiable",
-    "value": "https://api.unorouter.com/v1"
+    "status": "verified",
+    "value": "https://api.unorouter.com/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 2,
   "candidates": [
@@ -16,28 +19,39 @@
       },
       "model": "glm-5-3",
       "model_name": "GLM 5.3 (UnoRouter free)",
-      "notes": "Router service, paid only",
       "provider_model_id": "glm-5.3:free",
       "source_ids": [
-        "freellmapi-catalog"
+        "pricing-catalog",
+        "catalog-model",
+        "v1-models",
+        "platform-api",
+        "models-and-pricing"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Free :free lane; account + API key required (API requests always need a key created on the Tokens page); no credit card needed to start and :free models never use/deduct balance, so no preload or payment precondition; some upstream providers train on inputs and require a one-time consent before requests reach them",
       "limits": {
         "rpm": 1,
         "rpm_model": 1
       },
       "model": "glm-5-3-flash",
       "model_name": "GLM 5.3 Flash (UnoRouter free)",
-      "notes": "Router service, paid only",
+      "notes": "Live catalog and /v1/models entries on 2026-12-10: is_free=true, online=true, input_price=0, output_price=0, with multiple *-glm-5.3-flash-free provider groups at $0. Free-model cap is 1 request per minute per free model per user (429 + Retry-After beyond that); the unsuffixed glm-5.3-flash is the separate paid variant.",
       "provider_model_id": "glm-5.3-flash:free",
       "source_ids": [
-        "freellmapi-catalog"
+        "pricing-catalog",
+        "catalog-model",
+        "v1-models",
+        "quickstart",
+        "models-and-pricing",
+        "rate-limits",
+        "account-and-billing",
+        "homepage"
       ],
-      "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -45,13 +59,61 @@
   "provider": "unorouter",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "freellmapi-catalog",
-      "title": "UnoRouter API",
-      "url": "https://freellmapi.com"
+      "accessed": "2026-12-10",
+      "id": "homepage",
+      "title": "UnoRouter homepage (FAQ: :free models cost nothing, ~1 req/min per model, no credit card needed to start)",
+      "url": "https://unorouter.com/en"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "quickstart",
+      "title": "UnoRouter Quickstart (base URL https://api.unorouter.com/v1; API requests always need a key; models ending in :free cost nothing, any other model uses your balance)",
+      "url": "https://unorouter.com/en/docs/platform/quickstart"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models-and-pricing",
+      "title": "UnoRouter Models & Pricing (:free models route only to free providers and never use your balance; a model leaves the catalog only when every channel is out)",
+      "url": "https://unorouter.com/en/docs/platform/models-and-pricing"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "rate-limits",
+      "title": "UnoRouter Rate Limits & Errors (free-model cap: 1 request per minute, per free model, per user)",
+      "url": "https://unorouter.com/en/docs/platform/errors-and-rate-limits"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "account-and-billing",
+      "title": "UnoRouter Account & Billing (paid requests deduct from prepaid balance; :free models do not)",
+      "url": "https://unorouter.com/en/docs/platform/account-and-billing"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "platform-api",
+      "title": "UnoRouter Platform API (public catalog at GET /api/pricing/catalog needs no key; is_free marks models that never charge, online marks ones with a live provider right now)",
+      "url": "https://unorouter.com/en/docs/platform/platform-api"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "pricing-catalog",
+      "title": "UnoRouter public pricing catalog, live response probed 2026-12-10 (HTTP 200; counts ~284 models / ~156 free / 128 paid; per-model is_free, online, input/output prices)",
+      "url": "https://api.unorouter.com/api/pricing/catalog"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "catalog-model",
+      "title": "UnoRouter per-model catalog endpoint, probed 2026-12-10 as GET /api/pricing/catalog/model?model=<id> (HTTP 200 for both candidates, with is_free/online/enable_groups/auto_chain)",
+      "url": "https://api.unorouter.com/api/pricing/catalog/model"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "v1-models",
+      "title": "UnoRouter OpenAI-compatible model list, live response probed 2026-12-10 (HTTP 200, 304 model IDs including 156 ending in :free)",
+      "url": "https://api.unorouter.com/v1/models"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 2,
   "schema_version": 1,
   "sources": [
@@ -63,6 +125,7 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "rejected": 2
+    "free": 1,
+    "rejected": 1
   }
 }

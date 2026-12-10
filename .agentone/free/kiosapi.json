@@ -1,56 +1,67 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Changed from the previously verified https://api.kiosapi.com/v1: current official docs (API Base URL page and every example on the Free Models page) specify https://kiosapi.com/v1/, and api.kiosapi.com no longer resolves (curl exit 6 / DNS error on 2026-12-10), while https://kiosapi.com/v1/models responds (401 Invalid token without a key). Free tier still exists: KiosAPI account + API key created in the Free group (multiplier 0) + one-time Telegram verification via @kiosapi_verif_bot; no balance/payment precondition is stated for the Free group, and no numeric RPM/RPD/token quota is documented (only unspecified shared-capacity rate limits, no SLA).",
     "source_ids": [
-      "kiosapi-docs"
+      "api-base-url",
+      "free-models"
     ],
-    "status": "verified",
-    "value": "https://api.kiosapi.com/v1",
-    "verified": "2026-11-27"
+    "status": "changed",
+    "value": "https://kiosapi.com/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 3,
   "candidates": [
     {
-      "conditions": "Free model with Telegram verification; account required",
       "limits": {
         "rpd": 50
       },
       "model": "gemma-4-26b",
       "model_name": "Gemma 4 26B A4B (KiosAPI)",
+      "notes": "Token-groups docs call the pricing page the live authoritative list of every model and its group. The generated candidate limit rpd=50 comes only from a third-party catalog lead; no official KiosAPI page documents a numeric free quota, so no limits are recorded.",
       "provider_model_id": "google/gemma-4-26b",
       "source_ids": [
-        "kiosapi-docs"
+        "pricing",
+        "pricing-api",
+        "token-groups",
+        "free-models"
       ],
-      "verdict": "free",
-      "verified": "2026-11-27"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free model with Telegram verification; account required",
       "limits": {
         "rpd": 50
       },
       "model": "glm-4-7-flash",
       "model_name": "GLM 4.7 Flash (KiosAPI)",
+      "notes": "Free-models docs example now serves glm-5.3-flash-free via https://kiosapi.com/v1/chat/completions with a Free-group, Telegram-verified key. No official numeric RPM/RPD/token limit for the Free group is documented.",
       "provider_model_id": "zai/glm-4.7-flash",
       "source_ids": [
-        "kiosapi-docs"
+        "pricing",
+        "pricing-api",
+        "token-groups",
+        "free-models"
       ],
-      "verdict": "free",
-      "verified": "2026-11-27"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free model with Telegram verification; account required",
       "limits": {
         "rpd": 50
       },
       "model": "sea-lion-27b",
       "model_name": "Gemma SEA-LION v4 27B (KiosAPI)",
+      "notes": "Token-groups docs call the pricing page the live authoritative list of every model and its group. The generated candidate limit rpd=50 comes only from a third-party catalog lead; no official KiosAPI page documents a numeric free quota, so no limits are recorded.",
       "provider_model_id": "aisingapore/sea-lion-27b",
       "source_ids": [
-        "kiosapi-docs"
+        "pricing",
+        "pricing-api",
+        "token-groups",
+        "free-models"
       ],
-      "verdict": "free",
-      "verified": "2026-11-27"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -58,13 +69,37 @@
   "provider": "kiosapi",
   "review_sources": [
     {
-      "accessed": "2026-11-27",
-      "id": "kiosapi-docs",
-      "title": "KiosAPI Free Models and Telegram Verification",
+      "accessed": "2026-12-10",
+      "id": "free-models",
+      "title": "Free Models and Telegram Verification",
       "url": "https://docs.kiosapi.com/getting-started/free-models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "token-groups",
+      "title": "Choosing a Token Group",
+      "url": "https://docs.kiosapi.com/getting-started/token-groups"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "api-base-url",
+      "title": "API Base URL",
+      "url": "https://docs.kiosapi.com/api-base-url"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "pricing",
+      "title": "Models & Pricing",
+      "url": "https://kiosapi.com/pricing"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "pricing-api",
+      "title": "KiosAPI public pricing catalog (data behind the Models & Pricing page)",
+      "url": "https://kiosapi.com/api/pricing"
     }
   ],
-  "reviewed_at": "2026-11-27",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 3,
   "schema_version": 1,
   "sources": [
@@ -76,6 +111,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 3
+    "rejected": 3
   }
 }

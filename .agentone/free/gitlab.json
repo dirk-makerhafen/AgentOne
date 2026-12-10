@@ -1,13 +1,13 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
-    "notes": "Self-managed instances only. Requires feature flag access_rest_chat to be enabled. Proxied to AI Gateway.",
+    "notes": "Provider metadata lists https://gitlab.com/api/v4 and the official Duo Chat completions API docs show POST /api/v4/chat/completions (proxied to the AI Gateway), but the same docs state that on GitLab.com this API is for internal use only and on Self-Managed it requires the access_rest_chat feature flag (the docs prerequisites also require GitLab team membership). There is no public Duo Chat model API base for normal users; Agentic Chat models are selected in the GitLab UI/IDE within a GitLab Credits-billed namespace, so the candidate base URL cannot be verified as a usable public API.",
     "source_ids": [
       "gitlab-duo-chat-api"
     ],
     "status": "unverifiable",
-    "value": "POST /api/v4/chat/completions (self-managed only)",
-    "verified": "2026-11-26"
+    "value": "https://gitlab.com/api/v4",
+    "verified": "2026-12-10"
   },
   "candidate_count": 11,
   "candidates": [
@@ -16,110 +16,145 @@
       "model_name": "Agentic Chat (GPT-5.2)",
       "provider_model_id": "duo-chat-gpt-5-2",
       "source_ids": [
-        "gitlab-duo-pricing"
+        "gitlab-pricing",
+        "gitlab-credits",
+        "gitlab-agentic-chat",
+        "gitlab-duo-chat-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
       "model": "duo-chat-gpt-5-2-codex",
       "model_name": "Agentic Chat (GPT-5.2 Codex)",
       "provider_model_id": "duo-chat-gpt-5-2-codex",
       "source_ids": [
-        "gitlab-duo-pricing"
+        "gitlab-pricing",
+        "gitlab-credits",
+        "gitlab-agentic-chat",
+        "gitlab-duo-chat-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
       "model": "duo-chat-gpt-5-3-codex",
       "model_name": "Agentic Chat (GPT-5.3 Codex)",
       "provider_model_id": "duo-chat-gpt-5-3-codex",
       "source_ids": [
-        "gitlab-duo-pricing"
+        "gitlab-pricing",
+        "gitlab-credits",
+        "gitlab-agentic-chat",
+        "gitlab-duo-chat-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
       "model": "duo-chat-gpt-5-4",
       "model_name": "Agentic Chat (GPT-5.4)",
       "provider_model_id": "duo-chat-gpt-5-4",
       "source_ids": [
-        "gitlab-duo-pricing"
+        "gitlab-pricing",
+        "gitlab-credits",
+        "gitlab-agentic-chat",
+        "gitlab-duo-chat-api",
+        "gitlab-model-selection"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
       "model": "duo-chat-gpt-5-4-mini",
       "model_name": "Agentic Chat (GPT-5.4 Mini)",
       "provider_model_id": "duo-chat-gpt-5-4-mini",
       "source_ids": [
-        "gitlab-duo-pricing"
+        "gitlab-pricing",
+        "gitlab-credits",
+        "gitlab-agentic-chat",
+        "gitlab-duo-chat-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
       "model": "duo-chat-gpt-5-4-nano",
       "model_name": "Agentic Chat (GPT-5.4 Nano)",
       "provider_model_id": "duo-chat-gpt-5-4-nano",
       "source_ids": [
-        "gitlab-duo-pricing"
+        "gitlab-pricing",
+        "gitlab-credits",
+        "gitlab-agentic-chat",
+        "gitlab-duo-chat-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
       "model": "duo-chat-haiku-4-5",
       "model_name": "Agentic Chat (Claude Haiku 4.5)",
       "provider_model_id": "duo-chat-haiku-4-5",
       "source_ids": [
-        "gitlab-duo-pricing"
+        "gitlab-pricing",
+        "gitlab-credits",
+        "gitlab-agentic-chat",
+        "gitlab-duo-chat-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
       "model": "duo-chat-opus-4-5",
       "model_name": "Agentic Chat (Claude Opus 4.5)",
       "provider_model_id": "duo-chat-opus-4-5",
       "source_ids": [
-        "gitlab-duo-pricing"
+        "gitlab-pricing",
+        "gitlab-credits",
+        "gitlab-agentic-chat",
+        "gitlab-duo-chat-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
       "model": "duo-chat-opus-4-6",
       "model_name": "Agentic Chat (Claude Opus 4.6)",
       "provider_model_id": "duo-chat-opus-4-6",
       "source_ids": [
-        "gitlab-duo-pricing"
+        "gitlab-pricing",
+        "gitlab-credits",
+        "gitlab-agentic-chat",
+        "gitlab-duo-chat-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
       "model": "duo-chat-sonnet-4-5",
       "model_name": "Agentic Chat (Claude Sonnet 4.5)",
       "provider_model_id": "duo-chat-sonnet-4-5",
       "source_ids": [
-        "gitlab-duo-pricing"
+        "gitlab-pricing",
+        "gitlab-credits",
+        "gitlab-agentic-chat",
+        "gitlab-duo-chat-api",
+        "gitlab-model-selection"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
       "model": "duo-chat-sonnet-4-6",
       "model_name": "Agentic Chat (Claude Sonnet 4.6)",
       "provider_model_id": "duo-chat-sonnet-4-6",
       "source_ids": [
-        "gitlab-duo-pricing"
+        "gitlab-pricing",
+        "gitlab-credits",
+        "gitlab-agentic-chat",
+        "gitlab-duo-chat-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -127,19 +162,37 @@
   "provider": "gitlab",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "gitlab-duo-chat-api",
-      "title": "GitLab — Duo Chat completions API",
-      "url": "https://docs.gitlab.com/ee/development/chat.html"
+      "accessed": "2026-12-10",
+      "id": "gitlab-pricing",
+      "title": "GitLab pricing (Agentic Chat listed as Add-on GitLab Credits on Free, Premium and Ultimate; Free tier must purchase GitLab Credits)",
+      "url": "https://about.gitlab.com/pricing/"
     },
     {
-      "accessed": "2026-11-26",
-      "id": "gitlab-duo-pricing",
-      "title": "GitLab — Duo pricing",
-      "url": "https://about.gitlab.com/pricing/"
+      "accessed": "2026-12-10",
+      "id": "gitlab-credits",
+      "title": "GitLab Docs - GitLab Credits and usage billing (Free tier purchases a monthly commitment pool; included credits are Premium/Ultimate only)",
+      "url": "https://docs.gitlab.com/subscriptions/gitlab_credits/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "gitlab-agentic-chat",
+      "title": "GitLab Docs - GitLab Duo Agentic Chat (Tier Free/Premium/Ultimate via GitLab Credits; models selected in UI/IDE chat picker)",
+      "url": "https://docs.gitlab.com/user/gitlab_duo_chat/agentic_chat/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "gitlab-duo-chat-api",
+      "title": "GitLab Docs - GitLab Duo Chat completions API (internal use only on GitLab.com; access_rest_chat feature flag on Self-Managed)",
+      "url": "https://docs.gitlab.com/api/chat"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "gitlab-model-selection",
+      "title": "GitLab Docs - Agent Platform AI models (currently selectable Agentic Chat models)",
+      "url": "https://docs.gitlab.com/user/duo_agent_platform/model_selection/"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 11,
   "schema_version": 1,
   "sources": [

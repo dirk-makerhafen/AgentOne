@@ -1,50 +1,65 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Changed from prior review's https://api.lmstudio.ai/v1 (claimed verified). The provider file's api_base is http://127.0.0.1:1234/v1 and official developer docs confirm only the local server at localhost:1234/v1 (OpenAI-compatible examples use base_url localhost:1234/v1 serving user-downloaded models). A 2026-12-10 curl probe of https://api.lmstudio.ai/v1/models resolved (Cloudflare) and returned HTTP 401 authentication_error, so a hosted endpoint exists, but no official lmstudio.ai developer docs confirm api.lmstudio.ai as the documented base URL or that it serves these three candidate IDs, and hosted Secure Cloud requires billing/credits per Bionic docs/pricing. Hosted value therefore not kept as verified.",
     "source_ids": [
-      "lmstudio-docs"
+      "local-server",
+      "openai-compat",
+      "rest-api"
     ],
-    "status": "verified",
-    "value": "https://api.lmstudio.ai/v1",
-    "verified": "2026-11-26"
+    "status": "changed",
+    "value": "http://127.0.0.1:1234/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 3,
   "candidates": [
     {
       "model": "gpt-oss-20b",
       "model_name": "GPT OSS 20B",
-      "notes": "Not a true free API tier",
+      "notes": "Local use is free on own hardware after downloading the model; that is not a hosted provider free tier for the remote ID.",
       "provider_model_id": "openai/gpt-oss-20b",
       "source_ids": [
-        "lmstudio-docs",
-        "lmstudio-pricing"
+        "local-server",
+        "openai-compat",
+        "bionic-models",
+        "credits-and-usage",
+        "lmstudio-pricing",
+        "hosted-api-probe"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
       "model": "qwen3-30b-a3b",
       "model_name": "Qwen3 30B A3B 2507",
-      "notes": "Not a true free API tier",
+      "notes": "Local use is free on own hardware after downloading the model; that is not a hosted provider free tier for the remote ID.",
       "provider_model_id": "qwen/qwen3-30b-a3b-2507",
       "source_ids": [
-        "lmstudio-docs",
-        "lmstudio-pricing"
+        "local-server",
+        "openai-compat",
+        "bionic-models",
+        "credits-and-usage",
+        "lmstudio-pricing",
+        "hosted-api-probe"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
       "model": "qwen3-coder-30b",
       "model_name": "Qwen3 Coder 30B",
-      "notes": "Not a true free API tier",
+      "notes": "Local use is free on own hardware after downloading the model; that is not a hosted provider free tier for the remote ID.",
       "provider_model_id": "qwen/qwen3-coder-30b",
       "source_ids": [
-        "lmstudio-docs",
-        "lmstudio-pricing"
+        "local-server",
+        "openai-compat",
+        "bionic-models",
+        "credits-and-usage",
+        "lmstudio-pricing",
+        "hosted-api-probe"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -52,19 +67,55 @@
   "provider": "lmstudio",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "lmstudio-docs",
-      "title": "LM Studio Documentation",
+      "accessed": "2026-12-10",
+      "id": "lmstudio-home",
+      "title": "LM Studio home — local inference and optional cloud frontier models",
       "url": "https://lmstudio.ai"
     },
     {
-      "accessed": "2026-11-26",
+      "accessed": "2026-12-10",
       "id": "lmstudio-pricing",
-      "title": "LM Studio Pricing",
+      "title": "LM Studio pricing — Free is local LLMs only; US-hosted models are in paid Bionic+ ($20/mo) / Pro ($100/mo)",
       "url": "https://lmstudio.ai/pricing"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "local-server",
+      "title": "LM Studio as a Local LLM API Server — serve local LLMs on localhost or the network",
+      "url": "https://lmstudio.ai/docs/developer/core/server"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "openai-compat",
+      "title": "OpenAI Compatibility Endpoints — set base_url to localhost:1234/v1",
+      "url": "https://lmstudio.ai/docs/developer/openai-compat"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "rest-api",
+      "title": "LM Studio API — REST API for local inference and model management",
+      "url": "https://lmstudio.ai/docs/developer/rest"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "bionic-models",
+      "title": "Choose a Cloud, Local, or Remote Model — cloud requires signed-in account with billing and credits; local model must be downloaded",
+      "url": "https://lmstudio.ai/docs/bionic/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "credits-and-usage",
+      "title": "Understand Credits and Usage — credits only consumed by cloud models; local/LM Link models do not consume credits or require billing",
+      "url": "https://lmstudio.ai/docs/bionic/accounts-plans-and-billing/credits-and-usage"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "hosted-api-probe",
+      "title": "Probe 2026-12-10: GET /v1/models (and POST /v1/chat/completions) returned HTTP 401 authentication_error 'Invalid API key'; host resolves via Cloudflare — endpoint exists but requires a paid/account API key and no official docs confirm it serves these candidate IDs",
+      "url": "https://api.lmstudio.ai/v1/models"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 3,
   "schema_version": 1,
   "sources": [

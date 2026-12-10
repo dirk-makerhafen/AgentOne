@@ -1,25 +1,33 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Provider file records https://moark.com/v1, which also serves the identical 185-id catalog including Atria-Dawn-Free when probed 2026-12-10, but the documented canonical OpenAI-compatible base on moark.com is https://api.moark.com/v1 (FAQ Q18, getting-started example). The prior review's https://api.moark.ai/v1 is the overseas documented base, yet its public catalog (213 ids) lists Atria-Dawn and not the exact candidate Atria-Dawn-Free, so it cannot be verified for this candidate. moark.ai and moark.com are regional front ends of the same MoArk/Gitee AI vendor (DNS 154.85.53.56 vs 180.76.199.86); the exact candidate ID exists only on the .com catalog.",
     "source_ids": [
-      "opencode-models-api"
+      "faq-com",
+      "getting-started-com",
+      "models-api-com"
     ],
-    "status": "verified",
-    "value": "https://api.moark.ai/v1",
-    "verified": "2026-11-26"
+    "status": "changed",
+    "value": "https://api.moark.com/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 1,
   "candidates": [
     {
+      "conditions": "Gitee account + access token required (unauthenticated chat completions return 401). Per moark.com FAQ Q1, models labelled free require first purchasing a Full Model Resource Package of any amount, then creating an access token authorized for that pack to call the free API.",
+      "gate": "Purchase of a Full Model Resource Pack (any amount) required before the free-labelled model API can be used",
       "model": "atria-dawn",
       "model_name": "atria-dawn",
-      "notes": "Moark coding plan",
+      "notes": "Exact ID Atria-Dawn-Free is present in the live moark.com catalog (185 ids via https://api.moark.com/v1/models and https://moark.com/v1/models, both HTTP 200 on 2026-12-10; models endpoint carries no pricing fields), so it is not stale or a wrong ID. Generic documentation also advertises a free experience allowance of 100 calls/day per account and the .ai pricing page offers $1 in free credits; FAQ Q17 directs users who exhaust the free API limit to purchase a resource pack, and FAQ Q1 specifically gates free-labelled models behind a pack purchase, so the allowance is treated as a trial/experience credit rather than a standing free API tier for this model. No per-model price for Atria-Dawn-Free is published in the probed public models payload or pricing page.",
       "provider_model_id": "Atria-Dawn-Free",
       "source_ids": [
-        "opencode-models-api"
+        "faq-com",
+        "billing-com",
+        "models-api-com",
+        "pricing-ai"
       ],
-      "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verdict": "payment_gated",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -27,13 +35,43 @@
   "provider": "moark",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "opencode-models-api",
-      "title": "Moark Models",
-      "url": "https://moark.ai"
+      "accessed": "2026-12-10",
+      "id": "faq-com",
+      "title": "MoArk FAQ (moark.com): free-labelled models, free experience token, recommended OpenAI base https://api.moark.com/v1",
+      "url": "https://moark.com/docs/FAQ"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "getting-started-com",
+      "title": "MoArk getting started (moark.com): Gitee account, 100 free calls/day, API example at https://api.moark.com/v1/chat/completions",
+      "url": "https://moark.com/docs/getting-started"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "billing-com",
+      "title": "MoArk resource packages and billing (moark.com): prepaid Full Model Resource Package, fees deducted per invoked model pricing",
+      "url": "https://moark.com/docs/billing/intro"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "pricing-ai",
+      "title": "MoArk pricing (moark.ai): serverless pay-per-token postpaid billing, $1 in free credits to get started",
+      "url": "https://moark.ai/pricing"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models-api-com",
+      "title": "MoArk public models endpoint (api.moark.com, probed 2026-12-10): 185 model ids including Atria-Dawn-Free; unauthenticated chat completions return 401",
+      "url": "https://api.moark.com/v1/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models-api-ai",
+      "title": "MoArk public models endpoint (api.moark.ai, probed 2026-12-10): 213 model ids including Atria-Dawn but not Atria-Dawn-Free",
+      "url": "https://api.moark.ai/v1/models"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 1,
   "schema_version": 1,
   "sources": [
@@ -45,6 +83,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "rejected": 1
+    "payment_gated": 1
   }
 }

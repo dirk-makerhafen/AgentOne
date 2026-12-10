@@ -1,91 +1,95 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Corrected from the previous review's https://api.tencent.com/v1 (and its only source https://tencent.com homepage). The official Coding Plan overview gives https://api.lkeap.cloud.tencent.com/coding/v3 as the OpenAI-compatible Coding Plan Base URL and states it is distinct from, and not interchangeable with, the standard TokenHub prepaid/postpaid keys (sk-xxxx) and Base URLs (https://api.lkeap.cloud.tencent.com/xxxxx/); the legacy Hunyuan API base is https://api.hunyuan.cloud.tencent.com/v1. Coding Plan requires its own sk-sp-xxxx key, issued only after purchasing a subscription.",
     "source_ids": [
-      "opencode-models-api"
+      "coding-plan-overview"
     ],
-    "status": "verified",
-    "value": "https://api.tencent.com/v1",
-    "verified": "2026-11-26"
+    "status": "changed",
+    "value": "https://api.lkeap.cloud.tencent.com/coding/v3",
+    "verified": "2026-12-10"
   },
   "candidate_count": 7,
   "candidates": [
     {
       "model": "glm-5",
       "model_name": "GLM-5",
-      "notes": "Tencent coding plan",
       "provider_model_id": "glm-5",
       "source_ids": [
-        "opencode-models-api"
+        "coding-plan-overview",
+        "coding-plan-faq"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
       "model": "hunyuan-2-0",
       "model_name": "Tencent HY 2.0 Think",
-      "notes": "Tencent coding plan",
       "provider_model_id": "hunyuan-2.0-thinking",
       "source_ids": [
-        "opencode-models-api"
+        "coding-plan-overview",
+        "coding-plan-faq",
+        "hunyuan-billing"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
       "model": "hunyuan-t1",
       "model_name": "Hunyuan-T1",
-      "notes": "Tencent coding plan",
       "provider_model_id": "hunyuan-t1",
       "source_ids": [
-        "opencode-models-api"
+        "coding-plan-overview",
+        "coding-plan-faq",
+        "hunyuan-billing"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
       "model": "hunyuan-turbos",
       "model_name": "Hunyuan-TurboS",
-      "notes": "Tencent coding plan",
       "provider_model_id": "hunyuan-turbos",
       "source_ids": [
-        "opencode-models-api"
+        "coding-plan-overview",
+        "coding-plan-faq",
+        "hunyuan-billing"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
       "model": "kimi-k2-5",
       "model_name": "Kimi-K2.5",
-      "notes": "Tencent coding plan",
       "provider_model_id": "kimi-k2.5",
       "source_ids": [
-        "opencode-models-api"
+        "coding-plan-overview",
+        "coding-plan-faq"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
       "model": "minimax-m2-5",
       "model_name": "MiniMax-M2.5",
-      "notes": "Tencent coding plan",
       "provider_model_id": "minimax-m2.5",
       "source_ids": [
-        "opencode-models-api"
+        "coding-plan-overview",
+        "coding-plan-faq"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
       "model": "tc-code",
       "model_name": "Auto",
-      "notes": "Tencent coding plan",
       "provider_model_id": "tc-code-latest",
       "source_ids": [
-        "opencode-models-api"
+        "coding-plan-overview",
+        "coding-plan-faq"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -93,13 +97,25 @@
   "provider": "tencent-coding-plan",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "opencode-models-api",
-      "title": "Tencent Coding Plan Models",
-      "url": "https://tencent.com"
+      "accessed": "2026-12-10",
+      "id": "coding-plan-overview",
+      "title": "Coding Plan 概述 — TokenHub Coding Plan overview (Lite ¥40/month, Pro ¥200/month list prices; OpenAI-compatible Base URL https://api.lkeap.cloud.tencent.com/coding/v3; Coding Plan sk-sp key not interchangeable with standard prepaid/postpaid keys/bases; tc-code-latest model parameter)",
+      "url": "https://cloud.tencent.com/document/product/1823/130092"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "coding-plan-faq",
+      "title": "Coding Plan 常见问题 — FAQ (Coding Plan cannot use Tencent Cloud model free quota: 不可以。Coding Plan 为独立订阅产品，其计费体系不参与大模型服务平台 TokenHub 免费额度; confirms glm-5, kimi-k2.5, minimax-m2.5 model parameters)",
+      "url": "https://cloud.tencent.com/document/product/1823/130103"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "hunyuan-billing",
+      "title": "混元生文计费概述 — Hunyuan text billing (first activation grants only a one-time 1M-token free resource pack shared across models, 1-year expiry; thereafter pre/postpaid billing)",
+      "url": "https://cloud.tencent.com/document/product/1729/97731/"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 7,
   "schema_version": 1,
   "sources": [

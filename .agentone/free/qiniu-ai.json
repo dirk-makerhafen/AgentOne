@@ -1,58 +1,75 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "This corrects the previous review, which claimed https://api.qiniu.ai/v1 was verified from the https://qiniu.ai homepage. Official developer docs (13379) and every official model page state BaseURL https://api.qnaigc.com/v1, matching the provider record. Live probe 2026-12-10: GET https://api.qnaigc.com/v1/models returned HTTP 200 with 95 models; GET https://api.qiniu.ai/v1/models failed with a TLS alert (curl 35: tlsv1 alert internal error) — api.qiniu.ai is not the serving host.",
     "source_ids": [
-      "opencode-models-api"
+      "api-docs",
+      "models-endpoint"
     ],
     "status": "verified",
-    "value": "https://api.qiniu.ai/v1",
-    "verified": "2026-11-26"
+    "value": "https://api.qnaigc.com/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 4,
   "candidates": [
     {
+      "conditions": "¥0 within campaign quota; Qiniu Cloud (mainland China) account with completed real-name verification + API key; no payment required for the baseline allowance; a single settled top-up over ¥100 (optional, not required to call) raises the daily cap from 100M to 1B tokens; quota exhausted = request rejected, no charge to balance/resource packs/subscription/points, no paid fallback; calls stop at campaign end 2026-12-31 23:59 Beijing time",
+      "limits": {
+        "tpd": 100000000
+      },
       "model": "conatus",
       "model_name": "conatus",
-      "notes": "Cannot determine free tier status",
+      "notes": "Limited-time campaign model (活动进行中 2026-10-24 to 2026-12-31), not a standing tier — re-verify or retire after 2026-12-31. Quota is per account (shared across all API keys on the account), counted as input+output tokens including cached input, resets daily 00:00 Beijing, no carry-over. The optional >¥100 top-up raising the cap to 1B/day is a quota uplift, not payment for tokens. Exact ID confirmed present in live GET /v1/models (service_status available).",
       "provider_model_id": "qiniu/conatus-free",
       "source_ids": [
-        "opencode-models-api"
+        "conatus-model",
+        "conatus-campaign",
+        "models-endpoint"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
       "model": "glm-4-5-air",
       "model_name": "GLM 4.5 Air",
-      "notes": "Cannot determine free tier status",
+      "notes": "The model file's candidate_evidence records z-ai/glm-4.5-air-free via the provider-models API, but that is not the candidate provider_model_id (glm-4.5-air) and that free variant is retired anyway.",
       "provider_model_id": "glm-4.5-air",
       "source_ids": [
-        "opencode-models-api"
+        "models-endpoint",
+        "glm45-air-free-model",
+        "pricing",
+        "model-square"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
       "model": "kimi-k3",
       "model_name": "kimi-k3",
-      "notes": "Cannot determine free tier status",
+      "notes": "Source conflict noted: the live GET /v1/models probe still lists moonshotai/kimi-k3-free with service_status available. The official model page's explicit retirement announcement (2026-10-27) is the newest authoritative statement and wins over the stale catalogue listing.",
       "provider_model_id": "moonshotai/kimi-k3-free",
       "source_ids": [
-        "opencode-models-api"
+        "kimi-k3-free-model",
+        "model-square",
+        "pricing"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "¥0 / free version (免费调用，不计费) on the official model square; Qiniu Cloud (mainland China) account + API key; no payment required; specific quota and rate limits are by platform configuration (official page publishes no numeric quota); stability not guaranteed — official page warns 该模型免费，但不承诺稳定性 and advises against production use",
       "model": "nemotron-3-ultra-550b-a55b0",
       "model_name": "nemotron-3-ultra-550b-a55b0",
-      "notes": "Cannot determine free tier status",
+      "notes": "No retirement or end date shown on the official page as of 2026-12-10 (contrast the retired kimi-k3-free and glm-4.5-air-free pages). FAQ Q37 confirms Nemotron 3 Ultra 550b a55b Free is a free model with weaker resource guarantees than paid models. Exact ID confirmed present in live GET /v1/models (service_status available, 1M context).",
       "provider_model_id": "nvidia/nemotron-3-ultra-550b-a55b0-free",
       "source_ids": [
-        "opencode-models-api"
+        "nemotron-model",
+        "model-square",
+        "models-endpoint",
+        "faq"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -60,13 +77,67 @@
   "provider": "qiniu-ai",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "opencode-models-api",
-      "title": "Qiniu AI Models API",
-      "url": "https://qiniu.ai"
+      "accessed": "2026-12-10",
+      "id": "api-docs",
+      "title": "七牛云 AI 大模型推理实时推理请求 API 接入说明 — official Token API endpoint api.qnaigc.com/v1",
+      "url": "https://developer.qiniu.com/aitokenapi/13379/real-time-ai-interface-api"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models-endpoint",
+      "title": "Live public GET /v1/models probe (200, 95 models incl. all four -free IDs; exact glm-4.5-air ID absent)",
+      "url": "https://api.qnaigc.com/v1/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-square",
+      "title": "七牛云 AI 大模型广场 — official model catalogue and pricing (Nemotron free = 免费调用，不计费; Conatus limited-time free)",
+      "url": "https://www.qiniu.com/ai/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "conatus-model",
+      "title": "Conatus Free model page — qiniu/conatus-free, campaign 2026-10-24 to 2026-12-31, verified users 100M tokens/day, BaseURL api.qnaigc.com/v1",
+      "url": "https://www.qiniu.com/ai/model/qiniu/conatus-free"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "conatus-campaign",
+      "title": "Conatus 免费模型活动 — real-name verification required, 100M tokens/day (1B/day after a single >¥100 top-up), daily reset, quota exhausted = rejected with no charge, stops 2026-12-31 23:59 Beijing",
+      "url": "https://www.qiniu.com/ai/free-models/conatus-2026"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "nemotron-model",
+      "title": "Nemotron 3 Ultra 550b a55b Free model page — 该模型免费，但不承诺稳定性; 此为免费版本，具体配额与限速以平台实际配置为准; BaseURL api.qnaigc.com/v1",
+      "url": "https://www.qiniu.com/ai/model/nvidia/nemotron-3-ultra-550b-a55b0-free"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "kimi-k3-free-model",
+      "title": "Kimi-K3 Free model page — marked 已退役 (retired), 下线时间 2026-10-27, suggested migration qiniu/conatus-free",
+      "url": "https://www.qiniu.com/ai/model/moonshotai/kimi-k3-free"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "glm45-air-free-model",
+      "title": "GLM-4.5-air-Free model page — marked 已退役 (retired), 下线时间 2026-06-25, suggested migration z-ai/glm-5.1",
+      "url": "https://www.qiniu.com/ai/model/z-ai/glm-4.5-air-free"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "faq",
+      "title": "大模型接口调用 FAQ — AI products support mainland China accounts only (overseas accounts cannot create API keys); Q37 covers Conatus Free / Nemotron 3 Ultra Free stability",
+      "url": "https://developer.qiniu.com/aitokenapi/13462/aitoken-use-faq"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "pricing",
+      "title": "大模型Token价格与计费说明 — pay-as-you-go by model list price via model square; new-user 3M-token pack is a one-time grant (excluded), not a standing free tier",
+      "url": "https://developer.qiniu.com/aitokenapi/12898/ai-token-api-pricing"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 4,
   "schema_version": 1,
   "sources": [
@@ -78,6 +149,7 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "needs_followup": 4
+    "free": 2,
+    "rejected": 2
   }
 }

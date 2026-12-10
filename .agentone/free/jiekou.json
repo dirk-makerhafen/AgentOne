@@ -1,25 +1,35 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Corrected from the previous review's https://api.jiekou.ai/v1, which 404s. The provider record's https://api.jiekou.ai/openai matches the official 2026-05-20 announcement (original overseas base URL; new mainland-China alias https://api.highwayapi.ai/openai also documented). Probes 2026-12-10: GET https://api.jiekou.ai/openai/v1/models and https://api.jiekou.ai/openai/models returned 200 with the model list, GET https://api.jiekou.ai/v1/models returned 404; POST with an invalid key to https://api.jiekou.ai/openai/chat/completions and https://api.jiekou.ai/openai/v1/chat/completions returned 401 FAILED_TO_AUTH (routes exist, key required), while POST to https://api.jiekou.ai/v1/chat/completions returned 404.",
     "source_ids": [
-      "opencode-models-api"
+      "announcement",
+      "faq-api",
+      "model-detail",
+      "models-api"
     ],
     "status": "verified",
-    "value": "https://api.jiekou.ai/v1",
-    "verified": "2026-11-26"
+    "value": "https://api.jiekou.ai/openai",
+    "verified": "2026-12-10"
   },
   "candidate_count": 1,
   "candidates": [
     {
+      "conditions": "Account + API key with a non-zero prepaid balance; pay-as-you-go per-million-token pricing $0.1 input / $0.02 cache read / $0.3 output on the official pricing and model pages and in the live models API. No official $0 price or standing free API tier/allowance for this model was found; launch/signup trial credits and invitation vouchers mentioned in the official announcement are one-time/promotional and do not count under task 03.",
+      "gate": "Paid pay-as-you-go account balance required: quickstart states using the service requires the account balance to be non-zero and directs users to top up before calling; no subscription-free or $0 lane exists.",
       "model": "mimo-v2-flash",
       "model_name": "XiaomiMiMo/MiMo-V2-Flash",
-      "notes": "Jiekou coding plan",
+      "notes": "Served, not rejected: the model is listed on the official pricing/model pages (262.1K context, 131.1K max output) and returned by the live GET https://api.jiekou.ai/openai/v1/models (200, id xiaomimimo/mimo-v2-flash, status 1, endpoints chat/completions/completion/anthropic) on 2026-12-10. It is payment_gated rather than rejected because the exact model is served behind the prepaid-balance gate; supersedes the previous rejected/'Paid subscription required' verdict, whose only source was the homepage — no subscription/coding-plan gate was found on current official pages, the gate is the PAYG balance. The OpenCode/provider cost $0 in the generated model file is contradicted by the current official $0.1/$0.3 pricing.",
       "provider_model_id": "xiaomimimo/mimo-v2-flash",
       "source_ids": [
-        "opencode-models-api"
+        "pricing",
+        "model-detail",
+        "quickstart",
+        "announcement",
+        "models-api"
       ],
-      "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verdict": "payment_gated",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -27,13 +37,49 @@
   "provider": "jiekou",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "opencode-models-api",
-      "title": "JieKou Models API",
+      "accessed": "2026-12-10",
+      "id": "home",
+      "title": "JieKou.AI (Interface AI) homepage: multi-model API platform, Pricing and Docs links",
       "url": "https://jiekou.ai"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "pricing",
+      "title": "JieKou.AI Large Model API Pricing (pay-as-you-go per-million-token prices; Xiaomi MiMo/MiMo-V2-Flash $0.1 input / $0.02 cache read / $0.3 output per Mt)",
+      "url": "https://en.jiekou.ai/pricing"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-detail",
+      "title": "JieKou.AI Xiaomi MiMo/MiMo-V2-Flash model page (xiaomimimo/mimo-v2-flash, $0.1/$0.02/$0.3 per Mt, base_url https://api.highwayapi.ai/openai in code example)",
+      "url": "https://en.jiekou.ai/models/model-detail/xiaomimimo-mimo-v2-flash"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "quickstart",
+      "title": "JieKou AI Docs quickstart (login, create API key, keep account balance non-zero / top up at billing before calling the API)",
+      "url": "https://docs.jiekou.ai/docs/support/quickstart"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "faq-api",
+      "title": "JieKou AI Docs API FAQ (OpenAI-compatible endpoint https://api.highwayapi.ai/openai/v1/chat/completions; check trailing /v1 on 404)",
+      "url": "https://docs.jiekou.ai/docs/support/faq_api"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "announcement",
+      "title": "JieKou AI Docs announcement 2026-05-20 (new domestic base URL https://api.highwayapi.ai/openai; original overseas base URL https://api.jiekou.ai/openai unchanged) and launch notice (pay-as-you-go; new-user trial credits / invitation vouchers are launch benefits)",
+      "url": "https://docs.jiekou.ai/en/docs/announcement/announcement"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models-api",
+      "title": "JieKou live models API probed 2026-12-10 (HTTP 200 without key; 189 models including xiaomimimo/mimo-v2-flash priced 1000/200 cache-read/3000 per Mt in endpoint units, i.e. $0.1/$0.02/$0.3)",
+      "url": "https://api.jiekou.ai/openai/v1/models"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 1,
   "schema_version": 1,
   "sources": [
@@ -45,6 +91,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "rejected": 1
+    "payment_gated": 1
   }
 }

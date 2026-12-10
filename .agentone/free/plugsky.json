@@ -1,49 +1,99 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Verified live 2026-12-10: api.plugsky.com resolves (72.61.81.91), GET /v1/models and GET /v1/models/{id} returned HTTP 200; unauthenticated POST /v1/chat/completions returned 401 invalid_api_key (auth required, not payment). https://plugsky.com/v1 is a documented alias.",
     "source_ids": [
-      "freellmapi-catalog"
+      "docs",
+      "models-api",
+      "homepage"
     ],
-    "status": "unverifiable",
-    "value": "https://api.plugsky.com/v1"
+    "status": "verified",
+    "value": "https://api.plugsky.com/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 2,
   "candidates": [
     {
+      "conditions": "Free plan ($0, permanent standing tier, no card, no balance/prepayment per official pricing/docs); account + verified email + API key (2 keys on Free); Free plan caps 32K input / 2K output per request (model window 262144, max output 8192); shared Free-plan quota applies across micro+lite",
       "model": "plugsky-lite",
       "model_name": "Plugsky Lite",
-      "notes": "Cannot determine free tier status",
+      "notes": "Live GET /v1/models and /v1/models/plugsky-lite (200) list tier=free, vision-capable Nano Omni 30B engine, features chat/streaming/json-mode/tools/vision. Top-level rpd/tpd/concurrency are the published new-account values (accounts from 2026-11-02; older accounts retain 500 req/day, 250K tokens/day, 2 concurrent until migration). Docs state Free enforcement is a rolling 5-hour window (~21 requests / ~10417 tokens for brand-new accounts, ~105 / ~52084 older) and daily figures are reference; do not treat rpd/tpd as an exact hard daily cap without that caveat.",
       "provider_model_id": "plugsky-lite",
       "source_ids": [
-        "freellmapi-catalog"
+        "pricing",
+        "docs",
+        "free-api-key",
+        "models-api",
+        "models-catalog"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Free plan ($0, permanent standing tier, no card, no balance/prepayment per official pricing/docs); account + verified email + API key (2 keys on Free); Free plan caps 32K input / 2K output per request (model window 262144, max output 8192); shared Free-plan quota applies across micro+lite",
       "model": "plugsky-micro",
       "model_name": "Plugsky Micro",
-      "notes": "Cannot determine free tier status",
+      "notes": "Live GET /v1/models and /v1/models/plugsky-micro (200) list tier=free, text-only Lightning 30B engine, features chat/streaming/json-mode/tools. Top-level rpd/tpd/concurrency are the published new-account values (accounts from 2026-11-02; older accounts retain 500 req/day, 250K tokens/day, 2 concurrent until migration). Docs state Free enforcement is a rolling 5-hour window (~21 requests / ~10417 tokens for brand-new accounts, ~105 / ~52084 older) and daily figures are reference; do not treat rpd/tpd as an exact hard daily cap without that caveat.",
       "provider_model_id": "plugsky-micro",
       "source_ids": [
-        "freellmapi-catalog"
+        "pricing",
+        "docs",
+        "free-api-key",
+        "models-api",
+        "models-catalog"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
+  "limits": {
+    "concurrency": 1,
+    "rpd": 100,
+    "rpm": 30,
+    "tpd": 50000
+  },
   "name": "plugsky",
   "provider": "plugsky",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "freellmapi-catalog",
-      "title": "Plugsky API",
-      "url": "https://freellmapi.com"
+      "accessed": "2026-12-10",
+      "id": "homepage",
+      "title": "Plugsky homepage — flat-rate OpenAI-compatible AI API gateway, Free plan $0 no card",
+      "url": "https://plugsky.com/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "pricing",
+      "title": "Plugsky pricing — Free plan limits (100 req/day / 50K tokens/day new accounts, 30 RPM, 1 concurrent, 32K/2K ceiling, micro+lite only)",
+      "url": "https://plugsky.com/pricing"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "docs",
+      "title": "Plugsky API docs — base URL https://api.plugsky.com/v1, Free plan permanent $0 no card, micro/lite only, rolling 5-hour window",
+      "url": "https://plugsky.com/docs"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "free-api-key",
+      "title": "Plugsky free API key page — Free plan $0 no card, 2 keys, micro/lite, 100 req/day / 50K tokens/day new accounts",
+      "url": "https://plugsky.com/free-api-key"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models-api",
+      "title": "Plugsky live GET /v1/models — plugsky-micro and plugsky-lite both tier=free (probed 2026-12-10, HTTP 200, no key required)",
+      "url": "https://api.plugsky.com/v1/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models-catalog",
+      "title": "Plugsky model catalogue — plugsky-lite and plugsky-micro listed Tier=Free, 262144 context, 8192 max output",
+      "url": "https://plugsky.com/models"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 2,
   "schema_version": 1,
   "sources": [
@@ -55,6 +105,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "needs_followup": 2
+    "free": 2
   }
 }

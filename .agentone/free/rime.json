@@ -1,0 +1,78 @@
+{
+  "_generated_by": "registry.catalog",
+  "api_base": {
+    "notes": "No single base URL: the host selects the model. Coda v2 is served at https://coda.api.rime.ai/ and Mist v3 at https://mist.api.rime.ai/; TTS requests need no modelId on the model host.",
+    "source_ids": [
+      "rime-quickstart"
+    ],
+    "status": "verified",
+    "value": "https://coda.api.rime.ai/",
+    "verified": "2026-12-10"
+  },
+  "candidate_count": 2,
+  "candidates": [
+    {
+      "conditions": "Free plan ($0/month, no card required): $50/month shared usage across all Rime models, renewing monthly with no rollover; account + API token required. TTS model (audio output), not LLM chat.",
+      "model": "coda",
+      "model_name": "Coda v2 (Rime)",
+      "notes": "The dollar allowance is a money budget and is intentionally not converted into numeric limits. Model is selected by host (coda.api.rime.ai), not by a model field.",
+      "provider_model_id": "coda",
+      "source_ids": [
+        "rime-pricing",
+        "rime-quickstart"
+      ],
+      "verdict": "free",
+      "verified": "2026-12-10"
+    },
+    {
+      "conditions": "Free plan ($0/month, no card required): $50/month shared usage across all Rime models, renewing monthly with no rollover; account + API token required. TTS model (audio output), not LLM chat.",
+      "model": "mistv3",
+      "model_name": "Mist v3 (Rime)",
+      "notes": "The dollar allowance is a money budget and is intentionally not converted into numeric limits. Model is selected by host (mist.api.rime.ai), not by a model field; provider_model_id copied exactly from the generated candidate.",
+      "provider_model_id": "mistv3",
+      "source_ids": [
+        "rime-pricing",
+        "rime-quickstart"
+      ],
+      "verdict": "free",
+      "verified": "2026-12-10"
+    }
+  ],
+  "generated_from": "free-reviews",
+  "name": "rime",
+  "provider": "rime",
+  "review_sources": [
+    {
+      "accessed": "2026-12-10",
+      "id": "rime-pricing",
+      "title": "Rime — Pricing (Free plan: $50/month renewing, no card)",
+      "url": "https://www.rime.ai/pricing"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "rime-quickstart",
+      "title": "Rime — TTS in five minutes (per-model API hosts, API tokens)",
+      "url": "https://docs.rime.ai/docs/quickstart-five-minute"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "rime-docs",
+      "title": "Rime — Documentation introduction",
+      "url": "https://docs.rime.ai/docs/introduction"
+    }
+  ],
+  "reviewed_at": "2026-12-10",
+  "reviewed_count": 2,
+  "schema_version": 1,
+  "sources": [
+    "awesome-free-llm-apis",
+    "freellmapi-catalog",
+    "opencode-live-models",
+    "opencode-models-api",
+    "provider-docs",
+    "provider-models-api"
+  ],
+  "verdicts": {
+    "free": 2
+  }
+}

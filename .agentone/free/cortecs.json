@@ -1,36 +1,48 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Docs list server https://api.cortecs.ai/v1 for /models; live GET /v1/models returned 200 (205 models) and GET /v1/models/devstral-2512 returned its pricing record on 2026-12-10. Unauthenticated POST /v1/chat/completions returned 401 auth_error, confirming an API key is required for inference.",
     "source_ids": [
-      "opencode-models-api"
+      "models-api-docs",
+      "models-probe"
     ],
     "status": "verified",
     "value": "https://api.cortecs.ai/v1",
-    "verified": "2026-11-26"
+    "verified": "2026-12-10"
   },
   "candidate_count": 2,
   "candidates": [
     {
+      "conditions": "Account + API key; prepaid project balance required (card or SEPA top-up) — requests fail when balance reaches zero. Live /v1/models pricing: EUR 0.429 per 1M input tokens and EUR 2.147 per 1M output tokens (provider amazon_ireland, same in providers_details), plus Cortecs 3.5% routing fee and VAT. No standing free tier or renewing free allowance documented on pricing/billing/docs; no signup credit found.",
+      "gate": "Prepaid balance/payment required (card or SEPA top-up); model is pay-as-you-go only, no free lane",
       "model": "devstral",
       "model_name": "Devstral 2 2512",
-      "notes": "Requires CC",
+      "notes": "Cortecs is an EU inference gateway/router (150+ models, OpenAI-compatible at https://api.cortecs.ai/v1), not a free-tier provider. Pricing page states pay-as-you-go at provider reference rates + 3.5% routing fee, deducted from prepaid balance; terms state contract is concluded on initial payment and service may be suspended on insufficient credit.",
       "provider_model_id": "devstral-2512",
       "source_ids": [
-        "opencode-models-api"
+        "pricing",
+        "billing",
+        "admin-quickstart",
+        "models-probe",
+        "model-devstral-2512",
+        "terms"
       ],
-      "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verdict": "payment_gated",
+      "verified": "2026-12-10"
     },
     {
       "model": "devstral-small",
       "model_name": "Devstral Small 2 2512",
-      "notes": "Requires CC",
+      "notes": "Candidate provider_model_id is devstral-small-2512 (Devstral Small 2 2512). Unlike devstral-2512 it no longer appears in the public catalog, so it is stale/unavailable rather than merely payment-gated.",
       "provider_model_id": "devstral-small-2512",
       "source_ids": [
-        "opencode-models-api"
+        "models-probe",
+        "models-api-docs",
+        "pricing",
+        "billing"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -38,13 +50,49 @@
   "provider": "cortecs",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "opencode-models-api",
-      "title": "Cortecs Models API",
-      "url": "https://cortecs.ai"
+      "accessed": "2026-12-10",
+      "id": "pricing",
+      "title": "Cortecs pricing — pay-as-you-go, 3.5% routing fee, prepaid credits by card or SEPA",
+      "url": "https://cortecs.ai/pricing"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "billing",
+      "title": "Cortecs docs — Billing: add funds before sending API requests; requests fail at zero balance",
+      "url": "https://docs.cortecs.ai/web-console/billing"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "admin-quickstart",
+      "title": "Cortecs docs — Admin quickstart: add payment method and top up project balance",
+      "url": "https://docs.cortecs.ai/admin-quickstart"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models-api-docs",
+      "title": "Cortecs docs — Models API at https://api.cortecs.ai/v1; single-model endpoint returns null if no matching model",
+      "url": "https://docs.cortecs.ai/api/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models-probe",
+      "title": "Live probe 2026-12-10: GET /v1/models 200 without auth, 205 models with EUR pricing fields; devstral-2512 present, devstral-small-2512 absent",
+      "url": "https://api.cortecs.ai/v1/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-devstral-2512",
+      "title": "Cortecs model page — Devstral 2 2512 (devstral-2512)",
+      "url": "https://cortecs.ai/models/devstral-2512"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "terms",
+      "title": "Cortecs Terms & Conditions (1 Dec 2026) — contract concluded on initial payment; prepaid balance must hold sufficient credit",
+      "url": "https://cortecs.ai/terms-and-conditions"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 2,
   "schema_version": 1,
   "sources": [
@@ -56,6 +104,7 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "rejected": 2
+    "payment_gated": 1,
+    "rejected": 1
   }
 }

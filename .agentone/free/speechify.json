@@ -1,56 +1,65 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Corrected from the prior review's Cloudflare template https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/ai/v1 (wrong vendor entirely). Docs state the API base is https://api.speechify.ai and give POST https://api.speechify.ai/v1/audio/speech and GET https://api.speechify.ai/v1/audio/models; the provider file .agentone/providers/speechify/speechify.json already records https://api.speechify.ai/v1.",
     "source_ids": [
-      "speechify-source-0"
+      "docs-quickstart",
+      "docs-models",
+      "docs-authentication"
     ],
-    "status": "verified",
-    "value": "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/ai/v1",
-    "verified": "2026-11-28"
+    "status": "changed",
+    "value": "https://api.speechify.ai/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 3,
   "candidates": [
     {
-      "conditions": "Free tier access",
+      "conditions": "TTS only (text-to-speech, not LLM chat/completion); Free plan $0/month, no credit card; account + Bearer API key from platform.speechify.ai; shared monthly Free balance covers 500K characters of Simba 3.0/3.2 (not a per-model grant and not additive with Simba 3.5's allowance); pauses until next month when exhausted, Free cannot top up",
       "model": "simba-3-0",
       "model_name": "Simba 3.0 (Speechify)",
+      "notes": "Simba 3.0: 6 languages across 7 locales; API default when model is omitted. Voice cloning is a paid-plan feature; catalog-voice TTS is on Free.",
       "provider_model_id": "simba-3.0",
       "source_ids": [
-        "speechify-source-0",
-        "speechify-source-1",
-        "speechify-source-2"
+        "pricing",
+        "models-page",
+        "docs-models",
+        "docs-quickstart"
       ],
       "verdict": "free",
-      "verified": "2026-11-28"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "TTS only (text-to-speech, not LLM chat/completion); Free plan $0/month, no credit card; account + Bearer API key from platform.speechify.ai; shared monthly Free balance covers 500K characters of Simba 3.0/3.2 (not a per-model grant and not additive with Simba 3.5's allowance); pauses until next month when exhausted, Free cannot top up",
       "model": "simba-3-2",
       "model_name": "Simba 3.2 (Speechify)",
+      "notes": "Simba 3.2: English only. Voice cloning is a paid-plan feature; catalog-voice TTS is on Free.",
       "provider_model_id": "simba-3.2",
       "source_ids": [
-        "speechify-source-0",
-        "speechify-source-1",
-        "speechify-source-2"
+        "pricing",
+        "models-page",
+        "docs-models",
+        "docs-quickstart"
       ],
       "verdict": "free",
-      "verified": "2026-11-28"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "TTS only (text-to-speech, not LLM chat/completion); Free plan $0/month, no credit card; account + Bearer API key from platform.speechify.ai; shared monthly Free balance covers 333K characters of Simba 3.5 (same balance as the 500K Simba 3.0/3.2 figure, drawn at Simba 3.5's higher per-character rate — not an additional grant); pauses until next month when exhausted, Free cannot top up",
       "limits": {
         "requests_per_month": 333000
       },
       "model": "simba-3-5",
       "model_name": "Speechify Simba 3.5",
+      "notes": "Simba 3.5: recommended model, 48 languages under one model id on every plan. Candidate's requests_per_month=333000 is a mislabel of the documented 333K characters — characters are not requests/tokens, so no canonical limit is recorded. Voice cloning is a paid-plan feature; catalog-voice TTS is on Free.",
       "provider_model_id": "simba-3.5",
       "source_ids": [
-        "speechify-source-0",
-        "speechify-source-1",
-        "speechify-source-2"
+        "pricing",
+        "models-page",
+        "docs-models",
+        "docs-quickstart"
       ],
       "verdict": "free",
-      "verified": "2026-11-28"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -58,25 +67,37 @@
   "provider": "speechify",
   "review_sources": [
     {
-      "accessed": "2026-11-28",
-      "id": "speechify-source-0",
-      "title": "speechify.ai",
+      "accessed": "2026-12-10",
+      "id": "pricing",
+      "title": "Speechify pricing — Free plan (500K characters/month, or 333K of Simba 3.5; no card; pauses until next month)",
       "url": "https://speechify.ai/pricing"
     },
     {
-      "accessed": "2026-11-28",
-      "id": "speechify-source-1",
-      "title": "speechify.ai",
+      "accessed": "2026-12-10",
+      "id": "models-page",
+      "title": "Speechify speech synthesis models — Simba 3.5 / 3.2 / 3.0 available",
       "url": "https://speechify.ai/models"
     },
     {
-      "accessed": "2026-11-28",
-      "id": "speechify-source-2",
-      "title": "docs.speechify.ai",
-      "url": "https://docs.speechify.ai"
+      "accessed": "2026-12-10",
+      "id": "docs-quickstart",
+      "title": "Speechify TTS quickstart — POST https://api.speechify.ai/v1/audio/speech with Bearer key",
+      "url": "https://docs.speechify.ai/build/text-to-speech-quickstart.md"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "docs-models",
+      "title": "Speechify models guide — simba-3.5 / simba-3.2 / simba-3.0 IDs and GET /v1/audio/models",
+      "url": "https://docs.speechify.ai/build/guides/concepts/models.md"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "docs-authentication",
+      "title": "Speechify authentication — Authorization: Bearer API key from platform.speechify.ai/api-keys",
+      "url": "https://docs.speechify.ai/build/guides/get-started/authentication.md"
     }
   ],
-  "reviewed_at": "2026-11-28",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 3,
   "schema_version": 1,
   "sources": [

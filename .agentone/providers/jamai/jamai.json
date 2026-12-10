@@ -4,9 +4,17 @@
     "jamai"
   ],
   "catalog_updated_at": "2026-12-01T01:30:13Z",
+  "description": "JamAI Base is an LLM platform built around Generative Tables, accessed via its SDK/API with a Personal Access Token (PAT) and project ID. Its Free plan ($0/month, no credit card) includes 3M tokens/month for ELLM-hosted models (input+output, shared across the organization, unused allowance does not carry over) and 4M embedding tokens/month; third-party provider models are priced separately and the Free plan carries $0 monthly credit.",
+  "doc": "https://docs.jamaibase.com",
   "generated_from": "free-candidates",
   "model_count": 4,
   "name": "jamai",
+  "research_sources": [
+    "https://www.jamaibase.com/pricing",
+    "https://docs.jamaibase.com/developer-reference/openapi-documentation/making-your-first-api-request.md",
+    "https://docs.jamaibase.com/using-the-platform/model-providers.md"
+  ],
+  "setup_instructions": "1. Create a free account at https://cloud.jamaibase.com (no credit card). 2. Create a project (note its project ID) and generate a Personal Access Token (PAT) in Account Settings; send it as `Authorization: Bearer <PAT>` on every request — both PAT and project ID are required. 3. Call the API/SDK at https://api.jamaibase.com/api (OpenAPI examples use https://api.jamaibase.com/api/v2/...).",
   "slug": "jamai",
   "sources": [
     {
@@ -29,5 +37,6 @@
       "raw_id": "ellm/tencent/hunyuan-ocr",
       "source": "freellmapi-catalog"
     }
-  ]
+  ],
+  "url": "https://www.jamaibase.com"
 }

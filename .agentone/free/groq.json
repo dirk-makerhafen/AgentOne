@@ -2,40 +2,41 @@
   "_generated_by": "registry.catalog",
   "api_base": {
     "source_ids": [
+      "groq-models",
       "groq-quickstart"
     ],
     "status": "verified",
     "value": "https://api.groq.com/openai/v1",
-    "verified": "2026-11-26"
+    "verified": "2026-12-10"
   },
   "candidate_count": 8,
   "candidates": [
     {
-      "conditions": "Free tier: 30 RPM, 1,000 RPD, 8,000 TPM, 200,000 TPD. Larger model — lower daily limit. Rate limits apply at organization level.",
       "model": "compound",
       "model_name": "Compound",
       "provider_model_id": "groq/compound",
       "source_ids": [
+        "groq-deprecations",
         "groq-rate-limits",
-        "klymentiev-groq-free"
+        "groq-models"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier: 30 RPM, 1,000 RPD, 8,000 TPM, 200,000 TPD. Larger model — lower daily limit. Rate limits apply at organization level.",
       "model": "compound-mini",
       "model_name": "Compound Mini",
       "provider_model_id": "groq/compound-mini",
       "source_ids": [
+        "groq-deprecations",
         "groq-rate-limits",
-        "klymentiev-groq-free"
+        "groq-models"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier: 30 RPM, 1,000 RPD, 8,000 TPM, 200,000 TPD. Larger model — lower daily limit. Rate limits apply at organization level.",
+      "conditions": "Free Plan: listed in the Free Plan limits table on the Groq rate-limits page; account + API key required. Free-tier limits for this model: 30 RPM, 1000 RPD, 8000 TPM, 200000 TPD. Rate limits apply at the organization level.",
       "limits": {
         "rpd": 1000,
         "rpm": 30,
@@ -48,13 +49,14 @@
       "provider_model_id": "openai/gpt-oss-120b",
       "source_ids": [
         "groq-rate-limits",
-        "klymentiev-groq-free"
+        "groq-models",
+        "groq-quickstart"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier: 30 RPM, 1,000 RPD, 8,000 TPM, 200,000 TPD. Larger model — lower daily limit. Rate limits apply at organization level.",
+      "conditions": "Free Plan: listed in the Free Plan limits table on the Groq rate-limits page; account + API key required. Free-tier limits for this model: 30 RPM, 1000 RPD, 8000 TPM, 200000 TPD. Rate limits apply at the organization level.",
       "limits": {
         "rpd": 1000,
         "rpm": 30,
@@ -67,35 +69,38 @@
       "provider_model_id": "openai/gpt-oss-20b",
       "source_ids": [
         "groq-rate-limits",
-        "klymentiev-groq-free"
+        "groq-models",
+        "groq-quickstart"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier: 30 RPM, 1,000 RPD, 8,000 TPM, 200,000 TPD. Larger model — lower daily limit. Rate limits apply at organization level.",
+      "conditions": "Free Plan: listed in the Free Plan limits table on the Groq rate-limits page; account + API key required. Free-tier limits for this model: 3 RPM, 1000 RPD, 2000 TPM, 200000 TPD. Rate limits apply at the organization level.",
       "limits": {
         "rpd": 1000,
-        "rpm": 30,
+        "rpm": 3,
         "tokens_per_month": 6000000,
         "tpd": 200000,
-        "tpm": 8000
+        "tpm": 2000
       },
       "model": "gpt-oss-safeguard-20b",
       "model_name": "GPT-OSS Safeguard 20B (Groq)",
       "provider_model_id": "openai/gpt-oss-safeguard-20b",
       "source_ids": [
         "groq-rate-limits",
-        "klymentiev-groq-free"
+        "groq-models",
+        "groq-quickstart"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier: 30 RPM, 1,000 RPD, 8,000 TPM, 200,000 TPD. Larger model — lower daily limit. Rate limits apply at organization level.",
+      "conditions": "Free Plan: listed in the Free Plan limits table on the Groq rate-limits page; account + API key required. Free-tier limits for this model: 30 RPM, 14400 RPD, 15000 TPM, 500000 TPD. Rate limits apply at the organization level.",
       "limits": {
         "rpd": 14400,
         "rpm": 30,
+        "tpd": 500000,
         "tpm": 15000
       },
       "model": "llama-prompt-guard-2",
@@ -103,78 +108,82 @@
       "provider_model_id": "meta-llama/llama-prompt-guard-2-22m",
       "source_ids": [
         "groq-rate-limits",
-        "klymentiev-groq-free"
+        "groq-models",
+        "groq-quickstart"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier: 30 RPM, 1,000 RPD, 8,000 TPM, 200,000 TPD. Larger model — lower daily limit. Rate limits apply at organization level.",
+      "conditions": "Free Plan: listed in the Free Plan limits table on the Groq rate-limits page; account + API key required. Free-tier limits for this model: 10 RPM, 100 RPD, 1200 TPM, 3600 TPD. Rate limits apply at the organization level.",
+      "limits": {
+        "rpd": 100,
+        "rpm": 10,
+        "tpd": 3600,
+        "tpm": 1200
+      },
       "model": "orpheus-v1-english",
       "model_name": "Orpheus V1 English",
       "provider_model_id": "canopylabs/orpheus-v1-english",
       "source_ids": [
         "groq-rate-limits",
-        "klymentiev-groq-free"
+        "groq-models",
+        "groq-quickstart"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier: 30 RPM, 1,000 RPD, 8,000 TPM, 200,000 TPD. Larger model — lower daily limit. Rate limits apply at organization level.",
+      "conditions": "Free Plan: listed in the Free Plan limits table on the Groq rate-limits page; account + API key required. Free-tier limits for this model: 30 RPM, 1000 RPD, 8000 TPM, 200000 TPD. Rate limits apply at the organization level.",
       "limits": {
-        "rpd": 250,
+        "rpd": 1000,
         "rpm": 30,
         "tokens_per_month": 6000000,
-        "tpm": 70000
+        "tpd": 200000,
+        "tpm": 8000
       },
       "model": "qwen3-8-27b",
       "model_name": "Qwen3.8 27B (Groq)",
       "provider_model_id": "qwen/qwen3.8-27b",
       "source_ids": [
         "groq-rate-limits",
-        "klymentiev-groq-free"
+        "groq-models",
+        "groq-quickstart"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
-  "limits": {
-    "rpd": 14400,
-    "rpm": 30,
-    "tpd": 500000,
-    "tpm": 6000
-  },
   "name": "Groq",
   "provider": "groq",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
+      "accessed": "2026-12-10",
       "id": "groq-rate-limits",
       "title": "Groq — Rate Limits",
       "url": "https://console.groq.com/docs/rate-limits"
     },
     {
-      "accessed": "2026-11-26",
+      "accessed": "2026-12-10",
+      "id": "groq-models",
+      "title": "Groq — Supported Models",
+      "url": "https://console.groq.com/docs/models"
+    },
+    {
+      "accessed": "2026-12-10",
       "id": "groq-quickstart",
       "title": "Groq — Quickstart",
       "url": "https://console.groq.com/docs/quickstart"
     },
     {
-      "accessed": "2026-11-26",
-      "id": "groq-models",
-      "title": "Groq — Models",
-      "url": "https://console.groq.com/docs/models"
-    },
-    {
-      "accessed": "2026-11-26",
-      "id": "klymentiev-groq-free",
-      "title": "Groq API Free Tier 2026 — Dmytro Klymentiev",
-      "url": "https://klymentiev.com/blog/groq-api-free-tier"
+      "accessed": "2026-12-10",
+      "id": "groq-deprecations",
+      "title": "Groq — Model Deprecation",
+      "url": "https://console.groq.com/docs/deprecations"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 8,
   "schema_version": 1,
   "sources": [
@@ -186,6 +195,7 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 8
+    "free": 6,
+    "rejected": 2
   }
 }

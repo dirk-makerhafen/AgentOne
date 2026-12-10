@@ -1,170 +1,228 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Provider api_base verified as the Coding Plan dedicated OpenAI base URL in the devpack Quick Start endpoint table. This replaces the previous review value (a full chat-completions URL on open.bigmodel.cn, the China platform host). Note the distinct standard pay-as-you-go endpoint https://api.z.ai/api/paas/v4 documented in the API introduction, used for the free Flash models; Coding Plan and standard API keys are managed separately.",
     "source_ids": [
-      "zai-pricing"
+      "zai-devpack-quick-start"
     ],
     "status": "verified",
-    "value": "https://open.bigmodel.cn/api/paas-v4/chat/completions",
-    "verified": "2026-11-26"
+    "value": "https://api.z.ai/api/coding/paas/v4",
+    "verified": "2026-12-10"
   },
   "candidate_count": 10,
   "candidates": [
     {
-      "conditions": "Coding Plan only — not available on pay-as-you-go API. Included in all Coding Plan tiers (Lite $18/mo, Pro, Max). Credit multipliers: input 4.6, cached 1.1, output 16. Off-peak 50% credit rate.",
-      "gate": "Coding Plan ($18/mo Lite) or pay-per-token API",
+      "conditions": "Pay-as-you-go API pricing $0.60 input / $2.20 output per 1M tokens (cached input $0.11) on the official pricing page; Z.AI account + funded standard API key required. Not listed among the current Coding Plan supported models (GLM-5.4, GLM-5.3, GLM-5.3-Flash).",
+      "gate": "Paid pay-as-you-go API balance required",
       "model": "glm-4-5",
       "model_name": "GLM-4.5",
       "provider_model_id": "glm-4.5",
       "source_ids": [
+        "zai-pricing",
         "zai-coding-plan-overview"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Coding Plan only — not available on pay-as-you-go API. Included in all Coding Plan tiers (Lite $18/mo, Pro, Max). Credit multipliers: input 4.6, cached 1.1, output 16. Off-peak 50% credit rate.",
-      "gate": "Coding Plan ($18/mo Lite) or pay-per-token API",
+      "conditions": "Pay-as-you-go API pricing $0.20 input / $1.10 output per 1M tokens (cached input $0.03) on the official pricing page; Z.AI account + funded standard API key required. Not listed among the current Coding Plan supported models (GLM-5.4, GLM-5.3, GLM-5.3-Flash).",
+      "gate": "Paid pay-as-you-go API balance required",
       "model": "glm-4-5-air",
       "model_name": "GLM-4.5-Air",
       "provider_model_id": "glm-4.5-air",
       "source_ids": [
+        "zai-pricing",
         "zai-coding-plan-overview"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free: $0 for input, output, and cached input on API pricing page. No published rate limits — third-party trackers estimate ~60 RPM with ~1000 RPD daily cap.",
+      "conditions": "Free on the standard pay-as-you-go API: official pricing lists Free for input, cached input, cached-input storage and output. Z.AI account + standard API key required. No official RPM/RPD/TPM limit is published on the pricing page, so no limits are recorded.",
       "model": "glm-4-5-flash",
       "model_name": "GLM-4.5-Flash",
       "provider_model_id": "glm-4.5-flash",
       "source_ids": [
         "zai-pricing",
-        "layer3-zai-pricing"
+        "zai-api-introduction"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Coding Plan only — not available on pay-as-you-go API. Included in all Coding Plan tiers (Lite $18/mo, Pro, Max). Credit multipliers: input 4.6, cached 1.1, output 16. Off-peak 50% credit rate.",
-      "gate": "Coding Plan ($18/mo Lite) or pay-per-token API",
+      "conditions": "Pay-as-you-go API pricing $0.60 input / $1.80 output per 1M tokens (cached input $0.11) on the official pricing page; Z.AI account + funded standard API key required. Not listed among the current Coding Plan supported models (GLM-5.4, GLM-5.3, GLM-5.3-Flash).",
+      "gate": "Paid pay-as-you-go API balance required",
       "model": "glm-4-5v",
       "model_name": "GLM-4.5V",
       "provider_model_id": "glm-4.5v",
       "source_ids": [
+        "zai-pricing",
         "zai-coding-plan-overview"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Coding Plan only — not available on pay-as-you-go API. Included in all Coding Plan tiers (Lite $18/mo, Pro, Max). Credit multipliers: input 4.6, cached 1.1, output 16. Off-peak 50% credit rate.",
-      "gate": "Coding Plan ($18/mo Lite) or pay-per-token API",
+      "conditions": "Pay-as-you-go API pricing $0.60 input / $2.20 output per 1M tokens (cached input $0.11) on the official pricing page; Z.AI account + funded standard API key required. Not listed among the current Coding Plan supported models (GLM-5.4, GLM-5.3, GLM-5.3-Flash).",
+      "gate": "Paid pay-as-you-go API balance required",
       "model": "glm-4-6",
       "model_name": "GLM-4.6",
       "provider_model_id": "glm-4.6",
       "source_ids": [
+        "zai-pricing",
         "zai-coding-plan-overview"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Coding Plan only — not available on pay-as-you-go API. Included in all Coding Plan tiers (Lite $18/mo, Pro, Max). Credit multipliers: input 4.6, cached 1.1, output 16. Off-peak 50% credit rate.",
-      "gate": "Coding Plan ($18/mo Lite) or pay-per-token API",
+      "conditions": "Pay-as-you-go API pricing $0.30 input / $0.90 output per 1M tokens (cached input $0.05) on the official pricing page; Z.AI account + funded standard API key required. Not listed among the current Coding Plan supported models (GLM-5.4, GLM-5.3, GLM-5.3-Flash).",
+      "gate": "Paid pay-as-you-go API balance required",
       "model": "glm-4-6v",
       "model_name": "GLM-4.6V",
       "provider_model_id": "glm-4.6v",
       "source_ids": [
+        "zai-pricing",
         "zai-coding-plan-overview"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Coding Plan only — not available on pay-as-you-go API. Included in all Coding Plan tiers (Lite $18/mo, Pro, Max). Credit multipliers: input 4.6, cached 1.1, output 16. Off-peak 50% credit rate.",
-      "gate": "Coding Plan ($18/mo Lite) or pay-per-token API",
+      "conditions": "Pay-as-you-go API pricing $0.60 input / $2.20 output per 1M tokens (cached input $0.11) on the official pricing page; Z.AI account + funded standard API key required. Not listed among the current Coding Plan supported models (GLM-5.4, GLM-5.3, GLM-5.3-Flash).",
+      "gate": "Paid pay-as-you-go API balance required",
       "model": "glm-4-7",
       "model_name": "GLM-4.7",
       "provider_model_id": "glm-4.7",
       "source_ids": [
+        "zai-pricing",
         "zai-coding-plan-overview"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free: $0 for input, output, and cached input on API pricing page. No published rate limits — third-party trackers estimate ~60 RPM with ~1000 RPD daily cap.",
+      "conditions": "Free on the standard pay-as-you-go API: official pricing lists Free for input, cached input, cached-input storage and output. Z.AI account + standard API key required. No official RPM/RPD/TPM limit is published on the pricing page, so no limits are recorded.",
       "model": "glm-4-7-flash",
       "model_name": "GLM-4.7-Flash",
       "provider_model_id": "glm-4.7-flash",
       "source_ids": [
         "zai-pricing",
-        "layer3-zai-pricing"
+        "zai-api-introduction"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Coding Plan only — not available on pay-as-you-go API. Included in all Coding Plan tiers (Lite $18/mo, Pro, Max). Credit multipliers: input 4.6, cached 1.1, output 16. Off-peak 50% credit rate.",
-      "gate": "Coding Plan ($18/mo Lite) or pay-per-token API",
+      "conditions": "Paid standard pay-as-you-go API (intl $ price unpublished; see notes). Third attempt 2026-12-10 reasoning: (1) International serving is proven -- the official GLM-5-Turbo guide (rendered page and raw .md, which adds no pricing or rate-limit section) shows glm-5-turbo called with a Bearer Z.AI API key on https://api.z.ai/api/paas/v4/chat/completions, the standard API platform, not a free tier and not the Coding Plan endpoint. (2) No intl price exists to borrow: docs.z.ai pricing (rendered table, embedded JS payload, and pricing .md), llms-full.txt, release notes, https://z.ai/pricing and https://z.ai/model-api (raw HTML grepped for GLM-5-Turbo/glm-5-turbo, zero hits; https://z.ai/models and /models/glm-5-turbo return 404) contain no GLM-5-Turbo row and no $0 row; the distinct GLM-5 row ($1.00 input / $3.20 output per 1M) was NOT borrowed, and no third-party figures are used. (3) Paid-tier status is corroborated by the same publisher's CN official pricing (docs.bigmodel.cn pricing .md, checked 2026-12-10): GLM-5-Turbo is listed at ¥5 input / ¥22 output per 1M tokens for input length [0, 32K) and ¥7 / ¥26 for >=32K (cache hit ¥1.2 / ¥1.8); the '限时免费' (limited-time free) text in its row applies only to the cache-storage column, whereas genuinely free Flash rows show 免费 in the input/output columns themselves. CN amounts differ from intl amounts for shared models (e.g. GLM-5: ¥4/¥18 CN vs $1.00/$3.20 intl), so the CN ¥ figures are used ONLY as corroboration that Turbo is a paid-tier model, never as the intl price. (4) Not a Coding Plan model under docs.z.ai: supported models remain GLM-5.4, GLM-5.3 and GLM-5.3-Flash (devpack overview and OpenClaw guide, which warns not to select other models to avoid unexpected charges); the z.ai/subscribe page mentions GLM-5-Turbo only in meta description/keywords tied to paid plans, which was not treated as Coding Plan inclusion. Z.AI account + funded standard API key required. Resolves the prior needs_followup: exact intl $ price remains unpublished, but paid status (the gate) is established by official intl serving on the pay-as-you-go API plus official CN paid pricing for the identical model name; do not treat as free.",
+      "gate": "Paid API (intl price unpublished; CN list ¥5/¥22 per 1M tokens <32K, ¥7/¥26 >=32K) -- paid pay-as-you-go API balance required",
       "model": "glm-5",
       "model_name": "GLM-5-Turbo",
       "provider_model_id": "glm-5-turbo",
       "source_ids": [
+        "zai-glm-5-turbo",
+        "zai-glm-5-turbo-md",
+        "zai-pricing",
+        "bigmodel-cn-pricing",
+        "zai-product-pricing",
+        "zai-model-api",
         "zai-coding-plan-overview"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Coding Plan only — not available on pay-as-you-go API. Included in all Coding Plan tiers (Lite $18/mo, Pro, Max). Credit multipliers: input 4.6, cached 1.1, output 16. Off-peak 50% credit rate.",
-      "gate": "Coding Plan ($18/mo Lite) or pay-per-token API",
+      "conditions": "Pay-as-you-go API pricing $1.40 input / $4.40 output per 1M tokens (cached input $0.26) on the official pricing page; Z.AI account + funded standard API key required. Not listed among the current Coding Plan supported models (GLM-5.4, GLM-5.3, GLM-5.3-Flash).",
+      "gate": "Paid pay-as-you-go API balance required",
       "model": "glm-5-1",
       "model_name": "GLM-5.1",
       "provider_model_id": "glm-5.1",
       "source_ids": [
+        "zai-pricing",
         "zai-coding-plan-overview"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
-  "limits": {
-    "rpd": 1000,
-    "rpm": 60
-  },
   "name": "Z.AI Coding Plan",
   "provider": "zai-coding-plan",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "zai-coding-plan-overview",
-      "title": "Z.AI — GLM Coding Plan Overview",
-      "url": "https://docs.z.ai/devpack/overview"
-    },
-    {
-      "accessed": "2026-11-26",
+      "accessed": "2026-12-10",
       "id": "zai-pricing",
       "title": "Z.AI — API Pricing",
       "url": "https://docs.z.ai/guides/overview/pricing"
     },
     {
-      "accessed": "2026-11-26",
-      "id": "zai-coding-plan",
-      "title": "Z.AI — Coding Plan Landing Page",
-      "url": "https://z.ai/landing-page/coding-plan"
+      "accessed": "2026-12-10",
+      "id": "zai-coding-plan-overview",
+      "title": "Z.AI — GLM Coding Plan Overview",
+      "url": "https://docs.z.ai/devpack/overview"
     },
     {
-      "accessed": "2026-11-26",
-      "id": "layer3-zai-pricing",
-      "title": "Z.AI Pricing Guide — Layer3Labs",
-      "url": "https://www.layer3labs.io/guides/z-ai-pricing"
+      "accessed": "2026-12-10",
+      "id": "zai-devpack-quick-start",
+      "title": "Z.AI — GLM Coding Plan Quick Start",
+      "url": "https://docs.z.ai/devpack/quick-start"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "zai-api-introduction",
+      "title": "Z.AI — API Reference Introduction",
+      "url": "https://docs.z.ai/api-reference/introduction"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "zai-glm-5-turbo",
+      "title": "Z.AI — GLM-5-Turbo Overview",
+      "url": "https://docs.z.ai/guides/llm/glm-5-turbo"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "zai-quick-start",
+      "title": "Z.AI — Quick Start (standard API)",
+      "url": "https://docs.z.ai/guides/overview/quick-start"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "zai-release-notes",
+      "title": "Z.AI — Release Notes (New Released)",
+      "url": "https://docs.z.ai/release-notes/new-released.md"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "zai-llms-full",
+      "title": "Z.AI — llms-full.txt (full documentation index)",
+      "url": "https://docs.z.ai/llms-full.txt"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "zai-glm-5-turbo-md",
+      "title": "Z.AI — GLM-5-Turbo Overview (raw .md)",
+      "url": "https://docs.z.ai/guides/llm/glm-5-turbo.md"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "bigmodel-cn-pricing",
+      "title": "BigModel CN — API Pricing (API 定价)",
+      "url": "https://docs.bigmodel.cn/cn/guide/start/pricing.md"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "zai-product-pricing",
+      "title": "Z.AI — Product Pricing page",
+      "url": "https://z.ai/pricing"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "zai-model-api",
+      "title": "Z.AI — API Platform (model-api) page",
+      "url": "https://z.ai/model-api"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 10,
   "schema_version": 1,
   "sources": [

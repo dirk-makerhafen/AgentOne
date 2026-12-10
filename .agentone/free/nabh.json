@@ -1,31 +1,58 @@
 {
   "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "nabh-quickstart"
+    ],
+    "status": "verified",
+    "value": "https://api.nabh.cloud/v1",
+    "verified": "2026-12-10"
+  },
   "candidate_count": 1,
   "candidates": [
     {
-      "conditions": "Free tier access",
+      "conditions": "Standing Free plan: 50 credits on signup, then 50 credits/month (1 credit = \\u20b91), limited to GPT OSS 20B — the only model on the Free plan; account + nbh_ API key, no card required. When prepaid credits run out, requests are declined rather than billed.",
       "model": "gpt-oss-20b",
       "model_name": "GPT OSS 20B (nabh.cloud)",
+      "notes": "Top-level limits are the Free-plan account-wide rate limits from the official rate-limits table. The credit allowance is money-denominated and intentionally not converted into token limits.",
       "provider_model_id": "gpt-oss-20b",
       "source_ids": [
-        "nabh-source-0"
+        "nabh-pricing",
+        "nabh-quickstart",
+        "nabh-rate-limits"
       ],
       "verdict": "free",
-      "verified": "2026-12-01"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
+  "limits": {
+    "rpd": 500,
+    "rpm": 5
+  },
   "name": "nabh",
   "provider": "nabh",
   "review_sources": [
     {
-      "accessed": "2026-12-01",
-      "id": "nabh-source-0",
-      "title": "nabh.cloud",
-      "url": "https://nabh.cloud/"
+      "accessed": "2026-12-10",
+      "id": "nabh-pricing",
+      "title": "nabh.cloud — Pricing & Billing (Free plan: 50 credits on signup, then 50/month; GPT OSS 20B only)",
+      "url": "https://nabh.cloud/docs/pricing/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "nabh-quickstart",
+      "title": "nabh.cloud — Quickstart (signup without card, nbh_ keys, https://api.nabh.cloud/v1)",
+      "url": "https://nabh.cloud/docs/quickstart/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "nabh-rate-limits",
+      "title": "nabh.cloud — Rate Limits (Free plan: 5/min, 500/day, account-wide)",
+      "url": "https://nabh.cloud/docs/rate-limits/"
     }
   ],
-  "reviewed_at": "2026-12-01",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 1,
   "schema_version": 1,
   "sources": [

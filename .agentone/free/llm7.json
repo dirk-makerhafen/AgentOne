@@ -1,26 +1,32 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Live anonymous probes 2026-12-10: GET /v1/models 200 without a key; POST /v1/chat/completions for gpt-oss:20b 200 without a key (see model notes). Contrast probe: gpt-oss:120b (tier pro) anonymously returned HTTP 402 pro_access_required 'This model requires a funded account or an active subscription'.",
     "source_ids": [
-      "awesome-free-llm-apis"
+      "quickstart",
+      "models-api-guide"
     ],
     "status": "verified",
     "value": "https://api.llm7.io/v1",
-    "verified": "2026-11-26"
+    "verified": "2026-12-10"
   },
   "candidate_count": 1,
   "candidates": [
     {
-      "conditions": "Free turbo models; no key/account required",
+      "conditions": "Turbo tier, anonymous access: no API key, account or balance required — live POST /v1/chat/completions without Authorization returned HTTP 200 for gpt-oss:20b on 2026-12-10. Access is subject to an undocumented free token allowance: after a few tiny anonymous requests from the probe client, further turbo calls (gpt-oss:20b, gemma4:31b, mistral-Nemo-Instruct-2407) returned HTTP 429 quota_exceeded 'Your free token allowance has been reached' with retry_after ~87319-87395s (~24h), directing users to add funds and use an API key for pay-as-you-go. No RPM/RPD/TPM/TPD or token-allowance amount is published in the official docs or Models API, so none is recorded.",
       "model": "gpt-oss",
       "model_name": "gpt-oss:20b",
-      "notes": "No authentication needed",
+      "notes": "Exact served ID confirmed as 'gpt-oss:20b' (colon before 20b) in the live /v1/models catalog and on the official model page — copied exactly from the candidate. The catalog lists nonzero pay-as-you-go list pricing for this model (input 0.03 / output 0.04 USD per 1M tokens, pricing_mode token) and usage_based_only=false; per the Models API guide, usage_based_only=true would mean only available through paid usage accounting. Free access is therefore evidenced by the live endpoint behavior (anonymous HTTP 200, then an explicit free-allowance quota_exceeded), not by $0 pricing fields — no model in the live catalog is $0/free-tiered. The other turbo models served anonymously until the same allowance was exhausted are gemma4:31b and mistral-Nemo-Instruct-2407. Official docs present authenticated token use from dash.llm7.io as the standard path and do not document the anonymous turbo free allowance or its limits, so this free lane is undocumented and may end or change without notice. Pro-tier gpt-oss:120b is not free anonymously (HTTP 402, funded account/subscription required).",
       "provider_model_id": "gpt-oss:20b",
       "source_ids": [
-        "awesome-free-llm-apis"
+        "live-models-endpoint",
+        "models-api-guide",
+        "model-page-gpt-oss-20b",
+        "quickstart",
+        "available-models"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -28,13 +34,49 @@
   "provider": "llm7",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "awesome-free-llm-apis",
-      "title": "Awesome Free LLM APIs - LLM7",
-      "url": "https://github.com/best-of-ml/awesome-free-llm-apis"
+      "accessed": "2026-12-10",
+      "id": "homepage",
+      "title": "LLM7.io homepage",
+      "url": "https://llm7.io/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-page-gpt-oss-20b",
+      "title": "LLM7.io model page — gpt-oss:20b (Chat · turbo, 128,000 tokens context, Available)",
+      "url": "https://llm7.io/models/gpt-oss-20b/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models-catalog",
+      "title": "LLM7.io models catalogue (gpt-oss:20b listed Chat · turbo, active, 128,000 context)",
+      "url": "https://llm7.io/models/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "quickstart",
+      "title": "LLM7.io Quickstart (base_url https://api.llm7.io/v1; authenticated use via API token from dash.llm7.io)",
+      "url": "https://docs.llm7.io/quickstart.md"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models-api-guide",
+      "title": "LLM7.io Models API guide (live catalog fields: tier, pricing.input/output per 1M tokens, usage_based_only=true means only available through paid usage accounting)",
+      "url": "https://docs.llm7.io/guides/models-api.md"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "available-models",
+      "title": "LLM7.io Available models (prefer live Models API; selectors default/fast/pro or a concrete model ID from /v1/models)",
+      "url": "https://docs.llm7.io/guides/models.md"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "live-models-endpoint",
+      "title": "LLM7 live public GET /v1/models probe 2026-12-10: 93 models (89 tier pro, 3 tier turbo, 1 untiered); exact ID gpt-oss:20b present with tier turbo, usage_based_only false, pricing_mode token, pricing input 0.03 / output 0.04 USD per 1M tokens, context_window 128000; no model in the response carries a free tier or $0 pricing",
+      "url": "https://api.llm7.io/v1/models"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 1,
   "schema_version": 1,
   "sources": [

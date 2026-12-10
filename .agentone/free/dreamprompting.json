@@ -2,16 +2,17 @@
   "_generated_by": "registry.catalog",
   "api_base": {
     "source_ids": [
+      "dreamprompting-api-docs",
       "dreamprompting-pricing"
     ],
     "status": "verified",
     "value": "https://dreamprompting.com/api/v1",
-    "verified": "2026-11-26"
+    "verified": "2026-12-10"
   },
   "candidate_count": 13,
   "candidates": [
     {
-      "conditions": "Free plan: 100 requests/min per IP, 5000 requests/day per account, 500K tokens/day. Routes across 27 upstream providers with automatic failover. Pro: $9/month removes daily quota.",
+      "conditions": "Free plan; Google sign-in account + free API key; no card required, no trial, nothing expires; shared rolling-24h allowance (see top-level limits); requests served with your own provider key are not counted. Default failover routing across live upstream free tiers.",
       "limits": {
         "rpd": 5000,
         "rpm": 100,
@@ -22,13 +23,13 @@
       "provider_model_id": "auto",
       "source_ids": [
         "dreamprompting-pricing",
-        "dreamprompting-docs"
+        "dreamprompting-api-docs"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free plan: 100 requests/min per IP, 5000 requests/day per account, 500K tokens/day. Routes across 27 upstream providers with automatic failover. Pro: $9/month removes daily quota.",
+      "conditions": "Free plan; Google sign-in account + free API key; no card required, no trial, nothing expires; shared rolling-24h allowance (see top-level limits); requests served with your own provider key are not counted.",
       "limits": {
         "rpd": 5000,
         "rpm": 100,
@@ -36,16 +37,18 @@
       },
       "model": "ch-at",
       "model_name": "ch.at (DreamPrompting)",
+      "notes": "Models page lists this as live but 'last resort' with no tool calling and advises pinning something else; still listed as available through the free API.",
       "provider_model_id": "chat/ch.at",
       "source_ids": [
         "dreamprompting-pricing",
-        "dreamprompting-docs"
+        "dreamprompting-api-docs",
+        "dreamprompting-models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free plan: 100 requests/min per IP, 5000 requests/day per account, 500K tokens/day. Routes across 27 upstream providers with automatic failover. Pro: $9/month removes daily quota.",
+      "conditions": "Free plan; Google sign-in account + free API key; no card required, no trial, nothing expires; shared rolling-24h allowance (see top-level limits); requests served with your own provider key are not counted. Listed live / free tier on the official models page.",
       "limits": {
         "rpd": 5000,
         "rpm": 100,
@@ -56,13 +59,14 @@
       "provider_model_id": "codestral/codestral-latest",
       "source_ids": [
         "dreamprompting-pricing",
-        "dreamprompting-docs"
+        "dreamprompting-api-docs",
+        "dreamprompting-models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free plan: 100 requests/min per IP, 5000 requests/day per account, 500K tokens/day. Routes across 27 upstream providers with automatic failover. Pro: $9/month removes daily quota.",
+      "conditions": "Free plan; Google sign-in account + free API key; no card required, no trial, nothing expires; shared rolling-24h allowance (see top-level limits); requests served with your own provider key are not counted. Listed live / free tier on the official models page.",
       "limits": {
         "rpd": 5000,
         "rpm": 100,
@@ -73,13 +77,14 @@
       "provider_model_id": "groq/groq/compound-mini",
       "source_ids": [
         "dreamprompting-pricing",
-        "dreamprompting-docs"
+        "dreamprompting-api-docs",
+        "dreamprompting-models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free plan: 100 requests/min per IP, 5000 requests/day per account, 500K tokens/day. Routes across 27 upstream providers with automatic failover. Pro: $9/month removes daily quota.",
+      "conditions": "Free plan; Google sign-in account + free API key; no card required, no trial, nothing expires; shared rolling-24h allowance (see top-level limits); requests served with your own provider key are not counted. Listed live / free tier on the official models page.",
       "limits": {
         "rpd": 5000,
         "rpm": 100,
@@ -90,13 +95,14 @@
       "provider_model_id": "google/gemini-2.5-flash",
       "source_ids": [
         "dreamprompting-pricing",
-        "dreamprompting-docs"
+        "dreamprompting-api-docs",
+        "dreamprompting-models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free plan: 100 requests/min per IP, 5000 requests/day per account, 500K tokens/day. Routes across 27 upstream providers with automatic failover. Pro: $9/month removes daily quota.",
+      "conditions": "Free plan; Google sign-in account + free API key; no card required, no trial, nothing expires; shared rolling-24h allowance (see top-level limits); requests served with your own provider key are not counted. Listed live / free tier on the official models page; Gemini thinking is off by default.",
       "limits": {
         "rpd": 5000,
         "rpm": 100,
@@ -107,13 +113,14 @@
       "provider_model_id": "google/gemini-3.1-flash-lite",
       "source_ids": [
         "dreamprompting-pricing",
-        "dreamprompting-docs"
+        "dreamprompting-api-docs",
+        "dreamprompting-models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free plan: 100 requests/min per IP, 5000 requests/day per account, 500K tokens/day. Routes across 27 upstream providers with automatic failover. Pro: $9/month removes daily quota.",
+      "conditions": "Free plan; Google sign-in account + free API key; no card required, no trial, nothing expires; shared rolling-24h allowance (see top-level limits); requests served with your own provider key are not counted. Listed live / free tier on the official models page.",
       "limits": {
         "rpd": 5000,
         "rpm": 100,
@@ -124,13 +131,14 @@
       "provider_model_id": "groq/openai/gpt-oss-120b",
       "source_ids": [
         "dreamprompting-pricing",
-        "dreamprompting-docs"
+        "dreamprompting-api-docs",
+        "dreamprompting-models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free plan: 100 requests/min per IP, 5000 requests/day per account, 500K tokens/day. Routes across 27 upstream providers with automatic failover. Pro: $9/month removes daily quota.",
+      "conditions": "Free plan; Google sign-in account + free API key; no card required, no trial, nothing expires; shared rolling-24h allowance (see top-level limits); requests served with your own provider key are not counted. Listed live / free tier on the official models page.",
       "limits": {
         "rpd": 5000,
         "rpm": 100,
@@ -141,13 +149,14 @@
       "provider_model_id": "groq/openai/gpt-oss-20b",
       "source_ids": [
         "dreamprompting-pricing",
-        "dreamprompting-docs"
+        "dreamprompting-api-docs",
+        "dreamprompting-models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free plan: 100 requests/min per IP, 5000 requests/day per account, 500K tokens/day. Routes across 27 upstream providers with automatic failover. Pro: $9/month removes daily quota.",
+      "conditions": "Free plan; Google sign-in account + free API key; no card required, no trial, nothing expires; shared rolling-24h allowance (see top-level limits); requests served with your own provider key are not counted. Listed live / free tier on the official models page.",
       "limits": {
         "rpd": 5000,
         "rpm": 100,
@@ -158,13 +167,14 @@
       "provider_model_id": "cloudflare/@cf/ibm-granite/granite-4.0-h-micro",
       "source_ids": [
         "dreamprompting-pricing",
-        "dreamprompting-docs"
+        "dreamprompting-api-docs",
+        "dreamprompting-models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free plan: 100 requests/min per IP, 5000 requests/day per account, 500K tokens/day. Routes across 27 upstream providers with automatic failover. Pro: $9/month removes daily quota.",
+      "conditions": "Free plan; Google sign-in account + free API key; no card required, no trial, nothing expires; shared rolling-24h allowance (see top-level limits); requests served with your own provider key are not counted. Listed live / free tier on the official models page.",
       "limits": {
         "rpd": 5000,
         "rpm": 100,
@@ -175,13 +185,14 @@
       "provider_model_id": "nvidia-vision/meta/llama-3.2-11b-vision-instruct",
       "source_ids": [
         "dreamprompting-pricing",
-        "dreamprompting-docs"
+        "dreamprompting-api-docs",
+        "dreamprompting-models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free plan: 100 requests/min per IP, 5000 requests/day per account, 500K tokens/day. Routes across 27 upstream providers with automatic failover. Pro: $9/month removes daily quota.",
+      "conditions": "Free plan; Google sign-in account + free API key; no card required, no trial, nothing expires; shared rolling-24h allowance (see top-level limits); requests served with your own provider key are not counted. Listed live / free tier on the official models page.",
       "limits": {
         "rpd": 5000,
         "rpm": 100,
@@ -192,13 +203,14 @@
       "provider_model_id": "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
       "source_ids": [
         "dreamprompting-pricing",
-        "dreamprompting-docs"
+        "dreamprompting-api-docs",
+        "dreamprompting-models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free plan: 100 requests/min per IP, 5000 requests/day per account, 500K tokens/day. Routes across 27 upstream providers with automatic failover. Pro: $9/month removes daily quota.",
+      "conditions": "Free plan; Google sign-in account + free API key; no card required, no trial, nothing expires; shared rolling-24h allowance (see top-level limits); requests served with your own provider key are not counted. Listed live / free tier on the official models page.",
       "limits": {
         "rpd": 5000,
         "rpm": 100,
@@ -209,13 +221,14 @@
       "provider_model_id": "cloudflare-vision/@cf/meta/llama-4-scout-17b-16e-instruct",
       "source_ids": [
         "dreamprompting-pricing",
-        "dreamprompting-docs"
+        "dreamprompting-api-docs",
+        "dreamprompting-models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free plan: 100 requests/min per IP, 5000 requests/day per account, 500K tokens/day. Routes across 27 upstream providers with automatic failover. Pro: $9/month removes daily quota.",
+      "conditions": "Free plan; Google sign-in account + free API key; no card required, no trial, nothing expires; shared rolling-24h allowance (see top-level limits); requests served with your own provider key are not counted. Listed live / free tier on the official models page.",
       "limits": {
         "rpd": 5000,
         "rpm": 100,
@@ -226,34 +239,42 @@
       "provider_model_id": "nvidia/nvidia/nemotron-3-super-120b-a12b",
       "source_ids": [
         "dreamprompting-pricing",
-        "dreamprompting-docs"
+        "dreamprompting-api-docs",
+        "dreamprompting-models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
   "limits": {
-    "requests_per_month": 150000,
-    "rpm": 100
+    "rpd": 5000,
+    "rpm_ip": 100,
+    "tpd": 500000
   },
   "name": "dreamprompting",
   "provider": "dreamprompting",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
+      "accessed": "2026-12-10",
       "id": "dreamprompting-pricing",
       "title": "DreamPrompting — Pricing",
       "url": "https://dreamprompting.com/pricing"
     },
     {
-      "accessed": "2026-11-26",
-      "id": "dreamprompting-docs",
-      "title": "DreamPrompting — API Docs",
-      "url": "https://dreamprompting.com/docs"
+      "accessed": "2026-12-10",
+      "id": "dreamprompting-api-docs",
+      "title": "DreamPrompting — API documentation",
+      "url": "https://dreamprompting.com/api-docs"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "dreamprompting-models",
+      "title": "DreamPrompting — Models available through the free API",
+      "url": "https://dreamprompting.com/models"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 13,
   "schema_version": 1,
   "sources": [

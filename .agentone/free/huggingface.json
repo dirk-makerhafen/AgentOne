@@ -7,21 +7,25 @@
     ],
     "status": "verified",
     "value": "https://router.huggingface.co/v1",
-    "verified": "2026-11-26"
+    "verified": "2026-12-10"
   },
   "candidate_count": 1,
   "candidates": [
     {
-      "conditions": "Pay-as-you-go only: $0.06/M input tokens, $0.40/M output tokens. No free tier for free users; PRO users get $2.00/month credits.",
-      "gate": "Token required",
+      "conditions": "Pay-as-you-go only via HF Router with an HF token: Router /v1/models lists zai-org/GLM-4.7-Flash live via Cloudflare at $0.0605/M input tokens and $0.40/M output tokens (is_free:false; pricing fields are USD per million tokens per Hub API docs). Free users receive no included monthly credits (pricing table: Free Users Monthly Credits = None) and must purchase credits; the $2.00/month PRO credit (and Team/Enterprise $2.00/seat) requires a paid subscription and is not a free-account allowance.",
+      "gate": "Purchased credits required for free accounts; only included monthly credits are on paid PRO/Team/Enterprise plans",
       "model": "glm-4-7-flash",
       "model_name": "GLM-4.7-Flash",
+      "notes": "Served via Router today per the Router /v1/models entry (Cloudflare, status live, context_length 131072, is_free:false), even though the Hub model page currently says 'This model isn't deployed by any Inference Provider' and the Hub API inferenceProviderMapping is empty; the Router listing is the authoritative evidence for Router availability. Input price changed slightly from the prior review ($0.06/M -> $0.0605/M); output unchanged at $0.40/M. No standing free monthly allowance for free accounts was found in current docs (historical small free-account credit is not present; Free Users = None).",
       "provider_model_id": "zai-org/GLM-4.7-Flash",
       "source_ids": [
-        "hf-pricing"
+        "hf-pricing",
+        "hf-router-models",
+        "hf-hub-api",
+        "hf-model-page"
       ],
       "verdict": "payment_gated",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -29,19 +33,37 @@
   "provider": "huggingface",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
+      "accessed": "2026-12-10",
+      "id": "hf-pricing",
+      "title": "Hugging Face Inference Providers — Pricing and Billing",
+      "url": "https://huggingface.co/docs/inference-providers/pricing"
+    },
+    {
+      "accessed": "2026-12-10",
       "id": "hf-docs",
       "title": "Hugging Face Inference Providers Docs",
       "url": "https://huggingface.co/docs/inference-providers/index"
     },
     {
-      "accessed": "2026-11-26",
-      "id": "hf-pricing",
-      "title": "Hugging Face Pricing",
-      "url": "https://huggingface.co/docs/inference-providers/pricing"
+      "accessed": "2026-12-10",
+      "id": "hf-hub-api",
+      "title": "Hugging Face Inference Providers — Hub API (pricing units)",
+      "url": "https://huggingface.co/docs/inference-providers/hub-api"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "hf-router-models",
+      "title": "Hugging Face Router — GET /v1/models listing (zai-org/GLM-4.7-Flash entry)",
+      "url": "https://router.huggingface.co/v1/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "hf-model-page",
+      "title": "Hugging Face model page — zai-org/GLM-4.7-Flash",
+      "url": "https://huggingface.co/zai-org/GLM-4.7-Flash"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 1,
   "schema_version": 1,
   "sources": [

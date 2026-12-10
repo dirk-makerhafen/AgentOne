@@ -1,72 +1,113 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Previous review value https://api.bazaarlink.com/v1 was wrong: on 2026-12-10 api.bazaarlink.com/v1/models returned HTTP 522 on first probe and timed out (curl 000) on retry, and .com is not documented by the vendor. Official docs and skill.md document https://api.bazaarlink.ai/v1 (legacy https://bazaarlink.ai/api/v1 also supported); GET https://api.bazaarlink.ai/v1/models and https://bazaarlink.ai/api/v1/models both returned HTTP 200 on 2026-12-10.",
     "source_ids": [
-      "freellmapi-catalog"
+      "docs",
+      "models-api",
+      "skill"
     ],
-    "status": "unverifiable",
-    "value": "https://api.bazaarlink.com/v1"
+    "status": "changed",
+    "value": "https://api.bazaarlink.ai/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 3,
   "candidates": [
     {
+      "conditions": "Free account + sk-bl- API key (Authorization: Bearer); no credit card, no prepaid balance/top-up and no minimum credit required. auto:free uses the server-configured free routing table (14 task tiers with primary plus fallbacks) and calls within the shared free quota cost $0 / no credits deducted. No-credit accounts: 10 RPM and 60 weighted units/day shared across all free models, reset 00:00 UTC, weighted by input length (short prompts cost 1 unit); credited accounts get 20 RPM / 120 units/day but credit is not a precondition. auto:free additionally enforces a parallel per-IP cap. Over quota without balance returns 429; funded accounts may switch to paid auto unless paid fallback is disabled (X-Free-Fallback: false).",
       "limits": {
         "rpd": 50,
         "rpm": 10
       },
       "model": "auto",
       "model_name": "BazaarLink Auto (free router)",
-      "notes": "Cannot determine free tier status",
+      "notes": "Public GET /v1/models (HTTP 200, 2026-12-10) lists exact id auto:free, name 'Auto Router (free)', description 'Automatically routes to a free model. Always free, rate-limited.', pricing prompt 0 / completion 0. Resolved model is returned in the response body and X-Auto-Resolved-Model header and must not be hard-coded. Docs live auto:free table (2026-12-10) uses deepseek/deepseek-flash-free and deepseek/deepseek-v4-flash-0731free among enabled tiers; vision/image/video tiers were disabled. Top-level rpm/rpd are intentionally omitted: the quota is tiered by credit balance and measured in weighted units, not raw requests, so a single canonical rpm/rpd value would be misleading; concurrency 2 is the only unconditional numeric free-tier limit documented.",
       "provider_model_id": "auto:free",
       "source_ids": [
-        "freellmapi-catalog"
+        "free-page",
+        "docs",
+        "models-api",
+        "skill"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Free account + sk-bl- API key (Authorization: Bearer); no credit card, no prepaid balance/top-up and no minimum credit required. Rate-limited standing free quota, shared across all free models: no-credit accounts 10 RPM and 60 weighted units/day, credited accounts 20 RPM / 120 units/day, reset 00:00 UTC, weighted by input length. Over quota without balance returns 429; with balance requests may continue at the paid listed rate unless X-Free-Fallback: false is sent.",
       "limits": {
         "rpd": 50,
         "rpm": 10
       },
       "model": "deepseek-v4-flash-0731free",
       "model_name": "DeepSeek V4 Flash (BazaarLink free)",
-      "notes": "Cannot determine free tier status",
+      "notes": "Public GET /v1/models (HTTP 200, 2026-12-10) lists exact id deepseek/deepseek-v4-flash-0731free:free with pricing prompt 0 / completion 0 and description 'Rate-limited free tier.' Official /free page (catalogue snapshot 2026-12-10 01:38 UTC) lists the underlying model deepseek/deepseek-v4-flash-0731free among the 6 enabled free models with the same no-credit allowance; docs state GET /v1/models lists a :free entry for every model with a free tier and the :free suffix is an optional alias for the regular ID. Do not confuse with the separate non-:free catalog entry deepseek/deepseek-v4-flash-0731free, which carries non-zero paid pricing outside the free quota. The single-model slug endpoint /v1/models/<slug> returned 404 for :free variants (it resolves regular IDs) on 2026-12-10, but the authoritative list catalog contains the exact :free ID at $0.",
       "provider_model_id": "deepseek/deepseek-v4-flash-0731free:free",
       "source_ids": [
-        "freellmapi-catalog"
+        "free-page",
+        "docs",
+        "models-api"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Free account + sk-bl- API key (Authorization: Bearer); no credit card, no prepaid balance/top-up and no minimum credit required. Rate-limited standing free quota, shared across all free models: no-credit accounts 10 RPM and 60 weighted units/day, credited accounts 20 RPM / 120 units/day, reset 00:00 UTC, weighted by input length. Over quota without balance returns 429; with balance requests may continue at the paid listed rate unless X-Free-Fallback: false is sent.",
       "limits": {
         "rpd": 50,
         "rpm": 10
       },
       "model": "qwen3-7-flash",
       "model_name": "Qwen3.7 Flash (BazaarLink free)",
-      "notes": "Cannot determine free tier status",
+      "notes": "Public GET /v1/models (HTTP 200, 2026-12-10) lists exact id qwen/qwen3.7-flash:free with pricing prompt 0 / completion 0 and description 'Rate-limited free tier.' Official /free page (catalogue snapshot 2026-12-10 01:38 UTC) lists the underlying model qwen/qwen3.7-flash among the 6 enabled free models with the same no-credit allowance; docs state GET /v1/models lists a :free entry for every model with a free tier and the :free suffix is an optional alias for the regular ID. Do not confuse with the separate non-:free catalog entry qwen/qwen3.7-flash, which carries non-zero paid pricing outside the free quota. The single-model slug endpoint /v1/models/<slug> returned 404 for :free variants (it resolves regular IDs) on 2026-12-10, but the authoritative list catalog contains the exact :free ID at $0.",
       "provider_model_id": "qwen/qwen3.7-flash:free",
       "source_ids": [
-        "freellmapi-catalog"
+        "free-page",
+        "docs",
+        "models-api"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
+  "limits": {
+    "concurrency": 2
+  },
   "name": "bazaarlink",
   "provider": "bazaarlink",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "freellmapi-catalog",
-      "title": "BazaarLink API",
-      "url": "https://freellmapi.com"
+      "accessed": "2026-12-10",
+      "id": "homepage",
+      "title": "BazaarLink homepage (official vendor domain bazaarlink.ai)",
+      "url": "https://bazaarlink.ai/en"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "free-page",
+      "title": "BazaarLink free LLM API page and live free-model table",
+      "url": "https://bazaarlink.ai/free"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "docs",
+      "title": "BazaarLink documentation: Free Models, Auto Router, limits and authentication sections",
+      "url": "https://bazaarlink.ai/en/docs"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models-api",
+      "title": "BazaarLink public GET /v1/models catalog with pricing",
+      "url": "https://api.bazaarlink.ai/v1/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "skill",
+      "title": "BazaarLink developer skill file: base URL, authentication and auto:free routing",
+      "url": "https://bazaarlink.ai/skill.md"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 3,
   "schema_version": 1,
   "sources": [
@@ -78,6 +119,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "needs_followup": 3
+    "free": 3
   }
 }

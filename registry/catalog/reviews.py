@@ -154,7 +154,14 @@ def _check_date(  # pylint: disable=too-many-arguments,too-many-positional-argum
 def _valid_limit(key: Any, value: Any) -> bool:
     text = str(key)
     lowered = text.lower()
-    if any(hint in lowered for hint in _MONEY_HINTS):
+    # Match money hints per underscore-separated token, not as substrings:
+    # the canonical "concurrency" key contains "currency" as a substring.
+    if "$" in lowered or any(
+        token == hint or token.startswith(hint)
+        for token in lowered.split("_")
+        for hint in _MONEY_HINTS
+        if hint != "$"
+    ):
         return False
     if not _LIMIT_KEY.match(text):
         return False

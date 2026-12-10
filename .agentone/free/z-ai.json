@@ -1,88 +1,112 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "International host confirmed in intl Quick Start curl/base_url examples; matches provider record. Corrects previous review's CN host https://open.bigmodel.cn/api/paas/v4, which came from CN bigmodel.cn docs / third-party lists and is not the intl Z.AI endpoint.",
     "source_ids": [
-      "zhipu-pricing"
+      "quick-start"
     ],
     "status": "verified",
-    "value": "https://open.bigmodel.cn/api/paas/v4",
-    "verified": "2026-11-26"
+    "value": "https://api.z.ai/api/paas/v4",
+    "verified": "2026-12-10"
   },
   "candidate_count": 3,
   "candidates": [
     {
-      "conditions": "Free tier with 3 GLM models; account required, no card",
+      "conditions": "Z.AI account + Standard API key; GLM-4.5-Flash listed Free (input/cached input/output) on intl pricing, so no payment required for this model",
       "limits": {
         "tokens_per_month": 30000000,
         "tpd": 1000000
       },
       "model": "glm-4-5-flash",
       "model_name": "GLM-4.5-Flash",
-      "notes": "10 RPM, 5K RPD",
+      "notes": "Intl cross-check 2026-12-10: intl pricing still lists GLM-4.5-Flash as Free and the intl GLM-4.5 page still describes GLM-4.5-Flash as Free; no intl deprecation/retirement notice found in docs.z.ai (index, pricing, model page, release notes). Caveat: CN BigModel docs retired glm-4.5-flash on 2026-01-30 with auto-route to glm-4.7-flash; if intl follows CN, this ID may silently reroute. No numeric RPM/RPD verified in public intl docs (rate-limit page is a stub; FAQ points to per-account console), so no limits recorded.",
       "provider_model_id": "glm-4.5-flash",
       "source_ids": [
-        "awesome-free-llm-apis",
-        "zhipu-pricing"
+        "pricing",
+        "glm-4-5",
+        "quick-start"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier with 3 GLM models; account required, no card",
+      "conditions": "Z.AI account + Standard API key; GLM-4.6V-Flash listed Free (input/cached input/output) on intl pricing, so no payment required for this model",
       "limits": {
         "tokens_per_month": 30000000
       },
       "model": "glm-4-6v-flash",
       "model_name": "GLM-4.6V Flash",
-      "notes": "10 RPM, 5K RPD",
+      "notes": "Intl GLM-4.6V page positions GLM-4.6V-Flash as 'Completely Free'. No numeric RPM/RPD verified in public intl docs (rate-limit page is a stub; FAQ points to per-account console), so no limits recorded.",
       "provider_model_id": "glm-4.6v-flash",
       "source_ids": [
-        "awesome-free-llm-apis",
-        "zhipu-pricing"
+        "pricing",
+        "glm-4-6v",
+        "quick-start"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier with 3 GLM models; account required, no card",
+      "conditions": "Z.AI account + Standard API key; GLM-4.7-Flash listed Free (input/cached input/output) on intl pricing, so no payment required for this model",
       "limits": {
         "tokens_per_month": 30000000,
         "tpd": 1000000
       },
       "model": "glm-4-7-flash",
       "model_name": "GLM-4.7-Flash",
-      "notes": "10 RPM, 5K RPD",
+      "notes": "Intl GLM-4.7 page positions GLM-4.7-Flash as 'Lightweight, Completely Free'. No numeric RPM/RPD verified in public intl docs (rate-limit page is a stub; FAQ points to per-account console), so no limits recorded.",
       "provider_model_id": "glm-4.7-flash",
       "source_ids": [
-        "awesome-free-llm-apis",
-        "zhipu-pricing"
+        "pricing",
+        "glm-4-7",
+        "quick-start"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
-  "limits": {
-    "rpd": 5000,
-    "rpm": 10
-  },
   "name": "Z.AI",
   "provider": "z-ai",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "awesome-free-llm-apis",
-      "title": "Awesome Free LLM APIs - Zhipu AI",
-      "url": "https://github.com/best-of-ml/awesome-free-llm-apis"
+      "accessed": "2026-12-10",
+      "id": "pricing",
+      "title": "Z.AI pricing (international, USD)",
+      "url": "https://docs.z.ai/guides/overview/pricing"
     },
     {
-      "accessed": "2026-11-26",
-      "id": "zhipu-pricing",
-      "title": "Zhipu AI Pricing",
-      "url": "https://docs.bigmodel.cn/cn/guide/start/pricing"
+      "accessed": "2026-12-10",
+      "id": "quick-start",
+      "title": "Z.AI Quick Start (international)",
+      "url": "https://docs.z.ai/guides/overview/quick-start"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "glm-4-5",
+      "title": "GLM-4.5 (international model page)",
+      "url": "https://docs.z.ai/guides/llm/glm-4.5"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "glm-4-7",
+      "title": "GLM-4.7 (international model page)",
+      "url": "https://docs.z.ai/guides/llm/glm-4.7"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "glm-4-6v",
+      "title": "GLM-4.6V (international model page)",
+      "url": "https://docs.z.ai/guides/vlm/glm-4.6v"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "faq",
+      "title": "Z.AI FAQ (international)",
+      "url": "https://docs.z.ai/help/faq"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 3,
   "schema_version": 1,
   "sources": [

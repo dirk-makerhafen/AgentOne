@@ -1,0 +1,65 @@
+{
+  "_generated_by": "registry.catalog",
+  "api_base": {
+    "source_ids": [
+      "freeinference-quickstart"
+    ],
+    "status": "verified",
+    "value": "https://freeinference.org/v1",
+    "verified": "2026-12-10"
+  },
+  "candidate_count": 1,
+  "candidates": [
+    {
+      "conditions": "Free access for every account (official Available Models table); account + hyi- API key, no charge. Counts against a daily quota that renews at 00:00 UTC; the quota amount is unpublished and auto-adjusts with usage/load. Prompts and responses may be logged and anonymized for research — do not send sensitive data.",
+      "model": "deepseek-v4-flash",
+      "model_name": "DeepSeek V4 Flash (FreeInference)",
+      "notes": "Docs meter usage at per-million-token dollar rates against the quota; that money-denominated metering is intentionally not converted into numeric RPM/TPM limits, and no fixed quota amount is published.",
+      "provider_model_id": "deepseek-v4-flash",
+      "source_ids": [
+        "freeinference-models",
+        "freeinference-quickstart",
+        "freeinference-terms"
+      ],
+      "verdict": "free",
+      "verified": "2026-12-10"
+    }
+  ],
+  "generated_from": "free-reviews",
+  "name": "freeinference",
+  "provider": "freeinference",
+  "review_sources": [
+    {
+      "accessed": "2026-12-10",
+      "id": "freeinference-quickstart",
+      "title": "FreeInference — Quick Start (register, hyi- API key, https://freeinference.org/v1)",
+      "url": "https://doc.freeinference.org/quickstart.html"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "freeinference-models",
+      "title": "FreeInference — Available Models (deepseek-v4-flash: Free access; daily quota renews 00:00 UTC)",
+      "url": "https://doc.freeinference.org/models.html"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "freeinference-terms",
+      "title": "FreeInference — Terms of Service (experimental research service; prompts/responses may be logged and anonymized)",
+      "url": "https://freeinference.org/terms"
+    }
+  ],
+  "reviewed_at": "2026-12-10",
+  "reviewed_count": 1,
+  "schema_version": 1,
+  "sources": [
+    "awesome-free-llm-apis",
+    "freellmapi-catalog",
+    "opencode-live-models",
+    "opencode-models-api",
+    "provider-docs",
+    "provider-models-api"
+  ],
+  "verdicts": {
+    "free": 1
+  }
+}

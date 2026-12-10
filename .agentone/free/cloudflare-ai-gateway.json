@@ -1,80 +1,86 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "AI Gateway universal endpoint: POST with the @cf/ model ID in the JSON body and a cf-aig-gateway-id header (e.g. 'default') to route Workers AI requests through the gateway. The legacy Workers AI path form .../ai/run/{model} also continues to work per the AI Gateway REST API docs; the previous review recorded that direct path form.",
     "source_ids": [
-      "cf-docs",
-      "cf-pricing"
+      "ai-gateway-rest-api",
+      "ai-gateway-workersai"
     ],
-    "status": "verified",
-    "value": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/{model}",
-    "verified": "2026-11-26"
+    "status": "changed",
+    "value": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run",
+    "verified": "2026-12-10"
   },
   "candidate_count": 5,
   "candidates": [
     {
-      "conditions": "Cloudflare Workers AI free tier; account required, no card",
+      "conditions": "Cloudflare account + API token; Workers Free plan includes a shared 10,000 Neurons/day free allocation (resets 00:00 UTC) covering this model's usage at 2,727.27 neurons per 1k characters input; usage beyond the free allocation requires the Workers Paid plan. Model is in the Workers AI catalogue and Audio pricing table and is not on the paid-billing-method-only list.",
       "model": "aura-2-en",
       "model_name": "Deepgram Aura 2 (EN)",
-      "notes": "Free model on Cloudflare Workers AI",
+      "notes": "Workers AI @cf/ model routed via AI Gateway (workers-ai/ prefix in the candidate ID); the neuron allocation is account-wide, not per-model, and neurons are not a canonical rpm/rpd-style limit, so no numeric request/token limits are recorded.",
       "provider_model_id": "workers-ai/@cf/deepgram/aura-2-en",
       "source_ids": [
-        "cf-docs",
-        "cf-pricing"
+        "workers-ai-pricing",
+        "workers-ai-models",
+        "ai-gateway-workersai"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Cloudflare Workers AI free tier; account required, no card",
+      "conditions": "Cloudflare account + API token; Workers Free plan includes a shared 10,000 Neurons/day free allocation (resets 00:00 UTC) covering this model's usage at 2,727.27 neurons per 1k characters input; usage beyond the free allocation requires the Workers Paid plan. Model is in the Workers AI catalogue and Audio pricing table and is not on the paid-billing-method-only list.",
       "model": "aura-2-es",
       "model_name": "Deepgram Aura 2 (ES)",
-      "notes": "Free model on Cloudflare Workers AI",
+      "notes": "Workers AI @cf/ model routed via AI Gateway (workers-ai/ prefix in the candidate ID); the neuron allocation is account-wide, not per-model, and neurons are not a canonical rpm/rpd-style limit, so no numeric request/token limits are recorded.",
       "provider_model_id": "workers-ai/@cf/deepgram/aura-2-es",
       "source_ids": [
-        "cf-docs",
-        "cf-pricing"
+        "workers-ai-pricing",
+        "workers-ai-models",
+        "ai-gateway-workersai"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Cloudflare Workers AI free tier; account required, no card",
+      "conditions": "Cloudflare account + API token; Workers Free plan includes a shared 10,000 Neurons/day free allocation (resets 00:00 UTC) covering this model's usage at 18.63 neurons per audio minute; usage beyond the free allocation requires the Workers Paid plan. Model is in the Workers AI catalogue and Audio pricing table and is not on the paid-billing-method-only list.",
       "model": "melotts",
       "model_name": "MyShell MeloTTS",
-      "notes": "Free model on Cloudflare Workers AI",
+      "notes": "Workers AI @cf/ model routed via AI Gateway (workers-ai/ prefix in the candidate ID); the neuron allocation is account-wide, not per-model, and neurons are not a canonical rpm/rpd-style limit, so no numeric request/token limits are recorded.",
       "provider_model_id": "workers-ai/@cf/myshell-ai/melotts",
       "source_ids": [
-        "cf-docs",
-        "cf-pricing"
+        "workers-ai-pricing",
+        "workers-ai-models",
+        "ai-gateway-workersai"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Cloudflare Workers AI free tier; account required, no card",
+      "conditions": "Cloudflare account + API token; Workers Free plan includes a shared 10,000 Neurons/day free allocation (resets 00:00 UTC) covering this model's usage at 472.73 neurons per audio minute input (836.36 neurons per audio minute input via WebSocket); usage beyond the free allocation requires the Workers Paid plan. Model is in the Workers AI catalogue and Audio pricing table and is not on the paid-billing-method-only list.",
       "model": "nova-3",
       "model_name": "Deepgram Nova 3",
-      "notes": "Free model on Cloudflare Workers AI",
+      "notes": "Workers AI @cf/ model routed via AI Gateway (workers-ai/ prefix in the candidate ID); the neuron allocation is account-wide, not per-model, and neurons are not a canonical rpm/rpd-style limit, so no numeric request/token limits are recorded.",
       "provider_model_id": "workers-ai/@cf/deepgram/nova-3",
       "source_ids": [
-        "cf-docs",
-        "cf-pricing"
+        "workers-ai-pricing",
+        "workers-ai-models",
+        "ai-gateway-workersai"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Cloudflare Workers AI free tier; account required, no card",
+      "conditions": "Cloudflare account + API token; Workers Free plan includes a shared 10,000 Neurons/day free allocation (resets 00:00 UTC) covering this model's usage at 0.51 neurons per audio minute input; usage beyond the free allocation requires the Workers Paid plan. Model is in the Workers AI catalogue and Audio pricing table and is not on the paid-billing-method-only list.",
       "model": "smart-turn",
       "model_name": "Pipecat Smart Turn v2",
-      "notes": "Free model on Cloudflare Workers AI",
+      "notes": "Workers AI @cf/ model routed via AI Gateway (workers-ai/ prefix in the candidate ID); the neuron allocation is account-wide, not per-model, and neurons are not a canonical rpm/rpd-style limit, so no numeric request/token limits are recorded.",
       "provider_model_id": "workers-ai/@cf/pipecat-ai/smart-turn-v2",
       "source_ids": [
-        "cf-docs",
-        "cf-pricing"
+        "workers-ai-pricing",
+        "workers-ai-models",
+        "ai-gateway-workersai"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -82,19 +88,31 @@
   "provider": "cloudflare-ai-gateway",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "cf-docs",
-      "title": "Cloudflare Workers AI Docs",
-      "url": "https://developers.cloudflare.com/workers-ai/"
-    },
-    {
-      "accessed": "2026-11-26",
-      "id": "cf-pricing",
+      "accessed": "2026-12-10",
+      "id": "workers-ai-pricing",
       "title": "Cloudflare Workers AI Pricing",
       "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "workers-ai-models",
+      "title": "Cloudflare Workers AI Models",
+      "url": "https://developers.cloudflare.com/workers-ai/models/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "ai-gateway-workersai",
+      "title": "Cloudflare AI Gateway — Workers AI provider",
+      "url": "https://developers.cloudflare.com/ai-gateway/usage/providers/workersai/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "ai-gateway-rest-api",
+      "title": "Cloudflare AI Gateway REST API",
+      "url": "https://developers.cloudflare.com/ai-gateway/usage/rest-api/"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 5,
   "schema_version": 1,
   "sources": [

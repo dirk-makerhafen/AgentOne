@@ -1,36 +1,50 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Provider value retained. Probe 2026-12-10: api.nova.amazon.com resolves via CloudFront; unauthenticated GET /v1/models returned HTTP 500 (Amazon login-provider error page) and POST /v1/chat/completions with a dummy bearer token returned HTTP 403, so the OpenAI-compatible base could not be confirmed live without a real key. No aws.amazon.com page states this base URL; the documented AWS lane is Amazon Bedrock Runtime (per-region bedrock-runtime endpoints, SigV4/IAM, model IDs such as us.amazon.nova-2-lite-v1:0), which is a different endpoint. The previously cited https://api.nova.ai/v1 was wrong: nova.ai 302-redirects to atom.com/name/Nova.ai (domain-sale page) and is an unrelated product that must not be cited for Amazon Nova.",
     "source_ids": [
-      "opencode-models-api"
+      "nova-dev-apis",
+      "nova2-getting-started"
     ],
-    "status": "verified",
-    "value": "https://api.nova.ai/v1",
-    "verified": "2026-11-26"
+    "status": "unverifiable",
+    "value": "https://api.nova.amazon.com/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 2,
   "candidates": [
     {
+      "conditions": "Direct Amazon Nova API experimentation lane: Amazon account sign-in + Nova API key (NOVA_API_KEY) generated at nova.amazon.com/dev; keys are labelled Free; intended for experimentation, not production; no AWS account or payment step is shown on the key page",
+      "limits": {
+        "rpd": 500,
+        "rpm": 20
+      },
       "model": "nova-2-lite",
       "model_name": "Nova 2 Lite",
-      "notes": "Nova coding plan",
+      "notes": "Free verdict rests solely on the direct Nova API key lane: AWS's Nova 2 guide says you can start building for free with Amazon Nova at nova.amazon.com/dev, and the developer key page's Default Rate Limits table lists Nova 2 Lite (nova-2-lite-v1) at 20 RPM / 500 RPD. The parallel Amazon Bedrock lane is paid: Bedrock pricing lists Amazon Nova 2 Lite at $0.30 per 1M input tokens / $2.50 per 1M output tokens (global cross-region inference; in-region rates ~10% higher), billed to an AWS account, and the up-to-$200 AWS Free Tier credits for new customers are a one-time grant usable over at most 6 months, which task 03 excludes. Bedrock model ID differs (us.amazon.nova-2-lite-v1:0).",
       "provider_model_id": "nova-2-lite-v1",
       "source_ids": [
-        "opencode-models-api"
+        "nova-dev-apis",
+        "nova2-getting-started"
       ],
-      "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Direct Amazon Nova API experimentation lane: Amazon account sign-in + Nova API key (NOVA_API_KEY) generated at nova.amazon.com/dev; keys are labelled Free; intended for experimentation, not production; no AWS account or payment step is shown on the key page",
+      "limits": {
+        "rpd": 500,
+        "rpm": 20
+      },
       "model": "nova-2-pro",
       "model_name": "Nova 2 Pro",
-      "notes": "Nova coding plan",
+      "notes": "Free verdict rests solely on the direct Nova API key lane: AWS's Nova 2 guide says you can start building for free with Amazon Nova at nova.amazon.com/dev, and the developer key page's Default Rate Limits table lists Nova 2 Pro (nova-2-pro-v1) at 20 RPM / 500 RPD. The parallel Amazon Bedrock lane is paid: Bedrock pricing lists Amazon Nova 2 Pro (Preview) at $1.25 per 1M input tokens / $10.00 per 1M output tokens, billed to an AWS account, and the up-to-$200 AWS Free Tier credits for new customers are a one-time grant usable over at most 6 months, which task 03 excludes. Bedrock model ID differs (us.amazon.nova-2-pro-preview-20251202-v1:0).",
       "provider_model_id": "nova-2-pro-v1",
       "source_ids": [
-        "opencode-models-api"
+        "nova-dev-apis",
+        "nova2-getting-started"
       ],
-      "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -38,13 +52,37 @@
   "provider": "nova",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "opencode-models-api",
-      "title": "Nova Models",
-      "url": "https://nova.ai"
+      "accessed": "2026-12-10",
+      "id": "bedrock-pricing",
+      "title": "Amazon Bedrock pricing",
+      "url": "https://aws.amazon.com/bedrock/pricing/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "aws-free-tier",
+      "title": "AWS Free Tier — up to $200 in credits for new customers",
+      "url": "https://aws.amazon.com/free/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "nova2-getting-started",
+      "title": "Getting started with the API — Amazon Nova 2",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/getting-started-api.html"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "nova-what-is",
+      "title": "What is Amazon Nova?",
+      "url": "https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "nova-dev-apis",
+      "title": "Amazon Nova developer API keys — Default Rate Limits",
+      "url": "https://nova.amazon.com/dev/apis"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 2,
   "schema_version": 1,
   "sources": [
@@ -56,6 +94,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "rejected": 2
+    "free": 2
   }
 }

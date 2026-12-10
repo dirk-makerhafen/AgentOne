@@ -1,71 +1,138 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Generated https://api.blockrun.com/v1 does not resolve (curl 000 DNS failure on 2026-12-10); official domain is blockrun.ai. Canonical documented base is https://blockrun.ai/api/v1 (GET /models 200 and POST /chat/completions verified live); /v1 is an alias on blockrun.ai, and https://api.blockrun.ai/v1 is the enterprise API-key host (GET /v1/models 200 but chat without a key returns 401 invalid_api_key). BlockRun is a crypto-payment AI gateway: paid models are pay-per-call in USDC on Base/Solana via x402 (402 quote, min $0.002 + $0.001 fee, no API key/subscription on the x402 rail); a subset of open-weight models is permanently free with no wallet, key or payment.",
     "source_ids": [
-      "freellmapi-catalog"
+      "chat-completions",
+      "models-docs",
+      "free-models"
     ],
-    "status": "unverifiable",
-    "value": "https://api.blockrun.com/v1"
+    "status": "changed",
+    "value": "https://blockrun.ai/api/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 4,
   "candidates": [
     {
+      "conditions": "Free billing_mode ($0 input / $0 output in live catalog and pricing); no account, API key, wallet or payment required; unauthenticated POST to https://blockrun.ai/api/v1/chat/completions",
       "model": "laguna-xs-2-1",
       "model_name": "Poolside Laguna XS 2.1 (BlockRun)",
-      "notes": "Cannot determine free tier status",
+      "notes": "Live probe 2026-12-10: GET /api/v1/models lists poolside/laguna-xs-2.1 billing_mode=free, available=true, $0/$0; unauthenticated chat completion returned HTTP 200, X-Free-Model: true and response model poolside/laguna-xs-2.1 (exact ID). Subject to top-level free-tier per-IP limits; BlockRun warns a busy free model may be auto-routed and the response model field names what answered.",
       "provider_model_id": "poolside/laguna-xs-2.1",
       "source_ids": [
-        "freellmapi-catalog"
+        "free-models",
+        "models-catalog",
+        "pricing",
+        "rate-limits"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
       "model": "llama-3-2-11b-vision",
       "model_name": "Llama 3.2 11B Vision (BlockRun)",
-      "notes": "Cannot determine free tier status",
       "provider_model_id": "nvidia/llama-3.2-11b-vision",
       "source_ids": [
-        "freellmapi-catalog"
+        "free-retired",
+        "models-catalog",
+        "pricing"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
       "model": "muse-glimmer-30b",
       "model_name": "Muse Glimmer 30B (BlockRun)",
-      "notes": "Cannot determine free tier status",
       "provider_model_id": "nvidia/muse-glimmer-30b",
       "source_ids": [
-        "freellmapi-catalog"
+        "free-retired",
+        "models-docs",
+        "models-catalog",
+        "pricing"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Free billing_mode ($0 input / $0 output in live catalog and pricing); no account, API key, wallet or payment required; unauthenticated POST to https://blockrun.ai/api/v1/chat/completions",
       "model": "nemotron-3-nano-omni-30b-a3b",
       "model_name": "Nemotron 3 Nano Omni Reasoning (BlockRun)",
-      "notes": "Cannot determine free tier status",
+      "notes": "Live probe 2026-12-10: GET /api/v1/models lists nvidia/nemotron-3-nano-omni-30b-a3b-reasoning billing_mode=free, available=true, $0/$0; unauthenticated chat completion returned HTTP 200, X-Free-Model: true and response model nvidia/nemotron-3-nano-omni-30b-a3b-reasoning (exact ID). Subject to top-level free-tier per-IP limits; BlockRun warns a busy free model may be auto-routed and the response model field names what answered.",
       "provider_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
       "source_ids": [
-        "freellmapi-catalog"
+        "free-models",
+        "models-catalog",
+        "pricing",
+        "rate-limits"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
+  "limits": {
+    "rph_ip": 300,
+    "rpm_ip": 30
+  },
   "name": "blockrun",
   "provider": "blockrun",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "freellmapi-catalog",
-      "title": "BlockRun API",
-      "url": "https://freellmapi.com"
+      "accessed": "2026-12-10",
+      "id": "docs-intro",
+      "title": "BlockRun Docs introduction (pay-per-call USDC via x402, no API keys or subscriptions)",
+      "url": "https://blockrun.ai/docs"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "chat-completions",
+      "title": "BlockRun Chat Completions (canonical POST https://blockrun.ai/api/v1/chat/completions; paid = 402 USDC quote, free models need no payment)",
+      "url": "https://blockrun.ai/docs/api-reference/chat-completions"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models-docs",
+      "title": "BlockRun Models (GET https://blockrun.ai/api/v1/models; billing_mode free/paid; free-tier table lists poolside/laguna-xs-2.1 and nvidia/nemotron-3-nano-omni-30b-a3b-reasoning as FREE; notes nvidia/muse-glimmer-30b retired 2026-12-04 and routes elsewhere)",
+      "url": "https://blockrun.ai/docs/api-reference/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models-catalog",
+      "title": "Live BlockRun model catalog (127 rows probed 2026-12-10; poolside/laguna-xs-2.1 and nvidia/nemotron-3-nano-omni-30b-a3b-reasoning billing_mode=free $0/$0 available=true; nvidia/llama-3.2-11b-vision and nvidia/muse-glimmer-30b absent)",
+      "url": "https://blockrun.ai/api/v1/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "pricing",
+      "title": "Live BlockRun pricing (probed 2026-12-10; billingMode=free $0 for the two free candidates; the two retired candidates absent)",
+      "url": "https://blockrun.ai/api/pricing"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "rate-limits",
+      "title": "BlockRun Rate Limits (free chat models: 30 req/min and 300 req/hour per IP; paid inference has no platform quota)",
+      "url": "https://blockrun.ai/docs/api-reference/rate-limits"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "free-models",
+      "title": "BlockRun Free LLM API (9 free models, no key/no wallet/no signup, base_url https://blockrun.ai/api/v1; table lists poolside/laguna-xs-2.1 and nvidia/nemotron-3-nano-omni-30b-a3b-reasoning)",
+      "url": "https://blockrun.ai/free"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "free-retired",
+      "title": "BlockRun Free Llama page (NVIDIA retired Llama 3.2 11B Vision in November 2026 — withdrawn, calls auto-redirect; NVIDIA retired Muse Glimmer 30B in December 2026, endpoint 410 Gone, calls to nvidia/muse-glimmer-30b redirected to nvidia/nemotron-3-super-120b)",
+      "url": "https://blockrun.ai/free-llama"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "llms-txt",
+      "title": "BlockRun llms.txt API reference (base URLs https://blockrun.ai / sol.blockrun.ai; paid per-token in USDC via x402; Notable Free Models lists poolside/laguna-xs-2.1 and nvidia/nemotron-3-nano-omni-30b-a3b-reasoning as free, no payment header)",
+      "url": "https://blockrun.ai/llms.txt"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 4,
   "schema_version": 1,
   "sources": [
@@ -77,6 +144,7 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "needs_followup": 4
+    "free": 2,
+    "rejected": 2
   }
 }

@@ -1,26 +1,30 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Changed from the previous review's https://api.novita.ai/openai/v1 to https://api.novita.ai/openai, which matches the provider record and the current Quickstart Python example (OpenAI base_url=\"https://api.novita.ai/openai\"); the Quickstart curl example uses the full endpoint https://api.novita.ai/openai/v1/chat/completions. Probes 2026-12-10: GET https://api.novita.ai/openai/models and https://api.novita.ai/openai/v1/models both returned 200 with the same model list, and unauthenticated POST https://api.novita.ai/openai/v1/chat/completions with an invalid key returned 401 FAILED_TO_AUTH (route exists, key required), so the /v1-less value is the documented SDK base URL rather than an outage.",
     "source_ids": [
-      "novita-docs"
+      "quickstart",
+      "models-api"
     ],
-    "status": "verified",
-    "value": "https://api.novita.ai/openai/v1",
-    "verified": "2026-11-26"
+    "status": "changed",
+    "value": "https://api.novita.ai/openai",
+    "verified": "2026-12-10"
   },
   "candidate_count": 1,
   "candidates": [
     {
       "model": "kat-coder",
       "model_name": "KAT-Coder-Pro V1(Free)",
-      "notes": "Requires credits",
+      "notes": "Rejected rather than payment_gated: unlike balance-gate precedents where the exact model is currently served behind a prepaid balance, this model is not served at all on current official Novita surfaces (live models API 404, absent from pricing/models pages), so there is no served gated lane to record — and no standing free lane behind the credit requirement either. Quickstart step 3 requires confirming available credit before calling, and the Pricing FAQ states LLM inference is usage-based with only eligible trial credits (per offer terms) covering it; no official standing no-payment/free allowance for kwaipilot/kat-coder was found on novita.ai/docs.novita.ai on 2026-12-10.",
       "provider_model_id": "kwaipilot/kat-coder",
       "source_ids": [
-        "novita-docs",
-        "novita-pricing"
+        "pricing",
+        "quickstart",
+        "llm-billing",
+        "models-api"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -28,19 +32,31 @@
   "provider": "novita-ai",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "novita-docs",
-      "title": "Novita AI Quickstart",
+      "accessed": "2026-12-10",
+      "id": "pricing",
+      "title": "Novita AI Pricing (serverless per-million-token prices; FAQ: Novita LLM API inference is usage-based, eligible trial credits can cover usage per offer terms)",
+      "url": "https://novita.ai/pricing"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "quickstart",
+      "title": "Novita AI Quickstart (account + API key, confirm available credit on Billing and Payments before sending a request; curl https://api.novita.ai/openai/v1/chat/completions and Python OpenAI base_url https://api.novita.ai/openai)",
       "url": "https://docs.novita.ai/guides/quickstart"
     },
     {
-      "accessed": "2026-11-26",
-      "id": "novita-pricing",
-      "title": "Novita AI Pricing",
-      "url": "https://novita.ai"
+      "accessed": "2026-12-10",
+      "id": "llm-billing",
+      "title": "Novita AI LLM API Billing (billed per token; rates vary by model, see Pricing page)",
+      "url": "https://docs.novita.ai/guides/llm-billing"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models-api",
+      "title": "Novita live models API probed 2026-12-10 (HTTP 200 without key; 46 models, no kwaipilot/kat-coder entry; GET /models/kwaipilot/kat-coder returned 404 MODEL_NOT_FOUND while a known model returned 200)",
+      "url": "https://api.novita.ai/openai/v1/models"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 1,
   "schema_version": 1,
   "sources": [

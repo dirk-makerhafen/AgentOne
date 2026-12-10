@@ -1,15 +1,20 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Official docs state the OpenAI-compatible base is https://api.aionlabs.ai/v1. Live probe 2026-12-10: GET https://api.aionlabs.ai/v1/models returned 200 with all four candidate IDs; POST /v1/chat/completions without a key returned 401. The prior review's https://api.aionlabs.com/v1 was wrong: api.aionlabs.com does not resolve (curl 6, DNS failure), so the provider file's .ai host is the correct one.",
     "source_ids": [
-      "freellmapi-catalog"
+      "docs-intro",
+      "api-reference",
+      "models-api"
     ],
-    "status": "unverifiable",
-    "value": "https://api.aionlabs.com/v1"
+    "status": "verified",
+    "value": "https://api.aionlabs.ai/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 4,
   "candidates": [
     {
+      "conditions": "Free Tier ($0); account + API key required; daily credit allowance; a payment card must be verified via Stripe to activate the free allowance (never charged; one card activates one free account; a credit top-up also activates); until activation API calls return 403",
       "limits": {
         "rpm": 15,
         "tpd": 20000,
@@ -17,15 +22,19 @@
       },
       "model": "aion-2-0",
       "model_name": "Aion 2.0",
-      "notes": "Cannot determine free tier status",
+      "notes": "Exact ID listed on the official Models page and in the live GET /v1/models response (per-token list pricing shown there; no per-model exclusion from the Free Tier is stated). Free-tier limits are tier-wide (see top-level limits). Terms note free use before any purchase is a courtesy that may be changed or withdrawn.",
       "provider_model_id": "aion-labs/aion-2.0",
       "source_ids": [
-        "freellmapi-catalog"
+        "pricing",
+        "rate-limits",
+        "models",
+        "models-api"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Free Tier ($0); account + API key required; daily credit allowance; a payment card must be verified via Stripe to activate the free allowance (never charged; one card activates one free account; a credit top-up also activates); until activation API calls return 403",
       "limits": {
         "rpm": 15,
         "tpd": 20000,
@@ -33,15 +42,19 @@
       },
       "model": "aion-3-0",
       "model_name": "Aion 3.0",
-      "notes": "Cannot determine free tier status",
+      "notes": "Exact ID listed on the official Models page and in the live GET /v1/models response (per-token list pricing shown there; no per-model exclusion from the Free Tier is stated). Free-tier limits are tier-wide (see top-level limits). Terms note free use before any purchase is a courtesy that may be changed or withdrawn.",
       "provider_model_id": "aion-labs/aion-3.0",
       "source_ids": [
-        "freellmapi-catalog"
+        "pricing",
+        "rate-limits",
+        "models",
+        "models-api"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Free Tier ($0); account + API key required; daily credit allowance; a payment card must be verified via Stripe to activate the free allowance (never charged; one card activates one free account; a credit top-up also activates); until activation API calls return 403",
       "limits": {
         "rpm": 15,
         "tpd": 20000,
@@ -49,15 +62,19 @@
       },
       "model": "aion-3-0-mini",
       "model_name": "Aion 3.0 Mini",
-      "notes": "Cannot determine free tier status",
+      "notes": "Exact ID listed on the official Models page and in the live GET /v1/models response (per-token list pricing shown there; no per-model exclusion from the Free Tier is stated). Free-tier limits are tier-wide (see top-level limits). Terms note free use before any purchase is a courtesy that may be changed or withdrawn.",
       "provider_model_id": "aion-labs/aion-3.0-mini",
       "source_ids": [
-        "freellmapi-catalog"
+        "pricing",
+        "rate-limits",
+        "models",
+        "models-api"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Free Tier ($0); account + API key required; daily credit allowance; a payment card must be verified via Stripe to activate the free allowance (never charged; one card activates one free account; a credit top-up also activates); until activation API calls return 403",
       "limits": {
         "rpm": 15,
         "tpd": 20000,
@@ -65,27 +82,71 @@
       },
       "model": "aion-rp-llama-3-1-8b",
       "model_name": "Aion-RP Llama 3.1 8B",
-      "notes": "Cannot determine free tier status",
+      "notes": "Exact ID listed on the official Models page (as Aion-RP 1.0 (8B) with ID aion-labs/aion-rp-llama-3.1-8b) and in the live GET /v1/models response (per-token list pricing shown there; no per-model exclusion from the Free Tier is stated). Free-tier limits are tier-wide (see top-level limits). Terms note free use before any purchase is a courtesy that may be changed or withdrawn.",
       "provider_model_id": "aion-labs/aion-rp-llama-3.1-8b",
       "source_ids": [
-        "freellmapi-catalog"
+        "pricing",
+        "rate-limits",
+        "models",
+        "models-api"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
+  "limits": {
+    "rpm": 15,
+    "tpd": 20000,
+    "tpm": 20000
+  },
   "name": "Aion Labs",
   "provider": "aion-labs",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "freellmapi-catalog",
-      "title": "Aion Labs API",
-      "url": "https://freellmapi.com"
+      "accessed": "2026-12-10",
+      "id": "pricing",
+      "title": "Aion Labs pricing (Free Tier)",
+      "url": "https://www.aionlabs.ai/pricing/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "rate-limits",
+      "title": "Aion Labs rate limits (Free tier)",
+      "url": "https://www.aionlabs.ai/docs/rate-limits/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models",
+      "title": "Aion Labs models and per-token pricing",
+      "url": "https://www.aionlabs.ai/docs/models/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "docs-intro",
+      "title": "Aion Labs LLM API introduction",
+      "url": "https://www.aionlabs.ai/docs/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "api-reference",
+      "title": "Aion Labs API reference",
+      "url": "https://www.aionlabs.ai/docs/api-reference/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models-api",
+      "title": "GET https://api.aionlabs.ai/v1/models (unauthenticated, 2026-12-10)",
+      "url": "https://api.aionlabs.ai/v1/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "terms",
+      "title": "Aion Labs Terms of Service",
+      "url": "https://www.aionlabs.ai/terms/"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 4,
   "schema_version": 1,
   "sources": [
@@ -97,6 +158,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "needs_followup": 4
+    "free": 4
   }
 }

@@ -149,6 +149,24 @@ def test_collect_reviews_reports_unknown_ids_and_invalid_limits(tmp_path):
     assert candidate["limits"] == {"rpm": 30}
 
 
+def test_collect_reviews_accepts_concurrency_limit(tmp_path):
+    # "concurrency" is a canonical limit key even though it contains the
+    # money hint "currency" as a substring ("concurrency" -> "currency").
+    base = _base_document([_candidate("gpt-oss-120b", "openai/gpt-oss-120b")])
+    review = _review(models={"gpt-oss-120b": _free_entry(limits={"concurrency": 1})})
+    review["limits"] = {"concurrency": 2, "currency_per_month": 5}
+    _setup(tmp_path, base, review)
+
+    result = collect_reviews(tmp_path)
+
+    # The money-denominated key is still rejected; concurrency survives.
+    assert [issue.code for issue in result.errors] == ["invalid-limit"]
+    document = result.documents["groq.json"]
+    assert document["limits"] == {"concurrency": 2}
+    candidate = document["candidates"][0]
+    assert candidate["limits"] == {"concurrency": 1}
+
+
 def test_collect_reviews_ignores_stale_provider_model_id(tmp_path):
     base = _base_document([_candidate("gpt-oss-120b", "openai/gpt-oss-120b")])
     review = _review(

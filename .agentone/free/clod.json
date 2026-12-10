@@ -1,57 +1,72 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Old generated value https://api.clod.com/v1 is not CLōD: clod.com resolves to a parked-domain lander (76.223.54.146/13.248.169.48) and api.clod.com/v1/models fails TLS (unrecognized name). Official domain is clod.io (LOD Technologies, Vancouver; site content, docs and OpenAPI at api.clod.io). Official docs state base_url https://api.clod.io/v1, OpenAI-compatible; GET https://api.clod.io/v1/models without a key returns 401 'API key required', confirming the host/route exist. newapp.clod.io/v1/models also returns 401, app.clod.io/v1/models returns 403.",
     "source_ids": [
-      "freellmapi-catalog"
+      "quickstart",
+      "api-reference"
     ],
-    "status": "unverifiable",
-    "value": "https://api.clod.com/v1"
+    "status": "changed",
+    "value": "https://api.clod.io/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 4,
   "candidates": [
     {
       "model": "gemma-4-31b-it",
       "model_name": "Gemma 4 31B IT (CLōD)",
-      "notes": "Cannot determine free tier status",
+      "notes": "Nearest official ID: clod/gemma-4-31b-it (catalog name/displayName 'Gemma 4 31B IT', isFree=true; pricing lists 'Gemma 4' among free models). Even under the correct ID, official pricing/quickstart say daily free usage (50 requests/day) only turns on after a first credit top-up of any amount, so it is not free without payment for a new user. Rejected as wrong-ID per exact-ID rule; a future candidate with ID clod/gemma-4-31b-it would still need the top-up gate resolved.",
       "provider_model_id": "Gemma 4 31B IT",
       "source_ids": [
-        "freellmapi-catalog"
+        "quickstart",
+        "api-reference",
+        "models-catalog",
+        "pricing"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
       "model": "gpt-oss-120b",
       "model_name": "GPT OSS 120B (CLōD)",
-      "notes": "Cannot determine free tier status",
+      "notes": "Nearest official ID: clod/gpt-oss-120b (catalog name/displayName 'GPT OSS 120B', isFree=false). Under the correct ID this model is pay-as-you-go, not free.",
       "provider_model_id": "GPT OSS 120B",
       "source_ids": [
-        "freellmapi-catalog"
+        "quickstart",
+        "api-reference",
+        "models-catalog",
+        "pricing"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
       "model": "gpt-oss-20b",
       "model_name": "GPT OSS 20B (CLōD)",
-      "notes": "Cannot determine free tier status",
+      "notes": "Nearest official ID: clod/gpt-oss-20b (catalog name/displayName 'GPT OSS 20B', isFree=false). Under the correct ID this model is pay-as-you-go, not free.",
       "provider_model_id": "GPT OSS 20B",
       "source_ids": [
-        "freellmapi-catalog"
+        "quickstart",
+        "api-reference",
+        "models-catalog",
+        "pricing"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
       "model": "qwen-3-5-9b",
       "model_name": "Qwen 3.5 9B (CLōD)",
-      "notes": "Cannot determine free tier status",
+      "notes": "Nearest official ID: clod/qwen3p5-9b (catalog name/displayName 'Qwen 3.5 9B', isFree=true; pricing lists 'Qwen 3.5 9B' among free models). Even under the correct ID, official pricing/quickstart say daily free usage (50 requests/day) only turns on after a first credit top-up of any amount, so it is not free without payment for a new user. Rejected as wrong-ID per exact-ID rule.",
       "provider_model_id": "Qwen 3.5 9B",
       "source_ids": [
-        "freellmapi-catalog"
+        "quickstart",
+        "api-reference",
+        "models-catalog",
+        "pricing"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -59,13 +74,37 @@
   "provider": "clod",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "freellmapi-catalog",
-      "title": "CLōD API",
-      "url": "https://freellmapi.com"
+      "accessed": "2026-12-10",
+      "id": "pricing",
+      "title": "CLōD Pricing — Free Usage, plans and free models",
+      "url": "https://clod.io/pricing"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "quickstart",
+      "title": "CLōD Quickstart — first API call",
+      "url": "https://clod.io/docs/quickstart"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "api-reference",
+      "title": "CLōD Chat Completions API Reference",
+      "url": "https://clod.io/docs/api-reference"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models-catalog",
+      "title": "CLōD public models catalog (api.clod.io/models)",
+      "url": "https://api.clod.io/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "openapi",
+      "title": "CLōD OpenAPI spec (api.clod.io/openapi.json)",
+      "url": "https://api.clod.io/openapi.json"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 4,
   "schema_version": 1,
   "sources": [
@@ -77,6 +116,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "needs_followup": 4
+    "rejected": 4
   }
 }

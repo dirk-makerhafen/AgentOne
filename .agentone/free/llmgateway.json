@@ -2,12 +2,12 @@
   "_generated_by": "registry.catalog",
   "api_base": {
     "source_ids": [
-      "llmgateway-website",
-      "llmgateway-api"
+      "docs-home",
+      "api-models"
     ],
     "status": "verified",
     "value": "https://api.llmgateway.io/v1",
-    "verified": "2026-11-26"
+    "verified": "2026-12-10"
   },
   "candidate_count": 14,
   "candidates": [
@@ -16,140 +16,176 @@
       "model_name": "GLM-4.5 Flash",
       "provider_model_id": "glm-4.5-flash",
       "source_ids": [
-        "llmgateway-website"
+        "model-glm-4-5-flash",
+        "api-models",
+        "rate-limits"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
       "model": "glm-4-6v-flash",
       "model_name": "GLM-4.6V Flash",
       "provider_model_id": "glm-4.6v-flash",
       "source_ids": [
-        "llmgateway-website"
+        "model-glm-4-6v-flash",
+        "api-models",
+        "rate-limits"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
       "model": "glm-4-7-flash",
       "model_name": "GLM-4.7 Flash",
       "provider_model_id": "glm-4.7-flash",
       "source_ids": [
-        "llmgateway-website"
+        "model-glm-4-7-flash",
+        "api-models",
+        "rate-limits"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
       "model": "grok-imagine-image",
       "model_name": "Grok Imagine Image",
       "provider_model_id": "grok-imagine-image",
       "source_ids": [
-        "llmgateway-website"
+        "model-grok-imagine-image",
+        "api-models",
+        "image-generation",
+        "pricing",
+        "billing"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
       "model": "grok-imagine-image-pro",
       "model_name": "Grok Imagine Image Pro",
       "provider_model_id": "grok-imagine-image-pro",
       "source_ids": [
-        "llmgateway-website"
+        "model-grok-imagine-image-pro",
+        "api-models",
+        "image-generation"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
       "model": "qwen-image",
       "model_name": "Qwen Image",
       "provider_model_id": "qwen-image",
       "source_ids": [
-        "llmgateway-website"
+        "model-qwen-image",
+        "api-models",
+        "image-generation"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
       "model": "qwen-image-edit-max",
       "model_name": "Qwen Image Edit Max",
       "provider_model_id": "qwen-image-edit-max",
       "source_ids": [
-        "llmgateway-website"
+        "model-qwen-image-edit-max",
+        "api-models",
+        "image-generation"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
       "model": "qwen-image-edit-plus",
       "model_name": "Qwen Image Edit Plus",
       "provider_model_id": "qwen-image-edit-plus",
       "source_ids": [
-        "llmgateway-website"
+        "model-qwen-image-edit-plus",
+        "api-models",
+        "image-generation"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
       "model": "qwen-image-max",
       "model_name": "Qwen Image Max 2025-12-30",
       "provider_model_id": "qwen-image-max-2025-12-30",
       "source_ids": [
-        "llmgateway-website"
+        "model-qwen-image-max",
+        "api-models",
+        "image-generation"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
       "model": "qwen-image-plus",
       "model_name": "Qwen Image Plus",
       "provider_model_id": "qwen-image-plus",
       "source_ids": [
-        "llmgateway-website"
+        "model-qwen-image-plus",
+        "api-models",
+        "image-generation"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
       "model": "seedream-4-0",
       "model_name": "Seedream 4.0",
       "provider_model_id": "seedream-4-0",
       "source_ids": [
-        "llmgateway-website"
+        "model-seedream-4-0",
+        "api-models",
+        "image-generation",
+        "pricing",
+        "billing"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
       "model": "seedream-4-5",
       "model_name": "Seedream 4.5",
       "provider_model_id": "seedream-4-5",
       "source_ids": [
-        "llmgateway-website"
+        "model-seedream-4-5",
+        "api-models",
+        "image-generation",
+        "pricing",
+        "billing"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
       "model": "veo-3-1-fast-generate",
       "model_name": "Veo 3.1 Fast",
       "provider_model_id": "veo-3.1-fast-generate-preview",
       "source_ids": [
-        "llmgateway-website"
+        "model-veo-3-1-fast-generate",
+        "api-models",
+        "pricing",
+        "billing"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
       "model": "veo-3-1-generate",
       "model_name": "Veo 3.1",
       "provider_model_id": "veo-3.1-generate-preview",
       "source_ids": [
-        "llmgateway-website"
+        "model-veo-3-1-generate",
+        "api-models",
+        "pricing",
+        "billing"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -157,19 +193,127 @@
   "provider": "llmgateway",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "llmgateway-website",
-      "title": "LLM Gateway — Official website",
-      "url": "https://llmgateway.io"
+      "accessed": "2026-12-10",
+      "id": "pricing",
+      "title": "LLM Gateway — Pricing (managed cloud pay-as-you-go credits, $10 minimum top-up; free models available on the free tier without buying credits)",
+      "url": "https://llmgateway.io/pricing"
     },
     {
-      "accessed": "2026-11-26",
-      "id": "llmgateway-api",
-      "title": "LLM Gateway — API documentation",
-      "url": "https://api.llmgateway.io/v1"
+      "accessed": "2026-12-10",
+      "id": "rate-limits",
+      "title": "LLM Gateway Docs — Rate Limits (Free Models section: models with zero input and output pricing; 5 requests per 10 minutes per free model for zero-credit organizations; verified email required)",
+      "url": "https://docs.llmgateway.io/resources/rate-limits"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "billing",
+      "title": "LLM Gateway Docs — Billing (credits consumed per request; top-ups $10-$5,000; Free plan at no monthly cost)",
+      "url": "https://docs.llmgateway.io/learn/billing"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "docs-home",
+      "title": "LLM Gateway Docs — Introduction (OpenAI-compatible endpoint https://api.llmgateway.io/v1)",
+      "url": "https://docs.llmgateway.io/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "api-models",
+      "title": "LLM Gateway API — GET /v1/models live catalogue (per-model pricing and free flag)",
+      "url": "https://api.llmgateway.io/v1/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "image-generation",
+      "title": "LLM Gateway — Image Generation product page (lowest live price per image per model, as of 2026-12-10)",
+      "url": "https://llmgateway.io/products/image-generation"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-glm-4-5-flash",
+      "title": "LLM Gateway — GLM-4.5 Flash model page (marked UNSTABLE / Model Deactivated; sole Z AI provider Deactivated; $0.00/M token pricing)",
+      "url": "https://llmgateway.io/models/glm-4.5-flash"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-glm-4-6v-flash",
+      "title": "LLM Gateway — GLM-4.6V Flash model page (marked UNSTABLE / Model Deactivated; sole Z AI provider Deactivated; $0.00/M token pricing)",
+      "url": "https://llmgateway.io/models/glm-4.6v-flash"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-glm-4-7-flash",
+      "title": "LLM Gateway — GLM-4.7 Flash (Free) model page, closest official match to candidate glm-4.7-flash (exact /models/glm-4.7-flash returns 404; this free variant is marked Model Deactivated, Z AI provider Deactivated)",
+      "url": "https://llmgateway.io/models/glm-4.7-flash-free"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-grok-imagine-image",
+      "title": "LLM Gateway — Grok Imagine Image model page (xAI provider row: $20.00 per 1K requests despite $0.00/M token rows)",
+      "url": "https://llmgateway.io/models/grok-imagine-image"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-grok-imagine-image-pro",
+      "title": "LLM Gateway — Grok Imagine Image Pro model page (Model Deactivated; xAI provider row Deactivated, $70.00 per 1K requests)",
+      "url": "https://llmgateway.io/models/grok-imagine-image-pro"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-qwen-image",
+      "title": "LLM Gateway — Qwen Image model page (Model Deactivated; Alibaba Cloud provider row Deactivated, $35.00 per 1K requests)",
+      "url": "https://llmgateway.io/models/qwen-image"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-qwen-image-edit-max",
+      "title": "LLM Gateway — Qwen Image Edit Max model page (Model Deactivated; Alibaba Cloud provider row Deactivated, $80.00 per 1K requests)",
+      "url": "https://llmgateway.io/models/qwen-image-edit-max"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-qwen-image-edit-plus",
+      "title": "LLM Gateway — Qwen Image Edit Plus model page (Model Deactivated; Alibaba Cloud provider row Deactivated, $40.00 per 1K requests)",
+      "url": "https://llmgateway.io/models/qwen-image-edit-plus"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-qwen-image-max",
+      "title": "LLM Gateway — Qwen Image Max 2025-12-30 model page (Model Deactivated; Alibaba Cloud provider row Deactivated, $75.00 per 1K requests)",
+      "url": "https://llmgateway.io/models/qwen-image-max-2025-12-30"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-qwen-image-plus",
+      "title": "LLM Gateway — Qwen Image Plus model page (Model Deactivated; Alibaba Cloud provider row Deactivated, $30.00 per 1K requests)",
+      "url": "https://llmgateway.io/models/qwen-image-plus"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-seedream-4-0",
+      "title": "LLM Gateway — Seedream 4.0 model page (ByteDance provider row: $35.00 per 1K requests despite $0.00/M token rows)",
+      "url": "https://llmgateway.io/models/seedream-4-0"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-seedream-4-5",
+      "title": "LLM Gateway — Seedream 4.5 model page (ByteDance provider row: $45.00 per 1K requests despite $0.00/M token rows)",
+      "url": "https://llmgateway.io/models/seedream-4-5"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-veo-3-1-fast-generate",
+      "title": "LLM Gateway — Veo 3.1 Fast model page (Video from $0.1 per second, Google Vertex AI)",
+      "url": "https://llmgateway.io/models/veo-3.1-fast-generate-preview"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-veo-3-1-generate",
+      "title": "LLM Gateway — Veo 3.1 model page (Video from $0.2 per second, Google Vertex AI)",
+      "url": "https://llmgateway.io/models/veo-3.1-generate-preview"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 14,
   "schema_version": 1,
   "sources": [

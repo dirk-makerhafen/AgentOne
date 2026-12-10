@@ -1,41 +1,62 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Public GET /v1/models returned HTTP 200 on 2026-12-10; model page SDK example uses base_url https://api.xkiro.com/v1. Chat and usage endpoints without a key returned HTTP 401, confirming a key is required.",
     "source_ids": [
-      "freellmapi-catalog"
+      "xkiro-model-page",
+      "xkiro-models-api"
     ],
-    "status": "unverifiable",
-    "value": "https://api.xkiro.com/v1"
+    "status": "verified",
+    "value": "https://api.xkiro.com/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 1,
   "candidates": [
     {
+      "conditions": "Free plan; account + API key required; no credit card; within the daily free-model token allowance (500K tokens/day across free models on the Free plan, 1M/day with Telegram verification)",
       "limits": {
         "tpd": 500000
       },
       "model": "sensenova-6-8-flash-lite",
       "model_name": "SenseNova 6.8 Flash-Lite (xKiro)",
-      "notes": "Cannot determine free tier status",
+      "notes": "xKiro is a multi-vendor gateway at xkiro.com / api.xkiro.com/v1. The live public catalog lists this exact ID with access_tier free and $0 input/output pricing per 1M tokens; the model page states it is free to call on every account within the daily free-model allowance, no credit card. The 500K/day figure is the shared Free-plan allowance for all free models, not a per-model quota.",
       "provider_model_id": "sensenova/sensenova-6.8-flash-lite",
       "source_ids": [
-        "freellmapi-catalog"
+        "xkiro-model-page",
+        "xkiro-models-api",
+        "xkiro-home"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
+  "limits": {
+    "tpd": 500000
+  },
   "name": "xkiro",
   "provider": "xkiro",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "freellmapi-catalog",
-      "title": "xKiro API",
-      "url": "https://freellmapi.com"
+      "accessed": "2026-12-10",
+      "id": "xkiro-model-page",
+      "title": "SenseNova 6.8 Flash-Lite — xKiro model page",
+      "url": "https://xkiro.com/models/sensenova/sensenova-6.8-flash-lite"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "xkiro-models-api",
+      "title": "xKiro public model catalog (GET /v1/models)",
+      "url": "https://api.xkiro.com/v1/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "xkiro-home",
+      "title": "xKiro homepage and Free plan",
+      "url": "https://xkiro.com/"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 1,
   "schema_version": 1,
   "sources": [
@@ -47,6 +68,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "needs_followup": 1
+    "free": 1
   }
 }

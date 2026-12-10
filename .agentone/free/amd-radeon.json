@@ -1,35 +1,42 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Previous value https://api.amdradeon.com/v1 was unverifiable and is incorrect: it resolves to unrelated parking addresses and fails the TLS handshake. The documented Token Factory base URL is https://developer.amd.com.cn/radeon/api/v1, China site only. Probed 2026-12-10: GET /v1/models returns 401 'Login required' unauthenticated and 401 'Invalid bearer token' with a bogus rc- key, confirming a live key-gated endpoint. Not to be confused with the separate global AMD Developer Cloud, whose complimentary GPU credits are one-time and expiring.",
     "source_ids": [
-      "freellmapi-catalog"
+      "radeon-cloud-tokenfactory",
+      "tokenfactory-models-endpoint"
     ],
-    "status": "unverifiable",
-    "value": "https://api.amdradeon.com/v1"
+    "status": "changed",
+    "value": "https://developer.amd.com.cn/radeon/api/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 2,
   "candidates": [
     {
+      "conditions": "Token Factory free tier on the AMD China developer site (developer.amd.com.cn) only; AMD AI Developer Program account + rc- API key required (new accounts may need review before a key is issued); no payment or GPU-instance credits charged — usage counts against a daily Token Factory points allowance that resets at 00:00 Beijing time (UTC+8); trial/development use only, not for production",
       "model": "deepseek-v4-flash",
       "model_name": "DeepSeek V4 Flash (AMD Radeon Cloud)",
-      "notes": "AMD Radeon cloud is paid-only",
+      "notes": "Hosted LLM inference API exists as Radeon Cloud Token Factory (OpenAI-compatible), distinct from the global AMD Developer Cloud one-time $100 GPU credits. The console card title is 'DeepSeek-V4-Flash-0731' but the model ID to send is DeepSeek-V4-Flash.",
       "provider_model_id": "DeepSeek-V4-Flash",
       "source_ids": [
-        "freellmapi-catalog"
+        "radeon-cloud-tokenfactory",
+        "radeon-cloud-home"
       ],
-      "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Token Factory free tier on the AMD China developer site (developer.amd.com.cn) only; AMD AI Developer Program account + rc- API key required (new accounts may need review before a key is issued); no payment or GPU-instance credits charged — usage counts against a daily Token Factory points allowance that resets at 00:00 Beijing time (UTC+8); trial/development use only, not for production; at most one request of ~128K tokens or more runs at a time per key/account",
       "model": "qwen3-8-flash-next",
       "model_name": "Qwen3.8 Flash Next (AMD Radeon Cloud)",
-      "notes": "AMD Radeon cloud is paid-only",
+      "notes": "Available on Token Factory since 2026-11-29 per AMD's Radeon Cloud Docs (linked from the console); thinks by default. Distinct from the global AMD Developer Cloud one-time GPU credits, which do not count as a free tier.",
       "provider_model_id": "Qwen3.8-Flash-Next",
       "source_ids": [
-        "freellmapi-catalog"
+        "radeon-cloud-tokenfactory",
+        "radeon-cloud-home"
       ],
-      "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -37,13 +44,31 @@
   "provider": "amd-radeon",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "freellmapi-catalog",
-      "title": "AMD Radeon Cloud API",
-      "url": "https://freellmapi.com"
+      "accessed": "2026-12-10",
+      "id": "radeon-cloud-tokenfactory",
+      "title": "AMD Radeon Cloud Token Factory console (China site)",
+      "url": "https://developer.amd.com.cn/radeon/tokenfactory"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "radeon-cloud-home",
+      "title": "AMD Radeon Cloud (China developer site)",
+      "url": "https://developer.amd.com.cn/radeon/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "tokenfactory-models-endpoint",
+      "title": "Token Factory API GET /v1/models endpoint (401 without an rc- API key)",
+      "url": "https://developer.amd.com.cn/radeon/api/v1/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "amd-developer-cloud",
+      "title": "AMD Developer Cloud (separate global program offering one-time GPU cloud credits)",
+      "url": "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 2,
   "schema_version": 1,
   "sources": [
@@ -55,6 +80,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "rejected": 2
+    "free": 2
   }
 }

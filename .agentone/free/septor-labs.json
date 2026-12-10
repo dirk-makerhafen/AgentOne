@@ -1,106 +1,122 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Docs show GET https://api.septorlabs.com/v1/models with Bearer key. Live unauthenticated GET /v1/models on 2026-12-10 returned 401 Missing Authorization header, confirming the live base; no public model list is obtainable without a key.",
     "source_ids": [
-      "septor-docs",
-      "septor-pricing"
+      "septor-models-doc",
+      "septor-docs-pricing"
     ],
     "status": "verified",
     "value": "https://api.septorlabs.com/v1",
-    "verified": "2026-11-26"
+    "verified": "2026-12-10"
   },
   "candidate_count": 5,
   "candidates": [
     {
+      "conditions": "Free plan; account + API key; no card required for signup; no credit purchase/preload required for labeled free models",
       "model": "gemma-4-31b-it",
       "model_name": "Gemma 4 31B IT (Septor Labs)",
-      "notes": "Cannot determine free tier status",
+      "notes": "Catalog lists gemma-4-31b-it-free as Available with Free badge and Free price; its model page lists input and output Free per 1M tokens. Free-plan quota is the shared top-level daily quota; first $10 PAYG purchase only raises free requests to 200/day.",
       "provider_model_id": "gemma-4-31b-it-free",
       "source_ids": [
-        "septor-docs",
+        "septor-catalog",
         "septor-pricing",
-        "freellmapi-router9-septor"
+        "septor-docs-pricing"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Account + API key with prepaid credits; exact -free ID is listed Available but is priced, not $0",
+      "gate": "Prepaid credits required: $1.26 input / $3.45 output per 1M tokens despite the -free suffix",
       "model": "hermes-3-llama-3-1-405b",
       "model_name": "Hermes 3 Llama 3.1 405B (Septor Labs)",
-      "notes": "Cannot determine free tier status",
+      "notes": "Catalog card for hermes-3-llama-3.1-405b-free has no Free badge and shows $1.26/$3.45 per 1M; its model page repeats those numeric input/output prices. The page description phrase 'free-tier access' conflicts with its own numeric pricing, so the numeric price governs.",
       "provider_model_id": "hermes-3-llama-3.1-405b-free",
       "source_ids": [
-        "septor-docs",
-        "septor-pricing",
-        "freellmapi-router9-septor"
+        "septor-catalog",
+        "septor-docs-pricing"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "payment_gated",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Free plan; account + API key; no card required for signup; no credit purchase/preload required for labeled free models",
       "model": "minimax-m2-5",
       "model_name": "MiniMax M2.5 (Septor Labs)",
-      "notes": "Cannot determine free tier status",
+      "notes": "Catalog lists minimax-m2.5-free as Available with Free badge and Free price; its model page lists input and output Free per 1M tokens and describes free-tier hosted access. Not retired in the official catalog on 2026-12-10. Free-plan quota is the shared top-level daily quota; first $10 PAYG purchase only raises free requests to 200/day.",
       "provider_model_id": "minimax-m2.5-free",
       "source_ids": [
-        "septor-docs",
+        "septor-catalog",
         "septor-pricing",
-        "freellmapi-router9-septor"
+        "septor-docs-pricing"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Free plan; account + API key; no card required for signup; no credit purchase/preload required for labeled free models",
       "model": "qwen3-coder",
       "model_name": "Qwen3 Coder (Septor Labs)",
-      "notes": "Cannot determine free tier status",
+      "notes": "Catalog lists qwen3-coder-free as Available with Free badge and Free price; its model page lists input and output Free per 1M tokens. Free-plan quota is the shared top-level daily quota; first $10 PAYG purchase only raises free requests to 200/day.",
       "provider_model_id": "qwen3-coder-free",
       "source_ids": [
-        "septor-docs",
+        "septor-catalog",
         "septor-pricing",
-        "freellmapi-router9-septor"
+        "septor-docs-pricing"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Free plan; account + API key; no card required for signup; no credit purchase/preload required for labeled free models",
       "model": "qwen3-next-80b-a3b",
       "model_name": "Qwen3 Next 80B A3B Instruct (Septor Labs)",
-      "notes": "Cannot determine free tier status",
+      "notes": "Catalog lists qwen3-next-80b-a3b-instruct-free as Available with Free badge and Free price; its model page lists input and output Free per 1M tokens. Free-plan quota is the shared top-level daily quota; first $10 PAYG purchase only raises free requests to 200/day.",
       "provider_model_id": "qwen3-next-80b-a3b-instruct-free",
       "source_ids": [
-        "septor-docs",
+        "septor-catalog",
         "septor-pricing",
-        "freellmapi-router9-septor"
+        "septor-docs-pricing"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
+  "limits": {
+    "rpd": 50,
+    "tpd": 250000
+  },
   "name": "septor-labs",
   "provider": "septor-labs",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "septor-docs",
+      "accessed": "2026-12-10",
+      "id": "septor-models-doc",
       "title": "Septor Labs Models Docs",
       "url": "https://septorlabs.com/docs/models"
     },
     {
-      "accessed": "2026-11-26",
+      "accessed": "2026-12-10",
       "id": "septor-pricing",
       "title": "Septor Labs Pricing",
       "url": "https://septorlabs.com/pricing"
     },
     {
-      "accessed": "2026-11-26",
-      "id": "freellmapi-router9-septor",
-      "title": "Router9 and Septor Labs — freellmapi-ai integration docs",
-      "url": "https://github.com/RyotaKun/freellmapi-ai/blob/main/docs/router9-septor.md"
+      "accessed": "2026-12-10",
+      "id": "septor-docs-pricing",
+      "title": "Septor Labs Pricing & Credits Docs",
+      "url": "https://septorlabs.com/docs/pricing"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "septor-catalog",
+      "title": "Septor Labs Model Catalog",
+      "url": "https://septorlabs.com/models"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 5,
   "schema_version": 1,
   "sources": [
@@ -112,6 +128,7 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "needs_followup": 5
+    "free": 4,
+    "payment_gated": 1
   }
 }

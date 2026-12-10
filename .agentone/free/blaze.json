@@ -1,98 +1,128 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Docs current OpenAI-compatible base URL is https://blazeapi.org/v1 (/v1/models 200; direct agent endpoint https://api.blazeapi.org/paid/v1 also 200). Provider generated value https://blazeai.boxu.dev/api without /v1 is wrong: blazeai.boxu.dev/api/models 301-redirects to https://blazeapi.org/api/models which returns 404, whereas blazeai.boxu.dev/api/v1/models 301-redirects to https://blazeapi.org/api/v1/models (200, same catalog as /v1/models). Supersedes prior review value https://blazeai.boxu.dev/api/v1.",
     "source_ids": [
-      "blaze-source-0"
+      "docs",
+      "models-live"
     ],
-    "status": "verified",
-    "value": "https://blazeai.boxu.dev/api/v1",
-    "verified": "2026-11-28"
+    "status": "changed",
+    "value": "https://blazeapi.org/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 4,
   "candidates": [
     {
+      "conditions": "Free plan; account + verified email + API key; no card required; free models require token balance of at least 550k (daily free allowance); up to 10 rpm shared free tier",
       "limits": {
         "tpd": 450000
       },
       "model": "glm-5-3",
       "model_name": "GLM 5.3 (BlazeAPI)",
-      "provider_model_id": "free/glm-5.3"
+      "notes": "Live 2026-12-10: exact ID present, is_free=true, min_plan=free, price_in_per_m=0, price_out_per_m=0, token_pricing_applicable=false, globally_available=true, unavailable_reason=null, status=degraded. Docs.html token table (Free: 0 daily paid tokens, RPM 10) conflicts with pricing/models SPA free-model terms; live endpoint + pricing FAQ are the newer authoritative evidence for free/* models. Candidate lead tpd 450000 not confirmed officially and not recorded per-model.",
+      "provider_model_id": "free/glm-5.3",
+      "source_ids": [
+        "docs",
+        "models-live",
+        "pricing",
+        "models-page"
+      ],
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free plan; account + verified email + API key; no card required; free models require token balance of at least 550k (daily free allowance); up to 10 rpm shared free tier",
       "limits": {
         "tpd": 200000
       },
       "model": "glm-5-3-flash",
       "model_name": "GLM 5.3 Flash (BlazeAPI)",
+      "notes": "Live 2026-12-10: exact ID present, is_free=true, min_plan=free, price_in_per_m=0, price_out_per_m=0, token_pricing_applicable=false, globally_available=true, unavailable_reason=null, status=degraded. Candidate lead tpd 200000 not confirmed officially and not recorded per-model.",
       "provider_model_id": "free/glm-5.3-flash",
       "source_ids": [
-        "blaze-source-0",
-        "blaze-source-1",
-        "blaze-source-2"
+        "docs",
+        "models-live",
+        "pricing",
+        "models-page"
       ],
       "verdict": "free",
-      "verified": "2026-11-28"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free plan; account + verified email + API key; no card required; free models require token balance of at least 550k (daily free allowance); up to 10 rpm shared free tier",
       "model": "minimax-m3-1-flash",
       "model_name": "MiniMax M3.1 Flash",
+      "notes": "Live 2026-12-10: exact ID present, is_free=true, min_plan=free, price_in_per_m=0, price_out_per_m=0, token_pricing_applicable=false, globally_available=true, unavailable_reason=null, status=healthy.",
       "provider_model_id": "free/minimax-m3.1-flash",
       "source_ids": [
-        "blaze-source-0",
-        "blaze-source-1",
-        "blaze-source-2"
+        "docs",
+        "models-live",
+        "pricing",
+        "models-page"
       ],
       "verdict": "free",
-      "verified": "2026-11-28"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier access",
+      "conditions": "Free plan; account + verified email + API key; no card required; free models require token balance of at least 550k (daily free allowance); up to 10 rpm shared free tier",
       "limits": {
         "tpd": 200000
       },
       "model": "qwen3-8-27b",
       "model_name": "Qwen3.8 27B (BlazeAPI)",
+      "notes": "Live 2026-12-10: exact ID present, is_free=true, min_plan=free, price_in_per_m=0, price_out_per_m=0, token_pricing_applicable=false, globally_available=true, unavailable_reason=null, status=degraded. Candidate lead tpd 200000 not confirmed officially and not recorded per-model.",
       "provider_model_id": "free/qwen3.8-27b",
       "source_ids": [
-        "blaze-source-0",
-        "blaze-source-1",
-        "blaze-source-2"
+        "docs",
+        "models-live",
+        "pricing",
+        "models-page"
       ],
       "verdict": "free",
-      "verified": "2026-11-28"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
   "limits": {
-    "rpd": 1000,
-    "rpm": 10
+    "rpm": 10,
+    "tpd": 550000
   },
   "name": "blaze",
   "provider": "blaze",
   "review_sources": [
     {
-      "accessed": "2026-11-28",
-      "id": "blaze-source-0",
-      "title": "blazeapi.org",
+      "accessed": "2026-12-10",
+      "id": "docs",
+      "title": "BlazeAPI documentation — base URL, authentication, rate limits",
       "url": "https://blazeapi.org/docs.html"
     },
     {
-      "accessed": "2026-11-28",
-      "id": "blaze-source-1",
-      "title": "blazeai.boxu.dev",
+      "accessed": "2026-12-10",
+      "id": "models-live",
+      "title": "BlazeAPI live models endpoint (301 redirects to blazeapi.org/api/v1/models)",
       "url": "https://blazeai.boxu.dev/api/v1/models"
     },
     {
-      "accessed": "2026-11-28",
-      "id": "blaze-source-2",
-      "title": "blazeai.boxu.dev",
-      "url": "https://blazeai.boxu.dev/"
+      "accessed": "2026-12-10",
+      "id": "pricing",
+      "title": "BlazeAPI pricing — free tier FAQ (550,000 tokens/day on free models, 10 RPM, no card, verify email)",
+      "url": "https://blazeapi.org/pricing.html"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models-page",
+      "title": "BlazeAPI models — Free models (free plan; balance of at least 550k tokens required)",
+      "url": "https://blazeapi.org/models.html"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "homepage",
+      "title": "BlazeAPI homepage — free tier included, 550,000 tokens/day",
+      "url": "https://blazeapi.org/"
     }
   ],
-  "reviewed_at": "2026-11-28",
-  "reviewed_count": 3,
+  "reviewed_at": "2026-12-10",
+  "reviewed_count": 4,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -103,6 +133,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 3
+    "free": 4
   }
 }

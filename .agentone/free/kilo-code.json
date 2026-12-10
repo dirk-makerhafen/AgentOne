@@ -1,97 +1,114 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Corrected from the previous review's https://api.kilo.ai/api/gateway. The official Gateway overview and models endpoint documentation now give https://ai-gateway.kilo.ai/api/v1 as the base URL (models at GET /models, no authentication required); the legacy host still served the same /models catalog and an anonymous :free chat completion when checked 2026-12-10, but it is no longer the documented base URL.",
     "source_ids": [
-      "kilo-website",
-      "kilo-gateway-docs"
+      "kilo-gateway-overview",
+      "kilo-models-providers"
     ],
-    "status": "verified",
-    "value": "https://api.kilo.ai/api/gateway",
-    "verified": "2026-11-26"
+    "status": "changed",
+    "value": "https://ai-gateway.kilo.ai/api/v1",
+    "verified": "2026-12-10"
   },
-  "candidate_count": 23,
+  "candidate_count": 24,
   "candidates": [
     {
-      "conditions": "Keyless anonymous access; no account or API key required. Auto-router dynamically routes to models in the free pool.",
       "model": "auto",
       "model_name": "Kilo: Auto",
-      "notes": "Route returns moderation/safety labels rather than normal assistant prose. Use as a guardrail model, not a primary chat model.",
       "provider_model_id": "kilo/auto",
       "source_ids": [
-        "kilo-website",
-        "kilo-gateway-docs"
+        "kilo-api-models",
+        "kilo-legacy-api-models",
+        "kilo-models-providers",
+        "kilo-authentication"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Keyless anonymous access; routed through OpenRouter. No account or API key required.",
       "model": "bodybuilder",
       "model_name": "Body Builder (beta)",
       "provider_model_id": "openrouter/bodybuilder",
       "source_ids": [
-        "kilo-api-models"
+        "kilo-api-models",
+        "kilo-legacy-api-models",
+        "kilo-models-providers",
+        "kilo-gateway-docs"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Keyless anonymous access; no account or API key required.",
       "model": "corethink",
       "model_name": "CoreThink (free)",
       "provider_model_id": "corethink:free",
       "source_ids": [
-        "kilo-api-models"
+        "kilo-api-models",
+        "kilo-legacy-api-models",
+        "kilo-models-providers",
+        "kilo-gateway-docs"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Keyless anonymous access; shared renewable free access. Tested November 12, 2026.",
-      "model": "ernie-5-5-flash",
-      "model_name": "ernie-5-5-flash",
-      "provider_model_id": "baidu/ernie-5.5-flash-preview:free",
+      "conditions": "Anonymous access allowed for free models with no account, API key, or payment required; :free models have zero cost and are not billed, subject to the per-IP rate limit in top-level limits.",
+      "model": "flint",
+      "model_name": "flint",
+      "provider_model_id": "recursive/flint-v1.1:free",
       "source_ids": [
+        "kilo-authentication",
         "kilo-gateway-docs",
         "kilo-api-models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "model": "flint",
-      "model_name": "flint",
-      "provider_model_id": "recursive/flint-v1.1:free"
-    },
-    {
-      "conditions": "Keyless anonymous access; auto-router dynamically routes to models in the free pool. Shared renewable free allowance.",
+      "conditions": "No credits required; auto-router dynamically routes to available free models. Anonymous access allowed for free models, subject to the per-IP rate limit in top-level limits. OpenAI-compatible endpoint lists this ID as isFree with zero pricing.",
       "limits": {
         "rph_ip": 200
       },
       "model": "free",
       "model_name": "Kilo Auto Free",
-      "notes": "Auto route needs token room; shared capacity and rate limits. Normal and streaming text tests passed November 8, 2026.",
+      "notes": "Auto Free may route to providers that log prompts and outputs; do not submit personal or confidential data.",
       "provider_model_id": "kilo-auto/free",
       "source_ids": [
-        "kilo-website",
-        "kilo-gateway-docs"
+        "kilo-authentication",
+        "kilo-gateway-docs",
+        "kilo-models-providers",
+        "kilo-api-models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Keyless anonymous access; no account or API key required.",
+      "conditions": "Anonymous access allowed for free models with no account, API key, or payment required; :free models have zero cost and are not billed, subject to the per-IP rate limit in top-level limits.",
+      "model": "gemma-4-31b-it",
+      "model_name": "gemma-4-31b-it",
+      "provider_model_id": "google/gemma-4-31b-it:free",
+      "source_ids": [
+        "kilo-authentication",
+        "kilo-gateway-docs",
+        "kilo-api-models"
+      ],
+      "verdict": "free",
+      "verified": "2026-12-10"
+    },
+    {
       "model": "giga-potato",
       "model_name": "Giga Potato (free)",
       "provider_model_id": "giga-potato",
       "source_ids": [
-        "kilo-api-models"
+        "kilo-api-models",
+        "kilo-legacy-api-models",
+        "kilo-models-catalog"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Keyless anonymous access; no account or API key required.",
+      "conditions": "Anonymous access allowed for free models with no account, API key, or payment required; the official models endpoint lists this exact ID as isFree with zero prompt/completion pricing, subject to the per-IP rate limit in top-level limits.",
       "limits": {
         "rph": 200
       },
@@ -99,112 +116,139 @@
       "model_name": "Glyph Cluster",
       "provider_model_id": "stealth/glyph-cluster",
       "source_ids": [
+        "kilo-authentication",
+        "kilo-gateway-docs",
+        "kilo-models-providers",
         "kilo-api-models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Keyless anonymous access; routed through OpenRouter. No account or API key required.",
       "model": "grok-code-fast-1",
       "model_name": "xAI: Grok Code Fast 1",
       "provider_model_id": "x-ai/grok-code-fast-1",
       "source_ids": [
-        "kilo-api-models"
+        "kilo-api-models",
+        "kilo-legacy-api-models",
+        "kilo-models-providers",
+        "kilo-models-catalog",
+        "kilo-gateway-docs"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Keyless anonymous access; routed through OpenRouter. No account or API key required.",
       "model": "healer-alpha",
       "model_name": "Healer Alpha",
       "provider_model_id": "openrouter/healer-alpha",
       "source_ids": [
-        "kilo-api-models"
+        "kilo-api-models",
+        "kilo-legacy-api-models",
+        "kilo-models-providers",
+        "kilo-models-catalog"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Keyless anonymous access; routed through OpenRouter. No account or API key required.",
       "model": "hunter-alpha",
       "model_name": "Hunter Alpha",
       "provider_model_id": "openrouter/hunter-alpha",
       "source_ids": [
-        "kilo-api-models"
+        "kilo-api-models",
+        "kilo-legacy-api-models",
+        "kilo-models-providers",
+        "kilo-models-catalog"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Keyless anonymous access; shared renewable free allowance. Normal and streaming text tests passed November 8, 2026.",
+      "conditions": "Anonymous access allowed for free models with no account, API key, or payment required; :free models have zero cost and are not billed, subject to the per-IP rate limit in top-level limits.",
       "model": "lfm-3-1-7b",
-      "model_name": "lfm-3-1-7b",
+      "model_name": "LFM3 1.7B (Kilo)",
       "provider_model_id": "liquid/lfm-3-1.7b:free",
       "source_ids": [
+        "kilo-authentication",
         "kilo-gateway-docs",
         "kilo-api-models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Keyless anonymous access; no account or API key required.",
+      "conditions": "Exact ID is listed in the official models endpoint with non-zero prompt/completion pricing and isFree=false; paid Kilo balance is required (balance is checked before proxying and HTTP 402 is returned when insufficient). No zero-price :free variant of this exact ID is listed.",
+      "gate": "Kilo credits/balance required; no free variant listed for this exact ID",
       "model": "minimax-m2-5",
       "model_name": "MiniMax: MiniMax M2.5",
       "provider_model_id": "minimax/minimax-m2.5",
       "source_ids": [
+        "kilo-gateway-docs",
         "kilo-api-models"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "payment_gated",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Keyless anonymous access; no account or API key required.",
       "model": "morph-warp-grep",
       "model_name": "Morph: WarpGrep V2",
       "provider_model_id": "morph-warp-grep-v2",
       "source_ids": [
+        "kilo-api-models",
+        "kilo-legacy-api-models",
+        "kilo-models-providers"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-12-10"
+    },
+    {
+      "conditions": "Anonymous access allowed for free models with no account, API key, or payment required; :free models have zero cost and are not billed, subject to the per-IP rate limit in top-level limits.",
+      "model": "muse-ember-1-1",
+      "model_name": "muse-ember-1-1",
+      "provider_model_id": "meta/muse-ember-1.1:free",
+      "source_ids": [
+        "kilo-authentication",
+        "kilo-gateway-docs",
         "kilo-api-models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Keyless anonymous access; NVIDIA developer evaluation and data-use terms apply. Do not submit personal or confidential data.",
+      "conditions": "Anonymous access allowed for free models with no account, API key, or payment required; :free models have zero cost and are not billed, subject to the per-IP rate limit in top-level limits. NVIDIA free endpoints are trial use only: do not submit personal or confidential data; use is logged.",
       "limits": {
         "rph_ip": 200
       },
       "model": "nemotron-3-5-lightning",
       "model_name": "Nemotron 3.5 Lightning (Kilo)",
-      "notes": "Text completions with exact model identity passed October 15, 2026; tool and vision flags remain off until separately tested.",
       "provider_model_id": "nvidia/nemotron-3.5-lightning:free",
       "source_ids": [
+        "kilo-authentication",
         "kilo-gateway-docs",
         "kilo-api-models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Keyless anonymous access; NVIDIA developer evaluation and data-use terms apply. Do not submit personal or confidential data.",
+      "conditions": "Anonymous access allowed for free models with no account, API key, or payment required; :free models have zero cost and are not billed, subject to the per-IP rate limit in top-level limits. NVIDIA free endpoints are trial use only: do not submit personal or confidential data; use is logged.",
       "limits": {
         "rph": 200
       },
       "model": "nemotron-3-5-super-vl",
       "model_name": "Nemotron 3.5 Super VL (Free)",
-      "notes": "Ongoing zero-price hosted developer access, not a monthly credit grant or unrestricted production service.",
       "provider_model_id": "nvidia/nemotron-3.5-super-vl:free",
       "source_ids": [
+        "kilo-authentication",
         "kilo-gateway-docs",
         "kilo-api-models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Keyless anonymous access; NVIDIA developer evaluation and data-use terms apply.",
+      "conditions": "Anonymous access allowed for free models with no account, API key, or payment required; :free models have zero cost and are not billed, subject to the per-IP rate limit in top-level limits. NVIDIA free endpoints are trial use only: do not submit personal or confidential data; use is logged.",
       "limits": {
         "rph_ip": 200
       },
@@ -212,26 +256,29 @@
       "model_name": "Nemotron 3 Nano Omni Reasoning (Kilo)",
       "provider_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
       "source_ids": [
+        "kilo-authentication",
         "kilo-gateway-docs",
         "kilo-api-models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Keyless anonymous access; NVIDIA developer evaluation and data-use terms apply.",
       "model": "nemotron-3-super-120b-a12b",
       "model_name": "NVIDIA: Nemotron 3 Super (free)",
       "provider_model_id": "nvidia/nemotron-3-super-120b-a12b:free",
       "source_ids": [
-        "kilo-gateway-docs",
-        "kilo-api-models"
+        "kilo-api-models",
+        "kilo-legacy-api-models",
+        "kilo-models-providers",
+        "kilo-models-catalog",
+        "kilo-gateway-docs"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Keyless anonymous access; NVIDIA developer evaluation and data-use terms apply.",
+      "conditions": "Anonymous access allowed for free models with no account, API key, or payment required; :free models have zero cost and are not billed, subject to the per-IP rate limit in top-level limits. NVIDIA free endpoints are trial use only: do not submit personal or confidential data; use is logged.",
       "limits": {
         "rph_ip": 200
       },
@@ -239,80 +286,117 @@
       "model_name": "Nemotron 3 Ultra 550B (Kilo)",
       "provider_model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "source_ids": [
+        "kilo-authentication",
         "kilo-gateway-docs",
         "kilo-api-models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Keyless anonymous access; shared renewable free allowance. Tested November 13, 2026. Provider flags possible training on submitted prompts.",
       "model": "particle-1",
       "model_name": "particle-1",
       "provider_model_id": "particle-ai/particle-1:free",
       "source_ids": [
-        "kilo-gateway-docs",
-        "kilo-api-models"
+        "kilo-api-models",
+        "kilo-legacy-api-models",
+        "kilo-gateway-docs"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Keyless anonymous access; no account or API key required.",
       "model": "step-3-5-flash",
       "model_name": "StepFun: Step 3.5 Flash",
       "provider_model_id": "stepfun/step-3.5-flash",
       "source_ids": [
+        "kilo-api-models",
+        "kilo-legacy-api-models",
+        "kilo-models-catalog",
+        "kilo-gateway-docs"
+      ],
+      "verdict": "rejected",
+      "verified": "2026-12-10"
+    },
+    {
+      "conditions": "Anonymous access allowed for free models with no account, API key, or payment required; :free models have zero cost and are not billed, subject to the per-IP rate limit in top-level limits.",
+      "model": "toolcall",
+      "model_name": "toolcall",
+      "notes": "Catalog describes this as a constrained tool-calling model that returns tool calls rather than ordinary prose.",
+      "provider_model_id": "scaledown/toolcall:free",
+      "source_ids": [
+        "kilo-authentication",
+        "kilo-gateway-docs",
         "kilo-api-models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "model": "toolcall",
-      "model_name": "toolcall",
-      "provider_model_id": "scaledown/toolcall:free"
-    },
-    {
-      "conditions": "Keyless anonymous access; no account or API key required.",
       "model": "trinity-large",
       "model_name": "Arcee AI: Trinity Large Preview (free)",
       "provider_model_id": "arcee-ai/trinity-large-preview:free",
       "source_ids": [
-        "kilo-api-models"
+        "kilo-api-models",
+        "kilo-legacy-api-models",
+        "kilo-gateway-docs"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
   "limits": {
-    "rph": 200
+    "rph_ip": 200
   },
   "name": "Kilo Gateway",
   "provider": "kilo-code",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "kilo-website",
-      "title": "Kilo Gateway — Official website",
-      "url": "https://kilo.ai"
+      "accessed": "2026-12-10",
+      "id": "kilo-gateway-overview",
+      "title": "Kilo AI Gateway — Overview and base URL",
+      "url": "https://kilo.ai/docs/gateway"
     },
     {
-      "accessed": "2026-11-26",
+      "accessed": "2026-12-10",
+      "id": "kilo-authentication",
+      "title": "Kilo Gateway — Authentication (anonymous access)",
+      "url": "https://kilo.ai/docs/gateway/authentication"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "kilo-models-providers",
+      "title": "Kilo Gateway — Models & Providers (free models)",
+      "url": "https://kilo.ai/docs/gateway/models-and-providers"
+    },
+    {
+      "accessed": "2026-12-10",
       "id": "kilo-gateway-docs",
       "title": "Kilo Gateway — Usage and billing",
       "url": "https://kilo.ai/docs/gateway/usage-and-billing"
     },
     {
-      "accessed": "2026-11-26",
+      "accessed": "2026-12-10",
       "id": "kilo-api-models",
       "title": "Kilo Gateway — /models endpoint",
+      "url": "https://ai-gateway.kilo.ai/api/v1/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "kilo-legacy-api-models",
+      "title": "Kilo Gateway legacy host — /models endpoint (byte-identical to ai-gateway catalog on 2026-12-10)",
       "url": "https://api.kilo.ai/api/gateway/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "kilo-models-catalog",
+      "title": "Kilo models catalog (redirects to /leaderboard; embedded catalog fuzzy-checked 2026-12-10)",
+      "url": "https://kilo.ai/models"
     }
   ],
-  "reviewed_at": "2026-11-26",
-  "reviewed_count": 21,
+  "reviewed_at": "2026-12-10",
+  "reviewed_count": 24,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -323,6 +407,8 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 21
+    "free": 11,
+    "payment_gated": 1,
+    "rejected": 12
   }
 }

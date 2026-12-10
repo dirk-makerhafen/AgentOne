@@ -1,27 +1,33 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Generated candidate base https://api.sealion.com/v1 does not resolve (curl 2026-12-10: http_code 000, curl exit 6 DNS failure). Official docs and the AISG OpenClaw guide use https://api.sea-lion.ai/v1. Live check: GET https://api.sea-lion.ai/v1/models without a key returned 401 auth_error (\"No api key passed in\"); with a bogus key, 401 (LiteLLM virtual key expected, sk- prefix). No authenticated key was obtainable in this review (key creation requires Google sign-in to the Playground), so the keyed model list could not be enumerated live.",
     "source_ids": [
-      "freellmapi-catalog"
+      "api-docs",
+      "openclaw-blog"
     ],
-    "status": "unverifiable",
-    "value": "https://api.sealion.com/v1"
+    "status": "changed",
+    "value": "https://api.sea-lion.ai/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 5,
   "candidates": [
     {
+      "conditions": "Trial API key from SEA-LION Playground (Google sign-in, 1 key per user, no payment/card documented); for POC/prototyping, not production; 10 requests/min per user API-wide",
       "limits": {
         "rpm": 10
       },
       "model": "gemma-sea-lion-v4-27b-it",
       "model_name": "Gemma SEA-LION v4 27B (SEA-LION)",
-      "notes": "Cannot determine free tier status",
+      "notes": "The official AISG sealion-sidecar doctor output lists exact ID aisingapore/Gemma-SEA-LION-v4-27B-IT as present in GET /v1/models (12 models available) at https://api.sea-lion.ai/v1, with the key obtained via the free Playground key flow. Docs rate limit section: 10 rpm per user as of 04 Jun 2026. Live keyed /v1/models not checked (no key available); unauthenticated request returned 401.",
       "provider_model_id": "aisingapore/Gemma-SEA-LION-v4-27B-IT",
       "source_ids": [
-        "freellmapi-catalog"
+        "api-docs",
+        "try-sea-lion",
+        "sealion-sidecar"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
       "limits": {
@@ -29,69 +35,184 @@
       },
       "model": "nemotron-sea-lion-v4-8-120b-a12b",
       "model_name": "Nemotron 3 Super 120B (NV)",
-      "notes": "Cannot determine free tier status",
       "provider_model_id": "aisingapore/Nemotron-SEA-LION-v4.8-120B-A12B",
       "source_ids": [
-        "freellmapi-catalog"
+        "api-docs",
+        "docs-llms",
+        "docs-llms-full",
+        "sealion-sidecar",
+        "sea-lion-models-page",
+        "try-sea-lion",
+        "openclaw-blog",
+        "nemotron-v48-blog",
+        "nemotron-v48-model",
+        "adaption-guide",
+        "docs-openapi-probe",
+        "aisg-sea-lion-product",
+        "playground-app",
+        "playground-key-manager",
+        "api-guide-md"
       ],
       "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Trial API key from SEA-LION Playground (Google sign-in, 1 key per user, no payment/card documented); for POC/prototyping, not production; 10 requests/min per user API-wide",
       "limits": {
         "rpm": 10
       },
       "model": "qwen-sea-lion-v4-32b-it",
       "model_name": "Qwen SEA-LION v4 32B (SEA-LION)",
-      "notes": "Cannot determine free tier status",
+      "notes": "Official AISG-authored guide on sea-lion.ai states SEA-LION provides free models via the SEA-LION API and configures exact ID aisingapore/Qwen-SEA-LION-v4-32B-IT at baseUrl https://api.sea-lion.ai/v1 with cost 0 for input/output/cache. Key flow and 10 rpm limit per API docs.",
       "provider_model_id": "aisingapore/Qwen-SEA-LION-v4-32B-IT",
       "source_ids": [
-        "freellmapi-catalog"
+        "api-docs",
+        "try-sea-lion",
+        "openclaw-blog"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Trial API key from SEA-LION Playground (Google sign-in, 1 key per user, no payment/card documented); for POC/prototyping, not production; 10 requests/min per user API-wide",
       "limits": {
         "rpm": 10
       },
       "model": "qwen-sea-lion-v4-5-27b-it",
       "model_name": "Qwen SEA-LION v4.5 27B (SEA-LION)",
-      "notes": "Cannot determine free tier status",
+      "notes": "Exact ID is the worked curl/Python example model in the official SEA-LION API docs (chat completions and tool use at https://api.sea-lion.ai/v1). Try page describes the API as free for POC at 10 calls/min; v5 announcement calls trial keys rate-limited and not meant for production.",
       "provider_model_id": "aisingapore/Qwen-SEA-LION-v4.5-27B-IT",
       "source_ids": [
-        "freellmapi-catalog"
+        "api-docs",
+        "try-sea-lion",
+        "v5-blog"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Trial API key from SEA-LION Playground (Google sign-in, 1 key per user, no payment/card documented); for POC/prototyping, not production; 10 requests/min per user API-wide",
       "limits": {
         "rpm": 10
       },
       "model": "sea-guard",
       "model_name": "SEA-Guard (SEA-LION)",
-      "notes": "Cannot determine free tier status",
+      "notes": "Same API-callability test as the LLMs: official API docs give a dedicated 'Calling our Guard model' section using exact ID aisingapore/SEA-Guard on POST /v1/chat/completions (prompt-only, prompt+response, response-only classification modes; no system prompts/multi-turn). The AISG sidecar likewise resolves its safety profile via this alias against /v1/models.",
       "provider_model_id": "aisingapore/SEA-Guard",
       "source_ids": [
-        "freellmapi-catalog"
+        "api-docs",
+        "try-sea-lion",
+        "sealion-sidecar"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
+  "limits": {
+    "rpm": 10
+  },
   "name": "sea-lion",
   "provider": "sea-lion",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "freellmapi-catalog",
-      "title": "SEA-LION API",
-      "url": "https://freellmapi.com"
+      "accessed": "2026-12-10",
+      "id": "api-docs",
+      "title": "SEA-LION API (AI Singapore docs)",
+      "url": "https://docs.sea-lion.ai/guides/inferencing/api"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "try-sea-lion",
+      "title": "Try SEA-LION — free API for POC development",
+      "url": "https://sea-lion.ai/try-sea-lion/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "openclaw-blog",
+      "title": "OpenClaw with SEA-LION (sea-lion.ai, AISG author)",
+      "url": "https://sea-lion.ai/blog/openclaw-with-sea-lion-running-multilingual-personal-ai-assistants/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "sealion-sidecar",
+      "title": "AISG sealion-sidecar README (doctor check against /v1/models)",
+      "url": "https://github.com/aisingapore/sealion-sidecar"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "v5-blog",
+      "title": "Announcing SEA-LION v5 — free trial key, rate-limited, not for production",
+      "url": "https://sea-lion.ai/blog/announcing-sea-lion-v5-our-largest-model-frontier-level-performance-and-open/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "nemotron-v48-model",
+      "title": "Nemotron-SEA-LION-v4.8 model page (weights / self-hosting only)",
+      "url": "https://docs.sea-lion.ai/models/sea-lion-v4.8/nemotron-sea-lion-v4.8"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "docs-llms",
+      "title": "SEA-LION docs llms.txt index (GitBook; links llms-full.txt corpus)",
+      "url": "https://docs.sea-lion.ai/llms.txt"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "docs-llms-full",
+      "title": "SEA-LION docs llms-full.txt — full corpus grep 2026-12-10 (API section, model pages, Adaption page)",
+      "url": "https://docs.sea-lion.ai/llms-full.txt"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "sea-lion-models-page",
+      "title": "SEA-LION models page raw HTML/SSR 2026-12-10 (only ld+json is Person/WebSite/WebPage schema, no per-model API/Playground flags; Nemotron-v4.8 120B row links exact ID only to HuggingFace weights, vs SEA-Guard row's sole '(API Keys available)' link to playground/key-manager)",
+      "url": "https://sea-lion.ai/models/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "nemotron-v48-blog",
+      "title": "Announcing Nemotron-SEA-LION-v4.8 in Collaboration with NVIDIA (sea-lion.ai, AISG author; no api.sea-lion.ai)",
+      "url": "https://sea-lion.ai/blog/uplifting-ai-in-southeast-asia-sea-announcing-nemotron-sea-lion-v4-8-in-collaboration-with-nvidia/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "adaption-guide",
+      "title": "Adaption Inference guide in SEA-LION docs (third-party partner service, own adaptionlabs.ai key; lowercase nemotron-SEA-LION-v4.8-120b-a12b)",
+      "url": "https://docs.sea-lion.ai/guides/inferencing/adaption"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "docs-openapi-probe",
+      "title": "OpenAPI spec probe 2026-12-10: docs.sea-lion.ai/openapi.json|yaml|yml, /api-reference/openapi.json, /api-reference, api.sea-lion.ai/openapi.json and /v1/openapi.json all 404; no spec link in docs sitemap or API page",
+      "url": "https://docs.sea-lion.ai/openapi.json"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "aisg-sea-lion-product",
+      "title": "AI Singapore SEA-LION product page (generic Playground/API nav links only; no Nemotron-v4.8 API/Playground availability claim)",
+      "url": "https://aisingapore.org/aiproducts/sea-lion/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "playground-app",
+      "title": "SEA-LION Playground app 2026-12-10: / and /chat and /key-manager 307 to /auth/signin unauthenticated; publicly served sign-in JS (12 chunks) grepped — 0 Nemotron, 0 aisingapore/, only sidebar SEA-Guard nav label; only /api paths are /api/site-info (announcement only) and /api/auth",
+      "url": "https://playground.sea-lion.ai"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "playground-key-manager",
+      "title": "Playground key-manager unauthenticated probe 2026-12-10: 307 to /auth/signin?callbackUrl=%2Fkey-manager (also for /api/site-info and /api/models GETs); authenticated picker/key chunks not served unauthenticated",
+      "url": "https://playground.sea-lion.ai/key-manager"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "api-guide-md",
+      "title": "SEA-LION API guide Markdown version 2026-12-10 (0 Nemotron hits; Step 1 gives only keyed GET /v1/models curl, no response example or available-models table)",
+      "url": "https://docs.sea-lion.ai/guides/inferencing/api.md"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 5,
   "schema_version": 1,
   "sources": [
@@ -103,6 +224,7 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "needs_followup": 5
+    "free": 4,
+    "needs_followup": 1
   }
 }

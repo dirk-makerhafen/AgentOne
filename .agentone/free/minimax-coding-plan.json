@@ -1,80 +1,107 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Corrected from the previous review's https://api.minimaxi.com/v1, whose only cited source was the CN homepage https://minimaxi.com. The official international (minimax.io) OpenCode/M Plan docs state: for the Anthropic-compatible protocol (@ai-sdk/anthropic) use https://api.minimax.io/anthropic/v1 as the Base URL (the adapter appends /messages). This matches the provider record's api_base for MiniMax Coding Plan (minimax.io). The old api.minimaxi.com value is the China-host endpoint, not the documented international one.",
     "source_ids": [
-      "opencode-models-api"
+      "m-plan-opencode"
     ],
-    "status": "verified",
-    "value": "https://api.minimaxi.com/v1",
-    "verified": "2026-11-26"
+    "status": "changed",
+    "value": "https://api.minimax.io/anthropic/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 6,
   "candidates": [
     {
       "model": "minimax-m2",
       "model_name": "MiniMax-M2",
-      "notes": "Minimax coding plan",
+      "notes": "Rejected rather than payment_gated, consistent with the Alibaba/Tencent Coding Plan treatment this session: there is no standing free lane behind the paid M Plan subscription (regular prices Go $22/month, Explore $55/month, Build $132/month) or the balance-funded pay-as-you-go API. One-time signup tokens/credits, if any, are excluded by task 03 and no official $0 price for MiniMax-M2 was found.",
       "provider_model_id": "MiniMax-M2",
       "source_ids": [
-        "opencode-models-api"
+        "model-list",
+        "pricing-overview",
+        "m-plan-intro",
+        "m-plan-faq",
+        "m-plan-monthly-offer"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
       "model": "minimax-m2-1",
       "model_name": "MiniMax-M2.1",
-      "notes": "Minimax coding plan",
+      "notes": "Rejected rather than payment_gated, consistent with the Alibaba/Tencent Coding Plan treatment this session: there is no standing free lane behind the paid M Plan subscription (regular prices Go $22/month, Explore $55/month, Build $132/month) or the balance-funded pay-as-you-go API. One-time signup tokens/credits, if any, are excluded by task 03 and no official $0 price for MiniMax-M2.1 was found.",
       "provider_model_id": "MiniMax-M2.1",
       "source_ids": [
-        "opencode-models-api"
+        "model-list",
+        "pricing-overview",
+        "m-plan-intro",
+        "m-plan-faq",
+        "m-plan-monthly-offer"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
       "model": "minimax-m2-5",
       "model_name": "MiniMax-M2.5",
-      "notes": "Minimax coding plan",
+      "notes": "Rejected rather than payment_gated, consistent with the Alibaba/Tencent Coding Plan treatment this session: access was via the paid M Plan subscription (regular prices Go $22/month, Explore $55/month, Build $132/month; current included LLMs are M4/M3.1 Flash) or balance-funded pay-as-you-go, with no standing free lane. No official $0/free pricing for MiniMax-M2.5 was found; one-time signup credits do not count under task 03.",
       "provider_model_id": "MiniMax-M2.5",
       "source_ids": [
-        "opencode-models-api"
+        "model-list",
+        "pricing-overview",
+        "m-plan-intro",
+        "m-plan-faq",
+        "m-plan-monthly-offer",
+        "m25-news"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
       "model": "minimax-m2-5-highspeed",
       "model_name": "MiniMax-M2.5-highspeed",
-      "notes": "Minimax coding plan",
+      "notes": "The highspeed variant corresponds to the Lightning-speed M2.5 tier quoted at $0.3/$2.4 per M input/output tokens on minimax.io — non-zero. Rejected rather than payment_gated, consistent with the Alibaba/Tencent Coding Plan treatment this session: no standing free lane exists behind the paid M Plan subscription (Go $22/month, Explore $55/month, Build $132/month regular prices) or balance-funded pay-as-you-go. One-time signup credits do not count under task 03.",
       "provider_model_id": "MiniMax-M2.5-highspeed",
       "source_ids": [
-        "opencode-models-api"
+        "model-list",
+        "pricing-overview",
+        "m-plan-intro",
+        "m-plan-faq",
+        "m-plan-monthly-offer",
+        "m25-news"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
       "model": "minimax-m2-7",
       "model_name": "MiniMax-M2.7",
-      "notes": "Minimax coding plan",
+      "notes": "Rejected rather than payment_gated, consistent with the Alibaba/Tencent Coding Plan treatment this session: there is no standing free lane behind the paid M Plan subscription (regular prices Go $22/month, Explore $55/month, Build $132/month) or the balance-funded pay-as-you-go API. One-time signup tokens/credits, if any, are excluded by task 03 and no official $0 price for MiniMax-M2.7 was found.",
       "provider_model_id": "MiniMax-M2.7",
       "source_ids": [
-        "opencode-models-api"
+        "model-list",
+        "pricing-overview",
+        "m-plan-intro",
+        "m-plan-faq",
+        "m-plan-monthly-offer"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
       "model": "minimax-m2-7-highspeed",
       "model_name": "MiniMax-M2.7-highspeed",
-      "notes": "Minimax coding plan",
+      "notes": "Rejected rather than payment_gated, consistent with the Alibaba/Tencent Coding Plan treatment this session: there is no standing free lane behind the paid M Plan subscription (regular prices Go $22/month, Explore $55/month, Build $132/month) or the balance-funded pay-as-you-go API. One-time signup tokens/credits, if any, are excluded by task 03 and no official $0 price for MiniMax-M2.7-highspeed was found.",
       "provider_model_id": "MiniMax-M2.7-highspeed",
       "source_ids": [
-        "opencode-models-api"
+        "model-list",
+        "pricing-overview",
+        "m-plan-intro",
+        "m-plan-faq",
+        "m-plan-monthly-offer"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -82,13 +109,49 @@
   "provider": "minimax-coding-plan",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "opencode-models-api",
-      "title": "MiniMax Coding Plan Models",
-      "url": "https://minimaxi.com"
+      "accessed": "2026-12-10",
+      "id": "model-list",
+      "title": "MiniMax API Docs: Model List (current LLM models are MiniMax-M4, MiniMax-M3.1-Flash, MiniMax-M3; Retired Models table lists MiniMax-M2, MiniMax-M2.1, MiniMax-M2.5, MiniMax-M2.5-highspeed, MiniMax-M2.7 and MiniMax-M2.7-highspeed as Retired; M2.5/M2.7 retirement notice: no longer available to new users Oct 19, 2026, retired Nov 18, 2026, PAYG requests no longer work after retirement, M Plan/Token Plan requests routed to M3.1 Flash from Oct 19, 2026)",
+      "url": "https://platform.minimax.io/docs/faq/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "pricing-overview",
+      "title": "MiniMax API Docs: Pricing Overview (pay-as-you-go from account balance; current LLM table lists only MiniMax-M4 $0.80/$3.10 per M tokens and MiniMax-M3.1-Flash $0.15/$0.60, plus legacy MiniMax-M3 — no MiniMax-M2.x models and no $0/free LLM pricing)",
+      "url": "https://platform.minimax.io/docs/pricing/overview"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "m-plan-intro",
+      "title": "MiniMax API Docs: M Plan Introduction (subscription tiers Go, Explore, Build, Scale; currently included LLM models on all tiers are M4 and M3.1 Flash, not any MiniMax-M2.x model)",
+      "url": "https://platform.minimax.io/docs/m-plan/intro"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "m-plan-faq",
+      "title": "MiniMax API Docs: M Plan FAQ (tiers Go/Explore/Build/Scale; all four tiers support M4 and M3.1 Flash language models; M Plan API key usable only after subscribing / with purchased Credits, separate from standard pay-as-you-go API key)",
+      "url": "https://platform.minimax.io/docs/m-plan/faq"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "m-plan-monthly-offer",
+      "title": "MiniMax API Docs: M Plan Monthly Offer (ended Oct 14, 2026; regular monthly prices listed: Go $22/month, Explore $55/month, Build $132/month)",
+      "url": "https://platform.minimax.io/docs/m-plan/monthly-offer"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "m-plan-opencode",
+      "title": "MiniMax API Docs: M Plan in OpenCode (for Anthropic-compatible protocol @ai-sdk/anthropic use https://api.minimax.io/anthropic/v1 as the Base URL; provider minimax-coding-plan with an M Plan API key)",
+      "url": "https://platform.minimax.io/docs/m-plan/opencode"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "m25-news",
+      "title": "MiniMax M2.5 announcement (minimax.io, 2026-02-12: M2.5-Lightning costs $0.3 per million input tokens and $2.4 per million output tokens, standard-speed M2.5 costs half that — historical pay-as-you-go pricing was non-zero)",
+      "url": "https://www.minimax.io/news/minimax-m25"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 6,
   "schema_version": 1,
   "sources": [

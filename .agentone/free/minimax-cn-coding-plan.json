@@ -1,80 +1,94 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Replaces the prior review value https://api.minimaxi.com/v1 (the OpenAI-compatible form) and reconciles the provider record https://api.minimaxi.com/anthropic/v1 (Anthropic-compatible form): current official CN docs give ANTHROPIC_BASE_URL=https://api.minimax.cn/anthropic — the Anthropic SDK/curl appends /v1/messages — and OPENAI_BASE_URL=https://api.minimax.cn/v1, i.e. the CN host is now api.minimax.cn rather than api.minimaxi.com. This provider is Anthropic-compatible, so the /anthropic base (not bare /v1) is the correct one.",
     "source_ids": [
-      "opencode-models-api"
+      "anthropic-api",
+      "quickstart-preparation"
     ],
-    "status": "verified",
-    "value": "https://api.minimaxi.com/v1",
-    "verified": "2026-11-26"
+    "status": "changed",
+    "value": "https://api.minimax.cn/anthropic",
+    "verified": "2026-12-10"
   },
   "candidate_count": 6,
   "candidates": [
     {
       "model": "minimax-m2",
       "model_name": "MiniMax-M2",
-      "notes": "Minimax CN coding plan",
       "provider_model_id": "MiniMax-M2",
       "source_ids": [
-        "opencode-models-api"
+        "models-list",
+        "pricing-overview",
+        "m-plan-intro",
+        "m-plan-monthly-offer"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
       "model": "minimax-m2-1",
       "model_name": "MiniMax-M2.1",
-      "notes": "Minimax CN coding plan",
       "provider_model_id": "MiniMax-M2.1",
       "source_ids": [
-        "opencode-models-api"
+        "models-list",
+        "pricing-overview",
+        "m-plan-intro",
+        "m-plan-monthly-offer"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
       "model": "minimax-m2-5",
       "model_name": "MiniMax-M2.5",
-      "notes": "Minimax CN coding plan",
       "provider_model_id": "MiniMax-M2.5",
       "source_ids": [
-        "opencode-models-api"
+        "models-list",
+        "pricing-overview",
+        "m-plan-intro",
+        "m-plan-monthly-offer"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
       "model": "minimax-m2-5-highspeed",
       "model_name": "MiniMax-M2.5-highspeed",
-      "notes": "Minimax CN coding plan",
       "provider_model_id": "MiniMax-M2.5-highspeed",
       "source_ids": [
-        "opencode-models-api"
+        "models-list",
+        "pricing-overview",
+        "m-plan-intro",
+        "m-plan-monthly-offer"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
       "model": "minimax-m2-7",
       "model_name": "MiniMax-M2.7",
-      "notes": "Minimax CN coding plan",
       "provider_model_id": "MiniMax-M2.7",
       "source_ids": [
-        "opencode-models-api"
+        "models-list",
+        "pricing-overview",
+        "m-plan-intro",
+        "m-plan-monthly-offer"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
       "model": "minimax-m2-7-highspeed",
       "model_name": "MiniMax-M2.7-highspeed",
-      "notes": "Minimax CN coding plan",
       "provider_model_id": "MiniMax-M2.7-highspeed",
       "source_ids": [
-        "opencode-models-api"
+        "models-list",
+        "pricing-overview",
+        "m-plan-intro",
+        "m-plan-monthly-offer"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -82,13 +96,49 @@
   "provider": "minimax-cn-coding-plan",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "opencode-models-api",
-      "title": "MiniMax Coding Plan CN Models",
-      "url": "https://minimaxi.com"
+      "accessed": "2026-12-10",
+      "id": "models-list",
+      "title": "模型列表 - MiniMax 开放平台文档中心 (MiniMax model list incl. M2.5/M2.7 decommission notice)",
+      "url": "https://platform.minimaxi.com/docs/faq/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "pricing-overview",
+      "title": "定价概览 - MiniMax 开放平台文档中心 (pay-as-you-go pricing overview)",
+      "url": "https://platform.minimaxi.com/docs/pricing/overview"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "m-plan-intro",
+      "title": "M Plan 概览 - MiniMax 开放平台文档中心 (M Plan, successor to Token Plan/Coding Plan)",
+      "url": "https://platform.minimaxi.com/docs/m-plan/intro"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "m-plan-monthly-offer",
+      "title": "M Plan 月付首月五折 - MiniMax 开放平台文档中心 (M Plan list prices)",
+      "url": "https://platform.minimaxi.com/docs/m-plan/monthly-offer"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "m-plan-faq",
+      "title": "常见问题 - MiniMax 开放平台文档中心 (M Plan FAQ: subscription key vs pay-as-you-go key)",
+      "url": "https://platform.minimaxi.com/docs/token-plan/faq"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "anthropic-api",
+      "title": "Anthropic SDK - MiniMax 开放平台文档中心 (Anthropic-compatible API)",
+      "url": "https://platform.minimaxi.com/docs/api-reference/text-anthropic-api"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "quickstart-preparation",
+      "title": "前置准备 - MiniMax 开放平台文档中心 (account, API keys and base URLs)",
+      "url": "https://platform.minimaxi.com/docs/guides/quickstart-preparation"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 6,
   "schema_version": 1,
   "sources": [

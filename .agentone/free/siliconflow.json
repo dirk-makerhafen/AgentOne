@@ -1,53 +1,72 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Corrected from previous review's CN host https://api.siliconflow.cn/v1 to the international .com host. EN quickstart shows base_url https://api.siliconflow.com/v1; the intl blog example calls https://api.siliconflow.com/v1/chat/completions.",
     "source_ids": [
-      "siliconflow-pricing"
+      "quickstart",
+      "intl-blog"
     ],
-    "status": "verified",
-    "value": "https://api.siliconflow.cn/v1",
-    "verified": "2026-11-26"
+    "status": "changed",
+    "value": "https://api.siliconflow.com/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 1,
   "candidates": [
     {
-      "conditions": "Free tier with 2 models; identity verification required",
       "model": "hunyuan-mt-7b",
       "model_name": "tencent/Hunyuan-MT-7B",
-      "notes": "Free models include hunyuan-mt-7b, xing4-0-29b",
       "provider_model_id": "tencent/Hunyuan-MT-7B",
       "source_ids": [
-        "awesome-free-llm-apis",
-        "siliconflow-pricing"
+        "release-notes",
+        "intl-model-page",
+        "intl-blog"
       ],
-      "verdict": "free",
-      "verified": "2026-11-27"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
-  "limits": {
-    "rpd": 10000,
-    "rpm": 60,
-    "tpd": 500000,
-    "tpm": 40000
-  },
   "name": "SiliconFlow",
   "provider": "siliconflow",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "awesome-free-llm-apis",
-      "title": "Awesome Free LLM APIs - SiliconFlow",
-      "url": "https://github.com/best-of-ml/awesome-free-llm-apis"
+      "accessed": "2026-12-10",
+      "id": "intl-model-page",
+      "title": "SiliconFlow (.com) Hunyuan-MT-7B model page — Input $0.0 / M Tokens, Output $0.0 / M Tokens",
+      "url": "https://www.siliconflow.com/models/hunyuan-mt-7b"
     },
     {
-      "accessed": "2026-11-26",
-      "id": "siliconflow-pricing",
-      "title": "SiliconFlow Pricing",
-      "url": "https://siliconflow.cn/pricing"
+      "accessed": "2026-12-10",
+      "id": "intl-blog",
+      "title": "Hunyuan-MT-7B Now On SiliconFlow (2025-09-25) — Free to Use, no cost; api.siliconflow.com/v1 example",
+      "url": "https://www.siliconflow.com/blog/hunyuan-mt-7b-now-on-siliconflow-high-quality-translation-model-supporting-33-languages"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "release-notes",
+      "title": "SiliconFlow EN release notes — 2026.03.05 Model Deprecation Notice: tencent/Hunyuan-MT-7B deprecated March 12, 2026",
+      "url": "https://docs.siliconflow.com/en/release-notes/overview"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "quickstart",
+      "title": "SiliconFlow EN quickstart — base_url https://api.siliconflow.com/v1",
+      "url": "https://docs.siliconflow.com/en/userguide/quickstart"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "rate-limits",
+      "title": "SiliconFlow EN rate limits — free-model limits are fixed and per-model; specific metrics on Models page",
+      "url": "https://docs.siliconflow.com/en/userguide/rate-limits/rate-limit-and-upgradation"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "authentication",
+      "title": "SiliconFlow EN real-name authentication FAQ — non-verified accounts cannot recharge or apply for invoices",
+      "url": "https://docs.siliconflow.com/en/faqs/authentication"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 1,
   "schema_version": 1,
   "sources": [
@@ -59,6 +78,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 1
+    "rejected": 1
   }
 }

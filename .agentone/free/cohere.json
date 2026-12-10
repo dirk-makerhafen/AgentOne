@@ -175,10 +175,14 @@
       "source_ids": [
         "cohere-models",
         "cohere-rate-limits",
-        "cohere-command-r7b-arabic-changelog"
+        "cohere-chat-reference",
+        "cohere-command-r7b-arabic-changelog",
+        "cohere-command-r7b-arabic-blog",
+        "cohere-on-openrouter",
+        "cohere-models-api"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-12-06"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
       "limits": {
@@ -190,11 +194,15 @@
       "provider_model_id": "north-mini-code-1-0",
       "source_ids": [
         "cohere-north-mini-code",
+        "cohere-north-mini-code-changelog",
+        "cohere-north-mini-code-blog",
         "cohere-models",
-        "cohere-rate-limits"
+        "cohere-rate-limits",
+        "cohere-on-openrouter",
+        "cohere-models-api"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-12-06"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
       "conditions": "Free trial API key; Cohere account signup required; trial usage is free; 1,000 API calls/month shared across all endpoints.",
@@ -281,13 +289,13 @@
   "provider": "cohere",
   "review_sources": [
     {
-      "accessed": "2026-12-06",
+      "accessed": "2026-12-10",
       "id": "cohere-rate-limits",
       "title": "Different Types of API Keys and Rate Limits",
       "url": "https://docs.cohere.com/docs/rate-limits"
     },
     {
-      "accessed": "2026-12-06",
+      "accessed": "2026-12-10",
       "id": "cohere-models",
       "title": "An Overview of Cohere's Models",
       "url": "https://docs.cohere.com/docs/models"
@@ -299,25 +307,55 @@
       "url": "https://docs.cohere.com/docs/how-does-cohere-pricing-work"
     },
     {
-      "accessed": "2026-12-06",
+      "accessed": "2026-12-10",
       "id": "cohere-chat-reference",
       "title": "Chat API reference (v2)",
       "url": "https://docs.cohere.com/v2/reference/chat"
     },
     {
-      "accessed": "2026-12-06",
+      "accessed": "2026-12-10",
       "id": "cohere-north-mini-code",
       "title": "North Mini Code",
       "url": "https://docs.cohere.com/v2/docs/north-mini-code-1.0"
     },
     {
-      "accessed": "2026-12-06",
+      "accessed": "2026-12-10",
       "id": "cohere-command-r7b-arabic-changelog",
       "title": "Cohere Releases Arabic-Optimized Command Model!",
       "url": "https://docs.cohere.com/v2/changelog/command-r7b-arabic"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "cohere-north-mini-code-changelog",
+      "title": "Announcing Cohere's North Mini Code",
+      "url": "https://docs.cohere.com/changelog/north-mini-code-1-0"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "cohere-north-mini-code-blog",
+      "title": "North Mini Code: Agentic Coding for Developers",
+      "url": "https://cohere.com/blog/north-mini-code"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "cohere-on-openrouter",
+      "title": "Using Cohere Models on OpenRouter",
+      "url": "https://docs.cohere.com/docs/cohere-on-openrouter"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "cohere-command-r7b-arabic-blog",
+      "title": "Introducing Command R7B Arabic",
+      "url": "https://cohere.com/blog/command-r7b-arabic"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "cohere-models-api",
+      "title": "Cohere Models API (v1/v2 unauthenticated check: 401 no api key supplied)",
+      "url": "https://api.cohere.com/v2/models"
     }
   ],
-  "reviewed_at": "2026-12-06",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 15,
   "schema_version": 1,
   "sources": [
@@ -330,6 +368,6 @@
   ],
   "verdicts": {
     "free": 13,
-    "needs_followup": 2
+    "rejected": 2
   }
 }

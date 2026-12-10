@@ -2,103 +2,158 @@
   "_generated_by": "registry.catalog",
   "api_base": {
     "source_ids": [
-      "routeway-info"
+      "docs-overview",
+      "docs-introduction",
+      "models-api"
     ],
     "status": "verified",
     "value": "https://api.routeway.ai/v1",
-    "verified": "2026-11-26"
+    "verified": "2026-12-10"
   },
   "candidate_count": 6,
   "candidates": [
     {
-      "conditions": "Routeway free tier; no payment required",
+      "conditions": "Routeway Starter free tier; account + API key required; no payment required for :free models",
       "model": "gemma-4-26b-a4b-it-chimerax",
       "model_name": "Gemma 4 26B A4B IT chimerax (Routeway free)",
-      "notes": "Free model on Routeway",
+      "notes": "Live GET /v1/models on 2026-12-10 lists exact ID gemma-4-26b-a4b-it-chimerax:free with available:true and $0.00 input/output/cache pricing (separate paid gemma-4-26b-a4b-it-chimerax also listed). Top-level 200 RPD is confirmed on all official sources; RPM is omitted because official docs conflict (Rate Limits page: 5 RPM vs Models/FAQ pages: 20 RPM).",
       "provider_model_id": "gemma-4-26b-a4b-it-chimerax:free",
       "source_ids": [
-        "routeway-info"
+        "models-api",
+        "docs-models",
+        "docs-rate-limits",
+        "routeway-home"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Routeway free tier; no payment required",
+      "conditions": "Routeway Starter free tier; account + API key required; no payment required for :free models",
       "model": "gemma-4-26b-a4b-it-darksoul",
       "model_name": "Gemma 4 26B A4B IT darksoul (Routeway free)",
-      "notes": "Free model on Routeway",
+      "notes": "Live GET /v1/models on 2026-12-10 lists exact ID gemma-4-26b-a4b-it-darksoul:free with available:true and $0.00 input/output/cache pricing (separate paid gemma-4-26b-a4b-it-darksoul also listed). Top-level 200 RPD is confirmed on all official sources; RPM is omitted because official docs conflict (Rate Limits page: 5 RPM vs Models/FAQ pages: 20 RPM).",
       "provider_model_id": "gemma-4-26b-a4b-it-darksoul:free",
       "source_ids": [
-        "routeway-info"
+        "models-api",
+        "docs-models",
+        "docs-rate-limits",
+        "routeway-home"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Routeway free tier; no payment required",
+      "conditions": "Routeway Starter free tier; account + API key required; no payment required for :free models",
       "model": "gemma-4-26b-a4b-it-luminous",
       "model_name": "Gemma 4 26B A4B IT luminous (Routeway free)",
-      "notes": "Free model on Routeway",
+      "notes": "Live GET /v1/models on 2026-12-10 lists exact ID gemma-4-26b-a4b-it-luminous:free with available:true and $0.00 input/output/cache pricing (separate paid gemma-4-26b-a4b-it-luminous also listed). Top-level 200 RPD is confirmed on all official sources; RPM is omitted because official docs conflict (Rate Limits page: 5 RPM vs Models/FAQ pages: 20 RPM).",
       "provider_model_id": "gemma-4-26b-a4b-it-luminous:free",
       "source_ids": [
-        "routeway-info"
+        "models-api",
+        "docs-models",
+        "docs-rate-limits",
+        "routeway-home"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Routeway free tier; no payment required",
+      "conditions": "Routeway Starter free tier; account + API key required; no payment required for :free models",
       "model": "gemma-4-26b-a4b-it-meromero",
       "model_name": "Gemma 4 26B A4B IT meromero (Routeway free)",
-      "notes": "Free model on Routeway",
+      "notes": "Live GET /v1/models on 2026-12-10 lists exact ID gemma-4-26b-a4b-it-meromero:free with available:true and $0.00 input/output/cache pricing (separate paid gemma-4-26b-a4b-it-meromero and gemma-4-31b-meromero variants also listed). Top-level 200 RPD is confirmed on all official sources; RPM is omitted because official docs conflict (Rate Limits page: 5 RPM vs Models/FAQ pages: 20 RPM).",
       "provider_model_id": "gemma-4-26b-a4b-it-meromero:free",
       "source_ids": [
-        "routeway-info"
+        "models-api",
+        "docs-models",
+        "docs-rate-limits",
+        "routeway-home"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Routeway free tier; no payment required",
+      "conditions": "Routeway Starter free tier; account + API key required; no payment required for :free models",
       "model": "gemma-4-26b-a4b-it-moonlight",
       "model_name": "Gemma 4 26B A4B IT moonlight (Routeway free)",
-      "notes": "Free model on Routeway",
+      "notes": "Live GET /v1/models on 2026-12-10 lists exact ID gemma-4-26b-a4b-it-moonlight:free with available:true and $0.00 input/output/cache pricing (separate paid gemma-4-26b-a4b-it-moonlight also listed). Top-level 200 RPD is confirmed on all official sources; RPM is omitted because official docs conflict (Rate Limits page: 5 RPM vs Models/FAQ pages: 20 RPM).",
       "provider_model_id": "gemma-4-26b-a4b-it-moonlight:free",
       "source_ids": [
-        "routeway-info"
+        "models-api",
+        "docs-models",
+        "docs-rate-limits",
+        "routeway-home"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Routeway free tier; no payment required",
+      "conditions": "Routeway Starter free tier; account + API key required; no payment required for :free models",
       "model": "gemma-4-26b-a4b-it-musica",
       "model_name": "Gemma 4 26B A4B IT musica (Routeway free)",
-      "notes": "Free model on Routeway",
+      "notes": "Live GET /v1/models on 2026-12-10 lists exact ID gemma-4-26b-a4b-it-musica:free with available:true and $0.00 input/output/cache pricing (separate paid gemma-4-26b-a4b-it-musica also listed). Top-level 200 RPD is confirmed on all official sources; RPM is omitted because official docs conflict (Rate Limits page: 5 RPM vs Models/FAQ pages: 20 RPM).",
       "provider_model_id": "gemma-4-26b-a4b-it-musica:free",
       "source_ids": [
-        "routeway-info"
+        "models-api",
+        "docs-models",
+        "docs-rate-limits",
+        "routeway-home"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
   "limits": {
-    "rpd": 200,
-    "rpm": 20
+    "rpd": 200
   },
   "name": "routeway",
   "provider": "routeway",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "routeway-info",
-      "title": "Routeway Free Models",
-      "url": "https://aifree.dev/offer/routeway-free-models"
+      "accessed": "2026-12-10",
+      "id": "routeway-home",
+      "title": "Routeway homepage — Starter (Free) plan: 200 requests per day, shared low-priority queue, single concurrent request",
+      "url": "https://routeway.ai/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "docs-overview",
+      "title": "Routeway API overview — base URL https://api.routeway.ai/v1, bearer key from dashboard",
+      "url": "https://docs.routeway.ai/api-reference/overview"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "docs-introduction",
+      "title": "Routeway introduction — all API requests routed through https://api.routeway.ai/v1",
+      "url": "https://docs.routeway.ai/getting-started/introduction"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "docs-models",
+      "title": "Routeway Available Models — :free models cost $0.00; rate limit table states 20 requests/minute and 200 requests/day",
+      "url": "https://docs.routeway.ai/getting-started/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "docs-rate-limits",
+      "title": "Routeway Rate Limits — free (:free) models: 5 requests/minute and 200 requests/day (conflicts with docs-models/docs-faq on RPM)",
+      "url": "https://docs.routeway.ai/getting-started/rate-limits"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "docs-faq",
+      "title": "Routeway FAQ — free models cost $0.00, rate-limited to 20 requests/minute and 200 requests/day; account + API key required",
+      "url": "https://docs.routeway.ai/getting-started/faq"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models-api",
+      "title": "Routeway live GET /v1/models catalog (HTTP 200, 2026-12-10) — exact :free IDs listed with available:true and $0.00 pricing",
+      "url": "https://api.routeway.ai/v1/models"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 6,
   "schema_version": 1,
   "sources": [

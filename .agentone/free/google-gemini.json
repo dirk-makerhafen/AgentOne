@@ -5,8 +5,8 @@
       "quickstart"
     ],
     "status": "verified",
-    "value": "https://generativelanguage.googleapis.com/v1beta/",
-    "verified": "2026-11-26"
+    "value": "https://generativelanguage.googleapis.com/v1beta",
+    "verified": "2026-12-10"
   },
   "candidate_count": 20,
   "candidates": [
@@ -21,10 +21,12 @@
       "model_name": "Gemini 2.5 Flash Preview 09-25",
       "provider_model_id": "gemini-2.5-flash-preview-09-2025",
       "source_ids": [
-        "pricing"
+        "deprecations",
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
       "limits": {
@@ -37,13 +39,15 @@
       "model_name": "Gemini 2.5 Flash Lite Preview 09-25",
       "provider_model_id": "gemini-2.5-flash-lite-preview-09-2025",
       "source_ids": [
-        "pricing"
+        "deprecations",
+        "pricing",
+        "models"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free Standard tier; account + API key; no card required",
+      "conditions": "Free tier; account + API key via Google AI Studio; no card required",
       "limits": {
         "rpd": 15,
         "rpm": 3
@@ -52,13 +56,13 @@
       "model_name": "Gemini 2.5 Flash TTS",
       "provider_model_id": "gemini-2.5-flash-preview-tts",
       "source_ids": [
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free Standard tier; account + API key; no card required",
       "limits": {
         "rpd": 20,
         "rpm": 15,
@@ -69,28 +73,31 @@
       "model_name": "Gemini 3.1 Flash Lite Preview",
       "provider_model_id": "gemini-3.1-flash-lite-preview",
       "source_ids": [
-        "pricing"
+        "deprecations",
+        "models"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free Standard tier; account + API key; no card required",
+      "conditions": "Free tier; account + API key via Google AI Studio; no card required",
       "limits": {
         "rpd": 15,
         "rpm": 3
       },
       "model": "gemini-3-1-flash-tts",
       "model_name": "Gemini 3.1 Flash TTS Preview",
+      "notes": "Legacy preview model still listed with Free of charge pricing; deprecations page lists shutdown December 18, 2026 in favour of gemini-3.8-flash-tts / gemini-3.8-flash-lite-tts",
       "provider_model_id": "gemini-3.1-flash-tts-preview",
       "source_ids": [
-        "pricing"
+        "pricing",
+        "models",
+        "deprecations"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free Standard tier; account + API key; no card required",
       "limits": {
         "rpd": 20,
         "rpm": 10,
@@ -101,13 +108,15 @@
       "model_name": "Gemini 3.5 Flash",
       "provider_model_id": "gemini-3.5-flash",
       "source_ids": [
-        "pricing"
+        "deprecations",
+        "pricing",
+        "models"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free Standard tier; account + API key; no card required",
+      "conditions": "Free tier; account + API key via Google AI Studio; no card required",
       "limits": {
         "rpd": 20,
         "rpm": 15,
@@ -118,13 +127,14 @@
       "model_name": "Gemini 3.5 Flash Lite",
       "provider_model_id": "gemini-3.5-flash-lite",
       "source_ids": [
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free Standard tier; account + API key; no card required",
+      "conditions": "Free tier; account + API key via Google AI Studio; no card required",
       "limits": {
         "rpd": 20,
         "rpm": 10,
@@ -135,13 +145,13 @@
       "model_name": "Gemini 3.6 Flash",
       "provider_model_id": "gemini-3.6-flash",
       "source_ids": [
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free Standard tier; account + API key; no card required",
       "limits": {
         "rpd": 20,
         "rpm": 10,
@@ -152,44 +162,51 @@
       "model_name": "Gemini 3.7 Flash",
       "provider_model_id": "gemini-3.7-flash",
       "source_ids": [
-        "pricing"
+        "deprecations",
+        "pricing",
+        "models"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free Standard tier; account + API key; no card required",
+      "conditions": "Free tier; account + API key via Google AI Studio; no card required",
       "model": "gemini-3-8-flash",
       "model_name": "Gemini 3.8 Flash",
       "provider_model_id": "gemini-3.8-flash",
       "source_ids": [
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Free tier; account + API key via Google AI Studio; no card required",
       "model": "gemini-3-8-flash-lite-tts",
       "model_name": "Gemini 3.8 Flash-Lite TTS",
       "provider_model_id": "gemini-3.8-flash-lite-tts",
       "source_ids": [
-        "pricing"
+        "pricing",
+        "models"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-26"
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Free tier; account + API key via Google AI Studio; no card required",
       "model": "gemini-3-8-flash-tts",
       "model_name": "Gemini 3.8 Flash TTS",
       "provider_model_id": "gemini-3.8-flash-tts",
       "source_ids": [
-        "pricing"
+        "pricing",
+        "models"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-26"
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free Standard tier (Live API); account + API key; no card required",
+      "conditions": "Free tier (Live API); account + API key via Google AI Studio; no card required",
       "limits": {
         "rpd": 20,
         "rpm": 10,
@@ -200,13 +217,14 @@
       "model_name": "Gemini 3.8 Live (Google AI Studio)",
       "provider_model_id": "gemini-3.8-live",
       "source_ids": [
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free Standard tier (Live API extended thinking); account + API key; no card required",
+      "conditions": "Free tier (Live API); account + API key via Google AI Studio; no card required",
       "limits": {
         "rpd": 20,
         "rpm": 10,
@@ -217,13 +235,14 @@
       "model_name": "Gemini 3.8 Live Extended Thinking (Google AI Studio)",
       "provider_model_id": "gemini-3.8-live-extended-thinking",
       "source_ids": [
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free Standard tier; account + API key; no card required",
+      "conditions": "Free tier; account + API key via Google AI Studio; no card required",
       "limits": {
         "rpd": 20,
         "rpm": 10,
@@ -234,13 +253,14 @@
       "model_name": "Gemini 3 Flash Preview",
       "provider_model_id": "gemini-3-flash-preview",
       "source_ids": [
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free Standard tier; account + API key; no card required",
+      "conditions": "Free tier via alias gemini-flash-latest; account + API key via Google AI Studio; no card required. Changelog (2026-01-21): 'gemini-flash-latest switched to gemini-3-flash-preview', and the pricing page lists gemini-3-flash-preview Free Tier input/output as 'Free of charge'",
       "limits": {
         "rpd": 20,
         "rpm": 10,
@@ -249,15 +269,18 @@
       },
       "model": "gemini-flash",
       "model_name": "Gemini Flash Latest",
+      "notes": "Models page defines latest as 'Points to the latest release for a specific model variation. This can be a stable, preview or experimental release. This alias will get hot-swapped with every new release'; Interactions API still lists gemini-flash-latest as a valid model option. No later alias switch for gemini-flash-latest was found in the changelog searched 2026-12-10 (release notes are the last documented switch); recheck if Google announces a new switch",
       "provider_model_id": "gemini-flash-latest",
       "source_ids": [
-        "pricing"
+        "changelog",
+        "pricing",
+        "models",
+        "interactions-api"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free Standard tier; account + API key; no card required",
       "limits": {
         "rpd": 20,
         "rpm": 10,
@@ -268,13 +291,25 @@
       "model_name": "Gemini Flash-Lite Latest",
       "provider_model_id": "gemini-flash-lite-latest",
       "source_ids": [
-        "pricing"
+        "models",
+        "aistudio-pricing",
+        "pricing",
+        "rate-limits",
+        "deprecations",
+        "changelog",
+        "interactions-api",
+        "latest-model",
+        "choosing-a-model",
+        "model-3-5-flash-lite",
+        "model-3-1-flash-lite",
+        "models-rest",
+        "aistudio-models-app"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "needs_followup",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free Standard tier; account + API key; no card required",
+      "conditions": "Free tier; account + API key via Google AI Studio; no card required",
       "limits": {
         "rpd": 20,
         "rpm": 10,
@@ -285,13 +320,14 @@
       "model_name": "Gemini Robotics-ER 2 Preview",
       "provider_model_id": "gemini-robotics-er-2-preview",
       "source_ids": [
-        "pricing"
+        "pricing",
+        "models"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free via Google AI Studio; account + API key; no card required",
+      "conditions": "Free tier; account + API key via Google AI Studio; no card required. Gemma API page: 'The Gemini API hosts the two largest Gemma 4 models: Gemma 4 26B A4B — gemma-4-26b-a4b-it'; pricing page Gemma 4 section lists Free Tier input/output/context caching as 'Free of charge' with Paid Tier 'Not available'",
       "limits": {
         "rpd": 1000,
         "rpm": 15,
@@ -300,15 +336,18 @@
       },
       "model": "gemma-4-26b-a4b-it",
       "model_name": "Gemma 4 26B IT",
+      "notes": "Changelog 2026-04-02: 'Released gemma-4-26b-a4b-it and gemma-4-31b-it, available on AI Studio and through the Gemini API'",
       "provider_model_id": "gemma-4-26b-a4b-it",
       "source_ids": [
-        "pricing"
+        "gemma-api",
+        "pricing",
+        "changelog"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free via Google AI Studio; account + API key; no card required",
+      "conditions": "Free tier; account + API key via Google AI Studio; no card required. Gemma API page: 'The Gemini API hosts the two largest Gemma 4 models: Gemma 4 31B — gemma-4-31b-it'; pricing page Gemma 4 section lists Free Tier input/output/context caching as 'Free of charge' with Paid Tier 'Not available'",
       "limits": {
         "rpd": 1000,
         "rpm": 15,
@@ -317,43 +356,113 @@
       },
       "model": "gemma-4-31b-it",
       "model_name": "Gemma 4 31B IT",
+      "notes": "Changelog 2026-04-02: 'Released gemma-4-26b-a4b-it and gemma-4-31b-it, available on AI Studio and through the Gemini API'",
       "provider_model_id": "gemma-4-31b-it",
       "source_ids": [
-        "pricing"
+        "gemma-api",
+        "pricing",
+        "changelog"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
-  "limits": {
-    "rpd": 20,
-    "rpm": 15,
-    "tpm": 250000
-  },
   "name": "Google",
   "provider": "google-gemini",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
+      "accessed": "2026-12-10",
       "id": "pricing",
       "title": "Gemini Developer API pricing",
       "url": "https://ai.google.dev/pricing"
     },
     {
-      "accessed": "2026-11-26",
+      "accessed": "2026-12-10",
+      "id": "aistudio-pricing",
+      "title": "Gemini Developer API pricing (AI Studio docs; target of ai.google.dev/pricing redirect)",
+      "url": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "accessed": "2026-12-10",
       "id": "models",
       "title": "Gemini models documentation",
       "url": "https://ai.google.dev/gemini-api/docs/models"
     },
     {
-      "accessed": "2026-11-26",
+      "accessed": "2026-12-10",
       "id": "quickstart",
       "title": "API key setup",
       "url": "https://ai.google.dev/gemini-api/docs/api-key"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "rate-limits",
+      "title": "Gemini API rate limits",
+      "url": "https://ai.google.dev/gemini-api/docs/rate-limits"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "deprecations",
+      "title": "Gemini deprecations",
+      "url": "https://ai.google.dev/gemini-api/docs/deprecations"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "changelog",
+      "title": "Gemini API release notes",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "gemma-api",
+      "title": "Run Gemma with the Gemini API",
+      "url": "https://ai.google.dev/gemma/docs/core/gemma_on_gemini_api"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "interactions-api",
+      "title": "Gemini Interactions API",
+      "url": "https://ai.google.dev/api/interactions-api"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "latest-model",
+      "title": "Latest Gemini models",
+      "url": "https://ai.google.dev/gemini-api/docs/latest-model"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "choosing-a-model",
+      "title": "Choosing a Gemini model",
+      "url": "https://ai.google.dev/gemini-api/docs/choosing-a-model"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-3-5-flash-lite",
+      "title": "Gemini 3.5 Flash-Lite model page",
+      "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "model-3-1-flash-lite",
+      "title": "Gemini 3.1 Flash-Lite model page",
+      "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models-rest",
+      "title": "Gemini Models REST API reference (Model resource; successor to ai.google.dev/api/models-rest)",
+      "url": "https://aistudio.google.com/api-reference/models.md"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "aistudio-models-app",
+      "title": "Google AI Studio models app (redirects unauthenticated requests to sign-in)",
+      "url": "https://aistudio.google.com/models"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 20,
   "schema_version": 1,
   "sources": [
@@ -365,8 +474,8 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 16,
-    "needs_followup": 2,
-    "rejected": 2
+    "free": 14,
+    "needs_followup": 1,
+    "rejected": 5
   }
 }

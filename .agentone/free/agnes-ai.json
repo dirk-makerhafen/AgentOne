@@ -1,57 +1,74 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Official base URL is https://apihub.agnes-ai.com/v1 (overview/quickstart/FAQ). The previously recorded https://api.agnesai.com/v1 is not the documented host: probed 2026-12-10, TLS handshake failed (api.agnesai.com does not serve this API). Probes of https://apihub.agnes-ai.com/v1/models and /v1/chat/completions without a key returned HTTP 401 'Token not provided', confirming the documented host is live and auth-gated. Also probed https://api.agnes-ai.cn/v1/models (401, CN entry point).",
     "source_ids": [
-      "freellmapi-catalog"
+      "overview",
+      "quickstart",
+      "faqs"
     ],
-    "status": "unverifiable",
-    "value": "https://api.agnesai.com/v1"
+    "status": "changed",
+    "value": "https://apihub.agnes-ai.com/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 4,
   "candidates": [
     {
       "model": "agnes-2-5-flash",
       "model_name": "Agnes 2.5 Flash",
-      "notes": "Cannot determine free tier status",
+      "notes": "The official API itself exists (apihub.agnes-ai.com), but no current official page documents agnes-2.5-flash as a served or free model, so it cannot be counted free.",
       "provider_model_id": "agnes-2.5-flash",
       "source_ids": [
-        "freellmapi-catalog"
+        "pricing",
+        "docs-index"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Free/default user; Agnes AI Platform account + API key (platform.agnes-ai.com); no payment or card stated as required for free/default access; dynamic RPM shown in console (no fixed numeric free limit published); Angel User Trial Price $0 for cached input, input and output tokens",
       "model": "agnes-3-0-flash",
       "model_name": "Agnes 3.0 Flash (Agnes AI)",
-      "notes": "Cannot determine free tier status",
+      "notes": "Official pricing states cached input/input/output are currently free for agnes-3.0-flash and FAQ states core models are free to use indefinitely for free users. $0 trial pricing applies to default users only: Agent Plan usage is billed at list price in Credits and excluded from limited-time-free offers. Promotional end dates are subject to platform announcements/account bill. Served at POST /v1/chat/completions (also /responses, /messages).",
       "provider_model_id": "agnes-3.0-flash",
       "source_ids": [
-        "freellmapi-catalog"
+        "pricing",
+        "faqs",
+        "tokenplan",
+        "agnes-30-flash"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Free/default user; Agnes AI Platform account + API key (platform.agnes-ai.com); no payment or card stated as required for free/default access; dynamic RPM by resolution shown in console (no fixed numeric free limit published); Angel User Trial Price $0 for all output-resolution tiers and input reference images",
       "model": "agnes-image-2-0-flash",
       "model_name": "Agnes Image 2.0 Flash",
-      "notes": "Cannot determine free tier status",
+      "notes": "Official pricing: agnes-image-2.0-flash all output tiers and input reference images currently free ($0 Angel User Trial Price); list prices are non-zero. $0 pricing applies to default users only (Agent Plan billed at list price in Credits). Promotional end dates subject to platform announcements/account bill. Served at POST /v1/images/generations.",
       "provider_model_id": "agnes-image-2.0-flash",
       "source_ids": [
-        "freellmapi-catalog"
+        "pricing",
+        "faqs",
+        "tokenplan",
+        "agnes-image-20-flash"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Free/default user; Agnes AI Platform account + API key (platform.agnes-ai.com); no payment or card stated as required for free/default access; dynamic RPM by resolution shown in console (no fixed numeric free limit published); Angel User Trial Price $0 for all output-resolution tiers and input reference images",
       "model": "agnes-image-2-1-flash",
       "model_name": "Agnes Image 2.1 Flash",
-      "notes": "Cannot determine free tier status",
+      "notes": "Official pricing: agnes-image-2.1-flash all output tiers and input reference images currently free ($0 Angel User Trial Price); list prices are non-zero. $0 pricing applies to default users only (Agent Plan billed at list price in Credits). Promotional end dates subject to platform announcements/account bill. Served at POST /v1/images/generations.",
       "provider_model_id": "agnes-image-2.1-flash",
       "source_ids": [
-        "freellmapi-catalog"
+        "pricing",
+        "faqs",
+        "tokenplan",
+        "agnes-image-21-flash"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -59,13 +76,61 @@
   "provider": "agnes-ai",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "freellmapi-catalog",
-      "title": "Agnes AI API",
-      "url": "https://freellmapi.com"
+      "accessed": "2026-12-10",
+      "id": "overview",
+      "title": "Agnes AI API overview (official docs)",
+      "url": "https://wiki.agnes-ai.com/en/docs/overview"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "quickstart",
+      "title": "Agnes AI quickstart (official docs)",
+      "url": "https://wiki.agnes-ai.com/en/docs/quickstart"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "pricing",
+      "title": "Agnes AI model pricing (official docs)",
+      "url": "https://wiki.agnes-ai.com/en/docs/pricing"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "faqs",
+      "title": "Agnes AI FAQs (official docs)",
+      "url": "https://wiki.agnes-ai.com/en/docs/faqs"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "tokenplan",
+      "title": "Agnes AI subscription plans and free/default RPM (official docs)",
+      "url": "https://wiki.agnes-ai.com/en/docs/tokenplan"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "agnes-30-flash",
+      "title": "Agnes 3.0 Flash model page (official docs)",
+      "url": "https://wiki.agnes-ai.com/en/docs/agnes-30-flash"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "agnes-image-20-flash",
+      "title": "Agnes Image 2.0 Flash model page (official docs)",
+      "url": "https://wiki.agnes-ai.com/en/docs/agnes-image-20-flash"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "agnes-image-21-flash",
+      "title": "Agnes Image 2.1 Flash model page (official docs)",
+      "url": "https://wiki.agnes-ai.com/en/docs/agnes-image-21-flash"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "docs-index",
+      "title": "Agnes AI documentation index (official docs)",
+      "url": "https://wiki.agnes-ai.com/llms.txt"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 4,
   "schema_version": 1,
   "sources": [
@@ -77,6 +142,7 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "needs_followup": 4
+    "free": 3,
+    "rejected": 1
   }
 }

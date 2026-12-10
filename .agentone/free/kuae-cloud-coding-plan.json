@@ -1,25 +1,28 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Corrected from the previous review's https://api.kuae.cloud/v1, whose only cited source was the https://kuae.cloud homepage. On 2026-12-10 neither kuae.cloud nor api.kuae.cloud resolves in DNS (curl: could not resolve host), while coding-plan-endpoint.kuaecloud.net resolves (Volcengine ALB, 115.191.6.102/104). The official docs state the OpenAI-compatible Base URL is https://coding-plan-endpoint.kuaecloud.net/v1, matching the provider record. Probes on 2026-12-10: GET /v1/models returns 404 page not found (with and without a dummy key), but POST /v1/chat/completions and /v1/messages return 401 invalid_api_key without valid auth, confirming the documented host is the live coding endpoint; no public model list was returned.",
     "source_ids": [
-      "opencode-models-api"
+      "tools-config"
     ],
-    "status": "verified",
-    "value": "https://api.kuae.cloud/v1",
-    "verified": "2026-11-26"
+    "status": "changed",
+    "value": "https://coding-plan-endpoint.kuaecloud.net/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 1,
   "candidates": [
     {
       "model": "glm-4-7",
       "model_name": "GLM-4.7",
-      "notes": "Kuae cloud coding plan",
+      "notes": "Rejected rather than payment_gated, consistent with coding-plan precedents: there is no standing free lane behind the subscription gate, only the one-time 30-day promotional trial. GLM-4.7 itself is current and documented (tools-config lists Model ID GLM-4.7 at the corrected api_base), so this is a pricing verdict, not a wrong-ID/stale-model verdict. Endpoint probes 2026-12-10: coding-plan-endpoint.kuaecloud.net/v1/models -> HTTP 404 (no IDs returned); POST /v1/chat/completions without a key -> HTTP 401 invalid_api_key; api.kuae.cloud and kuae.cloud -> DNS resolution failure.",
       "provider_model_id": "GLM-4.7",
       "source_ids": [
-        "opencode-models-api"
+        "plan-overview",
+        "user-guide",
+        "coding-plan-portal"
       ],
       "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -27,13 +30,31 @@
   "provider": "kuae-cloud-coding-plan",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "opencode-models-api",
-      "title": "KUAЕ Cloud Coding Plan",
-      "url": "https://kuae.cloud"
+      "accessed": "2026-12-10",
+      "id": "plan-overview",
+      "title": "Moore Threads (operator) Coding Plan overview: subscription service serving GLM-4.7; Free Trial 30 days during promotional period, non-repeatable per account (~40 prompts/5h); paid Lite (~120 prompts/5h), Pro (~600/5h) and Max (~2400/5h) tiers; no standing free tier or prices stated",
+      "url": "https://docs.mthreads.com/kuaecloud/kuaecloud-doc-online/coding_plan/plan_overview"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "user-guide",
+      "title": "Moore Threads Coding Plan user guide: claim the 30-day free trial at https://coding-plan.kuaecloud.net/free_apply, or buy a paid plan (JD redeem code redeemed at https://coding-plan.kuaecloud.net/redeem); API key created only after entitlement at https://coding-plan.kuaecloud.net/apikey",
+      "url": "https://docs.mthreads.com/kuaecloud/kuaecloud-doc-online/coding_plan/user_guide"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "tools-config",
+      "title": "Moore Threads Coding Plan tool config: OpenAI-compatible Base URL https://coding-plan-endpoint.kuaecloud.net/v1 with Model ID GLM-4.7 (Cline/Kilo/Cursor/Roo Code/OpenCode examples); Anthropic-compatible base https://coding-plan-endpoint.kuaecloud.net for Claude Code",
+      "url": "https://docs.mthreads.com/kuaecloud/kuaecloud-doc-online/coding_plan/tools_config"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "coding-plan-portal",
+      "title": "KUAE Cloud Coding Plan portal (HTTP 200 on 2026-12-10): '摩尔&硅基 Coding Plan' free-trial claim page; a one-time trial claim, not a standing free API tier",
+      "url": "https://coding-plan.kuaecloud.net/free_apply"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 1,
   "schema_version": 1,
   "sources": [

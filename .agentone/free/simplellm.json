@@ -1,35 +1,40 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Claimed https://api.simplellm.com/v1 is wrong: api.simplellm.com does not resolve (DNS NXDOMAIN on 2026-12-10) and simplellm.com is a Namecheap parking forward, not the vendor. Official docs at simplellm.eu state the API base URL is https://api.simplellm.eu/v1; unauthenticated GET /v1/models on that host returns 401 auth_required, confirming the host and route exist.",
     "source_ids": [
-      "freellmapi-catalog"
+      "docs-overview",
+      "models-docs"
     ],
-    "status": "unverifiable",
-    "value": "https://api.simplellm.com/v1"
+    "status": "changed",
+    "value": "https://api.simplellm.eu/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 2,
   "candidates": [
     {
       "model": "free-gemma-4-e4b",
       "model_name": "Gemma E4B Free (SimpleLLM)",
-      "notes": "Cannot determine free tier status",
+      "notes": "Exact candidate ID free-gemma-4-E4B is present in the official catalogue but planned/disabled on 2026-12-10; docs also warn a listed alias can refer to a disabled backend and listing is not proof of readiness. No enabled free model exists in the catalogue for this ID. Account + API key would be required per quickstart (credits only stated for paid models), but that does not make a planned model callable.",
       "provider_model_id": "free-gemma-4-E4B",
       "source_ids": [
-        "freellmapi-catalog"
+        "public-catalog",
+        "models-docs"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
       "model": "free-llama-3-1-8b",
       "model_name": "Llama 3.1 8B Free (SimpleLLM)",
-      "notes": "Cannot determine free tier status",
+      "notes": "Exact candidate ID free-Llama-3.1-8B-Instruct is present in the official catalogue but planned/disabled on 2026-12-10; docs also warn a listed alias can refer to a disabled backend and listing is not proof of readiness. No enabled free model exists in the catalogue for this ID. Limits docs describe a shared 1-concurrent-request slot and config-dependent hourly/daily free budgets in general, but give no fixed free quota to record and do not enable this planned alias.",
       "provider_model_id": "free-Llama-3.1-8B-Instruct",
       "source_ids": [
-        "freellmapi-catalog"
+        "public-catalog",
+        "models-docs"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -37,13 +42,43 @@
   "provider": "simplellm",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "freellmapi-catalog",
-      "title": "SimpleLLM API",
-      "url": "https://freellmapi.com"
+      "accessed": "2026-12-10",
+      "id": "homepage",
+      "title": "SimpleLLM — AI inference for your next product",
+      "url": "https://simplellm.eu/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "docs-overview",
+      "title": "SimpleLLM developer documentation overview",
+      "url": "https://simplellm.eu/docs"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models-docs",
+      "title": "SimpleLLM models and pricing",
+      "url": "https://simplellm.eu/docs/models.html"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "public-catalog",
+      "title": "SimpleLLM public model catalogue",
+      "url": "https://simplellm.eu/api/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "limits-docs",
+      "title": "SimpleLLM rate limits and free models",
+      "url": "https://simplellm.eu/docs/limits.html"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "quickstart-docs",
+      "title": "SimpleLLM quickstart",
+      "url": "https://simplellm.eu/docs/quickstart.html"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 2,
   "schema_version": 1,
   "sources": [
@@ -55,6 +90,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "needs_followup": 2
+    "rejected": 2
   }
 }

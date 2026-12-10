@@ -2,79 +2,128 @@
   "_generated_by": "registry.catalog",
   "api_base": {
     "source_ids": [
-      "awesome-free-llm-apis"
+      "quickstart",
+      "models-docs",
+      "public-models"
     ],
     "status": "verified",
     "value": "https://api.axforge.ai/v1",
-    "verified": "2026-11-26"
+    "verified": "2026-12-10"
   },
   "candidate_count": 4,
   "candidates": [
     {
-      "conditions": "3M tokens/30 days free; account required",
+      "conditions": "Free tier: account + API key + card check (nothing charged); shared 3M free serverless tokens every 30 days across free models, then paid balance",
       "model": "glm-5-3-flash",
       "model_name": "glm-5.3-flash",
-      "notes": "Free tier with token limit",
+      "notes": "Official free-llm-api page lists GLM-5.3-Flash among the 10 open chat models covered by the free tokens; models docs and the 2026-12-10 public-models probe give the exact ID glm-5.3-flash. The 3M/30-day allowance is shared across free models, not per-model. No tpm (tokens/minute) is documented; rpm/concurrency are top-level only.",
       "provider_model_id": "glm-5.3-flash",
       "source_ids": [
-        "awesome-free-llm-apis"
+        "free-llm-api",
+        "pricing",
+        "models-docs",
+        "public-models",
+        "errors-limits"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "3M tokens/30 days free; account required",
+      "conditions": "Free tier: account + API key + card check (nothing charged); shared 3M free serverless tokens every 30 days across free models, then paid balance",
       "model": "mimo-v2-6-flash",
       "model_name": "mimo-v2.6-flash",
-      "notes": "Free tier with token limit",
+      "notes": "Official free-llm-api page lists MiMo-V2.6-Flash among the 10 open chat models covered by the free tokens; models docs and the 2026-12-10 public-models probe give the exact ID mimo-v2.6-flash. The 3M/30-day allowance is shared across free models, not per-model. No tpm (tokens/minute) is documented; rpm/concurrency are top-level only.",
       "provider_model_id": "mimo-v2.6-flash",
       "source_ids": [
-        "awesome-free-llm-apis"
+        "free-llm-api",
+        "pricing",
+        "models-docs",
+        "public-models",
+        "errors-limits"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "3M tokens/30 days free; account required",
+      "conditions": "Free tier: account + API key + card check (nothing charged); shared 3M free serverless tokens every 30 days across free models, then paid balance",
       "model": "qwen3-8-27b",
       "model_name": "qwen3.8-27b",
-      "notes": "Free tier with token limit",
+      "notes": "Official free-llm-api page lists Qwen3.8 27B among the 10 open chat models covered by the free tokens; models docs and the 2026-12-10 public-models probe give the exact ID qwen3.8-27b. The 3M/30-day allowance is shared across free models, not per-model. No tpm (tokens/minute) is documented; rpm/concurrency are top-level only.",
       "provider_model_id": "qwen3.8-27b",
       "source_ids": [
-        "awesome-free-llm-apis"
+        "free-llm-api",
+        "pricing",
+        "models-docs",
+        "public-models",
+        "errors-limits"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "3M tokens/30 days free; account required",
+      "conditions": "Free tier: account + API key + card check (nothing charged); shared 3M free serverless tokens every 30 days across free models, then paid balance",
       "model": "qwen3-8-flash-next",
       "model_name": "qwen3.8-flash-next",
-      "notes": "Free tier with token limit",
+      "notes": "Official free-llm-api page lists Qwen3.8 Flash Next among the 10 open chat models covered by the free tokens; models docs and the 2026-12-10 public-models probe give the exact ID qwen3.8-flash-next. The 3M/30-day allowance is shared across free models, not per-model. No tpm (tokens/minute) is documented; rpm/concurrency are top-level only.",
       "provider_model_id": "qwen3.8-flash-next",
       "source_ids": [
-        "awesome-free-llm-apis"
+        "free-llm-api",
+        "pricing",
+        "models-docs",
+        "public-models",
+        "errors-limits"
       ],
       "verdict": "free",
-      "verified": "2026-11-27"
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
   "limits": {
-    "requests_per_month": 3000000,
-    "tpm": 3000000
+    "concurrency": 1,
+    "rpm": 120,
+    "tokens_per_month": 3000000
   },
   "name": "AxForge",
   "provider": "axforge",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "awesome-free-llm-apis",
-      "title": "Awesome Free LLM APIs - AxForge",
-      "url": "https://github.com/best-of-ml/awesome-free-llm-apis"
+      "accessed": "2026-12-10",
+      "id": "free-llm-api",
+      "title": "AxForge Free LLM API — 3M free tokens every 30 days on 10 open chat models",
+      "url": "https://axforge.ai/free-llm-api/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "pricing",
+      "title": "AxForge Pricing — Free tier: 3M free serverless tokens every 30 days, after a card check (nothing charged)",
+      "url": "https://axforge.ai/pricing/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models-docs",
+      "title": "AxForge Docs — Models (exact API model names; GET /v1/public/models without a key)",
+      "url": "https://dev.axforge.ai/docs/models/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "quickstart",
+      "title": "AxForge Docs — Quickstart (base URL https://api.axforge.ai/v1; 3M free serverless tokens every 30 days)",
+      "url": "https://dev.axforge.ai/docs/quickstart/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "errors-limits",
+      "title": "AxForge Docs — Errors & limits (120 calls/minute per key per kind; free account: 1 call at a time)",
+      "url": "https://dev.axforge.ai/docs/errors-limits/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "public-models",
+      "title": "AxForge public models API probe (2026-12-10): exact IDs glm-5.3-flash, mimo-v2.6-flash, qwen3.8-27b, qwen3.8-flash-next present; no free/pricing fields returned. GET /v1/models without a key returns 401 directing to https://console.axforge.ai/keys.",
+      "url": "https://api.axforge.ai/v1/public/models"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 4,
   "schema_version": 1,
   "sources": [

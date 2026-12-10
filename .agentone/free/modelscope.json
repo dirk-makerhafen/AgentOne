@@ -3,16 +3,16 @@
   "api_base": {
     "source_ids": [
       "modelscope-api",
-      "freeinference"
+      "modelscope-models-api"
     ],
     "status": "verified",
     "value": "https://api-inference.modelscope.cn/v1",
-    "verified": "2026-11-26"
+    "verified": "2026-12-10"
   },
   "candidate_count": 14,
   "candidates": [
     {
-      "conditions": "Free tier with Magicube daily credits (200/day + 50/day bonus). API key required from ModelScope account. Requires Alibaba Cloud real-name verification for full access. 30 RPM, 500 RPD per model. Calls cost 0.5-2 credits depending on model class.",
+      "conditions": "Registered ModelScope user; Access Token required; must bind Alibaba Cloud account and complete real-name verification before use. API-Inference is offered free to registered users, metered in Magicube: daily renewable credits (200/day on register+login, +50/day after Alibaba Cloud binding; short-term credits valid 24h), with calls deducted at 0.5 (light) / 1 (mainstream) / 2 (flagship) Magicube per call depending on model (exact deduction shown on the model page). No fixed RPM/RPD is currently documented; rate limits are adjusted dynamically, aimed at single-concurrency normal use.",
       "limits": {
         "rpd": 100
       },
@@ -23,41 +23,37 @@
         "modelscope-api",
         "modelscope-limits",
         "modelscope-magicube",
-        "freeinference"
+        "modelscope-models-api"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier with Magicube daily credits (200/day + 50/day bonus). API key required from ModelScope account. Requires Alibaba Cloud real-name verification for full access. 30 RPM, 500 RPD per model. Calls cost 0.5-2 credits depending on model class.",
       "model": "glm-4-5",
       "model_name": "GLM-4.5",
       "provider_model_id": "ZhipuAI/GLM-4.5",
       "source_ids": [
-        "modelscope-api",
+        "modelscope-models-api",
         "modelscope-limits",
-        "modelscope-magicube",
-        "freeinference"
+        "modelscope-glm-4-5-page"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier with Magicube daily credits (200/day + 50/day bonus). API key required from ModelScope account. Requires Alibaba Cloud real-name verification for full access. 30 RPM, 500 RPD per model. Calls cost 0.5-2 credits depending on model class.",
       "model": "glm-4-6",
       "model_name": "GLM-4.6",
       "provider_model_id": "ZhipuAI/GLM-4.6",
       "source_ids": [
-        "modelscope-api",
+        "modelscope-models-api",
         "modelscope-limits",
-        "modelscope-magicube",
-        "freeinference"
+        "modelscope-glm-4-6-page"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier with Magicube daily credits (200/day + 50/day bonus). API key required from ModelScope account. Requires Alibaba Cloud real-name verification for full access. 30 RPM, 500 RPD per model. Calls cost 0.5-2 credits depending on model class.",
+      "conditions": "Registered ModelScope user; Access Token required; must bind Alibaba Cloud account and complete real-name verification before use. API-Inference is offered free to registered users, metered in Magicube: daily renewable credits (200/day on register+login, +50/day after Alibaba Cloud binding; short-term credits valid 24h), with calls deducted at 0.5 (light) / 1 (mainstream) / 2 (flagship) Magicube per call depending on model (exact deduction shown on the model page). No fixed RPM/RPD is currently documented; rate limits are adjusted dynamically, aimed at single-concurrency normal use.",
       "limits": {
         "rpd": 200
       },
@@ -68,13 +64,13 @@
         "modelscope-api",
         "modelscope-limits",
         "modelscope-magicube",
-        "freeinference"
+        "modelscope-models-api"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier with Magicube daily credits (200/day + 50/day bonus). API key required from ModelScope account. Requires Alibaba Cloud real-name verification for full access. 30 RPM, 500 RPD per model. Calls cost 0.5-2 credits depending on model class.",
+      "conditions": "Registered ModelScope user; Access Token required; must bind Alibaba Cloud account and complete real-name verification before use. API-Inference is offered free to registered users, metered in Magicube: daily renewable credits (200/day on register+login, +50/day after Alibaba Cloud binding; short-term credits valid 24h), with calls deducted at 0.5 (light) / 1 (mainstream) / 2 (flagship) Magicube per call depending on model (exact deduction shown on the model page). No fixed RPM/RPD is currently documented; rate limits are adjusted dynamically, aimed at single-concurrency normal use.",
       "limits": {
         "rpd": 100
       },
@@ -85,13 +81,13 @@
         "modelscope-api",
         "modelscope-limits",
         "modelscope-magicube",
-        "freeinference"
+        "modelscope-models-api"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier with Magicube daily credits (200/day + 50/day bonus). API key required from ModelScope account. Requires Alibaba Cloud real-name verification for full access. 30 RPM, 500 RPD per model. Calls cost 0.5-2 credits depending on model class.",
+      "conditions": "Registered ModelScope user; Access Token required; must bind Alibaba Cloud account and complete real-name verification before use. API-Inference is offered free to registered users, metered in Magicube: daily renewable credits (200/day on register+login, +50/day after Alibaba Cloud binding; short-term credits valid 24h), with calls deducted at 0.5 (light) / 1 (mainstream) / 2 (flagship) Magicube per call depending on model (exact deduction shown on the model page). No fixed RPM/RPD is currently documented; rate limits are adjusted dynamically, aimed at single-concurrency normal use.",
       "limits": {
         "rpd": 100
       },
@@ -102,13 +98,12 @@
         "modelscope-api",
         "modelscope-limits",
         "modelscope-magicube",
-        "freeinference"
+        "modelscope-models-api"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier with Magicube daily credits (200/day + 50/day bonus). API key required from ModelScope account. Requires Alibaba Cloud real-name verification for full access. 30 RPM, 500 RPD per model. Calls cost 0.5-2 credits depending on model class.",
       "limits": {
         "rpd": 200
       },
@@ -116,30 +111,27 @@
       "model_name": "Qwen3-235B-A22B-Thinking-2507",
       "provider_model_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
       "source_ids": [
-        "modelscope-api",
+        "modelscope-models-api",
         "modelscope-limits",
-        "modelscope-magicube",
-        "freeinference"
+        "modelscope-qwen3-235b-page"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier with Magicube daily credits (200/day + 50/day bonus). API key required from ModelScope account. Requires Alibaba Cloud real-name verification for full access. 30 RPM, 500 RPD per model. Calls cost 0.5-2 credits depending on model class.",
       "model": "qwen3-30b-a3b",
       "model_name": "Qwen3 30B A3B Instruct 2507",
       "provider_model_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
       "source_ids": [
-        "modelscope-api",
+        "modelscope-models-api",
         "modelscope-limits",
-        "modelscope-magicube",
-        "freeinference"
+        "modelscope-qwen3-30b-page"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier with Magicube daily credits (200/day + 50/day bonus). API key required from ModelScope account. Requires Alibaba Cloud real-name verification for full access. 30 RPM, 500 RPD per model. Calls cost 0.5-2 credits depending on model class.",
+      "conditions": "Registered ModelScope user; Access Token required; must bind Alibaba Cloud account and complete real-name verification before use. API-Inference is offered free to registered users, metered in Magicube: daily renewable credits (200/day on register+login, +50/day after Alibaba Cloud binding; short-term credits valid 24h), with calls deducted at 0.5 (light) / 1 (mainstream) / 2 (flagship) Magicube per call depending on model (exact deduction shown on the model page). No fixed RPM/RPD is currently documented; rate limits are adjusted dynamically, aimed at single-concurrency normal use.",
       "limits": {
         "rpd": 2000,
         "rpd_model": 500
@@ -151,13 +143,13 @@
         "modelscope-api",
         "modelscope-limits",
         "modelscope-magicube",
-        "freeinference"
+        "modelscope-models-api"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier with Magicube daily credits (200/day + 50/day bonus). API key required from ModelScope account. Requires Alibaba Cloud real-name verification for full access. 30 RPM, 500 RPD per model. Calls cost 0.5-2 credits depending on model class.",
+      "conditions": "Registered ModelScope user; Access Token required; must bind Alibaba Cloud account and complete real-name verification before use. API-Inference is offered free to registered users, metered in Magicube: daily renewable credits (200/day on register+login, +50/day after Alibaba Cloud binding; short-term credits valid 24h), with calls deducted at 0.5 (light) / 1 (mainstream) / 2 (flagship) Magicube per call depending on model (exact deduction shown on the model page). No fixed RPM/RPD is currently documented; rate limits are adjusted dynamically, aimed at single-concurrency normal use.",
       "limits": {
         "rpd": 2000,
         "rpd_model": 500
@@ -169,13 +161,13 @@
         "modelscope-api",
         "modelscope-limits",
         "modelscope-magicube",
-        "freeinference"
+        "modelscope-models-api"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier with Magicube daily credits (200/day + 50/day bonus). API key required from ModelScope account. Requires Alibaba Cloud real-name verification for full access. 30 RPM, 500 RPD per model. Calls cost 0.5-2 credits depending on model class.",
+      "conditions": "Registered ModelScope user; Access Token required; must bind Alibaba Cloud account and complete real-name verification before use. API-Inference is offered free to registered users, metered in Magicube: daily renewable credits (200/day on register+login, +50/day after Alibaba Cloud binding; short-term credits valid 24h), with calls deducted at 0.5 (light) / 1 (mainstream) / 2 (flagship) Magicube per call depending on model (exact deduction shown on the model page). No fixed RPM/RPD is currently documented; rate limits are adjusted dynamically, aimed at single-concurrency normal use.",
       "limits": {
         "rpd": 100
       },
@@ -186,13 +178,12 @@
         "modelscope-api",
         "modelscope-limits",
         "modelscope-magicube",
-        "freeinference"
+        "modelscope-models-api"
       ],
       "verdict": "free",
-      "verified": "2026-11-26"
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier with Magicube daily credits (200/day + 50/day bonus). API key required from ModelScope account. Requires Alibaba Cloud real-name verification for full access. 30 RPM, 500 RPD per model. Calls cost 0.5-2 credits depending on model class.",
       "limits": {
         "rpd": 200
       },
@@ -200,16 +191,14 @@
       "model_name": "Qwen3 Coder 30B A3B Instruct",
       "provider_model_id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
       "source_ids": [
-        "modelscope-api",
+        "modelscope-models-api",
         "modelscope-limits",
-        "modelscope-magicube",
-        "freeinference"
+        "modelscope-qwen3-coder-30b-page"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier with Magicube daily credits (200/day + 50/day bonus). API key required from ModelScope account. Requires Alibaba Cloud real-name verification for full access. 30 RPM, 500 RPD per model. Calls cost 0.5-2 credits depending on model class.",
       "limits": {
         "rpd": 200
       },
@@ -217,16 +206,14 @@
       "model_name": "Qwen3 Next 80B A3B Instruct (ModelScope)",
       "provider_model_id": "Qwen/Qwen3-Next-80B-A3B-Instruct",
       "source_ids": [
-        "modelscope-api",
+        "modelscope-models-api",
         "modelscope-limits",
-        "modelscope-magicube",
-        "freeinference"
+        "modelscope-qwen3-next-80b-page"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     },
     {
-      "conditions": "Free tier with Magicube daily credits (200/day + 50/day bonus). API key required from ModelScope account. Requires Alibaba Cloud real-name verification for full access. 30 RPM, 500 RPD per model. Calls cost 0.5-2 credits depending on model class.",
       "limits": {
         "rpd": 200
       },
@@ -234,49 +221,86 @@
       "model_name": "Qwen3 VL 235B A22B Instruct (ModelScope)",
       "provider_model_id": "Qwen/Qwen3-VL-235B-A22B-Instruct",
       "source_ids": [
-        "modelscope-api",
+        "modelscope-models-api",
         "modelscope-limits",
-        "modelscope-magicube",
-        "freeinference"
+        "modelscope-qwen3-vl-235b-page"
       ],
-      "verdict": "free",
-      "verified": "2026-11-26"
+      "verdict": "rejected",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
-  "limits": {
-    "rpd": 500,
-    "rpm": 30
-  },
   "name": "ModelScope",
   "provider": "modelscope",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
+      "accessed": "2026-12-10",
       "id": "modelscope-api",
       "title": "ModelScope — API Inference Introduction",
       "url": "https://www.modelscope.cn/docs/model-service/API-Inference/intro"
     },
     {
-      "accessed": "2026-11-26",
+      "accessed": "2026-12-10",
       "id": "modelscope-limits",
       "title": "ModelScope — API Inference Usage Limits",
       "url": "https://www.modelscope.cn/docs/model-service/API-Inference/limits"
     },
     {
-      "accessed": "2026-11-26",
+      "accessed": "2026-12-10",
       "id": "modelscope-magicube",
       "title": "ModelScope — Magicube Credits",
       "url": "https://www.modelscope.cn/docs/magicube/intro"
     },
     {
-      "accessed": "2026-11-26",
-      "id": "freeinference",
-      "title": "ModelScope Free Tier: 7 Models, Rate Limits",
-      "url": "https://www.freeinference.dev/providers/modelscope/"
+      "accessed": "2026-12-10",
+      "id": "modelscope-models-api",
+      "title": "ModelScope — API Inference live /v1/models list",
+      "url": "https://api-inference.modelscope.cn/v1/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "modelscope-glm-4-5-page",
+      "title": "ModelScope model page — ZhipuAI/GLM-4.5",
+      "url": "https://www.modelscope.cn/models/ZhipuAI/GLM-4.5"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "modelscope-glm-4-6-page",
+      "title": "ModelScope model page — ZhipuAI/GLM-4.6",
+      "url": "https://www.modelscope.cn/models/ZhipuAI/GLM-4.6"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "modelscope-qwen3-235b-page",
+      "title": "ModelScope model page — Qwen/Qwen3-235B-A22B-Thinking-2507",
+      "url": "https://www.modelscope.cn/models/Qwen/Qwen3-235B-A22B-Thinking-2507"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "modelscope-qwen3-30b-page",
+      "title": "ModelScope model page — Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "url": "https://www.modelscope.cn/models/Qwen/Qwen3-30B-A3B-Instruct-2507"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "modelscope-qwen3-coder-30b-page",
+      "title": "ModelScope model page — Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "url": "https://www.modelscope.cn/models/Qwen/Qwen3-Coder-30B-A3B-Instruct"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "modelscope-qwen3-next-80b-page",
+      "title": "ModelScope model page — Qwen/Qwen3-Next-80B-A3B-Instruct",
+      "url": "https://www.modelscope.cn/models/Qwen/Qwen3-Next-80B-A3B-Instruct"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "modelscope-qwen3-vl-235b-page",
+      "title": "ModelScope model page — Qwen/Qwen3-VL-235B-A22B-Instruct",
+      "url": "https://www.modelscope.cn/models/Qwen/Qwen3-VL-235B-A22B-Instruct"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 14,
   "schema_version": 1,
   "sources": [
@@ -288,6 +312,7 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 14
+    "free": 7,
+    "rejected": 7
   }
 }

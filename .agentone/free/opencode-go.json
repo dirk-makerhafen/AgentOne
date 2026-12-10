@@ -1,30 +1,63 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Neither earlier value is canonical in current official docs. The provider file's https://opencode.ai/zen/go/v1 still returns the Go model list (GET /zen/go/v1/models -> 200, same payload), but the Go docs and the models endpoint list the canonical per-model base_url as https://opencode.ai/inference/go/openai/v1 under https://opencode.ai/inference/go, with the models list at https://opencode.ai/inference/go/v1/models (200). The previous review's https://api.opencode.ai/v1 does not resolve to a models endpoint (GET /v1/models -> 404), so its earlier 'verified' claim was wrong and is corrected here to 'changed'.",
     "source_ids": [
-      "opencode-models-api"
+      "go-docs",
+      "go-models-endpoint"
     ],
-    "status": "verified",
-    "value": "https://api.opencode.ai/v1",
-    "verified": "2026-11-26"
+    "status": "changed",
+    "value": "https://opencode.ai/inference/go/openai/v1",
+    "verified": "2026-12-10"
   },
-  "candidate_count": 2,
+  "candidate_count": 3,
   "candidates": [
     {
+      "conditions": "Token price $0 ('Free for a limited time', unlimited allowance on the Go pricing page), but only callable via the opencode-go endpoint with a Go API key: Go $10/month, Go Plus $40/month or Go Teams $20/member/month subscription plus billing details required; keys on workspaces without an active Go subscription return 403 'OpenCode Go subscription required'. The separate Zen free lane lists a different ID, iceman-free, under the opencode provider, not opencode-go.",
+      "gate": "OpenCode Go subscription required",
       "model": "iceman-contributor",
       "model_name": "iceman-contributor",
-      "notes": "OpenCode Go coding plan",
+      "notes": "Served on the Go lane (models endpoint: cost 0, monthly_usage null, training=true/not ZDR). Payment-gated rather than rejected: the model exists and is $0 per token behind the subscription gate, consistent with the payment_gated treatment for coding-plan models that exist behind a paid subscription (supersedes the earlier blunt 'rejected: Paid subscription required'). Requests sent by a client may be blocked by default workspace privacy settings because this endpoint trains on request data.",
       "provider_model_id": "iceman-contributor-free",
       "source_ids": [
-        "opencode-models-api"
+        "go-docs",
+        "go-console",
+        "go-models-endpoint",
+        "zen-docs"
       ],
-      "verdict": "rejected",
-      "verified": "2026-11-27"
+      "verdict": "payment_gated",
+      "verified": "2026-12-10"
     },
     {
+      "conditions": "Token price $0 ('Free for a limited time') on the Go lane, but only callable via the opencode-go endpoint with a Go API key: Go $10/month, Go Plus $40/month or Go Teams $20/member/month subscription plus billing details required; keys on workspaces without an active Go subscription return 403 'OpenCode Go subscription required'. Availability is limited to regions permitted by Meta's Geographic Use Policy. The same model ID is also free on the separate Zen/Console lane (opencode provider, requires the OpenCode client), which is not this provider.",
+      "gate": "OpenCode Go subscription required",
+      "model": "muse-ember-1-1",
+      "model_name": "muse-ember-1-1",
+      "notes": "Served on the Go lane (models endpoint: cost 0, monthly_usage null, limited_regions=true, 30-day retention, no training). Not listed in the console/go included-models table fetched 2026-12-10, but present in the live Go models endpoint and Go docs privacy/limits sections. Payment-gated rather than free because task 03 excludes models free only under a paid subscription, and rather than rejected because the model is live behind that gate.",
+      "provider_model_id": "muse-ember-1.1-free",
+      "source_ids": [
+        "go-docs",
+        "go-models-endpoint",
+        "zen-docs"
+      ],
+      "verdict": "payment_gated",
+      "verified": "2026-12-10"
+    },
+    {
+      "conditions": "Token price $0 ('Free for a limited time', unlimited allowance on the Go pricing page), but only callable via the opencode-go endpoint with a Go API key: Go $10/month, Go Plus $40/month or Go Teams $20/member/month subscription plus billing details required; keys on workspaces without an active Go subscription return 403 'OpenCode Go subscription required'. The same model ID is also free on the separate Zen/Console lane (opencode provider, requires the OpenCode client, with its own daily request limit there), which is not this provider.",
+      "gate": "OpenCode Go subscription required",
       "model": "subq-savant-1-4",
       "model_name": "subq-savant-1-4",
-      "provider_model_id": "subq-savant-1.4-free"
+      "notes": "Served on the Go lane (models endpoint: cost 0, monthly_usage null, featured=true, limited_regions=true, status beta, no training but requests retained/reviewed). Payment-gated rather than free because task 03 excludes models free only under a paid subscription, and rather than rejected because the model is live behind that gate.",
+      "provider_model_id": "subq-savant-1.4-free",
+      "source_ids": [
+        "go-docs",
+        "go-console",
+        "go-models-endpoint",
+        "zen-docs"
+      ],
+      "verdict": "payment_gated",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -32,14 +65,32 @@
   "provider": "opencode-go",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "opencode-models-api",
-      "title": "OpenCode Go Models",
-      "url": "https://opencode.ai"
+      "accessed": "2026-12-10",
+      "id": "go-docs",
+      "title": "OpenCode Go docs: plans, endpoints, usage limits, EntitlementError for keys without an active Go subscription",
+      "url": "https://opencode.ai/docs/go/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "go-console",
+      "title": "OpenCode Go pricing/models page: Go $10/month, Go Plus $40/month, Go Teams $20/member/month; Iceman Contributor Free and SubQ Savant 1.4 Free listed with unlimited allowance",
+      "url": "https://opencode.ai/console/go"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "go-models-endpoint",
+      "title": "OpenCode Go models endpoint: iceman-contributor-free, subq-savant-1.4-free and muse-ember-1.1-free all present with $0 token cost, monthly_usage null, per-model base_url https://opencode.ai/inference/go/openai/v1",
+      "url": "https://opencode.ai/inference/go/v1/models"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "zen-docs",
+      "title": "OpenCode Console/Zen docs: free-tier chat models are a separate lane that requires the OpenCode client; use paid models or Go from other clients",
+      "url": "https://opencode.ai/docs/zen/"
     }
   ],
-  "reviewed_at": "2026-11-26",
-  "reviewed_count": 1,
+  "reviewed_at": "2026-12-10",
+  "reviewed_count": 3,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -50,6 +101,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "rejected": 1
+    "payment_gated": 3
   }
 }

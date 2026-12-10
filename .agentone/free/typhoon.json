@@ -1,24 +1,38 @@
 {
   "_generated_by": "registry.catalog",
   "api_base": {
+    "notes": "Official vendor domain is opentyphoon.ai (SCB 10X), not typhoon.com. Previous value https://api.typhoon.com/v1 is unverifiable: api.typhoon.com (and typhoon.com) returned NXDOMAIN on 2026-12-10 probes. Official docs use https://api.opentyphoon.ai/v1 for chat completions.",
     "source_ids": [
-      "freellmapi-catalog"
+      "quickstart",
+      "authentication",
+      "live-models"
     ],
-    "status": "unverifiable",
-    "value": "https://api.typhoon.com/v1"
+    "status": "changed",
+    "value": "https://api.opentyphoon.ai/v1",
+    "verified": "2026-12-10"
   },
   "candidate_count": 1,
   "candidates": [
     {
+      "conditions": "Free Tier / research showcase API; account + API key from Typhoon Playground required (Bearer token); no payment or card step documented in official docs reviewed",
+      "limits": {
+        "rpm": 200,
+        "rps": 5
+      },
       "model": "typhoon-v2-5-30b-a3b",
       "model_name": "Typhoon 2.5 30B A3B Instruct",
-      "notes": "Cannot determine free tier status",
+      "notes": "Official overview labels the hosted Typhoon API 'Free Tier' / 'Zero cost for light usage' and lists typhoon-v2.5-30b-a3b-instruct (30B, 128K context, 5 req/s, 200 req/m); FAQ states 'The Typhoon API is a research showcase and free to use' and that Typhoon collects usage data to improve the model/API. Live probe 2026-12-10: GET https://api.opentyphoon.ai/v1/models returned HTTP 200 unauthenticated and included typhoon-v2.5-30b-a3b-instruct (also typhoon-ocr-v1.5, typhoon-ocr, typhoon-ocr-preview, typhoon-asr-realtime, typhoon-isan-asr-realtime, typhoon-asr-edge); unauthenticated POST /v1/chat/completions returned HTTP 401 Not authenticated, confirming an API key is required but not a paywall on this evidence.",
       "provider_model_id": "typhoon-v2.5-30b-a3b-instruct",
       "source_ids": [
-        "freellmapi-catalog"
+        "overview",
+        "faq",
+        "models",
+        "rate-limits",
+        "quickstart",
+        "live-models"
       ],
-      "verdict": "needs_followup",
-      "verified": "2026-11-27"
+      "verdict": "free",
+      "verified": "2026-12-10"
     }
   ],
   "generated_from": "free-reviews",
@@ -26,13 +40,49 @@
   "provider": "typhoon",
   "review_sources": [
     {
-      "accessed": "2026-11-26",
-      "id": "freellmapi-catalog",
-      "title": "Typhoon API",
-      "url": "https://freellmapi.com"
+      "accessed": "2026-12-10",
+      "id": "overview",
+      "title": "Typhoon Documentation & Developer Guide — Typhoon API (Free Tier)",
+      "url": "https://docs.opentyphoon.ai/en/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "faq",
+      "title": "Typhoon FAQ — free to use; API key signup",
+      "url": "https://docs.opentyphoon.ai/en/faq/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "models",
+      "title": "Typhoon Models",
+      "url": "https://docs.opentyphoon.ai/en/models/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "rate-limits",
+      "title": "Typhoon Rate Limits",
+      "url": "https://docs.opentyphoon.ai/en/rate-limits/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "quickstart",
+      "title": "Typhoon Quick Start Guide",
+      "url": "https://docs.opentyphoon.ai/en/quickstart/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "authentication",
+      "title": "Typhoon Authentication",
+      "url": "https://docs.opentyphoon.ai/en/authentication/"
+    },
+    {
+      "accessed": "2026-12-10",
+      "id": "live-models",
+      "title": "OpenTyphoon API GET /v1/models (live probe)",
+      "url": "https://api.opentyphoon.ai/v1/models"
     }
   ],
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
   "reviewed_count": 1,
   "schema_version": 1,
   "sources": [
@@ -44,6 +94,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "needs_followup": 1
+    "free": 1
   }
 }
