@@ -11,7 +11,7 @@
             <span class="webui-muted-note">{% if not info.editable %}read-only · {% endif %}{{ info.scope_label }}</span>
         </div>
         <div class="main-view-actions">
-            {% if info.editable %}<a class="webui-action-btn" href="#flow-source">Edit</a>{% endif %}
+            {% if info.editable %}<button class="webui-action-btn" type="button" data-flow-edit>Edit</button>{% endif %}
             <a class="webui-action-btn" href="{% url 'webui:flow_definitions' %}">Definitions</a>
             <a class="webui-action-btn" href="{% url 'webui:flows' %}">Runs</a>
         </div>
@@ -111,7 +111,7 @@
                         <input type="hidden" name="scope" value="{{ info.scope_key }}">
                         <div class="detail-card-title">Source</div>
                         {% if error %}<div class="webui-error flow-form-error" role="alert">{{ error }}</div>{% endif %}
-                        <textarea name="source" class="flow-source" rows="30" spellcheck="false"{% if not info.editable %} readonly{% endif %}>{{ source }}</textarea>
+                        <textarea id="flow-source-text" name="source" class="flow-source" rows="30" spellcheck="false"{% if not info.editable %} readonly{% endif %}>{{ source }}</textarea>
                         {% if info.editable %}
                         <div class="flow-muted">Saved only if it validates. Kind follows <code>type:</code>.</div>
                         <button class="webui-primary-btn" type="submit">Save</button>
@@ -124,4 +124,22 @@
         </div>
     </div>
 </div>
+{% if info.editable %}
+<script>
+(function () {
+    var button = document.querySelector('[data-flow-edit]');
+    var form = document.getElementById('flow-source');
+    var textarea = document.getElementById('flow-source-text');
+    if (!button || !form || !textarea) return;
+    button.addEventListener('click', function () {
+        textarea.focus({preventScroll: true});
+        form.scrollIntoView({behavior: 'smooth', block: 'start'});
+        form.classList.add('flow-editing');
+        window.setTimeout(function () {
+            form.classList.remove('flow-editing');
+        }, 1200);
+    });
+})();
+</script>
+{% endif %}
 {% endblock %}

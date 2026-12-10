@@ -4695,3 +4695,4 @@ textarea.ws-current-input{resize:vertical;line-height:1.5;}
   .flow-source-tools{justify-content:flex-start;}
 }
 .flow-location-path{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;overflow-x:hidden;font-size:11px;margin-top:2px;}
+.flow-editor-form.flow-editing{box-shadow:0 0 0 2px var(--focus-ring);}
