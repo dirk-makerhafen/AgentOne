@@ -18,6 +18,7 @@ from server.models.project import Project
 from server.models.sessions.session import SessionModel
 from webui.core.assistants import assistant_overview_context, assistant_panel_context
 from webui.core.layout import render_page
+from webui.features.agents.sidebar import annotate_agent_visibility
 
 #: Reasoning-effort choices offered by the agent form.
 REASONING_CHOICES = ("none", "minimal", "low", "medium", "high", "xhigh")
@@ -87,8 +88,11 @@ def agents(request) -> HttpResponse:
     )
     for agent in rows:
         agent.session_total = session_counts.get(agent.pk, 0)
+    hidden_count = annotate_agent_visibility(rows)
     context = {
         "agents": rows,
+        "hidden_agent_count": hidden_count,
+        "visible_agent_count": len(rows) - hidden_count,
         "archived_count": sum(1 for agent in rows if agent.is_archived),
         "models": list(AiModel.objects.order_by("name").values_list("name", flat=True)),
         "reasoning_choices": REASONING_CHOICES,

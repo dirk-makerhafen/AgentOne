@@ -597,6 +597,22 @@ def test_agents_sidebar_hides_internal_and_mixin_by_default(client):
     visible_names = {row.get_text().strip().split()[0] for row in visible_rows}
     assert {"visible-agent", "subagent-agent", "no-version-agent", "extends-mixin-agent"} <= visible_names
 
+    # The main agents overview page hides the same rows behind the same
+    # checkbox/data attributes (one shared client-side toggle).
+    overview = client.get(reverse("webui:agents"))
+    assert overview.status_code == 200
+    page = BeautifulSoup(overview.content, "html.parser")
+    assert page.find("input", attrs={"data-agents-show-hidden": True})
+    table_hidden = page.find_all("tr", attrs={"data-hidden-agent": True})
+    assert {row.get_text().strip().split()[0] for row in table_hidden} == {
+        "internal-agent",
+        "mixin-agent",
+    }
+    assert all(row.has_attr("hidden") for row in table_hidden)
+    # Status badges name the actual visibility instead of a blanket "internal".
+    badge_texts = {row.get_text() for row in table_hidden}
+    assert any("mixin" in text for text in badge_texts)
+
 
 @pytest.mark.django_db
 def test_chat_action_htmx_header_returns_header_fragment(client):

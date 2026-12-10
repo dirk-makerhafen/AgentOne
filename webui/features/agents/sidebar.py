@@ -6,7 +6,7 @@ from runtime.observable_queries.agents import AgentObservables
 HIDDEN_VISIBILITIES = ("internal", "mixin")
 
 
-def _sidebar_visibility(agent) -> str:
+def _resolved_visibility(agent) -> str:
     """Resolved visibility (extends chain, mixins don't propagate), else ``user``."""
     version = agent.latest_agent_version
     if version is None:
@@ -17,6 +17,18 @@ def _sidebar_visibility(agent) -> str:
         return "user"
 
 
+def annotate_agent_visibility(rows) -> int:
+    """Set ``sidebar_visibility``/``sidebar_hidden`` on each agent; return hidden count.
+
+    Shared by the sidebar and the agents overview page, which both render
+    hidden agents with the ``hidden`` attribute behind the same toggle.
+    """
+    for agent in rows:
+        agent.sidebar_visibility = _resolved_visibility(agent)
+        agent.sidebar_hidden = agent.sidebar_visibility in HIDDEN_VISIBILITIES
+    return sum(1 for agent in rows if agent.sidebar_hidden)
+
+
 def build_sidebar_context(request, project_id, ctx):
     observations = AgentObservables()
     result = (
@@ -25,11 +37,8 @@ def build_sidebar_context(request, project_id, ctx):
         else observations.root(archived=False)
     )
     rows = list(result.rows)
-    for agent in rows:
-        agent.sidebar_visibility = _sidebar_visibility(agent)
-        agent.sidebar_hidden = agent.sidebar_visibility in HIDDEN_VISIBILITIES
     ctx["sidebar_agents"] = rows
-    ctx["sidebar_hidden_agent_count"] = sum(1 for agent in rows if agent.sidebar_hidden)
+    ctx["sidebar_hidden_agent_count"] = annotate_agent_visibility(rows)
     # Rows render their parent agent's name as well, which is not in the list
     # scope; the bare model key covers every agent write.
     ctx["sidebar_observable_keys"] = tuple(

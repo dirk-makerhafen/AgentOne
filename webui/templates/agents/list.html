@@ -8,6 +8,11 @@
         <div class="main-view-title">Agents</div>
         <div class="main-view-actions">
             <span class="webui-muted-note">{{ agents|length }} loaded · {{ archived_count }} archived</span>
+            {% if hidden_agent_count %}
+            <label class="sidebar-hidden-toggle" title="Show internal and mixin agents">
+                <input type="checkbox" data-agents-show-hidden> Show hidden ({{ hidden_agent_count }})
+            </label>
+            {% endif %}
             <button class="webui-primary-btn" type="button" data-toggle-target="#new-agent">＋ New agent</button>
         </div>
     </header>
@@ -92,7 +97,7 @@
                     </thead>
                     <tbody>
                         {% for agent in agents %}
-                        <tr>
+                        <tr{% if agent.sidebar_hidden %} hidden data-hidden-agent{% endif %}>
                             <td>
                                 <a class="webui-link" href="{% url 'webui:agent' agent.pk %}">{{ agent.name }}</a>
                                 {% if agent.latest_agent_version.description %}
@@ -109,7 +114,7 @@
                             <td>
                                 {% if agent.is_archived %}<span class="detail-badge">archived</span>
                                 {% elif agent.is_user_visible %}<span class="detail-badge ok">visible</span>
-                                {% else %}<span class="detail-badge">internal</span>{% endif %}
+                                {% else %}<span class="detail-badge">{{ agent.sidebar_visibility }}</span>{% endif %}
                             </td>
                         </tr>
                         {% empty %}
