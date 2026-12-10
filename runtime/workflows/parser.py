@@ -322,7 +322,23 @@ def parse_steps_block(body: str, path: Path) -> tuple[list[StepDef], RetrySpec, 
     defaults, default_on_error = _retry_and_on_error(defaults_raw, path, "defaults")
 
     steps = [_parse_step(raw, path, index) for index, raw in enumerate(raw_steps)]
+    _apply_defaults(steps, defaults, default_on_error)
     return steps, defaults, default_on_error
+
+
+def _apply_defaults(steps: list[StepDef], defaults: RetrySpec, default_on_error: str) -> None:
+    """Merge workflow ``defaults`` into steps that do not set their own.
+
+    A step-level ``retry`` replaces the whole default retry block.  Gates are
+    exempt: they are never retried and cannot use ``on_error``.
+    """
+    for step in steps:
+        if step.kind == "gate":
+            continue
+        if "retry" not in step.raw_fields:
+            step.retry = defaults
+        if "on_error" not in step.raw_fields:
+            step.on_error = default_on_error
 
 
 def _retry_and_on_error(raw: dict[str, Any], path: Path, where: str) -> tuple[RetrySpec, str]:

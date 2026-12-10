@@ -238,6 +238,60 @@ steps:
     assert definition.step_by_id("report").output_type == "str"
 
 
+def test_defaults_apply_to_steps_that_do_not_override(tmp_path):
+    tasks = base_tasks(tmp_path)
+    definition = build_workflow(
+        tmp_path,
+        """
+defaults:
+  retry:
+    attempts: 3
+    delay: 5
+  on_error: continue
+steps:
+  - id: find
+    task: demo/find
+  - id: create
+    task: demo/create
+    retry:
+      attempts: 1
+    inputs:
+      raw_file: "x"
+""",
+    )
+    validate.validate_workflow(definition, fake_resolver(tasks))
+    find = definition.step_by_id("find")
+    assert find.retry.attempts == 3
+    assert find.retry.delay == 5
+    assert find.on_error == "continue"
+    create = definition.step_by_id("create")
+    assert create.retry.attempts == 1
+    assert create.retry.delay == 0
+    assert create.on_error == "continue"
+
+
+def test_defaults_do_not_apply_to_gates(tmp_path):
+    definition = build_workflow(
+        tmp_path,
+        """
+defaults:
+  retry:
+    attempts: 2
+  on_error: continue
+steps:
+  - id: review
+    gate:
+      title: Review
+      actions:
+        - id: ok
+          label: OK
+""",
+    )
+    gate = definition.step_by_id("review")
+    assert gate.retry.attempts == 1
+    assert gate.on_error == "fail"
+
+
 def test_duplicate_step_ids_are_rejected(tmp_path):
     tasks = base_tasks(tmp_path)
     definition = build_workflow(

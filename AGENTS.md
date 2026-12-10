@@ -22,7 +22,8 @@ Quick reference for developers working on AgentOne. See also:
 - [docs/terminals.md](docs/terminals.md) — persistent tmux terminals + external CLI agents (tools, allowlist, guardrails, UI tab)
 - [docs/browser.md](docs/browser.md) — Camoufox browser capability (daemon, session/tab scope, approvals, config)
 - [docs/self-improvement.md](docs/self-improvement.md) — reflection → playbook → capability/harness loop, `memoryPlaybook` injection
-- [docs/workflow-gedanken/README.md](docs/workflow-gedanken/README.md) — workflow layer (`task.md` / `workflow.md`) engine: parser, lazy registration, `invoke_task`, skip/gate semantics
+- [docs/workflows/README.md](docs/workflows/README.md) — authoring guide for `task.md` / `workflow.md`: formats, frontmatter fields, references, `map`/gates, running and troubleshooting; agents creating workflows should start with [docs/workflows/AGENTS.md](docs/workflows/AGENTS.md)
+- [docs/workflow-gedanken/README.md](docs/workflow-gedanken/README.md) — workflow layer (`task.md` / `workflow.md`) design notes and implementation plan
 
 ## Directory ownership
 

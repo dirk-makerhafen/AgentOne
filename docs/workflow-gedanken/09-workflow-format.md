@@ -7,6 +7,9 @@ tags: [workflow, format, markdown, yaml, promises, draft]
 
 # Workflow Format — `workflow.md`
 
+> **Current authoring guide:** [docs/workflows/workflow-format.md](../workflows/workflow-format.md).
+> This file is the design note.
+
 > **Status: implemented.** The engine lives in `runtime/workflows/` and the
 > helper tasks in `.agentone/scripts/workflows/`. This file is the format
 > contract; the implementation notes are in `README.md` §17.

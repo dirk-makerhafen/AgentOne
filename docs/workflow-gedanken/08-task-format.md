@@ -7,6 +7,9 @@ tags: [workflow, format, task-md, draft]
 
 # Task Format — `task.md`
 
+> **Current authoring guide:** [docs/workflows/task-format.md](../workflows/task-format.md).
+> This file is the design note.
+
 ## 1. Goal
 
 A **task** is a small, named unit with:

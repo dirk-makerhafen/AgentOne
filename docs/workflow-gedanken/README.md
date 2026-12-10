@@ -11,6 +11,9 @@ tags: [workflow, engine, runner, entwurf]
 **Scope:** the runner/adapter that executes `task.md` and `workflow.md` on top of the existing AgentOne task infrastructure.
 **Companion docs:** `docs/workflow-gedanken/08-task-format.md`, `docs/workflow-gedanken/09-workflow-format.md`, `docs/core-mechanisms.md`, `docs/work-items.md`.
 
+> **Authoring docs:** use [docs/workflows/README.md](../workflows/README.md).
+> This file is the design history, not the current user guide.
+
 ---
 
 ## 1. Goal
