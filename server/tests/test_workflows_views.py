@@ -65,6 +65,61 @@ class FlowsViewTests(HomeDefinitionFixture):
         self.assertIn("demo/review_then_record", body)
         self.assertIn("New workflow", body)
 
+    def test_definitions_page_hides_nested_step_tasks(self):
+        self.define_review_then_record()
+        self.write_definition(
+            "demo/review_then_record/record",
+            "task",
+            "type: script\noutput:\n  type: str\n  description: text",
+            "printf 'step\\n'",
+        )
+
+        body = self.client.get(reverse("webui:flow_definitions")).content.decode()
+
+        self.assertIn("demo/review_then_record", body)
+        self.assertNotIn("demo/review_then_record/record", body)
+        self.assertIn('class="flow-io-item"', body)
+
+    def test_definitions_page_shows_validation_status(self):
+        self.define_record()
+        self.write_definition(
+            "demo/warned",
+            "task",
+            "type: prompt\ntitle: Warned task\ninputs:\n  idle:\n    type: str",
+            "Do nothing.",
+        )
+
+        body = self.client.get(reverse("webui:flow_definitions")).content.decode()
+
+        self.assertIn("flow-card-status-ok", body)
+        self.assertIn("flow-card-status-warning", body)
+
+    def test_definition_detail_shows_warnings_and_errors(self):
+        self.write_definition(
+            "demo/warned",
+            "task",
+            "type: prompt\ntitle: Warned task\ninputs:\n  idle:\n    type: str",
+            "Do nothing.",
+        )
+        self.write_definition(
+            "demo/broken_flow",
+            "workflow",
+            "type: workflow\ntitle: Broken flow",
+            "```yaml\nsteps:\n  - id: missing\n    task: demo/nope\n```",
+        )
+
+        warned = self.client.get(
+            reverse("webui:flow_definition", args=["demo/warned"])
+        ).content.decode()
+        self.assertIn("still runnable", warned)
+        self.assertIn("declared but never used", warned)
+
+        broken = self.client.get(
+            reverse("webui:flow_definition", args=["demo/broken_flow"])
+        ).content.decode()
+        self.assertIn("This definition cannot run", broken)
+        self.assertIn("cannot resolve", broken)
+
     def test_definitions_show_workspace_scope_and_scope_aware_detail(self):
         self.workspace.workflow_dir = "public/flows"
         self.workspace.save()
@@ -89,10 +144,10 @@ class FlowsViewTests(HomeDefinitionFixture):
         self.assertEqual(detail.status_code, 200)
         detail_body = detail.content.decode()
         self.assertIn("Scoped task", detail_body)
-        self.assertIn("Location", detail_body)
+        self.assertIn("Folder", detail_body)
         self.assertIn(f"Workspace · {self.workspace.name}", detail_body)
         self.assertIn(str(folder), detail_body)
-        self.assertIn('data-flow-edit', detail_body)
+        self.assertIn('data-flow-mode-btn="source"', detail_body)
         self.assertNotIn("This definition is read-only here.", detail_body)
         self.assertIn("Start run", detail_body)
 
@@ -312,10 +367,34 @@ class FlowsViewTests(HomeDefinitionFixture):
         self.assertIn("Start run", body)
         self.assertIn("type: workflow", body)
         self.assertIn("Recent runs", body)
-        self.assertIn('data-flow-edit', body)
-        self.assertIn("Location", body)
+        self.assertIn('data-flow-mode-btn="source"', body)
+        self.assertIn('id="flow-source-text"', body)
+        self.assertIn("Folder", body)
         self.assertIn(str(self._home() / "workflows" / "demo" / "review_then_record"), body)
         self.assertIn("<code>workflow.md</code>", body)
+
+    def test_definition_view_renders_steps_as_cards(self):
+        self.define_review_then_record()
+
+        body = self.client.get(
+            reverse("webui:flow_definition", args=["demo/review_then_record"])
+        ).content.decode()
+
+        self.assertIn("flow-step-card", body)
+        self.assertIn("flow-step-badge", body)
+        self.assertIn("demo/record", body)
+        self.assertIn('data-flow-pane="view"', body)
+        self.assertIn('data-flow-pane="source"', body)
+
+    def test_task_view_renders_the_script_body(self):
+        self.define_record()
+
+        body = self.client.get(
+            reverse("webui:flow_definition", args=["demo/record"])
+        ).content.decode()
+
+        self.assertIn("flow-body-code", body)
+        self.assertIn("printf &#x27;recorded", body)
 
     def test_definition_save_validates_before_writing(self):
         self.define_record()

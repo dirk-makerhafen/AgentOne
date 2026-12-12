@@ -1,7 +1,7 @@
 """Pure tests for the workflow layer: parsing, validation, references, types.
 
 No database and no scheduler — these cover the authoring contract from
-``docs/workflow-gedanken/08-task-format.md`` and ``09-workflow-format.md``.
+``docs/workflows/task-format.md`` and ``docs/workflows/workflow-format.md``.
 """
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.workflows import expressions, references, types, validate
+from runtime.workflows import expressions, references, templating, types, validate
 from runtime.workflows.definitions import TaskDef
 from runtime.workflows.errors import DefinitionError, WorkflowValidationError
 from runtime.workflows.parser import load_definition, parse_workflow_file
@@ -582,6 +582,91 @@ def test_parse_reference_shapes():
     assert references.parse_reference("inputs.limit").kind == "input"
     with pytest.raises(references.ReferenceError):
         references.parse_reference("steps.x.y")
+
+
+# ---------------------------------------------------------------------------
+# templating (prompt/agent bodies)
+# ---------------------------------------------------------------------------
+
+def test_body_template_conditionals_and_loops():
+    body = (
+        "{% if mode == 'full' %}full{% else %}short{% endif %}:"
+        "{% for f in files %}{{ f }}|{% endfor %}"
+    )
+    assert templating.render_body(body, {"mode": "full", "files": ["a", "b"]}) == "full:a|b|"
+    assert templating.render_body(body, {"mode": "short", "files": []}) == "short:"
+
+
+def test_body_template_preserves_value_rendering():
+    body = "files={{ files }} none={{ nothing }}"
+    rendered = templating.render_body(body, {"files": ["a.md"], "nothing": None})
+    assert rendered == 'files=["a.md"] none='
+
+
+def test_body_template_strict_undefined():
+    with pytest.raises(WorkflowValidationError):
+        templating.render_body("{{ nope }}", {})
+
+
+def test_body_template_raw_block_keeps_braces():
+    assert templating.render_body("{% raw %}{{ x }}{% endraw %}", {}) == "{{ x }}"
+
+
+def test_body_template_validation(tmp_path):
+    definition = make_task(
+        tmp_path,
+        "greet",
+        "type: prompt\ninputs:\n  name:\n    type: str",
+        "Hi {{ name }}{% if name %}!{% endif %}",
+    )
+    validate.validate_task(definition)
+
+    unknown = make_task(
+        tmp_path,
+        "unknown",
+        "type: prompt\ninputs:\n  name:\n    type: str",
+        "{{ missing }}",
+    )
+    with pytest.raises(WorkflowValidationError):
+        validate.validate_task(unknown)
+
+    prefixed = make_task(
+        tmp_path,
+        "prefixed",
+        "type: prompt\ninputs:\n  name:\n    type: str",
+        "{{ inputs.name }}",
+    )
+    with pytest.raises(WorkflowValidationError):
+        validate.validate_task(prefixed)
+
+    broken = make_task(
+        tmp_path,
+        "broken",
+        "type: prompt",
+        "{% if name %}unterminated",
+    )
+    with pytest.raises(WorkflowValidationError):
+        validate.validate_task(broken)
+
+    include = make_task(
+        tmp_path,
+        "include",
+        "type: agent",
+        "{% include 'other.md' %}",
+    )
+    with pytest.raises(WorkflowValidationError):
+        validate.validate_task(include)
+
+
+def test_body_template_forbids_reserved_input_names(tmp_path):
+    definition = make_task(
+        tmp_path,
+        "loop_input",
+        "type: prompt\ninputs:\n  loop:\n    type: str",
+        "{{ loop }}",
+    )
+    with pytest.raises(WorkflowValidationError):
+        validate.validate_task(definition)
 
 
 # ---------------------------------------------------------------------------

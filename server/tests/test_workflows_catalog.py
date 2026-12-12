@@ -97,6 +97,36 @@ def test_list_shows_user_definitions_and_reads_inputs(home):
     assert infos["demo/shout"].type == "script"
     assert [field["name"] for field in infos["demo/shout"].inputs] == ["name"]
     assert infos["demo/shout"].inputs[0]["required"] is True
+    assert [field["name"] for field in infos["demo/shout"].outputs] == ["result"]
+    assert [field["name"] for field in infos["demo/approve"].outputs] == ["decision"]
+
+
+def test_list_shows_only_the_outermost_definition_of_a_tree(home):
+    workflow = catalog.template_source("workflow")
+    task = catalog.template_source("script")
+    for definition_id in (
+        "timeline/daily",
+        "timeline/daily/find",
+        "timeline/daily/find/deeper",
+        "timeline/monthly/find",
+    ):
+        folder = home / "workflows" / definition_id
+        folder.mkdir(parents=True)
+        name = "workflow.md" if definition_id == "timeline/daily" else "task.md"
+        (folder / name).write_text(workflow if name == "workflow.md" else task, encoding="utf-8")
+
+    listed = {info.id for info in catalog.list_definitions()}
+    assert listed == {"timeline/daily", "timeline/monthly/find"}
+
+    groups = catalog.list_groups()
+    assert [info.id for group in groups for info in group.definitions] == [
+        "timeline/daily",
+        "timeline/monthly/find",
+    ]
+
+    # A nested step still resolves for detail pages and runs.
+    assert catalog.find("timeline/daily/find").kind == "task"
+    assert catalog.find("timeline/daily/find/deeper").title == "New script task"
 
 
 def test_broken_folder_is_listed_with_its_error(home):
@@ -107,6 +137,59 @@ def test_broken_folder_is_listed_with_its_error(home):
     infos = {info.id: info for info in catalog.list_definitions()}
 
     assert infos["demo/broken"].error
+
+
+def test_listing_validates_step_references(home):
+    folder = home / "workflows" / "demo" / "broken_flow"
+    folder.mkdir(parents=True)
+    (folder / "workflow.md").write_text(
+        """---
+type: workflow
+title: Broken flow
+---
+```yaml
+steps:
+  - id: missing
+    task: demo/does_not_exist
+```
+""",
+        encoding="utf-8",
+    )
+
+    infos = {info.id: info for info in catalog.list_definitions()}
+
+    info = infos["demo/broken_flow"]
+    assert info.error
+    assert "cannot resolve" in info.error
+
+
+def test_listing_warns_about_unknown_keys_and_unused_inputs(home):
+    folder = home / "workflows" / "demo" / "warned"
+    folder.mkdir(parents=True)
+    (folder / "task.md").write_text(
+        """---
+type: prompt
+title: Warned task
+ouputs:
+  result:
+    type: str
+inputs:
+  used:
+    type: str
+  idle:
+    type: str
+---
+Say {{ used }}.
+""",
+        encoding="utf-8",
+    )
+
+    info = {info.id: info for info in catalog.list_definitions()}["demo/warned"]
+
+    assert info.error is None
+    assert any("unknown frontmatter key 'ouputs'" in warning for warning in info.warnings)
+    assert any("input 'idle' is declared but never used" in warning for warning in info.warnings)
+    assert not any("'used' is declared but never used" in warning for warning in info.warnings)
 
 
 def test_graph_layers_group_steps_by_dependency(home):

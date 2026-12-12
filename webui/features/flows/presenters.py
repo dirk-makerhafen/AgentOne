@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+import yaml
 from django.utils import timezone
 
 from runtime.workflows.inspect import ENDED, RunView, StepView, detail_status
@@ -216,6 +217,141 @@ def _definition_file(info) -> str:
     return ""
 
 
+def definition_steps(definition, roots=None) -> list[dict[str, Any]]:
+    """One row per workflow step, with its resolved target definition.
+
+    The row reuses the catalog card shape (title, description, inputs/outputs,
+    validation status) so a workflow's steps read like the definitions overview.
+    """
+    from runtime.workflows import catalog
+    from runtime.workflows.definitions import WorkflowDef
+
+    if not isinstance(definition, WorkflowDef):
+        return []
+    rows: list[dict[str, Any]] = []
+    for step in definition.steps:
+        row: dict[str, Any] = {
+            "id": step.id,
+            "kind": step.kind,
+            "kind_label": {"gate": "Decision", "workflow": "Workflow"}.get(step.kind, "Task"),
+            "kind_class": step.kind if step.kind in ("gate", "workflow") else "task",
+            "target": step.target or "",
+            "needs": list(step.needs),
+            "when": step.when or "",
+            "is_map": step.is_map,
+            "as_name": step.as_name or "",
+            "concurrency": step.concurrency,
+            "retry_attempts": step.retry.attempts,
+            "on_error": step.on_error if step.on_error != "fail" else "",
+            "gate": _gate_dict(step.gate) if step.gate is not None else None,
+            "card": None,
+            "error": "",
+        }
+        if step.kind != "gate":
+            try:
+                info = catalog.find(step.target or "", roots=roots)
+            except Exception:  # pylint: disable=broad-exception-caught
+                row["error"] = f"Definition {step.target!r} was not found."
+            else:
+                row["card"] = definition_card(info)
+        rows.append(row)
+    return rows
+
+
+def _gate_dict(gate) -> dict[str, Any]:
+    return {
+        "title": gate.title,
+        "instructions": gate.instructions,
+        "actions": [
+            {"id": action.id, "label": action.label, "description": action.description}
+            for action in gate.actions
+        ],
+        "allow_free_text": gate.allow_free_text,
+    }
+
+
+def definition_body(definition) -> dict[str, str]:
+    """The prose (workflow/prompt/agent) or script body, for the view pane."""
+    from runtime.workflows.definitions import WorkflowDef
+
+    body = (definition.body or "").strip()
+    if isinstance(definition, WorkflowDef):
+        return {"mode": "markdown", "text": _without_steps_fence(body)}
+    if definition.type in ("prompt", "agent"):
+        return {"mode": "markdown", "text": body}
+    return {"mode": "code", "text": body}
+
+
+def _without_steps_fence(body: str) -> str:
+    """Drop the fenced YAML block that declares the steps (shown as rows)."""
+    kept: list[str] = []
+    block: list[str] | None = None
+    opener = ""
+    for line in body.splitlines(keepends=True):
+        stripped = line.strip()
+        if block is None:
+            if stripped.startswith("```") or stripped.startswith("~~~"):
+                block = []
+                opener = line
+            else:
+                kept.append(line)
+            continue
+        if stripped.startswith("```") or stripped.startswith("~~~"):
+            content = "".join(block)
+            if not _is_steps_block(content):
+                kept.append(opener)
+                kept.extend(block)
+                kept.append(line)
+            block = None
+            opener = ""
+            continue
+        block.append(line)
+    if block is not None:
+        kept.append(opener)
+        kept.extend(block)
+    return "".join(kept).strip()
+
+
+def _is_steps_block(content: str) -> bool:
+    try:
+        data = yaml.safe_load(content)
+    except Exception:  # pylint: disable=broad-exception-caught
+        return False
+    return isinstance(data, dict) and "steps" in data
+
+
+def definition_status(info) -> dict[str, Any]:
+    """Validation state for the card symbol and the detail page banner."""
+    warnings = list(info.warnings)
+    if info.error:
+        return {
+            "state": "error",
+            "symbol": "✕",
+            "label": "Invalid",
+            "detail": info.error,
+            "errors": [info.error],
+            "warnings": warnings,
+        }
+    if warnings:
+        count = len(warnings)
+        return {
+            "state": "warning",
+            "symbol": "!",
+            "label": f"{count} warning{'s' if count != 1 else ''}",
+            "detail": " · ".join(warnings),
+            "errors": [],
+            "warnings": warnings,
+        }
+    return {
+        "state": "ok",
+        "symbol": "✓",
+        "label": "Valid",
+        "detail": "Parses and validates.",
+        "errors": [],
+        "warnings": [],
+    }
+
+
 def definition_card(info) -> dict[str, Any]:
     if info.kind == "workflow":
         kind_label = "Workflow"
@@ -239,8 +375,11 @@ def definition_card(info) -> dict[str, Any]:
         "file": _definition_file(info),
         "editable": info.editable,
         "error": info.error or "",
+        "warnings": info.warnings,
+        "status": definition_status(info),
         "step_count": info.step_count,
-        "input_count": len(info.inputs),
+        "inputs": info.inputs,
+        "outputs": info.outputs,
     }
 
 
