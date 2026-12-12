@@ -18,7 +18,7 @@
     <a class="ws-row" href="{% url 'webui:flow_definition' card.id %}" data-sidebar-active-key="def:{{ card.id }}">
         <span class="ws-row-info">
             <span class="ws-row-name">{{ card.title }}</span>
-            <span class="ws-row-path">{{ card.kind_label }}{% if card.scope_label %} · {{ card.scope_label }}{% endif %}{% if card.error %} · broken{% endif %}</span>
+            <span class="ws-row-path">{{ card.kind_label }}{% if card.scope_label %} · {{ card.scope_label }}{% endif %}{% if card.status.state == 'error' %} · error{% elif card.status.state == 'warning' %} · warning{% endif %}</span>
         </span>
     </a>
     {% empty %}

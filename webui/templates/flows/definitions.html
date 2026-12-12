@@ -18,6 +18,7 @@
             <p class="flow-muted flow-intro">
                 A <strong>task</strong> is one unit of work (a script, a prompt or an agent).
                 A <strong>workflow</strong> connects tasks and decisions into steps.
+                Only top-level definitions are listed: a workflow's step tasks live in its own folder tree and are not shown separately.
                 Definitions from every scope are listed here; new ones can be saved to your AgentOne home, a project or a workspace.
                 Repo definitions are read-only.
             </p>
@@ -33,18 +34,20 @@
                     {% for card in group.cards %}
                     <a class="flow-card{% if card.error %} broken{% endif %}" href="{% url 'webui:flow_definition' card.id %}{% if card.scope_key %}?scope={{ card.scope_key|urlencode }}{% endif %}">
                         <div class="flow-card-head">
-                            <span class="flow-chip flow-chip-{% if card.kind == 'workflow' %}workflow{% else %}task{% endif %}">{{ card.kind_label }}</span>
-                            <span class="flow-muted">{{ card.scope_label }}</span>
+                            <span class="flow-card-title">{{ card.title }}</span>
+                            <span class="flow-card-kind flow-card-kind-{{ card.kind }}">{{ card.kind_label }}</span>
+                            <span class="flow-card-state">
+                                <span class="flow-card-status flow-card-status-{{ card.status.state }}" title="{{ card.status.label }}: {{ card.status.detail }}" aria-label="{{ card.status.label }}">{{ card.status.symbol }}</span>
+                                {% if card.kind == 'workflow' %}<span class="flow-card-stat">{{ card.step_count }} step{{ card.step_count|pluralize }}</span>{% endif %}
+                            </span>
                         </div>
-                        <div class="flow-card-title">{{ card.title }}</div>
-                        <div class="flow-card-id">{{ card.id }}</div>
-                        {% if card.description %}<div class="flow-card-text">{{ card.description }}</div>{% endif %}
-                        <div class="flow-card-foot flow-muted">
-                            {% if card.error %}<span class="flow-error-inline">Does not parse: {{ card.error|truncatechars:90 }}</span>
-                            {% elif card.kind == 'workflow' %}{{ card.step_count }} step{{ card.step_count|pluralize }}
-                            {% endif %}
-                            {% if card.input_count %}· {{ card.input_count }} input{{ card.input_count|pluralize }}{% endif %}
+                        <div class="flow-card-meta">
+                            <code class="flow-card-id">{{ card.id }}</code>
+                            {% if card.description %}<span class="flow-card-text">{{ card.description }}</span>{% endif %}
                         </div>
+                        {% if card.inputs or card.outputs %}
+                        {% include "flows/parts/io_band.html" with card=card %}
+                        {% endif %}
                     </a>
                     {% endfor %}
                 </div>

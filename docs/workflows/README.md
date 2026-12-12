@@ -37,7 +37,7 @@ auto-await, so nothing here blocks and nothing polls.
 |---|---|---|
 | File | `task.md` | `workflow.md` |
 | `type` | `prompt`, `agent`, `script` | `workflow` |
-| Body | the prompt, instruction or script | prose plus exactly one YAML `steps` block |
+| Body | the Jinja2 prompt/instruction or the script | prose plus exactly one YAML `steps` block |
 | Result | stdout / LLM answer / agent result, coerced to declared outputs | named `outputs`, each bound with `from` |
 | Contains | one implementation | steps of tasks, subworkflows and gates |
 | Use it for | the smallest executable unit | composition, fan-out, conditions, human decisions |

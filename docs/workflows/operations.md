@@ -15,7 +15,7 @@ The left rail's **Flows** entry is `/app/flows`.
 | `/app/flows/runs/<pk>` | one run: status, controls, graph, steps, outputs |
 | `/app/flows/definitions` | definition catalog, grouped by scope |
 | `/app/flows/definitions/new` | create from a template |
-| `/app/flows/definitions/<id>` | source editor, input/output summary, recent runs |
+| `/app/flows/definitions/<id>` | View mode (facts, inputs → outputs, prose/script, steps as cards, run form) with a Source toggle |
 | `/app/flows/definitions/<id>/run` | start a run (POST) |
 
 ### Scopes in the catalog
@@ -24,6 +24,40 @@ The catalog shows global, user, project and workspace definitions. Only the
 **user** scope (`~/.agentone/workflows/`) is editable; the repo, projects and
 workspaces are read-only there. Runs started from the UI must come from the
 user or global scope — project/workspace runs are not wired up yet.
+
+Only **top-level** definitions are listed: the first folder on a path that
+holds a `task.md` / `workflow.md`. A workflow that keeps its steps in child
+folders (for example `timeline/daily_summary/find_stall`) appears once, as the
+workflow; the step tasks are not separate catalog rows. Each row shows the
+title, id, description and step count, plus an `Inputs → Outputs` strip with the
+declared names and types; the row links to the detail page with the full source.
+
+### Validation status
+
+The catalog parses **and** validates every definition, the same checks the
+`manage.py workflow validate <id>` CLI and the dispatcher run: step targets must
+resolve, references must exist, types must line up, the graph must be acyclic.
+The card's top-right symbol shows the result (`✓` valid, `!` warnings, `✕`
+errors) and the detail page lists the actual messages.
+
+Warnings are non-fatal authoring issues: unknown frontmatter keys (a typo such
+as `ouputs:` would silently drop declarations) and declared inputs that nothing
+uses. Prompt/agent task bodies are scanned for input use; script bodies read
+their inputs from the environment, so they are not checked. A definition with
+warnings still runs.
+
+The card's status reflects the current files on disk; editing a definition on
+the detail page revalidates it before writing.
+
+### Definition detail
+
+The detail page opens in **View** mode: scope/file/folder facts, the declared
+inputs → outputs, the rendered prose (prompt/agent instructions, or script
+body), and one card per workflow step. A step card uses the same layout as the
+catalog rows — resolved task/workflow title, id, description, inputs/outputs and
+validation status — and links to that definition. Gate steps show their actions
+instead. The **Source** toggle shows the raw markdown editor; a save that fails
+validation reopens on Source with the error.
 
 ### Editing safely
 

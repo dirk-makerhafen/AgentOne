@@ -3,141 +3,250 @@
 {% block title %}{{ info.title }} · Flows · AgentOne{% endblock %}
 
 {% block main %}
-<div class="main-view">
+<div class="main-view" data-flow-root data-flow-mode="{{ start_mode }}">
     <header class="main-view-header">
         <div class="main-view-title">
             {{ info.title }}
             <span class="flow-chip flow-chip-{% if info.kind == 'workflow' %}workflow{% else %}task{% endif %}">{{ info.kind_label }}</span>
+            <span class="flow-chip flow-chip-{{ status.state }}">{{ status.label }}</span>
             <span class="webui-muted-note">{% if not info.editable %}read-only · {% endif %}{{ info.scope_label }}</span>
         </div>
         <div class="main-view-actions">
-            {% if info.editable %}<button class="webui-action-btn" type="button" data-flow-edit>Edit</button>{% endif %}
+            <div class="flow-mode-switch" role="tablist" aria-label="Definition mode">
+                <button type="button" class="flow-mode-btn" data-flow-mode-btn="view" role="tab" aria-selected="true">View</button>
+                <button type="button" class="flow-mode-btn" data-flow-mode-btn="source" role="tab" aria-selected="false">Source</button>
+            </div>
             <a class="webui-action-btn" href="{% url 'webui:flow_definitions' %}">Definitions</a>
             <a class="webui-action-btn" href="{% url 'webui:flows' %}">Runs</a>
         </div>
     </header>
     <div class="main-view-body">
-        <div class="main-view-content flow-definition">
+        <div class="main-view-content">
             {% include "flows/parts/flash.html" %}
             <div class="flow-id-line"><code>{{ info.id }}</code>{% if info.description %} — {{ info.description }}{% endif %}</div>
 
-            {% if definition_error %}
-            <div class="webui-error flow-form-error" role="alert">This definition does not parse: {{ definition_error }}</div>
+            {% if status.state == 'error' or status.warnings %}
+            <div class="flow-validation flow-validation-{{ status.state }}" role="{% if status.state == 'error' %}alert{% else %}status{% endif %}">
+                {% if status.state == 'error' %}
+                <div class="flow-validation-head">This definition cannot run</div>
+                <ul class="flow-validation-list">
+                    {% for message in status.errors %}<li>{{ message }}</li>{% endfor %}
+                </ul>
+                {% if status.warnings %}
+                <div class="flow-validation-subhead">Warnings</div>
+                <ul class="flow-validation-list">
+                    {% for message in status.warnings %}<li>{{ message }}</li>{% endfor %}
+                </ul>
+                {% endif %}
+                {% else %}
+                <div class="flow-validation-head">{{ status.label }} · still runnable</div>
+                <ul class="flow-validation-list">
+                    {% for message in status.warnings %}<li>{{ message }}</li>{% endfor %}
+                </ul>
+                {% endif %}
+            </div>
             {% endif %}
 
-            <div class="flow-two-col">
-                <div class="flow-col-main">
-                    <section class="detail-card flow-location">
-                        <div class="detail-card-title">Location</div>
-                        <div class="detail-row"><span class="detail-row-label">Scope</span><span class="detail-row-value">{{ info.scope_label }}</span></div>
+            <div class="flow-def" data-flow-pane="view">
+                <div class="flow-panel flow-def-summary">
+                    <div class="flow-def-facts">
+                        <span class="flow-def-fact"><span class="flow-def-fact-label">Scope</span>{{ info.scope_label }}</span>
                         {% if info.project_id %}
-                        <div class="detail-row"><span class="detail-row-label">Project</span><span class="detail-row-value"><a class="webui-link" href="{% url 'webui:project' info.project_id %}">{{ info.project_name }}</a></span></div>
+                        <span class="flow-def-fact"><span class="flow-def-fact-label">Project</span><a class="webui-link" href="{% url 'webui:project' info.project_id %}">{{ info.project_name }}</a></span>
                         {% endif %}
                         {% if info.workspace_id %}
-                        <div class="detail-row"><span class="detail-row-label">Workspace</span><span class="detail-row-value"><a class="webui-link" href="{% url 'webui:workspace' info.workspace_id %}">{{ info.workspace_name }}</a></span></div>
+                        <span class="flow-def-fact"><span class="flow-def-fact-label">Workspace</span><a class="webui-link" href="{% url 'webui:workspace' info.workspace_id %}">{{ info.workspace_name }}</a></span>
                         {% endif %}
-                        <div class="detail-row"><span class="detail-row-label">File</span><span class="detail-row-value"><code>{{ info.file }}</code></span></div>
-                        <div class="flow-result-label">Folder</div>
-                        <pre class="flow-pre flow-location-path">{{ info.folder }}</pre>
-                    </section>
-
-                    {% if layers %}
-                    <section class="detail-card flow-graph-card">
-                        <div class="detail-card-title">Steps</div>
-                        {% include "flows/parts/graph.html" %}
-                    </section>
+                        <span class="flow-def-fact"><span class="flow-def-fact-label">File</span><code>{{ info.file }}</code></span>
+                    </div>
+                    <div class="flow-def-folder" title="{{ info.folder }}"><span class="flow-def-fact-label">Folder</span> <code>{{ info.folder }}</code></div>
+                    {% if info.inputs or info.outputs %}
+                    {% include "flows/parts/io_band.html" with card=info band_class="flow-def-io" %}
                     {% endif %}
-
-                    <section class="detail-card" id="run">
-                        <div class="detail-card-title">Run it</div>
-                        {% if inputs %}
-                        <form method="post" action="{% url 'webui:flow_definition_run' info.id %}" class="flow-run-form">
-                            {% csrf_token %}
-                            <input type="hidden" name="scope" value="{{ info.scope_key }}">
-                            {% for input in inputs %}
-                            <label class="flow-field-block">
-                                <span class="flow-field-name">{{ input.name }} <span class="flow-muted">{{ input.type }}{% if input.required %} · required{% endif %}</span></span>
-                                {% if input.description %}<span class="flow-muted">{{ input.description }}</span>{% endif %}
-                                {% if input.boolean %}
-                                <select name="{{ input.name }}">
-                                    <option value="">default</option>
-                                    <option value="true">true</option>
-                                    <option value="false">false</option>
-                                </select>
-                                {% elif input.multiline %}
-                                <textarea name="{{ input.name }}" rows="3" placeholder="one per line">{{ input.default }}</textarea>
-                                {% else %}
-                                <input type="text" name="{{ input.name }}" value="{{ input.default }}"{% if input.required %} required{% endif %}>
-                                {% endif %}
-                            </label>
-                            {% endfor %}
-                            <button class="webui-primary-btn" type="submit"{% if definition_error %} disabled{% endif %}>Start run</button>
-                        </form>
-                        {% else %}
-                        <form method="post" action="{% url 'webui:flow_definition_run' info.id %}">
-                            {% csrf_token %}
-                            <input type="hidden" name="scope" value="{{ info.scope_key }}">
-                            <button class="webui-primary-btn" type="submit"{% if definition_error %} disabled{% endif %}>Start run</button>
-                        </form>
-                        {% endif %}
-                        {% if outputs %}
-                        <div class="flow-result-label">Returns</div>
-                        <ul class="flow-outputs">
-                            {% for output in outputs %}
-                            <li><code>{{ output.name }}</code> <span class="flow-muted">{{ output.type }}{% if output.description %} — {{ output.description }}{% endif %}</span></li>
-                            {% endfor %}
-                        </ul>
-                        {% endif %}
-                    </section>
-
-                    <section class="detail-card">
-                        <div class="detail-card-title">Recent runs</div>
-                        {% for run in recent_runs %}
-                        <a class="flow-run-link" href="{% url 'webui:flow_run' run.pk %}">
-                            <span class="flow-chip flow-chip-{{ run.status }}">{{ run.status_label }}</span>
-                            <span class="flow-muted">{{ run.started|reltime }} · {{ run.duration }}{% if run.total %} · {{ run.done }}/{{ run.total }} steps{% endif %}</span>
-                        </a>
-                        {% empty %}
-                        <div class="insights-empty">No runs yet.</div>
-                        {% endfor %}
-                    </section>
                 </div>
 
-                <div class="flow-col-side">
-                    <form class="detail-card flow-editor-form" id="flow-source" method="post" action="{% url 'webui:flow_definition_save' info.id %}">
+                {% if body.mode == 'markdown' and body.text %}
+                <section class="flow-panel">
+                    <div class="flow-panel-head">
+                        <span class="flow-panel-title">{% if steps %}About{% else %}Instructions{% endif %}</span>
+                    </div>
+                    <div class="flow-prose">{{ body.text|markdown }}</div>
+                </section>
+                {% elif body.mode == 'code' and body.text %}
+                <section class="flow-panel">
+                    <div class="flow-panel-head">
+                        <span class="flow-panel-title">Script</span>
+                    </div>
+                    <pre class="flow-pre flow-body-code">{{ body.text }}</pre>
+                </section>
+                {% endif %}
+
+                {% if steps %}
+                <section class="flow-panel">
+                    <div class="flow-panel-head">
+                        <span class="flow-panel-title">Steps</span>
+                        <span class="flow-muted">{{ steps|length }} step{{ steps|length|pluralize }}</span>
+                    </div>
+                    <div class="flow-cards">
+                        {% for step in steps %}
+                        {% if step.kind == 'gate' %}
+                        <div class="flow-card flow-step-card">
+                            <div class="flow-card-head">
+                                <span class="flow-step-badge">{{ step.id }}</span>
+                                <span class="flow-card-kind flow-card-kind-gate">{{ step.kind_label }}</span>
+                                <span class="flow-card-title">{{ step.gate.title|default:step.id }}</span>
+                            </div>
+                            {% if step.gate.instructions %}
+                            <div class="flow-card-meta"><span class="flow-card-text">{{ step.gate.instructions }}</span></div>
+                            {% endif %}
+                            <div class="flow-step-actions">
+                                {% for action in step.gate.actions %}<span class="flow-step-action">{{ action.label }}</span>{% endfor %}
+                                {% if step.gate.allow_free_text %}<span class="flow-step-action flow-step-action-muted">free text</span>{% endif %}
+                            </div>
+                            {% include "flows/parts/step_flags.html" with step=step %}
+                        </div>
+                        {% else %}
+                        <a class="flow-card flow-step-card{% if not step.card %} flow-step-card-missing{% endif %}"{% if step.card %} href="{% url 'webui:flow_definition' step.target %}{% if step.card.scope_key %}?scope={{ step.card.scope_key|urlencode }}{% endif %}"{% endif %}>
+                            <div class="flow-card-head">
+                                <span class="flow-step-badge">{{ step.id }}</span>
+                                {% if step.card %}
+                                <span class="flow-card-kind flow-card-kind-{{ step.card.kind }}">{{ step.card.kind_label }}</span>
+                                <span class="flow-card-title">{{ step.card.title }}</span>
+                                <span class="flow-card-state">
+                                    <span class="flow-card-status flow-card-status-{{ step.card.status.state }}" title="{{ step.card.status.label }}: {{ step.card.status.detail }}" aria-label="{{ step.card.status.label }}">{{ step.card.status.symbol }}</span>
+                                </span>
+                                {% else %}
+                                <span class="flow-card-kind flow-card-kind-task">{{ step.kind_label }}</span>
+                                <span class="flow-card-title">{{ step.target }}</span>
+                                {% endif %}
+                            </div>
+                            <div class="flow-card-meta">
+                                <code class="flow-card-id">{{ step.target }}</code>
+                                {% if step.card.description %}<span class="flow-card-text">{{ step.card.description }}</span>{% endif %}
+                                {% if step.error %}<span class="flow-error-inline">{{ step.error }}</span>{% endif %}
+                            </div>
+                            {% if step.card.inputs or step.card.outputs %}
+                            {% include "flows/parts/io_band.html" with card=step.card %}
+                            {% endif %}
+                            {% include "flows/parts/step_flags.html" with step=step %}
+                        </a>
+                        {% endif %}
+                        {% endfor %}
+                    </div>
+                </section>
+                {% endif %}
+
+                <section class="flow-panel" id="run">
+                    <div class="flow-panel-head">
+                        <span class="flow-panel-title">Run it</span>
+                        {% if definition_error %}<span class="flow-error-inline">Fix the errors before starting a run</span>{% endif %}
+                    </div>
+                    {% if inputs %}
+                    <form method="post" action="{% url 'webui:flow_definition_run' info.id %}" class="flow-run-form">
                         {% csrf_token %}
                         <input type="hidden" name="scope" value="{{ info.scope_key }}">
-                        <div class="detail-card-title">Source</div>
-                        {% if error %}<div class="webui-error flow-form-error" role="alert">{{ error }}</div>{% endif %}
-                        <textarea id="flow-source-text" name="source" class="flow-source" rows="30" spellcheck="false"{% if not info.editable %} readonly{% endif %}>{{ source }}</textarea>
-                        {% if info.editable %}
-                        <div class="flow-muted">Saved only if it validates. Kind follows <code>type:</code>.</div>
-                        <button class="webui-primary-btn" type="submit">Save</button>
-                        {% else %}
-                        <div class="flow-muted">This definition is read-only here.</div>
-                        {% endif %}
+                        {% for input in inputs %}
+                        <label class="flow-field-block">
+                            <span class="flow-field-name">{{ input.name }} <span class="flow-muted">{{ input.type }}{% if input.required %} · required{% endif %}</span></span>
+                            {% if input.description %}<span class="flow-muted">{{ input.description }}</span>{% endif %}
+                            {% if input.boolean %}
+                            <select name="{{ input.name }}">
+                                <option value="">default</option>
+                                <option value="true">true</option>
+                                <option value="false">false</option>
+                            </select>
+                            {% elif input.multiline %}
+                            <textarea name="{{ input.name }}" rows="3" placeholder="one per line">{{ input.default }}</textarea>
+                            {% else %}
+                            <input type="text" name="{{ input.name }}" value="{{ input.default }}"{% if input.required %} required{% endif %}>
+                            {% endif %}
+                        </label>
+                        {% endfor %}
+                        <button class="webui-primary-btn" type="submit"{% if definition_error %} disabled{% endif %}>Start run</button>
                     </form>
-                </div>
+                    {% else %}
+                    <form method="post" action="{% url 'webui:flow_definition_run' info.id %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="scope" value="{{ info.scope_key }}">
+                        <button class="webui-primary-btn" type="submit"{% if definition_error %} disabled{% endif %}>Start run</button>
+                    </form>
+                    {% endif %}
+                    {% if info.outputs %}
+                    <div class="flow-result-label">Returns</div>
+                    <ul class="flow-outputs">
+                        {% for output in info.outputs %}
+                        <li><code>{{ output.name }}</code> <span class="flow-muted">{{ output.type }}{% if output.description %} — {{ output.description }}{% endif %}</span></li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </section>
+
+                <section class="flow-panel">
+                    <div class="flow-panel-head">
+                        <span class="flow-panel-title">Recent runs</span>
+                    </div>
+                    {% for run in recent_runs %}
+                    <a class="flow-run-link" href="{% url 'webui:flow_run' run.pk %}">
+                        <span class="flow-chip flow-chip-{{ run.status }}">{{ run.status_label }}</span>
+                        <span class="flow-muted">{{ run.started|reltime }} · {{ run.duration }}{% if run.total %} · {{ run.done }}/{{ run.total }} steps{% endif %}</span>
+                    </a>
+                    {% empty %}
+                    <div class="insights-empty">No runs yet.</div>
+                    {% endfor %}
+                </section>
+            </div>
+
+            <div class="flow-def" data-flow-pane="source" hidden>
+                <form class="flow-panel flow-editor-form" id="flow-source" method="post" action="{% url 'webui:flow_definition_save' info.id %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="scope" value="{{ info.scope_key }}">
+                    <div class="flow-panel-head">
+                        <span class="flow-panel-title">Source</span>
+                        <span class="flow-muted">Saved only if it validates. Kind follows <code>type:</code>.</span>
+                    </div>
+                    {% if error %}<div class="webui-error flow-form-error" role="alert">{{ error }}</div>{% endif %}
+                    <textarea id="flow-source-text" name="source" class="flow-source" rows="30" spellcheck="false"{% if not info.editable %} readonly{% endif %}>{{ source }}</textarea>
+                    {% if info.editable %}
+                    <div class="flow-source-actions">
+                        <button class="webui-primary-btn" type="submit">Save</button>
+                    </div>
+                    {% else %}
+                    <div class="flow-muted">This definition is read-only here.</div>
+                    {% endif %}
+                </form>
             </div>
         </div>
     </div>
 </div>
-{% if info.editable %}
 <script>
 (function () {
-    var button = document.querySelector('[data-flow-edit]');
-    var form = document.getElementById('flow-source');
+    var root = document.querySelector('[data-flow-root]');
+    if (!root) return;
+    var buttons = root.querySelectorAll('[data-flow-mode-btn]');
+    var panes = root.querySelectorAll('[data-flow-pane]');
     var textarea = document.getElementById('flow-source-text');
-    if (!button || !form || !textarea) return;
-    button.addEventListener('click', function () {
-        textarea.focus({preventScroll: true});
-        form.scrollIntoView({behavior: 'smooth', block: 'start'});
-        form.classList.add('flow-editing');
-        window.setTimeout(function () {
-            form.classList.remove('flow-editing');
-        }, 1200);
+    function show(mode) {
+        panes.forEach(function (pane) {
+            pane.hidden = pane.getAttribute('data-flow-pane') !== mode;
+        });
+        buttons.forEach(function (button) {
+            var active = button.getAttribute('data-flow-mode-btn') === mode;
+            button.classList.toggle('active', active);
+            button.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+    }
+    buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            var mode = button.getAttribute('data-flow-mode-btn');
+            show(mode);
+            if (mode === 'source' && textarea) {
+                textarea.focus({preventScroll: true});
+                textarea.scrollIntoView({behavior: 'smooth', block: 'center'});
+            }
+        });
     });
+    show(root.getAttribute('data-flow-mode') || 'view');
+    if (window.location.hash === '#source') show('source');
 })();
 </script>
-{% endif %}
 {% endblock %}

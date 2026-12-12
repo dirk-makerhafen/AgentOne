@@ -1,0 +1,27 @@
+<div class="flow-io-band{% if band_class %} {{ band_class }}{% endif %}">
+    <div class="flow-io-group">
+        <span class="flow-io-label">Inputs</span>
+        <div class="flow-io-list">
+            {% for input in card.inputs %}
+            <span class="flow-io-item"{% if input.description %} title="{{ input.description }}"{% endif %}>
+                <span class="flow-io-name">{{ input.name }}</span><span class="flow-io-type">{{ input.type }}{% if not input.required %}?{% endif %}</span>
+            </span>
+            {% empty %}
+            <span class="flow-io-empty">—</span>
+            {% endfor %}
+        </div>
+    </div>
+    <span class="flow-io-arrow" aria-hidden="true">→</span>
+    <div class="flow-io-group flow-io-group-outputs">
+        <span class="flow-io-label">Outputs</span>
+        <div class="flow-io-list">
+            {% for output in card.outputs %}
+            <span class="flow-io-item"{% if output.description %} title="{{ output.description }}"{% endif %}>
+                <span class="flow-io-name">{{ output.name }}</span><span class="flow-io-type">{{ output.type }}</span>
+            </span>
+            {% empty %}
+            <span class="flow-io-empty">—</span>
+            {% endfor %}
+        </div>
+    </div>
+</div>

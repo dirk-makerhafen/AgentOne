@@ -157,7 +157,9 @@ steps:
 | `{{ workflow_id }}` | the workflow id |
 
 Reserved names are not declared and must not appear as inputs. A literal `{{`
-is written `\{{`, wherever `{{ }}` is rendered (including gate texts).
+in a workflow value or gate text is written `\{{`. Task bodies are Jinja2
+templates with their own rules; there literal template syntax uses
+`{% raw %}{{ ... }}{% endraw %}`.
 
 > `steps.<id>.output` means the target's single unnamed `output:`. For named
 > outputs — even a single named output — use `steps.<id>.outputs.<name>`.

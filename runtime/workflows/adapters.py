@@ -22,7 +22,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from runtime.workflows import dispatch, references, registry
+from runtime.workflows import dispatch, registry, templating
 from runtime.workflows.definitions import TaskDef
 from runtime.workflows.errors import DefinitionError
 from runtime.workflows.types import render_env_value
@@ -45,9 +45,8 @@ def base_values(task: TaskDef, values: dict[str, Any], folder: Path) -> dict[str
 
 
 def render_body(task: TaskDef, values: dict[str, Any]) -> str:
-    """Render ``{{ }}`` placeholders in the body (prompt/agent)."""
-    rendered = references.render(task.body, lambda expr: values.get(expr))
-    return str(rendered)
+    """Render the Jinja2 body of a ``prompt``/``agent`` task."""
+    return templating.render_body(task.body, values, name=str(task.file))
 
 
 # ---------------------------------------------------------------------------

@@ -6,6 +6,13 @@ Definitions are folders under a scope's workflows folder holding exactly one of
 their ``workflow_dir`` overrides).  Only the user scope is editable from the UI
 for now; the repo, projects and workspaces are read-only here.
 
+Definitions nest: a workflow can keep its steps in child folders that are
+themselves definitions (``timeline/daily_summary/find_stall``).  The catalog
+page lists only the outermost definition of such a tree - the first folder on
+the path that holds a ``task.md`` / ``workflow.md`` - so a workflow and its
+steps appear as one entry, not several.  ``find`` still resolves any folder,
+nested or not, because runs reference steps by their full id.
+
 Saving validates the source in a temporary folder before anything is written, so
 a broken draft never replaces a working definition.
 """
@@ -62,7 +69,9 @@ class DefinitionInfo:
     editable: bool
     step_count: int = 0
     error: str | None = None
+    warnings: list[str] = field(default_factory=list)
     inputs: list[dict[str, Any]] = field(default_factory=list)
+    outputs: list[dict[str, Any]] = field(default_factory=list)
     scope_key: str = ""
     scope_label: str = ""
     scope_path: str = ""
@@ -196,39 +205,70 @@ def _id_for(folder: Path, root: Path) -> str:
     return Path(folder).relative_to(root).as_posix()
 
 
-def _folders(root: DefinitionRoot) -> list[Path]:
+def _folders(root: DefinitionRoot, *, top_level_only: bool = True) -> list[Path]:
+    """Definition folders in *root*, outermost only unless *top_level_only*.
+
+    A folder is nested when an ancestor folder (inside the root) also holds a
+    definition file; such a folder is a step of that ancestor, not a catalog
+    entry of its own.
+    """
     if not root.path.is_dir():
         return []
-    return sorted(
+    folders = sorted(
         {path.parent for name in (TASK_FILE, WORKFLOW_FILE) for path in root.path.rglob(name)}
     )
+    if top_level_only:
+        folders = [folder for folder in folders if not _is_nested(folder, root.path)]
+    return folders
+
+
+def _is_nested(folder: Path, root_path: Path) -> bool:
+    """True when a definition lives in one of *folder*'s ancestors inside the root."""
+    root_path = Path(root_path)
+    try:
+        relative = Path(folder).relative_to(root_path)
+    except ValueError:
+        return False
+    for ancestor in relative.parents:
+        if ancestor == Path("."):
+            return False
+        candidate = root_path / ancestor
+        if (candidate / TASK_FILE).is_file() or (candidate / WORKFLOW_FILE).is_file():
+            return True
+    return False
 
 
 def list_definitions(
     *, database: bool = False, roots: list[DefinitionRoot] | None = None
 ) -> list[DefinitionInfo]:
-    """Every definition in every root; the first root wins on id clashes."""
+    """Every top-level definition in every root; the first root wins on id clashes."""
+    candidates = roots if roots is not None else search_roots(database=database)
+    resolver = _resolver(candidates)
     seen: set[str] = set()
     infos: list[DefinitionInfo] = []
-    for root in roots if roots is not None else search_roots(database=database):
+    for root in candidates:
         for folder in _folders(root):
             definition_id = _id_for(folder, root.path)
             if definition_id in seen:
                 continue
             seen.add(definition_id)
-            infos.append(describe(folder, definition_id, root))
+            infos.append(describe(folder, definition_id, root, resolver=resolver))
     return infos
 
 
 def list_groups(*, database: bool = False) -> list[DefinitionGroup]:
-    """Definitions grouped by root, without id shadowing.
+    """Top-level definitions grouped by root, without id shadowing.
 
-    Empty scopes are omitted.  This is what the catalog page shows so the same
-    id can be inspected in two scopes before filtering exists.
+    Empty scopes are omitted.  Nested step definitions are left out: the
+    workflow that owns them is their catalog entry.
     """
+    resolver = _resolver(search_roots(database=database))
     groups: list[DefinitionGroup] = []
     for root in display_roots(database=database):
-        definitions = [describe(folder, _id_for(folder, root.path), root) for folder in _folders(root)]
+        definitions = [
+            describe(folder, _id_for(folder, root.path), root, resolver=resolver)
+            for folder in _folders(root)
+        ]
         if definitions:
             groups.append(DefinitionGroup(root=root, definitions=definitions))
     return groups
@@ -238,8 +278,20 @@ def flatten_groups(groups: list[DefinitionGroup]) -> list[DefinitionInfo]:
     return [info for group in groups for info in group.definitions]
 
 
-def describe(folder: Path, definition_id: str, root: DefinitionRoot) -> DefinitionInfo:
-    """Summary of one folder; a broken definition is listed with its error."""
+def describe(
+    folder: Path,
+    definition_id: str,
+    root: DefinitionRoot,
+    *,
+    resolver=None,
+) -> DefinitionInfo:
+    """Summary of one folder, including full validation and warnings.
+
+    Parsing problems and semantic problems (unknown step targets, missing
+    references, type mismatches) both land in ``error``; authoring mistakes
+    that still run are collected in ``warnings``.  A broken definition is
+    listed with its error instead of being hidden.
+    """
     info = DefinitionInfo(
         id=definition_id,
         kind=_kind_of(folder),
@@ -269,6 +321,18 @@ def describe(folder: Path, definition_id: str, root: DefinitionRoot) -> Definiti
     else:
         info.step_count = len(definition.steps)
     info.inputs = input_fields(definition)
+    info.outputs = output_fields(definition)
+    try:
+        info.warnings = validate.warnings_for(definition)
+    except Exception:  # pylint: disable=broad-exception-caught
+        info.warnings = []
+    try:
+        if isinstance(definition, TaskDef):
+            validate.validate_task(definition)
+        else:
+            validate.validate_workflow(definition, resolver or _resolver())
+    except Exception as exc:  # pylint: disable=broad-exception-caught
+        info.error = str(exc)
     return info
 
 
@@ -276,21 +340,33 @@ def find(
     definition_id: str, *, database: bool = False, roots: list[DefinitionRoot] | None = None
 ) -> DefinitionInfo:
     """The definition with *definition_id*, from the first root that has it."""
-    for root in roots if roots is not None else search_roots(database=database):
+    candidates = roots if roots is not None else search_roots(database=database)
+    resolver = _resolver(candidates)
+    for root in candidates:
         folder = root.path / definition_id
         if (folder / TASK_FILE).is_file() or (folder / WORKFLOW_FILE).is_file():
-            return describe(folder, definition_id, root)
+            return describe(folder, definition_id, root, resolver=resolver)
     raise DefinitionError(f"workflow definition {definition_id!r} not found")
 
 
-def find_in_root(definition_id: str, root: DefinitionRoot | None) -> DefinitionInfo:
-    """The definition with *definition_id* in exactly *root*."""
+def find_in_root(
+    definition_id: str,
+    root: DefinitionRoot | None,
+    *,
+    roots: list[DefinitionRoot] | None = None,
+) -> DefinitionInfo:
+    """The definition with *definition_id* in exactly *root*.
+
+    *roots* (search order, most specific first) is used to resolve step targets
+    for validation; without it only the non-database roots are considered.
+    """
     folder = root.path / definition_id if root is not None else None
     if folder is None or not (
         (folder / TASK_FILE).is_file() or (folder / WORKFLOW_FILE).is_file()
     ):
         raise DefinitionError(f"workflow definition {definition_id!r} not found")
-    return describe(folder, definition_id, root)
+    resolver = _resolver(roots if roots is not None else definition_roots())
+    return describe(folder, definition_id, root, resolver=resolver)
 
 
 def read_source(folder: Path) -> str:
@@ -436,6 +512,27 @@ def input_fields(definition: Definition) -> list[dict[str, Any]]:
             }
         )
     return rows
+
+
+def output_fields(definition: Definition) -> list[dict[str, Any]]:
+    """Declared outputs as label rows (name, type, description)."""
+    if isinstance(definition, TaskDef):
+        if definition.output is not None:
+            return [
+                {
+                    "name": "result",
+                    "type": definition.output.type,
+                    "description": definition.output.description,
+                }
+            ]
+        return [
+            {"name": name, "type": spec.type, "description": spec.description}
+            for name, spec in definition.outputs.items()
+        ]
+    return [
+        {"name": name, "type": binding.type, "description": binding.description}
+        for name, binding in definition.outputs.items()
+    ]
 
 
 def graph_layers(definition: WorkflowDef) -> list[list[str]]:

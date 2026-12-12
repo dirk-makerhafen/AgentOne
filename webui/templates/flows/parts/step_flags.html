@@ -1,0 +1,9 @@
+{% if step.needs or step.is_map or step.when or step.retry_attempts > 1 or step.on_error %}
+<div class="flow-step-flags">
+    {% if step.needs %}<span class="flow-step-flag">after {{ step.needs|join:", " }}</span>{% endif %}
+    {% if step.is_map %}<span class="flow-step-flag">per item · {{ step.as_name }}{% if step.concurrency > 1 %} · ×{{ step.concurrency }}{% endif %}</span>{% endif %}
+    {% if step.when %}<span class="flow-step-flag" title="{{ step.when }}">when {{ step.when|truncatechars:48 }}</span>{% endif %}
+    {% if step.retry_attempts > 1 %}<span class="flow-step-flag">retry ×{{ step.retry_attempts }}</span>{% endif %}
+    {% if step.on_error %}<span class="flow-step-flag">on error: {{ step.on_error }}</span>{% endif %}
+</div>
+{% endif %}

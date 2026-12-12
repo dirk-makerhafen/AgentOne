@@ -1,10 +1,13 @@
 """``{{ }}`` reference parsing, typing and interpolation.
 
-Rules (``08-task-format.md`` §5, ``09-workflow-format.md`` §4):
+Rules (``docs/workflows/task-format.md``, ``docs/workflows/workflow-format.md``):
 
 * a value that is **exactly one** reference keeps the referenced type,
 * a reference inside larger text is interpolated as text,
 * a literal ``{{`` is written ``\\{{``.
+
+Task bodies are Jinja2 templates instead (``templating.py``); this module
+renders workflow values and gate texts.
 """
 from __future__ import annotations
 

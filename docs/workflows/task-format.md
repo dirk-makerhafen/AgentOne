@@ -48,8 +48,8 @@ workflows/
 
 | Type | Implementation | Body | Typical use |
 |---|---|---|---|
-| `prompt` | exactly one LLM call, no tools, no session | prompt text | classify, summarise, extract, short answers |
-| `agent` | a fresh child agent session with tools | instruction | read/write files, research, multi-step work |
+| `prompt` | exactly one LLM call, no tools, no session | Jinja2 prompt | classify, summarise, extract, short answers |
+| `agent` | a fresh child agent session with tools | Jinja2 instruction | read/write files, research, multi-step work |
 | `script` | a subprocess | shell or Python script | deterministic work, file operations |
 
 The split is deliberately coarse: `prompt` is cheap and predictable, `agent`
@@ -57,7 +57,8 @@ may act, `script` is reproducible.
 
 In all three cases the **body is the implementation**:
 
-- `prompt` / `agent`: prose with `{{input}}` substitution.
+- `prompt` / `agent`: a Jinja2 template; `{{ input }}` variables plus
+  `{% if %}` / `{% for %}` control flow.
 - `script`: a complete script that reads inputs from environment variables
   (`TASK_INPUT_*`), not from placeholders.
 
@@ -177,6 +178,11 @@ These values are always available in the body and are **not** declared:
 Declaring a reserved name as an input is an error. In a `script` body they are
 environment variables (`WORKSPACE_ROOT`, `TASK_DIR`, `TASK_ID`) instead of
 `{{ }}` names.
+
+`prompt` / `agent` bodies are Jinja2 templates: inputs and reserved names are
+plain template variables (`{{ task_dir }}`). Input names `true`, `false`,
+`none`, `loop`, `inputs` and `steps` are rejected because they collide with
+Jinja syntax or the workflow reference namespaces.
 
 ### Paths
 
@@ -402,12 +408,42 @@ Print only the category.
 
 - Exactly one LLM call.
 - No tools, no filesystem, no session.
-- The body is rendered with the inputs.
-- Body placeholders use the **bare input name** (`{{text}}`), plus the reserved
-  names (`{{workspace_root}}`, `{{task_dir}}`, `{{task_id}}`).
-- A literal `{{` is written `\{{`. The renderer removes the backslash and
-  leaves the rest unchanged, so prompt examples and Jinja/Mustache snippets
-  stay intact.
+- The body is a **Jinja2 template** rendered with the inputs.
+- Variables use the **bare input name** (`{{ text }}`), plus the reserved names
+  (`{{ workspace_root }}`, `{{ task_dir }}`, `{{ task_id }}`).
+- Unknown variables and template syntax errors are rejected before dispatch.
+  `{% include %}`, `{% import %}` and `{% extends %}` are not allowed.
+- For literal template syntax (an example prompt, a code snippet), use a raw
+  block: `{% raw %}{{ example }}{% endraw %}`.
+
+### Control flow in a body
+
+`prompt` and `agent` bodies may branch and loop over their inputs:
+
+````markdown
+---
+type: agent
+inputs:
+  mode:
+    type: str
+    default: full
+  files:
+    type: list[path]
+---
+{% if mode == 'full' %}
+Review every file:
+{% for f in files %}
+- {{ f }}
+{% endfor %}
+{% else %}
+Only summarise the change set.
+{% endif %}
+````
+
+- Standard Jinja syntax: `{{ }}` output, `{% %}` statements, `{# #}` comments.
+- `loop.index`, `loop.first`, `{% set %}` and Jinja filters are available.
+- This only shapes the **text** that is dispatched. A body conditional cannot
+  prevent the task from running; use `when:` in the workflow for that.
 
 ---
 
@@ -433,8 +469,9 @@ Finish by calling final_result with the path of the new file.
 ```
 
 - A fresh child agent session with tools, working directory = workspace root.
-- The body is the instruction; it must be **self-contained**, because the child
-  sees nothing of the caller's chat and steps share no context with each other.
+- The body is a Jinja2 template (same rules as a prompt body), rendered into
+  the instruction. It must be **self-contained**, because the child sees
+  nothing of the caller's chat and steps share no context with each other.
 - Optional: `model`, `tools`, `max_steps`, `agent`.
 - The engine prepends a short contract telling the agent that nobody reads chat
   output and that it must finish with the `final_result` tool.
@@ -468,7 +505,8 @@ Checked before dispatch (`validate_task`):
 - `script`: `shell` and `cwd` are valid; `model`/`tools`/`max_steps` are not set,
 - `prompt`/`agent`: `shell` and `cwd` are not set; `tools` is not set on
   `prompt`; `model` is `default`; `max_steps` ≥ 1,
-- prompt/agent bodies only reference declared inputs or reserved names,
+- prompt/agent body templates compile, reference only declared inputs or
+  reserved names, and do not include/import/extend another template,
 - the body is not empty.
 
 | Situation | Behaviour |
@@ -477,7 +515,7 @@ Checked before dispatch (`validate_task`):
 | unknown task type | error before dispatch |
 | required input missing | error before dispatch |
 | unknown input | error before dispatch |
-| unknown body placeholder | error before dispatch |
+| unknown template variable or syntax error | error before dispatch |
 | `output` and `outputs` together | error before dispatch |
 | reserved name declared as input | error before dispatch |
 | script exit ≠ 0 | `ok=False`, stderr in the error |

@@ -8,7 +8,7 @@ from __future__ import annotations
 import re
 from typing import Any, Callable
 
-from runtime.workflows import expressions, references
+from runtime.workflows import expressions, references, templating
 from runtime.workflows.definitions import (
     UNSET,
     Definition,
@@ -29,6 +29,27 @@ WORKFLOW_RESERVED = ("workspace_root", "workflow_dir", "workflow_id")
 _SHELLS = ("bash", "zsh", "sh", "python3")
 _CWDS = ("workspace", "task")
 _ON_ERROR = ("fail", "continue")
+
+#: Frontmatter keys the parser understands; anything else is ignored there, so
+#: a typo (``ouputs:``) silently drops declarations.  Reported as a warning.
+TASK_FRONTMATTER = frozenset(
+    {
+        "type",
+        "title",
+        "description",
+        "inputs",
+        "output",
+        "outputs",
+        "timeout",
+        "cwd",
+        "shell",
+        "model",
+        "tools",
+        "max_steps",
+        "agent",
+    }
+)
+WORKFLOW_FRONTMATTER = frozenset({"type", "title", "description", "inputs", "outputs"})
 
 #: Types that are textually interchangeable (input type checking only).
 _TEXT_LIKE = {"str", "path"}
@@ -73,6 +94,10 @@ def validate_task(definition: TaskDef) -> None:
         if name in TASK_RESERVED:
             raise WorkflowValidationError(
                 f"{definition.file}: {name!r} is a reserved name and cannot be an input"
+            )
+        if definition.type != "script" and name in templating.FORBIDDEN_INPUT_NAMES:
+            raise WorkflowValidationError(
+                f"{definition.file}: input name {name!r} cannot be used in a Jinja body"
             )
         if not is_known(spec.type) or spec.type == "none":
             raise WorkflowValidationError(
@@ -141,18 +166,7 @@ def validate_task(definition: TaskDef) -> None:
 
 def _validate_task_placeholders(definition: TaskDef) -> None:
     allowed = set(definition.inputs) | set(TASK_RESERVED)
-    for expression in references.template_references(definition.body):
-        ref = references.checked_reference(expression, f"{definition.file}: body")
-        if ref.kind == "step":
-            raise WorkflowValidationError(
-                f"{definition.file}: body reference {{{{{expression}}}}} — "
-                "a task cannot reference workflow steps"
-            )
-        if ref.name not in allowed:
-            raise WorkflowValidationError(
-                f"{definition.file}: body reference {{{{{expression}}}}} is not a "
-                f"declared input (inputs: {', '.join(sorted(allowed)) or 'none'})"
-            )
+    templating.validate_body(definition.body, allowed, name=str(definition.file))
 
 
 # ---------------------------------------------------------------------------
@@ -211,6 +225,75 @@ def validate_workflow(definition: WorkflowDef, resolve: Resolver) -> None:
     _validate_when(definition, step_ids)
     _validate_graph(definition, step_ids)
     _validate_workflow_outputs(definition, step_ids)
+
+
+# ---------------------------------------------------------------------------
+# warnings (non-fatal authoring issues)
+# ---------------------------------------------------------------------------
+
+def warnings_for(definition: Definition) -> list[str]:
+    """Non-fatal authoring problems; a definition with warnings still runs.
+
+    Catches mistakes that the parser tolerates: unknown frontmatter keys (a
+    typo drops the declaration silently) and declared inputs that nothing uses.
+    """
+    warnings: list[str] = []
+    known = TASK_FRONTMATTER if isinstance(definition, TaskDef) else WORKFLOW_FRONTMATTER
+    for key in sorted(definition.frontmatter):
+        if key not in known:
+            warnings.append(f"unknown frontmatter key {key!r}")
+    used = _used_input_names(definition)
+    if used is not None:
+        for name in definition.inputs:
+            if name not in used:
+                warnings.append(f"input {name!r} is declared but never used")
+    return warnings
+
+
+def _used_input_names(definition: Definition) -> set[str] | None:
+    """Input names a definition demonstrably uses, or ``None`` when unknown.
+
+    Script bodies read inputs from the environment, so they cannot be checked.
+    """
+    used: set[str] = set()
+    if isinstance(definition, TaskDef):
+        if definition.type not in ("prompt", "agent"):
+            return None
+        return templating.used_names(definition.body)
+    for step in definition.steps:
+        _collect_input_refs(step.inputs, used, plain_names=False)
+        if step.map_template:
+            _collect_input_refs(step.map_template, used, plain_names=False)
+        if step.when:
+            _collect_when_inputs(step.when, used)
+    for binding in definition.outputs.values():
+        _collect_input_refs(binding.from_expr, used, plain_names=False)
+    return used
+
+
+def _collect_input_refs(value: Any, used: set[str], *, plain_names: bool = True) -> None:
+    try:
+        found = references.template_references(value)
+    except references.ReferenceError:
+        return
+    for expression in found:
+        try:
+            ref = references.parse_reference(expression)
+        except references.ReferenceError:
+            continue
+        if ref.kind == "input" or (plain_names and ref.kind == "name"):
+            used.add(ref.name)
+
+
+def _collect_when_inputs(value: str, used: set[str]) -> None:
+    try:
+        expression = references.single_expression(value, "when")
+        paths = expressions.references(expression)
+    except (references.ReferenceError, expressions.ExpressionError):
+        return
+    for path in paths:
+        if path.startswith("inputs."):
+            used.add(path.split(".", 1)[1])
 
 
 def _validate_inputs(

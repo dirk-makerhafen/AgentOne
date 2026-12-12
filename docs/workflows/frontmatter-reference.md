@@ -223,10 +223,16 @@ Type compatibility for a reference feeding an input:
 | `{{ workflow_dir }}`, `{{ workflow_id }}` | workflow folder / id | workflows |
 | `{{ name }}` | bare declared input | `task.md` bodies only |
 
+`prompt` / `agent` bodies are Jinja2 templates: they use the bare names above
+plus `{% if %}` / `{% for %}` control flow, and cannot use `inputs.` or `steps.`
+(those are workflow forms).
+
 - A value that is **exactly one** reference keeps the referenced type.
 - A reference inside larger text is interpolated as text and is only allowed
   for `str`, `path`, `json` targets (and gate texts).
-- `\{{` renders a literal `{{`.
+- `\{{` renders a literal `{{` in workflow values and gate texts. Task bodies
+  are Jinja2 templates; there literal template syntax uses
+  `{% raw %}{{ ... }}{% endraw %}`.
 - `when` and `map` must each be exactly one `{{ }}` expression.
 - `when` on a `map` step is evaluated once and must not reference `as`.
 - A workflow output's `from` must reference `steps.*` or `inputs.*`; reserved

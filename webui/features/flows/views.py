@@ -45,14 +45,15 @@ def _pop_flash(request) -> dict | None:
 
 
 def _definition_or_404(definition_id: str, scope_key: str | None = None):
+    roots = catalog.search_roots(database=True)
     try:
         validate.validate_definition_id(definition_id)
         if scope_key:
             root = catalog.root_by_key(scope_key, database=True)
             if root is None:
                 raise Http404(f"unknown definition scope {scope_key!r}")
-            return catalog.find_in_root(definition_id, root)
-        return catalog.find(definition_id, database=True)
+            return catalog.find_in_root(definition_id, root, roots=roots)
+        return catalog.find(definition_id, database=True, roots=roots)
     except (DefinitionError, WorkflowValidationError) as exc:
         raise Http404(str(exc)) from exc
 
@@ -145,39 +146,31 @@ def _inputs_from_post(fields: list[dict], post) -> dict:
     return values
 
 
-def _outputs_of(definition) -> list[dict]:
-    from runtime.workflows.definitions import TaskDef
-
-    if isinstance(definition, TaskDef):
-        if definition.output is not None:
-            return [{"name": "result", "type": definition.output.type, "description": definition.output.description}]
-        return [{"name": name, "type": spec.type, "description": spec.description} for name, spec in definition.outputs.items()]
-    return [
-        {"name": name, "type": binding.type, "description": binding.description}
-        for name, binding in definition.outputs.items()
-    ]
-
-
 def _render_definition(request, info, *, source: str, error: str = ""):
-    layers: list = []
     steps: list = []
-    outputs: list = []
+    body: dict | None = None
     definition_error = info.error or ""
-    if not definition_error:
+    try:
         definition = load_definition(info.folder)
-        layers, steps = presenters.definition_layers(definition)
-        outputs = _outputs_of(definition)
+    except Exception:  # pylint: disable=broad-exception-caught
+        definition = None
+    if definition is not None:
+        steps = presenters.definition_steps(
+            definition, catalog.search_roots(database=True)
+        )
+        body = presenters.definition_body(definition)
     observed = FlowObservables()
     recent = observed.runs_of(info.id, limit=10).rows
     summaries = observed.run_summaries([row.pk for row in recent]).value
     context = {
         "info": presenters.definition_card(info),
+        "status": presenters.definition_status(info),
         "source": source,
         "error": error,
         "definition_error": definition_error,
+        "start_mode": "source" if error or definition is None else "view",
         "inputs": info.inputs,
-        "outputs": outputs,
-        "layers": layers,
+        "body": body,
         "steps": steps,
         "recent_runs": [
             presenters.run_summary(row, summaries.get(row.pk, {}), False) for row in recent

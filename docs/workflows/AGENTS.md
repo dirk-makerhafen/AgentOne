@@ -111,6 +111,11 @@ Finish by calling final_result with the path of the new file.
 Agent instructions must be **self-contained**: the agent does not see the
 user's chat or other steps.
 
+Both `prompt` and `agent` bodies are **Jinja2 templates**: `{{ input }}` renders
+a declared input or reserved name, and `{% if %}` / `{% for %}` add control
+flow. Unknown variables are an error before dispatch. A body conditional only
+shapes the text; to skip a step entirely use `when` in the workflow.
+
 ### Task frontmatter fields
 
 | Field | Required | Meaning |
