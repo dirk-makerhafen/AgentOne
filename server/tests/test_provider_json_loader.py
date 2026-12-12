@@ -59,6 +59,45 @@ class ProviderJsonLoaderTest(TestCase):
         count = load_providers_json(self.providers, self.free, details, **kwargs)
         return count, details
 
+    def test_common_model_card_supplies_raw_facts(self):
+        _write_json(self.providers / "example" / "example.json", _provider("example"))
+        _write_json(
+            self.providers / "example" / "test-model.json",
+            {
+                "_generated_by": "registry.catalog",
+                "provider": "example",
+                "model": "test-model",
+                "provider_model_ids": ["test-model-2026"],
+                "context_window": 65536,
+            },
+        )
+        _write_json(
+            self._tmp / "models" / "test-model.json",
+            {
+                "_generated_by": "registry.catalog",
+                "slug": "test-model",
+                "name": "Test Model",
+                "developer": "TestDev",
+                "context_window": 131072,
+                "max_output_tokens": 8192,
+                "tool_call": True,
+                "aliases": ["test-model", "test-model-2026"],
+            },
+        )
+
+        count, _ = self._load()
+        self.assertEqual(count, 1)
+        raw = RawModel.objects.get(slug="test-model")
+        self.assertEqual(raw.name, "Test Model")
+        self.assertEqual(raw.developer, "TestDev")
+        self.assertEqual(raw.context_length, 131072)
+        self.assertTrue(raw.supports_tool_call)
+        offering = AiModelOffering.objects.get(api_provider__slug="example")
+        self.assertEqual(offering.model_id, raw.pk)
+        self.assertEqual(offering.provider_model_id, "test-model-2026")
+        self.assertEqual(offering.context_window_override, 65536)
+        self.assertEqual(offering.name, "Test Model")
+
     def test_provider_and_model_upsert_with_exact_rank(self):
         _write_json(self.providers / "example" / "example.json", _provider("example"))
         _write_json(

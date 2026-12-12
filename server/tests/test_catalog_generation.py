@@ -10,6 +10,7 @@ from registry.catalog.dates import parse_date, subtract_months
 from registry.catalog.normalize import (
     GENERATED_BY,
     canonical_model_slug,
+    dedupe_sources,
     parse_budget_limits,
     parse_rate_limit,
     parse_size,
@@ -41,9 +42,32 @@ def test_canonical_model_slug_variants():
         "claude-3.5-sonnet": "claude-3-5-sonnet",
         "gpt-5.2": "gpt-5-2",
         "GLM-4.7-Air": "glm-4-7-air",
+        # A namespaced lane/variant final keeps the namespace.
+        "z-image/base": "z-image-base",
+        "vaaya/cheap": "vaaya-cheap",
+        "openrouter/free": "openrouter-free",
+        "kilo-auto/free": "kilo-auto-free",
+        "fastrouter/auto": "fastrouter-auto",
+        "openai/chat-latest": "openai-chat-latest",
+        "z-ai/glm-latest": "z-ai-glm-latest",
+        "minimax/minimax-latest": "minimax-latest",
+        # Size/context colon tags are identity, not access suffixes.
+        "mistral:7b": "mistral-7b",
+        "llama3.2:3b": "llama3-2-3b",
+        "deepseek-r1:8b": "deepseek-r1-8b",
+        "anthropic/claude-opus-4.6:thinking:max": "claude-opus-4-6",
+        "infinite:small:vision": "infinite-small",
+        "qwen/qwen3:free": "qwen3",
     }
     for raw, expected in cases.items():
         assert canonical_model_slug(raw) == expected
+
+    # An unnamespaced generic ID is scoped to the provider that reported it.
+    assert canonical_model_slug("auto", provider_slug="aihubmix") == "aihubmix-auto"
+    assert canonical_model_slug("search", provider_slug="moark") == "moark-search"
+    assert canonical_model_slug("gpt-chat-latest", provider_slug="aihubmix") == (
+        "aihubmix-gpt-chat-latest"
+    )
 
 
 def test_provider_alias_resolution():
@@ -56,6 +80,18 @@ def test_provider_alias_resolution():
     assert resolve_provider_slug("llm7-io", "LLM7.io") == "llm7"
     assert resolve_provider_slug("ovhcloud", "OVHcloud") == "ovhcloud-ai-endpoints"
     assert resolve_provider_slug("new-provider", "New Provider") == "new-provider"
+
+
+def test_dedupe_sources_keeps_one_entry_per_provider_side_id():
+    sources = [
+        {"source": "provider-models-api", "provider": "meganova", "raw_id": "moonshotai/Kimi-K2.5"},
+        {"source": "opencode-models-api", "provider": "meganova", "raw_id": "moonshotai/Kimi-K2.5"},
+        {"source": "opencode-models-api", "provider": "meganova", "raw_id": "moonshotai/Kimi-K2.5-fast"},
+    ]
+    assert dedupe_sources(sources) == [
+        {"source": "opencode-models-api", "provider": "meganova", "raw_id": "moonshotai/Kimi-K2.5"},
+        {"source": "opencode-models-api", "provider": "meganova", "raw_id": "moonshotai/Kimi-K2.5-fast"},
+    ]
 
 
 def test_parse_helpers():
@@ -93,6 +129,22 @@ def test_version_info_and_model_base():
     assert model_base("qwen3-235b") == "qwen3-235b-a22b"
     # A context length is not a date.
     assert model_base("llama3-70b-8192", {"release_date": "2024-04-18"}) == "llama3-70b-8192"
+    # A slug made only of modifier tokens (seen in provider /models feeds)
+    # must not index into an empty token list.
+    assert model_base("instruct") == "instruct"
+    assert version_info("vision").base == "vision"
+    # Cloud deployment regions are variants of one model card.
+    assert model_base("claude-haiku-4-5-us-east-1") == "claude-haiku-4-5"
+    assert model_base("claude-fable-5@eu") == "claude-fable-5"
+    assert model_base("gpt-4o-2024-08-06-global") == "gpt-4o"
+    # Stripping a version/modifier must not erase a family-only identity.
+    assert model_base("deepseek-v3-2") == "deepseek-v3-2"
+    assert model_base("qwen-turbo") == "qwen-turbo"
+    assert model_base("gemini-exp-1114") == "gemini-exp-1114"
+    assert model_base("kimi-thinking") == "kimi-thinking"
+    # Real family variants still consolidate.
+    assert model_base("glm-5-turbo") == "glm-5"
+    assert model_base("claude-sonnet-4-5-20250929") == "claude-sonnet-4-5"
 
 
 def _opencode_bundle() -> SourceBundle:
@@ -470,7 +522,7 @@ def test_sync_dataset_writes_local_files_and_prunes_legacy_models(tmp_path):
     card.write_text("---\nname: Groq\n---\n", encoding="utf-8")
 
     summary = sync_dataset(providers, models, tmp_path)
-    assert summary["written"] == 6
+    assert summary["written"] == 10
     assert summary["removed"] == 2
     assert not stale.exists()
     assert not legacy.exists()
@@ -478,10 +530,20 @@ def test_sync_dataset_writes_local_files_and_prunes_legacy_models(tmp_path):
     assert manual_md.exists()
     assert card.exists()
     assert (tmp_path / "providers" / "groq" / "deepseek-v4-flash.json").exists()
+    common = tmp_path / "models" / "deepseek-v4-flash.json"
+    assert common.exists()
+    common_record = json.loads(common.read_text(encoding="utf-8"))
+    assert common_record["slug"] == "deepseek-v4-flash"
+    assert common_record["context_window"] == 131072
+    offering = json.loads(
+        (tmp_path / "providers" / "groq" / "deepseek-v4-flash.json").read_text(encoding="utf-8")
+    )
+    assert offering["model"] == "deepseek-v4-flash"
+    assert "context_window" not in offering  # matches the common baseline
 
     again = sync_dataset(providers, models, tmp_path)
     assert again["written"] == 0
-    assert again["unchanged"] == 6
+    assert again["unchanged"] == 10
 
 
 def test_sync_dataset_stamps_only_changed_records(tmp_path):
@@ -489,20 +551,25 @@ def test_sync_dataset_stamps_only_changed_records(tmp_path):
     first = "2026-11-24T00:00:00Z"
     second = "2026-11-25T00:00:00Z"
     provider_file = tmp_path / "providers" / "groq" / "groq.json"
-    model_file = tmp_path / "providers" / "groq" / "deepseek-v4-flash.json"
+    offering_file = tmp_path / "providers" / "groq" / "deepseek-v4-flash.json"
+    common_file = tmp_path / "models" / "deepseek-v4-flash.json"
 
     sync_dataset(providers, models, tmp_path, updated_at=first)
     assert json.loads(provider_file.read_text(encoding="utf-8"))[CATALOG_UPDATED_AT] == first
-    assert json.loads(model_file.read_text(encoding="utf-8"))[CATALOG_UPDATED_AT] == first
+    assert json.loads(offering_file.read_text(encoding="utf-8"))[CATALOG_UPDATED_AT] == first
+    assert json.loads(common_file.read_text(encoding="utf-8"))[CATALOG_UPDATED_AT] == first
 
     again = sync_dataset(providers, models, tmp_path, updated_at=second)
     assert again["written"] == 0
-    assert json.loads(model_file.read_text(encoding="utf-8"))[CATALOG_UPDATED_AT] == first
+    assert json.loads(common_file.read_text(encoding="utf-8"))[CATALOG_UPDATED_AT] == first
 
     models[("groq", "deepseek-v4-flash")]["context_window"] = 12345
     changed = sync_dataset(providers, models, tmp_path, updated_at=second)
     assert changed["written"] == 1
-    assert json.loads(model_file.read_text(encoding="utf-8"))[CATALOG_UPDATED_AT] == second
+    # The common card owns the baseline, so it is the file that changes; the
+    # offering now matches the new baseline and stays byte-identical.
+    assert json.loads(common_file.read_text(encoding="utf-8"))[CATALOG_UPDATED_AT] == second
+    assert json.loads(offering_file.read_text(encoding="utf-8"))[CATALOG_UPDATED_AT] == first
     assert json.loads(provider_file.read_text(encoding="utf-8"))[CATALOG_UPDATED_AT] == first
 
 
@@ -573,6 +640,7 @@ def test_sync_dataset_preserves_curated_provider_fields(tmp_path):
 def test_sync_dataset_dry_run_changes_nothing(tmp_path):
     providers, models = build_dataset(_opencode_bundle())
     summary = sync_dataset(providers, models, tmp_path, dry_run=True)
-    assert summary["written"] == 6
+    assert summary["written"] == 10
     assert summary["dry_run"] is True
     assert not (tmp_path / "providers" / "groq" / "deepseek-v4-flash.json").exists()
+    assert not (tmp_path / "models" / "deepseek-v4-flash.json").exists()

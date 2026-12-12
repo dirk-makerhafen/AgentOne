@@ -483,9 +483,10 @@ def test_sync_free_models_writes_and_prunes_only_free_generated_files(tmp_path):
     prepared = prepare_free_output(build_free_dataset(bundle, providers), providers, models)
 
     summary = sync_free_models(prepared["providers"], prepared["models"], tmp_path)
-    assert summary["written"] == 9  # four free-only providers + five model files
+    assert summary["written"] == 14  # four providers + five offerings + five common cards
     assert (tmp_path / "providers" / "opencode-zen" / "deepseek-v4-1-flash.json").exists()
     assert (tmp_path / "providers" / "groq" / "groq.json").exists()
+    assert (tmp_path / "models" / "deepseek-v4-1-flash.json").exists()
 
     stale = tmp_path / "providers" / "stale" / "stale.json"
     stale.parent.mkdir(parents=True)
@@ -506,4 +507,4 @@ def test_sync_free_models_writes_and_prunes_only_free_generated_files(tmp_path):
     assert normal.exists()
     assert manual.exists()
     assert again["written"] == 0
-    assert again["unchanged"] == 9
+    assert again["unchanged"] == 14

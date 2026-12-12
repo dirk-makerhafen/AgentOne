@@ -108,6 +108,33 @@ def test_apply_ranks_refresh_writes_all_provider_files_and_clears_blanks(tmp_pat
     assert "leaderboard_rank" not in json.loads(other.read_text(encoding="utf-8"))
 
 
+def test_apply_ranks_writes_common_card_once(tmp_path):
+    first = _write_model(tmp_path, "a", "alpha")
+    second = _write_model(tmp_path, "b", "alpha")
+    common = tmp_path / "models" / "alpha.json"
+    common.parent.mkdir(parents=True)
+    common.write_text(
+        json.dumps({
+            "_generated_by": "registry.catalog",
+            "slug": "alpha",
+            "name": "Alpha",
+            "aliases": ["alpha"],
+        }) + "\n",
+        encoding="utf-8",
+    )
+
+    matches = {"alpha": {"leaderboard_id": "Alpha-1", "leaderboard_rank": 5}}
+    summary = apply_ranks(tmp_path, matches, {"alpha": None}, clear_unranked=True)
+
+    assert summary["written"] == 1
+    card = json.loads(common.read_text(encoding="utf-8"))
+    assert card["leaderboard_id"] == "Alpha-1"
+    assert card["leaderboard_rank"] == 5
+    # Offerings are not rank targets anymore.
+    assert "leaderboard_rank" not in json.loads(first.read_text(encoding="utf-8"))
+    assert "leaderboard_rank" not in json.loads(second.read_text(encoding="utf-8"))
+
+
 def test_apply_ranks_refresh_is_idempotent(tmp_path):
     _write_model(tmp_path, "a", "alpha")
     matches = {"alpha": {"leaderboard_id": "Alpha-1", "leaderboard_rank": 5}}
@@ -225,7 +252,23 @@ def test_catalog_regeneration_preserves_rank_fields(tmp_path):
         tmp_path,
         dry_run=False,
     )
-    after = json.loads(model.read_text(encoding="utf-8"))
+    # The curated overlay moves from the legacy provider record to the common
+    # model card exactly once.
+    common = tmp_path / "models" / "alpha.json"
+    after = json.loads(common.read_text(encoding="utf-8"))
+    assert after["leaderboard_id"] == before["leaderboard_id"]
+    assert after["leaderboard_rank"] == before["leaderboard_rank"]
+    # An exact rank wins over a stale estimate (they are mutually exclusive).
+    assert "leaderboard_rank_estimated" not in after
+    offering = json.loads(model.read_text(encoding="utf-8"))
+    assert offering["model"] == "alpha"
+    assert "leaderboard_rank" not in offering
 
-    for field in ("leaderboard_id", "leaderboard_rank", "leaderboard_rank_estimated"):
-        assert after[field] == before[field]
+    again = sync_dataset(
+        {"a": {"_generated_by": "registry.catalog", "provider": "a", "name": "A"}},
+        {("a", "alpha"): expected_model},
+        tmp_path,
+        dry_run=False,
+    )
+    assert again["written"] == 0
+    assert json.loads(common.read_text(encoding="utf-8")) == after
