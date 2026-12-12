@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Writer: Palmyra X5",
+    "palmyra-x5",
+    "writer/palmyra-x5"
+  ],
+  "canonical_id": "writer/palmyra-x5",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1040000,
+  "description": "Palmyra X5 is Writer's most advanced model, purpose-built for building and scaling AI agents across the enterprise. It delivers industry-leading speed and efficiency on context windows up to 1 million...",
+  "max_output_tokens": 8192,
+  "name": "Writer: Palmyra X5",
+  "release_date": "2026-01-21",
+  "slug": "palmyra-x5",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

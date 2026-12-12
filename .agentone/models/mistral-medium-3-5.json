@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Mistral Medium 3.5",
+    "Mistral: Mistral Medium 3.5",
+    "Mistral: Mistral Medium 3.5 (batch)",
+    "mistral-medium-3-5",
+    "mistral-medium-3.5",
+    "mistralai/mistral-medium-3-5",
+    "mistralai/mistral-medium-3-5:batch",
+    "mistralai/mistral-medium-3.5",
+    "mistralai/mistral-medium-3.5:thinking"
+  ],
+  "canonical_id": "mistralai/mistral-medium-3-5",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Mistral Medium 3.5 is a frontier multimodal 128B model combining reasoning, coding, and instruction-following with strong agentic performance and efficient deployment.",
+  "max_output_tokens": 256000,
+  "name": "Mistral: Mistral Medium 3.5",
+  "release_date": "2026-04-30",
+  "slug": "mistral-medium-3-5",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

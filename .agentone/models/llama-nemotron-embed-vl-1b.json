@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Llama Nemotron Embed VL 1B v2",
+    "llama-nemotron-embed-vl-1b",
+    "llama-nemotron-embed-vl-1b-v2",
+    "nvidia/llama-nemotron-embed-vl-1b-v2"
+  ],
+  "canonical_id": "nvidia/llama-nemotron-embed-vl-1b-v2",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 10240,
+  "developer": "Meta",
+  "name": "Llama Nemotron Embed VL 1B v2",
+  "release_date": "2026-10-23",
+  "slug": "llama-nemotron-embed-vl-1b",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "llama-nemotron-embed-vl-1b-v2"
+  ]
+}

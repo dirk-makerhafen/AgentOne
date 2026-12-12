@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "azure/gpt-5.2@eastus2",
+    "gpt-5-2-eastus2"
+  ],
+  "canonical_id": "azure/gpt-5.2@eastus2",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 400000,
+  "description": "GPT-5.2 is the latest frontier-grade model in the GPT-5 series, offering stronger agentic and long context perfomance compared to GPT-5.1. It uses adaptive reasoning to allocate computation dynamically, responding quickly to simple queries while spending more depth on complex tasks.\n\nBuilt for broad task coverage, GPT-5.2 delivers consistent gains across math, coding, sciende, and tool calling workloads, with more coherent long-form answers and improved tool-use reliability.",
+  "max_output_tokens": 128000,
+  "release_date": "2025-12-10",
+  "slug": "gpt-5-2-eastus2",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

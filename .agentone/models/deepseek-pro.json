@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "DeepSeek: DeepSeek Pro Latest",
+    "deepseek-pro",
+    "~deepseek/deepseek-pro-latest"
+  ],
+  "canonical_id": "~deepseek/deepseek-pro-latest",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "This model always redirects to the latest model in the DeepSeek Pro family.\n\nThis alias currently points to DeepSeek: DeepSeek V4 Pro 0813 (`deepseek/deepseek-v4-pro-0813`).",
+  "max_output_tokens": 393216,
+  "name": "DeepSeek: DeepSeek Pro Latest",
+  "release_date": "2026-09-14",
+  "slug": "deepseek-pro",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

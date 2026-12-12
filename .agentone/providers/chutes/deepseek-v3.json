@@ -1,0 +1,28 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "cost": {
+    "cache_read": 0.095,
+    "input": 0.19,
+    "output": 0.87
+  },
+  "model": "deepseek-v3",
+  "provider": "chutes",
+  "provider_model_id": "deepseek-ai/DeepSeek-V3-0324-TEE",
+  "provider_model_ids": [
+    "deepseek-ai/DeepSeek-V3-0324-TEE",
+    "deepseek-ai/DeepSeek-V3"
+  ],
+  "sources": [
+    {
+      "provider": "chutes",
+      "raw_id": "deepseek-ai/DeepSeek-V3",
+      "source": "opencode-models-api"
+    },
+    {
+      "provider": "chutes",
+      "raw_id": "deepseek-ai/DeepSeek-V3-0324-TEE",
+      "source": "opencode-models-api"
+    }
+  ]
+}

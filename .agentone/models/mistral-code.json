@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Mistral Code",
+    "mistral-code",
+    "mistral-code-latest"
+  ],
+  "catalog_intelligence_rank": 89,
+  "catalog_size_label": "Medium",
+  "catalog_speed_rank": 8,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 256000,
+  "leaderboard_rank_estimated": "~350",
+  "name": "Mistral Code",
+  "release_date": "2026-06-02",
+  "slug": "mistral-code",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-models-api"
+  ],
+  "tool_call": true
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "deepseek-chat-v3-0324",
+  "provider": "vaaya",
+  "provider_model_id": "deepseek/deepseek-chat-v3-0324",
+  "provider_model_ids": [
+    "deepseek/deepseek-chat-v3-0324"
+  ],
+  "sources": [
+    {
+      "provider": "vaaya",
+      "raw_id": "deepseek/deepseek-chat-v3-0324",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Llama 3.1 Nemotron Safety Guard 8B v3 (NVIDIA NIM)",
+    "llama-3-1-nemotron-safety-guard-8b",
+    "llama-3-1-nemotron-safety-guard-8b-v3",
+    "nvidia/llama-3.1-nemotron-safety-guard-8b-v3"
+  ],
+  "canonical_id": "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+  "catalog_intelligence_rank": 103,
+  "catalog_size_label": "Small",
+  "catalog_speed_rank": 9,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "developer": "Meta",
+  "leaderboard_rank_estimated": "~590",
+  "name": "Llama 3.1 Nemotron Safety Guard 8B v3 (NVIDIA NIM)",
+  "slug": "llama-3-1-nemotron-safety-guard-8b",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-models-api"
+  ],
+  "tool_call": false,
+  "variants": [
+    "llama-3-1-nemotron-safety-guard-8b-v3"
+  ]
+}

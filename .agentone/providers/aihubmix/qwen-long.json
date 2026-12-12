@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "qwen-long",
+  "provider": "aihubmix",
+  "provider_model_id": "qwen-long",
+  "provider_model_ids": [
+    "qwen-long"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "qwen-long",
+      "source": "provider-models-api"
+    }
+  ]
+}

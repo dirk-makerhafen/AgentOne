@@ -1,0 +1,47 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen/Qwen3-VL-32B-Instruct",
+    "Qwen/Qwen3-VL-32B-Thinking",
+    "Qwen3-VL-32B-Thinking",
+    "Qwen: Qwen3 VL 32B Instruct",
+    "qwen/qwen3-vl-32b-instruct",
+    "qwen3-vl-32b",
+    "qwen3-vl-32b-instruct",
+    "qwen3-vl-32b-thinking"
+  ],
+  "attachment": true,
+  "canonical_id": "qwen/qwen3-vl-32b-instruct",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "developer": "Alibaba Qwen",
+  "family": "qwen",
+  "last_updated": "2025-11-25",
+  "leaderboard_rank": 210,
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen: Qwen3 VL 32B Instruct",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-10-21",
+  "slug": "qwen3-vl-32b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "qwen3-vl-32b-instruct",
+    "qwen3-vl-32b-thinking"
+  ]
+}

@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Nemotron 3 Ultra 550B (free, slow)",
-    "nvidia/nemotron-3-ultra-550b-a55b:free"
-  ],
   "candidate_evidence": {
     "aliases": [
       "NVIDIA: Nemotron 3 Ultra (free)"
@@ -394,7 +390,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 61,
   "catalog_quirks": [
     {
       "body": "OpenRouter’s :free daily cap (50/day, or 1000/day once you have ever bought $10 of credits) is shared across ALL :free models on the account, not per model. Per-row rpd values here are therefore optimistic; the router’s cooldown handling absorbs the shared 429s.",
@@ -409,11 +404,7 @@
       "title": "OpenRouter ultra route hangs"
     }
   ],
-  "catalog_size_label": "Large",
-  "catalog_speed_rank": 11,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
-  "context_window": 1000000,
-  "leaderboard_rank": 132,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "model": "nemotron-3-ultra-550b-a55b",
   "name": "Nemotron 3 Ultra 550B (free, slow)",
   "provider": "openrouter",
@@ -428,6 +419,5 @@
       "raw_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true
+  ]
 }

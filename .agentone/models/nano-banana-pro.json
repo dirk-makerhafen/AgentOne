@@ -1,0 +1,40 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Nano Banana Pro",
+    "Nano-Banana-Pro",
+    "google/nano-banana-pro",
+    "nano-banana-pro",
+    "nano-banana-pro-preview",
+    "nano_banana_pro"
+  ],
+  "attachment": true,
+  "canonical_id": "google/nano-banana-pro",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 65536,
+  "description": "Nano Banana Pro (Gemini 3 Pro Image Preview) can make detailed, context-rich visuals, precisely edit or restyle input images with exceptional fidelity, and even generate legible text in images in multiple languages.\n\nThis bot supports optional parameters for additional customization.",
+  "family": "nano-banana",
+  "last_updated": "2025-11-19",
+  "leaderboard_rank_estimated": "~110",
+  "max_output_tokens": 0,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ]
+  },
+  "name": "Nano-Banana-Pro",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-11-19",
+  "slug": "nano-banana-pro",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": false,
+  "tool_call": true
+}

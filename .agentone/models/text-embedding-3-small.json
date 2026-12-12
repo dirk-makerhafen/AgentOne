@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "OpenAI: Text Embedding 3 Small",
+    "openai/text-embedding-3-small",
+    "text-embedding-3-small"
+  ],
+  "canonical_id": "openai/text-embedding-3-small",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 8192,
+  "name": "OpenAI: Text Embedding 3 Small",
+  "release_date": "2025-10-31",
+  "slug": "text-embedding-3-small",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

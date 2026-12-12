@@ -1,0 +1,43 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ByteDance Seed: Seed-2.0-Lite",
+    "Seed 2.0 Lite (260428)",
+    "bytedance-seed/seed-2.0-lite",
+    "seed-2-0-lite",
+    "seed-2-0-lite-260428",
+    "seed-2.0-lite"
+  ],
+  "attachment": true,
+  "canonical_id": "bytedance-seed/seed-2.0-lite",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Seed-2.0-Lite is a versatile, cost‑efficient enterprise workhorse that delivers strong multimodal and agent capabilities while offering noticeably lower latency, making it a practical default choice for most production workloads across...",
+  "last_updated": "2026-03-15",
+  "leaderboard_rank": 188,
+  "max_output_tokens": 131072,
+  "modalities": {
+    "input": [
+      "image",
+      "text",
+      "video"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "ByteDance Seed: Seed-2.0-Lite",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2026-03-10",
+  "slug": "seed-2-0-lite",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "seed-2-0-lite-260428"
+  ]
+}

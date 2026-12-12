@@ -5,12 +5,12 @@
     "aihorde"
   ],
   "api_key_url": "https://aihorde.net/register",
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "default_api_key": "0000000000",
   "description": "AI Horde is a volunteer-run distributed inference network exposing an OpenAI-compatible chat completions API at https://oai.aihorde.net/v1. Anonymous access needs no account or payment method: requests use the sentinel API key 0000000000 (or no Authorization header). Registered accounts get a personal key and higher queue priority. Served models and their availability vary with online workers.",
   "doc": "https://haidra-org.github.io/AI-Horde/how-to/send_chat_completions",
   "generated_from": "free-candidates",
-  "model_count": 28,
+  "model_count": 30,
   "name": "ai-horde",
   "research_sources": [
     "https://aihorde.net/",
@@ -131,12 +131,22 @@
     },
     {
       "provider": "aihorde",
+      "raw_id": "koboldcpp/Rocinante-XL-16B-v1",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "aihorde",
       "raw_id": "koboldcpp/TheDrummer_Behemoth-128B-v3-Q4_K_M",
       "source": "freellmapi-catalog"
     },
     {
       "provider": "aihorde",
       "raw_id": "koboldcpp/[ctx:65536] Magidonia-24B-heretic-",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "aihorde",
+      "raw_id": "koboldcpp/debug-gemma-4-E2B-Queen-it-qat-q4_0-unquantized.i1-Q4_K_M",
       "source": "freellmapi-catalog"
     },
     {

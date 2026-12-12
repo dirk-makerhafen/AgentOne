@@ -1,11 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "GLM 4.7 Flash (KiosAPI)",
-    "zai/glm-4.7-flash"
-  ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 50,
   "catalog_quirks": [
     {
       "body": "50 requests/day shared free allowance, no top-up. Shared account allowance, not a separate grant per model. Inference tested 2026-10-27; provider response identity is not independent proof of underlying weights. Source: https://kiosapi.id/docs",
@@ -14,12 +9,8 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_size_label": "Gateway",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-27T20:38:30Z",
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_id": "glm-4-7-flash",
-  "leaderboard_rank": 279,
   "model": "glm-4-7-flash",
   "name": "GLM 4.7 Flash (KiosAPI)",
   "provider": "kiosapi",
@@ -67,9 +58,5 @@
       "raw_id": "zai/glm-4.7-flash",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "zai/glm-4.7-flash"
   ]
 }

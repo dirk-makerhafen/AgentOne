@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "reader-lm-1-5b",
+    "reader-lm:1.5b"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 256000,
+  "slug": "reader-lm-1-5b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

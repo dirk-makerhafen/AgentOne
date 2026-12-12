@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "grok-4-20-non",
+  "name": "SpaceXSI: Grok 4.20 Beta Non-Reasoning",
+  "provider": "kilo-code",
+  "provider_model_id": "x-ai/grok-4.20-non-reasoning-beta",
+  "provider_model_ids": [
+    "x-ai/grok-4.20-non-reasoning-beta",
+    "x-ai/grok-4.20-non-reasoning"
+  ],
+  "sources": [
+    {
+      "provider": "kilo-code",
+      "raw_id": "x-ai/grok-4.20-non-reasoning",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "kilo-code",
+      "raw_id": "x-ai/grok-4.20-non-reasoning-beta",
+      "source": "provider-models-api"
+    }
+  ]
+}

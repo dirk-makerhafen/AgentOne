@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Meta: Muse Voice Transcribe 1.0",
+    "meta/muse-voice-transcribe-1.0",
+    "muse-voice-transcribe-1-0"
+  ],
+  "canonical_id": "meta/muse-voice-transcribe-1.0",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "name": "Meta: Muse Voice Transcribe 1.0",
+  "release_date": "2026-12-10",
+  "slug": "muse-voice-transcribe-1-0",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

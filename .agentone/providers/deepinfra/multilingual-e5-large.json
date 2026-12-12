@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:44:13Z",
+  "model": "multilingual-e5-large",
+  "provider": "deepinfra",
+  "provider_model_id": "intfloat/multilingual-e5-large",
+  "provider_model_ids": [
+    "intfloat/multilingual-e5-large",
+    "intfloat/multilingual-e5-large-instruct"
+  ],
+  "sources": [
+    {
+      "provider": "deepinfra",
+      "raw_id": "intfloat/multilingual-e5-large",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "deepinfra",
+      "raw_id": "intfloat/multilingual-e5-large-instruct",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "kling-v3-motion-ctrl"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Kling v3 Motion Control uses Kuaishou's Kling 3.0 model to transfer motion from a reference video onto a character from a reference image, generating a new video where the subject performs the movements with high fidelity and temporal consistency with support for Standard (720p) and Pro (1080p) quality tiers.\n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2026-03-10",
+  "slug": "kling-v3-motion-ctrl",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

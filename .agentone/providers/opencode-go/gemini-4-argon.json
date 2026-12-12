@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gemini-4-argon",
+  "provider": "opencode-go",
+  "provider_model_id": "gemini-4-argon",
+  "provider_model_ids": [
+    "gemini-4-argon"
+  ],
+  "sources": [
+    {
+      "provider": "opencode-go",
+      "raw_id": "gemini-4-argon",
+      "source": "provider-models-api"
+    }
+  ]
+}

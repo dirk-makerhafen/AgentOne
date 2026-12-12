@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "hy-mt2-7b",
+  "provider": "kilo-code",
+  "provider_model_id": "tencent/hy-mt2-7b",
+  "provider_model_ids": [
+    "tencent/hy-mt2-7b"
+  ],
+  "sources": [
+    {
+      "provider": "kilo-code",
+      "raw_id": "tencent/hy-mt2-7b",
+      "source": "provider-models-api"
+    }
+  ]
+}

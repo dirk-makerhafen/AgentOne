@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Morph: Morph V3 Fast",
+    "morph",
+    "morph-v3",
+    "morph-v3-fast",
+    "morph/morph-v3-fast"
+  ],
+  "canonical_id": "morph/morph-v3-fast",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Morph's fastest apply model for code edits. ~10,500 tokens/sec with 96% accuracy for rapid code transformations. The model requires the prompt to be in the following format: <instruction>{instruction}</instruction> <code>{initial_code}</code> <update>{edit_snippet}</update>...",
+  "max_output_tokens": 131072,
+  "name": "Morph: Morph V3 Fast",
+  "release_date": "2025-07-07",
+  "slug": "morph",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "morph-v3-fast"
+  ]
+}

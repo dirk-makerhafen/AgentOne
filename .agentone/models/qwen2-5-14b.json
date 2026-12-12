@@ -1,0 +1,42 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen/Qwen2.5-14B-Instruct",
+    "qwen2-5-14b",
+    "qwen2-5-14b-instruct",
+    "qwen2.5:14b",
+    "qwen2.5:14b-instruct"
+  ],
+  "attachment": false,
+  "canonical_id": "Qwen/Qwen2.5-14B-Instruct",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 33000,
+  "developer": "Alibaba Qwen",
+  "family": "qwen",
+  "last_updated": "2025-11-25",
+  "leaderboard_rank_estimated": "~390",
+  "max_output_tokens": 4000,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen/Qwen2.5-14B-Instruct",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2024-09-18",
+  "slug": "qwen2-5-14b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "qwen2-5-14b-instruct"
+  ]
+}

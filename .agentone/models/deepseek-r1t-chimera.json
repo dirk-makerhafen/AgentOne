@@ -1,0 +1,39 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "DeepSeek R1T Chimera",
+    "deepseek-r1t-chimera",
+    "tngtech/DeepSeek-R1T-Chimera"
+  ],
+  "attachment": false,
+  "canonical_id": "tngtech/DeepSeek-R1T-Chimera",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 163840,
+  "family": "tngtech",
+  "interleaved": {
+    "field": "reasoning_content"
+  },
+  "last_updated": "2026-01-10",
+  "leaderboard_rank_estimated": "~200",
+  "max_output_tokens": 163840,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "DeepSeek R1T Chimera",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2025-12-29",
+  "slug": "deepseek-r1t-chimera",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": false
+}

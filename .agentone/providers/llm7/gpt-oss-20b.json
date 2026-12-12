@@ -1,0 +1,44 @@
+{
+  "_generated_by": "registry.catalog",
+  "candidate_evidence": {
+    "api_bases": [
+      "https://api.llm7.io/v1"
+    ],
+    "raw": {
+      "awesome-free-llm-apis": [
+        {
+          "baseUrl": "https://api.llm7.io/v1",
+          "context": "128K",
+          "id": "gpt-oss:20b",
+          "maxOutput": "—",
+          "modality": "Text",
+          "name": "gpt-oss:20b",
+          "platform": "LLM7.io",
+          "rateLimit": "Not published"
+        }
+      ]
+    },
+    "variants": [
+      "gpt-oss:20b"
+    ]
+  },
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
+  "context_label": "128K",
+  "max_output_label": "—",
+  "modality_label": "Text",
+  "model": "gpt-oss-20b",
+  "name": "gpt-oss:20b",
+  "provider": "llm7",
+  "provider_model_id": "gpt-oss:20b",
+  "provider_model_ids": [
+    "gpt-oss:20b"
+  ],
+  "rate_limit_label": "Not published",
+  "sources": [
+    {
+      "provider": "LLM7.io",
+      "raw_id": "gpt-oss:20b",
+      "source": "awesome-free-llm-apis"
+    }
+  ]
+}

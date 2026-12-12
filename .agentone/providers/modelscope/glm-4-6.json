@@ -1,10 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "GLM-4.6",
-    "ZhipuAI/GLM-4.6"
-  ],
-  "attachment": false,
   "candidate_evidence": {
     "api_bases": [
       "https://api-inference.modelscope.cn/v1"
@@ -46,44 +41,22 @@
       "ZhipuAI/GLM-4.6"
     ]
   },
-  "canonical_id": "ZhipuAI/GLM-4.6",
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_window": 202752,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "cost": {
     "input": 0,
     "output": 0
   },
-  "family": "glm",
-  "knowledge_cutoff": "2025-07",
-  "last_updated": "2025-09-30",
-  "leaderboard_id": "glm-4-6",
-  "leaderboard_rank": 174,
-  "max_output_tokens": 98304,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "glm-4-6",
-  "name": "GLM-4.6",
-  "open_weights": true,
   "provider": "modelscope",
   "provider_model_id": "ZhipuAI/GLM-4.6",
   "provider_model_ids": [
     "ZhipuAI/GLM-4.6"
   ],
-  "reasoning": true,
-  "release_date": "2025-09-30",
   "sources": [
     {
       "provider": "modelscope",
       "raw_id": "ZhipuAI/GLM-4.6",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true
+  ]
 }

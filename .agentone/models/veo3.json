@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Google: Veo 3",
+    "Google: Veo 3 Fast",
+    "google/veo3",
+    "google/veo3-fast",
+    "veo3",
+    "veo3-fast"
+  ],
+  "canonical_id": "google/veo3",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 4096,
+  "description": "google/veo3-fast is Google’s speed-optimized AI video generation model for creating high-quality, cinematic videos with native audio from text or image prompts. It’s designed for rapid iteration, fast prototyping, and production workflows where turnaround time matters, while still preserving strong visual fidelity and prompt adherence.",
+  "developer": "Google",
+  "name": "Google: Veo 3 Fast",
+  "release_date": "2025-09-09",
+  "slug": "veo3",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "veo3-fast"
+  ]
+}

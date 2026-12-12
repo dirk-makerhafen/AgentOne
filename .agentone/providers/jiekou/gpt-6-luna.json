@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gpt-6-luna",
+  "name": "gpt-6-luna",
+  "provider": "jiekou",
+  "provider_model_id": "gpt-6-luna",
+  "provider_model_ids": [
+    "gpt-6-luna"
+  ],
+  "sources": [
+    {
+      "provider": "jiekou",
+      "raw_id": "gpt-6-luna",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "azure/gpt-5@francecentral",
+    "gpt-5-francecentral"
+  ],
+  "canonical_id": "azure/gpt-5@francecentral",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 400000,
+  "description": "GPT-5 is OpenAI’s most advanced model, offering major improvements in reasoning, code quality, and user experience. It is optimized for complex tasks that require step-by-step reasoning, instruction following, and accuracy in high-stakes use cases. It supports test-time routing features and advanced prompt understanding, including user-specified intent like \"think hard about this.\" Improvements include reductions in hallucination, sycophancy, and better performance in coding, writing, and health-related tasks.",
+  "max_output_tokens": 128000,
+  "release_date": "2025-08-07",
+  "slug": "gpt-5-francecentral",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

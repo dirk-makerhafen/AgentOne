@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "BAAI/bge-reranker-v2-m3",
+    "BGE-reranker-v2-m3",
+    "bge-reranker-v2-m3"
+  ],
+  "canonical_id": "BAAI/bge-reranker-v2-m3",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Multilingual reranker, query+passage → relevance score, lightweight & fast",
+  "name": "BGE-reranker-v2-m3",
+  "release_date": "2025-12-12",
+  "slug": "bge-reranker-v2-m3",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Gemini 3.1 Flash TTS Preview",
-    "gemini-3.1-flash-tts-preview"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://generativelanguage.googleapis.com/v1beta"
@@ -51,7 +47,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 213,
   "catalog_media_note": "WAV/PCM · 30+ voices",
   "catalog_quirks": [
     {
@@ -61,13 +56,9 @@
       "title": "Thinking tokens use output cap"
     }
   ],
-  "catalog_size_label": "Flash",
-  "catalog_speed_rank": 213,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
-  "leaderboard_rank_estimated": "~250",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "media_note": "WAV/PCM · 30+ voices",
   "model": "gemini-3-1-flash-tts",
-  "name": "Gemini 3.1 Flash TTS Preview",
   "premium_since": "2026-07-22T09:39:29.000Z",
   "provider": "google-gemini",
   "provider_model_id": "gemini-3.1-flash-tts-preview",
@@ -80,6 +71,5 @@
       "raw_id": "gemini-3.1-flash-tts-preview",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

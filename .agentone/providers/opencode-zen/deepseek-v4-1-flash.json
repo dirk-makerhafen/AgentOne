@@ -1,14 +1,11 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "DeepSeek V4.1 Flash Free",
-    "deepseek-v4.1-flash-free"
-  ],
   "api": {
     "chat-completions": {
       "base_url": "https://opencode.ai/inference/openai/v1",
       "capabilities": {
         "tools": {
+          "async": false,
           "choice": [
             "auto",
             "none",
@@ -31,7 +28,6 @@
     "https://opencode.ai/inference/openai/v1",
     "https://opencode.ai/zen/v1/models"
   ],
-  "canonical_id": "deepseek/deepseek-v4.1-flash-1017",
   "capabilities": {
     "effort_updates": false,
     "reasoning": {
@@ -52,7 +48,7 @@
     "top_k": true,
     "top_p": true
   },
-  "catalog_updated_at": "2026-11-29T15:33:29Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "context_window": 200000,
   "cost": {
     "text": {
@@ -67,36 +63,17 @@
       }
     }
   },
-  "created": 1795966407,
-  "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
-  "family": "deepseek-flash-free",
+  "created": 1797097474,
   "generated_from": "free-candidates",
   "knowledge": "2025-05",
-  "knowledge_cutoff": "2025-05",
-  "last_updated": "2026-10-17",
-  "leaderboard_id": "deepseek-v4-1-flash",
-  "leaderboard_rank": 37,
   "limit": {
     "context": 200000,
     "output": 32000
   },
   "max_output_tokens": 32000,
-  "modalities": {
-    "input": [
-      "text",
-      "image/jpeg",
-      "image/png",
-      "image/gif",
-      "image/webp"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "deepseek-v4-1-flash",
   "name": "DeepSeek V4.1 Flash Free",
   "object": "model",
-  "open_weights": true,
   "owned_by": "opencode",
   "provider": "opencode-zen",
   "provider_model_ids": [
@@ -110,6 +87,7 @@
             "base_url": "https://opencode.ai/inference/openai/v1",
             "capabilities": {
               "tools": {
+                "async": false,
                 "choice": [
                   "auto",
                   "none",
@@ -162,7 +140,7 @@
             }
           }
         },
-        "created": 1795966403,
+        "created": 1797097470,
         "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
         "family": "deepseek-flash-free",
         "id": "deepseek-v4.1-flash-free",
@@ -200,6 +178,7 @@
             "base_url": "https://opencode.ai/inference/openai/v1",
             "capabilities": {
               "tools": {
+                "async": false,
                 "choice": [
                   "auto",
                   "none",
@@ -252,7 +231,7 @@
             }
           }
         },
-        "created": 1795966407,
+        "created": 1797097474,
         "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
         "family": "deepseek-flash-free",
         "id": "deepseek-v4.1-flash-free",
@@ -284,36 +263,13 @@
       }
     ]
   },
-  "reasoning": true,
-  "reasoning_options": [
-    {
-      "type": "effort",
-      "values": [
-        "low",
-        "high",
-        "max"
-      ]
-    }
-  ],
   "recommended_api": "chat-completions",
-  "release_date": "2026-10-17",
   "sources": [
-    {
-      "provider": "opencode-zen",
-      "raw_id": "deepseek-v4.1-flash-free",
-      "source": "opencode-live-models"
-    },
     {
       "provider": "opencode-zen",
       "raw_id": "deepseek-v4.1-flash-free",
       "source": "provider-models-api"
     }
   ],
-  "structured_output": true,
-  "temperature": true,
-  "tool_call": true,
-  "type": "chat",
-  "variants": [
-    "deepseek-v4.1-flash-free"
-  ]
+  "type": "chat"
 }

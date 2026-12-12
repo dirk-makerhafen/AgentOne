@@ -1,0 +1,41 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Imagen-4",
+    "Imagen-4-Fast",
+    "google/imagen-4",
+    "google/imagen-4-fast",
+    "imagen-4",
+    "imagen-4-fast"
+  ],
+  "attachment": true,
+  "canonical_id": "google/imagen-4",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 480,
+  "developer": "Google",
+  "family": "imagen",
+  "last_updated": "2025-06-25",
+  "leaderboard_rank_estimated": "~300",
+  "max_output_tokens": 0,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "image"
+    ]
+  },
+  "name": "Imagen-4-Fast",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-06-25",
+  "slug": "imagen-4",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": false,
+  "tool_call": true,
+  "variants": [
+    "imagen-4-fast"
+  ]
+}

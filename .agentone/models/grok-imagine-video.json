@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "grok-imagine-video",
+    "x-ai/grok-imagine-video",
+    "xAI: Grok Imagine (Video)"
+  ],
+  "canonical_id": "x-ai/grok-imagine-video",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 4096,
+  "description": "x-ai/grok-imagine-video is xAI’s video generation model for creating short clips from text or images, with native synchronized audio such as dialogue, sound effects, and music. It supports text-to-video, image-to-video, and video editing/extending workflows, making it useful for cinematic clip generation and iterative creative editing.",
+  "name": "xAI: Grok Imagine (Video)",
+  "release_date": "2026-05-18",
+  "slug": "grok-imagine-video",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

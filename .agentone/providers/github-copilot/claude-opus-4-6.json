@@ -1,10 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Claude Opus 4.6",
-    "claude-opus-4.6"
-  ],
-  "attachment": true,
   "candidate_evidence": {
     "api_bases": [
       "https://api.githubcopilot.com"
@@ -48,44 +43,22 @@
       "claude-opus-4.6"
     ]
   },
-  "catalog_updated_at": "2026-12-10T05:05:42Z",
-  "context_window": 144000,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "cost": {
     "input": 0,
     "output": 0
   },
-  "family": "claude-opus",
-  "knowledge_cutoff": "2025-03-31",
-  "last_updated": "2026-02-05",
-  "leaderboard_id": "claude-opus-4-6-high",
-  "leaderboard_rank": 35,
-  "max_output_tokens": 64000,
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "claude-opus-4-6",
-  "name": "Claude Opus 4.6",
-  "open_weights": false,
   "provider": "github-copilot",
   "provider_model_id": "claude-opus-4.6",
   "provider_model_ids": [
     "claude-opus-4.6"
   ],
-  "reasoning": true,
-  "release_date": "2026-02-05",
   "sources": [
     {
       "provider": "github-copilot",
       "raw_id": "claude-opus-4.6",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true
+  ]
 }

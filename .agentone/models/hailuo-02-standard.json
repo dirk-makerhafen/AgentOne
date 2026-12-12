@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "hailuo-02-standard"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "MiniMax Hailuo-02 Video Generation model: Advanced image-to-video generation model with 768p resolution. Send a prompt with an image for image-to-video, and just a prompt for text-to-video generation. \n\nOptional parameters:\nSet Duration. Select from (6 seconds or 10 seconds) to specify video length in seconds. Set to 6 seconds as default",
+  "release_date": "2025-06-18",
+  "slug": "hailuo-02-standard",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

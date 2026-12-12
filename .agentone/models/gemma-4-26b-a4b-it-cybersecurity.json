@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "gemma-4-26b-a4b-it-cybersecurity",
+    "google/gemma-4-26b-a4b-it-cybersecurity"
+  ],
+  "canonical_id": "google/gemma-4-26b-a4b-it-cybersecurity",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2026-09-19",
+  "slug": "gemma-4-26b-a4b-it-cybersecurity",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "gpt-oss-120b"
-  ],
-  "attachment": false,
   "candidate_evidence": {
     "aliases": [
       "GPT-OSS 120B (OVH)"
@@ -111,41 +107,25 @@
       }
     ]
   },
-  "catalog_updated_at": "2026-11-24T04:00:00Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "context_window": 131072,
   "cost": {
     "input": 0.09,
     "output": 0.47
   },
-  "last_updated": "2025-08-28",
-  "leaderboard_id": "gpt-oss-120b",
-  "leaderboard_rank": 219,
   "max_output_tokens": 131072,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "gpt-oss-120b",
   "name": "gpt-oss-120b",
-  "open_weights": true,
   "provider": "ovhcloud-ai-endpoints",
   "provider_model_id": "gpt-oss-120b",
   "provider_model_ids": [
     "gpt-oss-120b"
   ],
-  "reasoning": true,
-  "release_date": "2025-08-28",
   "sources": [
     {
       "provider": "ovhcloud",
       "raw_id": "gpt-oss-120b",
       "source": "opencode-models-api"
     }
-  ],
-  "structured_output": true,
-  "tool_call": true
+  ]
 }

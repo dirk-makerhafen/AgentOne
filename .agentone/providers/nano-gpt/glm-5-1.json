@@ -1,43 +1,19 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "GLM 5.1",
-    "GLM 5.1 Thinking",
-    "zai-org/glm-5.1",
-    "zai-org/glm-5.1:thinking"
-  ],
-  "attachment": false,
-  "canonical_id": "zai-org/glm-5.1",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "context_window": 200000,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "cost": {
     "input": 0.3,
     "output": 2.55
   },
-  "family": "glm",
-  "last_updated": "2026-03-27",
-  "leaderboard_id": "glm-5-1",
-  "leaderboard_rank": 117,
-  "max_output_tokens": 131072,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "glm-5-1",
-  "name": "GLM 5.1",
-  "open_weights": true,
   "provider": "nano-gpt",
   "provider_model_id": "zai-org/glm-5.1",
   "provider_model_ids": [
     "zai-org/glm-5.1",
-    "zai-org/glm-5.1:thinking"
+    "zai-org/glm-5.1:thinking",
+    "z-ai/glm-5.1",
+    "z-ai/glm-5.1:thinking"
   ],
-  "reasoning": true,
-  "release_date": "2026-03-27",
   "sources": [
     {
       "provider": "nano-gpt",
@@ -48,8 +24,16 @@
       "provider": "nano-gpt",
       "raw_id": "zai-org/glm-5.1:thinking",
       "source": "opencode-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "z-ai/glm-5.1",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "z-ai/glm-5.1:thinking",
+      "source": "provider-models-api"
     }
-  ],
-  "structured_output": true,
-  "tool_call": true
+  ]
 }

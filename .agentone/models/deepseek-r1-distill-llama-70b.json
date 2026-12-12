@@ -1,0 +1,41 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "DeepSeek R1 Distill Llama 70B",
+    "DeepSeek: R1 Distill Llama 70B",
+    "deepseek-ai/DeepSeek-R1-Distill-Llama-70B",
+    "deepseek-r1-distill-llama-70b",
+    "deepseek/deepseek-r1-distill-llama-70b"
+  ],
+  "attachment": false,
+  "canonical_id": "deepseek-ai/DeepSeek-R1-Distill-Llama-70B",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "family": "deepseek-thinking",
+  "interleaved": {
+    "field": "reasoning_content"
+  },
+  "last_updated": "2026-01-10",
+  "leaderboard_rank": 329,
+  "max_output_tokens": 131072,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "DeepSeek R1 Distill Llama 70B",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2025-12-29",
+  "slug": "deepseek-r1-distill-llama-70b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true
+}

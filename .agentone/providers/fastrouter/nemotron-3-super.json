@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "NVIDIA: Nemotron 3 Super 120B (Free)",
-    "nvidia/nemotron-3-super:free"
-  ],
   "api_bases": [
     "https://go.fastrouter.ai/api/v1/models"
   ],
@@ -17,14 +13,12 @@
     ],
     "tokenizer": "Other"
   },
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "context_length": 262144,
   "created": 1783590864,
   "creator": "NVIDIA",
-  "description": "NVIDIA Nemotron 3 Super is a 120B-parameter open mixture-of-experts model that activates just 12B parameters per token, delivering high compute efficiency and strong reasoning, agentic, and conversational capabilities for complex multi-agent applications. It supports tool use, thinking/reasoning traces, and a large 262K-token context window, and is optimized for collaborative agents and high-volume workloads such as IT ticket automation.",
   "generated_from": "free-candidates",
   "is_active": true,
-  "leaderboard_rank_estimated": "~270",
   "model": "nemotron-3-super",
   "models_extra_params": {
     "category": [
@@ -227,8 +221,5 @@
     "context_length": 262144,
     "is_moderated": false,
     "max_completion_tokens": 32768
-  },
-  "variants": [
-    "nvidia/nemotron-3-super:free"
-  ]
+  }
 }

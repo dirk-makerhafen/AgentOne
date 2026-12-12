@@ -1,0 +1,12 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "cloudflare-glm-5-2",
+    "cloudflare-glm-5.2"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "cloudflare-glm-5-2",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "qwen3guard-0-6b",
+  "provider": "inpherio",
+  "provider_model_id": "sileader/qwen3guard:0.6b",
+  "provider_model_ids": [
+    "sileader/qwen3guard:0.6b"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "sileader/qwen3guard:0.6b",
+      "source": "provider-models-api"
+    }
+  ]
+}

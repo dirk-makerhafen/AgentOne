@@ -15,8 +15,8 @@
       "title": "Requires Alibaba Cloud (China) account binding"
     }
   ],
-  "catalog_updated_at": "2026-12-10T05:05:27Z",
-  "catalog_version": "2026.12.09",
+  "catalog_updated_at": "2026-12-12T16:37:27Z",
+  "catalog_version": "2026.12.11.e9d0e7",
   "category": "inference_provider",
   "country": "CN",
   "description": "Free API-Inference for registered users. Requires Alibaba Cloud account binding + real-name verification.",
@@ -26,7 +26,7 @@
   ],
   "flag": "🇨🇳",
   "footnote_ref": 6,
-  "model_count": 14,
+  "model_count": 42,
   "name": "ModelScope",
   "npm": "@ai-sdk/openai-compatible",
   "setup_instructions": "1. Sign up at https://modelscope.cn (requires phone number; Chinese number recommended). 2. Go to https://modelscope.cn/my/myaccesstoken and create an access token. 3. Set the MODELSCOPE_API_KEY environment variable to your token value. 4. Send requests to https://api-inference.modelscope.cn/v1/chat/completions with Authorization: Bearer $MODELSCOPE_API_KEY (OpenAI-compatible endpoint).",
@@ -36,11 +36,6 @@
       "provider": "modelscope",
       "raw_id": "modelscope",
       "source": "opencode-models-api"
-    },
-    {
-      "provider": "modelscope",
-      "raw_id": "modelscope",
-      "source": "freellmapi-catalog"
     },
     {
       "provider": "ModelScope",

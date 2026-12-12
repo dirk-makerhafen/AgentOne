@@ -1,0 +1,66 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen/Qwen3.5-397B-A17B",
+    "Qwen/Qwen3.5-397B-A17B-TEE",
+    "Qwen3.5 397B (OVH)",
+    "Qwen3.5 397B A17B",
+    "Qwen3.5 397B A17B (ModelScope)",
+    "Qwen3.5 397B A17B TEE",
+    "Qwen3.5 397B-A17B",
+    "Qwen3.5-397B-A17B",
+    "Qwen: Qwen3.5 397B A17B",
+    "TEE/qwen3.5-397b-a17b",
+    "deepinfra/Qwen/Qwen3.5-397B-A17B",
+    "deepinfra/Qwen/Qwen3.5-397B-A17B:flex",
+    "qwen/qwen3.5-397b-a17b",
+    "qwen/qwen3.5-397b-a17b:thinking",
+    "qwen3-5-397b-a17b",
+    "qwen3-5-397b-a17b-tee",
+    "qwen3.5-397b-a17b"
+  ],
+  "attachment": false,
+  "canonical_id": "Qwen/Qwen3.5-397B-A17B-TEE",
+  "catalog_intelligence_rank": 71,
+  "catalog_size_label": "Large",
+  "catalog_speed_rank": 9,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "The Qwen3.5 series 397B-A17B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. It delivers...",
+  "developer": "Alibaba Qwen",
+  "family": "qwen",
+  "interleaved": {
+    "field": "reasoning_content"
+  },
+  "knowledge_cutoff": "2025-04",
+  "last_updated": "2026-02-16",
+  "leaderboard_id": "qwen3-5-397b-a17b",
+  "leaderboard_rank": 83,
+  "max_output_tokens": 65536,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen3.5 397B-A17B",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2026-02-16",
+  "slug": "qwen3-5-397b-a17b",
+  "source_names": [
+    "freellmapi-catalog",
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "qwen3-5-397b-a17b-tee"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Arrow 2",
+    "arrow-2",
+    "quiverai/arrow-2"
+  ],
+  "canonical_id": "quiverai/arrow-2",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "description": "SVG generation model with agentic refinement and tool calling.",
+  "max_output_tokens": 131072,
+  "name": "Arrow 2",
+  "release_date": "2026-09-16",
+  "slug": "arrow-2",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

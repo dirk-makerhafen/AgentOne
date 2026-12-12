@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Meta: Muse Wonder",
+    "Muse Wonder",
+    "Muse Wonder 1.0",
+    "meta/muse-wonder-1.0",
+    "muse-wonder-1-0",
+    "muse-wonder-1.0"
+  ],
+  "canonical_id": "meta/muse-wonder-1.0",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "Muse Wonder is Meta's frontier model for coding, long-running agents, and advanced computer use: natively multimodal with a 1M token context window and text, image, video, audio, and PDF inputs, it plans long tasks, delegates work to sub-agents, and recovers from errors, with native tool use and parallel tool calling.",
+  "knowledge_cutoff": "2026-01-01",
+  "last_updated": "2026-10-12",
+  "max_output_tokens": 131072,
+  "name": "Muse Wonder 1.0",
+  "release_date": "2026-10-12",
+  "slug": "muse-wonder-1-0",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

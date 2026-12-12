@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "minimax-latest",
+    "minimax/minimax-latest"
+  ],
+  "canonical_id": "minimax/minimax-latest",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "release_date": "2026-05-03",
+  "slug": "minimax-latest",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

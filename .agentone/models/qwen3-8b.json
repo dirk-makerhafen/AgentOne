@@ -1,0 +1,38 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen/Qwen3-8B",
+    "Qwen: Qwen3 8B",
+    "qwen/qwen3-8b",
+    "qwen3-8b",
+    "qwen3:8b"
+  ],
+  "attachment": false,
+  "canonical_id": "qwen/qwen3-8b",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 40960,
+  "family": "qwen",
+  "last_updated": "2026-03-15",
+  "leaderboard_rank_estimated": "~350",
+  "max_output_tokens": 8192,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen: Qwen3 8B",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2025-04",
+  "slug": "qwen3-8b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true
+}

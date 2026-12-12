@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Alibaba: Wan3.0-Video-Prime",
+    "alibaba/wan3.0-video-prime",
+    "wan3-0-video-prime"
+  ],
+  "canonical_id": "alibaba/wan3.0-video-prime",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 20000,
+  "name": "Alibaba: Wan3.0-Video-Prime",
+  "release_date": "2026-08-24",
+  "slug": "wan3-0-video-prime",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "nemotron-3-5-bolt-e4b",
+  "provider": "inpherio",
+  "provider_model_id": "nemotron-3.5-bolt:e4b",
+  "provider_model_ids": [
+    "nemotron-3.5-bolt:e4b"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "nemotron-3.5-bolt:e4b",
+      "source": "provider-models-api"
+    }
+  ]
+}

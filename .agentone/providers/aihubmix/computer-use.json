@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "computer-use",
+  "provider": "aihubmix",
+  "provider_model_id": "computer-use-preview",
+  "provider_model_ids": [
+    "computer-use-preview"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "computer-use-preview",
+      "source": "provider-models-api"
+    }
+  ]
+}

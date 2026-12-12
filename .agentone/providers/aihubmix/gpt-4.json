@@ -1,0 +1,41 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gpt-4",
+  "provider": "aihubmix",
+  "provider_model_id": "gpt-4-turbo-2024-04-09",
+  "provider_model_ids": [
+    "gpt-4-turbo-2024-04-09",
+    "gpt-4-1106-preview",
+    "gpt-4-0613",
+    "gpt-4",
+    "gpt-4-turbo"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "gpt-4",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "aihubmix",
+      "raw_id": "gpt-4-0613",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "aihubmix",
+      "raw_id": "gpt-4-1106-preview",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "aihubmix",
+      "raw_id": "gpt-4-turbo",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "aihubmix",
+      "raw_id": "gpt-4-turbo-2024-04-09",
+      "source": "provider-models-api"
+    }
+  ]
+}

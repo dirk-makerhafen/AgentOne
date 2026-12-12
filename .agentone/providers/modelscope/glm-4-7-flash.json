@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "GLM-4.7 Flash (ModelScope)",
-    "ZhipuAI/GLM-4.7-Flash"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://api-inference.modelscope.cn/v1"
@@ -49,7 +45,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 77,
   "catalog_quirks": [
     {
       "body": "Free, but requires binding your ModelScope account to an Alibaba Cloud CHINA-site (cn) account with Chinese real-name verification — international (alibabacloud.com) accounts do not qualify (maintainer-confirmed). The API token mints without the binding, but every call then fails with `401 please bind your alibaba cloud account before use`.",
@@ -58,12 +53,7 @@
       "title": "Requires Alibaba Cloud (China) account binding"
     }
   ],
-  "catalog_size_label": "Large",
-  "catalog_speed_rank": 7,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
-  "context_window": 131072,
-  "leaderboard_id": "glm-4-7-flash",
-  "leaderboard_rank": 279,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "model": "glm-4-7-flash",
   "name": "GLM-4.7 Flash (ModelScope)",
   "premium_since": "2026-07-28T15:12:31.000Z",
@@ -79,6 +69,5 @@
       "raw_id": "ZhipuAI/GLM-4.7-Flash",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

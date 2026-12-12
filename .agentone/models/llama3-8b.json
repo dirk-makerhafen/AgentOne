@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "llama3-8b",
+    "llama3-8b-chat",
+    "meta/llama3-8B-chat"
+  ],
+  "canonical_id": "meta/llama3-8B-chat",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "developer": "Meta",
+  "slug": "llama3-8b",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "llama3-8b-chat"
+  ]
+}

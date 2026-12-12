@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "voxtral-mini-3b",
+  "provider": "deepinfra",
+  "provider_model_id": "mistralai/Voxtral-Mini-3B-2507",
+  "provider_model_ids": [
+    "mistralai/Voxtral-Mini-3B-2507"
+  ],
+  "sources": [
+    {
+      "provider": "deepinfra",
+      "raw_id": "mistralai/Voxtral-Mini-3B-2507",
+      "source": "provider-models-api"
+    }
+  ]
+}

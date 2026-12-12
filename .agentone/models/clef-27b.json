@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "clef-27b",
+    "clef:27b"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "release_date": "2026-10-04",
+  "slug": "clef-27b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

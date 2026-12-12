@@ -1,0 +1,41 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen VL-MAX-2025-01-25",
+    "Qwen: Qwen VL Max",
+    "qwen-vl-max",
+    "qwen-vl-max-2025-01-25",
+    "qwen/qwen-vl-max"
+  ],
+  "attachment": true,
+  "canonical_id": "qwen/qwen-vl-max",
+  "catalog_updated_at": "2026-12-12T16:37:27Z",
+  "context_window": 131072,
+  "developer": "Alibaba Qwen",
+  "last_updated": "2025-08-13",
+  "leaderboard_rank_estimated": "~210",
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen: Qwen VL Max",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2024-04-08",
+  "slug": "qwen-vl-max",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": false,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "qwen-vl-max-2025-01-25"
+  ]
+}

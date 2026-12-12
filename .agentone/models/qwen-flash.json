@@ -1,0 +1,39 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen-Flash",
+    "alibaba/qwen-flash",
+    "qwen-flash",
+    "qwen-flash-2025-07-28"
+  ],
+  "attachment": false,
+  "canonical_id": "alibaba/qwen-flash",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "developer": "Alibaba Qwen",
+  "last_updated": "2025-07-28",
+  "leaderboard_rank_estimated": "~220",
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen-Flash",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-07-28",
+  "slug": "qwen-flash",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "qwen-flash-2025-07-28"
+  ]
+}

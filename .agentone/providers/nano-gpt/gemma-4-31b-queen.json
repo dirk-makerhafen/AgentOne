@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gemma-4-31b-queen",
+  "provider": "nano-gpt",
+  "provider_model_id": "Gemma-4-31B-Queen",
+  "provider_model_ids": [
+    "Gemma-4-31B-Queen"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "Gemma-4-31B-Queen",
+      "source": "provider-models-api"
+    }
+  ]
+}

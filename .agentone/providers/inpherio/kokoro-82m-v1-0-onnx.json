@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "kokoro-82m-v1-0-onnx",
+  "provider": "inpherio",
+  "provider_model_id": "speaches-ai/Kokoro-82M-v1.0-ONNX",
+  "provider_model_ids": [
+    "speaches-ai/Kokoro-82M-v1.0-ONNX"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "speaches-ai/Kokoro-82M-v1.0-ONNX",
+      "source": "provider-models-api"
+    }
+  ]
+}

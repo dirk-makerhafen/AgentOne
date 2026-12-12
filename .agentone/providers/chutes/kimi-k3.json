@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "kimi-k3",
+  "provider": "chutes",
+  "provider_model_id": "moonshotai/Kimi-K3-TEE",
+  "provider_model_ids": [
+    "moonshotai/Kimi-K3-TEE"
+  ],
+  "sources": [
+    {
+      "provider": "chutes",
+      "raw_id": "moonshotai/Kimi-K3-TEE",
+      "source": "provider-models-api"
+    }
+  ]
+}

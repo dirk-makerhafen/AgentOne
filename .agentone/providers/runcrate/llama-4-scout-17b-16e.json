@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "llama-4-scout-17b-16e",
+  "provider": "runcrate",
+  "provider_model_id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+  "provider_model_ids": [
+    "meta-llama/Llama-4-Scout-17B-16E-Instruct"
+  ],
+  "sources": [
+    {
+      "provider": "runcrate",
+      "raw_id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+      "source": "provider-models-api"
+    }
+  ]
+}

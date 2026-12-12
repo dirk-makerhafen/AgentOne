@@ -1,0 +1,30 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 163840,
+  "cost": {
+    "cache_read": 0.15,
+    "input": 0.32,
+    "output": 0.89
+  },
+  "max_output_tokens": 163840,
+  "model": "deepseek-chat",
+  "name": "DeepSeek: DeepSeek V3",
+  "provider": "kilo-code",
+  "provider_model_id": "deepseek/deepseek-chat",
+  "provider_model_ids": [
+    "deepseek/deepseek-chat"
+  ],
+  "sources": [
+    {
+      "provider": "kilo",
+      "raw_id": "deepseek/deepseek-chat",
+      "source": "opencode-models-api"
+    },
+    {
+      "provider": "kilo-code",
+      "raw_id": "deepseek/deepseek-chat",
+      "source": "provider-models-api"
+    }
+  ]
+}

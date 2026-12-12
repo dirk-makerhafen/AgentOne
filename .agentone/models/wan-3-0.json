@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "wan-3-0",
+    "wan-3.0"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Wan 3.0 generates video clips of 2 to 30 seconds with synchronized native audio, with Standard and Prime (faster) tiers.\n\nGeneration modes\n- Text-to-video from a prompt alone\n- Animate one image, or two images as first and last frame\n- Reference mode: combine up to 10 images, 5 video clips, and 5 audio clips, and address them in your prompt as Image 1, Video 1, Audio 1\n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2026-08-24",
+  "slug": "wan-3-0",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

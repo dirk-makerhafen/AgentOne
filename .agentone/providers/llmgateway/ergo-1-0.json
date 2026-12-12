@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "ergo-1-0",
+  "name": "Amazon Ergo Abliterated",
+  "provider": "llmgateway",
+  "provider_model_id": "ergo-1.0-abliterated",
+  "provider_model_ids": [
+    "ergo-1.0-abliterated",
+    "ergo-1.0"
+  ],
+  "sources": [
+    {
+      "provider": "llmgateway",
+      "raw_id": "ergo-1.0",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "llmgateway",
+      "raw_id": "ergo-1.0-abliterated",
+      "source": "provider-models-api"
+    }
+  ]
+}

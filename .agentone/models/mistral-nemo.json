@@ -1,0 +1,47 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Mistral Nemo 2407",
+    "Mistral Nemo Instruct 2407",
+    "Mistral-Nemo-Instruct-2407",
+    "mistral-Nemo-Instruct-2407",
+    "mistral-nemo",
+    "mistral-nemo-instruct-2407",
+    "mistralai/Mistral-Nemo-Instruct-2407",
+    "mistralai/mistral-nemo",
+    "unsloth/Mistral-Nemo-Instruct-2407"
+  ],
+  "attachment": false,
+  "canonical_id": "unsloth/Mistral-Nemo-Instruct-2407",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "description": "24B instruction model, long context, fewer errors",
+  "developer": "Mistral AI",
+  "family": "unsloth",
+  "last_updated": "2026-01-10",
+  "leaderboard_rank": 572,
+  "max_output_tokens": 131072,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Mistral Nemo Instruct 2407",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-12-29",
+  "slug": "mistral-nemo",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": false,
+  "variants": [
+    "mistral-nemo-instruct-2407"
+  ]
+}

@@ -1,14 +1,9 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "MiniMax M3.1 Flash",
-    "free/minimax-m3.1-flash"
-  ],
   "api_bases": [
     "https://blazeai.boxu.dev/api"
   ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 50,
   "catalog_quirks": [
     {
       "body": "Free-plan routes under recurring provider rate/quota limits; Discord verification required. Shared account allowance, not a separate grant per model. Inference tested 2026-10-27; provider response identity is not independent proof of underlying weights. Source: https://blazeapi.org/pricing",
@@ -17,13 +12,9 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_size_label": "Gateway",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-27T20:38:30Z",
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank": 80,
   "model": "minimax-m3-1-flash",
-  "name": "MiniMax M3.1 Flash",
   "provider": "blaze",
   "provider_model_ids": [
     "free/minimax-m3.1-flash"
@@ -74,9 +65,5 @@
       "raw_id": "https://api.tsukiai.org/",
       "source": "provider-docs"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "free/minimax-m3.1-flash"
   ]
 }

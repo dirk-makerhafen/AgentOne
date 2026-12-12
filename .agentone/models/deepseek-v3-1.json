@@ -1,0 +1,61 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "DeepSeek V3.1",
+    "DeepSeek V3.1 TEE",
+    "DeepSeek V3.1 Thinking",
+    "DeepSeek-V3.1",
+    "DeepSeek: DeepSeek V3.1",
+    "TEE/deepseek-v3.1",
+    "deepinfra/deepseek-ai/DeepSeek-V3.1",
+    "deepinfra/deepseek-ai/DeepSeek-V3.1:flex",
+    "deepseek-ai/DeepSeek-V3-1",
+    "deepseek-ai/DeepSeek-V3.1",
+    "deepseek-ai/DeepSeek-V3.1-TEE",
+    "deepseek-ai/DeepSeek-V3.1:thinking",
+    "deepseek-ai/deepseek-v3.1-maas",
+    "deepseek-v3-1",
+    "deepseek-v3-1-maas",
+    "deepseek-v3-1-tee",
+    "deepseek-v3.1",
+    "deepseek/deepseek-v3.1",
+    "hf:deepseek-ai/DeepSeek-V3.1"
+  ],
+  "attachment": false,
+  "canonical_id": "deepseek-ai/DeepSeek-V3.1",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 164000,
+  "description": "Hybrid inference LLM with Think/Non-Think modes, 128K context, advanced agent",
+  "developer": "DeepSeek",
+  "family": "deepseek",
+  "interleaved": {
+    "field": "reasoning_content"
+  },
+  "knowledge_cutoff": "2025-08",
+  "last_updated": "2025-08-25",
+  "max_output_tokens": 131000,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "DeepSeek V3.1",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2025-08-25",
+  "slug": "deepseek-v3-1",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "deepseek-v3-1-maas",
+    "deepseek-v3-1-tee"
+  ]
+}

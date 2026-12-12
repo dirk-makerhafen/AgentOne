@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "cost": {
+    "cache_read": 0.01,
+    "input": 0.0325,
+    "output": 0.13
+  },
+  "model": "qwen-turbo",
+  "provider": "kilo-code",
+  "provider_model_id": "qwen/qwen-turbo",
+  "provider_model_ids": [
+    "qwen/qwen-turbo"
+  ],
+  "sources": [
+    {
+      "provider": "kilo",
+      "raw_id": "qwen/qwen-turbo",
+      "source": "opencode-models-api"
+    }
+  ]
+}

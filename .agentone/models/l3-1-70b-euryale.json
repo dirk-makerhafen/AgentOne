@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "L3.1-70B-Euryale-v2.2",
+    "Sao10K/L3.1-70B-Euryale-v2.2",
+    "l3-1-70b-euryale",
+    "l3-1-70b-euryale-v2-2"
+  ],
+  "canonical_id": "Sao10K/L3.1-70B-Euryale-v2.2",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "description": "70B model focused on creative roleplay from Sao10k",
+  "name": "L3.1-70B-Euryale-v2.2",
+  "release_date": "2025-12-12",
+  "slug": "l3-1-70b-euryale",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "l3-1-70b-euryale-v2-2"
+  ]
+}

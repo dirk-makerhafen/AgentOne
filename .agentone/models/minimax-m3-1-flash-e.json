@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "minimax-m3-1-flash-e",
+    "minimax-m3.1-flash-e"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "MiniMax M3.1 Flash is MiniMax's fast multimodal model for coding and agentic work. It accepts text, image, and video input with a 1M token context, always-on reasoning at low, medium, high, xhigh, or max effort, native web search, and function calling.\n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2026-10-20",
+  "slug": "minimax-m3-1-flash-e",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

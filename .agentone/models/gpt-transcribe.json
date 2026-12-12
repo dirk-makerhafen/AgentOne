@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GPT Transcribe",
+    "GPT-Transcribe",
+    "OpenAI: GPT Transcribe",
+    "gpt-transcribe",
+    "openai/gpt-transcribe"
+  ],
+  "canonical_id": "openai/gpt-transcribe",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 16000,
+  "description": "GPT Transcribe",
+  "knowledge_cutoff": "2025-06-01",
+  "last_updated": "2026-07-28",
+  "max_output_tokens": 2000,
+  "name": "GPT Transcribe",
+  "release_date": "2026-07-27",
+  "slug": "gpt-transcribe",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "RouteLLM (Code, Low)",
+    "route-llm-code-low"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "The same classifier on the low-cost ladder (Smaug Flash, or Qwen3.8 Flash Next for image turns). The default lane for non-Pro callers. Rates shown are that ladder's destination; you are billed for the model each turn actually resolves to.",
+  "max_output_tokens": 384000,
+  "name": "RouteLLM (Code, Low)",
+  "slug": "route-llm-code-low",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

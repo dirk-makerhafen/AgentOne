@@ -1,0 +1,27 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ByteDance/Seed-2.0-pro",
+    "ByteDance: Seed 2.0 Pro",
+    "Seed 2.0 Pro (260328)",
+    "bytedance/seed-2.0-pro",
+    "deepinfra/ByteDance/Seed-2.0-pro",
+    "seed-2-0-pro",
+    "seed-2-0-pro-260328",
+    "seed-2.0-pro"
+  ],
+  "canonical_id": "ByteDance/Seed-2.0-pro",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 256000,
+  "description": "Seed 2.0 Pro is built for the agent era, with stable performance in complex reasoning and long-horizon tasks including multi-step planning, visual-text reasoning, video understanding, and advanced analysis.",
+  "max_output_tokens": 131072,
+  "name": "ByteDance: Seed 2.0 Pro",
+  "release_date": "2026-04-01",
+  "slug": "seed-2-0-pro",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "seed-2-0-pro-260328"
+  ]
+}

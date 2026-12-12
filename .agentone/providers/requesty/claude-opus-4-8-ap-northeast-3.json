@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "claude-opus-4-8-ap-northeast-3",
+  "provider": "requesty",
+  "provider_model_id": "bedrock/claude-opus-4-8@ap-northeast-3",
+  "provider_model_ids": [
+    "bedrock/claude-opus-4-8@ap-northeast-3"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "bedrock/claude-opus-4-8@ap-northeast-3",
+      "source": "provider-models-api"
+    }
+  ]
+}

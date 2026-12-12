@@ -1,0 +1,38 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "OpenAI: GPT Image 1.5",
+    "OpenAI: GPT-Image-1.5",
+    "gpt-image-1-5",
+    "gpt-image-1.5",
+    "openai/gpt-image-1.5"
+  ],
+  "attachment": true,
+  "canonical_id": "openai/gpt-image-1.5",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "description": "OpenAI’s gpt-image-1.5 is a next‑generation image generation and editing model designed to create production‑quality visuals from text prompts and to edit existing images with fine control.",
+  "last_updated": "2025-12-16",
+  "leaderboard_rank_estimated": "~220",
+  "max_output_tokens": 0,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ]
+  },
+  "name": "gpt-image-1.5",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-12-16",
+  "slug": "gpt-image-1-5",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": false,
+  "tool_call": true
+}

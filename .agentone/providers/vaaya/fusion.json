@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "fusion",
+  "provider": "vaaya",
+  "provider_model_id": "openrouter/fusion",
+  "provider_model_ids": [
+    "openrouter/fusion"
+  ],
+  "sources": [
+    {
+      "provider": "vaaya",
+      "raw_id": "openrouter/fusion",
+      "source": "provider-models-api"
+    }
+  ]
+}

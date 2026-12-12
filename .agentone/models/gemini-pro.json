@@ -1,0 +1,42 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemini Pro Latest",
+    "Google: Gemini Pro Latest",
+    "gemini-pro",
+    "gemini-pro-latest",
+    "google/gemini-pro-latest",
+    "~google/gemini-pro-latest"
+  ],
+  "attachment": true,
+  "canonical_id": "~google/gemini-pro-latest",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "Always points to the latest Gemini Pro model.",
+  "family": "gemini",
+  "last_updated": "2026-02-27",
+  "leaderboard_id": "gemini-pro",
+  "leaderboard_rank": 667,
+  "max_output_tokens": 65536,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Gemini Pro Latest",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2026-02-27",
+  "slug": "gemini-pro",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true
+}

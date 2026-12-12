@@ -1,0 +1,62 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "@cf/google/gemma-4-26b-a4b-it",
+    "Gemma 4 26B A4B",
+    "Gemma 4 26B A4B IT",
+    "Gemma 4 26B IT",
+    "Gemma 4 26B-A4B (free)",
+    "Gemma 4 26B-A4B it (CF)",
+    "Google: Gemma 4 26B A4B ",
+    "Google: Gemma 4 26B A4B  (TEE)",
+    "Google: Gemma 4 26B A4B  (free)",
+    "Google: Gemma 4 26B A4B IT",
+    "deepinfra/google/gemma-4-26B-A4B-it",
+    "deepinfra/google/gemma-4-26B-A4B-it:flex",
+    "gemma-4-26B-A4B-it",
+    "gemma-4-26b-a4b-it",
+    "gemma-4-26b-a4b-it-free",
+    "gemma-4-26b-a4b-it-tee",
+    "google-gemma-4-26b-a4b-it",
+    "google/gemma-4-26B-A4B-it",
+    "google/gemma-4-26B-A4B-it-TEE",
+    "google/gemma-4-26b-a4b-it",
+    "google/gemma-4-26b-a4b-it:free",
+    "google/gemma-4-26b-a4b-it:tee",
+    "google/gemma-4-26b-a4b-it:thinking",
+    "parasail/google/gemma-4-26B-A4B-it"
+  ],
+  "canonical_id": "google/gemma-4-26b-a4b-it",
+  "catalog_intelligence_rank": 73,
+  "catalog_size_label": "Large",
+  "catalog_speed_rank": 11,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Gemma 4 26B A4B IT",
+  "developer": "Google",
+  "leaderboard_id": "gemma-4-26b-a4b",
+  "leaderboard_rank": 198,
+  "max_output_tokens": 235929,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Gemma 4 26B-A4B it (CF)",
+  "release_date": "2026-04-03",
+  "slug": "gemma-4-26b-a4b-it",
+  "source_names": [
+    "awesome-free-llm-apis",
+    "freellmapi-catalog",
+    "provider-models-api"
+  ],
+  "tool_call": false,
+  "variants": [
+    "gemma-4-26b-a4b-it-tee",
+    "google-gemma-4-26b-a4b-it"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "jev-router",
+  "provider": "openrouter",
+  "provider_model_id": "typesafe/jev-router",
+  "provider_model_ids": [
+    "typesafe/jev-router"
+  ],
+  "sources": [
+    {
+      "provider": "openrouter",
+      "raw_id": "typesafe/jev-router",
+      "source": "provider-models-api"
+    }
+  ]
+}

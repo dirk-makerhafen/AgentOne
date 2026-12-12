@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "SubQ Savant 1.4",
+    "SubQ Savant 1.4 Free",
+    "subq-savant-1-4",
+    "subq-savant-1.4-free",
+    "subquadratic/subq-savant-1.4"
+  ],
+  "canonical_id": "subquadratic/subq-savant-1.4",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 4194304,
+  "description": "SubQ Savant 1.4 is Subquadratic's long-context reasoning model. It reads up to 4,194,304 tokens in one request, always reasons before it answers, and supports tool calling, JSON schema structured outputs, and image and PDF input.",
+  "last_updated": "2026-12-06",
+  "leaderboard_rank_estimated": "~600",
+  "max_output_tokens": 4194304,
+  "name": "SubQ Savant 1.4",
+  "release_date": "2026-12-02",
+  "slug": "subq-savant-1-4",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

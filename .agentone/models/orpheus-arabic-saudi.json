@@ -1,0 +1,38 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Canopy Labs Orpheus Arabic Saudi",
+    "Orpheus Arabic Saudi",
+    "canopylabs/orpheus-arabic-saudi",
+    "orpheus-arabic-saudi"
+  ],
+  "attachment": false,
+  "canonical_id": "canopylabs/orpheus-arabic-saudi",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 4000,
+  "description": "Canopy Labs' Orpheus text-to-speech model for authentic Saudi-dialect Arabic speech with six voices. Generates WAV audio via the /v1/audio/speech endpoint; input is limited to 200 characters per request.",
+  "family": "canopylabs",
+  "knowledge_cutoff": "2025-12-16",
+  "last_updated": "2025-12-16",
+  "leaderboard_rank_estimated": "~690",
+  "max_output_tokens": 50000,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "audio"
+    ]
+  },
+  "name": "Orpheus Arabic Saudi",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-12-16",
+  "slug": "orpheus-arabic-saudi",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": false
+}

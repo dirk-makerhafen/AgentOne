@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Ideogram 4.6",
+    "ideogram46"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Ideogram 4.6",
+  "name": "Ideogram 4.6",
+  "slug": "ideogram46",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

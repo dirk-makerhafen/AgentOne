@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "MiniMax-M2.5"
-  ],
-  "attachment": false,
   "candidate_evidence": {
     "api_bases": [
       "https://api.minimaxi.com/anthropic/v1"
@@ -46,7 +42,7 @@
       "MiniMax-M2.5"
     ]
   },
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "context_window": 204800,
   "cost": {
     "cache_read": 0,
@@ -54,36 +50,18 @@
     "input": 0,
     "output": 0
   },
-  "family": "minimax",
-  "last_updated": "2026-02-12",
-  "leaderboard_id": "minimax-m2-5",
-  "leaderboard_rank": 170,
   "max_output_tokens": 131072,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "minimax-m2-5",
-  "name": "MiniMax-M2.5",
-  "open_weights": true,
   "provider": "minimax-cn-coding-plan",
   "provider_model_id": "MiniMax-M2.5",
   "provider_model_ids": [
     "MiniMax-M2.5"
   ],
-  "reasoning": true,
-  "release_date": "2026-02-12",
   "sources": [
     {
       "provider": "minimax-cn-coding-plan",
       "raw_id": "MiniMax-M2.5",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true
+  ]
 }

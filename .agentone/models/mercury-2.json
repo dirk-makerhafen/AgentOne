@@ -1,0 +1,39 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Inception: Mercury 2",
+    "Mercury 2",
+    "inception/mercury-2",
+    "mercury-2"
+  ],
+  "attachment": false,
+  "canonical_id": "inception/mercury-2",
+  "catalog_updated_at": "2026-12-12T16:37:27Z",
+  "context_window": 128000,
+  "description": "Mercury is the first diffusion large language model (dLLM). Applying a breakthrough discrete diffusion approach, the model runs 5-10x faster than even speed optimized models like Claude 3.5 Haiku and GPT-4o Mini while matching their performance. Mercury's speed means that users can stay in the flow, enjoying rapid chat-based iteration and responsive completion suggestions. On Copilot Arena, Mercury ranks 1st in speed and ties for 2nd in quality.",
+  "family": "mercury",
+  "knowledge_cutoff": "2025-01-01",
+  "last_updated": "2026-02-24",
+  "leaderboard_id": "mercury-2",
+  "leaderboard_rank": 275,
+  "max_output_tokens": 50000,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Mercury 2",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2026-02-24",
+  "slug": "mercury-2",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true
+}

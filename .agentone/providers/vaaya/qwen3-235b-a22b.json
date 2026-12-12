@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "qwen3-235b-a22b",
+  "provider": "vaaya",
+  "provider_model_id": "qwen/qwen3-235b-a22b-2507",
+  "provider_model_ids": [
+    "qwen/qwen3-235b-a22b-2507"
+  ],
+  "sources": [
+    {
+      "provider": "vaaya",
+      "raw_id": "qwen/qwen3-235b-a22b-2507",
+      "source": "provider-models-api"
+    }
+  ]
+}

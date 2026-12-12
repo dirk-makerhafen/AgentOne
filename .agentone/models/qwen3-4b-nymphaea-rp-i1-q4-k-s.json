@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen3-4B-Nymphaea-RP i1-Q4 K S (AI Horde)",
+    "koboldcpp/Qwen3-4B-Nymphaea-RP.i1-Q4_K_S",
+    "qwen3-4b-nymphaea-rp-i1-q4-k-s"
+  ],
+  "catalog_intelligence_rank": 95,
+  "catalog_size_label": "Small",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
+  "generated_from": "free-candidates",
+  "leaderboard_rank_estimated": "~420",
+  "name": "Qwen3-4B-Nymphaea-RP i1-Q4 K S (AI Horde)",
+  "slug": "qwen3-4b-nymphaea-rp-i1-q4-k-s",
+  "source_names": [
+    "freellmapi-catalog"
+  ],
+  "tool_call": false,
+  "variants": [
+    "koboldcpp/Qwen3-4B-Nymphaea-RP.i1-Q4_K_S"
+  ]
+}

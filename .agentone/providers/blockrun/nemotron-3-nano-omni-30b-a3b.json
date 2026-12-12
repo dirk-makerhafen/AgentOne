@@ -1,11 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Nemotron 3 Nano Omni Reasoning (BlockRun)",
-    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
-  ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 89,
   "catalog_quirks": [
     {
       "body": "Ongoing zero-priced, rate-limited routes, not a monthly credit grant. These four routes returned their requested model IDs and valid text on 2026-10-03; inference ledger costs settled at $0 on a zero-funded account. BlockRun may substitute another free model when capacity is unavailable; FreeLLMAPI v0.13.4 rejects substitutions rather than mislabeling responses. Tool and vision flags remain off until tested separately. https://blockrun.ai/free and https://blockrun.ai/docs/getting-started/enterprise-api",
@@ -14,14 +9,9 @@
       "title": "Zero-priced routes; exact-model guard"
     }
   ],
-  "catalog_size_label": "Medium",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_window": 256000,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~370",
   "model": "nemotron-3-nano-omni-30b-a3b",
-  "name": "Nemotron 3 Nano Omni Reasoning (BlockRun)",
   "provider": "blockrun",
   "provider_model_ids": [
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
@@ -74,9 +64,5 @@
       "raw_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
   ]
 }

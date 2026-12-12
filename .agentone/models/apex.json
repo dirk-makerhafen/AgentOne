@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Apex",
+    "apex",
+    "callstack/apex"
+  ],
+  "canonical_id": "callstack/apex",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Apex is Callstack’s agentic coding model for mobile and web development, optimized for React Native, React, and Next.js. With a 256K context window, it supports feature development, debugging, code reviews, testing, and large refactors.",
+  "max_output_tokens": 131072,
+  "name": "Apex",
+  "release_date": "2026-10-08",
+  "slug": "apex",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

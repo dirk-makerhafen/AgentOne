@@ -1,48 +1,22 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "GLM 4.5 Air",
-    "zai-org/glm-4.5-air"
-  ],
-  "attachment": false,
-  "canonical_id": "zai-org/glm-4.5-air",
-  "catalog_updated_at": "2026-12-10T05:05:27Z",
-  "context_window": 131072,
+  "catalog_updated_at": "2026-12-12T16:37:27Z",
   "cost": {
     "input": 0.13,
     "output": 0.85
   },
-  "family": "glm-air",
-  "knowledge_cutoff": "2025-04",
-  "last_updated": "2025-10-13",
-  "leaderboard_id": "glm-4-5-air",
-  "leaderboard_rank": 205,
   "max_output_tokens": 98304,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "glm-4-5-air",
-  "name": "GLM 4.5 Air",
-  "open_weights": true,
   "provider": "novita-ai",
   "provider_model_id": "zai-org/glm-4.5-air",
   "provider_model_ids": [
     "zai-org/glm-4.5-air"
   ],
-  "reasoning": true,
-  "release_date": "2025-10-13",
   "sources": [
     {
       "provider": "novita-ai",
       "raw_id": "zai-org/glm-4.5-air",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true
+  ]
 }

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "deepseek-v2-5",
+  "provider": "aihubmix",
+  "provider_model_id": "deepseek-ai/DeepSeek-V2.5",
+  "provider_model_ids": [
+    "deepseek-ai/DeepSeek-V2.5"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "deepseek-ai/DeepSeek-V2.5",
+      "source": "provider-models-api"
+    }
+  ]
+}

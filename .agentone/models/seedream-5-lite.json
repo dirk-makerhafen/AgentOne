@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ByteDance: Seedream 5.0 Lite",
+    "bytedance/seedream-5-lite",
+    "seedream-5-lite"
+  ],
+  "canonical_id": "bytedance/seedream-5-lite",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 4096,
+  "description": "Seedream 5.0 Lite is ByteDance's fast, cost-efficient image-generation model from the Seedream family, built on a unified generation-editing architecture that runs text-to-image, single-image editing, multi-image fusion, and batch sequence generation through one endpoint. It supports up to 6 images per batch, reference-image fusion (image_urls), and configurable resolution up to 3K, trading some fidelity versus Seedream 5.0 Pro for faster, cheaper generation.",
+  "name": "ByteDance: Seedream 5.0 Lite",
+  "release_date": "2026-02-13",
+  "slug": "seedream-5-lite",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "syn-small",
+    "syn:small:vision"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 1024000,
+  "description": "A tiny but capable coding and vision model from Thinking Machines. Fast and consumes rate limits less quickly.",
+  "name": "syn:small:vision",
+  "release_date": "2026-11-20",
+  "slug": "syn-small",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

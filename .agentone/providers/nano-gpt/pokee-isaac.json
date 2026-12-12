@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "pokee-isaac",
+  "provider": "nano-gpt",
+  "provider_model_id": "pokee-isaac",
+  "provider_model_ids": [
+    "pokee-isaac"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "pokee-isaac",
+      "source": "provider-models-api"
+    }
+  ]
+}

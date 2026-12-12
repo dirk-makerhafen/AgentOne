@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Mistral: Mistral Large 4",
+    "mistral-large-4-0",
+    "mistralai/mistral-large-4-0"
+  ],
+  "canonical_id": "mistralai/mistral-large-4-0",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "Mistral Large 4 is a trillion-parameter multimodal MoE model built for frontier-level reasoning, enterprise workloads, and multilingual applications, with 49B active parameters per token.",
+  "max_output_tokens": 262144,
+  "name": "Mistral: Mistral Large 4",
+  "release_date": "2026-10-06",
+  "slug": "mistral-large-4-0",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

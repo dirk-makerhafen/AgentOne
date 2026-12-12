@@ -1,11 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "nemotron-3-super-120b (Waterfall)",
-    "nemotron-3-super-120b-free"
-  ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 81,
   "catalog_quirks": [
     {
       "body": "Waterfall serves -free routes at no charge with no card under unpublished community rate limits. The ten listed routes returned matching model IDs on September 15. Twelve other -free routes (gemma-4 variants, nemotron-3-ultra, content-safety, laguna-xs, north-mini-code, dots-3, glm-5.2, ling-fin) returned 503 upstream_unavailable on two attempts and are not listed; inkling routes are forbidden and Lyria routes require payment.",
@@ -14,13 +9,9 @@
       "title": "Free routes depend on upstream availability"
     }
   ],
-  "catalog_size_label": "Medium",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~270",
   "model": "nemotron-3-super-120b",
-  "name": "nemotron-3-super-120b (Waterfall)",
   "provider": "waterfall",
   "provider_model_ids": [
     "nemotron-3-super-120b-free"
@@ -73,9 +64,5 @@
       "raw_id": "nemotron-3-super-120b-free",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "nemotron-3-super-120b-free"
   ]
 }

@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Agentic Chat (GPT-5.3 Codex)",
+    "duo-chat-gpt-5-3-codex"
+  ],
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
+  "context_window": 400000,
+  "family": "gpt-codex",
+  "generated_from": "free-candidates",
+  "knowledge_cutoff": "2025-08-31",
+  "last_updated": "2026-02-05",
+  "leaderboard_rank": 133,
+  "max_output_tokens": 128000,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "pdf"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Agentic Chat (GPT-5.3 Codex)",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2026-02-05",
+  "slug": "duo-chat-gpt-5-3-codex",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": true,
+  "temperature": false,
+  "tool_call": true
+}

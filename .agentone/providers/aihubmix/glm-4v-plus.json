@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "glm-4v-plus",
+  "provider": "aihubmix",
+  "provider_model_id": "glm-4v-plus",
+  "provider_model_ids": [
+    "glm-4v-plus"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "glm-4v-plus",
+      "source": "provider-models-api"
+    }
+  ]
+}

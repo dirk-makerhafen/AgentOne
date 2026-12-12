@@ -1,0 +1,26 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GLM 5.3 FlashX",
+    "GLM-5.3 FlashX",
+    "Z.AI: GLM 5.3 FlashX",
+    "Z.ai: GLM 5.3 FlashX",
+    "Z.ai: GLM-5.3-FlashX",
+    "glm-5-3-flashx",
+    "glm-5.3-flashx",
+    "tencent/glm-5.3-flashx",
+    "z-ai/glm-5.3-flashx",
+    "zai-org/glm-5.3-flashX"
+  ],
+  "canonical_id": "z-ai/glm-5.3-flashx",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "GLM-5.3-FlashX is Z.ai's high-speed serving variant of GLM-5.3-Flash, delivering inference speeds of up to 200 tokens/s for faster responses. It inherits Flash's 320B-total/18B-active MoE design, native multimodality, hybrid sparse and linear attention architecture, and 1M-token context window. FlashX runs on a purpose-built serving stack (SGLang-based inference engine, W8A8 quantization, mixed INT8/FP8/BF16 cache quantization, and encode-prefill-decode disaggregation), reporting roughly 3x end-to-end throughput over Z.ai's initial baseline on the same hardware. It is suited for interactive coding agents, browser/computer-use loops, visual coding, and other multi-step workflows where latency compounds.",
+  "max_output_tokens": 131072,
+  "name": "Z.ai: GLM-5.3-FlashX",
+  "release_date": "2026-09-18",
+  "slug": "glm-5-3-flashx",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

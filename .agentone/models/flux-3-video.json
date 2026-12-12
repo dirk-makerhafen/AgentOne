@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Black Forest Labs: FLUX.3 Video",
+    "bfl/flux-3-video",
+    "flux-3-video"
+  ],
+  "canonical_id": "bfl/flux-3-video",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 12800,
+  "name": "Black Forest Labs: FLUX.3 Video",
+  "release_date": "2026-08-04",
+  "slug": "flux-3-video",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 163840,
+  "cost": {
+    "cache_read": 0.125,
+    "input": 0.26,
+    "output": 0.38
+  },
+  "max_output_tokens": 65536,
+  "model": "deepseek-v3-2",
+  "name": "DeepSeek: DeepSeek V3.2",
+  "provider": "kilo-code",
+  "provider_model_id": "deepseek/deepseek-v3.2",
+  "provider_model_ids": [
+    "deepseek/deepseek-v3.2",
+    "deepseek/deepseek-v3.2-exp",
+    "deepseek/deepseek-v3.2-thinking"
+  ],
+  "sources": [
+    {
+      "provider": "kilo",
+      "raw_id": "deepseek/deepseek-v3.2",
+      "source": "opencode-models-api"
+    },
+    {
+      "provider": "kilo",
+      "raw_id": "deepseek/deepseek-v3.2-exp",
+      "source": "opencode-models-api"
+    },
+    {
+      "provider": "kilo-code",
+      "raw_id": "deepseek/deepseek-v3.2",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "kilo-code",
+      "raw_id": "deepseek/deepseek-v3.2-exp",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "kilo-code",
+      "raw_id": "deepseek/deepseek-v3.2-thinking",
+      "source": "provider-models-api"
+    }
+  ]
+}

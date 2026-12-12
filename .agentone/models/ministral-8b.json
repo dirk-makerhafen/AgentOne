@@ -1,0 +1,49 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Ministral 8B",
+    "Mistral: Ministral 3 8B 2512",
+    "Mistral: Ministral 3 8B 2512 (batch)",
+    "Mistral: Ministral 8B",
+    "ministral-8b",
+    "ministral-8b-2512",
+    "ministral-8b:latest",
+    "mistralai/ministral-8b",
+    "mistralai/ministral-8b-2512",
+    "mistralai/ministral-8b-2512:batch"
+  ],
+  "attachment": true,
+  "canonical_id": "mistralai/ministral-8b-2512",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "A balanced model in the Ministral 3 family, Ministral 3 8B is a powerful, efficient tiny language model with vision capabilities.",
+  "family": "mistral",
+  "last_updated": "2026-03-15",
+  "leaderboard_id": "ministral-8b-2410",
+  "leaderboard_rank": 332,
+  "max_output_tokens": 209715,
+  "modalities": {
+    "input": [
+      "image",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Mistral: Ministral 3 8B 2512",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-12-02",
+  "slug": "ministral-8b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "ministral-8b-2512"
+  ]
+}

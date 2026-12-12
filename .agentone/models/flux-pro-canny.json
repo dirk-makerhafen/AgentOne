@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "FLUX 1.1 [pro] Canny [Edit]",
+    "flux-pro-canny",
+    "flux_pro_canny"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "FLUX 1.1 [pro] Canny [Edit]",
+  "name": "FLUX 1.1 [pro] Canny [Edit]",
+  "slug": "flux-pro-canny",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "hunyuan-image-3"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Hunyuan Image 3.0 is Tencent’s next‑generation open‑source text-to-image model that uses a large multimodal Mixture-of-Experts architecture to unify image understanding and generation in one system. It produces high-fidelity, often photorealistic images with strong prompt adherence, multilingual text rendering, and intelligent world-knowledge reasoning that can enrich sparse prompts with appropriate visual details.\n\nNote: Uploading attachments is not supported. \n\nParameter controls available:\n1. Image Settings\n   Size / Aspect Ratio\n   - Default: 1024x1024 (Square 1:1)\n   -  768x1024 (Portrait 3:4)\n   -  1024x768 (Landscape 4:3)\n   -  1024x1536 (Tall Portrait 2:3)\n   -  1536x1024 (Wide Landscape 3:2)\n   -  512x512 (Small Square 1:1)\n\n   Quantity\n   -  number of images to generate. select from 1 to 4. (default: 1)\n\n   Quality & Generation\n   - Inference steps. Number of denoising steps for quality, select from 10 to 50. (default: 28, higher = better quality but slower)\n   - Guidance scale. Set to how closely to follow prompt, select from 1.0 to 20. (default: 7.5)\n\n   Customization\n   - Negative prompt. Type things to avoid in generated images\n   - Seed. Random seed number for reproducible generation with fixed seed (e.g., 42)",
+  "release_date": "2025-11-29",
+  "slug": "hunyuan-image-3",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

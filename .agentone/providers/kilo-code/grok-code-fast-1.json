@@ -1,12 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "x-ai/grok-code-fast-1",
-    "x-ai/grok-code-fast-1:optimized:free",
-    "xAI: Grok Code Fast 1",
-    "xAI: Grok Code Fast 1 Optimized (experimental, free)"
-  ],
-  "attachment": false,
   "candidate_evidence": {
     "api_bases": [
       "https://api.kilo.ai/api/gateway"
@@ -53,48 +46,25 @@
       "x-ai/grok-code-fast-1:optimized:free"
     ]
   },
-  "canonical_id": "x-ai/grok-code-fast-1",
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_window": 256000,
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
   "cost": {
     "cache_read": 0.02,
     "input": 0.2,
     "output": 1.5
   },
-  "last_updated": "2025-08-26",
-  "leaderboard_rank": 394,
   "max_output_tokens": 10000,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "grok-code-fast-1",
   "name": "xAI: Grok Code Fast 1",
-  "open_weights": false,
   "provider": "kilo-code",
   "provider_model_id": "x-ai/grok-code-fast-1",
   "provider_model_ids": [
-    "x-ai/grok-code-fast-1",
-    "x-ai/grok-code-fast-1:optimized:free"
+    "x-ai/grok-code-fast-1"
   ],
-  "reasoning": true,
-  "release_date": "2025-08-26",
   "sources": [
     {
       "provider": "kilo",
       "raw_id": "x-ai/grok-code-fast-1",
       "source": "opencode-models-api"
-    },
-    {
-      "provider": "kilo",
-      "raw_id": "x-ai/grok-code-fast-1:optimized:free",
-      "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true
+  ]
 }

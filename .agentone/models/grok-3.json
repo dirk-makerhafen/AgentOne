@@ -1,0 +1,41 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Grok 3 Beta",
+    "Grok 3 Fast Beta",
+    "grok-3",
+    "grok-3-beta",
+    "grok-3-fast",
+    "grok-3-fast-beta"
+  ],
+  "attachment": false,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "developer": "xAI",
+  "last_updated": "2025-09-29",
+  "leaderboard_id": "grok-3-preview-02-24",
+  "leaderboard_rank": 118,
+  "max_output_tokens": 131072,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Grok 3 Beta",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-09-29",
+  "slug": "grok-3",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": false,
+  "tool_call": false,
+  "variants": [
+    "grok-3-fast"
+  ]
+}

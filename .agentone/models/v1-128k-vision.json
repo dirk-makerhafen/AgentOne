@@ -1,0 +1,12 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "moonshot-v1-128k-vision-preview",
+    "v1-128k-vision"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "v1-128k-vision",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

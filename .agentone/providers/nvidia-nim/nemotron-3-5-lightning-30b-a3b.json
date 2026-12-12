@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Nemotron 3.5 Lightning 30B A3B (NV)",
-    "nvidia/nemotron-3.5-lightning-30b-a3b"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://integrate.api.nvidia.com/v1"
@@ -56,7 +52,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 81,
   "catalog_quirks": [
     {
       "body": "NVIDIA NIM replaced its depleting trial credits with a recurring per-account rate limit (40 RPM default, varies by model), verified June 2026. The trial ToS still scopes usage to evaluation/prototyping, not production.",
@@ -65,13 +60,8 @@
       "title": "Recurring free, 40 RPM, eval-only ToS"
     }
   ],
-  "catalog_size_label": "Medium",
-  "catalog_speed_rank": 4,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
-  "context_window": 1000000,
-  "leaderboard_rank": 367,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "model": "nemotron-3-5-lightning-30b-a3b",
-  "name": "Nemotron 3.5 Lightning 30B A3B (NV)",
   "premium_since": "2026-08-18T09:38:10.000Z",
   "provider": "nvidia-nim",
   "provider_model_id": "nvidia/nemotron-3.5-lightning-30b-a3b",
@@ -85,6 +75,5 @@
       "raw_id": "nvidia/nemotron-3.5-lightning-30b-a3b",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true
+  ]
 }

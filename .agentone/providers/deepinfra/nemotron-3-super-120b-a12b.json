@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "nemotron-3-super-120b-a12b",
+  "provider": "deepinfra",
+  "provider_model_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B",
+  "provider_model_ids": [
+    "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B"
+  ],
+  "sources": [
+    {
+      "provider": "deepinfra",
+      "raw_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B",
+      "source": "provider-models-api"
+    }
+  ]
+}

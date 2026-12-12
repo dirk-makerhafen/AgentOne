@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "mammoth-1",
+    "sference/mammoth-1"
+  ],
+  "canonical_id": "sference/mammoth-1",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 16384,
+  "description": "Mammoth 1 is a 27B multimodal decision model from Base Labs (post-trained from Qwen3.5-27B) that turns a state and a schema of typed questions into calibrated probabilities over allowed options.",
+  "release_date": "2026-12-02",
+  "slug": "mammoth-1",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

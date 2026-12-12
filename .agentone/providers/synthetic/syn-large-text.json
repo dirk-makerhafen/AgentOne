@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "syn-large-text",
+  "provider": "synthetic",
+  "provider_model_id": "syn:large:text",
+  "provider_model_ids": [
+    "syn:large:text"
+  ],
+  "sources": [
+    {
+      "provider": "synthetic",
+      "raw_id": "syn:large:text",
+      "source": "provider-models-api"
+    }
+  ]
+}

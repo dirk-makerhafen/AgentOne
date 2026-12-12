@@ -1,0 +1,35 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "PaddleOCR-VL",
+    "PaddlePaddle/PaddleOCR-VL",
+    "paddleocr-vl",
+    "paddlepaddle/paddleocr-vl"
+  ],
+  "attachment": true,
+  "canonical_id": "paddlepaddle/paddleocr-vl",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 16384,
+  "last_updated": "2025-10-22",
+  "leaderboard_rank_estimated": "~580",
+  "max_output_tokens": 16384,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "PaddleOCR-VL",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-10-22",
+  "slug": "paddleocr-vl",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": true,
+  "tool_call": false
+}

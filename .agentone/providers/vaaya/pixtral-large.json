@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "pixtral-large",
+  "provider": "vaaya",
+  "provider_model_id": "mistralai/pixtral-large-2502",
+  "provider_model_ids": [
+    "mistralai/pixtral-large-2502"
+  ],
+  "sources": [
+    {
+      "provider": "vaaya",
+      "raw_id": "mistralai/pixtral-large-2502",
+      "source": "provider-models-api"
+    }
+  ]
+}

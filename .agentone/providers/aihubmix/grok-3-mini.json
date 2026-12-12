@@ -1,0 +1,29 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "grok-3-mini",
+  "provider": "aihubmix",
+  "provider_model_id": "grok-3-mini",
+  "provider_model_ids": [
+    "grok-3-mini",
+    "grok-3-mini-beta",
+    "grok-3-mini-fast-beta"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "grok-3-mini",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "aihubmix",
+      "raw_id": "grok-3-mini-beta",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "aihubmix",
+      "raw_id": "grok-3-mini-fast-beta",
+      "source": "provider-models-api"
+    }
+  ]
+}

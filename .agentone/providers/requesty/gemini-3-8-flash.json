@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 65535,
+  "model": "gemini-3-8-flash",
+  "provider": "requesty",
+  "provider_model_id": "vertex/gemini-3.8-flash",
+  "provider_model_ids": [
+    "vertex/gemini-3.8-flash",
+    "vertex/gemini-3.8-flash@eu"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/gemini-3.8-flash",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/gemini-3.8-flash@eu",
+      "source": "provider-models-api"
+    }
+  ]
+}

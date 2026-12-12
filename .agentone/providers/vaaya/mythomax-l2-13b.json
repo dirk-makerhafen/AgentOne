@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "mythomax-l2-13b",
+  "provider": "vaaya",
+  "provider_model_id": "gryphe/mythomax-l2-13b",
+  "provider_model_ids": [
+    "gryphe/mythomax-l2-13b"
+  ],
+  "sources": [
+    {
+      "provider": "vaaya",
+      "raw_id": "gryphe/mythomax-l2-13b",
+      "source": "provider-models-api"
+    }
+  ]
+}

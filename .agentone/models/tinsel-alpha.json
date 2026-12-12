@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "stealth/tinsel-alpha",
+    "tinsel-alpha"
+  ],
+  "canonical_id": "stealth/tinsel-alpha",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "tinsel-alpha",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,39 +1,11 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Qwen: Qwen Plus 0728",
-    "Qwen: Qwen Plus 0728 (thinking)",
-    "Qwen: Qwen-Plus",
-    "qwen-plus",
-    "qwen-plus-2025-07-28",
-    "qwen/qwen-plus",
-    "qwen/qwen-plus-2025-07-28",
-    "qwen/qwen-plus-2025-07-28:thinking"
-  ],
-  "attachment": false,
-  "canonical_id": "qwen/qwen-plus",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "context_window": 1000000,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "cost": {
     "input": 0.26,
     "output": 0.78
   },
-  "developer": "Alibaba Qwen",
-  "last_updated": "2026-03-15",
-  "leaderboard_id": "qwen-plus-0125",
-  "leaderboard_rank": 505,
-  "max_output_tokens": 32768,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "qwen-plus",
-  "name": "Qwen: Qwen Plus 0728",
-  "open_weights": true,
   "provider": "kilo-code",
   "provider_model_id": "qwen/qwen-plus-2025-07-28",
   "provider_model_ids": [
@@ -41,9 +13,6 @@
     "qwen/qwen-plus-2025-07-28:thinking",
     "qwen/qwen-plus"
   ],
-  "reasoning": false,
-  "release_date": "2025-09-09",
-  "slug": "qwen-plus",
   "sources": [
     {
       "provider": "kilo",
@@ -59,11 +28,11 @@
       "provider": "kilo",
       "raw_id": "qwen/qwen-plus-2025-07-28:thinking",
       "source": "opencode-models-api"
+    },
+    {
+      "provider": "kilo-code",
+      "raw_id": "qwen/qwen-plus",
+      "source": "provider-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true,
-  "variants": [
-    "qwen-plus-2025-07-28"
   ]
 }

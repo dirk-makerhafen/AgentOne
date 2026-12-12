@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "bedrock/claude-sonnet-4-6@ap-northeast-1",
+    "claude-sonnet-4-6-ap-northeast-1"
+  ],
+  "canonical_id": "bedrock/claude-sonnet-4-6@ap-northeast-1",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Claude Sonnet 4.6 is Anthropic's best coding model in the world, leading on SWE-bench Verified (77.2%) and OSWorld (61.4%). It delivers sustained autonomous performance on complex tasks for over 30 hours—up from seven hours for Opus 4—maintaining focus and reliability throughout the entire software development lifecycle, with enhanced capabilities in tool handling, memory management, and context processing that make it the strongest model for building complex agents.",
+  "max_output_tokens": 64000,
+  "release_date": "2026-02-17",
+  "slug": "claude-sonnet-4-6-ap-northeast-1",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

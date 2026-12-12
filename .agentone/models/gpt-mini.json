@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "OpenAI: GPT Mini Latest",
+    "gpt-mini",
+    "~openai/gpt-mini-latest"
+  ],
+  "canonical_id": "~openai/gpt-mini-latest",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 400000,
+  "description": "This model always redirects to the latest model in the GPT Mini family.\n\nThis alias currently points to OpenAI: GPT-5.4 Mini (`openai/gpt-5.4-mini`).",
+  "knowledge_cutoff": "2025-08-31",
+  "max_output_tokens": 128000,
+  "name": "OpenAI: GPT Mini Latest",
+  "release_date": "2026-04-27",
+  "slug": "gpt-mini",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

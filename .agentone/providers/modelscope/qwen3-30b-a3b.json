@@ -1,15 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Qwen/Qwen3-30B-A3B-Instruct-2507",
-    "Qwen/Qwen3-30B-A3B-Thinking-2507",
-    "Qwen3 30B A3B Instruct 2507",
-    "Qwen3 30B A3B Thinking 2507",
-    "qwen3-30b-a3b",
-    "qwen3-30b-a3b-instruct-2507",
-    "qwen3-30b-a3b-thinking-2507"
-  ],
-  "attachment": false,
   "candidate_evidence": {
     "api_bases": [
       "https://api-inference.modelscope.cn/v1"
@@ -81,40 +71,19 @@
       "Qwen/Qwen3-30B-A3B-Thinking-2507"
     ]
   },
-  "canonical_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
-  "catalog_updated_at": "2026-12-10T05:05:42Z",
-  "context_window": 262144,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "cost": {
     "input": 0,
     "output": 0
   },
-  "developer": "Alibaba Qwen",
-  "family": "qwen",
-  "knowledge_cutoff": "2025-04",
-  "last_updated": "2025-07-30",
-  "leaderboard_id": "qwen3-30b-a3b-instruct-2507",
-  "leaderboard_rank": 277,
-  "max_output_tokens": 16384,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "qwen3-30b-a3b",
   "name": "Qwen3 30B A3B Instruct 2507",
-  "open_weights": true,
   "provider": "modelscope",
   "provider_model_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
   "provider_model_ids": [
     "Qwen/Qwen3-30B-A3B-Instruct-2507",
     "Qwen/Qwen3-30B-A3B-Thinking-2507"
   ],
-  "reasoning": false,
-  "release_date": "2025-07-30",
-  "slug": "qwen3-30b-a3b",
   "sources": [
     {
       "provider": "modelscope",
@@ -126,11 +95,5 @@
       "raw_id": "Qwen/Qwen3-30B-A3B-Thinking-2507",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true,
-  "variants": [
-    "qwen3-30b-a3b-instruct-2507",
-    "qwen3-30b-a3b-thinking-2507"
   ]
 }

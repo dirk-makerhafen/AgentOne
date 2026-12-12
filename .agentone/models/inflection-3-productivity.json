@@ -1,0 +1,33 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Inflection: Inflection 3 Productivity",
+    "inflection-3-productivity",
+    "inflection/inflection-3-productivity"
+  ],
+  "attachment": false,
+  "canonical_id": "inflection/inflection-3-productivity",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 8000,
+  "last_updated": "2026-03-15",
+  "leaderboard_rank_estimated": "~320",
+  "max_output_tokens": 1024,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Inflection: Inflection 3 Productivity",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2024-10-11",
+  "slug": "inflection-3-productivity",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": true,
+  "tool_call": false
+}

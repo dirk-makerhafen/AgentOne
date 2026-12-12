@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Google/veo-3.1-fast-i2v",
+    "Veo-3.1-Fast-I2V",
+    "veo-3-1-fast-i2v"
+  ],
+  "canonical_id": "Google/veo-3.1-fast-i2v",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Google Veo 3.1 Fast Image-to-Video - Generate video from an input image. Supports up to 8 seconds at 720p/1080p.",
+  "name": "Veo-3.1-Fast-I2V",
+  "release_date": "2026-02-10",
+  "slug": "veo-3-1-fast-i2v",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "codestral",
+  "provider": "vaaya",
+  "provider_model_id": "mistralai/codestral-2508",
+  "provider_model_ids": [
+    "mistralai/codestral-2508"
+  ],
+  "sources": [
+    {
+      "provider": "vaaya",
+      "raw_id": "mistralai/codestral-2508",
+      "source": "provider-models-api"
+    }
+  ]
+}

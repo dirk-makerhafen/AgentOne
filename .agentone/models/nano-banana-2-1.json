@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "nano-banana-2-1",
+    "nano-banana-2.1"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Try Google’s newer Nano Banana 3 for image generation and editing:\nhttps://poe.com/Nano-Banana-3\n\nGoogle’s Gemini Nano Banana 2.1 generates and edits images with precise text rendering and consistent subjects across edits. Supports 1K, 2K, and 4K output with adjustable aspect ratios. Upload an image to edit it.",
+  "release_date": "2026-10-06",
+  "slug": "nano-banana-2-1",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

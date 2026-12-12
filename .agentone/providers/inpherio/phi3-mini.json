@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "phi3-mini",
+  "provider": "inpherio",
+  "provider_model_id": "phi3:mini",
+  "provider_model_ids": [
+    "phi3:mini"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "phi3:mini",
+      "source": "provider-models-api"
+    }
+  ]
+}

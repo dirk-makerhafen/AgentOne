@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemini 3 Pro Preview Search",
+    "gemini-3-pro-preview-search"
+  ],
+  "attachment": true,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "family": "gemini-pro",
+  "knowledge_cutoff": "2025-11",
+  "last_updated": "2025-11-19",
+  "leaderboard_rank_estimated": "~75",
+  "max_output_tokens": 65000,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Gemini 3 Pro Preview Search",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2025-11-19",
+  "slug": "gemini-3-pro-preview-search",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "mistral-small-4",
+  "provider": "poe",
+  "provider_model_id": "mistral-small-4",
+  "provider_model_ids": [
+    "mistral-small-4"
+  ],
+  "sources": [
+    {
+      "provider": "poe",
+      "raw_id": "mistral-small-4",
+      "source": "provider-models-api"
+    }
+  ]
+}

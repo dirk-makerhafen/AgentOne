@@ -1,14 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "KAT-Coder-Pro-V1",
-    "KAT-Coder-Pro-V1 Free",
-    "kat-coder-pro",
-    "kat-coder-pro-v1",
-    "kuaishou/kat-coder-pro-v1",
-    "kuaishou/kat-coder-pro-v1-free"
-  ],
-  "attachment": false,
   "candidate_evidence": {
     "api_bases": [
       "https://zenmux.ai/api/v1"
@@ -49,38 +40,19 @@
       "kuaishou/kat-coder-pro-v1-free"
     ]
   },
-  "canonical_id": "kuaishou/kat-coder-pro-v1",
-  "catalog_updated_at": "2026-12-10T05:05:42Z",
-  "context_window": 256000,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "cost": {
     "cache_read": 0.06,
     "input": 0.3,
     "output": 1.2
   },
-  "knowledge_cutoff": "2025-01-01",
-  "last_updated": "2025-10-23",
-  "leaderboard_rank_estimated": "~65",
-  "max_output_tokens": 64000,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "kat-coder-pro",
-  "name": "KAT-Coder-Pro-V1",
-  "open_weights": false,
   "provider": "zenmux",
   "provider_model_id": "kuaishou/kat-coder-pro-v1",
   "provider_model_ids": [
     "kuaishou/kat-coder-pro-v1",
     "kuaishou/kat-coder-pro-v1-free"
   ],
-  "reasoning": false,
-  "release_date": "2025-10-23",
-  "slug": "kat-coder-pro",
   "sources": [
     {
       "provider": "zenmux",
@@ -92,10 +64,5 @@
       "raw_id": "kuaishou/kat-coder-pro-v1-free",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true,
-  "variants": [
-    "kat-coder-pro-v1"
   ]
 }

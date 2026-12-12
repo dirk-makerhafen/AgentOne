@@ -1,11 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "GPT OSS 20B (nabh.cloud)",
-    "gpt-oss-20b"
-  ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 50,
   "catalog_quirks": [
     {
       "body": "50 credits/month shared (1 credit = INR 1). Text and streaming tested 2026-10-31; response identity is provider-reported, not independent weight verification. No card required. Only GPT OSS 20B is included on the Free plan; other listed models may require paid plans. https://nabh.cloud/docs/pricing/",
@@ -14,12 +9,8 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_size_label": "20B",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-12-01T01:30:13Z",
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_id": "gpt-oss-20b",
-  "leaderboard_rank": 303,
   "model": "gpt-oss-20b",
   "name": "GPT OSS 20B (nabh.cloud)",
   "provider": "nabh",
@@ -74,6 +65,5 @@
       "raw_id": "gpt-oss-20b",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

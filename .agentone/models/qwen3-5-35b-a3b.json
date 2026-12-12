@@ -1,0 +1,51 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen 3.5 35B A3B",
+    "Qwen/Qwen3.5-35B-A3B",
+    "Qwen3.5 35B A3B",
+    "Qwen3.5-35B-A3B",
+    "Qwen: Qwen3.5 35B A3B",
+    "Qwen: Qwen3.5-35B-A3B",
+    "deepinfra/Qwen/Qwen3.5-35B-A3B",
+    "deepinfra/Qwen/Qwen3.5-35B-A3B:flex",
+    "qwen/qwen3.5-35b-a3b",
+    "qwen/qwen3.5-35b-a3b:thinking",
+    "qwen3-5-35b-a3b",
+    "qwen3.5-35b-a3b"
+  ],
+  "attachment": true,
+  "canonical_id": "qwen/qwen3.5-35b-a3b",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "The Qwen3.5 Series 35B-A3B is a native vision-language model designed with a hybrid architecture that integrates linear attention mechanisms and a sparse mixture-of-experts model, achieving higher inference efficiency. Its overall...",
+  "family": "qwen",
+  "knowledge_cutoff": "2025-04",
+  "last_updated": "2026-03-15",
+  "leaderboard_id": "qwen3-5-35b-a3b",
+  "leaderboard_rank": 186,
+  "max_output_tokens": 65536,
+  "modalities": {
+    "input": [
+      "image",
+      "text",
+      "video"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen: Qwen3.5-35B-A3B",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2026-02-26",
+  "slug": "qwen3-5-35b-a3b",
+  "source_names": [
+    "awesome-free-llm-apis",
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true
+}

@@ -1,12 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "MiniMax-M2.1",
-    "MiniMaxAI/MiniMax-M2.1"
-  ],
-  "attachment": false,
-  "canonical_id": "MiniMaxAI/MiniMax-M2.1",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "context_window": 128000,
   "cost": {
     "cache_read": 0.03,
@@ -15,40 +9,18 @@
     "output": 1.2,
     "reasoning": 1.2
   },
-  "interleaved": {
-    "field": "reasoning_content"
-  },
-  "knowledge_cutoff": "2025-10",
-  "last_updated": "2026-02-04",
-  "leaderboard_id": "minimax-m2-1",
-  "leaderboard_rank": 157,
   "max_output_tokens": 8192,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "minimax-m2-1",
-  "name": "MiniMax-M2.1",
-  "open_weights": true,
   "provider": "nebius",
   "provider_model_id": "MiniMaxAI/MiniMax-M2.1",
   "provider_model_ids": [
     "MiniMaxAI/MiniMax-M2.1"
   ],
-  "reasoning": true,
-  "release_date": "2026-02-01",
   "sources": [
     {
       "provider": "nebius",
       "raw_id": "MiniMaxAI/MiniMax-M2.1",
       "source": "opencode-models-api"
     }
-  ],
-  "structured_output": true,
-  "temperature": true,
-  "tool_call": true
+  ]
 }

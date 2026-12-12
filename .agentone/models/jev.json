@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Jev",
+    "Jev Latest",
+    "Jev Preview",
+    "TypeSafe Jev",
+    "TypeSafe: Jev (latest)",
+    "jev",
+    "jev-latest",
+    "jev-preview",
+    "typesafe/jev-latest"
+  ],
+  "canonical_id": "typesafe/jev-latest",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32000,
+  "description": "TypeSafe's Jev: a fast, calibrated decision model for classification, routing and scoring rather than text generation. Score a state against typed questions (choice, yes/no, score) and get back probabilities in under a second. Call it through /v1/decisions (OpenAI Decisions schema) or /v1/systemone (Jev schema); billed on input tokens only.",
+  "max_output_tokens": 4096,
+  "name": "TypeSafe Jev",
+  "release_date": "2026-10-14",
+  "slug": "jev",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

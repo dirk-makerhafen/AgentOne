@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "interfaze",
+  "provider": "kilo-code",
+  "provider_model_id": "interfaze/interfaze-beta",
+  "provider_model_ids": [
+    "interfaze/interfaze-beta"
+  ],
+  "sources": [
+    {
+      "provider": "kilo-code",
+      "raw_id": "interfaze/interfaze-beta",
+      "source": "provider-models-api"
+    }
+  ]
+}

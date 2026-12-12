@@ -1,12 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Coding GLM 4.7 Free",
-    "Coding-GLM-4.7",
-    "coding-glm-4.7",
-    "coding-glm-4.7-free"
-  ],
-  "attachment": false,
   "candidate_evidence": {
     "api_bases": [
       "https://aihubmix.com/v1/models"
@@ -73,39 +66,19 @@
       "coding-glm-4.7-free"
     ]
   },
-  "catalog_updated_at": "2026-12-10T05:05:42Z",
-  "context_window": 204800,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "cost": {
     "cache_read": 0.548,
     "input": 0.27,
     "output": 1.1
   },
-  "family": "glm",
-  "interleaved": {
-    "field": "reasoning_details"
-  },
-  "knowledge_cutoff": "2025-04",
-  "last_updated": "2025-12-22",
-  "max_output_tokens": 131072,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "coding-glm-4-7",
-  "name": "Coding-GLM-4.7",
-  "open_weights": true,
   "provider": "aihubmix",
   "provider_model_id": "coding-glm-4.7",
   "provider_model_ids": [
     "coding-glm-4.7",
     "coding-glm-4.7-free"
   ],
-  "reasoning": true,
-  "release_date": "2025-12-22",
   "sources": [
     {
       "provider": "aihubmix",
@@ -117,7 +90,5 @@
       "raw_id": "coding-glm-4.7-free",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true
+  ]
 }

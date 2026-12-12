@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemini Decision 1",
+    "Gemini Decisions",
+    "Google: Gemini Decision 1",
+    "gemini-decision-1",
+    "google/gemini-decision-1"
+  ],
+  "canonical_id": "google/gemini-decision-1",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Google's Gemini Decisions: a calibrated decision model for classification, moderation, routing and scoring rather than text generation. Score text, images, audio, video or PDFs against typed questions (yes/no, choice, score; up to 1000 per /v1/decisions call) and get back probabilities. Call it through /v1/decisions (OpenAI Decisions schema, or Gemini's own) or /v1/systemone (Jev schema); billed on input tokens only.",
+  "last_updated": "2026-11-11",
+  "max_output_tokens": 4096,
+  "name": "Gemini Decisions",
+  "release_date": "2026-11-11",
+  "slug": "gemini-decision-1",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

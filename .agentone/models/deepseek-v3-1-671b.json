@@ -1,0 +1,30 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "deepseek-v3-1-671b",
+    "deepseek-v3.1:671b"
+  ],
+  "attachment": false,
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 163840,
+  "family": "deepseek",
+  "last_updated": "2026-01-19",
+  "max_output_tokens": 163840,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "deepseek-v3.1:671b",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2025-08-21",
+  "slug": "deepseek-v3-1-671b",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "tool_call": true
+}

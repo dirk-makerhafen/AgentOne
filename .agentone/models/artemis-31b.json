@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Artemis-31B-v1.2",
+    "TheDrummer/Artemis-31B-v1.2",
+    "artemis-31b",
+    "artemis-31b-v1-2",
+    "thedrummer/artemis-31b-v1.2"
+  ],
+  "canonical_id": "TheDrummer/Artemis-31B-v1.2",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 65536,
+  "description": "TheDrummer's Gemma 4 31B roleplay finetune: vivid prose, strong character consistency and long multi-turn roleplay, in English and Chinese. Tool calling and optional thinking. 64K context.",
+  "max_output_tokens": 16384,
+  "name": "Artemis-31B-v1.2",
+  "release_date": "2026-11-25",
+  "slug": "artemis-31b",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "artemis-31b-v1-2"
+  ]
+}

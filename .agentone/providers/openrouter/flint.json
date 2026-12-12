@@ -4,12 +4,6 @@
     "name": "Recursive: Flint 1.1",
     "slug": "recursive/flint-v1.1"
   },
-  "aliases": [
-    "Recursive: Flint 1.1 (free)",
-    "Recursive: Flint Latest (free)",
-    "recursive/flint-v1.1:free",
-    "~recursive/flint-latest:free"
-  ],
   "api_bases": [
     "https://openrouter.ai/api/v1/models"
   ],
@@ -25,10 +19,9 @@
     "tokenizer": "Router"
   },
   "canonical_slug": "~recursive/flint-latest",
-  "catalog_updated_at": "2026-12-06T22:39:32Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "context_length": 262144,
   "created": 1796252847,
-  "description": "This model always redirects to the latest model in the Flint family.",
   "endpoints": [
     "/api/v1/chat/completions",
     "/api/v1/completions",
@@ -38,8 +31,6 @@
   "generated_from": "free-candidates",
   "hugging_face_id": "RecursiveSI/flint-v1.1",
   "is_open_weight": false,
-  "knowledge_cutoff": "2026-06-01",
-  "leaderboard_rank_estimated": "~420",
   "links": {
     "details": "/api/v1/models/~recursive/flint-latest/endpoints"
   },
@@ -181,9 +172,6 @@
       }
     ]
   },
-  "reasoning": {
-    "mandatory": true
-  },
   "sources": [
     {
       "provider": "openrouter",
@@ -213,9 +201,5 @@
     "context_length": 262144,
     "is_moderated": false,
     "max_completion_tokens": 235929
-  },
-  "variants": [
-    "recursive/flint-v1.1:free",
-    "~recursive/flint-latest:free"
-  ]
+  }
 }

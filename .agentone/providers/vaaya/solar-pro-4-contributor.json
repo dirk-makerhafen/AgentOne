@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "solar-pro-4-contributor",
+  "provider": "vaaya",
+  "provider_model_id": "upstage/solar-pro-4-contributor",
+  "provider_model_ids": [
+    "upstage/solar-pro-4-contributor"
+  ],
+  "sources": [
+    {
+      "provider": "vaaya",
+      "raw_id": "upstage/solar-pro-4-contributor",
+      "source": "provider-models-api"
+    }
+  ]
+}

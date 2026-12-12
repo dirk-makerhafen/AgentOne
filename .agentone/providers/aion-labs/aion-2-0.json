@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Aion 2.0",
-    "aion-labs/aion-2.0"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://api.aionlabs.ai/v1"
@@ -64,14 +60,8 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 83,
-  "catalog_size_label": "Medium",
-  "catalog_speed_rank": 7,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
-  "context_window": 131072,
-  "leaderboard_rank_estimated": "~230",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "model": "aion-2-0",
-  "name": "Aion 2.0",
   "provider": "aion-labs",
   "provider_model_id": "aion-labs/aion-2.0",
   "provider_model_ids": [
@@ -84,6 +74,5 @@
       "raw_id": "aion-labs/aion-2.0",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

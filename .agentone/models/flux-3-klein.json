@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Black Forest Labs: FLUX.3 Klein",
+    "FLUX 3 Klein",
+    "black-forest-labs/flux-3-klein",
+    "flux-3-klein"
+  ],
+  "canonical_id": "black-forest-labs/flux-3-klein",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 4096,
+  "description": "FLUX.3 Klein (FLUX 3 Image Klein) is Black Forest Labs' 5.6-billion-parameter open-weights image model, served on fal in its distilled form for fast text-to-image generation. It is trained on detailed captions and generates native 4K output (each side 256 to 4096 pixels), up to four images per request, with reproducible seeds, PNG, JPEG, or WebP output, optional automatic prompt expansion, and optional labeled bounding boxes for spatial layout control. It is well suited to typography, graphic design, and fast iteration, and is available for commercial use on fal.",
+  "max_output_tokens": 4096,
+  "name": "Black Forest Labs: FLUX.3 Klein",
+  "release_date": "2026-10-16",
+  "slug": "flux-3-klein",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

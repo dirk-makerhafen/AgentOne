@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "qwen3-embedding-0-6b-q8-0",
+  "provider": "inpherio",
+  "provider_model_id": "Qwen3-Embedding-0.6B-Q8_0",
+  "provider_model_ids": [
+    "Qwen3-Embedding-0.6B-Q8_0"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "Qwen3-Embedding-0.6B-Q8_0",
+      "source": "provider-models-api"
+    }
+  ]
+}

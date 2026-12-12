@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gemma-4-31b-it-nvfp4",
+  "provider": "requesty",
+  "provider_model_id": "sail/gemma-4-31b-it-nvfp4",
+  "provider_model_ids": [
+    "sail/gemma-4-31b-it-nvfp4"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "sail/gemma-4-31b-it-nvfp4",
+      "source": "provider-models-api"
+    }
+  ]
+}

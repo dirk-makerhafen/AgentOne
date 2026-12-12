@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Step 5 Preview",
-    "stepfun-ai/step-5-preview"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://integrate.api.nvidia.com/v1"
@@ -62,7 +58,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 50,
   "catalog_quirks": [
     {
       "body": "NVIDIA NIM replaced its depleting trial credits with a recurring per-account rate limit (40 RPM default, varies by model), verified June 2026. The trial ToS still scopes usage to evaluation/prototyping, not production.",
@@ -77,13 +72,8 @@
       "title": "Developer evaluation and data-use terms"
     }
   ],
-  "catalog_size_label": "Preview",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "leaderboard_id": "step-5",
-  "leaderboard_rank": 228,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "model": "step-5",
-  "name": "Step 5 Preview",
   "premium_since": "2026-10-15T21:05:37.389Z",
   "provider": "nvidia-nim",
   "provider_model_id": "stepfun-ai/step-5-preview",
@@ -97,6 +87,5 @@
       "raw_id": "stepfun-ai/step-5-preview",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

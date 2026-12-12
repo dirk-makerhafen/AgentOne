@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "gemma3-27b",
+  "provider": "inpherio",
+  "provider_model_id": "gemma3:27b",
+  "provider_model_ids": [
+    "gemma3:27b"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "gemma3:27b",
+      "source": "provider-models-api"
+    }
+  ]
+}

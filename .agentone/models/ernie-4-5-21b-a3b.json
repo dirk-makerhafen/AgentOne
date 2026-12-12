@@ -1,0 +1,45 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Baidu: ERNIE 4.5 21B A3B",
+    "Baidu: ERNIE 4.5 21B A3B Thinking",
+    "ERNIE 4.5 21B A3B",
+    "ERNIE-4.5-21B-A3B-Thinking",
+    "baidu/ernie-4.5-21B-a3b",
+    "baidu/ernie-4.5-21B-a3b-thinking",
+    "baidu/ernie-4.5-21b-a3b",
+    "baidu/ernie-4.5-21b-a3b-thinking",
+    "ernie-4-5-21b-a3b",
+    "ernie-4-5-21b-a3b-thinking"
+  ],
+  "attachment": false,
+  "canonical_id": "baidu/ernie-4.5-21b-a3b",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "family": "ernie",
+  "knowledge_cutoff": "2025-03",
+  "last_updated": "2025-09-19",
+  "leaderboard_rank_estimated": "~700",
+  "max_output_tokens": 65536,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Baidu: ERNIE 4.5 21B A3B Thinking",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2025-09-19",
+  "slug": "ernie-4-5-21b-a3b",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": true,
+  "tool_call": false,
+  "variants": [
+    "ernie-4-5-21b-a3b-thinking"
+  ]
+}

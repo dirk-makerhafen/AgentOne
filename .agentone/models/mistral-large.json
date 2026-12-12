@@ -1,0 +1,61 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Mistral Large",
+    "Mistral Large 2407",
+    "Mistral Large 2411",
+    "Mistral Large 3",
+    "Mistral Large Latest",
+    "Mistral-large-2407",
+    "Mistral: Mistral Large 3",
+    "Mistral: Mistral Large 3 2512",
+    "Mistral: Mistral Large 3 2512 (batch)",
+    "mistral-large",
+    "mistral-large-2407",
+    "mistral-large-2411",
+    "mistral-large-2512",
+    "mistral-large-latest",
+    "mistral/mistral-large-latest",
+    "mistralai/mistral-large",
+    "mistralai/mistral-large-2407",
+    "mistralai/mistral-large-2411",
+    "mistralai/mistral-large-2512",
+    "mistralai/mistral-large-2512:batch"
+  ],
+  "attachment": true,
+  "canonical_id": "mistralai/mistral-large",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Mistral Large 3 2512 is Mistral’s most capable model to date, featuring a sparse mixture-of-experts architecture with 41B active parameters (675B total), and released under the Apache 2.0 license.",
+  "developer": "Mistral AI",
+  "family": "mistral",
+  "last_updated": "2025-12-16",
+  "leaderboard_id": "mistral-large-2411",
+  "leaderboard_rank": 415,
+  "max_output_tokens": 209715,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Mistral: Mistral Large 3 2512",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-12-01",
+  "slug": "mistral-large",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "mistral-large-2407",
+    "mistral-large-2512"
+  ]
+}

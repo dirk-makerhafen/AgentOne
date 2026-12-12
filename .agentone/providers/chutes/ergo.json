@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "ergo",
+  "provider": "chutes",
+  "provider_model_id": "Amazon-FMR/Ergo-TEE",
+  "provider_model_ids": [
+    "Amazon-FMR/Ergo-TEE"
+  ],
+  "sources": [
+    {
+      "provider": "chutes",
+      "raw_id": "Amazon-FMR/Ergo-TEE",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "gemma4-31b-splituntied",
+    "google/gemma4-31b-splituntied"
+  ],
+  "canonical_id": "google/gemma4-31b-splituntied",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2026-09-17",
+  "slug": "gemma4-31b-splituntied",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

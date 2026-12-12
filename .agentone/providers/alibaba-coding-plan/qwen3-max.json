@@ -1,11 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Qwen3 Max",
-    "qwen3-max",
-    "qwen3-max-2026-01-23"
-  ],
-  "attachment": false,
   "candidate_evidence": {
     "api_bases": [
       "https://coding-intl.dashscope.aliyuncs.com/v1"
@@ -46,49 +40,24 @@
       ]
     }
   },
-  "catalog_updated_at": "2026-12-10T05:05:42Z",
-  "context_window": 262144,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "cost": {
     "cache_read": 0,
     "cache_write": 0,
     "input": 0,
     "output": 0
   },
-  "family": "qwen",
-  "knowledge_cutoff": "2025-04",
-  "last_updated": "2026-01-23",
-  "leaderboard_id": "qwen3-max",
-  "leaderboard_rank": 176,
-  "max_output_tokens": 32768,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "qwen3-max",
-  "name": "Qwen3 Max",
-  "open_weights": false,
   "provider": "alibaba-coding-plan",
   "provider_model_id": "qwen3-max-2026-01-23",
   "provider_model_ids": [
     "qwen3-max-2026-01-23"
   ],
-  "reasoning": false,
-  "release_date": "2026-01-23",
-  "slug": "qwen3-max",
   "sources": [
     {
       "provider": "alibaba-coding-plan",
       "raw_id": "qwen3-max-2026-01-23",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true,
-  "variants": [
-    "qwen3-max-2026-01-23"
   ]
 }

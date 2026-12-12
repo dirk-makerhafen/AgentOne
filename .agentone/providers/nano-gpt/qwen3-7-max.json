@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "qwen3-7-max",
+  "provider": "nano-gpt",
+  "provider_model_id": "qwen/qwen3.7-max",
+  "provider_model_ids": [
+    "qwen/qwen3.7-max",
+    "qwen/qwen3.7-max:thinking"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "qwen/qwen3.7-max",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "qwen/qwen3.7-max:thinking",
+      "source": "provider-models-api"
+    }
+  ]
+}

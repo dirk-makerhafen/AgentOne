@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "kimi-dev-72b",
+  "provider": "aihubmix",
+  "provider_model_id": "moonshotai/Kimi-Dev-72B",
+  "provider_model_ids": [
+    "moonshotai/Kimi-Dev-72B"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "moonshotai/Kimi-Dev-72B",
+      "source": "provider-models-api"
+    }
+  ]
+}

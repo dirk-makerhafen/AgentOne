@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "wan2-6-i2v-flash",
+  "provider": "meganova",
+  "provider_model_id": "Alibaba/wan2.6-i2v-flash",
+  "provider_model_ids": [
+    "Alibaba/wan2.6-i2v-flash"
+  ],
+  "sources": [
+    {
+      "provider": "meganova",
+      "raw_id": "Alibaba/wan2.6-i2v-flash",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Ling-2.6-flash",
+    "inclusionai/ling-2.6-flash",
+    "ling-2-6-flash"
+  ],
+  "canonical_id": "inclusionai/ling-2.6-flash",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 32768,
+  "name": "Ling-2.6-flash",
+  "release_date": "2026-05-18",
+  "slug": "ling-2-6-flash",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

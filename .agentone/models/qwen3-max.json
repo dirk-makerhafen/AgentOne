@@ -1,0 +1,60 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen 3 Max Thinking",
+    "Qwen3 Max",
+    "Qwen3 Max 2026-01-23",
+    "Qwen3 Max Preview",
+    "Qwen3-Max-Thinking",
+    "Qwen: Qwen3 Max",
+    "Qwen: Qwen3 Max Thinking",
+    "alibaba/qwen3-max",
+    "alibaba/qwen3-max-preview",
+    "alibaba/qwen3-max-thinking",
+    "deepinfra/Qwen/Qwen3-Max",
+    "qwen/qwen3-max",
+    "qwen/qwen3-max-thinking",
+    "qwen3-max",
+    "qwen3-max-2025-09-23",
+    "qwen3-max-2026-01-23",
+    "qwen3-max-preview",
+    "qwen3-max-thinking"
+  ],
+  "attachment": false,
+  "canonical_id": "qwen/qwen3-max",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 258048,
+  "description": "The latest flagship model in the Qwen family. State-of-the-art results across a comprehensive suite of benchmarks — including knowledge, reasoning, coding, instruction following, human preference alignment, agent tasks, and multilingual understanding.",
+  "developer": "Alibaba Qwen",
+  "family": "qwen",
+  "knowledge_cutoff": "2025-04",
+  "last_updated": "2025-09-24",
+  "leaderboard_id": "qwen3-max",
+  "leaderboard_rank": 176,
+  "max_output_tokens": 65536,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "qwen3-max-2025-09-23",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-09-24",
+  "slug": "qwen3-max",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "qwen3-max-2025-09-23",
+    "qwen3-max-2026-01-23",
+    "qwen3-max-thinking"
+  ]
+}

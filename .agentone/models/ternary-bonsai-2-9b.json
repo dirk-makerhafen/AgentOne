@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "PrismML: Ternary Bonsai 2 9B",
+    "prism-ml/ternary-bonsai-2-9b",
+    "ternary-bonsai-2-9b"
+  ],
+  "canonical_id": "prism-ml/ternary-bonsai-2-9b",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Ternary Bonsai 2 9B is PrismML’s compact, open-weight language model for conversational AI, reasoning, and tool use. Built on Qwen3.5, it uses ternary weights packed into 2 bits for efficient...",
+  "max_output_tokens": 65536,
+  "name": "PrismML: Ternary Bonsai 2 9B",
+  "release_date": "2026-10-16",
+  "slug": "ternary-bonsai-2-9b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

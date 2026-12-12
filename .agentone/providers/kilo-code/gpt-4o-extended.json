@@ -1,0 +1,21 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "cost": {
+    "input": 6,
+    "output": 18
+  },
+  "model": "gpt-4o-extended",
+  "provider": "kilo-code",
+  "provider_model_id": "openai/gpt-4o:extended",
+  "provider_model_ids": [
+    "openai/gpt-4o:extended"
+  ],
+  "sources": [
+    {
+      "provider": "kilo",
+      "raw_id": "openai/gpt-4o:extended",
+      "source": "opencode-models-api"
+    }
+  ]
+}

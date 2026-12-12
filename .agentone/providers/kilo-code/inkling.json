@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "max_output_tokens": 262144,
+  "model": "inkling",
+  "provider": "kilo-code",
+  "provider_model_id": "thinkingmachines/inkling",
+  "provider_model_ids": [
+    "thinkingmachines/inkling"
+  ],
+  "sources": [
+    {
+      "provider": "kilo-code",
+      "raw_id": "thinkingmachines/inkling",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,31 +1,12 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "MyShell MeloTTS",
-    "workers-ai/@cf/myshell-ai/melotts"
-  ],
-  "catalog_updated_at": "2026-11-24T03:40:45Z",
-  "context_window": 128000,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "cost": {
     "input": 0,
     "output": 0
   },
-  "family": "melotts",
   "generated_from": "free-candidates",
-  "last_updated": "2025-11-14",
-  "leaderboard_rank_estimated": "~680",
-  "max_output_tokens": 16384,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "melotts",
-  "name": "MyShell MeloTTS",
-  "open_weights": false,
   "provider": "cloudflare-ai-gateway",
   "provider_model_ids": [
     "workers-ai/@cf/myshell-ai/melotts"
@@ -62,18 +43,11 @@
       }
     ]
   },
-  "reasoning": false,
-  "release_date": "2025-11-14",
   "sources": [
     {
       "provider": "cloudflare-ai-gateway",
       "raw_id": "workers-ai/@cf/myshell-ai/melotts",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": false,
-  "variants": [
-    "workers-ai/@cf/myshell-ai/melotts"
   ]
 }

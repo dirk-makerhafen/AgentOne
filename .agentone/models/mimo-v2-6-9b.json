@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "mimo-v2-6-9b",
+    "mimo-v2.6:9b"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 262144,
+  "slug": "mimo-v2-6-9b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

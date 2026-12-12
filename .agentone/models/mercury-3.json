@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Inception: Mercury 3",
+    "inception/mercury-3",
+    "mercury-3"
+  ],
+  "canonical_id": "inception/mercury-3",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Mercury 3",
+  "name": "Inception: Mercury 3",
+  "release_date": "2026-10-19",
+  "slug": "mercury-3",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "ahm-phi-3-5-mini",
+  "provider": "aihubmix",
+  "provider_model_id": "ahm-Phi-3-5-mini-instruct",
+  "provider_model_ids": [
+    "ahm-Phi-3-5-mini-instruct"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "ahm-Phi-3-5-mini-instruct",
+      "source": "provider-models-api"
+    }
+  ]
+}

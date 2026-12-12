@@ -5,14 +5,14 @@
     "berget"
   ],
   "api_base": "https://api.berget.ai/v1",
-  "catalog_updated_at": "2026-11-29T15:56:34Z",
+  "api_key_url": "https://console.berget.ai",
+  "catalog_updated_at": "2026-12-12T10:08:28Z",
   "description": "European AI infrastructure provider based in Sweden. Offers OpenAI-compatible serverless inference for leading open models with zero data retention, no training on customer data, and EU-only data processing in Swedish data centres.",
   "doc": "https://api.berget.ai",
   "env": [
     "BERGET_API_KEY"
   ],
-  "api_key_url": "https://console.berget.ai",
-  "model_count": 4,
+  "model_count": 13,
   "name": "Berget.AI",
   "npm": "@ai-sdk/openai-compatible",
   "setup_instructions": "1. Create an account at https://console.berget.ai/auth. 2. Generate an API key from the Berget AI Console. 3. Set the BERGET_API_KEY environment variable to your key. 4. Point your OpenAI-compatible client at https://api.berget.ai/v1.",

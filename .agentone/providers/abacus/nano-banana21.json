@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "nano-banana21",
+  "provider": "abacus",
+  "provider_model_id": "nano_banana21",
+  "provider_model_ids": [
+    "nano_banana21"
+  ],
+  "sources": [
+    {
+      "provider": "abacus",
+      "raw_id": "nano_banana21",
+      "source": "provider-models-api"
+    }
+  ]
+}

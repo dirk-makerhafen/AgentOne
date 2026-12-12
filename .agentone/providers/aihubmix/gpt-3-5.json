@@ -1,0 +1,35 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gpt-3-5",
+  "provider": "aihubmix",
+  "provider_model_id": "gpt-3.5-turbo-1106",
+  "provider_model_ids": [
+    "gpt-3.5-turbo-1106",
+    "gpt-3.5-turbo",
+    "gpt-3.5-turbo-16k",
+    "gpt-3.5-turbo-instruct"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "gpt-3.5-turbo",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "aihubmix",
+      "raw_id": "gpt-3.5-turbo-1106",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "aihubmix",
+      "raw_id": "gpt-3.5-turbo-16k",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "aihubmix",
+      "raw_id": "gpt-3.5-turbo-instruct",
+      "source": "provider-models-api"
+    }
+  ]
+}

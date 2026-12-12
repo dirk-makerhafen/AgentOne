@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Nemotron 3 Ultra 550B (Requesty)",
-    "nvidia/nemotron-3-ultra-550b-a55b"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://router.requesty.ai/v1"
@@ -41,12 +37,8 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 61,
-  "catalog_size_label": "Large",
-  "catalog_speed_rank": 9,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "context_window": 1048576,
-  "leaderboard_rank": 132,
   "model": "nemotron-3-ultra-550b-a55b",
   "name": "Nemotron 3 Ultra 550B (Requesty)",
   "provider": "requesty",
@@ -61,6 +53,5 @@
       "raw_id": "nvidia/nemotron-3-ultra-550b-a55b",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true
+  ]
 }

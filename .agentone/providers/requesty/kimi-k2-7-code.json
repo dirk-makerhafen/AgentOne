@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 256000,
+  "model": "kimi-k2-7-code",
+  "provider": "requesty",
+  "provider_model_id": "inceptron/kimi-k2.7-Code",
+  "provider_model_ids": [
+    "inceptron/kimi-k2.7-Code",
+    "moonshot/kimi-k2.7-code",
+    "tencent/kimi-k2.7-code",
+    "tensorx/kimi-k2.7-code"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "inceptron/kimi-k2.7-Code",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "moonshot/kimi-k2.7-code",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "tencent/kimi-k2.7-code",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "tensorx/kimi-k2.7-code",
+      "source": "provider-models-api"
+    }
+  ]
+}

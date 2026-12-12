@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Qwen3.8 27B (Groq)",
-    "qwen/qwen3.8-27b"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://api.groq.com/openai/v1"
@@ -65,22 +61,8 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 39,
-  "catalog_size_label": "Frontier",
-  "catalog_speed_rank": 2,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "context_window": 262144,
-  "leaderboard_id": "qwen3-8-27b",
-  "leaderboard_rank": 85,
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "qwen3-8-27b",
   "name": "Qwen3.8 27B (Groq)",
   "premium_since": "2026-08-30T20:31:58.000Z",
@@ -96,6 +78,5 @@
       "raw_id": "qwen/qwen3.8-27b",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true
+  ]
 }

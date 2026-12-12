@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Veo 3.1 Fast",
+    "veo-3-1-fast-generate",
+    "veo-3.1-fast-generate-preview"
+  ],
+  "attachment": false,
+  "catalog_updated_at": "2026-12-12T16:37:27Z",
+  "context_window": 32768,
+  "description": "Google Veo 3.1 Fast video generation with audio.",
+  "family": "gemini",
+  "last_updated": "2026-03-14",
+  "leaderboard_rank_estimated": "~400",
+  "max_output_tokens": 1,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Veo 3.1 Fast",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2026-03-14",
+  "slug": "veo-3-1-fast-generate",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "status": "beta",
+  "structured_output": false,
+  "temperature": true,
+  "tool_call": false
+}

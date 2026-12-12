@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "deepseek-v4-pro-qwen3-5-9b-uncensored-heretic",
+    "xtools-at/deepseek-v4-pro-qwen3.5-9b-uncensored-heretic"
+  ],
+  "canonical_id": "xtools-at/deepseek-v4-pro-qwen3.5-9b-uncensored-heretic",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2026-11-07",
+  "slug": "deepseek-v4-pro-qwen3-5-9b-uncensored-heretic",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

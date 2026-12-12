@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gliner2-pii",
+  "provider": "nvidia-nim",
+  "provider_model_id": "fastino/gliner2-pii",
+  "provider_model_ids": [
+    "fastino/gliner2-pii"
+  ],
+  "sources": [
+    {
+      "provider": "nvidia-nim",
+      "raw_id": "fastino/gliner2-pii",
+      "source": "provider-models-api"
+    }
+  ]
+}

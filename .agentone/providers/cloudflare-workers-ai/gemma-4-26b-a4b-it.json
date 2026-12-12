@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "@cf/google/gemma-4-26b-a4b-it",
-    "Gemma 4 26B-A4B it (CF)"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1"
@@ -77,7 +73,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 73,
   "catalog_quirks": [
     {
       "body": "Cloudflare Workers AI authenticates with a combined credential in the form \"account_id:token\", not a bare token.",
@@ -86,14 +81,8 @@
       "title": "Key is account_id:token"
     }
   ],
-  "catalog_size_label": "Large",
-  "catalog_speed_rank": 11,
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_window": 262144,
-  "leaderboard_id": "gemma-4-26b-a4b",
-  "leaderboard_rank": 198,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "model": "gemma-4-26b-a4b-it",
-  "name": "Gemma 4 26B-A4B it (CF)",
   "provider": "cloudflare-workers-ai",
   "provider_model_id": "@cf/google/gemma-4-26b-a4b-it",
   "provider_model_ids": [
@@ -106,6 +95,5 @@
       "raw_id": "@cf/google/gemma-4-26b-a4b-it",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

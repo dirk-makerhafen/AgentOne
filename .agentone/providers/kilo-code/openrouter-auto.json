@@ -1,0 +1,72 @@
+{
+  "_generated_by": "registry.catalog",
+  "candidate_evidence": {
+    "api_bases": [
+      "https://api.kilo.ai/api/gateway"
+    ],
+    "raw": {
+      "opencode-models-api": [
+        {
+          "attachment": true,
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "id": "openrouter/auto",
+          "last_updated": "2026-03-15",
+          "limit": {
+            "context": 2000000,
+            "output": 32768
+          },
+          "modalities": {
+            "input": [
+              "audio",
+              "image",
+              "pdf",
+              "text",
+              "video"
+            ],
+            "output": [
+              "image",
+              "text"
+            ]
+          },
+          "name": "Auto Router",
+          "open_weights": false,
+          "reasoning": true,
+          "release_date": "2026-03-15",
+          "temperature": true,
+          "tool_call": true
+        }
+      ]
+    },
+    "sources": [
+      {
+        "provider": "kilo-code",
+        "raw_id": "openrouter/auto",
+        "source": "opencode-models-api"
+      }
+    ],
+    "variants": [
+      "openrouter/auto"
+    ]
+  },
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
+  "cost": {
+    "input": 0,
+    "output": 0
+  },
+  "model": "openrouter-auto",
+  "provider": "kilo-code",
+  "provider_model_id": "openrouter/auto",
+  "provider_model_ids": [
+    "openrouter/auto"
+  ],
+  "sources": [
+    {
+      "provider": "kilo",
+      "raw_id": "openrouter/auto",
+      "source": "opencode-models-api"
+    }
+  ]
+}

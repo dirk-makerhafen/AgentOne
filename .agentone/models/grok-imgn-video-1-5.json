@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "grok-imgn-video-1-5",
+    "grok-imgn-video-1.5"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Grok Imagine Video 1.5 supports text-to-video, image-to-video, and reference-to-video generation with up to seven reference images for consistent characters, up to 15 seconds at 1080p.\n\nNotes:\n- Attach 2 to 7 images to keep those characters consistent in a new scene, up to 720p. Refer to them in your prompt as <IMAGE_1>, <IMAGE_2>, and so on\n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2026-05-31",
+  "slug": "grok-imgn-video-1-5",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

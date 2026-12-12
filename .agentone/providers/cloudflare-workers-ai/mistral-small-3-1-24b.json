@@ -1,15 +1,9 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "@cf/mistralai/mistral-small-3.1-24b-instruct",
-    "Mistral Small 3.1 24B (CF)"
-  ],
   "api_bases": [
     "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1"
   ],
-  "canonical_id": "@cf/mistralai/mistral-small-3.1-24b-instruct",
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 93,
   "catalog_quirks": [
     {
       "body": "Cloudflare Workers AI authenticates with a combined credential in the form \"account_id:token\", not a bare token.",
@@ -18,25 +12,10 @@
       "title": "Key is account_id:token"
     }
   ],
-  "catalog_size_label": "Small",
-  "catalog_speed_rank": 7,
-  "catalog_updated_at": "2026-11-29T15:56:47Z",
-  "context_window": 131072,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_id": "mistral-small-3-1-24b-instruct-2503",
-  "leaderboard_rank": 433,
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "modality_label": "Text + Vision",
   "model": "mistral-small-3-1-24b",
-  "name": "Mistral Small 3.1 24B (CF)",
   "provider": "cloudflare-workers-ai",
   "provider_model_ids": [
     "@cf/mistralai/mistral-small-3.1-24b-instruct"
@@ -106,9 +85,5 @@
       "raw_id": "@cf/mistralai/mistral-small-3.1-24b-instruct",
       "source": "awesome-free-llm-apis"
     }
-  ],
-  "tool_call": true,
-  "variants": [
-    "@cf/mistralai/mistral-small-3.1-24b-instruct"
   ]
 }

@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Jev 1.13 Free",
-    "jev-1.13-free"
-  ],
   "api": {
     "systemone": {
       "base_url": "https://opencode.ai/inference/systemone/v1",
@@ -17,7 +13,6 @@
     "https://opencode.ai/inference/systemone/v1",
     "https://opencode.ai/zen/v1/models"
   ],
-  "canonical_id": "typesafe/jev-1.13.0",
   "capabilities": {
     "effort_updates": false,
     "reasoning": {
@@ -32,8 +27,7 @@
     "top_k": false,
     "top_p": false
   },
-  "catalog_updated_at": "2026-11-29T15:33:29Z",
-  "context_window": 64000,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "cost": {
     "text": {
       "input": {
@@ -44,29 +38,13 @@
       }
     }
   },
-  "created": 1795966407,
-  "description": "System One model for fast, typed probabilistic decisions over text or structured state",
-  "family": "jev-free",
+  "created": 1797097474,
   "generated_from": "free-candidates",
-  "last_updated": "2026-09-15",
-  "leaderboard_rank_estimated": "~500",
   "limit": {
     "context": 64000
   },
-  "modalities": {
-    "input": [
-      "text",
-      "image/png",
-      "image/jpeg"
-    ],
-    "output": [
-      "decision"
-    ]
-  },
   "model": "jev-1-13",
-  "name": "Jev 1.13 Free",
   "object": "model",
-  "open_weights": false,
   "owned_by": "opencode",
   "provider": "opencode-zen",
   "provider_model_ids": [
@@ -109,7 +87,7 @@
             }
           }
         },
-        "created": 1795966403,
+        "created": 1797097470,
         "description": "System One model for fast, typed probabilistic decisions over text or structured state",
         "family": "jev-free",
         "id": "jev-1.13-free",
@@ -172,7 +150,7 @@
             }
           }
         },
-        "created": 1795966407,
+        "created": 1797097474,
         "description": "System One model for fast, typed probabilistic decisions over text or structured state",
         "family": "jev-free",
         "id": "jev-1.13-free",
@@ -200,26 +178,13 @@
       }
     ]
   },
-  "reasoning": false,
   "recommended_api": "systemone",
-  "release_date": "2026-09-15",
   "sources": [
-    {
-      "provider": "opencode-zen",
-      "raw_id": "jev-1.13-free",
-      "source": "opencode-live-models"
-    },
     {
       "provider": "opencode-zen",
       "raw_id": "jev-1.13-free",
       "source": "provider-models-api"
     }
   ],
-  "structured_output": true,
-  "temperature": false,
-  "tool_call": false,
-  "type": "decision",
-  "variants": [
-    "jev-1.13-free"
-  ]
+  "type": "decision"
 }

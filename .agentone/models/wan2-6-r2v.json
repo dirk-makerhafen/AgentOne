@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Alibaba/wan2.6-r2v",
+    "Wan2.6-R2V",
+    "wan2-6-r2v"
+  ],
+  "canonical_id": "Alibaba/wan2.6-r2v",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Alibaba Wan 2.6 R2V - Mixed image+video references (up to 5 combined)",
+  "name": "Wan2.6-R2V",
+  "release_date": "2026-03-05",
+  "slug": "wan2-6-r2v",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

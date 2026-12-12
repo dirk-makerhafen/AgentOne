@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Llama 4 Scout",
+    "llama-4-scout",
+    "meta-llama/llama-4-scout"
+  ],
+  "attachment": true,
+  "canonical_id": "meta-llama/llama-4-scout",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 328000,
+  "family": "llama",
+  "last_updated": "2025-09-05",
+  "leaderboard_rank": 401,
+  "max_output_tokens": 65536,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Llama 4 Scout",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-09-05",
+  "slug": "llama-4-scout",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "tool_call": true
+}

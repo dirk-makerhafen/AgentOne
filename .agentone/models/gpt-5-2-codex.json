@@ -1,0 +1,44 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GPT 5.2 Codex",
+    "GPT-5.2 Codex",
+    "GPT-5.2-Codex",
+    "OpenAI: GPT-5.2-Codex",
+    "gpt-5-2-codex",
+    "gpt-5.2-codex",
+    "openai/gpt-5.2-codex"
+  ],
+  "attachment": true,
+  "canonical_id": "openai/gpt-5.2-codex",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 400000,
+  "description": "GPT-5.2-Codex is an upgraded version of GPT-5.1-Codex optimized for software engineering and coding workflows. It is designed for both interactive development sessions and long, independent execution of complex engineering tasks....",
+  "family": "gpt",
+  "knowledge_cutoff": "2025-08-31",
+  "last_updated": "2025-12-11",
+  "leaderboard_rank": 172,
+  "max_output_tokens": 128000,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "pdf"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "GPT-5.2 Codex",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2025-12-11",
+  "slug": "gpt-5-2-codex",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": false,
+  "tool_call": true
+}

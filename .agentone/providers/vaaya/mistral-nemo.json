@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "mistral-nemo",
+  "provider": "vaaya",
+  "provider_model_id": "mistralai/mistral-nemo",
+  "provider_model_ids": [
+    "mistralai/mistral-nemo"
+  ],
+  "sources": [
+    {
+      "provider": "vaaya",
+      "raw_id": "mistralai/mistral-nemo",
+      "source": "provider-models-api"
+    }
+  ]
+}

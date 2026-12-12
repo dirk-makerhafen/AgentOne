@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "nemotron-nano-9b",
+  "provider": "aihubmix",
+  "provider_model_id": "nvidia-nemotron-nano-9b-v2",
+  "provider_model_ids": [
+    "nvidia-nemotron-nano-9b-v2"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "nvidia-nemotron-nano-9b-v2",
+      "source": "provider-models-api"
+    }
+  ]
+}

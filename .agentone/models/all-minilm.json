@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "all-minilm",
+    "all-minilm-22m",
+    "all-minilm:22m",
+    "all-minilm:latest"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "slug": "all-minilm",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "all-minilm-22m"
+  ]
+}

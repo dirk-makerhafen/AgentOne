@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "command-a",
+  "provider": "vaaya",
+  "provider_model_id": "cohere/command-a",
+  "provider_model_ids": [
+    "cohere/command-a"
+  ],
+  "sources": [
+    {
+      "provider": "vaaya",
+      "raw_id": "cohere/command-a",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Sapiens AI: Agnes 2.5 Pro",
+    "agnes-2-5-pro",
+    "agnes-2.5-pro",
+    "sapiens-ai/agnes-2.5-pro"
+  ],
+  "canonical_id": "sapiens-ai/agnes-2.5-pro",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "name": "Sapiens AI: Agnes 2.5 Pro",
+  "release_date": "2026-08-01",
+  "slug": "agnes-2-5-pro",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,23 +1,12 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Xiaomi: MiMo V2.6 Flash (ElectronHub)",
-    "mimo-v2.6-flash"
-  ],
   "api_bases": [
     "https://api.electronhub.ai/v1"
   ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 50,
-  "catalog_size_label": "Large",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_window": 1000000,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_id": "mimo-v2-6-flash",
-  "leaderboard_rank": 144,
   "model": "mimo-v2-6-flash",
-  "name": "Xiaomi: MiMo V2.6 Flash (ElectronHub)",
   "provider": "electronhub",
   "provider_model_ids": [
     "mimo-v2.6-flash"
@@ -73,9 +62,5 @@
       "raw_id": "https://docs.electronhub.ai/guides/openai-sdks",
       "source": "provider-docs"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "mimo-v2.6-flash"
   ]
 }

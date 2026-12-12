@@ -1,0 +1,35 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Morph: WarpGrep V2",
+    "morph-warp-grep",
+    "morph-warp-grep-v2"
+  ],
+  "attachment": false,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 256000,
+  "last_updated": "2026-03-15",
+  "leaderboard_rank_estimated": "~500",
+  "max_output_tokens": 32000,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Morph: WarpGrep V2",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-08-27",
+  "slug": "morph-warp-grep",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "morph-warp-grep-v2"
+  ]
+}

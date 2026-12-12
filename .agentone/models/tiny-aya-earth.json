@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Tiny Aya Earth",
+    "tiny-aya-earth"
+  ],
+  "catalog_intelligence_rank": 99,
+  "catalog_size_label": "Small",
+  "catalog_speed_rank": 6,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 8192,
+  "leaderboard_rank_estimated": "~700",
+  "name": "Tiny Aya Earth",
+  "slug": "tiny-aya-earth",
+  "source_names": [
+    "freellmapi-catalog"
+  ],
+  "tool_call": false
+}

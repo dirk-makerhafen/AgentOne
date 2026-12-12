@@ -1,0 +1,43 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Multilingual E5 Large Instruct",
+    "Multilingual-E5-large",
+    "Multilingual-E5-large-instruct",
+    "intfloat/multilingual-e5-large",
+    "intfloat/multilingual-e5-large-instruct",
+    "multilingual-e5-large",
+    "multilingual-e5-large-instruct"
+  ],
+  "attachment": false,
+  "canonical_id": "intfloat/multilingual-e5-large",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 512,
+  "family": "text-embedding",
+  "knowledge_cutoff": "2025-09",
+  "last_updated": "2025-09-11",
+  "leaderboard_rank_estimated": "~630",
+  "max_output_tokens": 1024,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Multilingual-E5-large",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-09-11",
+  "slug": "multilingual-e5-large",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": false,
+  "tool_call": false,
+  "variants": [
+    "multilingual-e5-large-instruct"
+  ]
+}

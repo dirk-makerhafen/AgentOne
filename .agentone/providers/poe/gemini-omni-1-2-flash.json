@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gemini-omni-1-2-flash",
+  "provider": "poe",
+  "provider_model_id": "gemini-omni-1.2-flash",
+  "provider_model_ids": [
+    "gemini-omni-1.2-flash"
+  ],
+  "sources": [
+    {
+      "provider": "poe",
+      "raw_id": "gemini-omni-1.2-flash",
+      "source": "provider-models-api"
+    }
+  ]
+}

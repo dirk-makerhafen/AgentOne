@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Mistral-Small-4",
+    "mistral-small-4-119b",
+    "mistral-small-4-119b-2603",
+    "mistralai/Mistral-Small-4-119B-2603",
+    "mistralai/mistral-small-4-119b-2603",
+    "mistralai/mistral-small-4-119b-2603:thinking"
+  ],
+  "canonical_id": "mistralai/Mistral-Small-4-119B-2603",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "A large (~119B parameter) dense language model designed for efficient, high-quality text generation and reasoning with a focus on strong performance-to-cost efficiency compared to similarly sized models",
+  "developer": "Mistral AI",
+  "name": "Mistral-Small-4",
+  "release_date": "2026-03-17",
+  "slug": "mistral-small-4-119b",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "mistral-small-4-119b-2603"
+  ]
+}

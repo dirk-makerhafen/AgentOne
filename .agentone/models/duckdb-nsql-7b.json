@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "duckdb-nsql-7b",
+    "duckdb-nsql:7b"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 16384,
+  "slug": "duckdb-nsql-7b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

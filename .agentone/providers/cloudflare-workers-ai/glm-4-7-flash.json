@@ -1,10 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "@cf/zai-org/glm-4.7-flash",
-    "GLM-4.7-Flash"
-  ],
-  "attachment": false,
   "candidate_evidence": {
     "aliases": [
       "GLM-4.7 Flash (CF)"
@@ -97,44 +92,22 @@
       "@cf/zai-org/glm-4.7-flash"
     ]
   },
-  "canonical_id": "@cf/zai-org/glm-4.7-flash",
-  "catalog_updated_at": "2026-12-10T05:05:42Z",
-  "context_window": 131072,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "cost": {
     "input": 0.06,
     "output": 0.4
   },
-  "family": "glm-flash",
-  "knowledge_cutoff": "2025-04",
-  "last_updated": "2026-01-19",
-  "leaderboard_id": "glm-4-7-flash",
-  "leaderboard_rank": 279,
-  "max_output_tokens": 131072,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "glm-4-7-flash",
-  "name": "GLM-4.7-Flash",
-  "open_weights": true,
   "provider": "cloudflare-workers-ai",
   "provider_model_id": "@cf/zai-org/glm-4.7-flash",
   "provider_model_ids": [
     "@cf/zai-org/glm-4.7-flash"
   ],
-  "reasoning": true,
-  "release_date": "2026-01-19",
   "sources": [
     {
       "provider": "cloudflare-workers-ai",
       "raw_id": "@cf/zai-org/glm-4.7-flash",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true
+  ]
 }

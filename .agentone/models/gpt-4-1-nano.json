@@ -1,0 +1,39 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "OpenAI: GPT-4.1 Nano",
+    "gpt-4-1-nano",
+    "gpt-4.1-nano",
+    "openai/gpt-4.1-nano"
+  ],
+  "attachment": true,
+  "canonical_id": "openai/gpt-4.1-nano",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1047576,
+  "description": "For tasks that demand low latency, GPT‑4.1 nano is the fastest and cheapest model in the GPT-4.1 series. It delivers exceptional performance at a small size with its 1 million...",
+  "last_updated": "2026-03-15",
+  "leaderboard_id": "gpt-4-1-nano-2025-04-14",
+  "leaderboard_rank": 542,
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "image",
+      "pdf",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "OpenAI: GPT-4.1 Nano",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-04-14",
+  "slug": "gpt-4-1-nano",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true
+}

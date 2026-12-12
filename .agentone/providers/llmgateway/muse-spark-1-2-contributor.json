@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "muse-spark-1-2-contributor",
+  "name": "Muse Spark 1.2 Contributor",
+  "provider": "llmgateway",
+  "provider_model_id": "muse-spark-1.2-contributor",
+  "provider_model_ids": [
+    "muse-spark-1.2-contributor"
+  ],
+  "sources": [
+    {
+      "provider": "llmgateway",
+      "raw_id": "muse-spark-1.2-contributor",
+      "source": "provider-models-api"
+    }
+  ]
+}

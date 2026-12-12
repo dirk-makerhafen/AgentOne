@@ -1,0 +1,75 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "@cf/openai/gpt-oss-120b",
+    "GPT OSS 120B",
+    "GPT-OSS 120B",
+    "GPT-OSS 120B TEE",
+    "GPT-OSS-120B",
+    "OpenAI GPT OSS 120B",
+    "OpenAI: GPT OSS 120B",
+    "OpenAI: gpt-oss-120b",
+    "OpenAI: gpt-oss-120b (Free)",
+    "TEE/gpt-oss-120b",
+    "accounts/fireworks/models/gpt-oss-120b",
+    "cerebras/gpt-oss-120b-cs",
+    "gpt oss 120b TEE",
+    "gpt-oss 120B",
+    "gpt-oss-120b",
+    "gpt-oss-120b-cs",
+    "gpt-oss-120b-maas",
+    "gpt-oss-120b-tee",
+    "gpt-oss:120b",
+    "groq/openai/gpt-oss-120b",
+    "hf:openai/gpt-oss-120b",
+    "nebius/openai/gpt-oss-120b",
+    "openai-gpt-oss-120b",
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-120b-TEE",
+    "openai/gpt-oss-120b-maas",
+    "openai/gpt-oss-120b:free",
+    "scaleway/gpt-oss-120b"
+  ],
+  "attachment": false,
+  "canonical_id": "openai/gpt-oss-120b",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 128000,
+  "description": "GPT-OSS-120B is OpenAI’s most powerful open-weight model, designed for production-grade reasoning tasks with 117 billion parameters and a Mixture-of-Experts (MoE) architecture that activates 5.1 billion parameters per token. It uses a 36-layer transformer and supports long contexts (up to 128K tokens), excelling in areas like coding, math competitions, and health applications. The model offers strong tool-use capabilities (e.g., browsing, function calling) and performs on par with o4-mini in core reasoning benchmarks.",
+  "developer": "OpenAI",
+  "family": "gpt-oss",
+  "interleaved": {
+    "field": "reasoning_content"
+  },
+  "knowledge_cutoff": "2025-08",
+  "last_updated": "2025-08-05",
+  "leaderboard_id": "gpt-oss-120b",
+  "leaderboard_rank": 219,
+  "max_output_tokens": 128000,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "GPT OSS 120B",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2025-08-05",
+  "slug": "gpt-oss-120b",
+  "source_names": [
+    "awesome-free-llm-apis",
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "gpt-oss-120b-cs",
+    "gpt-oss-120b-maas",
+    "gpt-oss-120b-tee",
+    "openai-gpt-oss-120b"
+  ]
+}

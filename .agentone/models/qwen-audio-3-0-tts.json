@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen-audio-3-0-tts",
+    "qwen-audio-3.0-tts"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Qwen Audio 3.0 TTS is Alibaba's speech synthesis model, available here in two tiers with over 1,000 shared voices, 16 languages, and 20 Chinese dialect regions. Direct the delivery in plain English, or drop inline tags straight into your text to change expression mid-sentence.\n\nExpression\n- Instruction sets emotion, tone, character, pace, and style, for example \"Speak quickly in an excited, upbeat tone\"\n- Inline tags change expression mid-sentence: [excited], [whispers], [laughing], [sighing], [gasp]\n\nNotes\n- Languages: Arabic, Chinese, English, French, German, Indonesian, Italian, Japanese, Korean, Malay, Portuguese, Russian, Spanish, Tagalog, Thai, Vietnamese\n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2026-07-23",
+  "slug": "qwen-audio-3-0-tts",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

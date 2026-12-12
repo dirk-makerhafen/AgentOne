@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "max_output_tokens": 131072,
+  "model": "qwen3-8-flash-next",
+  "name": "Qwen3.8 Flash Next",
+  "provider": "abacus",
+  "provider_model_id": "Qwen/Qwen3.8-Flash-Next",
+  "provider_model_ids": [
+    "Qwen/Qwen3.8-Flash-Next"
+  ],
+  "sources": [
+    {
+      "provider": "abacus",
+      "raw_id": "Qwen/Qwen3.8-Flash-Next",
+      "source": "provider-models-api"
+    }
+  ]
+}

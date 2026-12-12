@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1050000,
+  "model": "gpt-5-5",
+  "name": "OpenAI: GPT-5.5",
+  "provider": "kilo-code",
+  "provider_model_id": "openai/gpt-5.5",
+  "provider_model_ids": [
+    "openai/gpt-5.5",
+    "openai/gpt-5.5-fast"
+  ],
+  "sources": [
+    {
+      "provider": "kilo-code",
+      "raw_id": "openai/gpt-5.5",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "kilo-code",
+      "raw_id": "openai/gpt-5.5-fast",
+      "source": "provider-models-api"
+    }
+  ]
+}

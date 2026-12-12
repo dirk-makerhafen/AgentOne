@@ -1,0 +1,28 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:37:27Z",
+  "cost": {
+    "cache_read": 0.024999999999999998,
+    "input": 0.25,
+    "output": 2
+  },
+  "model": "gpt-5-mini",
+  "provider": "helicone",
+  "provider_model_id": "gpt-5-mini-2025-08-07",
+  "provider_model_ids": [
+    "gpt-5-mini-2025-08-07",
+    "gpt-5-mini"
+  ],
+  "sources": [
+    {
+      "provider": "helicone",
+      "raw_id": "gpt-5-mini",
+      "source": "opencode-models-api"
+    },
+    {
+      "provider": "helicone",
+      "raw_id": "gpt-5-mini-2025-08-07",
+      "source": "provider-models-api"
+    }
+  ]
+}

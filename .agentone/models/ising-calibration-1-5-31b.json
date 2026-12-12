@@ -1,0 +1,31 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Ising Calibration 1.5 31B (NV)",
+    "ising-calibration-1-5-31b",
+    "nvidia/ising-calibration-1.5-31b"
+  ],
+  "canonical_id": "nvidia/ising-calibration-1.5-31b",
+  "catalog_intelligence_rank": 91,
+  "catalog_size_label": "Medium",
+  "catalog_speed_rank": 7,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "leaderboard_rank_estimated": "~600",
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Ising Calibration 1.5 31B (NV)",
+  "slug": "ising-calibration-1-5-31b",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-models-api"
+  ],
+  "tool_call": false
+}

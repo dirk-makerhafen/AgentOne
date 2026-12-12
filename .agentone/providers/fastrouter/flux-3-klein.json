@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "flux-3-klein",
+  "provider": "fastrouter",
+  "provider_model_id": "black-forest-labs/flux-3-klein",
+  "provider_model_ids": [
+    "black-forest-labs/flux-3-klein"
+  ],
+  "sources": [
+    {
+      "provider": "fastrouter",
+      "raw_id": "black-forest-labs/flux-3-klein",
+      "source": "provider-models-api"
+    }
+  ]
+}

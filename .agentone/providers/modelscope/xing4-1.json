@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "xing4-1",
+  "provider": "modelscope",
+  "provider_model_id": "XingChen-AGI/Xing4.1-Preview",
+  "provider_model_ids": [
+    "XingChen-AGI/Xing4.1-Preview"
+  ],
+  "sources": [
+    {
+      "provider": "modelscope",
+      "raw_id": "XingChen-AGI/Xing4.1-Preview",
+      "source": "provider-models-api"
+    }
+  ]
+}

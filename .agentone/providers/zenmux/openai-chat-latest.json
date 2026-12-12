@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "openai-chat-latest",
+  "provider": "zenmux",
+  "provider_model_id": "openai/chat-latest",
+  "provider_model_ids": [
+    "openai/chat-latest"
+  ],
+  "sources": [
+    {
+      "provider": "zenmux",
+      "raw_id": "openai/chat-latest",
+      "source": "provider-models-api"
+    }
+  ]
+}

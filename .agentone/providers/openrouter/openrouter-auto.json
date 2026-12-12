@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "max_output_tokens": 128000,
+  "model": "openrouter-auto",
+  "provider": "openrouter",
+  "provider_model_id": "openrouter/auto",
+  "provider_model_ids": [
+    "openrouter/auto"
+  ],
+  "sources": [
+    {
+      "provider": "openrouter",
+      "raw_id": "openrouter/auto",
+      "source": "provider-models-api"
+    }
+  ]
+}

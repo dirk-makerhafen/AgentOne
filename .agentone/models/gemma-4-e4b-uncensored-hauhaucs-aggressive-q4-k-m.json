@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemma-4-E4B-Uncensored-HauhauCS-Aggressive-Q4 K M (AI Horde)",
+    "gemma-4-e4b-uncensored-hauhaucs-aggressive-q4-k-m",
+    "koboldcpp/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive-Q4_K_M"
+  ],
+  "catalog_intelligence_rank": 93,
+  "catalog_size_label": "Small",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
+  "generated_from": "free-candidates",
+  "leaderboard_rank_estimated": "~365",
+  "name": "Gemma-4-E4B-Uncensored-HauhauCS-Aggressive-Q4 K M (AI Horde)",
+  "slug": "gemma-4-e4b-uncensored-hauhaucs-aggressive-q4-k-m",
+  "source_names": [
+    "freellmapi-catalog"
+  ],
+  "tool_call": false,
+  "variants": [
+    "koboldcpp/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive-Q4_K_M"
+  ]
+}

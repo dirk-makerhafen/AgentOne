@@ -1,0 +1,30 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "cost": {
+    "cache_read": 0.13,
+    "input": 0.27,
+    "output": 0.4
+  },
+  "max_output_tokens": 0,
+  "model": "deepseek-v3-2",
+  "name": "DeepSeek-V3.2",
+  "provider": "poe",
+  "provider_model_id": "novita/deepseek-v3.2",
+  "provider_model_ids": [
+    "novita/deepseek-v3.2",
+    "deepseek-v3.2"
+  ],
+  "sources": [
+    {
+      "provider": "poe",
+      "raw_id": "novita/deepseek-v3.2",
+      "source": "opencode-models-api"
+    },
+    {
+      "provider": "poe",
+      "raw_id": "deepseek-v3.2",
+      "source": "provider-models-api"
+    }
+  ]
+}

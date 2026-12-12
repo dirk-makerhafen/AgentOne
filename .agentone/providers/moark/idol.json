@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "idol",
+  "provider": "moark",
+  "provider_model_id": "Idol",
+  "provider_model_ids": [
+    "Idol"
+  ],
+  "sources": [
+    {
+      "provider": "moark",
+      "raw_id": "Idol",
+      "source": "provider-models-api"
+    }
+  ]
+}

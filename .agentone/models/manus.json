@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "manus"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Manus is an autonomous AI agent that executes tasks. It can take a high-level prompt, break it into subtasks, interact with tools/APIs, and deliver end-to-end results (like reports, code, websites, images, and more) without you managing each step.\n\nNotes: \n- Sometimes, files that Manus has created are incorrectly uploaded to the Poe message. In such cases, please check the Manus chat for the file. \n- Responses may take several minutes to complete, depending on complexity. \n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2025-10-28",
+  "slug": "manus",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

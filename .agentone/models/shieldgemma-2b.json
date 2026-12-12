@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "shieldgemma-2b",
+    "shieldgemma:2b"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 8192,
+  "slug": "shieldgemma-2b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

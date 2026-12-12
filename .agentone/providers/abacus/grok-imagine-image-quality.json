@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "grok-imagine-image-quality",
+  "provider": "abacus",
+  "provider_model_id": "grok_imagine_image_quality",
+  "provider_model_ids": [
+    "grok_imagine_image_quality"
+  ],
+  "sources": [
+    {
+      "provider": "abacus",
+      "raw_id": "grok_imagine_image_quality",
+      "source": "provider-models-api"
+    }
+  ]
+}

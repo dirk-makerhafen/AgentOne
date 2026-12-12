@@ -1,0 +1,71 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen/Qwen3-Next-80B-A3B-Instruct",
+    "Qwen/Qwen3-Next-80B-A3B-Thinking",
+    "Qwen3 Next 80B A3B",
+    "Qwen3 Next 80B A3B Instruct",
+    "Qwen3 Next 80B A3B Instruct (ModelScope)",
+    "Qwen3 Next 80B A3B Instruct (free)",
+    "Qwen3 Next 80B A3B Thinking",
+    "Qwen3 Next 80B A3B Thinking (ModelScope)",
+    "Qwen3-Next 80B-A3B (Thinking)",
+    "Qwen3-Next 80B-A3B Instruct",
+    "Qwen3-Next-80B-A3B-Instruct",
+    "Qwen3-Next-80B-A3B-Thinking",
+    "Qwen: Qwen3 Next 80B A3B Instruct",
+    "Qwen: Qwen3 Next 80B A3B Thinking",
+    "alibaba/qwen3-next-80b-a3b-instruct",
+    "alibaba/qwen3-next-80b-a3b-thinking",
+    "qwen/qwen3-next-80b-a3b-instruct",
+    "qwen/qwen3-next-80b-a3b-instruct:free",
+    "qwen/qwen3-next-80b-a3b-thinking",
+    "qwen3-next-80b-a3b",
+    "qwen3-next-80b-a3b-instruct",
+    "qwen3-next-80b-a3b-thinking"
+  ],
+  "attachment": false,
+  "canonical_id": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+  "catalog_intelligence_rank": 88,
+  "catalog_size_label": "Medium",
+  "catalog_speed_rank": 8,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "description": "Qwen3-Next uses a highly sparse MoE design: 80B total parameters, but only ~3B activated per inference step. Experiments show that, with global load balancing, increasing total expert parameters while keeping activated experts fixed steadily reduces training loss.Compared to Qwen3’s MoE (128 total experts, 8 routed), Qwen3-Next expands to 512 total experts, combining 10 routed experts + 1 shared expert — maximizing resource usage without hurting performance. The Qwen3-Next-80B-A3B-Instruct performs comparably to our flagship model Qwen3-235B-A22B-Instruct-2507, and shows clear advantages in tasks requiring ultra-long context (up to 256K tokens). ",
+  "developer": "Alibaba Qwen",
+  "family": "qwen",
+  "interleaved": {
+    "field": "reasoning_content"
+  },
+  "knowledge_cutoff": "2025-04",
+  "last_updated": "2025-09",
+  "leaderboard_id": "qwen3-next-80b-a3b-instruct",
+  "leaderboard_rank": 225,
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen3-Next 80B-A3B Instruct",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-09",
+  "slug": "qwen3-next-80b-a3b",
+  "source_names": [
+    "freellmapi-catalog",
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "status": "beta",
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "qwen3-next-80b-a3b-instruct",
+    "qwen3-next-80b-a3b-thinking"
+  ]
+}

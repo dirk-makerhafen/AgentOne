@@ -1,0 +1,29 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gemini-3-1-flash-image",
+  "provider": "requesty",
+  "provider_model_id": "vertex/gemini-3.1-flash-image",
+  "provider_model_ids": [
+    "vertex/gemini-3.1-flash-image",
+    "vertex/gemini-3.1-flash-image:flex",
+    "vertex/gemini-3.1-flash-image@eu"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/gemini-3.1-flash-image",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/gemini-3.1-flash-image:flex",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/gemini-3.1-flash-image@eu",
+      "source": "provider-models-api"
+    }
+  ]
+}

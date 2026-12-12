@@ -1,0 +1,43 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GPT 5.1 Codex",
+    "GPT-5.1 Codex",
+    "GPT-5.1-Codex",
+    "OpenAI: GPT-5.1-Codex",
+    "gpt-5-1-codex",
+    "gpt-5.1-codex",
+    "openai/gpt-5.1-codex"
+  ],
+  "attachment": true,
+  "canonical_id": "openai/gpt-5.1-codex",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 400000,
+  "description": "GPT-5.1-Codex is a specialized version of GPT-5.1 optimized for software engineering and coding workflows. It is designed for both interactive development sessions and long, independent execution of complex engineering tasks....",
+  "family": "gpt-codex",
+  "knowledge_cutoff": "2025-11",
+  "last_updated": "2025-11-15",
+  "leaderboard_rank": 141,
+  "max_output_tokens": 128000,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "GPT-5.1 Codex",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2025-11-15",
+  "slug": "gpt-5-1-codex",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true
+}

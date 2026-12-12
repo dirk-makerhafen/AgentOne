@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "fireworks/nemotron-lightning-3.5-30b-a3b",
+    "nemotron-lightning-3-5-30b-a3b"
+  ],
+  "canonical_id": "fireworks/nemotron-lightning-3.5-30b-a3b",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Nemotron-Lightning-3.5-30B-A3B is a 30B-parameter Mixture-of-Experts language model (3B active) from NVIDIA's Nemotron-H family, built on a hybrid Mamba-Transformer architecture for efficient long-context inference. Like other models in the family, it responds to queries by first generating a reasoning trace and then concluding with a final response, with reasoning behavior configurable through a flag in the chat template. It includes a multi-token prediction (MTP) speculative decoding head for low-latency serving.",
+  "max_output_tokens": 262144,
+  "release_date": "2026-08-11",
+  "slug": "nemotron-lightning-3-5-30b-a3b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

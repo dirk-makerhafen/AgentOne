@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "OpenAI: GPT Luna Latest",
+    "gpt-luna",
+    "openai/gpt-luna-latest",
+    "~openai/gpt-luna-latest"
+  ],
+  "canonical_id": "~openai/gpt-luna-latest",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1050000,
+  "description": "This model always redirects to the latest model in the GPT Luna family.\n\nThis alias currently points to OpenAI: GPT-6 Luna (`openai/gpt-6-luna`).",
+  "max_output_tokens": 128000,
+  "name": "OpenAI: GPT Luna Latest",
+  "release_date": "2026-09-11",
+  "slug": "gpt-luna",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

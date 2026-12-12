@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "model": "qwen4-max",
+  "provider": "requesty",
+  "provider_model_id": "fireworks/qwen4-max",
+  "provider_model_ids": [
+    "fireworks/qwen4-max"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "fireworks/qwen4-max",
+      "source": "provider-models-api"
+    }
+  ]
+}

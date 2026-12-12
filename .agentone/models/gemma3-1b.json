@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "gemma3-1b",
+    "gemma3:1b"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 32768,
+  "slug": "gemma3-1b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

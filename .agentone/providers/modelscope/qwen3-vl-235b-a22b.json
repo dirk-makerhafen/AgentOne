@@ -1,11 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Qwen/Qwen3-VL-235B-A22B-Instruct",
-    "Qwen3 VL 235B A22B Instruct (ModelScope)",
-    "qwen3-vl-235b-a22b",
-    "qwen3-vl-235b-a22b-instruct"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://api-inference.modelscope.cn/v1"
@@ -51,7 +45,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 87,
   "catalog_quirks": [
     {
       "body": "Free, but requires binding your ModelScope account to an Alibaba Cloud CHINA-site (cn) account with Chinese real-name verification — international (alibabacloud.com) accounts do not qualify (maintainer-confirmed). The API token mints without the binding, but every call then fails with `401 please bind your alibaba cloud account before use`.",
@@ -60,22 +53,8 @@
       "title": "Requires Alibaba Cloud (China) account binding"
     }
   ],
-  "catalog_size_label": "Medium",
-  "catalog_speed_rank": 9,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "context_window": 131072,
-  "developer": "Alibaba Qwen",
-  "leaderboard_id": "qwen3-vl-235b-a22b-instruct",
-  "leaderboard_rank": 201,
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "qwen3-vl-235b-a22b",
   "name": "Qwen3 VL 235B A22B Instruct (ModelScope)",
   "premium_since": "2026-07-28T15:12:31.000Z",
@@ -85,16 +64,11 @@
     "Qwen/Qwen3-VL-235B-A22B-Instruct"
   ],
   "quota_label": "Daily login: 200 credits + 50 for linked Alibaba Cloud; 24h expiry; shared; noncommercial experience",
-  "slug": "qwen3-vl-235b-a22b",
   "sources": [
     {
       "provider": "modelscope",
       "raw_id": "Qwen/Qwen3-VL-235B-A22B-Instruct",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "qwen3-vl-235b-a22b-instruct"
   ]
 }

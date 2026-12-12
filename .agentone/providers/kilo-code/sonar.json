@@ -1,46 +1,26 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Perplexity: Sonar",
-    "perplexity/sonar"
-  ],
-  "attachment": true,
-  "canonical_id": "perplexity/sonar",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "context_window": 127072,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "cost": {
     "input": 1,
     "output": 1
   },
-  "last_updated": "2025-09-01",
-  "leaderboard_rank_estimated": "~540",
-  "max_output_tokens": 25415,
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "sonar",
-  "name": "Perplexity: Sonar",
-  "open_weights": false,
   "provider": "kilo-code",
   "provider_model_id": "perplexity/sonar",
   "provider_model_ids": [
     "perplexity/sonar"
   ],
-  "reasoning": false,
-  "release_date": "2024-01-01",
   "sources": [
     {
       "provider": "kilo",
       "raw_id": "perplexity/sonar",
       "source": "opencode-models-api"
+    },
+    {
+      "provider": "kilo-code",
+      "raw_id": "perplexity/sonar",
+      "source": "provider-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": false
+  ]
 }

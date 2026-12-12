@@ -1,0 +1,39 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Mixtral 8x22B",
+    "mistralai/mixtral-8x22b-instruct-v0.1",
+    "mixtral-8x22b",
+    "mixtral-8x22b-instruct-v0-1"
+  ],
+  "attachment": false,
+  "canonical_id": "mistralai/mixtral-8x22b-instruct-v0.1",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 65536,
+  "family": "mixtral",
+  "last_updated": "2025-12-11",
+  "leaderboard_id": "mixtral-8x22b-instruct-v0-1",
+  "leaderboard_rank": 652,
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Mixtral 8x22B",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-12-11",
+  "slug": "mixtral-8x22b",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": false,
+  "tool_call": false,
+  "variants": [
+    "mixtral-8x22b-instruct-v0-1"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen-3-30b",
+    "qwen-3-30b:latest"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Qwen3-30B-A3B-Instruct-2507 is an advanced Mixture-of-Experts model optimized for reasoning, coding, and multilingual instruction following.",
+  "max_output_tokens": 262000,
+  "release_date": "2025-07-28",
+  "slug": "qwen-3-30b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 943718,
+  "model": "step-5",
+  "provider": "requesty",
+  "provider_model_id": "together/step-5",
+  "provider_model_ids": [
+    "together/step-5",
+    "deepinfra/step-5-preview"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "deepinfra/step-5-preview",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "together/step-5",
+      "source": "provider-models-api"
+    }
+  ]
+}

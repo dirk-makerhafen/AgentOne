@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "NVIDIA Riva TTS German (OVH AI Endpoints)",
+    "nvr-tts-de-de"
+  ],
+  "catalog_intelligence_rank": 220,
+  "catalog_size_label": "TTS",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
+  "name": "NVIDIA Riva TTS German (OVH AI Endpoints)",
+  "slug": "nvr-tts-de-de",
+  "source_names": [
+    "freellmapi-catalog"
+  ],
+  "tool_call": false
+}

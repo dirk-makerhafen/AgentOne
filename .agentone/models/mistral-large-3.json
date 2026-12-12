@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "mistral-large-3"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "leaderboard_id": "mistral-large-3",
+  "leaderboard_rank": 310,
+  "slug": "mistral-large-3",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

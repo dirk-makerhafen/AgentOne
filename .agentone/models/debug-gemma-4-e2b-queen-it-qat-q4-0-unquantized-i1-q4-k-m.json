@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemma 4 E2B Queen Q4_K_M (AI Horde)",
+    "debug-gemma-4-e2b-queen-it-qat-q4-0-unquantized-i1-q4-k-m",
+    "koboldcpp/debug-gemma-4-E2B-Queen-it-qat-q4_0-unquantized.i1-Q4_K_M"
+  ],
+  "catalog_intelligence_rank": 180,
+  "catalog_size_label": "2B",
+  "catalog_speed_rank": 70,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
+  "generated_from": "free-candidates",
+  "name": "Gemma 4 E2B Queen Q4_K_M (AI Horde)",
+  "slug": "debug-gemma-4-e2b-queen-it-qat-q4-0-unquantized-i1-q4-k-m",
+  "source_names": [
+    "freellmapi-catalog"
+  ],
+  "tool_call": false,
+  "variants": [
+    "koboldcpp/debug-gemma-4-E2B-Queen-it-qat-q4_0-unquantized.i1-Q4_K_M"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "max_output_tokens": 32000,
+  "model": "deepseek-v3-2",
+  "name": "Deepseek/DeepSeek-V3.2",
+  "provider": "qiniu-ai",
+  "provider_model_id": "deepseek/deepseek-v3.2-251201",
+  "provider_model_ids": [
+    "deepseek/deepseek-v3.2-251201",
+    "deepseek/deepseek-v3.2-exp",
+    "deepseek/deepseek-v3.2-exp-thinking"
+  ],
+  "sources": [
+    {
+      "provider": "qiniu-ai",
+      "raw_id": "deepseek/deepseek-v3.2-251201",
+      "source": "opencode-models-api"
+    },
+    {
+      "provider": "qiniu-ai",
+      "raw_id": "deepseek/deepseek-v3.2-exp",
+      "source": "opencode-models-api"
+    },
+    {
+      "provider": "qiniu-ai",
+      "raw_id": "deepseek/deepseek-v3.2-exp-thinking",
+      "source": "opencode-models-api"
+    }
+  ]
+}

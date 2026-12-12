@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 64000,
+  "model": "claude-4-5-sonnet",
+  "name": "Anthropic: Claude Sonnet 4.5",
+  "provider": "fastrouter",
+  "provider_model_id": "anthropic/claude-4.5-sonnet",
+  "provider_model_ids": [
+    "anthropic/claude-4.5-sonnet"
+  ],
+  "sources": [
+    {
+      "provider": "fastrouter",
+      "raw_id": "anthropic/claude-4.5-sonnet",
+      "source": "provider-models-api"
+    }
+  ]
+}

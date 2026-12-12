@@ -1,10 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Grok Imagine Image Pro",
-    "grok-imagine-image-pro"
-  ],
-  "attachment": true,
   "candidate_evidence": {
     "api_bases": [
       "https://api.llmgateway.io/v1"
@@ -45,44 +40,22 @@
       ]
     }
   },
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_window": 2000,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "cost": {
     "input": 0,
     "output": 0
   },
-  "family": "grok",
-  "last_updated": "2026-03-02",
-  "leaderboard_rank_estimated": "~270",
-  "max_output_tokens": 4096,
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text",
-      "image"
-    ]
-  },
   "model": "grok-imagine-image-pro",
-  "name": "Grok Imagine Image Pro",
-  "open_weights": false,
   "provider": "llmgateway",
   "provider_model_id": "grok-imagine-image-pro",
   "provider_model_ids": [
     "grok-imagine-image-pro"
   ],
-  "reasoning": false,
-  "release_date": "2026-03-02",
   "sources": [
     {
       "provider": "llmgateway",
       "raw_id": "grok-imagine-image-pro",
       "source": "opencode-models-api"
     }
-  ],
-  "structured_output": false,
-  "temperature": true,
-  "tool_call": false
+  ]
 }

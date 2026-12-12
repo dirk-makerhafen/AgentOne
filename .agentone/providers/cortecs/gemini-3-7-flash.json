@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 65535,
+  "model": "gemini-3-7-flash",
+  "provider": "cortecs",
+  "provider_model_id": "gemini-3.7-flash",
+  "provider_model_ids": [
+    "gemini-3.7-flash"
+  ],
+  "sources": [
+    {
+      "provider": "cortecs",
+      "raw_id": "gemini-3.7-flash",
+      "source": "provider-models-api"
+    }
+  ]
+}

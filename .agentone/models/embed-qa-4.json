@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "embed-qa-4",
+    "nvidia/embed-qa-4"
+  ],
+  "canonical_id": "nvidia/embed-qa-4",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "embed-qa-4",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

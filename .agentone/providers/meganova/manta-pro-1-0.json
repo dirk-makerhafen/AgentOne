@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 65536,
+  "model": "manta-pro-1-0",
+  "name": "Manta-Pro-1.0",
+  "provider": "meganova",
+  "provider_model_id": "meganova-ai/manta-pro-1.0",
+  "provider_model_ids": [
+    "meganova-ai/manta-pro-1.0"
+  ],
+  "sources": [
+    {
+      "provider": "meganova",
+      "raw_id": "meganova-ai/manta-pro-1.0",
+      "source": "provider-models-api"
+    }
+  ]
+}

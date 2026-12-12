@@ -1,0 +1,35 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "kimi-k3-1-pro",
+  "provider": "nano-gpt",
+  "provider_model_id": "lyber/kimi-k3.1-pro-abliterated",
+  "provider_model_ids": [
+    "lyber/kimi-k3.1-pro-abliterated",
+    "yetalabs/kimi-k3.1-pro-abliterated",
+    "moonshotai/kimi-k3.1-pro",
+    "TEE/kimi-k3.1-pro"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "TEE/kimi-k3.1-pro",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "lyber/kimi-k3.1-pro-abliterated",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "moonshotai/kimi-k3.1-pro",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "yetalabs/kimi-k3.1-pro-abliterated",
+      "source": "provider-models-api"
+    }
+  ]
+}

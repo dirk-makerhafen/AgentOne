@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:44:13Z",
+  "model": "gemma-4-31b-it",
+  "provider": "deepinfra",
+  "provider_model_id": "google/gemma-4-31B-it-turbo",
+  "provider_model_ids": [
+    "google/gemma-4-31B-it-turbo",
+    "google/gemma-4-31B-it"
+  ],
+  "sources": [
+    {
+      "provider": "deepinfra",
+      "raw_id": "google/gemma-4-31B-it",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "deepinfra",
+      "raw_id": "google/gemma-4-31B-it-turbo",
+      "source": "provider-models-api"
+    }
+  ]
+}

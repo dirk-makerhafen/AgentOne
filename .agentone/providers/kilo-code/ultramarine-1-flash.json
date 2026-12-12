@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "ultramarine-1-flash",
+  "provider": "kilo-code",
+  "provider_model_id": "paperinstruments/ultramarine-1-flash",
+  "provider_model_ids": [
+    "paperinstruments/ultramarine-1-flash"
+  ],
+  "sources": [
+    {
+      "provider": "kilo-code",
+      "raw_id": "paperinstruments/ultramarine-1-flash",
+      "source": "provider-models-api"
+    }
+  ]
+}

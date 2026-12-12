@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen3-7-max-el",
+    "qwen3.7-max-el"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Qwen3.7 Max is a next‑generation flagship model designed for the agent‑centric era, with its core strengths lying in the breadth and depth of its agent‑level capabilities: it excels at programming, office and productivity tasks, and long‑term autonomous execution.\nThis model is served by Alibaba Cloud Int. from Singapore.\n\nNotes:\n- Context Window: 1,000,000\n- Text only input\n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2026-05-21",
+  "slug": "qwen3-7-max-el",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

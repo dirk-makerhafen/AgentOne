@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "gemma4-31b",
+  "provider": "llm7",
+  "provider_model_id": "gemma4:31b",
+  "provider_model_ids": [
+    "gemma4:31b"
+  ],
+  "sources": [
+    {
+      "provider": "llm7",
+      "raw_id": "gemma4:31b",
+      "source": "provider-models-api"
+    }
+  ]
+}

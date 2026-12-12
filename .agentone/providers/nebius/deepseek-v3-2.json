@@ -1,0 +1,27 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 163000,
+  "cost": {
+    "cache_read": 0.03,
+    "cache_write": 0.375,
+    "input": 0.3,
+    "output": 0.45,
+    "reasoning": 0.45
+  },
+  "max_output_tokens": 16384,
+  "model": "deepseek-v3-2",
+  "name": "DeepSeek-V3.2",
+  "provider": "nebius",
+  "provider_model_id": "deepseek-ai/DeepSeek-V3.2",
+  "provider_model_ids": [
+    "deepseek-ai/DeepSeek-V3.2"
+  ],
+  "sources": [
+    {
+      "provider": "nebius",
+      "raw_id": "deepseek-ai/DeepSeek-V3.2",
+      "source": "opencode-models-api"
+    }
+  ]
+}

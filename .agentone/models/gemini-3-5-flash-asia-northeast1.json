@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "gemini-3-5-flash-asia-northeast1",
+    "vertex/gemini-3.5-flash@asia-northeast1"
+  ],
+  "canonical_id": "vertex/gemini-3.5-flash@asia-northeast1",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "Gemini 3.5 Flash provides sustained frontier-level intelligence optimized for real-world tasks at a higher speed and lower cost. Designed for the agentic era, it excels at sub-agent deployment, multi-step workflows, and long-horizon tasks at scale.",
+  "max_output_tokens": 65535,
+  "release_date": "2026-05-19",
+  "slug": "gemini-3-5-flash-asia-northeast1",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

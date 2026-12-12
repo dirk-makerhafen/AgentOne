@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "OpenAI: Chat Latest (GPT-5.5 Instant)",
+    "openai-chat-latest",
+    "openai/chat-latest"
+  ],
+  "canonical_id": "openai/chat-latest",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 400000,
+  "name": "OpenAI: Chat Latest (GPT-5.5 Instant)",
+  "release_date": "2026-05-05",
+  "slug": "openai-chat-latest",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

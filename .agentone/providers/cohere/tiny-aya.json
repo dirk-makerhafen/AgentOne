@@ -1,0 +1,54 @@
+{
+  "_generated_by": "registry.catalog",
+  "candidate_evidence": {
+    "api_bases": [
+      "https://api.cohere.com/v2"
+    ],
+    "facts": {
+      "reasoning_vision_hint": false
+    },
+    "raw": {
+      "freellmapi-catalog": [
+        {
+          "contextWindow": 8192,
+          "displayName": "Tiny Aya Global",
+          "enabled": true,
+          "intelligenceRank": 97,
+          "limits": {
+            "rpd": 33,
+            "rpm": 20,
+            "tpd": null,
+            "tpm": null
+          },
+          "modelId": "tiny-aya-global",
+          "monthlyTokenBudget": "1K calls/mo shared",
+          "platform": "cohere",
+          "premiumSince": "2026-08-09T12:08:13.000Z",
+          "quirks": [],
+          "quirks_resolved": [],
+          "sizeLabel": "Small",
+          "speedRank": 6,
+          "supportsTools": false,
+          "supportsVision": false
+        }
+      ]
+    }
+  },
+  "catalog_enabled": true,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
+  "model": "tiny-aya",
+  "premium_since": "2026-08-09T12:08:13.000Z",
+  "provider": "cohere",
+  "provider_model_id": "tiny-aya-global",
+  "provider_model_ids": [
+    "tiny-aya-global"
+  ],
+  "quota_label": "1K calls/mo shared",
+  "sources": [
+    {
+      "provider": "cohere",
+      "raw_id": "tiny-aya-global",
+      "source": "freellmapi-catalog"
+    }
+  ]
+}

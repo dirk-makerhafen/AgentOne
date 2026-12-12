@@ -1,0 +1,29 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "qwen-plus",
+  "provider": "aihubmix",
+  "provider_model_id": "qwen-plus-2025-04-28",
+  "provider_model_ids": [
+    "qwen-plus-2025-04-28",
+    "qwen-plus-latest",
+    "qwen-plus"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "qwen-plus",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "aihubmix",
+      "raw_id": "qwen-plus-2025-04-28",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "aihubmix",
+      "raw_id": "qwen-plus-latest",
+      "source": "provider-models-api"
+    }
+  ]
+}

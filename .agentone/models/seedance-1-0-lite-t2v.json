@@ -1,0 +1,21 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Byteplus/seedance-1-0-lite-t2v-250428",
+    "Seedance-1.0-Lite-Text-to-Video",
+    "seedance-1-0-lite-t2v",
+    "seedance-1-0-lite-t2v-250428"
+  ],
+  "canonical_id": "Byteplus/seedance-1-0-lite-t2v-250428",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Lite text-to-video, faster, lower compute, shorter outputs",
+  "name": "Seedance-1.0-Lite-Text-to-Video",
+  "release_date": "2025-12-12",
+  "slug": "seedance-1-0-lite-t2v",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "seedance-1-0-lite-t2v-250428"
+  ]
+}

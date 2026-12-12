@@ -1,0 +1,12 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "gpt-5-2-high",
+    "gpt-5.2-high"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "gpt-5-2-high",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

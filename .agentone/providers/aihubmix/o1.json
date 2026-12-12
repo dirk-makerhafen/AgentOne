@@ -1,0 +1,41 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "o1",
+  "provider": "aihubmix",
+  "provider_model_id": "o1-2024-12-17",
+  "provider_model_ids": [
+    "o1-2024-12-17",
+    "o1-preview-2024-09-12",
+    "o1",
+    "o1-preview",
+    "o1-global"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "o1",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "aihubmix",
+      "raw_id": "o1-2024-12-17",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "aihubmix",
+      "raw_id": "o1-global",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "aihubmix",
+      "raw_id": "o1-preview",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "aihubmix",
+      "raw_id": "o1-preview-2024-09-12",
+      "source": "provider-models-api"
+    }
+  ]
+}

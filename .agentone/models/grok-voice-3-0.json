@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Grok Voice 3.0",
+    "grok-voice-3-0"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "xAI's speech-to-speech voice agent model. Served via the gateway's /v1/realtime WebSocket endpoint with text and audio input/output and function calling.",
+  "name": "Grok Voice 3.0",
+  "release_date": "2026-10-14",
+  "slug": "grok-voice-3-0",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

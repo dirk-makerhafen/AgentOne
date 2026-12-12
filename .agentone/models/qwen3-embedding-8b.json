@@ -1,0 +1,40 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen/Qwen3-Embedding-8B",
+    "Qwen3 Embedding 8B",
+    "Qwen3-Embedding-8B",
+    "qwen3-embedding-8b",
+    "qwen3-embedding:8b"
+  ],
+  "attachment": false,
+  "canonical_id": "Qwen/Qwen3-Embedding-8B",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 40960,
+  "description": "8B embedding model, strong multilingual & code support, top MTEB scorer",
+  "family": "text-embedding",
+  "knowledge_cutoff": "2025-10",
+  "last_updated": "2025-07-30",
+  "leaderboard_rank_estimated": "~620",
+  "max_output_tokens": 40960,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen3 Embedding 8B",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-07-30",
+  "slug": "qwen3-embedding-8b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": false,
+  "temperature": false,
+  "tool_call": false
+}

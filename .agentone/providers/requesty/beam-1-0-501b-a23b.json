@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "beam-1-0-501b-a23b",
+  "provider": "requesty",
+  "provider_model_id": "nebius/beam-1.0-501b-a23b",
+  "provider_model_ids": [
+    "nebius/beam-1.0-501b-a23b"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "nebius/beam-1.0-501b-a23b",
+      "source": "provider-models-api"
+    }
+  ]
+}

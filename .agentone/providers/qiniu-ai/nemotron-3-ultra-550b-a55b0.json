@@ -1,16 +1,12 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "nvidia/nemotron-3-ultra-550b-a55b0-free"
-  ],
   "api_bases": [
     "https://api.qnaigc.com/v1/models"
   ],
-  "catalog_updated_at": "2026-11-24T03:40:45Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "context_length": 1000000,
   "created": 1791598742,
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~135",
   "max_tokens": 128000,
   "model": "nemotron-3-ultra-550b-a55b0",
   "object": "model",
@@ -39,8 +35,5 @@
       "raw_id": "nvidia/nemotron-3-ultra-550b-a55b0-free",
       "source": "provider-models-api"
     }
-  ],
-  "variants": [
-    "nvidia/nemotron-3-ultra-550b-a55b0-free"
   ]
 }

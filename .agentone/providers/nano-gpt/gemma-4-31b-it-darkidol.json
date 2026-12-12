@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gemma-4-31b-it-darkidol",
+  "provider": "nano-gpt",
+  "provider_model_id": "gemma-4-31b-it-darkidol",
+  "provider_model_ids": [
+    "gemma-4-31b-it-darkidol"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "gemma-4-31b-it-darkidol",
+      "source": "provider-models-api"
+    }
+  ]
+}

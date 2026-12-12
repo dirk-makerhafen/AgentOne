@@ -1,0 +1,35 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemma 3n E4B IT",
+    "gemma-3n-e4b-it"
+  ],
+  "attachment": false,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "family": "gemma",
+  "last_updated": "2025-06-26",
+  "leaderboard_id": "gemma-3n-e4b-it",
+  "leaderboard_rank": 589,
+  "max_output_tokens": 16384,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Gemma 3n E4B IT",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-06-26",
+  "slug": "gemma-3n-e4b-it",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": false,
+  "temperature": true,
+  "tool_call": false
+}

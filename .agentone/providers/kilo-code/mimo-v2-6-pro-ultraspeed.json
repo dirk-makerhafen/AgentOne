@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "mimo-v2-6-pro-ultraspeed",
+  "provider": "kilo-code",
+  "provider_model_id": "xiaomi/mimo-v2.6-pro-ultraspeed",
+  "provider_model_ids": [
+    "xiaomi/mimo-v2.6-pro-ultraspeed"
+  ],
+  "sources": [
+    {
+      "provider": "kilo-code",
+      "raw_id": "xiaomi/mimo-v2.6-pro-ultraspeed",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "wan2-2-t2v-a14b",
+  "provider": "deepinfra",
+  "provider_model_id": "Wan-AI/Wan2.2-T2V-A14B",
+  "provider_model_ids": [
+    "Wan-AI/Wan2.2-T2V-A14B"
+  ],
+  "sources": [
+    {
+      "provider": "deepinfra",
+      "raw_id": "Wan-AI/Wan2.2-T2V-A14B",
+      "source": "provider-models-api"
+    }
+  ]
+}

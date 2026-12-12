@@ -1,0 +1,45 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemini Flash Latest",
+    "Google: Gemini Flash Latest",
+    "gemini-flash",
+    "gemini-flash-latest",
+    "google/gemini-flash-latest",
+    "~google/gemini-flash-latest"
+  ],
+  "attachment": true,
+  "canonical_id": "~google/gemini-flash-latest",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "Latest release of Gemini Flash",
+  "family": "gemini-flash",
+  "knowledge_cutoff": "2025-01",
+  "last_updated": "2025-09-25",
+  "leaderboard_rank_estimated": "~100",
+  "max_output_tokens": 65536,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "audio",
+      "video",
+      "pdf"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Gemini Flash Latest",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2025-09-25",
+  "slug": "gemini-flash",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true
+}

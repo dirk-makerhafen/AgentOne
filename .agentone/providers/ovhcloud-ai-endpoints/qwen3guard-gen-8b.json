@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Qwen3Guard Gen 8B (OVH safety)",
-    "Qwen3Guard-Gen-8B"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1"
@@ -85,7 +81,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 95,
   "catalog_quirks": [
     {
       "body": "Routes anonymously — the catalog ships a keyless sentinel row and calls work with no account or key.",
@@ -112,13 +107,8 @@
       "title": "May emit thinking trace"
     }
   ],
-  "catalog_size_label": "Small",
-  "catalog_speed_rank": 9,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
-  "context_window": 32768,
-  "leaderboard_rank_estimated": "~560",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "model": "qwen3guard-gen-8b",
-  "name": "Qwen3Guard Gen 8B (OVH safety)",
   "provider": "ovhcloud-ai-endpoints",
   "provider_model_id": "Qwen3Guard-Gen-8B",
   "provider_model_ids": [
@@ -131,6 +121,5 @@
       "raw_id": "Qwen3Guard-Gen-8B",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

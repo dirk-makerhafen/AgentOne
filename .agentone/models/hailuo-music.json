@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "hailuo-music",
+    "hailuo-music-v1-5",
+    "hailuo-music-v1.5"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Generate music from text prompts using the MiniMax model, which leverages advanced AI techniques to create high-quality, diverse musical compositions. \n\nNotes: \nSend the lyrics of the music over as your prompt. \nBoth prompt/lyrics and style must be sent over for best quality.\nThe prompt supports [intro][verse][chorus][bridge][outro] sections.\n\nOptional parameters:\nSet music style to set the style of the generated music - for example, rock and roll, hip-hop, etc.  ",
+  "release_date": "2025-09-16",
+  "slug": "hailuo-music",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "hailuo-music-v1-5"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemini Omni Flash Preview",
+    "Google: Gemini Omni Flash Preview",
+    "gemini-omni-flash",
+    "gemini-omni-flash-preview",
+    "google/gemini-omni-flash-preview"
+  ],
+  "canonical_id": "google/gemini-omni-flash-preview",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "Gemini Omni Flash is a preview model designed for fast, conversational video generation and editing. It turns text, images, video, and audio into 720p video (3–10 seconds, 24 FPS) and supports iterative refinement through the Interactions API. Input modalities include text, image, video (up to 10s for editing), and audio. Tasks: text_to_video, image_to_video, reference_to_video, and edit. Aspect ratios: 16:9 (default) and 9:16. Delivery: base64 or uri. No free tier.",
+  "max_output_tokens": 57920,
+  "name": "Google: Gemini Omni Flash Preview",
+  "release_date": "2026-06-30",
+  "slug": "gemini-omni-flash",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

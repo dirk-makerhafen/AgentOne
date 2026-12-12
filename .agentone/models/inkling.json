@@ -1,0 +1,26 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Thinking Machines: Inkling",
+    "inkling",
+    "inkling-256k",
+    "thinkingmachines/Inkling",
+    "thinkingmachines/inkling",
+    "thinkingmachines/inkling-256k",
+    "thinkingmachines/inkling:thinking"
+  ],
+  "canonical_id": "thinkingmachines/inkling",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 524288,
+  "description": "Inkling is an open-weight multimodal Mixture-of-Experts model from Thinking Machines Lab with 975B total and 41B active parameters. It takes text, image and audio input with a 524K-token context window and targets reasoning, coding and tool use.",
+  "max_output_tokens": 471859,
+  "name": "Thinking Machines: Inkling",
+  "release_date": "2026-07-17",
+  "slug": "inkling",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "inkling-256k"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Antigravity Agent Preview",
+    "Antigravity Agent Preview Latest",
+    "antigravity",
+    "antigravity-preview-05-2026",
+    "antigravity-preview-09-2026",
+    "antigravity-preview-latest"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Preview release of Antigravity Agent (09-2026)",
+  "name": "Antigravity Agent Preview",
+  "slug": "antigravity",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "antigravity-preview-05-2026",
+    "antigravity-preview-09-2026"
+  ]
+}

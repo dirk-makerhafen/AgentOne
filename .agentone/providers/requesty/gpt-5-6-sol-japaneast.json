@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gpt-5-6-sol-japaneast",
+  "provider": "requesty",
+  "provider_model_id": "azure/gpt-5.6-sol@japaneast",
+  "provider_model_ids": [
+    "azure/gpt-5.6-sol@japaneast"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "azure/gpt-5.6-sol@japaneast",
+      "source": "provider-models-api"
+    }
+  ]
+}

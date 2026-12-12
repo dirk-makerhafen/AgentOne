@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 32768,
+  "model": "qwen3-vl-235b-a22b",
+  "name": "Qwen: Qwen3 VL 235B A22B Instruct",
+  "provider": "openrouter",
+  "provider_model_id": "qwen/qwen3-vl-235b-a22b-instruct",
+  "provider_model_ids": [
+    "qwen/qwen3-vl-235b-a22b-instruct"
+  ],
+  "sources": [
+    {
+      "provider": "openrouter",
+      "raw_id": "qwen/qwen3-vl-235b-a22b-instruct",
+      "source": "provider-models-api"
+    }
+  ]
+}

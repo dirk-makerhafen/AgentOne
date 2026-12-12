@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Embed 5 Pro",
+    "cohere-embed-v5-pro"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "description": "Cohere's most capable multimodal embedding model for text, images, and mixed documents",
+  "last_updated": "2026-09-30",
+  "max_output_tokens": 2048,
+  "name": "Embed 5 Pro",
+  "release_date": "2026-09-30",
+  "slug": "cohere-embed-v5-pro",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

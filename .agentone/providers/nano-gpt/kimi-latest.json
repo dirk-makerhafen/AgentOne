@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "kimi-latest",
+  "provider": "nano-gpt",
+  "provider_model_id": "moonshotai/kimi-latest",
+  "provider_model_ids": [
+    "moonshotai/kimi-latest"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "moonshotai/kimi-latest",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "azure/decision-1@swedencentral",
+    "decision-1-swedencentral"
+  ],
+  "canonical_id": "azure/decision-1@swedencentral",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32768,
+  "description": "Microsoft-Decision-1 is a small decision model post trained from Qwen3.5-9B. Instead of generating text it reads the provided state and returns a calibrated probability for each fixed answer option, for classification, routing, prioritization, verification, agent guardrails and AI judging.",
+  "max_output_tokens": 1024,
+  "release_date": "2026-10-09",
+  "slug": "decision-1-swedencentral",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

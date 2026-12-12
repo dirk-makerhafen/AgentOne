@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "LFM3 1.7B (OpenRouter)",
-    "liquid/lfm-3-1.7b:free"
-  ],
   "candidate_evidence": {
     "aliases": [
       "LiquidAI: LFM3-1.7B (free)"
@@ -246,7 +242,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 65,
   "catalog_quirks": [
     {
       "body": "OpenRouter’s :free daily cap (50/day, or 1000/day once you have ever bought $10 of credits) is shared across ALL :free models on the account, not per model. Per-row rpd values here are therefore optimistic; the router’s cooldown handling absorbs the shared 429s.",
@@ -261,11 +256,7 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_size_label": "1.7B",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-12-10T03:33:14Z",
-  "context_window": 262144,
-  "leaderboard_rank_estimated": "~350",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "model": "lfm-3-1-7b",
   "name": "LFM3 1.7B (OpenRouter)",
   "premium_since": "2026-11-08T12:22:28.505Z",
@@ -281,6 +272,5 @@
       "raw_id": "liquid/lfm-3-1.7b:free",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

@@ -1,0 +1,35 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "DeepSeek-OCR 2",
+    "deepseek-ocr-2",
+    "deepseek/deepseek-ocr-2"
+  ],
+  "attachment": true,
+  "canonical_id": "deepseek/deepseek-ocr-2",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 8192,
+  "description": "DeepSeek-OCR 2 is a multimodal document recognition model released by DeepSeek AI, serving as an upgrade to DeepSeek-OCR. By introducing the DeepEncoder V2 architecture, it achieves a paradigm shift in visual encoding from \"fixed scanning\" to \"semantic reasoning.\" The model replaces the original CLIP encoder with a lightweight language model (Qwen2-0.5B) and incorporates a causal flow query mechanism, while retaining the DeepSeek-3B-MoE decoder. The model requires only 256 to 1120 visual tokens to cover complex document pages. On the OmniDocBench v1.5 benchmark, it achieves an overall score of 91.09%, a 3.73% improvement over its predecessor, with reading order recognition edit distance reduced from 0.085 to 0.057.",
+  "last_updated": "2026-01-27",
+  "leaderboard_rank_estimated": "~580",
+  "max_output_tokens": 8192,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "deepseek/deepseek-ocr-2",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2026-01-27",
+  "slug": "deepseek-ocr-2",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "tool_call": false
+}

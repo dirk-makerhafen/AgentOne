@@ -1,0 +1,26 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "mistral-tiny",
+    "mistral-tiny-2407",
+    "mistral-tiny-2407 (Api.Airforce)",
+    "mistral-tiny-latest",
+    "mistral-tiny-latest (Api.Airforce)"
+  ],
+  "catalog_intelligence_rank": 99,
+  "catalog_size_label": "Small",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
+  "generated_from": "free-candidates",
+  "leaderboard_rank_estimated": "~650",
+  "name": "mistral-tiny-2407 (Api.Airforce)",
+  "slug": "mistral-tiny",
+  "source_names": [
+    "freellmapi-catalog"
+  ],
+  "tool_call": false,
+  "variants": [
+    "mistral-tiny-2407",
+    "mistral-tiny-latest"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "glm-4-7-n",
+    "glm-4.7-n",
+    "novita/glm-4.7-n"
+  ],
+  "attachment": true,
+  "canonical_id": "novita/glm-4.7-n",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 205000,
+  "last_updated": "2025-12-22",
+  "leaderboard_rank_estimated": "~260",
+  "max_output_tokens": 131072,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "glm-4.7-n",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2025-12-22",
+  "slug": "glm-4-7-n",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": false,
+  "tool_call": true
+}

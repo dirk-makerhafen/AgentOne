@@ -1,0 +1,30 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GLM-5V Turbo",
+    "GLM-5V-Turbo",
+    "Z.AI: GLM 5V Turbo",
+    "Z.ai: GLM 5V Turbo",
+    "glm-5v",
+    "glm-5v-turbo",
+    "z-ai-glm-5v-turbo",
+    "z-ai/glm-5v-turbo",
+    "z-ai/glm-5v-turbo:thinking",
+    "zai-org/glm-5v-turbo"
+  ],
+  "canonical_id": "zai-org/glm-5v-turbo",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 202752,
+  "description": "GLM-5V-Turbo is Z.AI’s first multimodal coding foundation model, built for vision-based coding tasks. It can natively process multimodal inputs such as images, video, and text, while also excelling at long-horizon planning, complex coding, and action execution. Deeply optimized for agent workflows, it works seamlessly with agents such as Claude Code and OpenClaw to complete the full loop of “understand the environment → plan actions → execute tasks”.",
+  "developer": "Zhipu AI",
+  "max_output_tokens": 131072,
+  "name": "GLM-5V-Turbo",
+  "release_date": "2026-04-02",
+  "slug": "glm-5v",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "glm-5v-turbo"
+  ]
+}

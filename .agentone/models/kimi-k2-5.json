@@ -1,0 +1,86 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "@cf/moonshotai/kimi-k2.5",
+    "Kimi K2.5",
+    "Kimi K2.5 TEE",
+    "Kimi K2.5 Thinking",
+    "Kimi K2.5 Thinking TEE",
+    "Kimi-K2.5",
+    "Kimi-K2.5-fast",
+    "Moonshot Kimi K2.5",
+    "MoonshotAI: Kimi K2.5",
+    "Moonshotai/Kimi-K2.5",
+    "Pro/moonshotai/Kimi-K2.5",
+    "TEE/kimi-k2.5",
+    "TEE/kimi-k2.5-thinking",
+    "bedrock/kimi-k2.5@eu-north-1",
+    "bedrock/kimi-k2.5@eu-west-2",
+    "bedrock/kimi-k2.5@us-east-1",
+    "bedrock/kimi-k2.5@us-east-2",
+    "bedrock/kimi-k2.5@us-west-2",
+    "deepinfra/moonshotai/Kimi-K2.5",
+    "hf:moonshotai/Kimi-K2.5",
+    "kimi-k2-5",
+    "kimi-k2-5-eu-north-1",
+    "kimi-k2-5-eu-west-2",
+    "kimi-k2-5-fast",
+    "kimi-k2-5-thinking",
+    "kimi-k2-5-us-east-1",
+    "kimi-k2-5-us-east-2",
+    "kimi-k2-5-us-west-2",
+    "kimi-k2.5",
+    "kimi/kimi-k2.5",
+    "moonshotai/Kimi-K2.5",
+    "moonshotai/Kimi-K2.5-fast",
+    "moonshotai/kimi-k2.5",
+    "moonshotai/kimi-k2.5:thinking",
+    "novita/kimi-k2.5"
+  ],
+  "attachment": false,
+  "canonical_id": "kimi/kimi-k2.5",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Kimi K2.5 is the latest flagship iteration of Moonshot AI's large language model series, representing a significant leap in multimodal and agentic capabilities. It features a native multimodal architecture supporting both visual and text inputs, alongside versatile thinking and non-thinking modes. This model maintains the substantial 256k token context window found in the K2 series but achieves new open-source state-of-the-art (SoTA) performance across general intelligence, coding, and visual understanding benchmarks. Kimi K2.5 delivers a breakthrough in frontend development, enabling the generation of fully functional, aesthetically polished interactive interfaces with complex dynamic layouts directly from natural language. Optimized for complex problem-solving, it excels in multi-step tool invocation, logical reasoning, and full-stack code synthesis.",
+  "developer": "Moonshot AI",
+  "family": "kimi",
+  "interleaved": {
+    "field": "reasoning_content"
+  },
+  "knowledge_cutoff": "2025-01",
+  "last_updated": "2026-01",
+  "leaderboard_id": "kimi-k2-5-thinking",
+  "leaderboard_rank": 114,
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Kimi K2.5",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2026-01",
+  "slug": "kimi-k2-5",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "kimi-k2-5-eu-north-1",
+    "kimi-k2-5-eu-west-2",
+    "kimi-k2-5-fast",
+    "kimi-k2-5-thinking",
+    "kimi-k2-5-us-east-1",
+    "kimi-k2-5-us-east-2",
+    "kimi-k2-5-us-west-2"
+  ]
+}

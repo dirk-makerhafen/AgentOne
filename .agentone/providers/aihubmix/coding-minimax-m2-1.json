@@ -1,10 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Coding MiniMax M2.1 Free",
-    "coding-minimax-m2.1-free"
-  ],
-  "attachment": false,
   "candidate_evidence": {
     "api_bases": [
       "https://aihubmix.com/v1/models"
@@ -68,44 +63,22 @@
       "coding-minimax-m2.1-free"
     ]
   },
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_window": 204800,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "cost": {
     "input": 0,
     "output": 0
   },
-  "family": "minimax",
-  "interleaved": {
-    "field": "reasoning_details"
-  },
-  "last_updated": "2025-12-23",
-  "leaderboard_rank": 157,
-  "max_output_tokens": 131072,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "coding-minimax-m2-1",
-  "name": "Coding MiniMax M2.1 Free",
-  "open_weights": true,
   "provider": "aihubmix",
   "provider_model_id": "coding-minimax-m2.1-free",
   "provider_model_ids": [
     "coding-minimax-m2.1-free"
   ],
-  "reasoning": true,
-  "release_date": "2025-12-23",
   "sources": [
     {
       "provider": "aihubmix",
       "raw_id": "coding-minimax-m2.1-free",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true
+  ]
 }

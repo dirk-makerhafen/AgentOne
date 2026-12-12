@@ -1,0 +1,37 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Manta Flash 1.0",
+    "Manta-Flash-1.0",
+    "manta-flash-1-0",
+    "meganova-ai/manta-flash-1.0"
+  ],
+  "attachment": false,
+  "canonical_id": "meganova-ai/manta-flash-1.0",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 16384,
+  "description": "Balanced tier for general-purpose roleplay, good tradeoff between cost and latency. (Mid-tier)",
+  "family": "nova",
+  "last_updated": "2025-12-20",
+  "leaderboard_rank_estimated": "~450",
+  "max_output_tokens": 16384,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Manta Flash 1.0",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-12-20",
+  "slug": "manta-flash-1-0",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": false,
+  "tool_call": false
+}

@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "AllenAI: Olmo 2 32B Instruct",
+    "allenai/olmo-2-0325-32b-instruct",
+    "olmo-2-0325-32b",
+    "olmo-2-0325-32b-instruct"
+  ],
+  "attachment": false,
+  "canonical_id": "allenai/olmo-2-0325-32b-instruct",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "last_updated": "2026-03-15",
+  "leaderboard_rank": 668,
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "AllenAI: Olmo 2 32B Instruct",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-03-15",
+  "slug": "olmo-2-0325-32b",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "tool_call": false,
+  "variants": [
+    "olmo-2-0325-32b-instruct"
+  ]
+}

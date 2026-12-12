@@ -1,0 +1,37 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Auto Free",
+    "Deprecated Kilo Auto Free",
+    "Kilo Auto Free",
+    "kilo-auto-free",
+    "kilo-auto/free",
+    "kilo/auto-free"
+  ],
+  "attachment": false,
+  "canonical_id": "kilo-auto/free",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 204800,
+  "description": "Rotates through available free models. Limited capability and no credits required. [Learn more](https://kilo.ai/docs/code-with-ai/agents/auto-model)\n\n**Warning** Prompts may be logged by the upstream provider and used to improve their services. Not suitable for production or sensitive data workloads.",
+  "last_updated": "2026-03-15",
+  "max_output_tokens": 131072,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Kilo Auto Free",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2026-03-15",
+  "slug": "kilo-auto-free",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true
+}

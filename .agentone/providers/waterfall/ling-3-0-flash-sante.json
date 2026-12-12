@@ -1,11 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "ling-3.0-flash-sante (Waterfall)",
-    "ling-3.0-flash-sante-free"
-  ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 65,
   "catalog_quirks": [
     {
       "body": "Waterfall serves -free routes at no charge with no card under unpublished community rate limits. The ten listed routes returned matching model IDs on September 15. Twelve other -free routes (gemma-4 variants, nemotron-3-ultra, content-safety, laguna-xs, north-mini-code, dots-3, glm-5.2, ling-fin) returned 503 upstream_unavailable on two attempts and are not listed; inkling routes are forbidden and Lyria routes require payment.",
@@ -14,14 +9,9 @@
       "title": "Free routes depend on upstream availability"
     }
   ],
-  "catalog_size_label": "Large",
-  "catalog_speed_rank": 4,
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_window": 262144,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~180",
   "model": "ling-3-0-flash-sante",
-  "name": "ling-3.0-flash-sante (Waterfall)",
   "provider": "waterfall",
   "provider_model_ids": [
     "ling-3.0-flash-sante-free"
@@ -74,9 +64,5 @@
       "raw_id": "ling-3.0-flash-sante-free",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "ling-3.0-flash-sante-free"
   ]
 }

@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "gpt-5-6-terra-es",
+    "gpt-5.6-terra-es"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 128000,
+  "name": "gpt-5.6-terra-es",
+  "release_date": "2026-07-14",
+  "slug": "gpt-5-6-terra-es",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

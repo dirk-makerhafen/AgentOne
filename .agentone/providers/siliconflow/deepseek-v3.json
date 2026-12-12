@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 164000,
+  "cost": {
+    "input": 0.25,
+    "output": 1
+  },
+  "max_output_tokens": 164000,
+  "model": "deepseek-v3",
+  "name": "deepseek-ai/DeepSeek-V3",
+  "provider": "siliconflow",
+  "provider_model_id": "deepseek-ai/DeepSeek-V3",
+  "provider_model_ids": [
+    "deepseek-ai/DeepSeek-V3"
+  ],
+  "sources": [
+    {
+      "provider": "siliconflow",
+      "raw_id": "deepseek-ai/DeepSeek-V3",
+      "source": "opencode-models-api"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GPT-6-Luna-Pro",
+    "OpenAI: GPT-6 Luna Pro",
+    "OpenAI: GPT-6 Luna Pro (batch)",
+    "gpt-6-luna-pro",
+    "openai/gpt-6-luna-pro",
+    "openai/gpt-6-luna-pro:batch"
+  ],
+  "canonical_id": "openai/gpt-6-luna-pro",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1050000,
+  "description": "GPT-6 Luna Pro is the same underlying model as [GPT-6 Luna](https://openrouter.ai/openai/gpt-6-luna), served with `reasoning.mode` set to `pro` for higher-quality responses on complex tasks. **Cost note:** pro mode spends far more...",
+  "max_output_tokens": 128000,
+  "name": "OpenAI: GPT-6 Luna Pro",
+  "release_date": "2026-09-22",
+  "slug": "gpt-6-luna-pro",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

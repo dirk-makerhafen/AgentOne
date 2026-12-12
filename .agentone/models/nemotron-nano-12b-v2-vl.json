@@ -1,0 +1,47 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "NVIDIA: Nemotron Nano 12B 2 VL",
+    "NVIDIA: Nvidia Nemotron Nano 12B V2 VL",
+    "Nemotron Nano 12B 2 VL (free)",
+    "nemotron-nano-12b-v2-vl",
+    "nvidia-nemotron-nano-12b-v2-vl",
+    "nvidia/nemotron-nano-12b-v2-vl",
+    "nvidia/nemotron-nano-12b-v2-vl:free"
+  ],
+  "attachment": true,
+  "canonical_id": "nvidia/nemotron-nano-12b-v2-vl",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "description": "The model is an auto-regressive vision language model that uses an optimized transformer architecture. The model enables multi-image reasoning and video understanding, along with strong document intelligence, visual Q&A and summarization capabilities.",
+  "developer": "NVIDIA",
+  "family": "nemotron",
+  "knowledge_cutoff": "2025-11",
+  "last_updated": "2026-01-31",
+  "leaderboard_rank_estimated": "~430",
+  "max_output_tokens": 26215,
+  "modalities": {
+    "input": [
+      "image",
+      "text",
+      "video"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "NVIDIA: Nemotron Nano 12B 2 VL",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2025-10-28",
+  "slug": "nemotron-nano-12b-v2-vl",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": false,
+  "variants": [
+    "nvidia-nemotron-nano-12b-v2-vl"
+  ]
+}

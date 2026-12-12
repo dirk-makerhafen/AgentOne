@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "glm-z1-32b",
+  "provider": "aihubmix",
+  "provider_model_id": "THUDM/GLM-Z1-32B-0414",
+  "provider_model_ids": [
+    "THUDM/GLM-Z1-32B-0414"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "THUDM/GLM-Z1-32B-0414",
+      "source": "provider-models-api"
+    }
+  ]
+}

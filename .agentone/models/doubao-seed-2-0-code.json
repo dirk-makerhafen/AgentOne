@@ -1,0 +1,45 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ByteDance: Doubao-Seed-2.0-Code",
+    "Doubao Seed 2.0 Code",
+    "Doubao Seed 2.0 Code Preview",
+    "bytedance/doubao-seed-2.0-code",
+    "doubao-seed-2-0-code",
+    "doubao-seed-2-0-code-preview",
+    "doubao-seed-2-0-code-preview-260215",
+    "doubao-seed-2.0-code",
+    "volcengine/doubao-seed-2.0-code"
+  ],
+  "attachment": false,
+  "canonical_id": "volcengine/doubao-seed-2.0-code",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 256000,
+  "knowledge_cutoff": "2025-01-01",
+  "last_updated": "2026-02-14",
+  "leaderboard_rank_estimated": "~170",
+  "max_output_tokens": 128000,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Doubao Seed 2.0 Code Preview",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2026-02-14",
+  "slug": "doubao-seed-2-0-code",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": false,
+  "temperature": true,
+  "tool_call": false,
+  "variants": [
+    "doubao-seed-2-0-code-preview-260215"
+  ]
+}

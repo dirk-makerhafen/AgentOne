@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Meta: Muse Ember 1.1 (free)",
-    "meta/muse-ember-1.1:free"
-  ],
   "api_bases": [
     "https://api.kilo.ai/api/gateway",
     "https://api.kilo.ai/api/gateway/v1/models"
@@ -23,17 +19,15 @@
     ],
     "tokenizer": "Other"
   },
-  "catalog_updated_at": "2026-12-10T03:33:14Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "context_length": 1048576,
   "created": 1796741635,
-  "description": "Muse Ember 1.1 is a lightweight execution model from Meta and the successor to [Muse Ember](/meta/muse-ember). It is suited for high-volume coding and agent work, such as coding subtasks, document...",
   "generated_from": "free-candidates",
   "inference_provider_ids": [
     "google-vertex",
     "meta"
   ],
   "isFree": true,
-  "leaderboard_rank_estimated": "~160",
   "mayTrainOnYourPrompts": true,
   "model": "muse-ember-1-1",
   "opencode": {
@@ -238,8 +232,5 @@
     "context_length": 1048576,
     "is_moderated": false,
     "max_completion_tokens": 524288
-  },
-  "variants": [
-    "meta/muse-ember-1.1:free"
-  ]
+  }
 }

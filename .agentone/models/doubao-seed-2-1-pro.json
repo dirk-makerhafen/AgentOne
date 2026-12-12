@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ByteDance: Doubao-Seed-2.1-pro",
+    "bytedance/doubao-seed-2-1-pro",
+    "bytedance/doubao-seed-2.1-pro",
+    "doubao-seed-2-1-pro",
+    "doubao-seed-2-1-pro-260628"
+  ],
+  "canonical_id": "bytedance/doubao-seed-2-1-pro",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 256000,
+  "name": "ByteDance: Doubao-Seed-2.1-pro",
+  "release_date": "2026-07-07",
+  "slug": "doubao-seed-2-1-pro",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "doubao-seed-2-1-pro-260628"
+  ]
+}

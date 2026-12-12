@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "NbAiLab/nb-whisper-large",
+    "nb-whisper-large"
+  ],
+  "canonical_id": "NbAiLab/nb-whisper-large",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "name": "nb-whisper-large",
+  "release_date": "2026-07-14",
+  "slug": "nb-whisper-large",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "inkling-small",
+  "provider": "fastrouter",
+  "provider_model_id": "thinkingmachines/inkling-small",
+  "provider_model_ids": [
+    "thinkingmachines/inkling-small"
+  ],
+  "sources": [
+    {
+      "provider": "fastrouter",
+      "raw_id": "thinkingmachines/inkling-small",
+      "source": "provider-models-api"
+    }
+  ]
+}

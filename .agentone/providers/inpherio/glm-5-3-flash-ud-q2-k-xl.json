@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "glm-5-3-flash-ud-q2-k-xl",
+  "provider": "inpherio",
+  "provider_model_id": "GLM-5.3-Flash-UD-Q2_K_XL",
+  "provider_model_ids": [
+    "GLM-5.3-Flash-UD-Q2_K_XL"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "GLM-5.3-Flash-UD-Q2_K_XL",
+      "source": "provider-models-api"
+    }
+  ]
+}

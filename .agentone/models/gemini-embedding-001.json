@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemini Embedding 001",
+    "gemini-embedding-001"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 2048,
+  "description": "Google's state-of-the-art text embedding model. Default output dimension 3072; supports the `dimensions` parameter to shorten output (recommended: 768, 1536, 3072).",
+  "knowledge_cutoff": "2025-05",
+  "last_updated": "2025-07-14",
+  "max_output_tokens": 1,
+  "name": "Gemini Embedding 001",
+  "release_date": "2025-07-14",
+  "slug": "gemini-embedding-001",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

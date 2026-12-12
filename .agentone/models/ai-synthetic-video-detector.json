@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ai-synthetic-video-detector",
+    "nvidia/ai-synthetic-video-detector"
+  ],
+  "canonical_id": "nvidia/ai-synthetic-video-detector",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "ai-synthetic-video-detector",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

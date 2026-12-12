@@ -1,0 +1,49 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Kimi K3.1 Pro",
+    "Kimi K3.1 Pro Abliterated",
+    "Kimi-K3.1-Pro",
+    "MoonshotAI: Kimi K3.1 Pro",
+    "MoonshotAI: Kimi K3.1 Pro (batch)",
+    "TEE/kimi-k3.1-pro",
+    "deepinfra/kimi-k3.1-pro",
+    "doubleword/kimi-k3.1-pro",
+    "doubleword/kimi-k3.1-pro:flex",
+    "fireworks/kimi-k3.1-pro",
+    "hf:moonshotai/Kimi-K3.1-Pro",
+    "kimi-k3-1-pro",
+    "kimi-k3-1-pro-abliterated",
+    "kimi-k3.1-pro",
+    "kimi-k3.1-pro-abliterated",
+    "lyber/kimi-k3.1-pro-abliterated",
+    "lyceum/kimi-k3.1-pro",
+    "melious/kimi-k3.1-pro",
+    "moonshot/kimi-k3.1-pro",
+    "moonshotai/Kimi-K3.1-Pro",
+    "moonshotai/kimi-k3.1-pro",
+    "moonshotai/kimi-k3.1-pro:batch",
+    "nebius/kimi-k3.1-pro",
+    "parasail/kimi-k3.1-pro",
+    "tensorx/kimi-k3.1-pro",
+    "together/kimi-k3.1-pro",
+    "yetalabs/kimi-k3.1-pro-abliterated"
+  ],
+  "canonical_id": "moonshotai/Kimi-K3.1-Pro",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "Kimi K3.1 Pro is Moonshot AI's most capable open-weight multimodal reasoning model, a post-trained Kimi K3 with a 1M-token context window, built for coding, 3D creation, financial research, and long-horizon agentic work.",
+  "developer": "Moonshot AI",
+  "knowledge_cutoff": "2025-06-01",
+  "last_updated": "2026-10-23",
+  "max_output_tokens": 131072,
+  "name": "Kimi K3.1 Pro",
+  "release_date": "2026-11-02",
+  "slug": "kimi-k3-1-pro",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "kimi-k3-1-pro-abliterated"
+  ]
+}

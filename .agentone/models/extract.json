@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ScaleDown: Extract",
+    "extract",
+    "scaledown/extract"
+  ],
+  "canonical_id": "scaledown/extract",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Extract is a description-driven entity extraction model from ScaleDown. Instead of a fixed set of entity types, callers describe the fields they want in plain English through `provider.options.scaledown.entities`, and the...",
+  "max_output_tokens": 900000,
+  "name": "ScaleDown: Extract",
+  "release_date": "2026-10-13",
+  "slug": "extract",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

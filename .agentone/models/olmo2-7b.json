@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "olmo2-7b",
+    "olmo2:7b"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 4096,
+  "slug": "olmo2-7b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

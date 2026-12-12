@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Flint 1.1 Free",
+    "Recursive: Flint 1.1 (free)",
+    "Recursive: Flint Latest (free)",
+    "Recursive: Flint v1.1",
+    "flint",
+    "flint-latest-free",
+    "flint-v1-0",
+    "flint-v1-1",
+    "flint-v1.0-free",
+    "flint-v1.1-free",
+    "recursive/flint-v1.1",
+    "recursive/flint-v1.1:free",
+    "~recursive/flint-latest:free"
+  ],
+  "canonical_id": "recursive/flint-v1.1:free",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Flint 1.1 is an open-weight mixture-of-experts model from Recursive, with about 2.5B active parameters out of 39.8B total, built for coding agents. It improves agentic coding, multi-turn tool use, and...",
+  "knowledge_cutoff": "2026-06",
+  "last_updated": "2026-12-02",
+  "leaderboard_rank_estimated": "~420",
+  "max_output_tokens": 235929,
+  "name": "Recursive: Flint 1.1 (free)",
+  "release_date": "2026-12-02",
+  "slug": "flint",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "flint-v1-0",
+    "flint-v1-1"
+  ]
+}

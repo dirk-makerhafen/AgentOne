@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "open-mistral-nemo",
+    "open-mistral-nemo (Api.Airforce)",
+    "open-mistral-nemo-2407",
+    "open-mistral-nemo-2407 (Api.Airforce)"
+  ],
+  "catalog_intelligence_rank": 99,
+  "catalog_size_label": "Small",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
+  "context_window": 131000,
+  "generated_from": "free-candidates",
+  "leaderboard_rank": 572,
+  "name": "open-mistral-nemo (Api.Airforce)",
+  "slug": "open-mistral-nemo",
+  "source_names": [
+    "freellmapi-catalog"
+  ],
+  "tool_call": false,
+  "variants": [
+    "open-mistral-nemo-2407"
+  ]
+}

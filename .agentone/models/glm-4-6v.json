@@ -1,0 +1,56 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GLM 4.6V",
+    "GLM-4.6V",
+    "Z.AI: GLM 4.6V",
+    "Z.ai: GLM 4.6V",
+    "glm-4-6v",
+    "glm-4-6v-original",
+    "glm-4.6v",
+    "novita/glm-4.6v",
+    "z-ai/glm-4.6v",
+    "z-ai/glm-4.6v-original",
+    "zai-org/GLM-4.6V",
+    "zai-org/glm-4.6v"
+  ],
+  "attachment": true,
+  "canonical_id": "zai-org/GLM-4.6V",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "description": "GLM-4.6V is a large multimodal model designed for high-fidelity visual understanding and long-context reasoning across images, documents, and mixed media. It supports up to 128K tokens, processes complex page layouts...",
+  "developer": "Zhipu AI",
+  "family": "glm",
+  "interleaved": {
+    "field": "reasoning_content"
+  },
+  "knowledge_cutoff": "2025-03",
+  "last_updated": "2025-12-08",
+  "leaderboard_id": "glm-4-6v",
+  "leaderboard_rank": 432,
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "GLM-4.6V",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-12-08",
+  "slug": "glm-4-6v",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "glm-4-6v-original"
+  ]
+}

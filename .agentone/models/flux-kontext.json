@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "FLUX.1 Kontext",
+    "flux-kontext",
+    "flux_kontext"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "FLUX.1 Kontext",
+  "name": "FLUX.1 Kontext",
+  "slug": "flux-kontext",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

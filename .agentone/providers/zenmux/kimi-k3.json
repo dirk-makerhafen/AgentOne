@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "kimi-k3",
+  "name": "MoonshotAI: Kimi K3",
+  "provider": "zenmux",
+  "provider_model_id": "moonshotai/kimi-k3",
+  "provider_model_ids": [
+    "moonshotai/kimi-k3"
+  ],
+  "sources": [
+    {
+      "provider": "zenmux",
+      "raw_id": "moonshotai/kimi-k3",
+      "source": "provider-models-api"
+    }
+  ]
+}

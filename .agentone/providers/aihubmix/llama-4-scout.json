@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "llama-4-scout",
+  "provider": "aihubmix",
+  "provider_model_id": "llama-4-scout",
+  "provider_model_ids": [
+    "llama-4-scout"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "llama-4-scout",
+      "source": "provider-models-api"
+    }
+  ]
+}

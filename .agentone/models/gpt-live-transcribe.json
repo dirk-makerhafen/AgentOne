@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GPT Live Transcribe",
+    "gpt-live-transcribe"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "OpenAI's low-latency streaming speech-to-text model. Served only through the gateway's /v1/realtime WebSocket endpoint as a transcription session (intent=transcription) or as the input-audio transcription model of a speech-to-speech session, billed per minute of audio.",
+  "name": "GPT Live Transcribe",
+  "release_date": "2026-07-28",
+  "slug": "gpt-live-transcribe",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

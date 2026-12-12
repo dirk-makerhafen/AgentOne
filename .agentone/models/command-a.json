@@ -1,0 +1,44 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Cohere Command A (08/2025)",
+    "cohere-command-a",
+    "cohere/command-a",
+    "command-a",
+    "command-a-03-2025",
+    "command-a-reasoning-08-2025"
+  ],
+  "attachment": false,
+  "canonical_id": "cohere/command-a",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 256000,
+  "developer": "Cohere",
+  "last_updated": "2025-08-22",
+  "leaderboard_id": "command-a-03",
+  "leaderboard_rank": 500,
+  "max_output_tokens": 8192,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Cohere Command A (08/2025)",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-08-22",
+  "slug": "command-a",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": false,
+  "tool_call": false,
+  "variants": [
+    "cohere-command-a",
+    "command-a-03-2025",
+    "command-a-reasoning-08-2025"
+  ]
+}

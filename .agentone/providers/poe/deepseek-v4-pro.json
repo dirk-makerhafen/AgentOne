@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "model": "deepseek-v4-pro",
+  "provider": "poe",
+  "provider_model_id": "deepseek-v4-pro-0813",
+  "provider_model_ids": [
+    "deepseek-v4-pro-0813",
+    "deepseek-v4-pro"
+  ],
+  "sources": [
+    {
+      "provider": "poe",
+      "raw_id": "deepseek-v4-pro",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "poe",
+      "raw_id": "deepseek-v4-pro-0813",
+      "source": "provider-models-api"
+    }
+  ]
+}

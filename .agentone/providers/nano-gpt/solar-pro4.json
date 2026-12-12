@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "solar-pro4",
+  "provider": "nano-gpt",
+  "provider_model_id": "upstage/solar-pro4",
+  "provider_model_ids": [
+    "upstage/solar-pro4",
+    "upstage/solar-pro4:thinking"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "upstage/solar-pro4",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "upstage/solar-pro4:thinking",
+      "source": "provider-models-api"
+    }
+  ]
+}

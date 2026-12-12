@@ -1,13 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Qwen 3 VL 30B A3B Instruct",
-    "Qwen 3 VL 30B A3B Instruct (fp8) (Inferbase)",
-    "qwen3-vl-30b-a3b-instruct",
-    "qwen3-vl-30b-a3b-instruct:fp8"
-  ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 50,
   "catalog_quirks": [
     {
       "body": "5,000 requests/month; 100 managed requests and $0.50/day; eligible output-price band <= $2/M. Inference and streaming tested 2026-10-29. Provider model identity is not independent verification of underlying weights. https://inferbase.ai/pricing",
@@ -16,14 +9,9 @@
       "title": "Renewable shared free allowance"
     }
   ],
-  "catalog_size_label": "—",
-  "catalog_speed_rank": 50,
-  "catalog_updated_at": "2026-11-29T06:50:32Z",
-  "context_window": 8192,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank": 318,
   "model": "qwen3-vl-30b-a3b",
-  "name": "Qwen 3 VL 30B A3B Instruct",
   "provider": "inferbase",
   "provider_model_ids": [
     "qwen3-vl-30b-a3b-instruct",
@@ -118,10 +106,5 @@
       "raw_id": "qwen3-vl-30b-a3b-instruct:fp8",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true,
-  "variants": [
-    "qwen3-vl-30b-a3b-instruct",
-    "qwen3-vl-30b-a3b-instruct:fp8"
   ]
 }

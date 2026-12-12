@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "seed-oss-36b",
+  "provider": "aihubmix",
+  "provider_model_id": "ByteDance-Seed/Seed-OSS-36B-Instruct",
+  "provider_model_ids": [
+    "ByteDance-Seed/Seed-OSS-36B-Instruct"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "ByteDance-Seed/Seed-OSS-36B-Instruct",
+      "source": "provider-models-api"
+    }
+  ]
+}

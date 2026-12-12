@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GLM-5.3-Flash-UD-Q2_K_XL",
+    "glm-5-3-flash-ud-q2-k-xl"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 16384,
+  "slug": "glm-5-3-flash-ud-q2-k-xl",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

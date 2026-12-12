@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "text-davinci-edit-001",
+  "provider": "aihubmix",
+  "provider_model_id": "text-davinci-edit-001",
+  "provider_model_ids": [
+    "text-davinci-edit-001"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "text-davinci-edit-001",
+      "source": "provider-models-api"
+    }
+  ]
+}

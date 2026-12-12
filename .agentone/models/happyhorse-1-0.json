@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Happy Horse 1.0",
+    "HappyHorse 1.0",
+    "HappyHorse-1.0",
+    "alibaba/happyhorse-1.0",
+    "happyhorse-1-0"
+  ],
+  "canonical_id": "alibaba/happyhorse-1.0",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 5000,
+  "description": "Alibaba's HappyHorse 1.0 video model for text-to-video, first-frame image-to-video, and reference-to-video generation with up to 9 reference images and synchronized audio.",
+  "name": "HappyHorse 1.0",
+  "release_date": "2026-04-22",
+  "slug": "happyhorse-1-0",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

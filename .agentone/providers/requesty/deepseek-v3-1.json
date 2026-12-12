@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 163840,
+  "model": "deepseek-v3-1",
+  "provider": "requesty",
+  "provider_model_id": "deepinfra/deepseek-ai/DeepSeek-V3.1",
+  "provider_model_ids": [
+    "deepinfra/deepseek-ai/DeepSeek-V3.1",
+    "deepinfra/deepseek-ai/DeepSeek-V3.1:flex"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "deepinfra/deepseek-ai/DeepSeek-V3.1",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "deepinfra/deepseek-ai/DeepSeek-V3.1:flex",
+      "source": "provider-models-api"
+    }
+  ]
+}

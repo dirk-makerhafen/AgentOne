@@ -1,52 +1,32 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Mistral: Ministral 3 14B 2512",
-    "ministral-14b",
-    "ministral-14b-2512",
-    "mistralai/ministral-14b-2512"
-  ],
-  "attachment": true,
-  "canonical_id": "mistralai/ministral-14b-2512",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "context_window": 262144,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "cost": {
     "input": 0.2,
     "output": 0.2
   },
-  "last_updated": "2025-12-16",
-  "leaderboard_rank": 247,
-  "max_output_tokens": 52429,
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "ministral-14b",
-  "name": "Mistral: Ministral 3 14B 2512",
-  "open_weights": false,
   "provider": "kilo-code",
   "provider_model_id": "mistralai/ministral-14b-2512",
   "provider_model_ids": [
-    "mistralai/ministral-14b-2512"
+    "mistralai/ministral-14b-2512",
+    "mistralai/ministral-14b"
   ],
-  "reasoning": false,
-  "release_date": "2025-12-16",
-  "slug": "ministral-14b",
   "sources": [
     {
       "provider": "kilo",
       "raw_id": "mistralai/ministral-14b-2512",
       "source": "opencode-models-api"
+    },
+    {
+      "provider": "kilo-code",
+      "raw_id": "mistralai/ministral-14b",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "kilo-code",
+      "raw_id": "mistralai/ministral-14b-2512",
+      "source": "provider-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true,
-  "variants": [
-    "ministral-14b-2512"
   ]
 }

@@ -1,49 +1,21 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "@cf/nvidia/nemotron-3-120b-a12b",
-    "Nemotron 3 Super 120B"
-  ],
-  "attachment": false,
-  "canonical_id": "@cf/nvidia/nemotron-3-120b-a12b",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "context_window": 256000,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "cost": {
     "input": 0.5,
     "output": 1.5
   },
-  "family": "nemotron",
-  "interleaved": {
-    "field": "reasoning_content"
-  },
-  "last_updated": "2026-03-11",
-  "leaderboard_rank_estimated": "~270",
-  "max_output_tokens": 256000,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "nemotron-3-120b-a12b",
-  "name": "Nemotron 3 Super 120B",
-  "open_weights": true,
   "provider": "cloudflare-workers-ai",
   "provider_model_id": "@cf/nvidia/nemotron-3-120b-a12b",
   "provider_model_ids": [
     "@cf/nvidia/nemotron-3-120b-a12b"
   ],
-  "reasoning": true,
-  "release_date": "2026-03-11",
   "sources": [
     {
       "provider": "cloudflare-workers-ai",
       "raw_id": "@cf/nvidia/nemotron-3-120b-a12b",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true
+  ]
 }

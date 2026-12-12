@@ -1,0 +1,49 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen/Qwen3-Coder-Next",
+    "Qwen/Qwen3-Coder-Next-FP8",
+    "Qwen3 Coder Next",
+    "Qwen3 Coder Next FP8",
+    "Qwen3-Coder-Next",
+    "Qwen: Qwen3 Coder Next",
+    "alibaba/qwen3-coder-next",
+    "qwen/qwen3-coder-next",
+    "qwen3-coder-next",
+    "qwen3-coder-next-fp8"
+  ],
+  "attachment": false,
+  "canonical_id": "Qwen/Qwen3-Coder-Next",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Qwen3-Coder-Next is an open-weight language model specifically engineered for coding agents and local development environments. This highly efficient model delivers exceptional performance with only 3B activated parameters out of 80B total parameters, achieving results comparable to models with 10-20x more active parameters while maintaining remarkable cost-effectiveness for agent deployment. Through its sophisticated training methodology, Qwen3-Coder-Next excels in advanced agentic capabilities including long-horizon reasoning, complex tool usage, and robust recovery from execution failures, ensuring reliable performance across dynamic coding tasks. The model's versatility is further enhanced by its 256k context length and adaptability to various scaffold templates, enabling seamless integration with diverse CLI/IDE platforms such as Claude Code, Qwen Code, Qoder, Kilo, Trae, and Cline, making it an ideal solution for comprehensive development environments.",
+  "developer": "Alibaba Qwen",
+  "family": "qwen",
+  "knowledge_cutoff": "2025-04",
+  "last_updated": "2026-02-04",
+  "leaderboard_rank_estimated": "~280",
+  "max_output_tokens": 65536,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen3 Coder Next",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2026-02-04",
+  "slug": "qwen3-coder-next",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": false,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "qwen3-coder-next-fp8"
+  ]
+}

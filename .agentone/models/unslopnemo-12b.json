@@ -1,0 +1,35 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "TheDrummer: UnslopNemo 12B",
+    "thedrummer/unslopnemo-12b",
+    "unslopnemo-12b"
+  ],
+  "attachment": false,
+  "canonical_id": "thedrummer/unslopnemo-12b",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32768,
+  "description": "UnslopNemo v4.1 is the latest addition from the creator of Rocinante, designed for adventure writing and role-play scenarios.",
+  "last_updated": "2026-03-15",
+  "leaderboard_rank_estimated": "~580",
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "TheDrummer: UnslopNemo 12B",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2024-11-09",
+  "slug": "unslopnemo-12b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true
+}

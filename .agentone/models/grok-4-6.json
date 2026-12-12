@@ -1,0 +1,27 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Grok 4.6",
+    "Grok-4.6",
+    "SpaceXSI: Grok 4.6",
+    "SpaceXSI: Grok 4.6 (batch)",
+    "grok-4-6",
+    "grok-4.6",
+    "x-ai/grok-4.6",
+    "x-ai/grok-4.6:batch",
+    "xAI: Grok 4.6",
+    "xai/grok-4.6"
+  ],
+  "canonical_id": "x-ai/grok-4.6",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 500000,
+  "description": "Grok 4.6, the latest frontier multimodal model from xAI with a 500K context window built for coding, agentic tasks, and knowledge work. Reasoning is disabled.",
+  "knowledge_cutoff": "2026-02-01",
+  "max_output_tokens": 32768,
+  "name": "Grok 4.6",
+  "release_date": "2026-08-12",
+  "slug": "grok-4-6",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

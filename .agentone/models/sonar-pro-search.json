@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Perplexity: Sonar Pro Search",
+    "perplexity/sonar-pro-search",
+    "sonar-pro-search"
+  ],
+  "attachment": true,
+  "canonical_id": "perplexity/sonar-pro-search",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 200000,
+  "description": "Exclusively available on the OpenRouter API, Sonar Pro's new Pro Search mode is Perplexity's most advanced agentic search system. It is designed for deeper reasoning and analysis. Pricing is based...",
+  "last_updated": "2026-03-15",
+  "leaderboard_rank_estimated": "~450",
+  "max_output_tokens": 8000,
+  "modalities": {
+    "input": [
+      "image",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Perplexity: Sonar Pro Search",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2025-10-31",
+  "slug": "sonar-pro-search",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": false
+}

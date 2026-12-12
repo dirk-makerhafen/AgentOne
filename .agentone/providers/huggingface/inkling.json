@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "inkling",
+  "provider": "huggingface",
+  "provider_model_id": "thinkingmachines/Inkling",
+  "provider_model_ids": [
+    "thinkingmachines/Inkling"
+  ],
+  "sources": [
+    {
+      "provider": "huggingface",
+      "raw_id": "thinkingmachines/Inkling",
+      "source": "provider-models-api"
+    }
+  ]
+}

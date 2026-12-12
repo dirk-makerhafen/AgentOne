@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "vidu",
+  "provider": "poe",
+  "provider_model_id": "vidu",
+  "provider_model_ids": [
+    "vidu"
+  ],
+  "sources": [
+    {
+      "provider": "poe",
+      "raw_id": "vidu",
+      "source": "provider-models-api"
+    }
+  ]
+}

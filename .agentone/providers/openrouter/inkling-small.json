@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "inkling-small",
+  "provider": "openrouter",
+  "provider_model_id": "thinkingmachines/inkling-small",
+  "provider_model_ids": [
+    "thinkingmachines/inkling-small",
+    "thinkingmachines/inkling-small:batch"
+  ],
+  "sources": [
+    {
+      "provider": "openrouter",
+      "raw_id": "thinkingmachines/inkling-small",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "openrouter",
+      "raw_id": "thinkingmachines/inkling-small:batch",
+      "source": "provider-models-api"
+    }
+  ]
+}

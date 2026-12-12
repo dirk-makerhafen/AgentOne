@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Grok 4.5",
+    "Grok-4.5",
+    "SpaceXSI: Grok 4.5",
+    "grok-4-5",
+    "grok-4.5",
+    "x-ai/grok-4.5",
+    "xAI: Grok 4.5",
+    "xai/grok-4.5"
+  ],
+  "canonical_id": "x-ai/grok-4.5",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 500000,
+  "description": "Grok 4.5, the latest frontier multimodal model from xAI with a 500K context window optimized for high-performance agentic tool calling. Reasoning is disabled.",
+  "knowledge_cutoff": "2026-02-01",
+  "max_output_tokens": 32768,
+  "name": "Grok 4.5",
+  "release_date": "2026-07-08",
+  "slug": "grok-4-5",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

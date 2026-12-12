@@ -1,0 +1,66 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "DeepSeek V3.1 Terminus",
+    "DeepSeek V3.1 Terminus (Thinking)",
+    "DeepSeek V3.1 Terminus (exacto)",
+    "DeepSeek V3.1 Terminus TEE",
+    "DeepSeek/DeepSeek-V3.1-Terminus",
+    "DeepSeek/DeepSeek-V3.1-Terminus-Thinking",
+    "DeepSeek: DeepSeek V3.1 Terminus",
+    "Deepseek V3.1 Terminus",
+    "Pro/deepseek-ai/DeepSeek-V3.1-Terminus",
+    "deepseek-ai/DeepSeek-V3.1-Terminus",
+    "deepseek-ai/DeepSeek-V3.1-Terminus-TEE",
+    "deepseek-ai/DeepSeek-V3.1-Terminus:thinking",
+    "deepseek-ai/deepseek-v3.1-terminus",
+    "deepseek-v3-1-terminus",
+    "deepseek-v3-1-terminus-tee",
+    "deepseek-v3-1-terminus-thinking",
+    "deepseek-v3.1-terminus",
+    "deepseek/deepseek-v3.1-terminus",
+    "deepseek/deepseek-v3.1-terminus-thinking",
+    "deepseek/deepseek-v3.1-terminus:exacto",
+    "hf:deepseek-ai/DeepSeek-V3.1-Terminus",
+    "siliconflow/deepseek-v3.1-terminus"
+  ],
+  "attachment": false,
+  "canonical_id": "siliconflow/deepseek-v3.1-terminus",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 163840,
+  "description": "DeepSeek-V3.1 Terminus is an update to [DeepSeek V3.1](/deepseek/deepseek-chat-v3.1) that maintains the model's original capabilities while addressing issues reported by users, including language consistency and agent capabilities, further optimizing the model's...",
+  "developer": "DeepSeek",
+  "family": "deepseek",
+  "interleaved": {
+    "field": "reasoning_content"
+  },
+  "knowledge_cutoff": "2025-09",
+  "last_updated": "2025-11-25",
+  "leaderboard_id": "deepseek-v3-1-terminus-thinking",
+  "leaderboard_rank": 321,
+  "max_output_tokens": 65536,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "siliconflow/deepseek-v3.1-terminus",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2025-09-29",
+  "slug": "deepseek-v3-1-terminus",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "deepseek-v3-1-terminus-tee",
+    "deepseek-v3-1-terminus-thinking"
+  ]
+}

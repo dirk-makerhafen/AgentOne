@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "bge-reranker-v2-m3",
+  "provider": "meganova",
+  "provider_model_id": "BAAI/bge-reranker-v2-m3",
+  "provider_model_ids": [
+    "BAAI/bge-reranker-v2-m3"
+  ],
+  "sources": [
+    {
+      "provider": "meganova",
+      "raw_id": "BAAI/bge-reranker-v2-m3",
+      "source": "provider-models-api"
+    }
+  ]
+}

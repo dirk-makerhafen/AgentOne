@@ -1,0 +1,33 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Inflection: Inflection 3 Pi",
+    "inflection-3-pi",
+    "inflection/inflection-3-pi"
+  ],
+  "attachment": false,
+  "canonical_id": "inflection/inflection-3-pi",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 8000,
+  "last_updated": "2026-03-15",
+  "leaderboard_rank_estimated": "~330",
+  "max_output_tokens": 1024,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Inflection: Inflection 3 Pi",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2024-10-11",
+  "slug": "inflection-3-pi",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": true,
+  "tool_call": false
+}

@@ -1,0 +1,21 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GPT-Live 1",
+    "OpenAI: GPT-Live 1",
+    "gpt-live-1",
+    "openai/gpt-live-1"
+  ],
+  "canonical_id": "openai/gpt-live-1",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "description": "GPT-Live 1 is OpenAI's full-duplex voice model for natural, expressive real-time conversations with smooth interruption handling. It listens and speaks at the same time, and delegates reasoning and tool use to a backend agent (OpenAI Responses delegation or client-managed delegation). Voice sessions are billed by duration per second; backend model and tool usage is billed separately. Accessed over WebSocket via /v1/live/sessions.",
+  "knowledge_cutoff": "2025-07-31",
+  "last_updated": "2026-09-10",
+  "name": "OpenAI: GPT-Live 1",
+  "release_date": "2026-09-10",
+  "slug": "gpt-live-1",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

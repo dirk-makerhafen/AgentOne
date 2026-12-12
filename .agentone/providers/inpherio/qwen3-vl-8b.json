@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 262144,
+  "model": "qwen3-vl-8b",
+  "provider": "inpherio",
+  "provider_model_id": "qwen3-vl:8b-instruct",
+  "provider_model_ids": [
+    "qwen3-vl:8b-instruct",
+    "qwen3-vl:8b"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "qwen3-vl:8b",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "inpherio",
+      "raw_id": "qwen3-vl:8b-instruct",
+      "source": "provider-models-api"
+    }
+  ]
+}

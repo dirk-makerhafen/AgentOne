@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "MiniMax M4",
+    "MiniMax-M4",
+    "MiniMax: MiniMax M4",
+    "MiniMaxAI/MiniMax-M4",
+    "minimax-m4",
+    "minimax/minimax-m4",
+    "minimaxi/minimax-m4"
+  ],
+  "canonical_id": "minimax/minimax-m4",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "MiniMax M4 is MiniMax's flagship and its most intelligent model to date, a natively multimodal, open-weight Mixture-of-Experts model with 2.74T total parameters, 66B active parameters per token and a 1M-token context window. It is built for long-horizon coding and agentic work, and MiniMax places it at the frontier of open-source models across coding, domain knowledge, chip design, finance and business, design and computer use. It sits above MiniMax-M3.1-Flash in the lineup. It always thinks before answering, with five effort levels (low, medium, high, xhigh, max; default max), and thinking cannot be turned off. It supports tool calling with interleaved thinking between tool calls, and automatic prompt caching. It is available on the MiniMax API, M Plan and MiniMax Code, with the weights to be released after safety evaluations.",
+  "last_updated": "2026-12-03",
+  "max_output_tokens": 524288,
+  "name": "MiniMax: MiniMax M4",
+  "release_date": "2026-12-03",
+  "slug": "minimax-m4",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

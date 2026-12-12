@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "OpenAI: GPT Astra Latest",
+    "gpt-astra",
+    "openai/gpt-astra-latest",
+    "~openai/gpt-astra-latest"
+  ],
+  "canonical_id": "~openai/gpt-astra-latest",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1050000,
+  "description": "This model always redirects to the latest model in the GPT Astra family.\n\nThis alias currently points to OpenAI: GPT-6.3 Astra (`openai/gpt-6.3-astra`).",
+  "max_output_tokens": 128000,
+  "name": "OpenAI: GPT Astra Latest",
+  "release_date": "2026-09-11",
+  "slug": "gpt-astra",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

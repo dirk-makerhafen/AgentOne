@@ -1,0 +1,35 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "kimi-k3-1-pro-highspeed",
+  "provider": "requesty",
+  "provider_model_id": "bedrock/kimi-k3.1-pro-highspeed@us-east-1",
+  "provider_model_ids": [
+    "bedrock/kimi-k3.1-pro-highspeed@us-east-1",
+    "bedrock/kimi-k3.1-pro-highspeed@us-east-2",
+    "bedrock/kimi-k3.1-pro-highspeed@us-west-2",
+    "moonshot/kimi-k3.1-pro-highspeed"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "bedrock/kimi-k3.1-pro-highspeed@us-east-1",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "bedrock/kimi-k3.1-pro-highspeed@us-east-2",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "bedrock/kimi-k3.1-pro-highspeed@us-west-2",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "moonshot/kimi-k3.1-pro-highspeed",
+      "source": "provider-models-api"
+    }
+  ]
+}

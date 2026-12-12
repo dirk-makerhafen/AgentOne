@@ -1,0 +1,21 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "MythoMax L2 13B (ElectronHub)",
+    "mytho-max-l2-13b"
+  ],
+  "catalog_intelligence_rank": 100,
+  "catalog_size_label": "Medium",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
+  "context_window": 4000,
+  "generated_from": "free-candidates",
+  "leaderboard_rank_estimated": "~640",
+  "name": "MythoMax L2 13B (ElectronHub)",
+  "slug": "mytho-max-l2-13b",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-docs"
+  ],
+  "tool_call": false
+}

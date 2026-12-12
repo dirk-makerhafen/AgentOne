@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "multi-qa-mpnet-base-dot",
+    "multi-qa-mpnet-base-dot-v1",
+    "sentence-transformers/multi-qa-mpnet-base-dot-v1"
+  ],
+  "canonical_id": "sentence-transformers/multi-qa-mpnet-base-dot-v1",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "multi-qa-mpnet-base-dot",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "multi-qa-mpnet-base-dot-v1"
+  ]
+}

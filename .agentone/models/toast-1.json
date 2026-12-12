@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Toast 1",
+    "mixedbread/toast-1",
+    "toast-1"
+  ],
+  "canonical_id": "mixedbread/toast-1",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131000,
+  "description": "Built for knowledge-intensive questions, multi-step retrieval, and evidence synthesis. Toast 1 can work with any backend exposed through function calling.",
+  "max_output_tokens": 4000,
+  "name": "Toast 1",
+  "release_date": "2026-08-13",
+  "slug": "toast-1",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

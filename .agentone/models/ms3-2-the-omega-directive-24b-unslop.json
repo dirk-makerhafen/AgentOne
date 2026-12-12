@@ -1,0 +1,38 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Omega Directive 24B Unslop v2.0",
+    "ReadyArt/MS3.2-The-Omega-Directive-24B-Unslop-v2.0",
+    "ms3-2-the-omega-directive-24b-unslop",
+    "ms3-2-the-omega-directive-24b-unslop-v2-0"
+  ],
+  "attachment": false,
+  "canonical_id": "ReadyArt/MS3.2-The-Omega-Directive-24B-Unslop-v2.0",
+  "catalog_updated_at": "2026-12-12T16:37:27Z",
+  "context_window": 16384,
+  "family": "llama",
+  "last_updated": "2025-12-08",
+  "leaderboard_rank_estimated": "~410",
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Omega Directive 24B Unslop v2.0",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-12-08",
+  "slug": "ms3-2-the-omega-directive-24b-unslop",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": false,
+  "tool_call": false,
+  "variants": [
+    "ms3-2-the-omega-directive-24b-unslop-v2-0"
+  ]
+}

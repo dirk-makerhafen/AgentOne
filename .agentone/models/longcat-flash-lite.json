@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Meituan/Longcat-Flash-Lite",
+    "longcat-flash-lite",
+    "meituan-longcat/LongCat-Flash-Lite",
+    "meituan/longcat-flash-lite"
+  ],
+  "attachment": false,
+  "canonical_id": "meituan/longcat-flash-lite",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 256000,
+  "last_updated": "2026-02-06",
+  "leaderboard_rank": 311,
+  "max_output_tokens": 320000,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Meituan/Longcat-Flash-Lite",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2026-02-06",
+  "slug": "longcat-flash-lite",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": false,
+  "temperature": true,
+  "tool_call": true
+}

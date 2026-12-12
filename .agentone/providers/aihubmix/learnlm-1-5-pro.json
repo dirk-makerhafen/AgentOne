@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "learnlm-1-5-pro",
+  "provider": "aihubmix",
+  "provider_model_id": "learnlm-1.5-pro-experimental",
+  "provider_model_ids": [
+    "learnlm-1.5-pro-experimental"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "learnlm-1.5-pro-experimental",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "apple-tts",
+  "provider": "inpherio",
+  "provider_model_id": "apple-tts",
+  "provider_model_ids": [
+    "apple-tts"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "apple-tts",
+      "source": "provider-models-api"
+    }
+  ]
+}

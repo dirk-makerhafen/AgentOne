@@ -1,0 +1,70 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_enabled": true,
+  "catalog_quirks": [
+    {
+      "body": "FreeTTS Free is for your own personal, non-commercial use with your own local API key. Do not resell or share raw generation access, repackage a competing TTS service, or remove the spoken watermark. The account allowance renews monthly without a card and is shared across voices and web/API use. November 11 live tests with Jenny and Sonia both reported chars_limit=15,000; the API FAQ also states 5,000/month, so the account response is authoritative for your key and this is not a second allowance. The keyless voice list does not validate credentials. MP3 only through this adapter; conservative 1,000-character plain-text request ceiling from the native API parameter docs. Default voice en-US-JennyNeural; en-GB-SoniaNeural also tested. neural-tts is the local adapter engine ID, not a separate provider model family per voice. Requires app v0.16.25 or newer. https://freetts.org/developers https://freetts.org/pricing https://freetts.org/terms",
+      "severity": "warning",
+      "slug": "nov11-freetts-personal-byok",
+      "title": "Personal local BYOK only; spoken watermark"
+    }
+  ],
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
+  "generated_from": "free-candidates",
+  "model": "neural-tts",
+  "provider": "freetts",
+  "provider_model_ids": [
+    "neural-tts"
+  ],
+  "quota_label": "15,000 chars/month observed; API FAQ says 5,000; shared account allowance",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": null,
+        "displayName": "FreeTTS Neural TTS",
+        "enabled": true,
+        "intelligenceRank": 100,
+        "limits": {
+          "rpd": null,
+          "rpm": 10,
+          "tpd": null,
+          "tpm": null
+        },
+        "mediaNote": "Personal/non-commercial only; watermarked MP3; shared monthly characters",
+        "modality": "audio",
+        "modelId": "neural-tts",
+        "monthlyTokenBudget": "15,000 chars/month observed; API FAQ says 5,000; shared account allowance",
+        "platform": "freetts",
+        "premiumSince": "2026-11-11T12:45:46.516Z",
+        "quirks": [
+          {
+            "body": "FreeTTS Free is for your own personal, non-commercial use with your own local API key. Do not resell or share raw generation access, repackage a competing TTS service, or remove the spoken watermark. The account allowance renews monthly without a card and is shared across voices and web/API use. November 11 live tests with Jenny and Sonia both reported chars_limit=15,000; the API FAQ also states 5,000/month, so the account response is authoritative for your key and this is not a second allowance. The keyless voice list does not validate credentials. MP3 only through this adapter; conservative 1,000-character plain-text request ceiling from the native API parameter docs. Default voice en-US-JennyNeural; en-GB-SoniaNeural also tested. neural-tts is the local adapter engine ID, not a separate provider model family per voice. Requires app v0.16.25 or newer. https://freetts.org/developers https://freetts.org/pricing https://freetts.org/terms",
+            "severity": "warning",
+            "slug": "nov11-freetts-personal-byok",
+            "title": "Personal local BYOK only; spoken watermark"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "FreeTTS Free is for your own personal, non-commercial use with your own local API key. Do not resell or share raw generation access, repackage a competing TTS service, or remove the spoken watermark. The account allowance renews monthly without a card and is shared across voices and web/API use. November 11 live tests with Jenny and Sonia both reported chars_limit=15,000; the API FAQ also states 5,000/month, so the account response is authoritative for your key and this is not a second allowance. The keyless voice list does not validate credentials. MP3 only through this adapter; conservative 1,000-character plain-text request ceiling from the native API parameter docs. Default voice en-US-JennyNeural; en-GB-SoniaNeural also tested. neural-tts is the local adapter engine ID, not a separate provider model family per voice. Requires app v0.16.25 or newer. https://freetts.org/developers https://freetts.org/pricing https://freetts.org/terms",
+            "severity": "warning",
+            "slug": "nov11-freetts-personal-byok",
+            "title": "Personal local BYOK only; spoken watermark"
+          }
+        ],
+        "sizeLabel": "TTS",
+        "speedRank": 15,
+        "supportsTools": false,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "freetts",
+      "raw_id": "neural-tts",
+      "source": "freellmapi-catalog"
+    }
+  ]
+}

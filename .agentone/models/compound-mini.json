@@ -1,0 +1,35 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Compound Mini",
+    "compound-mini",
+    "groq/compound-mini"
+  ],
+  "attachment": false,
+  "canonical_id": "groq/compound-mini",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "family": "groq",
+  "knowledge_cutoff": "2025-09-04",
+  "last_updated": "2025-09-04",
+  "leaderboard_rank_estimated": "~400",
+  "max_output_tokens": 8192,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Compound Mini",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2025-09-04",
+  "slug": "compound-mini",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true
+}

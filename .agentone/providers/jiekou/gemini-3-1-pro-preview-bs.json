@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gemini-3-1-pro-preview-bs",
+  "provider": "jiekou",
+  "provider_model_id": "gemini-3.1-pro-preview-bs",
+  "provider_model_ids": [
+    "gemini-3.1-pro-preview-bs"
+  ],
+  "sources": [
+    {
+      "provider": "jiekou",
+      "raw_id": "gemini-3.1-pro-preview-bs",
+      "source": "provider-models-api"
+    }
+  ]
+}

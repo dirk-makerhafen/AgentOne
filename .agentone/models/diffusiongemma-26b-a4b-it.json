@@ -1,0 +1,29 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "DiffusionGemma 26B A4B IT (NV)",
+    "diffusiongemma-26b-a4b-it",
+    "google/diffusiongemma-26b-a4b-it"
+  ],
+  "catalog_intelligence_rank": 88,
+  "catalog_size_label": "Medium",
+  "catalog_speed_rank": 6,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "leaderboard_rank": 390,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "DiffusionGemma 26B A4B IT (NV)",
+  "slug": "diffusiongemma-26b-a4b-it",
+  "source_names": [
+    "freellmapi-catalog"
+  ],
+  "tool_call": false
+}

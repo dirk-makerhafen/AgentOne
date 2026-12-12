@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen/Qwen3.8-Flash-Next",
+    "Qwen3.8 Flash Next",
+    "qwen/qwen3.8-flash-next",
+    "qwen3-8-flash-next",
+    "qwen3.8-flash-next",
+    "tensorx/qwen3.8-flash-next"
+  ],
+  "canonical_id": "Qwen/Qwen3.8-Flash-Next",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 500000,
+  "description": "Qwen3.8 Flash Next is a 125B-parameter MoE model (6B active) from Alibaba's Qwen series, featuring hybrid attention (Gated DeltaNet + Qwen Sparse Attention) for ultra-efficient inference, native image and video input, a 1M token context window, and built-in configurable thinking.",
+  "knowledge_cutoff": "2025-07-01",
+  "leaderboard_rank": 49,
+  "max_output_tokens": 64000,
+  "name": "qwen3.8-flash-next",
+  "release_date": "2026-08-24",
+  "slug": "qwen3-8-flash-next",
+  "source_names": [
+    "awesome-free-llm-apis",
+    "provider-models-api"
+  ]
+}

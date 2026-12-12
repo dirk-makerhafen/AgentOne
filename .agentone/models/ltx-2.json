@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ltx-2",
+    "ltx-2-fast"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "LTX-2 Fast is a video model by Lightricks that delivers exceptional quality and speed. It can generate videos at up to 50 FPS in high resolutions and supports both text-to-video and image-to-video generation.\n\nOptional Prompts:\nGenerate an audio with the video. This is disabled by default. \nSet. resolution with one of `1080p`, `1440p`, `2160p`. This is set to 1080p by default.\nSet the duration of the generated video (one of `6s, 8s, 10s`). This is set to 6s by default. \nSet the fps of the generated video to one of 25 or 50. This is set to 25 by default\n\nNotes: \nDuration and resolution values will change the price. \nFile attachment accepted: jpeg, png, webp",
+  "release_date": "2025-10-24",
+  "slug": "ltx-2",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "ltx-2-fast"
+  ]
+}

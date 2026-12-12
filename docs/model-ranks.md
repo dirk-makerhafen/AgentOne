@@ -5,7 +5,8 @@ by model name, ignoring vendor prefixes and provider annotations. An empty
 `rank` cell means the leaderboard has no entry for
 that model: research it and fill in an exact integer or an estimate such as
 `~120`, then run `venv/bin/python manage.py sync_model_ranks --import` to
-write the table back into `.agentone/providers/<provider>/<model>.json`.
+write the table back into `.agentone/models/<slug>.json` (or legacy provider
+records when no common card exists).
 
 Do not edit other columns. Ranks are re-applied on every `--refresh`.
 

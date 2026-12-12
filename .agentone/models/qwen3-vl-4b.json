@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen3-vl-4b",
+    "qwen3-vl-4b-instruct",
+    "qwen3-vl:4b",
+    "qwen3-vl:4b-instruct"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 262144,
+  "slug": "qwen3-vl-4b",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "qwen3-vl-4b-instruct"
+  ]
+}

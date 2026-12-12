@@ -1,47 +1,32 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 0,
+  "max_output_tokens": 0,
+  "model": "gpt-oss-120b",
+  "name": "gpt-oss-120b-cs",
+  "provider": "poe",
+  "provider_model_id": "cerebras/gpt-oss-120b-cs",
+  "provider_model_ids": [
     "cerebras/gpt-oss-120b-cs",
     "gpt-oss-120b",
     "gpt-oss-120b-cs"
   ],
-  "attachment": true,
-  "canonical_id": "cerebras/gpt-oss-120b-cs",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "context_window": 0,
-  "last_updated": "2025-08-06",
-  "leaderboard_id": "gpt-oss-120b",
-  "leaderboard_rank": 219,
-  "max_output_tokens": 0,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
-  "model": "gpt-oss-120b",
-  "name": "gpt-oss-120b-cs",
-  "open_weights": false,
-  "provider": "poe",
-  "provider_model_id": "cerebras/gpt-oss-120b-cs",
-  "provider_model_ids": [
-    "cerebras/gpt-oss-120b-cs"
-  ],
-  "reasoning": true,
-  "release_date": "2025-08-06",
-  "slug": "gpt-oss-120b",
   "sources": [
     {
       "provider": "poe",
       "raw_id": "cerebras/gpt-oss-120b-cs",
       "source": "opencode-models-api"
+    },
+    {
+      "provider": "poe",
+      "raw_id": "gpt-oss-120b",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "poe",
+      "raw_id": "gpt-oss-120b-cs",
+      "source": "provider-models-api"
     }
-  ],
-  "temperature": false,
-  "tool_call": true,
-  "variants": [
-    "gpt-oss-120b-cs"
   ]
 }

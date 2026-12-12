@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "all-mpnet-base",
+  "provider": "deepinfra",
+  "provider_model_id": "sentence-transformers/all-mpnet-base-v2",
+  "provider_model_ids": [
+    "sentence-transformers/all-mpnet-base-v2"
+  ],
+  "sources": [
+    {
+      "provider": "deepinfra",
+      "raw_id": "sentence-transformers/all-mpnet-base-v2",
+      "source": "provider-models-api"
+    }
+  ]
+}

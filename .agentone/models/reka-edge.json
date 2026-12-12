@@ -1,0 +1,26 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Reka Edge",
+    "Reka Edge 2603",
+    "RekaAI/reka-edge-2603",
+    "reka-edge",
+    "reka-edge-2603",
+    "reka/reka-edge-2603",
+    "rekaai/reka-edge"
+  ],
+  "canonical_id": "RekaAI/reka-edge-2603",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 16384,
+  "description": "Reka Edge is an extremely efficient 7B multimodal vision-language model that accepts image/video+text inputs and generates text outputs. This model is optimized specifically to deliver industry-leading performance in image understanding,...",
+  "max_output_tokens": 14745,
+  "name": "Reka Edge",
+  "release_date": "2026-03-11",
+  "slug": "reka-edge",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "reka-edge-2603"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "llama-3-1-70b-versatile",
+    "llama-3.1-70b-versatile"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "llama-3-1-70b-versatile",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

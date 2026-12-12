@@ -1,0 +1,41 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Amazon: Nova Micro",
+    "Amazon: Nova Micro 1.0",
+    "amazon/nova-micro",
+    "amazon/nova-micro-v1",
+    "nova-micro",
+    "nova-micro-v1"
+  ],
+  "attachment": false,
+  "canonical_id": "amazon/nova-micro-v1",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "description": "Amazon Nova Micro 1.0 is a text-only model that delivers the lowest latency responses in the Amazon Nova family of models at a very low cost. With a context length...",
+  "last_updated": "2026-03-15",
+  "leaderboard_rank": 449,
+  "max_output_tokens": 5120,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Amazon: Nova Micro 1.0",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2024-12-05",
+  "slug": "nova-micro",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "nova-micro-v1"
+  ]
+}

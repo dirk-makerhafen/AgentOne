@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "max_output_tokens": 16384,
+  "model": "nemotron-3-ultra-550b-a55b",
+  "name": "NVIDIA: Nemotron 3 Ultra 550B A55B",
+  "provider": "fastrouter",
+  "provider_model_id": "nvidia/nemotron-3-ultra-550b-a55b",
+  "provider_model_ids": [
+    "nvidia/nemotron-3-ultra-550b-a55b"
+  ],
+  "sources": [
+    {
+      "provider": "fastrouter",
+      "raw_id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "source": "provider-models-api"
+    }
+  ]
+}

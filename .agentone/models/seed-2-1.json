@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ByteDance Seed: Seed 2.1 Turbo",
+    "bytedance-seed/seed-2-1-turbo",
+    "seed-2-1",
+    "seed-2-1-turbo",
+    "seed-2.1-turbo"
+  ],
+  "canonical_id": "bytedance-seed/seed-2-1-turbo",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Seed 2.1 Turbo is a multimodal model from ByteDance Seed for coding and long-horizon agent workflows. It is suited for end-to-end software delivery, multi-step task execution, and understanding visual and...",
+  "max_output_tokens": 235929,
+  "name": "ByteDance Seed: Seed 2.1 Turbo",
+  "release_date": "2026-08-12",
+  "slug": "seed-2-1",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "seed-2-1-turbo"
+  ]
+}

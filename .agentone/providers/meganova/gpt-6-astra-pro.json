@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gpt-6-astra-pro",
+  "name": "GPT-6-Astra-Pro",
+  "provider": "meganova",
+  "provider_model_id": "openai/gpt-6-astra-pro",
+  "provider_model_ids": [
+    "openai/gpt-6-astra-pro"
+  ],
+  "sources": [
+    {
+      "provider": "meganova",
+      "raw_id": "openai/gpt-6-astra-pro",
+      "source": "provider-models-api"
+    }
+  ]
+}

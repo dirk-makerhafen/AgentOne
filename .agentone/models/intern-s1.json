@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Shanghai_AI_Laboratory/Intern-S1",
+    "intern-s1"
+  ],
+  "canonical_id": "Shanghai_AI_Laboratory/Intern-S1",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2025-09-29",
+  "slug": "intern-s1",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

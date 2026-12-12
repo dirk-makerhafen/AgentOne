@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 163840,
+  "cost": {
+    "input": 0.6,
+    "output": 1.7
+  },
+  "endpoint": "https://${GOOGLE_VERTEX_ENDPOINT}/v1/projects/${GOOGLE_VERTEX_PROJECT}/locations/${GOOGLE_VERTEX_LOCATION}/endpoints/openapi",
+  "max_output_tokens": 32768,
+  "model": "deepseek-v3-1",
+  "provider": "google-vertex",
+  "provider_model_id": "deepseek-ai/deepseek-v3.1-maas",
+  "provider_model_ids": [
+    "deepseek-ai/deepseek-v3.1-maas"
+  ],
+  "sources": [
+    {
+      "provider": "google-vertex",
+      "raw_id": "deepseek-ai/deepseek-v3.1-maas",
+      "source": "opencode-models-api"
+    }
+  ]
+}

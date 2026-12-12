@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "bedrock/claude-haiku-5-5@ap-southeast-2",
+    "claude-haiku-5-5-ap-southeast-2"
+  ],
+  "canonical_id": "bedrock/claude-haiku-5-5@ap-southeast-2",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Claude Haiku 5.5 is the fastest model in the Claude 5.5 family, built for high volume, speed sensitive workloads. It is much stronger than Haiku 4.5 and is the first Haiku with effort levels to control how much it thinks.",
+  "max_output_tokens": 128000,
+  "release_date": "2026-10-07",
+  "slug": "claude-haiku-5-5-ap-southeast-2",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

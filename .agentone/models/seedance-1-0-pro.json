@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Byteplus/seedance-1-0-pro-250528",
+    "Seedance-1.0-Pro-Text-to-Video",
+    "seedance-1-0-pro",
+    "seedance-1-0-pro-250528",
+    "seedance-1-0-pro-fast",
+    "seedance-1.0-pro",
+    "seedance-1.0-pro-fast"
+  ],
+  "canonical_id": "Byteplus/seedance-1-0-pro-250528",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Pro-tier text-to-video, generates multi-shot 1080p videos with narrative flow",
+  "name": "Seedance-1.0-Pro-Text-to-Video",
+  "release_date": "2025-12-12",
+  "slug": "seedance-1-0-pro",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "seedance-1-0-pro-250528",
+    "seedance-1-0-pro-fast"
+  ]
+}

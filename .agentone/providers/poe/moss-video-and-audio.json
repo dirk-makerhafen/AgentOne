@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "moss-video-and-audio",
+  "provider": "poe",
+  "provider_model_id": "moss-video-and-audio",
+  "provider_model_ids": [
+    "moss-video-and-audio"
+  ],
+  "sources": [
+    {
+      "provider": "poe",
+      "raw_id": "moss-video-and-audio",
+      "source": "provider-models-api"
+    }
+  ]
+}

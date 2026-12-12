@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "mimo-v2-6-flash-el",
+    "mimo-v2.6-flash-el"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "MiMo V2.6 Flash is Xiaomi's low-cost reasoning model for high-frequency and large-scale workloads. It accepts text, image, and video input with a 1M token context, and supports reasoning, function calling, and native web search.\n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2026-09-24",
+  "slug": "mimo-v2-6-flash-el",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

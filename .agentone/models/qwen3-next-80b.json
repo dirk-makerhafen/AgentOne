@@ -1,0 +1,35 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen 3 Next 80b",
+    "qwen3-next-80b",
+    "qwen3-next:80b"
+  ],
+  "attachment": false,
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 262144,
+  "family": "qwen",
+  "knowledge_cutoff": "2025-07",
+  "last_updated": "2026-01-19",
+  "leaderboard_rank_estimated": "~230",
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "qwen3-next:80b",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2025-09-15",
+  "slug": "qwen3-next-80b",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true
+}

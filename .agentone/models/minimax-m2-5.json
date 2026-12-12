@@ -1,0 +1,82 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "MiniMax M2.5",
+    "MiniMax M2.5 Free",
+    "MiniMax M2.5 TEE",
+    "MiniMax-M2.5",
+    "MiniMax/MiniMax-M2.5",
+    "MiniMax: MiniMax M2.5",
+    "MiniMax: MiniMax M2.5 (free)",
+    "MiniMaxAI/MiniMax-M2.5",
+    "MiniMaxAI/MiniMax-M2.5-TEE",
+    "Minimax/Minimax-M2.5",
+    "Pro/MiniMaxAI/MiniMax-M2.5",
+    "bedrock/minimax-m2.5@eu-central-1",
+    "bedrock/minimax-m2.5@eu-north-1",
+    "bedrock/minimax-m2.5@eu-south-1",
+    "bedrock/minimax-m2.5@eu-west-1",
+    "bedrock/minimax-m2.5@us-east-1",
+    "bedrock/minimax-m2.5@us-east-2",
+    "bedrock/minimax-m2.5@us-west-2",
+    "hf:MiniMaxAI/MiniMax-M2.5",
+    "minimax-m2-5",
+    "minimax-m2-5-eu-central-1",
+    "minimax-m2-5-eu-north-1",
+    "minimax-m2-5-eu-south-1",
+    "minimax-m2-5-eu-west-1",
+    "minimax-m2-5-tee",
+    "minimax-m2-5-us-east-1",
+    "minimax-m2-5-us-east-2",
+    "minimax-m2-5-us-west-2",
+    "minimax-m2.5",
+    "minimax-m2.5-free",
+    "minimax/minimax-m2.5",
+    "minimax/minimax-m2.5:free",
+    "minimaxai/minimax-m2.5"
+  ],
+  "attachment": false,
+  "canonical_id": "MiniMax/MiniMax-M2.5",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 204800,
+  "description": "MiniMax-M2.5 is a state-of-the-art language model optimized for real-world productivity, autonomous agents, coding, and professional office workflows.",
+  "family": "minimax",
+  "interleaved": {
+    "field": "reasoning_content"
+  },
+  "knowledge_cutoff": "2026-01",
+  "last_updated": "2026-02-12",
+  "leaderboard_id": "minimax-m2-5",
+  "leaderboard_rank": 170,
+  "max_output_tokens": 131072,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "MiniMax-M2.5",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2026-02-12",
+  "slug": "minimax-m2-5",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "minimax-m2-5-eu-central-1",
+    "minimax-m2-5-eu-north-1",
+    "minimax-m2-5-eu-south-1",
+    "minimax-m2-5-eu-west-1",
+    "minimax-m2-5-tee",
+    "minimax-m2-5-us-east-1",
+    "minimax-m2-5-us-east-2",
+    "minimax-m2-5-us-west-2"
+  ]
+}

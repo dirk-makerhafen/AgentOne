@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 943718,
+  "model": "gemini-4-neon",
+  "name": "Google: Gemini 4 Neon",
+  "provider": "openrouter",
+  "provider_model_id": "google/gemini-4-neon",
+  "provider_model_ids": [
+    "google/gemini-4-neon",
+    "google/gemini-4-neon:batch"
+  ],
+  "sources": [
+    {
+      "provider": "openrouter",
+      "raw_id": "google/gemini-4-neon",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "openrouter",
+      "raw_id": "google/gemini-4-neon:batch",
+      "source": "provider-models-api"
+    }
+  ]
+}

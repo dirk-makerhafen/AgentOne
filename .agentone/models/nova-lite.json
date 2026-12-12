@@ -1,0 +1,42 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Amazon: Nova Lite",
+    "Amazon: Nova Lite 1.0",
+    "amazon/nova-lite",
+    "amazon/nova-lite-v1",
+    "nova-lite",
+    "nova-lite-v1"
+  ],
+  "attachment": true,
+  "canonical_id": "amazon/nova-lite-v1",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 300000,
+  "description": "Amazon Nova Lite 1.0 is a very low-cost multimodal model from Amazon that focused on fast processing of image, video, and text inputs to generate text output. Amazon Nova Lite...",
+  "last_updated": "2026-03-15",
+  "leaderboard_rank": 336,
+  "max_output_tokens": 5120,
+  "modalities": {
+    "input": [
+      "image",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Amazon: Nova Lite 1.0",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2024-12-05",
+  "slug": "nova-lite",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "nova-lite-v1"
+  ]
+}

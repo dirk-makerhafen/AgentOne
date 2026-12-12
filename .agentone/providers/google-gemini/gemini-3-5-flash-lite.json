@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Gemini 3.5 Flash Lite",
-    "gemini-3.5-flash-lite"
-  ],
   "candidate_evidence": {
     "aliases": [
       "Gemini 3.5 Flash-Lite"
@@ -81,7 +77,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 63,
   "catalog_quirks": [
     {
       "body": "Gemini Flash can spend hidden thinking tokens inside maxOutputTokens. Avoid tiny max_tokens values or set thinkingBudget to 0 when provider support is available.",
@@ -90,21 +85,8 @@
       "title": "Thinking tokens use output cap"
     }
   ],
-  "catalog_size_label": "Large",
-  "catalog_speed_rank": 3,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "context_window": 1048576,
-  "leaderboard_id": "gemini-3-5-flash-lite",
-  "leaderboard_rank": 246,
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "gemini-3-5-flash-lite",
   "name": "Gemini 3.5 Flash Lite",
   "premium_since": "2026-07-22T09:39:29.000Z",
@@ -120,6 +102,5 @@
       "raw_id": "gemini-3.5-flash-lite",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true
+  ]
 }

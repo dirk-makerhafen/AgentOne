@@ -1,12 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Gemini 2.5 Pro",
-    "google/gemini-2.5-pro"
-  ],
-  "attachment": true,
-  "canonical_id": "google/gemini-2.5-pro",
-  "catalog_updated_at": "2026-12-10T05:05:27Z",
+  "catalog_updated_at": "2026-12-12T16:37:27Z",
   "context_window": 1048576,
   "cost": {
     "cache_read": 0.31,
@@ -14,41 +8,156 @@
     "input": 1.25,
     "output": 10
   },
-  "family": "gemini-pro",
-  "knowledge_cutoff": "2025-01",
-  "last_updated": "2025-06-17",
-  "leaderboard_id": "gemini-2-5-pro",
-  "leaderboard_rank": 125,
-  "max_output_tokens": 65536,
-  "modalities": {
-    "input": [
-      "text",
-      "image",
-      "audio",
-      "video",
-      "pdf"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "gemini-2-5-pro",
   "name": "Gemini 2.5 Pro",
-  "open_weights": false,
   "provider": "requesty",
   "provider_model_id": "google/gemini-2.5-pro",
   "provider_model_ids": [
-    "google/gemini-2.5-pro"
+    "google/gemini-2.5-pro",
+    "coding/gemini-2.5-pro",
+    "google/gemini-2.5-pro:flex",
+    "vertex/gemini-2.5-pro",
+    "coding/gemini-2.5-pro@europe-central2",
+    "vertex/gemini-2.5-pro@europe-central2",
+    "coding/gemini-2.5-pro@europe-north1",
+    "vertex/gemini-2.5-pro@europe-north1",
+    "coding/gemini-2.5-pro@europe-west1",
+    "vertex/gemini-2.5-pro@europe-west1",
+    "coding/gemini-2.5-pro@europe-west4",
+    "vertex/gemini-2.5-pro@europe-west4",
+    "coding/gemini-2.5-pro@europe-west8",
+    "vertex/gemini-2.5-pro@europe-west8",
+    "coding/gemini-2.5-pro@us-central1",
+    "vertex/gemini-2.5-pro@us-central1",
+    "coding/gemini-2.5-pro@us-east1",
+    "vertex/gemini-2.5-pro@us-east1",
+    "coding/gemini-2.5-pro@us-east5",
+    "vertex/gemini-2.5-pro@us-east5",
+    "coding/gemini-2.5-pro@us-south1",
+    "vertex/gemini-2.5-pro@us-south1",
+    "coding/gemini-2.5-pro@us-west1",
+    "vertex/gemini-2.5-pro@us-west1"
   ],
-  "reasoning": true,
-  "release_date": "2025-06-17",
   "sources": [
     {
       "provider": "requesty",
       "raw_id": "google/gemini-2.5-pro",
       "source": "opencode-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "coding/gemini-2.5-pro",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "coding/gemini-2.5-pro@europe-central2",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "coding/gemini-2.5-pro@europe-north1",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "coding/gemini-2.5-pro@europe-west1",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "coding/gemini-2.5-pro@europe-west4",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "coding/gemini-2.5-pro@europe-west8",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "coding/gemini-2.5-pro@us-central1",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "coding/gemini-2.5-pro@us-east1",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "coding/gemini-2.5-pro@us-east5",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "coding/gemini-2.5-pro@us-south1",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "coding/gemini-2.5-pro@us-west1",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "google/gemini-2.5-pro:flex",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/gemini-2.5-pro",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/gemini-2.5-pro@europe-central2",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/gemini-2.5-pro@europe-north1",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/gemini-2.5-pro@europe-west1",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/gemini-2.5-pro@europe-west4",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/gemini-2.5-pro@europe-west8",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/gemini-2.5-pro@us-central1",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/gemini-2.5-pro@us-east1",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/gemini-2.5-pro@us-east5",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/gemini-2.5-pro@us-south1",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/gemini-2.5-pro@us-west1",
+      "source": "provider-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true
+  ]
 }

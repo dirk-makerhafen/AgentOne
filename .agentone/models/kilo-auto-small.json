@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Auto Small",
+    "Kilo Auto Small",
+    "kilo-auto-small",
+    "kilo-auto/small"
+  ],
+  "attachment": true,
+  "canonical_id": "kilo-auto/small",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 400000,
+  "description": "Automatically routes your request to a small model.",
+  "last_updated": "2026-03-15",
+  "max_output_tokens": 128000,
+  "modalities": {
+    "input": [
+      "image",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Kilo Auto Small",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2026-03-15",
+  "slug": "kilo-auto-small",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true
+}

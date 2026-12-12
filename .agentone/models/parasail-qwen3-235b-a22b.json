@@ -1,0 +1,21 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "parasail-qwen3-235b-a22b",
+    "parasail-qwen3-235b-a22b-instruct-2507",
+    "parasail/parasail-qwen3-235b-a22b-instruct-2507"
+  ],
+  "canonical_id": "parasail/parasail-qwen3-235b-a22b-instruct-2507",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Qwen 3 235B a22b Instruct",
+  "max_output_tokens": 8192,
+  "release_date": "2025-07-21",
+  "slug": "parasail-qwen3-235b-a22b",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "parasail-qwen3-235b-a22b-instruct-2507"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "ergo",
+  "provider": "nano-gpt",
+  "provider_model_id": "lyber/ergo-abliterated",
+  "provider_model_ids": [
+    "lyber/ergo-abliterated"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "lyber/ergo-abliterated",
+      "source": "provider-models-api"
+    }
+  ]
+}

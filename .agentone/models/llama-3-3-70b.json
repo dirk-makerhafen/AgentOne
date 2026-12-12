@@ -1,0 +1,61 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Llama 3.3 70B",
+    "Llama 3.3 70B Instruct",
+    "Llama 3.3 70B Instruct abliterated",
+    "Llama 3.3 70b Instruct",
+    "Llama-3.3-70B-Instruct",
+    "Llama-3.3-70B-Instruct (Fast)",
+    "Meta: Llama 3.3 70B Instruct",
+    "huihui-ai/Llama-3.3-70B-Instruct-abliterated",
+    "llama-3-3-70b",
+    "llama-3-3-70b-instruct",
+    "llama-3-3-70b-instruct-abliterated",
+    "llama-3-3-70b-instruct-fast",
+    "llama-3-3-70b-instruct-turbo",
+    "llama-3.3-70b",
+    "meta-llama/Llama-3.3-70B-Instruct",
+    "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "meta-llama/Llama-3.3-70B-Instruct-fast",
+    "meta-llama/llama-3.3-70b-instruct"
+  ],
+  "attachment": false,
+  "canonical_id": "meta-llama/Llama-3.3-70B-Instruct",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "description": "The Meta Llama 3.3 multilingual large language model (LLM) is a pretrained and instruction tuned generative model in 70B (text in/text out). The Llama 3.3 instruction tuned text only model...",
+  "developer": "Meta",
+  "family": "llama",
+  "knowledge_cutoff": "2025-08",
+  "last_updated": "2025-12-23",
+  "leaderboard_id": "llama-3-3-70b-instruct",
+  "leaderboard_rank": 317,
+  "max_output_tokens": 131072,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Llama 3.3 70B Instruct",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2024-08-01",
+  "slug": "llama-3-3-70b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "llama-3-3-70b-instruct",
+    "llama-3-3-70b-instruct-abliterated",
+    "llama-3-3-70b-instruct-fast",
+    "llama-3-3-70b-instruct-turbo"
+  ]
+}

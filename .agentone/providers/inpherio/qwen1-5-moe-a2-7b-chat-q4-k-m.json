@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "qwen1-5-moe-a2-7b-chat-q4-k-m",
+  "provider": "inpherio",
+  "provider_model_id": "Qwen1.5-MoE-A2.7B-Chat.Q4_K_M",
+  "provider_model_ids": [
+    "Qwen1.5-MoE-A2.7B-Chat.Q4_K_M"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "Qwen1.5-MoE-A2.7B-Chat.Q4_K_M",
+      "source": "provider-models-api"
+    }
+  ]
+}

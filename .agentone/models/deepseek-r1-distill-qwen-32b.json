@@ -1,0 +1,37 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "DeepSeek: R1 Distill Qwen 32B",
+    "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+    "deepseek-r1-distill-qwen-32b",
+    "deepseek/deepseek-r1-distill-qwen-32b"
+  ],
+  "attachment": false,
+  "canonical_id": "deepseek/deepseek-r1-distill-qwen-32b",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32768,
+  "family": "qwen",
+  "last_updated": "2025-11-25",
+  "leaderboard_rank": 368,
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "DeepSeek: R1 Distill Qwen 32B",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2025-01-01",
+  "slug": "deepseek-r1-distill-qwen-32b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": false
+}

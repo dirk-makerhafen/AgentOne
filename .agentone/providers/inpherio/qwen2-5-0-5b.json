@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "qwen2-5-0-5b",
+  "provider": "inpherio",
+  "provider_model_id": "qwen2.5:0.5b",
+  "provider_model_ids": [
+    "qwen2.5:0.5b"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "qwen2.5:0.5b",
+      "source": "provider-models-api"
+    }
+  ]
+}

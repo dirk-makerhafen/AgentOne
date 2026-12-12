@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "GLM-4.6V Flash",
-    "glm-4.6v-flash"
-  ],
   "candidate_evidence": {
     "aliases": [
       "GLM-4.6V-Flash"
@@ -80,7 +76,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 97,
   "catalog_quirks": [
     {
       "body": "glm-4.6v-flash is listed Free on Z.AI and answers 200 with the existing bigmodel.cn key; vision and structured tool calls both live-verified.",
@@ -89,22 +84,9 @@
       "title": "Works with existing Zhipu key"
     }
   ],
-  "catalog_size_label": "Small",
-  "catalog_speed_rank": 4,
-  "catalog_updated_at": "2026-11-24T04:00:00Z",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "context_window": 131072,
-  "leaderboard_rank_estimated": "~445",
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "glm-4-6v-flash",
-  "name": "GLM-4.6V Flash",
   "provider": "z-ai",
   "provider_model_id": "glm-4.6v-flash",
   "provider_model_ids": [
@@ -117,6 +99,5 @@
       "raw_id": "glm-4.6v-flash",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true
+  ]
 }

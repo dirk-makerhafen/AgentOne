@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Alibaba-NLP/Tongyi-DeepResearch-30B-A3B",
+    "Tongyi DeepResearch 30B A3B",
+    "alibaba/tongyi-deepresearch-30b-a3b",
+    "tongyi-deepresearch-30b-a3b"
+  ],
+  "attachment": false,
+  "canonical_id": "alibaba/tongyi-deepresearch-30b-a3b",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "family": "yi",
+  "last_updated": "2026-03-15",
+  "leaderboard_rank_estimated": "~300",
+  "max_output_tokens": 131072,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Tongyi DeepResearch 30B A3B",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2025-09-18",
+  "slug": "tongyi-deepresearch-30b-a3b",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": false,
+  "temperature": true,
+  "tool_call": true
+}

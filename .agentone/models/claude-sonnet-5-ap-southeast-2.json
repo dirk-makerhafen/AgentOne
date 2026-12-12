@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "bedrock/claude-sonnet-5@ap-southeast-2",
+    "claude-sonnet-5-ap-southeast-2"
+  ],
+  "canonical_id": "bedrock/claude-sonnet-5@ap-southeast-2",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Claude Sonnet 5 is the latest model in the Sonnet family and an upgrade to Sonnet 4.6, with gains in agentic coding and professional work. It delivers top-tier intelligence at Sonnet pricing, well suited to production agents, high-volume pipelines, and everyday professional work like document drafting, spreadsheet analysis, and presentations.",
+  "max_output_tokens": 128000,
+  "release_date": "2026-06-30",
+  "slug": "claude-sonnet-5-ap-southeast-2",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

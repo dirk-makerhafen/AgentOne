@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemini 2.5 Flash Image",
+    "flash-image-2-5",
+    "google/flash-image-2.5"
+  ],
+  "canonical_id": "google/flash-image-2.5",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "name": "Gemini 2.5 Flash Image",
+  "release_date": "2026-04-23",
+  "slug": "flash-image-2-5",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Z-Image: Base",
+    "z-image-base",
+    "z-image/base"
+  ],
+  "canonical_id": "z-image/base",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 4096,
+  "description": "Z-Image is the foundation model of the Z-Image family, engineered for good quality, robust generative diversity, broad stylistic coverage, and precise prompt adherence. It is a 6B-parameter text-to-image model built for efficient, high-fidelity image generation with strong prompt following capabilities across a wide range of visual styles.",
+  "name": "Z-Image: Base",
+  "release_date": "2025-07-31",
+  "slug": "z-image-base",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

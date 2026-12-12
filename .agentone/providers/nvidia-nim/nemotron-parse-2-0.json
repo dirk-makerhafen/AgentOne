@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Nemotron Parse 2.0 (NVIDIA NIM)",
-    "nvidia/nemotron-parse-2.0"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://integrate.api.nvidia.com/v1"
@@ -56,7 +52,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 103,
   "catalog_quirks": [
     {
       "body": "NVIDIA NIM replaced its depleting trial credits with a recurring per-account rate limit (40 RPM default, varies by model), verified June 2026. The trial ToS still scopes usage to evaluation/prototyping, not production.",
@@ -65,21 +60,8 @@
       "title": "Recurring free, 40 RPM, eval-only ToS"
     }
   ],
-  "catalog_size_label": "Small",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
-  "leaderboard_rank_estimated": "~600",
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "model": "nemotron-parse-2-0",
-  "name": "Nemotron Parse 2.0 (NVIDIA NIM)",
   "premium_since": "2026-09-15T21:30:07.321Z",
   "provider": "nvidia-nim",
   "provider_model_id": "nvidia/nemotron-parse-2.0",
@@ -93,6 +75,5 @@
       "raw_id": "nvidia/nemotron-parse-2.0",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

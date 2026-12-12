@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "qwen3-6-plus",
+  "provider": "requesty",
+  "provider_model_id": "alibaba/qwen3.6-plus",
+  "provider_model_ids": [
+    "alibaba/qwen3.6-plus"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "alibaba/qwen3.6-plus",
+      "source": "provider-models-api"
+    }
+  ]
+}

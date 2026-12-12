@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Hermes 3 Llama 3.1 405B (Septor Labs)",
+    "hermes-3-llama-3-1-405b",
+    "hermes-3-llama-3.1-405b-free"
+  ],
+  "catalog_intelligence_rank": 93,
+  "catalog_size_label": "Small",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
+  "context_window": 128000,
+  "generated_from": "free-candidates",
+  "leaderboard_rank_estimated": "~300",
+  "name": "Hermes 3 Llama 3.1 405B (Septor Labs)",
+  "slug": "hermes-3-llama-3-1-405b",
+  "source_names": [
+    "freellmapi-catalog"
+  ],
+  "tool_call": true,
+  "variants": [
+    "hermes-3-llama-3.1-405b-free"
+  ]
+}

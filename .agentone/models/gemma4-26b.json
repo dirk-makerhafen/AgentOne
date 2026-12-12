@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Google: Gemma 4 26B (Free)",
+    "gemma4-26b",
+    "google/gemma4-26b:free"
+  ],
+  "canonical_id": "google/gemma4-26b:free",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Gemma 4 26B is a 31B-parameter dense multimodal model from Google DeepMind, handling text, image, and audio input to generate text output. It supports an explicit thinking mode via control tokens, tool use, and a 256K-token context window, and is released under an Apache 2.0 license.",
+  "leaderboard_rank": 198,
+  "max_output_tokens": 32768,
+  "name": "Google: Gemma 4 26B (Free)",
+  "release_date": "2026-07-09",
+  "slug": "gemma4-26b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

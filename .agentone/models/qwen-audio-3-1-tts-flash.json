@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen: Qwen-Audio-3.1-TTS-Flash",
+    "qwen-audio-3-1-tts-flash",
+    "qwen/qwen-audio-3.1-tts-flash"
+  ],
+  "canonical_id": "qwen/qwen-audio-3.1-tts-flash",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "name": "Qwen: Qwen-Audio-3.1-TTS-Flash",
+  "release_date": "2026-12-08",
+  "slug": "qwen-audio-3-1-tts-flash",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

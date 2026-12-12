@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "claude-sonnet-4-5-think",
+  "provider": "aihubmix",
+  "provider_model_id": "claude-sonnet-4-5-think",
+  "provider_model_ids": [
+    "claude-sonnet-4-5-think"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "claude-sonnet-4-5-think",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemini 2.5 Flash TTS",
+    "gemini-2-5-flash-preview-tts",
+    "gemini-2.5-flash-preview-tts"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "Gemini 2.5 Flash TTS is a dedicated text-to-speech model from Google, supporting audio output generation via the Gemini API.",
+  "knowledge_cutoff": "2025-01-01",
+  "max_output_tokens": 65536,
+  "name": "Gemini 2.5 Flash TTS",
+  "slug": "gemini-2-5-flash-preview-tts",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

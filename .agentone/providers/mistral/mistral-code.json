@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Mistral Code",
-    "mistral-code-latest"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://api.mistral.ai/v1"
@@ -48,7 +44,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 89,
   "catalog_quirks": [
     {
       "body": "On September 15, 2026 the Free-plan key returned x-ratelimit-limit-req-minute: 0 for this model on every attempt over 30 minutes, while Codestral, Ministral and Voxtral routes served at 30 to 750 RPM. The row is disabled until Mistral includes the model in the Free plan again. Retired Magistral and Medium 3 rows were removed.",
@@ -57,11 +52,7 @@
       "title": "Free plan caps this model at 0 requests per minute"
     }
   ],
-  "catalog_size_label": "Medium",
-  "catalog_speed_rank": 8,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
-  "context_window": 256000,
-  "leaderboard_rank_estimated": "~350",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "model": "mistral-code",
   "name": "Mistral Code",
   "provider": "mistral",
@@ -76,6 +67,5 @@
       "raw_id": "mistral-code-latest",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true
+  ]
 }

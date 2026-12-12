@@ -1,0 +1,52 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen/Qwen3-VL-8B-Instruct",
+    "Qwen/Qwen3-VL-8B-Thinking",
+    "Qwen3 VL 8B Instruct",
+    "Qwen: Qwen3 VL 8B Instruct",
+    "Qwen: Qwen3 VL 8B Thinking",
+    "qwen/qwen3-vl-8b-instruct",
+    "qwen/qwen3-vl-8b-thinking",
+    "qwen3-vl-8b",
+    "qwen3-vl-8b-instruct",
+    "qwen3-vl-8b-thinking",
+    "qwen3-vl:8b",
+    "qwen3-vl:8b-instruct"
+  ],
+  "attachment": true,
+  "canonical_id": "qwen/qwen3-vl-8b-instruct",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 131072,
+  "description": "Qwen3-VL-8B-Instruct is a multimodal vision-language model from the Qwen3-VL series, built for high-fidelity understanding and reasoning across text, images, and video. It features improved multimodal fusion with Interleaved-MRoPE for long-horizon...",
+  "developer": "Alibaba Qwen",
+  "family": "qwen",
+  "last_updated": "2025-11-25",
+  "leaderboard_rank": 359,
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "image",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen: Qwen3 VL 8B Instruct",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-10-15",
+  "slug": "qwen3-vl-8b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "qwen3-vl-8b-instruct",
+    "qwen3-vl-8b-thinking"
+  ]
+}

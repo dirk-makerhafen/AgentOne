@@ -1,11 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Nemotron 3.5 Super VL (Kenari Free)",
-    "nemotron-3-5-super-vl:free"
-  ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 50,
   "catalog_quirks": [
     {
       "body": "50 successful requests/day shared, 5 RPM; zero balance and no subscription verified. Shared account allowance, not a separate grant per model. Text inference passed on 2026-10-25; untested vision/tools are not enabled. Returned model IDs do not independently authenticate weights. Source: https://kenari.id/en/docs/free-models",
@@ -14,14 +9,9 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_size_label": "Gateway",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-27T20:38:30Z",
-  "context_window": 1000000,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~170",
   "model": "nemotron-3-5-super-vl",
-  "name": "Nemotron 3.5 Super VL (Kenari Free)",
   "provider": "kenari",
   "provider_model_ids": [
     "nemotron-3-5-super-vl:free"
@@ -67,9 +57,5 @@
       "raw_id": "nemotron-3-5-super-vl:free",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "nemotron-3-5-super-vl:free"
   ]
 }

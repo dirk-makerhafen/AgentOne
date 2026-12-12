@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "seedream-5-5-el",
+    "seedream-5.5-el"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32768,
+  "description": "Seedream 5.5 creates and edits images from text and up to 10 references, with native transparent output and layer decomposition. It accepts text and image input.\n\nGeneration & Editing\n- Generate from a text prompt\n- Edit or combine 1 to 10 attached images\n- Create transparent PNG images from text or references\n- Split one image into a base image plus up to 99 layers, with optional text recognition\n- Output at 1K, 1.5K or 2K, or an exact size up to 2880x2880 or 3840x2160 (4K UHD)\n\nPricing\nBilled per returned image by its size, including the base image and each layer of a layer separation, plus each input image.\n- Output up to 2.61MP: $0.0332/img (1,107 pts/img)\n- Output up to 4.62MP: $0.0581/img (1,937 pts/img)\n- Output above 4.62MP: $0.13114/img (4,372 pts/img)\n- Input image: $0.0133/img (444 pts/img)\n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2026-11-14",
+  "slug": "seedream-5-5-el",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

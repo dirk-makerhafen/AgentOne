@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "abliterated-model-large",
+    "abliterated-model-large-v2",
+    "abliteration-ai/abliterated-model-large",
+    "abliteration-ai/abliterated-model-large-v2"
+  ],
+  "canonical_id": "abliteration-ai/abliterated-model-large",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2026-08-31",
+  "slug": "abliterated-model-large",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "abliterated-model-large-v2"
+  ]
+}

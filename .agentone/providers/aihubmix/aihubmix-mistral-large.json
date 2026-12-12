@@ -1,0 +1,29 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "aihubmix-mistral-large",
+  "provider": "aihubmix",
+  "provider_model_id": "aihubmix-Mistral-Large-2411",
+  "provider_model_ids": [
+    "aihubmix-Mistral-Large-2411",
+    "aihubmix-Mistral-large-2407",
+    "aihubmix-Mistral-large"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "aihubmix-Mistral-Large-2411",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "aihubmix",
+      "raw_id": "aihubmix-Mistral-large",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "aihubmix",
+      "raw_id": "aihubmix-Mistral-large-2407",
+      "source": "provider-models-api"
+    }
+  ]
+}

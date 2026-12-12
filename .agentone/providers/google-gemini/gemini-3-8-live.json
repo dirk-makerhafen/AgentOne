@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Gemini 3.8 Live (Google AI Studio)",
-    "gemini-3.8-live"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://generativelanguage.googleapis.com/v1beta"
@@ -58,22 +54,8 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 49,
-  "catalog_size_label": "Large",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
-  "leaderboard_rank_estimated": "~110",
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "model": "gemini-3-8-live",
-  "name": "Gemini 3.8 Live (Google AI Studio)",
   "premium_since": "2026-09-15T21:30:07.321Z",
   "provider": "google-gemini",
   "provider_model_id": "gemini-3.8-live",
@@ -87,6 +69,5 @@
       "raw_id": "gemini-3.8-live",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true
+  ]
 }

@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "x-ai-grok-latest",
+    "x-ai/grok-latest",
+    "xAI: Grok Latest",
+    "~x-ai/grok-latest"
+  ],
+  "canonical_id": "~x-ai/grok-latest",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 500000,
+  "description": "This model always redirects to the latest Grok model from xAI.\n\nThis alias currently points to SpaceXSI: Grok 4.7 (`x-ai/grok-4.7`).",
+  "max_output_tokens": 450000,
+  "name": "xAI: Grok Latest",
+  "release_date": "2026-07-08",
+  "slug": "x-ai-grok-latest",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

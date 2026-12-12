@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 128000,
+  "max_output_tokens": 16000,
+  "model": "deepseek-v3",
+  "name": "DeepSeek-V3",
+  "provider": "qiniu-ai",
+  "provider_model_id": "deepseek-v3",
+  "provider_model_ids": [
+    "deepseek-v3"
+  ],
+  "sources": [
+    {
+      "provider": "qiniu-ai",
+      "raw_id": "deepseek-v3",
+      "source": "opencode-models-api"
+    }
+  ]
+}

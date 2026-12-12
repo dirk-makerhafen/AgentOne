@@ -1,0 +1,43 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen/Qwen3-VL-Plus",
+    "Qwen3 VL Plus",
+    "Qwen3-VL Plus",
+    "Qwen3-VL-Plus",
+    "Qwen: Qwen3-VL-Plus",
+    "qwen/qwen3-vl-plus",
+    "qwen3-vl-plus"
+  ],
+  "attachment": false,
+  "canonical_id": "qwen/qwen3-vl-plus",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Qwen 3 vision-language model with balanced performance.",
+  "family": "qwen",
+  "knowledge_cutoff": "2025-04",
+  "last_updated": "2025-09-23",
+  "leaderboard_rank_estimated": "~175",
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen3-VL Plus",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2025-09-23",
+  "slug": "qwen3-vl-plus",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true
+}

@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemini Omni 1.2 Flash",
+    "Google: Gemini Omni 1.2 Flash",
+    "gemini-omni-1-2-flash",
+    "gemini-omni-1.2-flash",
+    "google/gemini-omni-1.2-flash"
+  ],
+  "canonical_id": "google/gemini-omni-1.2-flash",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "description": "Gemini Omni 1.2 Flash is Google's GA video generation and editing model, served through the Interactions API. It generates 3-15 second clips with native audio at 360p, 720p, or upscaled 1080p and 4K (24 FPS, 16:9 or 9:16), and supports text-to-video, image-to-video, first/last-frame interpolation, up to 6 reference images, reference videos, conversational editing and extension up to 30 seconds. Video output is 30% cheaper than 1.1, and all outputs carry SynthID watermarking.",
+  "last_updated": "2026-11-05",
+  "max_output_tokens": 86880,
+  "name": "Google: Gemini Omni 1.2 Flash",
+  "release_date": "2026-11-05",
+  "slug": "gemini-omni-1-2-flash",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen3 Coder Flash",
+    "Qwen3-Coder-Flash",
+    "Qwen: Qwen3 Coder Flash",
+    "alibaba/qwen3-coder-flash",
+    "qwen/qwen3-coder-flash",
+    "qwen3-coder-flash"
+  ],
+  "attachment": false,
+  "canonical_id": "qwen/qwen3-coder-flash",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Qwen3 Coder Flash is Alibaba's fast and cost efficient version of their proprietary Qwen3 Coder Plus. It is a powerful coding agent model specializing in autonomous programming via tool calling...",
+  "family": "qwen",
+  "knowledge_cutoff": "2025-04",
+  "last_updated": "2025-07-28",
+  "leaderboard_rank_estimated": "~320",
+  "max_output_tokens": 65536,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen3 Coder Flash",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-07-28",
+  "slug": "qwen3-coder-flash",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true
+}

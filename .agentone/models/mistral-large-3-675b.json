@@ -1,0 +1,44 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Mistral Large 3 675B",
+    "Mistral Large 3 675B Instruct 2512",
+    "mistral-large-3-675b",
+    "mistral-large-3-675b-instruct-2512",
+    "mistral-large-3:675b",
+    "mistralai/mistral-large-3-675b-instruct-2512"
+  ],
+  "attachment": true,
+  "canonical_id": "mistralai/mistral-large-3-675b-instruct-2512",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 262144,
+  "developer": "Mistral AI",
+  "family": "mistral-large",
+  "knowledge_cutoff": "2025-01",
+  "last_updated": "2025-12-02",
+  "leaderboard_rank": 310,
+  "max_output_tokens": 256000,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Mistral Large 3 675B",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-12-02",
+  "slug": "mistral-large-3-675b",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": false,
+  "temperature": true,
+  "tool_call": false,
+  "variants": [
+    "mistral-large-3-675b-instruct-2512"
+  ]
+}

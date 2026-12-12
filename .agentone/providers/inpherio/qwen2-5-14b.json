@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 32768,
+  "model": "qwen2-5-14b",
+  "provider": "inpherio",
+  "provider_model_id": "qwen2.5:14b-instruct",
+  "provider_model_ids": [
+    "qwen2.5:14b-instruct",
+    "qwen2.5:14b"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "qwen2.5:14b",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "inpherio",
+      "raw_id": "qwen2.5:14b-instruct",
+      "source": "provider-models-api"
+    }
+  ]
+}

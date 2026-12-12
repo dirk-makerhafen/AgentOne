@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "gpt image 2.5 flare oai",
+    "gpt-image-2-5-flare-oai",
+    "gpt-image-2.5-flare-oai"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "name": "gpt image 2.5 flare oai",
+  "release_date": "2026-09-09",
+  "slug": "gpt-image-2-5-flare-oai",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

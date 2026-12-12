@@ -1,10 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "@cf/ibm-granite/granite-4.0-h-micro",
-    "IBM Granite 4.0 H Micro"
-  ],
-  "attachment": false,
   "candidate_evidence": {
     "aliases": [
       "Granite 4.0 H Micro (CF)"
@@ -78,42 +73,22 @@
       "@cf/ibm-granite/granite-4.0-h-micro"
     ]
   },
-  "canonical_id": "@cf/ibm-granite/granite-4.0-h-micro",
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_window": 128000,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "cost": {
     "input": 0.017,
     "output": 0.11
   },
-  "family": "granite",
-  "last_updated": "2025-10-15",
-  "leaderboard_rank_estimated": "~620",
-  "max_output_tokens": 16384,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "granite-4-0-h-micro",
-  "name": "IBM Granite 4.0 H Micro",
-  "open_weights": false,
   "provider": "cloudflare-workers-ai",
   "provider_model_id": "@cf/ibm-granite/granite-4.0-h-micro",
   "provider_model_ids": [
     "@cf/ibm-granite/granite-4.0-h-micro"
   ],
-  "reasoning": false,
-  "release_date": "2025-10-15",
   "sources": [
     {
       "provider": "cloudflare-workers-ai",
       "raw_id": "@cf/ibm-granite/granite-4.0-h-micro",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": false
+  ]
 }

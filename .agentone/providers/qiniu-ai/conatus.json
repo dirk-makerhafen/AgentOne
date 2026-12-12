@@ -1,16 +1,12 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "qiniu/conatus-free"
-  ],
   "api_bases": [
     "https://api.qnaigc.com/v1/models"
   ],
-  "catalog_updated_at": "2026-11-24T03:40:45Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "context_length": 1000000,
   "created": 1792800000,
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~350",
   "max_tokens": 128000,
   "model": "conatus",
   "object": "model",
@@ -39,8 +35,5 @@
       "raw_id": "qiniu/conatus-free",
       "source": "provider-models-api"
     }
-  ],
-  "variants": [
-    "qiniu/conatus-free"
   ]
 }

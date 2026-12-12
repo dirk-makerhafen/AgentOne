@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "TEE/deepseek-v4.1-flash-1017-uncensored",
+    "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE",
+    "deepseek-v4-1-flash-1017-uncensored",
+    "deepseek-v4-1-flash-1017-uncensored-tee",
+    "deepseek/deepseek-v4.1-flash-1017-uncensored",
+    "deepseek/deepseek-v4.1-flash-1017-uncensored:thinking"
+  ],
+  "canonical_id": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "developer": "DeepSeek",
+  "release_date": "2026-12-12",
+  "slug": "deepseek-v4-1-flash-1017-uncensored",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "deepseek-v4-1-flash-1017-uncensored-tee"
+  ]
+}

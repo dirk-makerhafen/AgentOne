@@ -1,0 +1,32 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Llama 3.3 70B Magnum v4 SE Cirrus x1 SLERP",
+    "Llama-3.3-70B-Magnum-v4-SE-Cirrus-x1-SLERP",
+    "llama-3-3-70b-magnum-v4-se-cirrus-x1-slerp"
+  ],
+  "attachment": false,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32768,
+  "last_updated": "2025-07-26",
+  "leaderboard_rank_estimated": "~330",
+  "max_output_tokens": 16384,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Llama 3.3 70B Magnum v4 SE Cirrus x1 SLERP",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-07-26",
+  "slug": "llama-3-3-70b-magnum-v4-se-cirrus-x1-slerp",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": false,
+  "tool_call": false
+}

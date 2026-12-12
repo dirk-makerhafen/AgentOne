@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "olmocr2-7b-q8",
+    "richardyoung/olmocr2:7b-q8"
+  ],
+  "canonical_id": "richardyoung/olmocr2:7b-q8",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 4096,
+  "slug": "olmocr2-7b-q8",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

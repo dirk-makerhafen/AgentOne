@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Aion-RP Llama 3.1 8B",
-    "aion-labs/aion-rp-llama-3.1-8b"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://api.aionlabs.ai/v1"
@@ -64,14 +60,8 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 97,
-  "catalog_size_label": "Small",
-  "catalog_speed_rank": 4,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
-  "context_window": 32768,
-  "leaderboard_rank_estimated": "~540",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "model": "aion-rp-llama-3-1-8b",
-  "name": "Aion-RP Llama 3.1 8B",
   "provider": "aion-labs",
   "provider_model_id": "aion-labs/aion-rp-llama-3.1-8b",
   "provider_model_ids": [
@@ -84,6 +74,5 @@
       "raw_id": "aion-labs/aion-rp-llama-3.1-8b",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

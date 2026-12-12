@@ -1,21 +1,12 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Gemini 2.5 Flash TTS",
-    "gemini-2.5-flash-preview-tts"
-  ],
   "api_bases": [
     "https://generativelanguage.googleapis.com/v1beta"
   ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 214,
-  "catalog_size_label": "Flash",
-  "catalog_speed_rank": 214,
-  "catalog_updated_at": "2026-11-29T15:56:47Z",
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~300",
   "model": "gemini-2-5-flash-preview-tts",
-  "name": "Gemini 2.5 Flash TTS",
   "provider": "google-gemini",
   "provider_model_ids": [
     "gemini-2.5-flash-preview-tts"
@@ -54,9 +45,5 @@
       "raw_id": "gemini-2.5-flash-preview-tts",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "gemini-2.5-flash-preview-tts"
   ]
 }

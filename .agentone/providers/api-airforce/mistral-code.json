@@ -1,11 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "mistral-code-latest",
-    "mistral-code-latest (Api.Airforce)"
-  ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 89,
   "catalog_quirks": [
     {
       "body": "Api.Airforce Free grants 1,000 requests per day at 1 request per minute per account with per-model token caps and no card. The 21 listed routes returned matching model IDs on September 15. kimi-k2.7-code requires a paid plan; gpt-oss-120b, Mistral Large and Mistral Medium returned 503 and are excluded. Most routes are proxied Mistral free-plan models; treat them as sharing that upstream capacity.",
@@ -14,14 +9,9 @@
       "title": "Free plan is 1 request per minute"
     }
   ],
-  "catalog_size_label": "Medium",
-  "catalog_speed_rank": 8,
-  "catalog_updated_at": "2026-11-24T04:00:00Z",
-  "context_window": 256000,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~350",
   "model": "mistral-code",
-  "name": "mistral-code-latest (Api.Airforce)",
   "provider": "api-airforce",
   "provider_model_ids": [
     "mistral-code-latest"
@@ -74,9 +64,5 @@
       "raw_id": "mistral-code-latest",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "mistral-code-latest"
   ]
 }

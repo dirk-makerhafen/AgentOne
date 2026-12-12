@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "nemotron-3-5-embed-8b",
+  "provider": "runcrate",
+  "provider_model_id": "nvidia/Nemotron-3.5-Embed-8B-BF16",
+  "provider_model_ids": [
+    "nvidia/Nemotron-3.5-Embed-8B-BF16"
+  ],
+  "sources": [
+    {
+      "provider": "runcrate",
+      "raw_id": "nvidia/Nemotron-3.5-Embed-8B-BF16",
+      "source": "provider-models-api"
+    }
+  ]
+}

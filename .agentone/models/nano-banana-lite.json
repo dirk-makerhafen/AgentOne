@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Nano Banana Lite",
+    "nano-banana-lite",
+    "nano_banana_lite"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Nano Banana Lite",
+  "name": "Nano Banana Lite",
+  "slug": "nano-banana-lite",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

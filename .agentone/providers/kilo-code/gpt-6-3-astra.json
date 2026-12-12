@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1050000,
+  "model": "gpt-6-3-astra",
+  "name": "OpenAI: GPT-6.3 Astra (new)",
+  "provider": "kilo-code",
+  "provider_model_id": "openai/gpt-6.3-astra",
+  "provider_model_ids": [
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.3-astra-fast"
+  ],
+  "sources": [
+    {
+      "provider": "kilo-code",
+      "raw_id": "openai/gpt-6.3-astra",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "kilo-code",
+      "raw_id": "openai/gpt-6.3-astra-fast",
+      "source": "provider-models-api"
+    }
+  ]
+}

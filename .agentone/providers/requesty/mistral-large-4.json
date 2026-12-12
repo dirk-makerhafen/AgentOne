@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 524288,
+  "model": "mistral-large-4",
+  "provider": "requesty",
+  "provider_model_id": "mistral/mistral-large-4",
+  "provider_model_ids": [
+    "mistral/mistral-large-4"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "mistral/mistral-large-4",
+      "source": "provider-models-api"
+    }
+  ]
+}

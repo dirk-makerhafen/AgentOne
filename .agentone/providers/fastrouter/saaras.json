@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "saaras",
+  "provider": "fastrouter",
+  "provider_model_id": "sarvam/saaras:v3",
+  "provider_model_ids": [
+    "sarvam/saaras:v3"
+  ],
+  "sources": [
+    {
+      "provider": "fastrouter",
+      "raw_id": "sarvam/saaras:v3",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen Image 2.1 Turbo",
+    "Qwen: Qwen Image 2.1 Turbo",
+    "qwen-image-2-1",
+    "qwen-image-2-1-turbo",
+    "qwen-image-2.1-turbo",
+    "qwen/qwen-image-2.1-turbo"
+  ],
+  "canonical_id": "qwen/qwen-image-2.1-turbo",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 4096,
+  "description": "Qwen-Image 2.1 Turbo is the fast, lowest-cost tier of the Qwen-Image 2.1 series and the most balanced and cost-effective model in the Qwen-Image line, supporting both text-to-image (T2I) and image-to-image/editing (I2I). Image editing accepts up to 10 reference images, and the model can automatically decide whether to output a standard image or one with a transparent (alpha) channel based on the prompt. It generates 1-6 images per request, with output resolution from 512x512 up to 2048x2048 (PNG) and aspect ratios from 1:8 to 8:1. Negative prompts are not supported.",
+  "developer": "Alibaba Qwen",
+  "max_output_tokens": 4096,
+  "name": "Qwen: Qwen Image 2.1 Turbo",
+  "release_date": "2026-10-09",
+  "slug": "qwen-image-2-1",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "qwen-image-2-1-turbo"
+  ]
+}

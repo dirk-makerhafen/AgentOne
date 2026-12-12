@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Seedream 5 Pro",
+    "seedream5-pro",
+    "seedream5_pro"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Seedream 5 Pro",
+  "name": "Seedream 5 Pro",
+  "slug": "seedream5-pro",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

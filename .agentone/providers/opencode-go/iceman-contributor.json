@@ -1,14 +1,11 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Iceman Contributor Free",
-    "iceman-contributor-free"
-  ],
   "api": {
     "chat-completions": {
       "base_url": "https://opencode.ai/inference/go/openai/v1",
       "capabilities": {
         "tools": {
+          "async": false,
           "updates": []
         }
       },
@@ -34,7 +31,7 @@
       "supported": true
     }
   },
-  "catalog_updated_at": "2026-12-10T03:33:14Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "cost": {
     "text": {
       "input": {
@@ -48,8 +45,7 @@
       }
     }
   },
-  "created": 1795966407,
-  "description": "Stealth model, free for a limited time",
+  "created": 1797097474,
   "generated_from": "free-candidates",
   "go": {
     "featured": false,
@@ -58,23 +54,12 @@
     "training": true,
     "zdr": false
   },
-  "last_updated": "2026-10-24",
-  "leaderboard_rank_estimated": "~660",
   "limit": {
     "context": 262144,
     "output": 131072
   },
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "iceman-contributor",
   "object": "model",
-  "open_weights": false,
   "owned_by": "opencode",
   "provider": "opencode-go",
   "provider_model_ids": [
@@ -88,6 +73,7 @@
             "base_url": "https://opencode.ai/inference/go/openai/v1",
             "capabilities": {
               "tools": {
+                "async": false,
                 "updates": []
               }
             },
@@ -123,7 +109,7 @@
             }
           }
         },
-        "created": 1796873590,
+        "created": 1797097474,
         "description": "Stealth model, free for a limited time",
         "go": {
           "featured": false,
@@ -157,7 +143,6 @@
     ]
   },
   "recommended_api": "chat-completions",
-  "release_date": "2026-10-24",
   "sources": [
     {
       "provider": "opencode-go",
@@ -165,8 +150,5 @@
       "source": "provider-models-api"
     }
   ],
-  "type": "chat",
-  "variants": [
-    "iceman-contributor-free"
-  ]
+  "type": "chat"
 }

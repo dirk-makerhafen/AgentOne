@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "nuextract-3-8b",
+  "provider": "inpherio",
+  "provider_model_id": "nuextract:3.8b",
+  "provider_model_ids": [
+    "nuextract:3.8b"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "nuextract:3.8b",
+      "source": "provider-models-api"
+    }
+  ]
+}

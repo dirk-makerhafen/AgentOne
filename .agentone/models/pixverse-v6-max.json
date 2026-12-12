@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "pixverse-v6-max"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32768,
+  "description": "PixVerse V6 Max generates video from a text prompt, or from one image you attach, up to 15 seconds at 1080p with native synchronized audio. Prompts can run to 5,000 characters, with shot-by-shot direction. It accepts text and image input.\n\nPricing\nBilled per second of video, by resolution and audio.\n- 360p No audio: $0.0307/sec (1,022 pts/sec)\n- 360p With audio: $0.046/sec (1,533 pts/sec)\n- 540p No audio: $0.046/sec (1,533 pts/sec)\n- 540p With audio: $0.0562/sec (1,874 pts/sec)\n- 720p No audio: $0.0562/sec (1,874 pts/sec)\n- 720p With audio: $0.0767/sec (2,556 pts/sec)\n- 1080p No audio: $0.1124/sec (3,748 pts/sec)\n- 1080p With audio: $0.1431/sec (4,770 pts/sec)\n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2026-11-16",
+  "slug": "pixverse-v6-max",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

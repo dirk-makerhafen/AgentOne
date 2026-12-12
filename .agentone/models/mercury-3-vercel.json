@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "mercury-3-vercel"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Mercury 3 is Inception’s diffusion-based model for fast chat, coding, and agentic workflows, with a 1M-token context window and adjustable reasoning effort. Served through Vercel.",
+  "release_date": "2026-10-22",
+  "slug": "mercury-3-vercel",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

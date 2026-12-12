@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "@cf/ibm-granite/granite-4.0-h-micro",
+    "IBM Granite 4.0 H Micro",
+    "IBM: Granite 4.0 Micro",
+    "granite-4-0-h-micro",
+    "ibm-granite/granite-4.0-h-micro"
+  ],
+  "attachment": false,
+  "canonical_id": "@cf/ibm-granite/granite-4.0-h-micro",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "family": "granite",
+  "last_updated": "2025-10-15",
+  "leaderboard_rank_estimated": "~620",
+  "max_output_tokens": 16384,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "IBM Granite 4.0 H Micro",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-10-15",
+  "slug": "granite-4-0-h-micro",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": true,
+  "tool_call": false
+}

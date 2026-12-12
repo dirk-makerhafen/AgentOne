@@ -1,0 +1,30 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "cogito-2-1-671b",
+    "cogito-2.1:671b"
+  ],
+  "attachment": false,
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 163840,
+  "family": "cogito",
+  "last_updated": "2026-01-19",
+  "max_output_tokens": 32000,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "cogito-2.1:671b",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2025-11-19",
+  "slug": "cogito-2-1-671b",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "tool_call": true
+}

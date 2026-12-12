@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "ernie-light-dt-1-0-intl",
+  "provider": "nano-gpt",
+  "provider_model_id": "baidu/ernie-light-dt-1.0-intl",
+  "provider_model_ids": [
+    "baidu/ernie-light-dt-1.0-intl"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "baidu/ernie-light-dt-1.0-intl",
+      "source": "provider-models-api"
+    }
+  ]
+}

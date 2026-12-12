@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "syn-large",
+    "syn:large:vision"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 524288,
+  "description": "A massive 2.8T-parameter open-source model, on par with Claude Fable 5.1 and GPT-6-Astra. Supports vision on uploaded images.",
+  "name": "syn:large:vision",
+  "release_date": "2026-11-04",
+  "slug": "syn-large",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

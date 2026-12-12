@@ -1,0 +1,37 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "OpenAI: GPT Audio Mini",
+    "gpt-audio-mini",
+    "openai/gpt-audio-mini"
+  ],
+  "attachment": false,
+  "canonical_id": "openai/gpt-audio-mini",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "description": "A cost-efficient version of GPT Audio. The new snapshot features an upgraded decoder for more natural sounding voices and maintains better voice consistency. Input is priced at $0.60 per million...",
+  "last_updated": "2026-03-15",
+  "leaderboard_rank_estimated": "~450",
+  "max_output_tokens": 16384,
+  "modalities": {
+    "input": [
+      "audio",
+      "text"
+    ],
+    "output": [
+      "audio",
+      "text"
+    ]
+  },
+  "name": "OpenAI: GPT Audio Mini",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2026-01-20",
+  "slug": "gpt-audio-mini",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": false
+}

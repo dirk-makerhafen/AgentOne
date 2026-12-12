@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "cost": {
+    "input": 0.28,
+    "output": 1.14
+  },
+  "model": "deepseek-v3-0324",
+  "name": "DeepSeek V3 0324",
+  "provider": "jiekou",
+  "provider_model_id": "deepseek/deepseek-v3-0324",
+  "provider_model_ids": [
+    "deepseek/deepseek-v3-0324"
+  ],
+  "sources": [
+    {
+      "provider": "jiekou",
+      "raw_id": "deepseek/deepseek-v3-0324",
+      "source": "opencode-models-api"
+    }
+  ]
+}

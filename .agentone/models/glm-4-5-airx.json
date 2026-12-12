@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GLM-4.5 AirX",
+    "glm-4-5-airx",
+    "glm-4.5-airx"
+  ],
+  "attachment": false,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "description": "Enhanced GLM-4.5 Air variant.",
+  "family": "glm",
+  "last_updated": "2025-07-28",
+  "leaderboard_rank_estimated": "~205",
+  "max_output_tokens": 16384,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "GLM-4.5 AirX",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-07-28",
+  "slug": "glm-4-5-airx",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true
+}

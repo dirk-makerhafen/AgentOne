@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 163800,
+  "cost": {
+    "input": 0.3,
+    "output": 0.45
+  },
+  "max_output_tokens": 131100,
+  "model": "deepseek-v3-2",
+  "provider": "baseten",
+  "provider_model_id": "deepseek-ai/DeepSeek-V3.2",
+  "provider_model_ids": [
+    "deepseek-ai/DeepSeek-V3.2"
+  ],
+  "sources": [
+    {
+      "provider": "baseten",
+      "raw_id": "deepseek-ai/DeepSeek-V3.2",
+      "source": "opencode-models-api"
+    }
+  ]
+}

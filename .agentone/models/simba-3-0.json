@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Simba 3.0 (Speechify)",
+    "simba-3-0",
+    "simba-3.0"
+  ],
+  "catalog_intelligence_rank": 50,
+  "catalog_size_label": "TTS",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
+  "generated_from": "free-candidates",
+  "leaderboard_rank_estimated": "~500",
+  "name": "Simba 3.0 (Speechify)",
+  "slug": "simba-3-0",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-docs"
+  ],
+  "tool_call": false,
+  "variants": [
+    "simba-3.0"
+  ]
+}

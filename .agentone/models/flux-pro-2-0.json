@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Black Forest Labs: FLUX 2 Pro",
+    "black-forest-labs/flux-pro-2.0",
+    "flux-pro-2-0"
+  ],
+  "canonical_id": "black-forest-labs/flux-pro-2.0",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 4096,
+  "description": "FLUX.2 Pro (also styled as Flux-2-Pro or FLUX.2 [pro]) is a production-grade AI image generation and editing model developed by Black Forest Labs, released in November 2025 as the flagship of the FLUX.2 family. It excels in creating high-quality, photorealistic images up to 4 megapixels from text prompts, with advanced controls for editing, multi-reference image use (up to 8 references), and precise outputs suitable for commercial workflows like product photography, UI prototyping, and brand design.",
+  "max_output_tokens": 4096,
+  "name": "Black Forest Labs: FLUX 2 Pro",
+  "release_date": "2025-11-25",
+  "slug": "flux-pro-2-0",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

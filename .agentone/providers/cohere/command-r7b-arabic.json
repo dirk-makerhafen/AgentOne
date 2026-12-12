@@ -1,24 +1,13 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Command R7B Arabic",
-    "Command R7B Arabic (02-2025)",
-    "command-r7b-arabic-02-2025"
-  ],
   "api_bases": [
     "https://api.cohere.com/v2"
   ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 103,
-  "catalog_size_label": "Small",
-  "catalog_speed_rank": 6,
-  "catalog_updated_at": "2026-11-29T15:56:47Z",
-  "context_window": 128000,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~640",
   "modality_label": "Text",
   "model": "command-r7b-arabic",
-  "name": "Command R7B Arabic (02-2025)",
   "provider": "cohere",
   "provider_model_ids": [
     "command-r7b-arabic-02-2025"
@@ -75,9 +64,5 @@
       "raw_id": "command-r7b-arabic-02-2025",
       "source": "awesome-free-llm-apis"
     }
-  ],
-  "tool_call": true,
-  "variants": [
-    "command-r7b-arabic-02-2025"
   ]
 }

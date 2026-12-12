@@ -1,0 +1,40 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Nano Banana",
+    "Nano-Banana",
+    "google/nano-banana",
+    "nano-banana",
+    "nano_banana"
+  ],
+  "attachment": true,
+  "canonical_id": "google/nano-banana",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 65536,
+  "description": "Nano Banana",
+  "family": "nano-banana",
+  "last_updated": "2025-08-21",
+  "leaderboard_rank_estimated": "~260",
+  "max_output_tokens": 0,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text",
+      "image"
+    ]
+  },
+  "name": "Nano-Banana",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-08-21",
+  "slug": "nano-banana",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": false,
+  "tool_call": true
+}

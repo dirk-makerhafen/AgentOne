@@ -1,0 +1,49 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen Max",
+    "Qwen Max Latest",
+    "Qwen2.5-Max-2025-01-25",
+    "Qwen: Qwen-Max ",
+    "qwen-max",
+    "qwen-max-0125",
+    "qwen-max-2025-01-25",
+    "qwen-max-latest",
+    "qwen/qwen-max"
+  ],
+  "attachment": false,
+  "canonical_id": "qwen/qwen-max",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32768,
+  "description": "Alibaba's flagship Qwen model with vision and tool support.",
+  "developer": "Alibaba Qwen",
+  "family": "qwen",
+  "last_updated": "2026-03-15",
+  "leaderboard_id": "qwen2-5-max",
+  "leaderboard_rank": 450,
+  "max_output_tokens": 8192,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen: Qwen-Max ",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2024-04-03",
+  "slug": "qwen-max",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "qwen-max-0125",
+    "qwen-max-2025-01-25"
+  ]
+}

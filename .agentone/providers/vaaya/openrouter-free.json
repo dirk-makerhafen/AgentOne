@@ -1,0 +1,33 @@
+{
+  "_generated_by": "registry.catalog",
+  "api_bases": [
+    "https://vaaya.ai/api/llm/v1/models"
+  ],
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
+  "created": 1796860800,
+  "generated_from": "free-candidates",
+  "model": "openrouter-free",
+  "object": "model",
+  "owned_by": "openrouter",
+  "provider": "vaaya",
+  "provider_model_ids": [
+    "openrouter/free"
+  ],
+  "raw": {
+    "provider-models-api": [
+      {
+        "created": 1796860800,
+        "id": "openrouter/free",
+        "object": "model",
+        "owned_by": "openrouter"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "provider": "vaaya",
+      "raw_id": "openrouter/free",
+      "source": "provider-models-api"
+    }
+  ]
+}

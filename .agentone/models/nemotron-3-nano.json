@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "nemotron-3-nano",
+    "nemotron-3-nano:latest"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "description": "Nemotron-Nano-3-30B-A3B is a compact Mixture-of-Experts model optimized for efficient reasoning, chat, and coding, with strong multilingual support and long-context RAG and agent workflows.",
+  "leaderboard_rank_estimated": "~370",
+  "max_output_tokens": 256000,
+  "release_date": "2026-01-12",
+  "slug": "nemotron-3-nano",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

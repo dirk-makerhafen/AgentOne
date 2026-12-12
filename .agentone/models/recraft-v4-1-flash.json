@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Recraft V4.1 Flash",
+    "recraft-v4-1-flash",
+    "recraft-v4.1-flash"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Recraft's fast V4.1 raster image model for photography, illustration, and mixed-media compositions.",
+  "name": "Recraft V4.1 Flash",
+  "release_date": "2026-09-20",
+  "slug": "recraft-v4-1-flash",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

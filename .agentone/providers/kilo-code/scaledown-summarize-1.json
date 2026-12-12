@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "scaledown-summarize-1",
+  "provider": "kilo-code",
+  "provider_model_id": "scaledown/scaledown-summarize-1",
+  "provider_model_ids": [
+    "scaledown/scaledown-summarize-1"
+  ],
+  "sources": [
+    {
+      "provider": "kilo-code",
+      "raw_id": "scaledown/scaledown-summarize-1",
+      "source": "provider-models-api"
+    }
+  ]
+}

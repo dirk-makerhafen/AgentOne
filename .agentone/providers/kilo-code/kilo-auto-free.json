@@ -1,0 +1,305 @@
+{
+  "_generated_by": "registry.catalog",
+  "candidate_evidence": {
+    "aliases": [
+      "Auto Free"
+    ],
+    "api_bases": [
+      "https://api.kilo.ai/api/gateway",
+      "https://api.kilo.ai/api/gateway/v1/models"
+    ],
+    "facts": {
+      "architecture": {
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Other"
+      },
+      "autoRouting": {
+        "models": [
+          "meta/muse-ember-1.1:free",
+          "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "nvidia/nemotron-3.5-super-vl:free",
+          "recursive/flint-v1.1:free",
+          "reflection/beam-contributor"
+        ]
+      },
+      "catalog_enabled": true,
+      "catalog_intelligence_rank": 79,
+      "catalog_quirks": [
+        {
+          "body": "Routes anonymously — the catalog ships a keyless sentinel row and calls work with no account or key.",
+          "severity": "info",
+          "slug": "keyless-anonymous",
+          "title": "No API key required"
+        },
+        {
+          "body": "Kilo auto/free can route to reasoning models that spend 100+ internal reasoning tokens. Avoid tiny max_tokens or a request can finish by length with empty content.",
+          "severity": "info",
+          "slug": "kilo-auto-token-room",
+          "title": "Auto route needs token room"
+        }
+      ],
+      "catalog_size_label": "Medium",
+      "catalog_speed_rank": 10,
+      "context_length": 256000,
+      "created": 0,
+      "description": "Rotates through available free models. Limited capability and no credits required. [Learn more](https://kilo.ai/docs/code-with-ai/agents/auto-model)\n\n**Warning** Prompts may be logged by the upstream provider and used to improve their services. Not suitable for production or sensitive data workloads.",
+      "isFree": true,
+      "mayTrainOnYourPrompts": true,
+      "modality_label": "Text",
+      "preferredIndex": 1,
+      "pricing": {
+        "completion": "0",
+        "image": "0",
+        "input_cache_read": "0",
+        "input_cache_write": "0",
+        "internal_reasoning": "0",
+        "prompt": "0",
+        "request": "0",
+        "web_search": "0"
+      },
+      "quota_label": "free · 200/hr per IP",
+      "rate_limit_label": "200 req/hr",
+      "reasoning_vision_hint": false,
+      "supported_parameters": [
+        "max_tokens",
+        "temperature",
+        "tools",
+        "reasoning",
+        "include_reasoning"
+      ],
+      "top_provider": {
+        "context_length": 256000,
+        "is_moderated": false,
+        "max_completion_tokens": 32768
+      }
+    },
+    "raw": {
+      "awesome-free-llm-apis": [
+        {
+          "baseUrl": "https://api.kilo.ai/api/gateway",
+          "context": "256K",
+          "id": "kilo-auto/free",
+          "maxOutput": "32K",
+          "modality": "Text",
+          "name": "kilo-auto/free",
+          "platform": "Kilo Code",
+          "rateLimit": "200 req/hr"
+        }
+      ],
+      "freellmapi-catalog": [
+        {
+          "contextWindow": 256000,
+          "displayName": "Kilo Auto Free",
+          "enabled": true,
+          "intelligenceRank": 79,
+          "limits": {
+            "rpd": null,
+            "rpm": null,
+            "tpd": null,
+            "tpm": null
+          },
+          "modelId": "kilo-auto/free",
+          "monthlyTokenBudget": "free · 200/hr per IP",
+          "platform": "kilo",
+          "quirks": [
+            {
+              "body": "Routes anonymously — the catalog ships a keyless sentinel row and calls work with no account or key.",
+              "severity": "info",
+              "slug": "keyless-anonymous",
+              "title": "No API key required"
+            },
+            {
+              "body": "Kilo auto/free can route to reasoning models that spend 100+ internal reasoning tokens. Avoid tiny max_tokens or a request can finish by length with empty content.",
+              "severity": "info",
+              "slug": "kilo-auto-token-room",
+              "title": "Auto route needs token room"
+            }
+          ],
+          "quirks_resolved": [
+            {
+              "body": "Routes anonymously — the catalog ships a keyless sentinel row and calls work with no account or key.",
+              "severity": "info",
+              "slug": "keyless-anonymous",
+              "title": "No API key required"
+            },
+            {
+              "body": "Kilo auto/free can route to reasoning models that spend 100+ internal reasoning tokens. Avoid tiny max_tokens or a request can finish by length with empty content.",
+              "severity": "info",
+              "slug": "kilo-auto-token-room",
+              "title": "Auto route needs token room"
+            }
+          ],
+          "sizeLabel": "Medium",
+          "speedRank": 10,
+          "supportsTools": true,
+          "supportsVision": false
+        }
+      ],
+      "opencode-models-api": [
+        {
+          "attachment": false,
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "id": "kilo-auto/free",
+          "last_updated": "2026-03-15",
+          "limit": {
+            "context": 204800,
+            "output": 131072
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "name": "Kilo Auto Free",
+          "open_weights": false,
+          "reasoning": true,
+          "release_date": "2026-03-15",
+          "temperature": true,
+          "tool_call": true
+        },
+        {
+          "attachment": false,
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "id": "kilo/auto-free",
+          "last_updated": "2026-03-15",
+          "limit": {
+            "context": 204800,
+            "output": 131072
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "name": "Deprecated Kilo Auto Free",
+          "open_weights": false,
+          "reasoning": true,
+          "release_date": "2026-03-15",
+          "temperature": true,
+          "tool_call": true
+        }
+      ],
+      "provider-models-api": [
+        {
+          "architecture": {
+            "input_modalities": [
+              "text"
+            ],
+            "output_modalities": [
+              "text"
+            ],
+            "tokenizer": "Other"
+          },
+          "autoRouting": {
+            "models": [
+              "meta/muse-ember-1.1:free",
+              "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "nvidia/nemotron-3.5-super-vl:free",
+              "recursive/flint-v1.1:free",
+              "reflection/beam-contributor"
+            ]
+          },
+          "context_length": 256000,
+          "created": 0,
+          "description": "Rotates through available free models. Limited capability and no credits required. [Learn more](https://kilo.ai/docs/code-with-ai/agents/auto-model)\n\n**Warning** Prompts may be logged by the upstream provider and used to improve their services. Not suitable for production or sensitive data workloads.",
+          "id": "kilo-auto/free",
+          "inference_provider_ids": [],
+          "isFree": true,
+          "mayTrainOnYourPrompts": true,
+          "name": "Auto Free",
+          "opencode": {},
+          "preferredIndex": 1,
+          "pricing": {
+            "completion": "0",
+            "image": "0",
+            "input_cache_read": "0",
+            "input_cache_write": "0",
+            "internal_reasoning": "0",
+            "prompt": "0",
+            "request": "0",
+            "web_search": "0"
+          },
+          "supported_parameters": [
+            "max_tokens",
+            "temperature",
+            "tools",
+            "reasoning",
+            "include_reasoning"
+          ],
+          "top_provider": {
+            "context_length": 256000,
+            "is_moderated": false,
+            "max_completion_tokens": 32768
+          }
+        }
+      ]
+    },
+    "sources": [
+      {
+        "provider": "kilo-code",
+        "raw_id": "kilo-auto/free",
+        "source": "opencode-models-api"
+      },
+      {
+        "provider": "kilo-code",
+        "raw_id": "kilo/auto-free",
+        "source": "opencode-models-api"
+      },
+      {
+        "provider": "kilo",
+        "raw_id": "kilo-auto/free",
+        "source": "freellmapi-catalog"
+      },
+      {
+        "provider": "Kilo Code",
+        "raw_id": "kilo-auto/free",
+        "source": "awesome-free-llm-apis"
+      }
+    ],
+    "variants": [
+      "kilo-auto/free",
+      "kilo/auto-free"
+    ]
+  },
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
+  "cost": {
+    "input": 0,
+    "output": 0
+  },
+  "model": "kilo-auto-free",
+  "provider": "kilo-code",
+  "provider_model_id": "kilo-auto/free",
+  "provider_model_ids": [
+    "kilo-auto/free",
+    "kilo/auto-free"
+  ],
+  "sources": [
+    {
+      "provider": "kilo",
+      "raw_id": "kilo-auto/free",
+      "source": "opencode-models-api"
+    },
+    {
+      "provider": "kilo",
+      "raw_id": "kilo/auto-free",
+      "source": "opencode-models-api"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Hermes 4.3 36B",
+    "NousResearch/Hermes-4.3-36B",
+    "hermes-4-3-36b"
+  ],
+  "attachment": false,
+  "canonical_id": "NousResearch/Hermes-4.3-36B",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32768,
+  "family": "nousresearch",
+  "last_updated": "2026-01-10",
+  "leaderboard_rank_estimated": "~250",
+  "max_output_tokens": 8192,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Hermes 4.3 36B",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-12-29",
+  "slug": "hermes-4-3-36b",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": false,
+  "temperature": true,
+  "tool_call": false
+}

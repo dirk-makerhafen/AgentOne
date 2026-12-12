@@ -1,0 +1,26 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Riva Translate 4B Instruct v2 (NVIDIA NIM)",
+    "nvidia/riva-translate-4b-instruct-v2",
+    "riva-translate-4b",
+    "riva-translate-4b-instruct-v2"
+  ],
+  "canonical_id": "nvidia/riva-translate-4b-instruct-v2",
+  "catalog_intelligence_rank": 101,
+  "catalog_size_label": "Small",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32768,
+  "leaderboard_rank_estimated": "~610",
+  "name": "Riva Translate 4B Instruct v2 (NVIDIA NIM)",
+  "slug": "riva-translate-4b",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-models-api"
+  ],
+  "tool_call": false,
+  "variants": [
+    "riva-translate-4b-instruct-v2"
+  ]
+}

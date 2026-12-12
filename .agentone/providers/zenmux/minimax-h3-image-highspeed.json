@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "minimax-h3-image-highspeed",
+  "provider": "zenmux",
+  "provider_model_id": "minimax/minimax-h3-image-highspeed",
+  "provider_model_ids": [
+    "minimax/minimax-h3-image-highspeed"
+  ],
+  "sources": [
+    {
+      "provider": "zenmux",
+      "raw_id": "minimax/minimax-h3-image-highspeed",
+      "source": "provider-models-api"
+    }
+  ]
+}

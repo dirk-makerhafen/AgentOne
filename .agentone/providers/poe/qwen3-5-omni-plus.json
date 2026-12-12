@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "qwen3-5-omni-plus",
+  "provider": "poe",
+  "provider_model_id": "qwen3.5-omni-plus",
+  "provider_model_ids": [
+    "qwen3.5-omni-plus"
+  ],
+  "sources": [
+    {
+      "provider": "poe",
+      "raw_id": "qwen3.5-omni-plus",
+      "source": "provider-models-api"
+    }
+  ]
+}

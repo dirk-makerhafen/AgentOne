@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "ai-synthetic-video-detector",
+  "provider": "nvidia-nim",
+  "provider_model_id": "nvidia/ai-synthetic-video-detector",
+  "provider_model_ids": [
+    "nvidia/ai-synthetic-video-detector"
+  ],
+  "sources": [
+    {
+      "provider": "nvidia-nim",
+      "raw_id": "nvidia/ai-synthetic-video-detector",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "nemotron-3-ultra-550b-a55b0",
+    "nvidia/nemotron-3-ultra-550b-a55b0-free"
+  ],
+  "canonical_id": "nvidia/nemotron-3-ultra-550b-a55b0-free",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "leaderboard_rank_estimated": "~135",
+  "release_date": "2026-10-10",
+  "slug": "nemotron-3-ultra-550b-a55b0",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

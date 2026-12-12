@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "ember-1",
+  "provider": "nano-gpt",
+  "provider_model_id": "fireworks/ember-1",
+  "provider_model_ids": [
+    "fireworks/ember-1"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "fireworks/ember-1",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Grok Voice Transcribe 2.0",
+    "grok-voice-transcribe-2-0",
+    "grok-voice-transcribe-2.0"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Speech-to-text model with word-level timestamps, speaker diarization, multichannel audio, and streaming",
+  "last_updated": "2026-09-17",
+  "name": "Grok Voice Transcribe 2.0",
+  "release_date": "2026-09-17",
+  "slug": "grok-voice-transcribe-2-0",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

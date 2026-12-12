@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "DeepSeek V4.1 Flash Cyber",
+    "deepseek-v4-1-flash-cyber",
+    "deepseek-v4.1-flash-cyber"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1040000,
+  "description": "Abliterated DeepSeek V4.1 Flash 1017 for security tooling and agents, with fewer refusals, vision, tool calling, and a 1M-token context window. Enterprise plan only.",
+  "name": "DeepSeek V4.1 Flash Cyber",
+  "release_date": "2026-10-29",
+  "slug": "deepseek-v4-1-flash-cyber",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

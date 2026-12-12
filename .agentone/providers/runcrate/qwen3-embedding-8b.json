@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32768,
+  "model": "qwen3-embedding-8b",
+  "provider": "runcrate",
+  "provider_model_id": "Qwen/Qwen3-Embedding-8B",
+  "provider_model_ids": [
+    "Qwen/Qwen3-Embedding-8B"
+  ],
+  "sources": [
+    {
+      "provider": "runcrate",
+      "raw_id": "Qwen/Qwen3-Embedding-8B",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "kimi-dev-72b",
+    "moonshotai/Kimi-Dev-72B"
+  ],
+  "canonical_id": "moonshotai/Kimi-Dev-72B",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "kimi-dev-72b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

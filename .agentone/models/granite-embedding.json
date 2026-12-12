@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "granite-embedding",
+    "granite-embedding-278m",
+    "granite-embedding-30m",
+    "granite-embedding:278m",
+    "granite-embedding:30m"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "slug": "granite-embedding",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "granite-embedding-278m",
+    "granite-embedding-30m"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "gte-base",
+    "thenlper/gte-base"
+  ],
+  "canonical_id": "thenlper/gte-base",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "gte-base",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

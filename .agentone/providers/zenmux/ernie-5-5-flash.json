@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "model": "ernie-5-5-flash",
+  "provider": "zenmux",
+  "provider_model_id": "baidu/ernie-5.5-flash-preview",
+  "provider_model_ids": [
+    "baidu/ernie-5.5-flash-preview"
+  ],
+  "sources": [
+    {
+      "provider": "zenmux",
+      "raw_id": "baidu/ernie-5.5-flash-preview",
+      "source": "provider-models-api"
+    }
+  ]
+}

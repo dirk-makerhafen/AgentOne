@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen: Qwen Image 3.0 Pro",
+    "qwen-image-3-pro",
+    "qwen/qwen-image-3-pro"
+  ],
+  "canonical_id": "qwen/qwen-image-3-pro",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 4096,
+  "description": "Qwen-Image 3.0 Pro is the high-quality tier of the Qwen-Image 3.0 series, offering stronger text rendering, more realistic textures, and better semantic adherence for both text-to-image (T2I) and image-to-image/editing (I2I). Output resolution ranges from 512x512 up to 2048x2048 (PNG).",
+  "max_output_tokens": 4096,
+  "name": "Qwen: Qwen Image 3.0 Pro",
+  "release_date": "2026-08-05",
+  "slug": "qwen-image-3-pro",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

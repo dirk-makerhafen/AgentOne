@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "NVIDIA: Switchyard",
+    "nvidia/switchyard",
+    "switchyard"
+  ],
+  "canonical_id": "nvidia/switchyard",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Switchyard is an open-source model routing system that switches between multiple models to optimize the cost of requests. By default it will use OpenRouter market data to select the most...",
+  "name": "NVIDIA: Switchyard",
+  "release_date": "2026-09-21",
+  "slug": "switchyard",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

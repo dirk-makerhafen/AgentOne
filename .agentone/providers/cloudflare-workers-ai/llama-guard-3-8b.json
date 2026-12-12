@@ -1,14 +1,9 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "@cf/meta/llama-guard-3-8b",
-    "Llama Guard 3 8B (CF)"
-  ],
   "api_bases": [
     "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1"
   ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 103,
   "catalog_quirks": [
     {
       "body": "Cloudflare Workers AI authenticates with a combined credential in the form \"account_id:token\", not a bare token.",
@@ -17,14 +12,9 @@
       "title": "Key is account_id:token"
     }
   ],
-  "catalog_size_label": "Small",
-  "catalog_speed_rank": 8,
-  "catalog_updated_at": "2026-11-29T15:56:47Z",
-  "context_window": 131072,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~610",
   "model": "llama-guard-3-8b",
-  "name": "Llama Guard 3 8B (CF)",
   "provider": "cloudflare-workers-ai",
   "provider_model_ids": [
     "@cf/meta/llama-guard-3-8b"
@@ -76,9 +66,5 @@
       "raw_id": "@cf/meta/llama-guard-3-8b",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "@cf/meta/llama-guard-3-8b"
   ]
 }

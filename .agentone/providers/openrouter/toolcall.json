@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "ScaleDown: Toolcall (free)",
-    "scaledown/toolcall:free"
-  ],
   "api_bases": [
     "https://openrouter.ai/api/v1/models"
   ],
@@ -19,10 +15,9 @@
     "tokenizer": "Other"
   },
   "canonical_slug": "scaledown/toolcall-20261201",
-  "catalog_updated_at": "2026-12-06T22:39:32Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "context_length": 1000000,
   "created": 1796133865,
-  "description": "Toolcall is a Constrained Decoding Model (CDM) from ScaleDown. ScaleDown Toolcall is constrained to the tools you supply, so it never generates text or content: it only returns the tool...",
   "endpoints": [
     "/api/v1/chat/completions",
     "/api/v1/completions",
@@ -31,7 +26,6 @@
   ],
   "generated_from": "free-candidates",
   "is_open_weight": false,
-  "leaderboard_rank_estimated": "~600",
   "links": {
     "details": "/api/v1/models/scaledown/toolcall-20261201/endpoints"
   },
@@ -111,8 +105,5 @@
     "context_length": 1000000,
     "is_moderated": false,
     "max_completion_tokens": 900000
-  },
-  "variants": [
-    "scaledown/toolcall:free"
-  ]
+  }
 }

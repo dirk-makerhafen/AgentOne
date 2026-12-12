@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "AiHubmix-Phi-4-mini-reasoning",
+    "aihubmix-phi-4-mini",
+    "aihubmix-phi-4-mini-reasoning"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "aihubmix-phi-4-mini",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "aihubmix-phi-4-mini-reasoning"
+  ]
+}

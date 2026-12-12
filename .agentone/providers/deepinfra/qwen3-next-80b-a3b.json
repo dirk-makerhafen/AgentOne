@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "qwen3-next-80b-a3b",
+  "provider": "deepinfra",
+  "provider_model_id": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+  "provider_model_ids": [
+    "Qwen/Qwen3-Next-80B-A3B-Instruct"
+  ],
+  "sources": [
+    {
+      "provider": "deepinfra",
+      "raw_id": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "qwen-turbo-2024-11-01",
+  "provider": "aihubmix",
+  "provider_model_id": "qwen-turbo-2024-11-01",
+  "provider_model_ids": [
+    "qwen-turbo-2024-11-01"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "qwen-turbo-2024-11-01",
+      "source": "provider-models-api"
+    }
+  ]
+}

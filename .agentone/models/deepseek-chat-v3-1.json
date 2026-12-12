@@ -1,0 +1,38 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "DeepSeek-V3.1",
+    "DeepSeek: DeepSeek V3.1",
+    "deepseek-chat-v3-1",
+    "deepseek/deepseek-chat-v3.1"
+  ],
+  "attachment": false,
+  "canonical_id": "deepseek/deepseek-chat-v3.1",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 32768,
+  "description": "DeepSeek-V3.1 is a large hybrid reasoning model (671B parameters, 37B active) that supports both thinking and non-thinking modes via prompt templates. It extends the DeepSeek-V3 base with a two-phase long-context...",
+  "family": "deepseek",
+  "knowledge_cutoff": "2025-07",
+  "last_updated": "2025-08-21",
+  "max_output_tokens": 7168,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "DeepSeek: DeepSeek V3.1",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2025-08-21",
+  "slug": "deepseek-chat-v3-1",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true
+}

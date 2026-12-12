@@ -1,0 +1,30 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "rnj-1-8b",
+    "rnj-1:8b"
+  ],
+  "attachment": false,
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 32768,
+  "family": "rnj",
+  "last_updated": "2026-01-19",
+  "max_output_tokens": 4096,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "rnj-1:8b",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-12-06",
+  "slug": "rnj-1-8b",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "tool_call": true
+}

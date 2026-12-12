@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "seed-2-0-mini",
+  "name": "Seed 2.0 Mini (260428)",
+  "provider": "llmgateway",
+  "provider_model_id": "seed-2-0-mini-260428",
+  "provider_model_ids": [
+    "seed-2-0-mini-260428"
+  ],
+  "sources": [
+    {
+      "provider": "llmgateway",
+      "raw_id": "seed-2-0-mini-260428",
+      "source": "provider-models-api"
+    }
+  ]
+}

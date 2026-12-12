@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 163840,
+  "cost": {
+    "input": 0.2,
+    "output": 0.8
+  },
+  "max_output_tokens": 163840,
+  "model": "deepseek-chat-v3-1",
+  "name": "DeepSeek-V3.1",
+  "provider": "openrouter",
+  "provider_model_id": "deepseek/deepseek-chat-v3.1",
+  "provider_model_ids": [
+    "deepseek/deepseek-chat-v3.1"
+  ],
+  "sources": [
+    {
+      "provider": "openrouter",
+      "raw_id": "deepseek/deepseek-chat-v3.1",
+      "source": "opencode-models-api"
+    }
+  ]
+}

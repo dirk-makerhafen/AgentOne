@@ -1,0 +1,35 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Agentic Chat (GPT-5.4 Nano)",
+    "duo-chat-gpt-5-4-nano"
+  ],
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
+  "context_window": 400000,
+  "family": "gpt-nano",
+  "generated_from": "free-candidates",
+  "knowledge_cutoff": "2025-08-31",
+  "last_updated": "2026-03-17",
+  "leaderboard_rank": 251,
+  "max_output_tokens": 128000,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Agentic Chat (GPT-5.4 Nano)",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2026-03-17",
+  "slug": "duo-chat-gpt-5-4-nano",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": true,
+  "temperature": false,
+  "tool_call": true
+}

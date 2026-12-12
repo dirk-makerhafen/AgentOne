@@ -1,0 +1,34 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GPT-5.2-Instant",
+    "gpt-5-2-instant",
+    "openai/gpt-5.2-instant"
+  ],
+  "attachment": true,
+  "canonical_id": "openai/gpt-5.2-instant",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "last_updated": "2025-12-11",
+  "leaderboard_rank": 58,
+  "max_output_tokens": 16384,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "GPT-5.2-Instant",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-12-11",
+  "slug": "gpt-5-2-instant",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": false,
+  "tool_call": true
+}

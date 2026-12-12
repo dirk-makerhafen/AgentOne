@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "command",
+  "provider": "aihubmix",
+  "provider_model_id": "command",
+  "provider_model_ids": [
+    "command"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "command",
+      "source": "provider-models-api"
+    }
+  ]
+}

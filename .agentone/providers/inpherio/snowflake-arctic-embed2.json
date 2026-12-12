@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "snowflake-arctic-embed2",
+  "provider": "inpherio",
+  "provider_model_id": "snowflake-arctic-embed2:latest",
+  "provider_model_ids": [
+    "snowflake-arctic-embed2:latest"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "snowflake-arctic-embed2:latest",
+      "source": "provider-models-api"
+    }
+  ]
+}

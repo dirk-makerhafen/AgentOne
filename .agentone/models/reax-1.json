@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "REAX 1 (earlier version)",
+    "reax-1"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 8192,
+  "description": "Earlier REAX generation; the newest is REAX 1.4 (preview) on decisionmodels.io. REAX 1: open 27B typed-decision model by Decision Models (Apache-2.0); noul/choice/score answers with probabilities. Text only, up to 3 questions per request. Output tokens free.",
+  "name": "REAX 1 (earlier version)",
+  "release_date": "2026-11-24",
+  "slug": "reax-1",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

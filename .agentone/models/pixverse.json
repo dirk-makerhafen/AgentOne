@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "pixverse",
+    "pixverse-v5",
+    "pixverse-v5-6",
+    "pixverse-v5.6"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "PixVerse v5.6 is capable of creating high-quality videos from text prompts alone or by animating uploaded images (1 or 2 frames). It supports resolutions up to 1080p, multiple aspect ratios, durations of 5–10 seconds, optional synchronized audio, and the ability to control style presets, thinking mode, negative prompts, and seed-based reproducibility.\n\nParameter controls available:\n1. Basic\n- Default: text-to-video (no images needed)\n- If animating from image(s): attach 1 image (first frame) or 2 images (first + last frame)\n- Attached Images [Frames | Reference images]` Reference images carries 1 to 7 attached images into a new scene (default: Frames)\n- Resolution [360p | 540p | 720p | 1080p]` (default: 540p)\n- Aspect ratio [16:9 | 4:3 | 1:1 | 3:4 | 9:16]` (default: 16:9) (ignored for image input)\n- Audio [true | false]` generate synchronized audio (default: false)\n\n2. Timing and Randomness\n- Duration [5 | 8 | 10]` seconds (default: 5; 10s not available at 1080p)\n- Seed [0-2147483647]` for reproducible results (omit for random)\n\n3. Advanced\n- Style [none | anime | 3d_animation | clay | comic | cyberpunk]` visual style preset (default: none)\n- Thinking [auto | enabled | disabled]` enhanced reasoning during generation (default: auto)\n- Negative prompt \"blurry, low quality, distorted\"` content to exclude (max 2048 chars)\n\nInput Limits & Requirements:\n- Prompt length: 5,000 characters max (negative prompt: 2,048)\n- Image inputs: JPEG, PNG, WEBP, or HEIC only. Max 20MB per file. Images below 300x300 are automatically upscaled; images above 4000x4000 are automatically downscaled.",
+  "release_date": "2026-02-21",
+  "slug": "pixverse",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "pixverse-v5",
+    "pixverse-v5-6"
+  ]
+}

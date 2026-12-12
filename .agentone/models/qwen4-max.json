@@ -1,0 +1,27 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen/Qwen4-Max",
+    "Qwen4 Max",
+    "Qwen4-Max",
+    "Qwen: Qwen4 Max",
+    "Qwen: Qwen4-Max",
+    "fireworks/qwen4-max",
+    "qwen/qwen4-max",
+    "qwen/qwen4-max:thinking",
+    "qwen4-max"
+  ],
+  "canonical_id": "Qwen/Qwen4-Max",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Qwen4-Max is Alibaba's flagship 2.4-trillion-parameter MoE reasoning model with native image and video understanding and a 1M token context window, built for long-horizon agentic work, advanced coding, and complex reasoning.",
+  "knowledge_cutoff": "2026-01-01",
+  "last_updated": "2026-11-16",
+  "max_output_tokens": 262144,
+  "name": "Qwen4 Max",
+  "release_date": "2026-11-21",
+  "slug": "qwen4-max",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

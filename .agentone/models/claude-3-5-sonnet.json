@@ -1,0 +1,47 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Anthropic: Claude 3.5 Sonnet",
+    "Claude 3.5 Sonnet",
+    "Claude 3.5 Sonnet Old",
+    "anthropic/claude-3.5-sonnet",
+    "claude-3-5-sonnet",
+    "claude-3-5-sonnet-20240620",
+    "claude-3-5-sonnet-20241022",
+    "claude-3.5-sonnet"
+  ],
+  "attachment": true,
+  "canonical_id": "anthropic/claude-3.5-sonnet",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 200000,
+  "developer": "Anthropic",
+  "last_updated": "2026-03-15",
+  "leaderboard_id": "claude-3-5-sonnet-20241022",
+  "leaderboard_rank": 187,
+  "max_output_tokens": 8192,
+  "modalities": {
+    "input": [
+      "image",
+      "pdf",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Anthropic: Claude 3.5 Sonnet",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2024-10-22",
+  "slug": "claude-3-5-sonnet",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "claude-3-5-sonnet-20240620",
+    "claude-3-5-sonnet-20241022"
+  ]
+}

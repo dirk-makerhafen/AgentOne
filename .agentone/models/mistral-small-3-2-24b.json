@@ -1,0 +1,55 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Mistral Small 3.2 24B 2506",
+    "Mistral Small 3.2 24B Instruct",
+    "Mistral Small 3.2 24B Instruct (2506)",
+    "Mistral Small 3.2 24B Instruct 2506",
+    "Mistral-Small-3.2-24B-Instruct-2506",
+    "Mistral: Mistral Small 3.2 24B",
+    "Mistral: Mistral Small 3.2 24B Instruct 2506",
+    "chutesai/Mistral-Small-3.2-24B-Instruct-2506",
+    "mistral-small-3-2-24b",
+    "mistral-small-3-2-24b-instruct",
+    "mistral-small-3-2-24b-instruct-2506",
+    "mistral-small-3.2-24b-instruct-2506",
+    "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+    "mistralai/mistral-small-3.2-24b-instruct",
+    "mistralai/mistral-small-3.2-24b-instruct-2506"
+  ],
+  "attachment": false,
+  "canonical_id": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32000,
+  "description": "Mistral-Small-3.2-24B-Instruct-2506 is an updated 24B parameter model from Mistral optimized for instruction following, repetition reduction, and improved function calling. Compared to the 3.1 release, version 3.2 significantly improves accuracy on...",
+  "developer": "Mistral AI",
+  "family": "mistral-small",
+  "knowledge_cutoff": "2025-09",
+  "last_updated": "2025-10-01",
+  "leaderboard_rank": 382,
+  "max_output_tokens": 8192,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Mistral-Small-3.2-24B-Instruct-2506",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2025-10-01",
+  "slug": "mistral-small-3-2-24b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "mistral-small-3-2-24b-instruct",
+    "mistral-small-3-2-24b-instruct-2506"
+  ]
+}

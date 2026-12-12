@@ -1,0 +1,38 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "@cf/qwen/qwen3-embedding-0.6b",
+    "Qwen/Qwen3-Embedding-0.6B",
+    "Qwen3 Embedding 0.6B",
+    "alibaba/qwen3-embedding-0.6b",
+    "qwen3-embedding-0-6b",
+    "qwen3-embedding:0.6b"
+  ],
+  "attachment": false,
+  "canonical_id": "@cf/qwen/qwen3-embedding-0.6b",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 128000,
+  "family": "qwen",
+  "last_updated": "2025-11-14",
+  "leaderboard_rank_estimated": "~700",
+  "max_output_tokens": 16384,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen3 Embedding 0.6B",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-11-14",
+  "slug": "qwen3-embedding-0-6b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": false
+}

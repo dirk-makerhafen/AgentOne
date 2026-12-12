@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gpt-oss-safeguard",
+  "provider": "cortecs",
+  "provider_model_id": "gpt-oss-safeguard:latest",
+  "provider_model_ids": [
+    "gpt-oss-safeguard:latest"
+  ],
+  "sources": [
+    {
+      "provider": "cortecs",
+      "raw_id": "gpt-oss-safeguard:latest",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "chatglm-lite",
+    "chatglm_lite"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "chatglm-lite",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

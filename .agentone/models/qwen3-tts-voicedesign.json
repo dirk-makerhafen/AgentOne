@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen/Qwen3-TTS-VoiceDesign",
+    "qwen3-tts-voicedesign"
+  ],
+  "canonical_id": "Qwen/Qwen3-TTS-VoiceDesign",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "qwen3-tts-voicedesign",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "OpenAI: GPT Realtime 1.5",
+    "gpt-realtime-1-5",
+    "openai/gpt-realtime-1.5"
+  ],
+  "canonical_id": "openai/gpt-realtime-1.5",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32000,
+  "description": "GPT Realtime 1.5 is OpenAI's flagship low-latency, speech-to-speech model optimized for live conversational systems, voice agents, and customer support, using persistent streaming sessions via the Realtime API (WebRTC/WebSocket).",
+  "max_output_tokens": 4096,
+  "name": "OpenAI: GPT Realtime 1.5",
+  "release_date": "2026-02-23",
+  "slug": "gpt-realtime-1-5",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Anthropic: Claude Haiku Latest",
+    "anthropic/claude-haiku-latest",
+    "claude-haiku",
+    "~anthropic/claude-haiku-latest"
+  ],
+  "canonical_id": "~anthropic/claude-haiku-latest",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "This model always redirects to the latest model in the Claude Haiku family.\n\nThis alias currently points to Anthropic: Claude Haiku 5.5 (`anthropic/claude-haiku-5.5`).",
+  "max_output_tokens": 128000,
+  "name": "Anthropic: Claude Haiku Latest",
+  "release_date": "2026-04-27",
+  "slug": "claude-haiku",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

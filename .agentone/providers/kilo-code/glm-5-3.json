@@ -1,0 +1,26 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "max_output_tokens": 262144,
+  "model": "glm-5-3",
+  "name": "Z.ai: GLM 5.3 Fast",
+  "provider": "kilo-code",
+  "provider_model_id": "z-ai/glm-5.3-fast",
+  "provider_model_ids": [
+    "z-ai/glm-5.3-fast",
+    "z-ai/glm-5.3"
+  ],
+  "sources": [
+    {
+      "provider": "kilo-code",
+      "raw_id": "z-ai/glm-5.3",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "kilo-code",
+      "raw_id": "z-ai/glm-5.3-fast",
+      "source": "provider-models-api"
+    }
+  ]
+}

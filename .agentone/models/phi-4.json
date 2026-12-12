@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "microsoft/phi-4",
+    "phi-4"
+  ],
+  "canonical_id": "microsoft/phi-4",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "phi-4",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

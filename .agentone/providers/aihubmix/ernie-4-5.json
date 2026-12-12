@@ -1,0 +1,29 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "ernie-4-5",
+  "provider": "aihubmix",
+  "provider_model_id": "ernie-4.5-turbo-latest",
+  "provider_model_ids": [
+    "ernie-4.5-turbo-latest",
+    "ernie-4.5",
+    "ernie-4.5-turbo-128k-preview"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "ernie-4.5",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "aihubmix",
+      "raw_id": "ernie-4.5-turbo-128k-preview",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "aihubmix",
+      "raw_id": "ernie-4.5-turbo-latest",
+      "source": "provider-models-api"
+    }
+  ]
+}

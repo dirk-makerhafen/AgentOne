@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "seedream-5-0-lite-el",
+    "seedream-5.0-lite-el"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Seedream 5.0 Lite is ByteDance’s unified multimodal image-generation model, designed to think through prompts before rendering and offering stronger understanding, reasoning, and image quality. It supports both text-to-image and image-to-image creation, with features like high-resolution output, and consistent results for detailed scenes, editing, and branded visuals.\nThis model is served from Malaysia.\n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2026-04-20",
+  "slug": "seedream-5-0-lite-el",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

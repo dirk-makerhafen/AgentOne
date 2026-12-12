@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "openrouter-auto-beta",
+  "name": "Auto Router (Beta)",
+  "provider": "openrouter",
+  "provider_model_id": "openrouter/auto-beta",
+  "provider_model_ids": [
+    "openrouter/auto-beta"
+  ],
+  "sources": [
+    {
+      "provider": "openrouter",
+      "raw_id": "openrouter/auto-beta",
+      "source": "provider-models-api"
+    }
+  ]
+}

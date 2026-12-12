@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "gpt-6",
+    "gpt-6:latest"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "GPT-6 Sol is a balanced mid-tier model offering strong coding, data analysis, and multi-step reasoning capabilities.",
+  "max_output_tokens": 128000,
+  "release_date": "2026-09-23",
+  "slug": "gpt-6",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

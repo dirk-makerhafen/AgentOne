@@ -1,0 +1,29 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 164000,
+  "cost": {
+    "input": 0.26,
+    "output": 0.38
+  },
+  "max_output_tokens": 164000,
+  "model": "deepseek-v3-2",
+  "provider": "meganova",
+  "provider_model_id": "deepseek-ai/DeepSeek-V3.2",
+  "provider_model_ids": [
+    "deepseek-ai/DeepSeek-V3.2",
+    "deepseek-ai/DeepSeek-V3.2-Exp"
+  ],
+  "sources": [
+    {
+      "provider": "meganova",
+      "raw_id": "deepseek-ai/DeepSeek-V3.2",
+      "source": "opencode-models-api"
+    },
+    {
+      "provider": "meganova",
+      "raw_id": "deepseek-ai/DeepSeek-V3.2-Exp",
+      "source": "opencode-models-api"
+    }
+  ]
+}

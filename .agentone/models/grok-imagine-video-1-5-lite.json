@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Grok Imagine Video 1.5 Lite",
+    "grok-imagine-video-1-5-lite",
+    "grok-imagine-video-1.5-lite"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 2000,
+  "description": "xAI's lightweight video generation model. Creates videos from a text prompt or an input image at a low per-second price. Served from us-east-1 and us-west-2.",
+  "last_updated": "2026-10-01",
+  "name": "Grok Imagine Video 1.5 Lite",
+  "release_date": "2026-10-08",
+  "slug": "grok-imagine-video-1-5-lite",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

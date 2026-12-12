@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "seedream-5-0-lite",
+  "provider": "llmgateway",
+  "provider_model_id": "seedream-5-0-lite",
+  "provider_model_ids": [
+    "seedream-5-0-lite"
+  ],
+  "sources": [
+    {
+      "provider": "llmgateway",
+      "raw_id": "seedream-5-0-lite",
+      "source": "provider-models-api"
+    }
+  ]
+}

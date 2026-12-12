@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "exa-answer"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32000,
+  "description": "Get a quick LLM-style answer to a question informed by Exa search results. \n\nFor more in-depth results, consider using the following endpoint: https://poe.com/Exa-Research\n\nSupported file type upload: PDF, TXT, PNG, JPG, JPEG\nAudio and video file upload is not supported.\n\nParameter Controls Available:\n- Include source text snippets. Toggle `on` to show text snippets under each source citation. This is set to `off` by default.",
+  "release_date": "2025-11-26",
+  "slug": "exa-answer",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

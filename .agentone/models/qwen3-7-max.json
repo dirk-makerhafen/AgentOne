@@ -1,0 +1,26 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen/Qwen3.7-Max",
+    "Qwen3.7 Max",
+    "Qwen3.7-Max",
+    "Qwen: Qwen3.7 Max",
+    "Qwen: Qwen3.7-Max",
+    "alibaba/qwen3.7-max",
+    "qwen/qwen3.7-max",
+    "qwen/qwen3.7-max:thinking",
+    "qwen3-7-max",
+    "qwen3.7-max"
+  ],
+  "canonical_id": "Qwen/Qwen3.7-Max",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 256000,
+  "description": "Qwen3.7-Max is the largest and most capable model in the Qwen3.7 series, a next-generation flagship designed for agent-centric work.",
+  "max_output_tokens": 131072,
+  "name": "Qwen: Qwen3.7 Max",
+  "release_date": "2026-05-21",
+  "slug": "qwen3-7-max",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

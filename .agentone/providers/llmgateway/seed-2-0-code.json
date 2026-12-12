@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "model": "seed-2-0-code",
+  "name": "Seed 2.0 Code Preview (260328)",
+  "provider": "llmgateway",
+  "provider_model_id": "seed-2-0-code-preview-260328",
+  "provider_model_ids": [
+    "seed-2-0-code-preview-260328"
+  ],
+  "sources": [
+    {
+      "provider": "llmgateway",
+      "raw_id": "seed-2-0-code-preview-260328",
+      "source": "provider-models-api"
+    }
+  ]
+}

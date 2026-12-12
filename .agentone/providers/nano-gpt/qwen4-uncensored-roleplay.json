@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "qwen4-uncensored-roleplay",
+  "provider": "nano-gpt",
+  "provider_model_id": "routerhub/qwen4-uncensored-roleplay",
+  "provider_model_ids": [
+    "routerhub/qwen4-uncensored-roleplay"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "routerhub/qwen4-uncensored-roleplay",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "bedrock/claude-opus-5@ap-southeast-2",
+    "claude-opus-5-ap-southeast-2"
+  ],
+  "canonical_id": "bedrock/claude-opus-5@ap-southeast-2",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Opus 5 is the most capable model in Anthropic's Opus family, built for long running, asynchronous agents operating with full autonomy. It advances the coding and agentic strengths of Opus 4.8 with stronger planning, more reliable execution across extended multi step workflows, and better judgment on when to act and when to escalate. It excels in asynchronous agent pipelines spanning large codebases, multi stage debugging, and end to end project orchestration. Beyond coding, Opus 5 delivers frontier knowledge work, from drafting documents and building presentations to deep data analysis, and maintains coherence across very long outputs and extended sessions, making it the default choice for work that requires persistence, judgment, and follow through.",
+  "max_output_tokens": 128000,
+  "release_date": "2026-07-24",
+  "slug": "claude-opus-5-ap-southeast-2",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

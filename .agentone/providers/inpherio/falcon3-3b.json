@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "falcon3-3b",
+  "provider": "inpherio",
+  "provider_model_id": "falcon3:3b",
+  "provider_model_ids": [
+    "falcon3:3b"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "falcon3:3b",
+      "source": "provider-models-api"
+    }
+  ]
+}

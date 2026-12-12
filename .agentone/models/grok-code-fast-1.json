@@ -1,0 +1,41 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Grok Code Fast 1",
+    "grok-code-fast-1",
+    "x-AI/Grok-Code-Fast 1",
+    "x-ai/grok-code-fast-1",
+    "xAI: Grok Code Fast 1",
+    "xai/grok-code-fast-1"
+  ],
+  "attachment": true,
+  "canonical_id": "x-ai/grok-code-fast-1",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 256000,
+  "family": "grok",
+  "knowledge_cutoff": "2025-08",
+  "last_updated": "2025-09-01",
+  "leaderboard_rank": 394,
+  "max_output_tokens": 16384,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Grok Code Fast 1",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-09-01",
+  "slug": "grok-code-fast-1",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true
+}

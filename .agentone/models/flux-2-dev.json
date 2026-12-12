@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "@cf/black-forest-labs/flux-2-dev",
+    "FLUX.2 Dev",
+    "black-forest-labs/FLUX-2-dev",
+    "black-forest-labs/FLUX.2-dev",
+    "flux-2-dev"
+  ],
+  "canonical_id": "black-forest-labs/FLUX-2-dev",
+  "catalog_intelligence_rank": 209,
+  "catalog_size_label": "Image",
+  "catalog_speed_rank": 209,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Open-weight image gen (32B) model, derived from the FLUX.2 base model. The most powerful open-weight image generation and editing model available today, combining text-to-image synthesis and image editing with multiple input images in a single checkpoint.\n\nOptional parameters:\nSet aspect ratio. Select from (16:9, 4:3, 1:1, 3:4, 9:16). It is set to 4:3 aspect ratio as default.",
+  "leaderboard_rank_estimated": "~460",
+  "name": "FLUX.2 Dev",
+  "release_date": "2025-11-25",
+  "slug": "flux-2-dev",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-models-api"
+  ],
+  "tool_call": false
+}

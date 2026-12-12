@@ -1,0 +1,11 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "olmoe-7b-colibri"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "olmoe-7b-colibri",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

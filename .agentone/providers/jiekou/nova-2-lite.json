@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 1000000,
+  "model": "nova-2-lite",
+  "name": "nova-2-Lite",
+  "provider": "jiekou",
+  "provider_model_id": "nova-2-Lite",
+  "provider_model_ids": [
+    "nova-2-Lite"
+  ],
+  "sources": [
+    {
+      "provider": "jiekou",
+      "raw_id": "nova-2-Lite",
+      "source": "provider-models-api"
+    }
+  ]
+}

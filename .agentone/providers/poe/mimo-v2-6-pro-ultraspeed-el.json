@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "mimo-v2-6-pro-ultraspeed-el",
+  "provider": "poe",
+  "provider_model_id": "mimo-v2.6-pro-ultraspeed-el",
+  "provider_model_ids": [
+    "mimo-v2.6-pro-ultraspeed-el"
+  ],
+  "sources": [
+    {
+      "provider": "poe",
+      "raw_id": "mimo-v2.6-pro-ultraspeed-el",
+      "source": "provider-models-api"
+    }
+  ]
+}

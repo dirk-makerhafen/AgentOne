@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen: Qwen3 VL Rerank",
+    "qwen/qwen3-vl-rerank",
+    "qwen3-vl-rerank"
+  ],
+  "canonical_id": "qwen/qwen3-vl-rerank",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "name": "Qwen: Qwen3 VL Rerank",
+  "release_date": "2026-01-08",
+  "slug": "qwen3-vl-rerank",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

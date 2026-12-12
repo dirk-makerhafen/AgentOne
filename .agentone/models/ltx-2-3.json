@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Lightricks/LTX-2.3-Fast",
+    "ltx-2-3",
+    "ltx-2-3-fast"
+  ],
+  "canonical_id": "Lightricks/LTX-2.3-Fast",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "ltx-2-3",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "ltx-2-3-fast"
+  ]
+}

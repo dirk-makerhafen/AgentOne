@@ -1,0 +1,46 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen/Qwen3.8-Max",
+    "Qwen/Qwen3.8-Max-0902",
+    "Qwen/Qwen3.8-Max-Preview",
+    "Qwen3.8 Max",
+    "Qwen3.8-Max-Preview",
+    "Qwen: Qwen 3.8 Max",
+    "Qwen: Qwen3.8 Max",
+    "Qwen: Qwen3.8 Max (0902)",
+    "Qwen: Qwen3.8 Max (0902) (batch)",
+    "Qwen: Qwen3.8-Max",
+    "Qwen: Qwen3.8-Max-0902",
+    "alibaba/qwen3.8-max",
+    "fireworks/qwen3.8-max",
+    "qwen/qwen3.8-max",
+    "qwen/qwen3.8-max-0902",
+    "qwen/qwen3.8-max-0902:batch",
+    "qwen/qwen3.8-max:thinking",
+    "qwen3-8-max",
+    "qwen3-8-max-0902",
+    "qwen3-8-max-2026-09-02",
+    "qwen3.8-max",
+    "qwen3.8-max-0902",
+    "qwen3.8-max-2026-09-02"
+  ],
+  "canonical_id": "Qwen/Qwen3.8-Max-0902",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Qwen3.8-Max is Alibaba's flagship 2.4-trillion-parameter MoE model with native multimodal understanding and a 1M token context window. It excels at long-horizon agentic tasks, advanced coding, and complex reasoning with configurable thinking effort.",
+  "developer": "Alibaba Qwen",
+  "knowledge_cutoff": "2025-07-01",
+  "last_updated": "2026-08-03",
+  "max_output_tokens": 131072,
+  "name": "Qwen3.8 Max",
+  "release_date": "2026-10-20",
+  "slug": "qwen3-8-max",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "qwen3-8-max-0902",
+    "qwen3-8-max-2026-09-02"
+  ]
+}

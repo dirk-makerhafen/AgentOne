@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "muse-glimmer-30b",
+  "provider": "huggingface",
+  "provider_model_id": "meta-models/Muse-Glimmer-30B",
+  "provider_model_ids": [
+    "meta-models/Muse-Glimmer-30B"
+  ],
+  "sources": [
+    {
+      "provider": "huggingface",
+      "raw_id": "meta-models/Muse-Glimmer-30B",
+      "source": "provider-models-api"
+    }
+  ]
+}

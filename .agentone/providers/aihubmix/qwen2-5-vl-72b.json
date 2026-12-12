@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "qwen2-5-vl-72b",
+  "provider": "aihubmix",
+  "provider_model_id": "Qwen/Qwen2.5-VL-72B-Instruct",
+  "provider_model_ids": [
+    "Qwen/Qwen2.5-VL-72B-Instruct",
+    "qwen2.5-vl-72b-instruct"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "Qwen/Qwen2.5-VL-72B-Instruct",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "aihubmix",
+      "raw_id": "qwen2.5-vl-72b-instruct",
+      "source": "provider-models-api"
+    }
+  ]
+}

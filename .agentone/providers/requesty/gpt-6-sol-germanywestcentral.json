@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gpt-6-sol-germanywestcentral",
+  "provider": "requesty",
+  "provider_model_id": "azure/gpt-6-sol@germanywestcentral",
+  "provider_model_ids": [
+    "azure/gpt-6-sol@germanywestcentral"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "azure/gpt-6-sol@germanywestcentral",
+      "source": "provider-models-api"
+    }
+  ]
+}

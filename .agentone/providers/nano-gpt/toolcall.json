@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "toolcall",
+  "provider": "nano-gpt",
+  "provider_model_id": "scaledown/toolcall",
+  "provider_model_ids": [
+    "scaledown/toolcall"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "scaledown/toolcall",
+      "source": "provider-models-api"
+    }
+  ]
+}

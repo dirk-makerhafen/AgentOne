@@ -1,14 +1,11 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "MiMo-V2.6-Flash Free",
-    "mimo-v2.6-flash-free"
-  ],
   "api": {
     "chat-completions": {
       "base_url": "https://opencode.ai/inference/openai/v1",
       "capabilities": {
         "tools": {
+          "async": false,
           "choice": [
             "auto"
           ],
@@ -29,7 +26,6 @@
     "https://opencode.ai/inference/openai/v1",
     "https://opencode.ai/zen/v1/models"
   ],
-  "canonical_id": "xiaomi/mimo-v2.6-flash",
   "capabilities": {
     "effort_updates": false,
     "reasoning": {
@@ -43,7 +39,7 @@
     "top_k": true,
     "top_p": true
   },
-  "catalog_updated_at": "2026-11-29T15:33:29Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "context_window": 200000,
   "cost": {
     "text": {
@@ -58,44 +54,16 @@
       }
     }
   },
-  "created": 1795966407,
-  "description": "MiMo Flash model for multimodal coding agents and long-context automation",
-  "family": "mimo-flash-free",
+  "created": 1797097474,
   "generated_from": "free-candidates",
-  "last_updated": "2026-09-22",
-  "leaderboard_id": "mimo-v2-6-flash",
-  "leaderboard_rank": 144,
   "limit": {
     "context": 200000,
     "output": 32000
   },
   "max_output_tokens": 32000,
-  "modalities": {
-    "input": [
-      "text",
-      "image/jpeg",
-      "image/png",
-      "image/gif",
-      "image/webp",
-      "image/bmp",
-      "audio/mpeg",
-      "audio/wav",
-      "audio/flac",
-      "audio/mp4",
-      "audio/ogg",
-      "video/mp4",
-      "video/quicktime",
-      "video/x-msvideo",
-      "video/x-ms-wmv"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "mimo-v2-6-flash",
   "name": "MiMo-V2.6-Flash Free",
   "object": "model",
-  "open_weights": true,
   "owned_by": "opencode",
   "provider": "opencode-zen",
   "provider_model_ids": [
@@ -109,6 +77,7 @@
             "base_url": "https://opencode.ai/inference/openai/v1",
             "capabilities": {
               "tools": {
+                "async": false,
                 "choice": [
                   "auto"
                 ],
@@ -152,7 +121,7 @@
             }
           }
         },
-        "created": 1795966403,
+        "created": 1797097470,
         "description": "MiMo Flash model for multimodal coding agents and long-context automation",
         "family": "mimo-flash-free",
         "id": "mimo-v2.6-flash-free",
@@ -199,6 +168,7 @@
             "base_url": "https://opencode.ai/inference/openai/v1",
             "capabilities": {
               "tools": {
+                "async": false,
                 "choice": [
                   "auto"
                 ],
@@ -242,7 +212,7 @@
             }
           }
         },
-        "created": 1795966407,
+        "created": 1797097474,
         "description": "MiMo Flash model for multimodal coding agents and long-context automation",
         "family": "mimo-flash-free",
         "id": "mimo-v2.6-flash-free",
@@ -283,25 +253,13 @@
       }
     ]
   },
-  "reasoning": true,
   "recommended_api": "chat-completions",
-  "release_date": "2026-09-22",
   "sources": [
-    {
-      "provider": "opencode-zen",
-      "raw_id": "mimo-v2.6-flash-free",
-      "source": "opencode-live-models"
-    },
     {
       "provider": "opencode-zen",
       "raw_id": "mimo-v2.6-flash-free",
       "source": "provider-models-api"
     }
   ],
-  "temperature": true,
-  "tool_call": true,
-  "type": "chat",
-  "variants": [
-    "mimo-v2.6-flash-free"
-  ]
+  "type": "chat"
 }

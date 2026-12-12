@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "hunyuan-mt-7b",
+  "provider": "aihubmix",
+  "provider_model_id": "tencent/Hunyuan-MT-7B",
+  "provider_model_ids": [
+    "tencent/Hunyuan-MT-7B"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "tencent/Hunyuan-MT-7B",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,11 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Devstral Small 2 2512",
-    "devstral-small",
-    "devstral-small-2512"
-  ],
-  "attachment": false,
   "candidate_evidence": {
     "api_bases": [
       "https://api.cortecs.ai/v1"
@@ -44,46 +38,22 @@
       ]
     }
   },
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_window": 262000,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "cost": {
     "input": 0,
     "output": 0
   },
-  "knowledge_cutoff": "2025-12",
-  "last_updated": "2025-12-09",
-  "leaderboard_rank": 536,
-  "max_output_tokens": 262000,
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "devstral-small",
-  "name": "Devstral Small 2 2512",
-  "open_weights": true,
   "provider": "cortecs",
   "provider_model_id": "devstral-small-2512",
   "provider_model_ids": [
     "devstral-small-2512"
   ],
-  "reasoning": false,
-  "release_date": "2025-12-09",
-  "slug": "devstral-small",
   "sources": [
     {
       "provider": "cortecs",
       "raw_id": "devstral-small-2512",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true,
-  "variants": [
-    "devstral-small-2512"
   ]
 }

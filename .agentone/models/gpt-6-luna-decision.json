@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GPT-6 Luna Decision",
+    "gpt-6-luna-decision"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1050000,
+  "description": "GPT-6 Luna on OpenAI's Decisions API, returning typed yes/no, choice and score answers about text and images",
+  "knowledge_cutoff": "2026-05-18",
+  "last_updated": "2026-09-22",
+  "max_output_tokens": 128000,
+  "name": "GPT-6 Luna Decision",
+  "release_date": "2026-09-22",
+  "slug": "gpt-6-luna-decision",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

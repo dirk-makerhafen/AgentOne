@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 4096,
+  "model": "qwen-image",
+  "name": "Qwen: Qwen Image 2512",
+  "provider": "fastrouter",
+  "provider_model_id": "qwen/qwen-image-2512",
+  "provider_model_ids": [
+    "qwen/qwen-image-2512",
+    "qwen/qwen-image"
+  ],
+  "sources": [
+    {
+      "provider": "fastrouter",
+      "raw_id": "qwen/qwen-image",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "fastrouter",
+      "raw_id": "qwen/qwen-image-2512",
+      "source": "provider-models-api"
+    }
+  ]
+}

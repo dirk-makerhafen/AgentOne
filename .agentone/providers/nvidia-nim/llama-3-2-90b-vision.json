@@ -1,11 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Llama 3.2 90B Vision (NV)",
-    "llama-3-2-90b-vision",
-    "llama-3-2-90b-vision-instruct",
-    "meta/llama-3.2-90b-vision-instruct"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://integrate.api.nvidia.com/v1"
@@ -57,7 +51,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 95,
   "catalog_quirks": [
     {
       "body": "NVIDIA NIM replaced its depleting trial credits with a recurring per-account rate limit (40 RPM default, varies by model), verified June 2026. The trial ToS still scopes usage to evaluation/prototyping, not production.",
@@ -66,39 +59,19 @@
       "title": "Recurring free, 40 RPM, eval-only ToS"
     }
   ],
-  "catalog_size_label": "Small",
-  "catalog_speed_rank": 6,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
-  "context_window": 131072,
-  "developer": "Meta",
-  "leaderboard_rank_estimated": "~300",
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "model": "llama-3-2-90b-vision",
-  "name": "Llama 3.2 90B Vision (NV)",
   "provider": "nvidia-nim",
   "provider_model_id": "meta/llama-3.2-90b-vision-instruct",
   "provider_model_ids": [
     "meta/llama-3.2-90b-vision-instruct"
   ],
   "quota_label": "free · 40 RPM",
-  "slug": "llama-3-2-90b-vision",
   "sources": [
     {
       "provider": "nvidia",
       "raw_id": "meta/llama-3.2-90b-vision-instruct",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true,
-  "variants": [
-    "llama-3-2-90b-vision-instruct"
   ]
 }

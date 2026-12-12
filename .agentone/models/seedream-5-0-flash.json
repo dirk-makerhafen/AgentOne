@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Seedream 5.0 Flash",
+    "seedream-5-0-flash",
+    "seedream-5.0-flash"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 2000,
+  "description": "ByteDance Seedream 5.0 Flash fast, cost-efficient image generation and editing model for high-volume and interactive workflows, with up to 2K output",
+  "name": "Seedream 5.0 Flash",
+  "release_date": "2026-09-15",
+  "slug": "seedream-5-0-flash",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

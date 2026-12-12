@@ -1,0 +1,35 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Sao10K: Llama 3 8B Lunaris",
+    "l3-lunaris-8b",
+    "sao10k/l3-lunaris-8b"
+  ],
+  "attachment": false,
+  "canonical_id": "sao10k/l3-lunaris-8b",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 8192,
+  "description": "Lunaris 8B is a versatile generalist and roleplaying model based on Llama 3. It's a strategic merge of multiple models, designed to balance creativity with improved logic and general knowledge....",
+  "last_updated": "2026-03-15",
+  "leaderboard_rank_estimated": "~650",
+  "max_output_tokens": 8192,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Sao10K: Llama 3 8B Lunaris",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2024-08-13",
+  "slug": "l3-lunaris-8b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": false
+}

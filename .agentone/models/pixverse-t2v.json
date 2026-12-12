@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Pixverse/Pixverse-T2V",
+    "pixverse-t2v"
+  ],
+  "canonical_id": "Pixverse/Pixverse-T2V",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "pixverse-t2v",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

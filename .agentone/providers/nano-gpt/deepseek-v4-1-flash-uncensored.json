@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "deepseek-v4-1-flash-uncensored",
+  "provider": "nano-gpt",
+  "provider_model_id": "deepseek/deepseek-v4.1-flash-uncensored",
+  "provider_model_ids": [
+    "deepseek/deepseek-v4.1-flash-uncensored",
+    "deepseek/deepseek-v4.1-flash-uncensored:thinking"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "deepseek/deepseek-v4.1-flash-uncensored",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "deepseek/deepseek-v4.1-flash-uncensored:thinking",
+      "source": "provider-models-api"
+    }
+  ]
+}

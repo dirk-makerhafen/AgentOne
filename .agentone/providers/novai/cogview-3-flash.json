@@ -1,11 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "CogView 3 Flash (NovAI)",
-    "cogview-3-flash"
-  ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 240,
   "catalog_quirks": [
     {
       "body": "10 shared free-model calls/day; resets 00:00 UTC+8. Image generation tested through the app adapter November 3, 2026. One 1024x1024 image per request; output is validated and normalized to PNG base64. Requires app v0.16.18 or newer. https://www.aiapi-pro.com/free/index.html",
@@ -14,13 +9,9 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_size_label": "Image",
-  "catalog_speed_rank": 240,
-  "catalog_updated_at": "2026-12-06T22:39:32Z",
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~390",
   "model": "cogview-3-flash",
-  "name": "CogView 3 Flash (NovAI)",
   "provider": "novai",
   "provider_model_ids": [
     "cogview-3-flash"
@@ -75,6 +66,5 @@
       "raw_id": "cogview-3-flash",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

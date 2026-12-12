@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "llama2-70b-4096",
+  "provider": "aihubmix",
+  "provider_model_id": "llama2-70b-4096",
+  "provider_model_ids": [
+    "llama2-70b-4096"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "llama2-70b-4096",
+      "source": "provider-models-api"
+    }
+  ]
+}

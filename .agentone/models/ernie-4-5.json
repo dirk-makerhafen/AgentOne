@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ERNIE-4.5-Turbo",
+    "ernie-4-5",
+    "ernie-4-5-turbo",
+    "ernie-4-5-turbo-128k",
+    "ernie-4.5",
+    "ernie-4.5-turbo-128k-preview",
+    "ernie-4.5-turbo-latest"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2025-06-17",
+  "slug": "ernie-4-5",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "ernie-4-5-turbo",
+    "ernie-4-5-turbo-128k"
+  ]
+}

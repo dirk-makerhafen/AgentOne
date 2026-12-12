@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Scribe v3 Live",
+    "scribe-v3-live"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "ElevenLabs' most accurate realtime speech-to-text model, with turn prediction across 90+ languages. Served through the gateway's OpenAI-compatible /v1/realtime transcription sessions, billed per hour of audio sent.",
+  "name": "Scribe v3 Live",
+  "release_date": "2026-11-10",
+  "slug": "scribe-v3-live",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

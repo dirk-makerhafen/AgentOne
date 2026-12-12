@@ -1,11 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Nemotron 3 Nano Omni Reasoning (Kilo)",
-    "nemotron-3-nano-omni-30b-a3b",
-    "nemotron-3-nano-omni-30b-a3b-reasoning",
-    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
-  ],
   "candidate_evidence": {
     "aliases": [
       "NVIDIA: Nemotron 3 Nano Omni (free)"
@@ -211,9 +205,7 @@
       "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
     ]
   },
-  "canonical_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 89,
   "catalog_quirks": [
     {
       "body": "Routes anonymously — the catalog ships a keyless sentinel row and calls work with no account or key.",
@@ -222,24 +214,9 @@
       "title": "No API key required"
     }
   ],
-  "catalog_size_label": "Medium",
-  "catalog_speed_rank": 9,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "context_label": "256K",
-  "context_window": 256000,
-  "developer": "NVIDIA",
-  "leaderboard_rank_estimated": "~370",
   "max_output_label": "65K",
-  "max_output_tokens": 65000,
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "modality_label": "Multimodal",
   "model": "nemotron-3-nano-omni-30b-a3b",
   "name": "Nemotron 3 Nano Omni Reasoning (Kilo)",
@@ -250,7 +227,6 @@
   ],
   "quota_label": "free · 200/hr per IP (trial)",
   "rate_limit_label": "200 req/hr",
-  "slug": "nemotron-3-nano-omni-30b-a3b",
   "sources": [
     {
       "provider": "kilo",
@@ -262,9 +238,5 @@
       "raw_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
       "source": "awesome-free-llm-apis"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "nemotron-3-nano-omni-30b-a3b-reasoning"
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Anthropic: Claude Mythos 5",
+    "anthropic/claude-mythos-5",
+    "claude-mythos-5"
+  ],
+  "canonical_id": "anthropic/claude-mythos-5",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Claude Mythos 5 is the same model as Claude Fable 5, offered by Anthropic to organizations verified through its verification programs (such as the Cyber Verification Program) for defensive cybersecurity...",
+  "max_output_tokens": 128000,
+  "name": "Anthropic: Claude Mythos 5",
+  "release_date": "2026-10-29",
+  "slug": "claude-mythos-5",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

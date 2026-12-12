@@ -1,0 +1,47 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Meta: Llama 3.1 405B (base)",
+    "Meta: Llama 3.1 405B Instruct",
+    "llama-3-1-405b",
+    "llama-3-1-405b-instruct",
+    "llama-3-1-405b-reasoning",
+    "llama-3.1-405b-instruct",
+    "llama-3.1-405b-reasoning",
+    "meta-llama/llama-3.1-405b",
+    "meta-llama/llama-3.1-405b-instruct",
+    "meta-llama/llama-3.1-405b-instruct:free",
+    "meta/llama-3.1-405b-instruct"
+  ],
+  "attachment": false,
+  "canonical_id": "meta-llama/llama-3.1-405b",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32768,
+  "developer": "Meta",
+  "last_updated": "2026-03-15",
+  "leaderboard_rank": 165,
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Meta: Llama 3.1 405B (base)",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2024-08-02",
+  "slug": "llama-3-1-405b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": false,
+  "variants": [
+    "llama-3-1-405b-instruct",
+    "llama-3-1-405b-reasoning"
+  ]
+}

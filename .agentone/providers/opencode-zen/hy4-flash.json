@@ -1,14 +1,11 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Hy4 flash Free",
-    "hy4-flash-free"
-  ],
   "api": {
     "chat-completions": {
       "base_url": "https://opencode.ai/inference/openai/v1",
       "capabilities": {
         "tools": {
+          "async": false,
           "updates": []
         }
       },
@@ -22,7 +19,6 @@
     "https://opencode.ai/inference/openai/v1",
     "https://opencode.ai/zen/v1/models"
   ],
-  "canonical_id": "tencent/hy4-flash",
   "capabilities": {
     "effort_updates": false,
     "reasoning": {
@@ -40,8 +36,7 @@
     "top_k": true,
     "top_p": true
   },
-  "catalog_updated_at": "2026-11-29T15:33:29Z",
-  "context_window": 1048576,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "cost": {
     "text": {
       "input": {
@@ -55,34 +50,15 @@
       }
     }
   },
-  "created": 1795966407,
-  "description": "Tencent's lower-cost Hy4 tier for everyday agent and productivity tasks, with image understanding and a 1M-token context window.",
-  "family": "hy-flash-free",
+  "created": 1797097474,
   "generated_from": "free-candidates",
-  "last_updated": "2026-11-16",
-  "leaderboard_rank": 234,
   "limit": {
     "context": 1048576,
     "input": 983040,
     "output": 65536
   },
-  "max_output_tokens": 65536,
-  "modalities": {
-    "input": [
-      "text",
-      "image/jpeg",
-      "image/png",
-      "image/webp",
-      "image/gif"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "hy4-flash",
-  "name": "Hy4 flash Free",
   "object": "model",
-  "open_weights": true,
   "owned_by": "opencode",
   "provider": "opencode-zen",
   "provider_model_ids": [
@@ -96,6 +72,7 @@
             "base_url": "https://opencode.ai/inference/openai/v1",
             "capabilities": {
               "tools": {
+                "async": false,
                 "updates": []
               }
             },
@@ -136,7 +113,7 @@
             }
           }
         },
-        "created": 1795966403,
+        "created": 1797097470,
         "description": "Tencent's lower-cost Hy4 tier for everyday agent and productivity tasks, with image understanding and a 1M-token context window.",
         "family": "hy-flash-free",
         "id": "hy4-flash-free",
@@ -174,6 +151,7 @@
             "base_url": "https://opencode.ai/inference/openai/v1",
             "capabilities": {
               "tools": {
+                "async": false,
                 "updates": []
               }
             },
@@ -214,7 +192,7 @@
             }
           }
         },
-        "created": 1795966407,
+        "created": 1797097474,
         "description": "Tencent's lower-cost Hy4 tier for everyday agent and productivity tasks, with image understanding and a 1M-token context window.",
         "family": "hy-flash-free",
         "id": "hy4-flash-free",
@@ -246,34 +224,13 @@
       }
     ]
   },
-  "reasoning": true,
-  "reasoning_options": [
-    {
-      "type": "effort",
-      "values": [
-        "none",
-        "high"
-      ]
-    }
-  ],
   "recommended_api": "chat-completions",
-  "release_date": "2026-11-16",
   "sources": [
-    {
-      "provider": "opencode-zen",
-      "raw_id": "hy4-flash-free",
-      "source": "opencode-live-models"
-    },
     {
       "provider": "opencode-zen",
       "raw_id": "hy4-flash-free",
       "source": "provider-models-api"
     }
   ],
-  "temperature": true,
-  "tool_call": true,
-  "type": "chat",
-  "variants": [
-    "hy4-flash-free"
-  ]
+  "type": "chat"
 }

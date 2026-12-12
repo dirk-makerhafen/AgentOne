@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "AutoTrust-JEV-27B-v1.1",
+    "autotrust-jev-27b",
+    "autotrust-jev-27b-v1-1"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2026-11-11",
+  "slug": "autotrust-jev-27b",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "autotrust-jev-27b-v1-1"
+  ]
+}

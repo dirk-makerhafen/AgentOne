@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "gpt-62-astra-pro",
+    "openai-gpt-62-astra-pro"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1050000,
+  "release_date": "2026-11-17",
+  "slug": "gpt-62-astra-pro",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "openai-gpt-62-astra-pro"
+  ]
+}

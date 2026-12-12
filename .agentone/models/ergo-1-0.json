@@ -1,0 +1,42 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Amazon Ergo",
+    "Amazon Ergo (TEE)",
+    "Amazon Ergo Abliterated",
+    "Ergo 1.0",
+    "TEE/ergo-1.0",
+    "amazon/ergo-1.0",
+    "amazon/ergo-1.0:tee",
+    "bedrock/ergo-1.0",
+    "bedrock/ergo-1.0@us-east-1",
+    "bedrock/ergo-1.0@us-east-2",
+    "bedrock/ergo-1.0@us-west-2",
+    "doubleword/ergo-1.0",
+    "doubleword/ergo-1.0:flex",
+    "ergo-1-0",
+    "ergo-1-0-abliterated",
+    "ergo-1-0-us-east-1",
+    "ergo-1-0-us-east-2",
+    "ergo-1-0-us-west-2",
+    "ergo-1.0",
+    "ergo-1.0-abliterated"
+  ],
+  "canonical_id": "amazon/ergo-1.0",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "Amazon Ergo is an open-weight agentic reasoning model built for enterprise agent and software development work. It is a mixture-of-experts transformer with 1.1T total and 55B active parameters. The weights...",
+  "max_output_tokens": 131072,
+  "name": "Amazon Ergo",
+  "release_date": "2026-12-01",
+  "slug": "ergo-1-0",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "ergo-1-0-abliterated",
+    "ergo-1-0-us-east-1",
+    "ergo-1-0-us-east-2",
+    "ergo-1-0-us-west-2"
+  ]
+}

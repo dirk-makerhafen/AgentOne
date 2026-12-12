@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 943718,
+  "model": "gemini-pro",
+  "name": "Google: Gemini Pro Latest",
+  "provider": "kilo-code",
+  "provider_model_id": "~google/gemini-pro-latest",
+  "provider_model_ids": [
+    "~google/gemini-pro-latest"
+  ],
+  "sources": [
+    {
+      "provider": "kilo-code",
+      "raw_id": "~google/gemini-pro-latest",
+      "source": "provider-models-api"
+    }
+  ]
+}

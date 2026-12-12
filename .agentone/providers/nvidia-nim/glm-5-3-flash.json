@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "GLM 5.3 Flash (NV)",
-    "z-ai/glm-5.3-flash"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://integrate.api.nvidia.com/v1"
@@ -56,7 +52,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 23,
   "catalog_quirks": [
     {
       "body": "NVIDIA NIM replaced its depleting trial credits with a recurring per-account rate limit (40 RPM default, varies by model), verified June 2026. The trial ToS still scopes usage to evaluation/prototyping, not production.",
@@ -65,12 +60,8 @@
       "title": "Recurring free, 40 RPM, eval-only ToS"
     }
   ],
-  "catalog_size_label": "Frontier",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "context_window": 1000000,
-  "leaderboard_id": "glm-5-3-flash",
-  "leaderboard_rank": 50,
   "model": "glm-5-3-flash",
   "name": "GLM 5.3 Flash (NV)",
   "premium_since": "2026-10-13T10:07:57.301Z",
@@ -86,6 +77,5 @@
       "raw_id": "z-ai/glm-5.3-flash",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true
+  ]
 }

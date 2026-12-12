@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Kling Lip Sync",
+    "kling-lip-sync",
+    "kuaishou/kling-lip-sync"
+  ],
+  "canonical_id": "kuaishou/kling-lip-sync",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "name": "Kling Lip Sync",
+  "release_date": "2026-05-12",
+  "slug": "kling-lip-sync",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

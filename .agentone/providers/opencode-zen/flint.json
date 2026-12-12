@@ -1,14 +1,11 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Flint 1.1 Free",
-    "flint-v1.1-free"
-  ],
   "api": {
     "chat-completions": {
       "base_url": "https://opencode.ai/inference/openai/v1",
       "capabilities": {
         "tools": {
+          "async": false,
           "choice": [
             "auto",
             "none",
@@ -40,10 +37,11 @@
     "temperature": true,
     "tools": {
       "supported": true
-    }
+    },
+    "top_k": true,
+    "top_p": true
   },
-  "catalog_updated_at": "2026-12-10T03:33:14Z",
-  "context_window": 262144,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "cost": {
     "text": {
       "input": {
@@ -57,29 +55,16 @@
       }
     }
   },
-  "created": 1796873590,
-  "description": "Recursive's mixture-of-experts coding model, tuned for harness support and tool calling, free for a limited time",
-  "family": "flint-free",
+  "created": 1797097474,
   "generated_from": "free-candidates",
-  "last_updated": "2026-12-09",
-  "leaderboard_rank_estimated": "~420",
+  "knowledge": "2026-06",
   "limit": {
     "context": 262144,
     "output": 262144
   },
-  "max_output_tokens": 262144,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "flint",
   "name": "Flint 1.1 Free",
   "object": "model",
-  "open_weights": false,
   "owned_by": "opencode",
   "provider": "opencode-zen",
   "provider_model_ids": [
@@ -93,6 +78,7 @@
             "base_url": "https://opencode.ai/inference/openai/v1",
             "capabilities": {
               "tools": {
+                "async": false,
                 "choice": [
                   "auto",
                   "none",
@@ -111,6 +97,7 @@
             }
           }
         },
+        "canonical_id": "recursive/flint-v1.1",
         "capabilities": {
           "effort_updates": false,
           "reasoning": {
@@ -120,7 +107,9 @@
           "temperature": true,
           "tools": {
             "supported": true
-          }
+          },
+          "top_k": true,
+          "top_p": true
         },
         "cost": {
           "text": {
@@ -135,11 +124,12 @@
             }
           }
         },
-        "created": 1796873584,
+        "created": 1797097470,
         "description": "Recursive's mixture-of-experts coding model, tuned for harness support and tool calling, free for a limited time",
         "family": "flint-free",
         "id": "flint-v1.1-free",
-        "last_updated": "2026-12-09",
+        "knowledge": "2026-06",
+        "last_updated": "2026-12-02",
         "limit": {
           "context": 262144,
           "output": 262144
@@ -154,10 +144,10 @@
         },
         "name": "Flint 1.1 Free",
         "object": "model",
-        "open_weights": false,
+        "open_weights": true,
         "owned_by": "opencode",
         "recommended_api": "chat-completions",
-        "release_date": "2026-12-09",
+        "release_date": "2026-12-02",
         "type": "chat"
       }
     ],
@@ -168,6 +158,7 @@
             "base_url": "https://opencode.ai/inference/openai/v1",
             "capabilities": {
               "tools": {
+                "async": false,
                 "choice": [
                   "auto",
                   "none",
@@ -186,6 +177,7 @@
             }
           }
         },
+        "canonical_id": "recursive/flint-v1.1",
         "capabilities": {
           "effort_updates": false,
           "reasoning": {
@@ -195,7 +187,9 @@
           "temperature": true,
           "tools": {
             "supported": true
-          }
+          },
+          "top_k": true,
+          "top_p": true
         },
         "cost": {
           "text": {
@@ -210,11 +204,12 @@
             }
           }
         },
-        "created": 1796873590,
+        "created": 1797097474,
         "description": "Recursive's mixture-of-experts coding model, tuned for harness support and tool calling, free for a limited time",
         "family": "flint-free",
         "id": "flint-v1.1-free",
-        "last_updated": "2026-12-09",
+        "knowledge": "2026-06",
+        "last_updated": "2026-12-02",
         "limit": {
           "context": 262144,
           "output": 262144
@@ -229,33 +224,21 @@
         },
         "name": "Flint 1.1 Free",
         "object": "model",
-        "open_weights": false,
+        "open_weights": true,
         "owned_by": "opencode",
         "recommended_api": "chat-completions",
-        "release_date": "2026-12-09",
+        "release_date": "2026-12-02",
         "type": "chat"
       }
     ]
   },
-  "reasoning": true,
   "recommended_api": "chat-completions",
-  "release_date": "2026-12-09",
   "sources": [
-    {
-      "provider": "opencode-zen",
-      "raw_id": "flint-v1.1-free",
-      "source": "opencode-live-models"
-    },
     {
       "provider": "opencode-zen",
       "raw_id": "flint-v1.1-free",
       "source": "provider-models-api"
     }
   ],
-  "temperature": true,
-  "tool_call": true,
-  "type": "chat",
-  "variants": [
-    "flint-v1.1-free"
-  ]
+  "type": "chat"
 }

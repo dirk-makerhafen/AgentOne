@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "RouteLLM (Code)",
+    "route-llm-code"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "CodeLLM's agent router: classifies each turn by complexity and routes it to GPT-6 Luna, GLM, Sonnet or Opus. Built for coding agents, unlike route-llm. Non-Pro callers are served the low-cost ladder instead. Rates shown are the ladder's most common destination; you are billed for the model each turn actually resolves to.",
+  "max_output_tokens": 128000,
+  "name": "RouteLLM (Code)",
+  "slug": "route-llm-code",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

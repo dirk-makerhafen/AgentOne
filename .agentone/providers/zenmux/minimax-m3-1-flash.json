@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "minimax-m3-1-flash",
+  "name": "MiniMax: MiniMax M3.1-Flash",
+  "provider": "zenmux",
+  "provider_model_id": "minimax/minimax-m3.1-flash",
+  "provider_model_ids": [
+    "minimax/minimax-m3.1-flash"
+  ],
+  "sources": [
+    {
+      "provider": "zenmux",
+      "raw_id": "minimax/minimax-m3.1-flash",
+      "source": "provider-models-api"
+    }
+  ]
+}

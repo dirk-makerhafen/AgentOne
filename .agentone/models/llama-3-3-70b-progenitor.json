@@ -1,0 +1,37 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Llama 3.3 70B Progenitor V3.3",
+    "Llama-3.3-70B-Progenitor-V3.3",
+    "llama-3-3-70b-progenitor",
+    "llama-3-3-70b-progenitor-v3-3"
+  ],
+  "attachment": false,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32768,
+  "developer": "Meta",
+  "last_updated": "2025-07-26",
+  "leaderboard_rank_estimated": "~330",
+  "max_output_tokens": 16384,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Llama 3.3 70B Progenitor V3.3",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-07-26",
+  "slug": "llama-3-3-70b-progenitor",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": false,
+  "tool_call": false,
+  "variants": [
+    "llama-3-3-70b-progenitor-v3-3"
+  ]
+}

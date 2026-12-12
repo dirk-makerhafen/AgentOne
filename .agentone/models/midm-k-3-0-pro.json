@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "KT: Mi:dm K 3.0 Pro",
+    "kt/midm-k-3.0-pro",
+    "midm-k-3-0-pro"
+  ],
+  "canonical_id": "kt/midm-k-3.0-pro",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 261795,
+  "description": "Mi:dm K 3.0 Pro is a Mixture-of-Experts reasoning model from KT, with 120B total and 12B active parameters. It uses a hybrid architecture that mixes Mamba, MoE and attention layers.",
+  "max_output_tokens": 235615,
+  "name": "KT: Mi:dm K 3.0 Pro",
+  "release_date": "2026-11-05",
+  "slug": "midm-k-3-0-pro",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gryphe/MythoMax-L2-13b",
+    "MythoMax 13B",
+    "gryphe/mythomax-l2-13b",
+    "mythomax-l2-13b"
+  ],
+  "attachment": false,
+  "canonical_id": "Gryphe/MythoMax-L2-13b",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 4000,
+  "family": "llama",
+  "last_updated": "2025-08-08",
+  "leaderboard_rank_estimated": "~640",
+  "max_output_tokens": 4096,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "MythoMax 13B",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-08-08",
+  "slug": "mythomax-l2-13b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": false,
+  "tool_call": false
+}

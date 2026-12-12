@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ScaleDown: Toolcall",
+    "ScaleDown: Toolcall (free)",
+    "scaledown/toolcall",
+    "scaledown/toolcall:free",
+    "toolcall"
+  ],
+  "canonical_id": "scaledown/toolcall:free",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Toolcall is a Constrained Decoding Model (CDM) from ScaleDown. ScaleDown Toolcall is constrained to the tools you supply, so it never generates text or content: it only returns the tool...",
+  "leaderboard_rank_estimated": "~600",
+  "max_output_tokens": 900000,
+  "name": "ScaleDown: Toolcall (free)",
+  "release_date": "2026-12-01",
+  "slug": "toolcall",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

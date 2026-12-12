@@ -14,13 +14,16 @@ Work from the repository root. Set `PROVIDER` to the provider slug, for example
   `limits`.
 - `.agentone/providers/<PROVIDER>/<PROVIDER>.json` — provider record (may have
   curated metadata).
-- `.agentone/providers/<PROVIDER>/<model>.json` for every candidate `model`.
+- `.agentone/models/<model>.json` for the common model facts and
+  `.agentone/providers/<PROVIDER>/<model>.json` for the provider offering, for
+  every candidate `model`.
 - `docs/free-tier-verification/var/free-tier/reviews/<PROVIDER>.json` if it already
   exists; update it, do not duplicate it.
 
 Write only `docs/free-tier-verification/var/free-tier/reviews/<PROVIDER>.json`. This file
 is curated and must not contain `_generated_by`. Never edit the reviewed dataset
-in `.agentone/free/`, any model file, or the generated fields of the provider file.
+in `.agentone/free/`, any common model card or provider offering record, or the
+generated fields of the provider file.
 
 ## Discovery sources (leads only)
 

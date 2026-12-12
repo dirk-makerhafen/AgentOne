@@ -1,0 +1,46 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GPT-6 Astra",
+    "GPT-6-Astra",
+    "OpenAI: GPT-6 Astra",
+    "OpenAI: GPT-6 Astra (Fast) ($$$$)",
+    "OpenAI: GPT-6 Astra (batch)",
+    "bedrock/gpt-6-astra@us-east-1",
+    "bedrock/gpt-6-astra@us-east-2",
+    "bedrock/gpt-6-astra@us-west-2",
+    "codex/gpt-6-astra",
+    "gpt-6-astra",
+    "gpt-6-astra-fast",
+    "gpt-6-astra-us-east-1",
+    "gpt-6-astra-us-east-2",
+    "gpt-6-astra-us-west-2",
+    "gpt-6-astra:latest",
+    "openai-gpt-6-astra",
+    "openai/gpt-6-astra",
+    "openai/gpt-6-astra-fast",
+    "openai/gpt-6-astra:batch",
+    "openai/gpt-6-astra:flex"
+  ],
+  "canonical_id": "openai/gpt-6-astra",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "GPT-6 Astra from OpenAI is its most capable model, built for the hardest end-to-end work: complex reasoning, coding, computer use, research, and document creation, with a 1M context window.",
+  "developer": "OpenAI",
+  "knowledge_cutoff": "2026-04-30",
+  "last_updated": "2026-09-04",
+  "max_output_tokens": 128000,
+  "name": "GPT-6 Astra",
+  "release_date": "2026-10-19",
+  "slug": "gpt-6-astra",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "gpt-6-astra-fast",
+    "gpt-6-astra-us-east-1",
+    "gpt-6-astra-us-east-2",
+    "gpt-6-astra-us-west-2",
+    "openai-gpt-6-astra"
+  ]
+}

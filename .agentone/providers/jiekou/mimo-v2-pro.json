@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 131072,
+  "model": "mimo-v2-pro",
+  "name": "XiaomiMiMo/MiMo-V2-Pro",
+  "provider": "jiekou",
+  "provider_model_id": "xiaomimimo/mimo-v2-pro",
+  "provider_model_ids": [
+    "xiaomimimo/mimo-v2-pro"
+  ],
+  "sources": [
+    {
+      "provider": "jiekou",
+      "raw_id": "xiaomimimo/mimo-v2-pro",
+      "source": "provider-models-api"
+    }
+  ]
+}

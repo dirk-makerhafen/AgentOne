@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "deepseek-ai/Janus-Pro-7B",
+    "janus-pro-7b"
+  ],
+  "canonical_id": "deepseek-ai/Janus-Pro-7B",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "janus-pro-7b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen3-6-plus-t",
+    "qwen3.6-plus-t"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Qwen3.6-Plus is Qwen's multimodal agentic model built on a hybrid architecture combining efficient linear attention with sparse MoE routing and a 1M token context window. It delivers strong agentic coding performance with 78.8% SWE-Bench Verified and 61.6 Terminal-Bench 2.0, alongside 90.4% GPQA Diamond for reasoning and 86.0% MMMU for multimodal understanding. The model supports visual coding from UI screenshots to production code, video understanding, and thinking mode with preserve_thinking for maintaining reasoning context across multi-turn agent sessions.",
+  "release_date": "2026-04-30",
+  "slug": "qwen3-6-plus-t",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

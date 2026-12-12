@@ -1,10 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Riverflow V2 Standard Preview",
-    "sourceful/riverflow-v2-standard-preview"
-  ],
-  "attachment": false,
   "candidate_evidence": {
     "api_bases": [
       "https://openrouter.ai/api/v1"
@@ -47,44 +42,22 @@
       "sourceful/riverflow-v2-standard-preview"
     ]
   },
-  "canonical_id": "sourceful/riverflow-v2-standard-preview",
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_window": 8192,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "cost": {
     "input": 0,
     "output": 0
   },
-  "family": "sourceful",
-  "knowledge_cutoff": "2025-06",
-  "last_updated": "2026-01-28",
-  "leaderboard_rank_estimated": "~450",
-  "max_output_tokens": 8192,
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "image"
-    ]
-  },
   "model": "riverflow-v2-standard",
-  "name": "Riverflow V2 Standard Preview",
-  "open_weights": true,
   "provider": "openrouter",
   "provider_model_id": "sourceful/riverflow-v2-standard-preview",
   "provider_model_ids": [
     "sourceful/riverflow-v2-standard-preview"
   ],
-  "reasoning": false,
-  "release_date": "2025-12-08",
   "sources": [
     {
       "provider": "openrouter",
       "raw_id": "sourceful/riverflow-v2-standard-preview",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": false
+  ]
 }

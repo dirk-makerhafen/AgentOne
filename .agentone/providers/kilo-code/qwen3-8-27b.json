@@ -1,0 +1,26 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:44:13Z",
+  "context_window": 1024000,
+  "max_output_tokens": 235929,
+  "model": "qwen3-8-27b",
+  "name": "Qwen: Qwen3.8 27B",
+  "provider": "kilo-code",
+  "provider_model_id": "qwen/qwen3.8-27b",
+  "provider_model_ids": [
+    "qwen/qwen3.8-27b",
+    "qwen/qwen3.8-27b:tee"
+  ],
+  "sources": [
+    {
+      "provider": "kilo-code",
+      "raw_id": "qwen/qwen3.8-27b",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "kilo-code",
+      "raw_id": "qwen/qwen3.8-27b:tee",
+      "source": "provider-models-api"
+    }
+  ]
+}

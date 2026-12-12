@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "gemma3-4b",
+  "provider": "ollama-cloud",
+  "provider_model_id": "gemma3:4b",
+  "provider_model_ids": [
+    "gemma3:4b"
+  ],
+  "sources": [
+    {
+      "provider": "ollama-cloud",
+      "raw_id": "gemma3:4b",
+      "source": "opencode-models-api"
+    }
+  ]
+}

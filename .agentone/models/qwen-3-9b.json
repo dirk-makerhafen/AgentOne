@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen-3-9b",
+    "qwen-3-9b:latest"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Qwen3.5-9B is a dense multimodal model delivering strong reasoning, coding, and visual understanding with efficient performance and long context.",
+  "max_output_tokens": 262000,
+  "release_date": "2026-04-09",
+  "slug": "qwen-3-9b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

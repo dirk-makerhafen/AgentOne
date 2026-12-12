@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen/Qwen4-35B-A3B",
+    "Qwen/Qwen4-35B-A3B-TEE",
+    "Qwen4 35B A3B",
+    "Qwen4-35B-A3B",
+    "Qwen: Qwen4 35B A3B",
+    "Qwen: Qwen4 35B A3B (TEE)",
+    "Qwen: Qwen4-35B-A3B",
+    "dealignai/qwen4-35b-a3b-abliterated",
+    "qwen/qwen4-35b-a3b",
+    "qwen/qwen4-35b-a3b-abliterated",
+    "qwen/qwen4-35b-a3b:tee",
+    "qwen4-35b-a3b",
+    "qwen4-35b-a3b-abliterated",
+    "qwen4-35b-a3b-tee",
+    "tensorx/qwen4-35b-a3b"
+  ],
+  "canonical_id": "Qwen/Qwen4-35B-A3B-TEE",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "Qwen4 35B A3B is a Mixture-of-Experts model from Alibaba's Qwen series activating approximately 3 billion parameters per token from a 35-billion-parameter architecture for efficient, capable inference.",
+  "developer": "Alibaba Qwen",
+  "max_output_tokens": 65536,
+  "name": "Qwen: Qwen4 35B A3B",
+  "release_date": "2026-12-12",
+  "slug": "qwen4-35b-a3b",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "qwen4-35b-a3b-abliterated",
+    "qwen4-35b-a3b-tee"
+  ]
+}

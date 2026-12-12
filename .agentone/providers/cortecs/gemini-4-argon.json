@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 65535,
+  "model": "gemini-4-argon",
+  "provider": "cortecs",
+  "provider_model_id": "gemini-4-argon",
+  "provider_model_ids": [
+    "gemini-4-argon",
+    "gemini-4-argon:latest"
+  ],
+  "sources": [
+    {
+      "provider": "cortecs",
+      "raw_id": "gemini-4-argon",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "cortecs",
+      "raw_id": "gemini-4-argon:latest",
+      "source": "provider-models-api"
+    }
+  ]
+}

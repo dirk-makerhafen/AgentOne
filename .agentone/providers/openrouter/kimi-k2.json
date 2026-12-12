@@ -1,36 +1,18 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Kimi K2 (free)",
-    "moonshotai/kimi-k2:free"
-  ],
   "api_bases": [
     "https://openrouter.ai/api/v1"
   ],
-  "catalog_updated_at": "2026-12-10T05:05:42Z",
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "context_window": 32800,
   "cost": {
     "input": 0,
     "output": 0
   },
-  "family": "kimi",
   "generated_from": "free-candidates",
-  "knowledge_cutoff": "2025-04",
-  "last_updated": "2025-07-11",
-  "leaderboard_id": "kimi-k2-thinking-turbo",
-  "leaderboard_rank": 108,
   "max_output_tokens": 32800,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "kimi-k2",
   "name": "Kimi K2 (free)",
-  "open_weights": true,
   "provider": "openrouter",
   "provider_model_ids": [
     "moonshotai/kimi-k2:free"
@@ -68,18 +50,11 @@
       }
     ]
   },
-  "reasoning": false,
-  "release_date": "2025-07-11",
   "sources": [
     {
       "provider": "openrouter",
       "raw_id": "moonshotai/kimi-k2:free",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true,
-  "variants": [
-    "moonshotai/kimi-k2:free"
   ]
 }

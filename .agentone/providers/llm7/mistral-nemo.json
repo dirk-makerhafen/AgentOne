@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "mistral-nemo",
+  "provider": "llm7",
+  "provider_model_id": "mistral-Nemo-Instruct-2407",
+  "provider_model_ids": [
+    "mistral-Nemo-Instruct-2407"
+  ],
+  "sources": [
+    {
+      "provider": "llm7",
+      "raw_id": "mistral-Nemo-Instruct-2407",
+      "source": "provider-models-api"
+    }
+  ]
+}

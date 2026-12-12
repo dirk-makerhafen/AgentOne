@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Macaron V1 Tall",
+    "Mind Lab: Macaron V1 Tall",
+    "macaron-v1-tall",
+    "mindai/macaron-v1-tall"
+  ],
+  "canonical_id": "mindai/macaron-v1-tall",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 256000,
+  "description": "Macaron-V1-Tall is the efficient model of the Macaron-V1 family, built on Qwen3.6-35B-A3B with four specialist LoRA adapters for Chat, Agent, Coding, and GenUI. It follows the same routed Mixture of LoRA (MoL) design as Macaron-V1-Venti, bringing Macaron’s personal-intelligence, coding, tool-use, and code-native Generative UI capabilities to a smaller and more accessible deployment profile.",
+  "max_output_tokens": 32768,
+  "name": "Macaron V1 Tall",
+  "release_date": "2026-07-15",
+  "slug": "macaron-v1-tall",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

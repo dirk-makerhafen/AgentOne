@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "@cf/black-forest-labs/flux-2-klein-4b",
-    "FLUX.2 [klein] 4B"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1"
@@ -52,7 +48,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 206,
   "catalog_media_note": "Workers AI free allocation · resets daily",
   "catalog_quirks": [
     {
@@ -63,10 +58,7 @@
     }
   ],
   "catalog_request_style": "multipart",
-  "catalog_size_label": "4B",
-  "catalog_speed_rank": 206,
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "leaderboard_rank_estimated": "~500",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "media_note": "Workers AI free allocation · resets daily",
   "model": "flux-2-klein-4b",
   "name": "FLUX.2 [klein] 4B",
@@ -83,6 +75,5 @@
       "raw_id": "@cf/black-forest-labs/flux-2-klein-4b",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

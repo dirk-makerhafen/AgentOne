@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemini Live 2.5 Flash Preview Native Audio",
+    "gemini-live-2-5-flash-preview-native-audio",
+    "gemini-live-2.5-flash-preview-native-audio"
+  ],
+  "attachment": false,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "family": "gemini-flash",
+  "knowledge_cutoff": "2025-01",
+  "last_updated": "2025-09-18",
+  "max_output_tokens": 65536,
+  "modalities": {
+    "input": [
+      "text",
+      "audio",
+      "video"
+    ],
+    "output": [
+      "text",
+      "audio"
+    ]
+  },
+  "name": "Gemini Live 2.5 Flash Preview Native Audio",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2025-06-17",
+  "slug": "gemini-live-2-5-flash-preview-native-audio",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": false,
+  "tool_call": true
+}

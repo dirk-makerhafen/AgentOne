@@ -1,0 +1,44 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen/Qwen2.5-72B-Instruct",
+    "Qwen/Qwen2.5-72B-Instruct-128K",
+    "Qwen2.5 72B Instruct",
+    "qwen2-5-72b",
+    "qwen2-5-72b-instruct",
+    "qwen2-5-72b-instruct-128k"
+  ],
+  "attachment": false,
+  "canonical_id": "Qwen/Qwen2.5-72B-Instruct",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32768,
+  "developer": "Alibaba Qwen",
+  "family": "qwen",
+  "last_updated": "2026-01-10",
+  "leaderboard_rank": 282,
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen2.5 72B Instruct",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-12-29",
+  "slug": "qwen2-5-72b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "qwen2-5-72b-instruct",
+    "qwen2-5-72b-instruct-128k"
+  ]
+}

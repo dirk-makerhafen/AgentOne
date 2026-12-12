@@ -1,0 +1,46 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+    "Qwen/Qwen3-Omni-30B-A3B-Thinking",
+    "Qwen3-Omni-30B-A3B-Instruct",
+    "qwen3-omni-30b-a3b",
+    "qwen3-omni-30b-a3b-instruct",
+    "qwen3-omni-30b-a3b-thinking"
+  ],
+  "attachment": true,
+  "canonical_id": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 66000,
+  "developer": "Alibaba Qwen",
+  "family": "qwen",
+  "last_updated": "2025-11-25",
+  "leaderboard_rank_estimated": "~300",
+  "max_output_tokens": 66000,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "audio"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-10-04",
+  "slug": "qwen3-omni-30b-a3b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "qwen3-omni-30b-a3b-instruct",
+    "qwen3-omni-30b-a3b-thinking"
+  ]
+}

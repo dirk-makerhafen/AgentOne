@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Elorian: Glimpse",
+    "elorian/glimpse",
+    "glimpse"
+  ],
+  "canonical_id": "elorian/glimpse",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Glimpse is a multimodal visual reasoning model from Elorian, built for visual understanding and complex visual reasoning in the physical world. It reasons directly over images and video rather than...",
+  "max_output_tokens": 256000,
+  "name": "Elorian: Glimpse",
+  "release_date": "2026-10-17",
+  "slug": "glimpse",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

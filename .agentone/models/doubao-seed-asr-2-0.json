@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ByteDance: Doubao-Seed-ASR-2.0",
+    "bytedance/doubao-seed-asr-2.0",
+    "doubao-seed-asr-2-0"
+  ],
+  "canonical_id": "bytedance/doubao-seed-asr-2.0",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1024,
+  "name": "ByteDance: Doubao-Seed-ASR-2.0",
+  "release_date": "2026-06-29",
+  "slug": "doubao-seed-asr-2-0",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

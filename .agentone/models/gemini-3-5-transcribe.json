@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemini 3.5 Transcribe",
+    "gemini-3-5-transcribe",
+    "gemini-3.5-transcribe"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Gemini 3.5 Transcribe",
+  "name": "Gemini 3.5 Transcribe",
+  "slug": "gemini-3-5-transcribe",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

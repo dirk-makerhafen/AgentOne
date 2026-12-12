@@ -1,0 +1,49 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Google/veo-3.1",
+    "Google/veo-3.1-fast",
+    "Veo 3.1",
+    "Veo 3.1 Fast",
+    "Veo-3.1",
+    "Veo-3.1-Fast",
+    "google/veo-3.1",
+    "google/veo-3.1-fast",
+    "veo-3-1",
+    "veo-3-1-fast",
+    "veo-3.1",
+    "veo-3.1-fast"
+  ],
+  "attachment": true,
+  "canonical_id": "google/veo-3.1",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 480,
+  "description": "Google’s Veo 3.1 is an updated version of the Veo family of models that features richer native audio, from natural conversations to synchronized sound effects, and offers greater narrative control with an improved understanding of cinematic styles. Enhanced image-to-video capabilities ensure better prompt adherence while delivering superior audio and visual quality and maintaining character consistency across multiple scenes.\n\nOptional parameters:\n- Set the aspect ratio (either `16:9` or `9:16`), which defaults to `16:9`\n- Negative prompt can be set on elements to avoid\n- Set the duration (one of `4s`, `6s`, or `8s`), which defaults to `8s`\n- Seed to set the seed (set number value)\n- Resolution (set from 720p or 1080p)\n- Reference mode. Toggle to use input images (3 max) as reference for video generation\n\nFor first & last frame video generation and references support, please use www.poe.com/Veo-v3.1",
+  "developer": "Google",
+  "family": "veo",
+  "last_updated": "2025-10-15",
+  "leaderboard_rank_estimated": "~360",
+  "max_output_tokens": 0,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "video"
+    ]
+  },
+  "name": "Veo-3.1",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-10-15",
+  "slug": "veo-3-1",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": false,
+  "tool_call": true,
+  "variants": [
+    "veo-3-1-fast"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "KAT Coder Exp 72B 1010",
+    "KAT-Coder-Exp-72B-1010",
+    "kat-coder-exp-72b",
+    "kat-coder-exp-72b-1010"
+  ],
+  "attachment": false,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "last_updated": "2025-10-28",
+  "leaderboard_rank_estimated": "~150",
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "KAT Coder Exp 72B 1010",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-10-28",
+  "slug": "kat-coder-exp-72b",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": false,
+  "tool_call": false,
+  "variants": [
+    "kat-coder-exp-72b-1010"
+  ]
+}

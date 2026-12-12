@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gpt-image-2-5-sunburst",
+  "name": "GPT Image 2.5 Sunburst",
+  "provider": "opencode-zen",
+  "provider_model_id": "gpt-image-2.5-sunburst",
+  "provider_model_ids": [
+    "gpt-image-2.5-sunburst"
+  ],
+  "sources": [
+    {
+      "provider": "opencode-zen",
+      "raw_id": "gpt-image-2.5-sunburst",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "NVIDIA: Nemotron 3.5 Lightning",
+    "NVIDIA: Nemotron 3.5 Lightning (free)",
+    "Nemotron 3.5 Lightning",
+    "Nemotron 3.5 Lightning (Kilo)",
+    "Nemotron 3.5 Lightning (free)",
+    "Nemotron 3.5 Lightning Free",
+    "nemotron-3-5-lightning",
+    "nemotron-3.5-lightning-free",
+    "nvidia-nemotron-3-5-lightning",
+    "nvidia/NVIDIA-Nemotron-3.5-Lightning",
+    "nvidia/nemotron-3.5-lightning",
+    "nvidia/nemotron-3.5-lightning:free",
+    "nvidia/nemotron-3.5-lightning:thinking"
+  ],
+  "canonical_id": "nvidia/nemotron-3.5-lightning",
+  "catalog_intelligence_rank": 81,
+  "catalog_size_label": "Medium",
+  "catalog_speed_rank": 2,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "NVIDIA Nemotron 3.5 Lightning is an open mixture-of-experts model from NVIDIA, with 3B active parameters out of 30B total. It is suited for high-throughput agentic workloads and specialized tasks that...",
+  "developer": "NVIDIA",
+  "knowledge_cutoff": "2025-09",
+  "last_updated": "2026-08-11",
+  "leaderboard_rank_estimated": "~365",
+  "max_output_tokens": 943718,
+  "name": "Nemotron 3.5 Lightning (Kilo)",
+  "release_date": "2026-08-11",
+  "slug": "nemotron-3-5-lightning",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-models-api"
+  ],
+  "tool_call": true,
+  "variants": [
+    "nvidia-nemotron-3-5-lightning"
+  ]
+}

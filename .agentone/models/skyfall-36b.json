@@ -1,0 +1,39 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "TheDrummer: Skyfall 36B V2",
+    "skyfall-36b",
+    "skyfall-36b-v2",
+    "thedrummer/skyfall-36b-v2"
+  ],
+  "attachment": false,
+  "canonical_id": "thedrummer/skyfall-36b-v2",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32768,
+  "description": "Skyfall 36B v2 is an enhanced iteration of Mistral Small 2501, specifically fine-tuned for improved creativity, nuanced writing, role-playing, and coherent storytelling.",
+  "last_updated": "2026-03-15",
+  "leaderboard_rank_estimated": "~500",
+  "max_output_tokens": 29491,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "TheDrummer: Skyfall 36B V2",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-03-10",
+  "slug": "skyfall-36b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": false,
+  "variants": [
+    "skyfall-36b-v2"
+  ]
+}

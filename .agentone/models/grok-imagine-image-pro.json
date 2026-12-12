@@ -1,0 +1,37 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Grok Imagine Image Pro",
+    "grok-imagine-image-pro",
+    "xai/grok-imagine-image-pro"
+  ],
+  "attachment": true,
+  "canonical_id": "xai/grok-imagine-image-pro",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 2000,
+  "family": "grok",
+  "last_updated": "2026-03-02",
+  "leaderboard_rank_estimated": "~270",
+  "max_output_tokens": 4096,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text",
+      "image"
+    ]
+  },
+  "name": "Grok Imagine Image Pro",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2026-03-02",
+  "slug": "grok-imagine-image-pro",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": false,
+  "temperature": true,
+  "tool_call": false
+}

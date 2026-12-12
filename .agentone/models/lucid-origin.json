@@ -1,0 +1,27 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "@cf/leonardo/lucid-origin",
+    "Leonardo.AI: Lucid Origin",
+    "Lucid Origin",
+    "leonardo-ai/lucid-origin",
+    "lucid-origin"
+  ],
+  "canonical_id": "leonardo-ai/lucid-origin",
+  "catalog_intelligence_rank": 210,
+  "catalog_size_label": "Image",
+  "catalog_speed_rank": 210,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 4096,
+  "description": "Lucid Origin is Leonardo AI's versatile text-to-image model optimized for exceptional prompt adherence, vibrant Full HD outputs, and diverse visual styles from photorealistic to stylized illustration.",
+  "leaderboard_rank_estimated": "~350",
+  "max_output_tokens": 4096,
+  "name": "Lucid Origin",
+  "release_date": "2025-08-05",
+  "slug": "lucid-origin",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-models-api"
+  ],
+  "tool_call": false
+}

@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "@cf/leonardo/lucid-origin",
-    "Lucid Origin"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1"
@@ -51,7 +47,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 210,
   "catalog_media_note": "Workers AI free allocation · resets daily",
   "catalog_quirks": [
     {
@@ -61,13 +56,9 @@
       "title": "Key is account_id:token"
     }
   ],
-  "catalog_size_label": "Image",
-  "catalog_speed_rank": 210,
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "leaderboard_rank_estimated": "~350",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "media_note": "Workers AI free allocation · resets daily",
   "model": "lucid-origin",
-  "name": "Lucid Origin",
   "premium_since": "2026-08-18T15:51:00.000Z",
   "provider": "cloudflare-workers-ai",
   "provider_model_id": "@cf/leonardo/lucid-origin",
@@ -80,6 +71,5 @@
       "raw_id": "@cf/leonardo/lucid-origin",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

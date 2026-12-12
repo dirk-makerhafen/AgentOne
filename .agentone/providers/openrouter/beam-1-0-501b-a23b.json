@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 943718,
+  "model": "beam-1-0-501b-a23b",
+  "provider": "openrouter",
+  "provider_model_id": "reflection/beam-1.0-501b-a23b",
+  "provider_model_ids": [
+    "reflection/beam-1.0-501b-a23b"
+  ],
+  "sources": [
+    {
+      "provider": "openrouter",
+      "raw_id": "reflection/beam-1.0-501b-a23b",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "inkling-2-mini",
+  "provider": "chutes",
+  "provider_model_id": "thinkingmachines/Inkling-2-Mini-TEE",
+  "provider_model_ids": [
+    "thinkingmachines/Inkling-2-Mini-TEE"
+  ],
+  "sources": [
+    {
+      "provider": "chutes",
+      "raw_id": "thinkingmachines/Inkling-2-Mini-TEE",
+      "source": "provider-models-api"
+    }
+  ]
+}

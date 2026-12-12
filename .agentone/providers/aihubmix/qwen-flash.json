@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "qwen-flash",
+  "provider": "aihubmix",
+  "provider_model_id": "qwen-flash-2025-07-28",
+  "provider_model_ids": [
+    "qwen-flash-2025-07-28",
+    "qwen-flash"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "qwen-flash",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "aihubmix",
+      "raw_id": "qwen-flash-2025-07-28",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "minimax-m3-flash",
+    "minimax-m3-flash:latest"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "MiniMax M3.1 Flash - the speed-optimized model, delivering low-latency, cost-efficient inference while preserving strong reasoning, coding, and long-context handling for high-volume workloads.",
+  "max_output_tokens": 500000,
+  "release_date": "2026-10-24",
+  "slug": "minimax-m3-flash",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

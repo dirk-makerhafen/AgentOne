@@ -1,0 +1,30 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Kimi K2.6",
+    "Kimi-K2.6",
+    "MoonshotAI: Kimi K2.6",
+    "deepinfra/moonshotai/Kimi-K2.6",
+    "deepinfra/moonshotai/Kimi-K2.6:flex",
+    "inceptron/kimi-k2.6",
+    "kimi-k2-6",
+    "kimi-k2.6",
+    "moonshot/kimi-k2.6",
+    "moonshotai/Kimi-K2.6",
+    "moonshotai/kimi-k2.6",
+    "moonshotai/kimi-k2.6:thinking",
+    "sail/kimi-k2.6"
+  ],
+  "canonical_id": "moonshotai/Kimi-K2.6",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Kimi K2.6 is a natively multimodal model with powerful coding capabilities and enhanced agent performance. It builds on the K2.5 foundation with improved reasoning depth, cleaner agent planning, and faster multi-step tool call reliability.",
+  "knowledge_cutoff": "2025-06-01",
+  "max_output_tokens": 262144,
+  "name": "Kimi K2.6",
+  "release_date": "2026-04-23",
+  "slug": "kimi-k2-6",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

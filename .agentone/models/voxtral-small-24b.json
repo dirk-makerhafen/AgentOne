@@ -1,0 +1,44 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Mistral: Voxtral Small 24B 2507",
+    "Voxtral Small 24B 2507",
+    "Voxtral-Small-24B-2507",
+    "mistralai/Voxtral-Small-24B-2507",
+    "mistralai/voxtral-small-24b-2507",
+    "voxtral-small-24b",
+    "voxtral-small-24b-2507"
+  ],
+  "attachment": false,
+  "canonical_id": "mistralai/voxtral-small-24b-2507",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32768,
+  "description": "Voxtral Small is an enhancement of Mistral Small 3, incorporating state-of-the-art audio input capabilities while retaining best-in-class text performance. It excels at speech transcription, translation and audio understanding. Input audio...",
+  "family": "voxtral",
+  "last_updated": "2025-07-01",
+  "leaderboard_rank_estimated": "~400",
+  "max_output_tokens": 26214,
+  "modalities": {
+    "input": [
+      "text",
+      "audio"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Mistral: Voxtral Small 24B 2507",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-10-30",
+  "slug": "voxtral-small-24b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "voxtral-small-24b-2507"
+  ]
+}

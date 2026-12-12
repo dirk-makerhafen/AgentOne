@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "TypeSafe: Jev Router",
+    "jev-router",
+    "typesafe/jev-router"
+  ],
+  "canonical_id": "typesafe/jev-router",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Jev Router picks the best model and reasoning effort for each request, balancing quality, speed, and cost. It runs on [Jev](https://openrouter.ai/~typesafe/jev-latest), TypeSafe's first System One model, and adapts as your...",
+  "max_output_tokens": 128000,
+  "name": "TypeSafe: Jev Router",
+  "release_date": "2026-09-25",
+  "slug": "jev-router",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

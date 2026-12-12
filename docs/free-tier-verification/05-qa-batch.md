@@ -21,8 +21,8 @@ review file changed in the current work, or ask for the list.
   `default_api_key`, `doc`, `litellm_prefix`, `wire`, `research_sources`.
 - Files under `docs/free-tier-verification/var/free-tier/reviews/`.
 
-Never edit generated fields, model files, or the reviewed dataset in
-`.agentone/free/`.
+Never edit generated fields, common model cards, provider offering records, or
+the reviewed dataset in `.agentone/free/`.
 
 ## Checks
 
@@ -37,7 +37,8 @@ Never edit generated fields, model files, or the reviewed dataset in
    missing, extra or misspelled keys.
 4. Every `source_ids` value resolves to a top-level `sources` id.
 5. Every `provider_model_id` matches the generated candidate and appears in the
-   matching model file.
+   matching provider offering record (`provider_model_id` or
+   `provider_model_ids`).
 6. Every `free` / `payment_gated` entry has `conditions`, `verified` and source
    IDs; `payment_gated` also has `gate`. Every `rejected` / `needs_followup`
    entry has `reason`, `verified` and source IDs.

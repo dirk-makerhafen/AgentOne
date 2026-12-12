@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gemini-neon",
+  "provider": "kilo-code",
+  "provider_model_id": "~google/gemini-neon-latest",
+  "provider_model_ids": [
+    "~google/gemini-neon-latest"
+  ],
+  "sources": [
+    {
+      "provider": "kilo-code",
+      "raw_id": "~google/gemini-neon-latest",
+      "source": "provider-models-api"
+    }
+  ]
+}

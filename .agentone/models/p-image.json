@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "PrunaAI/p-image",
+    "p-image"
+  ],
+  "canonical_id": "PrunaAI/p-image",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "p-image",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

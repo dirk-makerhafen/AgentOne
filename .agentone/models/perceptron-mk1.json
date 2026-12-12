@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Perceptron: Perceptron Mk1",
+    "perceptron-mk1",
+    "perceptron/perceptron-mk1"
+  ],
+  "canonical_id": "perceptron/perceptron-mk1",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32768,
+  "description": "Perceptron Mk1 (\"Mark One\") is Perceptron's closed-source vision-language model for video understanding and embodied reasoning. It accepts text, images, and video (MP4, WebM, or pre-decoded frames) and returns text, with optional structured spatial and temporal annotations (points, boxes, polygons, and clips) and optional reasoning. It analyzes video at up to 2 frames per second within a 32K-token context window, and supports grounded Q&A, captioning, OCR, object detection and counting, video clipping, in-context learning from examples, JSON Schema or regex constrained output, and Multilook for up to 16 independent prompts over one shared context. It does not support function calling.",
+  "max_output_tokens": 8192,
+  "name": "Perceptron: Perceptron Mk1",
+  "release_date": "2026-05-12",
+  "slug": "perceptron-mk1",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

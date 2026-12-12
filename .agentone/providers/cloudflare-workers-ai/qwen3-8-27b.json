@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "@cf/qwen/qwen3.8-27b",
-    "Qwen 3.8 27B (Cloudflare Workers AI)"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1"
@@ -56,7 +52,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 39,
   "catalog_quirks": [
     {
       "body": "Cloudflare Workers AI authenticates with a combined credential in the form \"account_id:token\", not a bare token.",
@@ -65,21 +60,8 @@
       "title": "Key is account_id:token"
     }
   ],
-  "catalog_size_label": "Frontier",
-  "catalog_speed_rank": 9,
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "context_window": 262144,
-  "leaderboard_id": "qwen3-8-27b",
-  "leaderboard_rank": 85,
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "qwen3-8-27b",
   "name": "Qwen 3.8 27B (Cloudflare Workers AI)",
   "premium_since": "2026-08-22T23:16:32.000Z",
@@ -95,6 +77,5 @@
       "raw_id": "@cf/qwen/qwen3.8-27b",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true
+  ]
 }

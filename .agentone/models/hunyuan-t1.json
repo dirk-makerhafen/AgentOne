@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Hunyuan-T1",
+    "hunyuan-t1"
+  ],
+  "attachment": false,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "family": "hunyuan",
+  "interleaved": {
+    "field": "reasoning_content"
+  },
+  "last_updated": "2026-03-08",
+  "leaderboard_id": "hunyuan-t1-20250711",
+  "leaderboard_rank": 381,
+  "max_output_tokens": 16384,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Hunyuan-T1",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2026-03-08",
+  "slug": "hunyuan-t1",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true
+}

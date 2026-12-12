@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "recraft",
+  "provider": "abacus",
+  "provider_model_id": "recraft",
+  "provider_model_ids": [
+    "recraft"
+  ],
+  "sources": [
+    {
+      "provider": "abacus",
+      "raw_id": "recraft",
+      "source": "provider-models-api"
+    }
+  ]
+}

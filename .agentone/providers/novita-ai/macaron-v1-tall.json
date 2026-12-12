@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "macaron-v1-tall",
+  "provider": "novita-ai",
+  "provider_model_id": "mindai/macaron-v1-tall",
+  "provider_model_ids": [
+    "mindai/macaron-v1-tall"
+  ],
+  "sources": [
+    {
+      "provider": "novita-ai",
+      "raw_id": "mindai/macaron-v1-tall",
+      "source": "provider-models-api"
+    }
+  ]
+}

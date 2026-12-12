@@ -21,8 +21,8 @@
       "title": "Renewable free access"
     }
   ],
-  "catalog_updated_at": "2026-12-10T03:33:02Z",
-  "catalog_version": "2026.12.09",
+  "catalog_updated_at": "2026-12-12T16:37:27Z",
+  "catalog_version": "2026.12.11.e9d0e7",
   "category": "inference_provider",
   "country": "US",
   "description": "Free tier, no credit card. Ultra-fast LPU inference.",
@@ -42,11 +42,6 @@
       "provider": "groq",
       "raw_id": "groq",
       "source": "opencode-models-api"
-    },
-    {
-      "provider": "groq",
-      "raw_id": "groq",
-      "source": "freellmapi-catalog"
     },
     {
       "provider": "Groq",

@@ -1,0 +1,43 @@
+{
+  "_generated_by": "registry.catalog",
+  "candidate_evidence": {
+    "api_bases": [
+      "https://inpherio.co.uk/v1"
+    ],
+    "raw": {
+      "awesome-free-llm-apis": [
+        {
+          "baseUrl": "https://inpherio.co.uk/v1",
+          "context": "262K",
+          "id": "qwen3.5:2b",
+          "maxOutput": "1K",
+          "modality": "Text + Vision",
+          "name": "qwen3.5:2b",
+          "platform": "Inpherio",
+          "rateLimit": "30 requests/hour, 100 RPD (shared)"
+        }
+      ]
+    },
+    "variants": [
+      "qwen3.5:2b"
+    ]
+  },
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
+  "context_label": "262K",
+  "max_output_label": "1K",
+  "modality_label": "Text + Vision",
+  "model": "qwen3-5-2b",
+  "provider": "inpherio",
+  "provider_model_id": "qwen3.5:2b",
+  "provider_model_ids": [
+    "qwen3.5:2b"
+  ],
+  "rate_limit_label": "30 requests/hour, 100 RPD (shared)",
+  "sources": [
+    {
+      "provider": "Inpherio",
+      "raw_id": "qwen3.5:2b",
+      "source": "awesome-free-llm-apis"
+    }
+  ]
+}

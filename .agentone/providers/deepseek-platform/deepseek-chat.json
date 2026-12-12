@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "cost": {
+    "cache_read": 0.028,
+    "input": 0.28,
+    "output": 0.42
+  },
+  "model": "deepseek-chat",
+  "provider": "deepseek-platform",
+  "provider_model_id": "deepseek-chat",
+  "provider_model_ids": [
+    "deepseek-chat"
+  ],
+  "sources": [
+    {
+      "provider": "deepseek",
+      "raw_id": "deepseek-chat",
+      "source": "opencode-models-api"
+    }
+  ]
+}

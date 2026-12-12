@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "mn-violet-lotus-12b",
+  "provider": "meganova",
+  "provider_model_id": "FallenMerick/MN-Violet-Lotus-12B",
+  "provider_model_ids": [
+    "FallenMerick/MN-Violet-Lotus-12B"
+  ],
+  "sources": [
+    {
+      "provider": "meganova",
+      "raw_id": "FallenMerick/MN-Violet-Lotus-12B",
+      "source": "provider-models-api"
+    }
+  ]
+}

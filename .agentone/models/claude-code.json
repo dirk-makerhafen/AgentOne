@@ -1,0 +1,34 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "claude-code",
+    "poetools/claude-code"
+  ],
+  "attachment": true,
+  "canonical_id": "poetools/claude-code",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 0,
+  "description": "A powerful assistant that can read, write, and analyze files across many formats.  It can also delegate to other Poe bots to handle complex, multi-step tasks.\n\nBuilt on the Claude Agent SDK from Anthropic.",
+  "last_updated": "2025-11-27",
+  "leaderboard_rank_estimated": "~120",
+  "max_output_tokens": 0,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "claude-code",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2025-11-27",
+  "slug": "claude-code",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": false,
+  "tool_call": true
+}

@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 1048576,
+  "model": "gemini-4-carbon",
+  "provider": "cortecs",
+  "provider_model_id": "gemini-4-carbon",
+  "provider_model_ids": [
+    "gemini-4-carbon",
+    "gemini-4-carbon:latest"
+  ],
+  "sources": [
+    {
+      "provider": "cortecs",
+      "raw_id": "gemini-4-carbon",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "cortecs",
+      "raw_id": "gemini-4-carbon:latest",
+      "source": "provider-models-api"
+    }
+  ]
+}

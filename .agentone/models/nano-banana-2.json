@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "google/nano-banana-2",
+    "nano-banana-2"
+  ],
+  "canonical_id": "google/nano-banana-2",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 65536,
+  "description": "Try Google’s newer Gemini Nano Banana 2.1 for image generation and editing: https://poe.com/Nano-Banana-2.1\n\nGoogle’s Nano Banana 2 image model combines Pro-level intelligence with lightning-fast generation. It features advanced world knowledge, precise text rendering, strong subject consistency, and 4K production-ready outputs.\n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2026-02-26",
+  "slug": "nano-banana-2",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

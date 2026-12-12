@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "nex-agi/Nex-N2.5-Pro",
+    "nex-n2-5-pro"
+  ],
+  "canonical_id": "nex-agi/Nex-N2.5-Pro",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2026-09-11",
+  "slug": "nex-n2-5-pro",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ViduQ2-Turbo",
+    "viduq2",
+    "viduq2-turbo"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2026-05-20",
+  "slug": "viduq2",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "viduq2-turbo"
+  ]
+}

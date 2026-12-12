@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "d3",
+    "d3-turbo"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "release_date": "2026-10-23",
+  "slug": "d3",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "d3-turbo"
+  ]
+}

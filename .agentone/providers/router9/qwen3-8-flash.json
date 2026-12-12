@@ -1,14 +1,9 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Qwen3.8 Flash (Router9)",
-    "qwen/qwen3.8-flash"
-  ],
   "api_bases": [
     "https://api.router9.com/v1"
   ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 35,
   "catalog_quirks": [
     {
       "body": "Monthly free credits shared across the account. Text and streaming tested 2026-10-31; response identity is provider-reported, not independent weight verification. Live account headers reported a 10,000-credit allowance with separate rolling request caps. Account entitlements vary; no per-model credit pool. https://www.router9.com/docs/token-plan/credits",
@@ -17,12 +12,8 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_size_label": "—",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-12-01T01:30:13Z",
-  "context_window": 1000000,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank": 31,
   "model": "qwen3-8-flash",
   "name": "Qwen3.8 Flash (Router9)",
   "provider": "router9",
@@ -88,9 +79,5 @@
       "raw_id": "https://www.router9.com/docs/quickstart",
       "source": "provider-docs"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "qwen/qwen3.8-flash"
   ]
 }

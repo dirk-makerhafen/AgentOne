@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "bai-qwen3-vl-235b-a22b",
+  "provider": "aihubmix",
+  "provider_model_id": "bai-qwen3-vl-235b-a22b-instruct",
+  "provider_model_ids": [
+    "bai-qwen3-vl-235b-a22b-instruct"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "bai-qwen3-vl-235b-a22b-instruct",
+      "source": "provider-models-api"
+    }
+  ]
+}

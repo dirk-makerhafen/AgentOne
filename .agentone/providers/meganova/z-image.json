@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "z-image",
+  "name": "Alibaba-Z-Image-Turbo",
+  "provider": "meganova",
+  "provider_model_id": "Alibaba/z-image-turbo",
+  "provider_model_ids": [
+    "Alibaba/z-image-turbo"
+  ],
+  "sources": [
+    {
+      "provider": "meganova",
+      "raw_id": "Alibaba/z-image-turbo",
+      "source": "provider-models-api"
+    }
+  ]
+}

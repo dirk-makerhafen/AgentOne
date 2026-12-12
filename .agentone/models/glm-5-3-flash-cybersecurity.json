@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "glm-5-3-flash-cybersecurity",
+    "z-ai/glm-5.3-flash-cybersecurity"
+  ],
+  "canonical_id": "z-ai/glm-5.3-flash-cybersecurity",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2026-09-19",
+  "slug": "glm-5-3-flash-cybersecurity",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

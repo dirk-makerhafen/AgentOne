@@ -1,0 +1,33 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "LucidNova RF1 100B",
+    "lucidnova-rf1-100b"
+  ],
+  "attachment": true,
+  "catalog_updated_at": "2026-12-12T16:37:27Z",
+  "context_window": 120000,
+  "family": "nova",
+  "knowledge_cutoff": "2025-09-16",
+  "last_updated": "2025-09-10",
+  "leaderboard_rank_estimated": "~300",
+  "max_output_tokens": 8000,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "LucidNova RF1 100B",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2024-12-28",
+  "slug": "lucidnova-rf1-100b",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": false,
+  "tool_call": true
+}

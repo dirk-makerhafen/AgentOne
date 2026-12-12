@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "qwen3-vl-235b",
+  "provider": "ollama-cloud",
+  "provider_model_id": "qwen3-vl:235b",
+  "provider_model_ids": [
+    "qwen3-vl:235b",
+    "qwen3-vl:235b-instruct"
+  ],
+  "sources": [
+    {
+      "provider": "ollama-cloud",
+      "raw_id": "qwen3-vl:235b",
+      "source": "opencode-models-api"
+    },
+    {
+      "provider": "ollama-cloud",
+      "raw_id": "qwen3-vl:235b-instruct",
+      "source": "opencode-models-api"
+    }
+  ]
+}

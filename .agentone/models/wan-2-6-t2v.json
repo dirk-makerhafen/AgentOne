@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Wan 2.6 Text-to-Video",
+    "wan-2-6-t2v"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 2000,
+  "description": "Alibaba's Wan 2.6 text-to-video model generating short clips with synchronized audio from a text prompt.",
+  "name": "Wan 2.6 Text-to-Video",
+  "release_date": "2026-01-15",
+  "slug": "wan-2-6-t2v",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

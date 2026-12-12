@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 943718,
+  "model": "gemini-4-hydrogen",
+  "name": "Google: Gemini 4 Hydrogen",
+  "provider": "openrouter",
+  "provider_model_id": "google/gemini-4-hydrogen",
+  "provider_model_ids": [
+    "google/gemini-4-hydrogen",
+    "google/gemini-4-hydrogen:batch"
+  ],
+  "sources": [
+    {
+      "provider": "openrouter",
+      "raw_id": "google/gemini-4-hydrogen",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "openrouter",
+      "raw_id": "google/gemini-4-hydrogen:batch",
+      "source": "provider-models-api"
+    }
+  ]
+}

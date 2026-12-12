@@ -1,0 +1,37 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "MiniMax M3.1 Flash",
+    "MiniMax-M3.1-Flash",
+    "MiniMax: MiniMax M3.1 Flash",
+    "MiniMax: MiniMax M3.1-Flash",
+    "MiniMaxAI/MiniMax-M3.1-Flash",
+    "fireworks/minimax-m3.1-flash",
+    "minimax-m3-1-flash",
+    "minimax-m3.1-flash",
+    "minimax/minimax-m3.1-flash",
+    "minimaxai/minimax-m3.1-flash",
+    "nebius/minimax-m3.1-flash",
+    "parasail/minimax-m3.1-flash",
+    "tensorx/minimax-m3.1-flash"
+  ],
+  "canonical_id": "minimaxai/minimax-m3.1-flash",
+  "catalog_intelligence_rank": 50,
+  "catalog_size_label": "Gateway",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "MiniMax M3.1 Flash is MiniMax's fast, low-cost reasoning model with a 1,000,000 token context window, taking text and image input. Reasoning is always on and runs at MiniMax's max effort by default. Supports tools and streaming; for schema-bound output use a tool call, as MiniMax ignores response_format.",
+  "knowledge_cutoff": "2025-01-01",
+  "last_updated": "2026-10-19",
+  "leaderboard_rank": 80,
+  "max_output_tokens": 131072,
+  "name": "MiniMax M3.1 Flash",
+  "release_date": "2026-10-24",
+  "slug": "minimax-m3-1-flash",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-models-api"
+  ],
+  "tool_call": false
+}

@@ -1,0 +1,45 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "MiniMax M2.7",
+    "MiniMax-M2.7",
+    "MiniMax: MiniMax M2.7",
+    "MiniMaxAI/MiniMax-M2.7",
+    "Minimax M2.7",
+    "minimax-m2-7",
+    "minimax-m2.7",
+    "minimax/minimax-m2.7"
+  ],
+  "attachment": false,
+  "canonical_id": "minimax/minimax-m2.7",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 204800,
+  "description": "MiniMax-M2.7 is a next-generation large language model designed for autonomous, real-world productivity and continuous improvement. Built to actively participate in its own evolution, M2.7 integrates advanced agentic capabilities through multi-agent...",
+  "family": "minimax",
+  "knowledge_cutoff": "2025-01",
+  "last_updated": "2026-03-18",
+  "leaderboard_id": "minimax-m2-7",
+  "leaderboard_rank": 171,
+  "max_output_tokens": 131072,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "MiniMax-M2.7",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2026-03-18",
+  "slug": "minimax-m2-7",
+  "source_names": [
+    "awesome-free-llm-apis",
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true
+}

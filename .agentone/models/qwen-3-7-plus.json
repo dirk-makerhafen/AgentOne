@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen-3-7-plus"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "release_date": "2026-06-02",
+  "slug": "qwen-3-7-plus",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

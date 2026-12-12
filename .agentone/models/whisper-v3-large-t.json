@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "whisper-v3-large-t"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Whisper v3 Large is a state-of-the-art automatic speech recognition and translation model developed by OpenAI, offering 10–20% lower error rates than its predecessor, Whisper large-v2. It supports transcription and translation across numerous languages, with improvements in handling diverse audio inputs, including noisy conditions and long-form audio files.",
+  "release_date": "2025-08-28",
+  "slug": "whisper-v3-large-t",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "NVIDIA: Nemotron 3.5 Super VL",
+    "NVIDIA: Nemotron 3.5 Super VL (free)",
+    "Nemotron 3.5 Super VL",
+    "Nemotron 3.5 Super VL (Free)",
+    "Nemotron 3.5 Super VL Free",
+    "nebius/nemotron-3.5-super-vl",
+    "nemotron-3-5-super-vl",
+    "nemotron-3.5-super-vl",
+    "nemotron-3.5-super-vl-free",
+    "nvidia-nemotron-3-5-super-vl",
+    "nvidia/NVIDIA-Nemotron-3.5-Super-VL",
+    "nvidia/nemotron-3.5-super-vl",
+    "nvidia/nemotron-3.5-super-vl:free"
+  ],
+  "canonical_id": "nvidia/nemotron-3.5-super-vl",
+  "catalog_intelligence_rank": 50,
+  "catalog_size_label": "120B MoE",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "NVIDIA Nemotron 3.5 Super VL is an open multimodal mixture-of-experts model from NVIDIA, with 12B active parameters out of 120B total. It takes text, images, documents, GUI screenshots, and video...",
+  "developer": "NVIDIA",
+  "last_updated": "2026-10-15",
+  "leaderboard_rank_estimated": "~170",
+  "max_output_tokens": 943718,
+  "name": "Nemotron 3.5 Super VL (Free)",
+  "release_date": "2026-10-15",
+  "slug": "nemotron-3-5-super-vl",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-models-api"
+  ],
+  "tool_call": false,
+  "variants": [
+    "nvidia-nemotron-3-5-super-vl"
+  ]
+}

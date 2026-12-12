@@ -1,21 +1,12 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Codestral 2508 (ACLIDE)",
-    "mistralai/codestral-2508"
-  ],
   "api_bases": [
     "https://aclide.com/v1"
   ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 99,
-  "catalog_size_label": "Small",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~330",
   "model": "codestral",
-  "name": "Codestral 2508 (ACLIDE)",
   "provider": "aclide",
   "provider_model_ids": [
     "mistralai/codestral-2508"
@@ -66,9 +57,5 @@
       "raw_id": "https://aclide.com/en",
       "source": "provider-docs"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "mistralai/codestral-2508"
   ]
 }

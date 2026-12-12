@@ -1,0 +1,45 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "LongCat Flash",
+    "Meituan/Longcat-Flash-Chat",
+    "Meituan: LongCat Flash Chat",
+    "longcat-flash",
+    "longcat-flash-chat",
+    "longcat-flash-chat-fp8",
+    "meituan-longcat/LongCat-Flash-Chat-FP8",
+    "meituan/longcat-flash-chat"
+  ],
+  "attachment": false,
+  "canonical_id": "meituan/longcat-flash-chat",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "family": "longcat",
+  "last_updated": "2026-03-15",
+  "leaderboard_id": "longcat-flash-chat",
+  "leaderboard_rank": 119,
+  "max_output_tokens": 131072,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Meituan: LongCat Flash Chat",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-08-30",
+  "slug": "longcat-flash",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "longcat-flash-chat",
+    "longcat-flash-chat-fp8"
+  ]
+}

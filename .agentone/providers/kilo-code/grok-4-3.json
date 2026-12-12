@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 900000,
+  "model": "grok-4-3",
+  "name": "SpaceXSI: Grok 4.3",
+  "provider": "kilo-code",
+  "provider_model_id": "x-ai/grok-4.3",
+  "provider_model_ids": [
+    "x-ai/grok-4.3"
+  ],
+  "sources": [
+    {
+      "provider": "kilo-code",
+      "raw_id": "x-ai/grok-4.3",
+      "source": "provider-models-api"
+    }
+  ]
+}

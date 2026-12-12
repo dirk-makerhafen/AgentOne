@@ -1,18 +1,9 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Agnes Image 2.1 Flash",
-    "agnes-image-2.1-flash"
-  ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 215,
-  "catalog_size_label": "Image",
-  "catalog_speed_rank": 215,
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~360",
   "model": "agnes-image-2-1-flash",
-  "name": "Agnes Image 2.1 Flash",
   "provider": "agnes-ai",
   "provider_model_ids": [
     "agnes-image-2.1-flash"
@@ -53,9 +44,5 @@
       "raw_id": "agnes-image-2.1-flash",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "agnes-image-2.1-flash"
   ]
 }

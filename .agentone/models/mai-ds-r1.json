@@ -1,0 +1,39 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Microsoft DeepSeek R1",
+    "mai-ds-r1",
+    "mai-ds-r1-fp8",
+    "microsoft/MAI-DS-R1-FP8"
+  ],
+  "attachment": true,
+  "canonical_id": "microsoft/MAI-DS-R1-FP8",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "family": "deepseek",
+  "last_updated": "2025-09-25",
+  "leaderboard_rank": 241,
+  "max_output_tokens": 8192,
+  "modalities": {
+    "input": [
+      "text",
+      "pdf"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Microsoft DeepSeek R1",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-09-25",
+  "slug": "mai-ds-r1",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": false,
+  "tool_call": false,
+  "variants": [
+    "mai-ds-r1-fp8"
+  ]
+}

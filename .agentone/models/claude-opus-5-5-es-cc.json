@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "claude-opus-5-5-es-cc"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Most intelligent model for building agents and coding",
+  "max_output_tokens": 128000,
+  "name": "claude-opus-5-5-es-cc",
+  "release_date": "2026-10-27",
+  "slug": "claude-opus-5-5-es-cc",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

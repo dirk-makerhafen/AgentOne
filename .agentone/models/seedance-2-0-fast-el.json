@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "seedance-2-0-fast-el",
+    "seedance-2.0-fast-el"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Seedance 2.0 Fast is the speed-optimized version of Seedance 2.0, designed to generate cinematic videos with native audio sync, camera control, and stable motion more quickly. It is a strong choice for rapid iteration and high-volume production because it is built to deliver faster results at a lower cost than the standard version.\nThis model is served from Malaysia.\n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2026-04-10",
+  "slug": "seedance-2-0-fast-el",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

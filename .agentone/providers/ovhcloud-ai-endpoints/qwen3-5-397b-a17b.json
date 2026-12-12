@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Qwen3.5 397B (OVH)",
-    "Qwen3.5-397B-A17B"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1"
@@ -94,7 +90,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 71,
   "catalog_quirks": [
     {
       "body": "Routes anonymously — the catalog ships a keyless sentinel row and calls work with no account or key.",
@@ -115,12 +110,7 @@
       "title": "May emit thinking trace"
     }
   ],
-  "catalog_size_label": "Large",
-  "catalog_speed_rank": 9,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
-  "context_window": 262144,
-  "leaderboard_id": "qwen3-5-397b-a17b",
-  "leaderboard_rank": 83,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "model": "qwen3-5-397b-a17b",
   "name": "Qwen3.5 397B (OVH)",
   "provider": "ovhcloud-ai-endpoints",
@@ -135,6 +125,5 @@
       "raw_id": "Qwen3.5-397B-A17B",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true
+  ]
 }

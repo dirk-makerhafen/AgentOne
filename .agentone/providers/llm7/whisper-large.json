@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "whisper-large",
+  "provider": "llm7",
+  "provider_model_id": "whisper-large-v3-turbo",
+  "provider_model_ids": [
+    "whisper-large-v3-turbo"
+  ],
+  "sources": [
+    {
+      "provider": "llm7",
+      "raw_id": "whisper-large-v3-turbo",
+      "source": "provider-models-api"
+    }
+  ]
+}

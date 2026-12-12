@@ -1,0 +1,35 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Stepfun-Ai/Gelab Zero 4b Preview",
+    "gelab-zero-4b",
+    "stepfun-ai/gelab-zero-4b-preview"
+  ],
+  "attachment": true,
+  "canonical_id": "stepfun-ai/gelab-zero-4b-preview",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 8192,
+  "last_updated": "2025-12-23",
+  "leaderboard_rank_estimated": "~650",
+  "max_output_tokens": 4096,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Stepfun-Ai/Gelab Zero 4b Preview",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-12-23",
+  "slug": "gelab-zero-4b",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": false,
+  "temperature": true,
+  "tool_call": true
+}

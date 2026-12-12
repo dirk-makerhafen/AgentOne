@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "qwen3-vl-32b",
+  "provider": "moark",
+  "provider_model_id": "Qwen3-VL-32B-Thinking",
+  "provider_model_ids": [
+    "Qwen3-VL-32B-Thinking"
+  ],
+  "sources": [
+    {
+      "provider": "moark",
+      "raw_id": "Qwen3-VL-32B-Thinking",
+      "source": "provider-models-api"
+    }
+  ]
+}

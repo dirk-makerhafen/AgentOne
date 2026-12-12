@@ -1,13 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "open-mistral-nemo",
-    "open-mistral-nemo (Api.Airforce)",
-    "open-mistral-nemo-2407",
-    "open-mistral-nemo-2407 (Api.Airforce)"
-  ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 99,
   "catalog_quirks": [
     {
       "body": "Api.Airforce Free grants 1,000 requests per day at 1 request per minute per account with per-model token caps and no card. The 21 listed routes returned matching model IDs on September 15. kimi-k2.7-code requires a paid plan; gpt-oss-120b, Mistral Large and Mistral Medium returned 503 and are excluded. Most routes are proxied Mistral free-plan models; treat them as sharing that upstream capacity.",
@@ -16,14 +9,9 @@
       "title": "Free plan is 1 request per minute"
     }
   ],
-  "catalog_size_label": "Small",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-24T04:00:00Z",
-  "context_window": 131000,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank": 572,
   "model": "open-mistral-nemo",
-  "name": "open-mistral-nemo (Api.Airforce)",
   "provider": "api-airforce",
   "provider_model_ids": [
     "open-mistral-nemo",
@@ -118,9 +106,5 @@
       "raw_id": "open-mistral-nemo-2407",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "open-mistral-nemo-2407"
   ]
 }

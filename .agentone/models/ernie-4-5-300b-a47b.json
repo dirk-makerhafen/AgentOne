@@ -1,0 +1,38 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Baidu: ERNIE 4.5 300B A47B ",
+    "ERNIE 4.5 300B",
+    "baidu/ERNIE-4.5-300B-A47B",
+    "baidu/ernie-4.5-300b-a47b",
+    "ernie-4-5-300b-a47b"
+  ],
+  "attachment": false,
+  "canonical_id": "baidu/ernie-4.5-300b-a47b",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 123000,
+  "family": "ernie",
+  "last_updated": "2026-01",
+  "leaderboard_rank_estimated": "~730",
+  "max_output_tokens": 12000,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Baidu: ERNIE 4.5 300B A47B ",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-06-30",
+  "slug": "ernie-4-5-300b-a47b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": false,
+  "temperature": true,
+  "tool_call": false
+}

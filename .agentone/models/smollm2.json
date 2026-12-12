@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "smollm2",
+    "smollm2-360m",
+    "smollm2:360m"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 8192,
+  "slug": "smollm2",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "smollm2-360m"
+  ]
+}

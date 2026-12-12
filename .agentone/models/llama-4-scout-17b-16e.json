@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Llama 4 Scout 17B 16E",
+    "llama-4-scout-17b-16e",
+    "llama-4-scout-17b-16e-instruct",
+    "meta-llama/Llama-4-Scout-17B-16E-Instruct"
+  ],
+  "canonical_id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 327680,
+  "developer": "Meta",
+  "name": "Llama 4 Scout 17B 16E",
+  "release_date": "2026-05-12",
+  "slug": "llama-4-scout-17b-16e",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "llama-4-scout-17b-16e-instruct"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "MiroThinker V1.5 235B",
+    "MiroThinker v1.5 235B",
+    "miromind-ai/MiroThinker-v1.5-235B",
+    "miromind-ai/mirothinker-v1.5-235b",
+    "mirothinker-v1-5-235b"
+  ],
+  "attachment": false,
+  "canonical_id": "miromind-ai/MiroThinker-v1.5-235B",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "family": "gpt",
+  "last_updated": "2026-01-10",
+  "leaderboard_rank_estimated": "~250",
+  "max_output_tokens": 8192,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "MiroThinker V1.5 235B",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2026-01-10",
+  "slug": "mirothinker-v1-5-235b",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": false,
+  "temperature": true,
+  "tool_call": false
+}

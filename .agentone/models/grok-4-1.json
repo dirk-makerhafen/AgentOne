@@ -1,0 +1,58 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Grok 4.1 Fast",
+    "Grok 4.1 Fast (Reasoning)",
+    "Grok 4.1 Fast Reasoning",
+    "Grok-4.1-Fast-Reasoning",
+    "X-Ai/Grok 4.1 Fast Reasoning",
+    "grok-4-1",
+    "grok-4-1-fast",
+    "grok-4-1-fast-reasoning",
+    "grok-4.1",
+    "x-AI/Grok-4.1-Fast",
+    "x-ai/grok-4.1-fast",
+    "x-ai/grok-4.1-fast-reasoning",
+    "xAI Grok 4.1 Fast Reasoning",
+    "xAI: Grok 4.1 Fast",
+    "xai/grok-4-1-fast-reasoning",
+    "xai/grok-4.1-fast-reasoning"
+  ],
+  "attachment": true,
+  "canonical_id": "x-ai/grok-4.1-fast",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 2000000,
+  "description": "Grok 4.1 with fast reasoning and vision support.",
+  "developer": "xAI",
+  "family": "grok",
+  "knowledge_cutoff": "2025-06",
+  "last_updated": "2025-11-20",
+  "leaderboard_id": "grok-4-1",
+  "leaderboard_rank": 248,
+  "max_output_tokens": 30000,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "grok-4-1-fast-reasoning",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2025-11-20",
+  "slug": "grok-4-1",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "grok-4-1-fast",
+    "grok-4-1-fast-reasoning"
+  ]
+}

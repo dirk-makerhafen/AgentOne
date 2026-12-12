@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Midjourney",
+    "midjourney"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Midjourney",
+  "name": "Midjourney",
+  "slug": "midjourney",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

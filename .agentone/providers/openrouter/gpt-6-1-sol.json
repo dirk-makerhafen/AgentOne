@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1050000,
+  "model": "gpt-6-1-sol",
+  "name": "OpenAI: GPT-6.1 Sol",
+  "provider": "openrouter",
+  "provider_model_id": "openai/gpt-6.1-sol",
+  "provider_model_ids": [
+    "openai/gpt-6.1-sol",
+    "openai/gpt-6.1-sol:batch"
+  ],
+  "sources": [
+    {
+      "provider": "openrouter",
+      "raw_id": "openai/gpt-6.1-sol",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "openrouter",
+      "raw_id": "openai/gpt-6.1-sol:batch",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Kilo: Auto",
+    "kilo-auto",
+    "kilo/auto"
+  ],
+  "attachment": true,
+  "canonical_id": "kilo/auto",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 1000000,
+  "last_updated": "2026-03-15",
+  "max_output_tokens": 128000,
+  "modalities": {
+    "input": [
+      "image",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Kilo: Auto",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2024-06-01",
+  "slug": "kilo-auto",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true
+}

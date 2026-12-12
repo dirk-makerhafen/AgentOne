@@ -1,0 +1,12 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "nomic-embed-text-v2-moe",
+    "nomic-embed-text-v2-moe:latest"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "nomic-embed-text-v2-moe",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,11 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Qwen 3 14B (fp8) (Inferbase)",
-    "qwen3-14b:fp8"
-  ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 50,
   "catalog_quirks": [
     {
       "body": "Inferbase Free needs no card. The shared account allowance is 5,000 requests/month, also capped at 100 managed requests and $0.50 of model usage/day. Free managed chat permits 8,192 input and 1,024 output tokens per request. Counts are shared, not per-model grants. Model IDs including FP8 and Turbo variants are explicit; a changed response identity fails rather than silently substituting another model. Update FreeLLMAPI to a build with the Inferbase adapter. See https://inferbase.ai/pricing.",
@@ -14,14 +9,9 @@
       "title": "Shared monthly and daily free allowance"
     }
   ],
-  "catalog_size_label": "Gateway",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-24T04:00:00Z",
-  "context_window": 8192,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank": 308,
   "model": "qwen3-14b",
-  "name": "Qwen 3 14B (fp8) (Inferbase)",
   "provider": "inferbase",
   "provider_model_ids": [
     "qwen3-14b:fp8"
@@ -74,9 +64,5 @@
       "raw_id": "qwen3-14b:fp8",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "qwen3-14b:fp8"
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "diffusiongemma-26b-a4b-it-jev",
+  "provider": "moark",
+  "provider_model_id": "DiffusionGemma-26B-A4B-it-Jev",
+  "provider_model_ids": [
+    "DiffusionGemma-26B-A4B-it-Jev"
+  ],
+  "sources": [
+    {
+      "provider": "moark",
+      "raw_id": "DiffusionGemma-26B-A4B-it-Jev",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ByteDance: Doubao-Seed-2.0-pro",
+    "Doubao Seed 2.0 Pro",
+    "Doubao-Seed-2.0-pro",
+    "bytedance/doubao-seed-2.0-pro",
+    "doubao-seed-2-0-pro",
+    "doubao-seed-2-0-pro-260215",
+    "doubao-seed-2.0-pro",
+    "volcengine/doubao-seed-2.0-pro"
+  ],
+  "attachment": false,
+  "canonical_id": "volcengine/doubao-seed-2.0-pro",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 256000,
+  "knowledge_cutoff": "2026-02-14",
+  "last_updated": "2026-02-14",
+  "leaderboard_rank_estimated": "~130",
+  "max_output_tokens": 128000,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Doubao Seed 2.0 Pro",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2026-02-14",
+  "slug": "doubao-seed-2-0-pro",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": false,
+  "temperature": true,
+  "tool_call": false,
+  "variants": [
+    "doubao-seed-2-0-pro-260215"
+  ]
+}

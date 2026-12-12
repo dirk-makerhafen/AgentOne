@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "nonescape",
+    "nonescape-v0"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2025-08-11",
+  "slug": "nonescape",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "nonescape-v0"
+  ]
+}

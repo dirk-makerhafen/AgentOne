@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "muse-spark-open",
+  "provider": "openrouter",
+  "provider_model_id": "meta/muse-spark-open",
+  "provider_model_ids": [
+    "meta/muse-spark-open"
+  ],
+  "sources": [
+    {
+      "provider": "openrouter",
+      "raw_id": "meta/muse-spark-open",
+      "source": "provider-models-api"
+    }
+  ]
+}

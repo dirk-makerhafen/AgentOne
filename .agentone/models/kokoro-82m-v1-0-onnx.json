@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "kokoro-82m-v1-0-onnx",
+    "speaches-ai/Kokoro-82M-v1.0-ONNX"
+  ],
+  "canonical_id": "speaches-ai/Kokoro-82M-v1.0-ONNX",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "kokoro-82m-v1-0-onnx",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

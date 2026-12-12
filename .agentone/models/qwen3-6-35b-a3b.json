@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen/Qwen3.6-35B-A3B",
+    "Qwen3.6 35B A3B",
+    "Qwen3.6-35B-A3B",
+    "Qwen: Qwen3.6 35B A3B",
+    "TEE/qwen3.6-35b-a3b",
+    "qwen/qwen3.6-35b-a3b",
+    "qwen/qwen3.6-35b-a3b:thinking",
+    "qwen3-6-35b-a3b",
+    "qwen3.6-35b-a3b"
+  ],
+  "canonical_id": "Qwen/Qwen3.6-35B-A3B",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Qwen3.6 35B A3B is a lightweight multimodal MoE model focused on efficient agentic coding, long-context reasoning, and visual understanding.",
+  "max_output_tokens": 64000,
+  "name": "Qwen: Qwen3.6 35B A3B",
+  "release_date": "2026-05-14",
+  "slug": "qwen3-6-35b-a3b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

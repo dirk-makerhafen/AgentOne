@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "lucid-origin",
+  "name": "Leonardo.AI: Lucid Origin",
+  "provider": "fastrouter",
+  "provider_model_id": "leonardo-ai/lucid-origin",
+  "provider_model_ids": [
+    "leonardo-ai/lucid-origin"
+  ],
+  "sources": [
+    {
+      "provider": "fastrouter",
+      "raw_id": "leonardo-ai/lucid-origin",
+      "source": "provider-models-api"
+    }
+  ]
+}

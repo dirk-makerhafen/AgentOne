@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Grok Imagine Quality",
+    "grok-imagine-image-quality",
+    "grok_imagine_image_quality",
+    "x-ai/grok-imagine-image-quality",
+    "xAI: Grok Imagine (Image Quality)"
+  ],
+  "canonical_id": "x-ai/grok-imagine-image-quality",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 4096,
+  "description": "Grok Imagine Quality",
+  "name": "Grok Imagine Quality",
+  "release_date": "2026-05-15",
+  "slug": "grok-imagine-image-quality",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

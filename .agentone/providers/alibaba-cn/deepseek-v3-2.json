@@ -1,0 +1,30 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 163840,
+  "cost": {
+    "input": 0.27,
+    "output": 0.42
+  },
+  "max_output_tokens": 65536,
+  "model": "deepseek-v3-2",
+  "name": "siliconflow/deepseek-v3.2",
+  "provider": "alibaba-cn",
+  "provider_model_id": "siliconflow/deepseek-v3.2",
+  "provider_model_ids": [
+    "siliconflow/deepseek-v3.2",
+    "deepseek-v3-2-exp"
+  ],
+  "sources": [
+    {
+      "provider": "alibaba-cn",
+      "raw_id": "deepseek-v3-2-exp",
+      "source": "opencode-models-api"
+    },
+    {
+      "provider": "alibaba-cn",
+      "raw_id": "siliconflow/deepseek-v3.2",
+      "source": "opencode-models-api"
+    }
+  ]
+}

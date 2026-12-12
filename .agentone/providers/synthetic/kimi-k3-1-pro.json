@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 524288,
+  "model": "kimi-k3-1-pro",
+  "provider": "synthetic",
+  "provider_model_id": "hf:moonshotai/Kimi-K3.1-Pro",
+  "provider_model_ids": [
+    "hf:moonshotai/Kimi-K3.1-Pro"
+  ],
+  "sources": [
+    {
+      "provider": "synthetic",
+      "raw_id": "hf:moonshotai/Kimi-K3.1-Pro",
+      "source": "provider-models-api"
+    }
+  ]
+}

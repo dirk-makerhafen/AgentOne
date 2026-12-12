@@ -1,48 +1,12 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "OpenAI: GPT-4o",
-    "OpenAI: GPT-4o (2024-05-13)",
-    "OpenAI: GPT-4o (2024-08-06)",
-    "OpenAI: GPT-4o (2024-11-20)",
-    "OpenAI: GPT-4o (extended)",
-    "gpt-4o",
-    "gpt-4o-2024-05-13",
-    "gpt-4o-2024-08-06",
-    "gpt-4o-2024-11-20",
-    "openai/gpt-4o",
-    "openai/gpt-4o-2024-05-13",
-    "openai/gpt-4o-2024-08-06",
-    "openai/gpt-4o-2024-11-20",
-    "openai/gpt-4o:extended"
-  ],
-  "attachment": true,
-  "canonical_id": "openai/gpt-4o",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "context_window": 128000,
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
   "cost": {
     "cache_read": 1.25,
     "input": 2.5,
     "output": 10
   },
-  "developer": "OpenAI",
-  "last_updated": "2026-03-15",
-  "leaderboard_id": "gpt-4o-2024-05-13",
-  "leaderboard_rank": 380,
-  "max_output_tokens": 16384,
-  "modalities": {
-    "input": [
-      "image",
-      "pdf",
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "gpt-4o",
-  "name": "OpenAI: GPT-4o (2024-11-20)",
-  "open_weights": false,
   "provider": "kilo-code",
   "provider_model_id": "openai/gpt-4o-2024-11-20",
   "provider_model_ids": [
@@ -50,11 +14,8 @@
     "openai/gpt-4o-2024-08-06",
     "openai/gpt-4o-2024-05-13",
     "openai/gpt-4o",
-    "openai/gpt-4o:extended"
+    "openai/gpt-4o-fast"
   ],
-  "reasoning": false,
-  "release_date": "2024-11-20",
-  "slug": "gpt-4o",
   "sources": [
     {
       "provider": "kilo",
@@ -77,16 +38,29 @@
       "source": "opencode-models-api"
     },
     {
-      "provider": "kilo",
-      "raw_id": "openai/gpt-4o:extended",
-      "source": "opencode-models-api"
+      "provider": "kilo-code",
+      "raw_id": "openai/gpt-4o",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "kilo-code",
+      "raw_id": "openai/gpt-4o-2024-05-13",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "kilo-code",
+      "raw_id": "openai/gpt-4o-2024-08-06",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "kilo-code",
+      "raw_id": "openai/gpt-4o-2024-11-20",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "kilo-code",
+      "raw_id": "openai/gpt-4o-fast",
+      "source": "provider-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true,
-  "variants": [
-    "gpt-4o-2024-05-13",
-    "gpt-4o-2024-08-06",
-    "gpt-4o-2024-11-20"
   ]
 }

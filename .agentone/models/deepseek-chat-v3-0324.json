@@ -1,0 +1,34 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "DeepSeek: DeepSeek V3 0324",
+    "deepseek-chat-v3-0324",
+    "deepseek/deepseek-chat-v3-0324"
+  ],
+  "attachment": false,
+  "canonical_id": "deepseek/deepseek-chat-v3-0324",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 163840,
+  "description": "DeepSeek V3, a 685B-parameter, mixture-of-experts model, is the latest iteration of the flagship chat model family from the DeepSeek team. It succeeds the [DeepSeek V3](/deepseek/deepseek-chat-v3) model and performs really well...",
+  "last_updated": "2026-03-15",
+  "max_output_tokens": 65536,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "DeepSeek: DeepSeek V3 0324",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2025-03-24",
+  "slug": "deepseek-chat-v3-0324",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true
+}

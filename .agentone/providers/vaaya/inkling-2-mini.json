@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "inkling-2-mini",
+  "provider": "vaaya",
+  "provider_model_id": "thinkingmachines/inkling-2-mini",
+  "provider_model_ids": [
+    "thinkingmachines/inkling-2-mini"
+  ],
+  "sources": [
+    {
+      "provider": "vaaya",
+      "raw_id": "thinkingmachines/inkling-2-mini",
+      "source": "provider-models-api"
+    }
+  ]
+}

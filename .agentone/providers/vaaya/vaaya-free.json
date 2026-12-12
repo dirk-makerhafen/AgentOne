@@ -1,0 +1,33 @@
+{
+  "_generated_by": "registry.catalog",
+  "api_bases": [
+    "https://vaaya.ai/api/llm/v1/models"
+  ],
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
+  "created": 1796860800,
+  "generated_from": "free-candidates",
+  "model": "vaaya-free",
+  "object": "model",
+  "owned_by": "vaaya",
+  "provider": "vaaya",
+  "provider_model_ids": [
+    "vaaya/free"
+  ],
+  "raw": {
+    "provider-models-api": [
+      {
+        "created": 1796860800,
+        "id": "vaaya/free",
+        "object": "model",
+        "owned_by": "vaaya"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "provider": "vaaya",
+      "raw_id": "vaaya/free",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Seedream 5.5",
+    "seedream-5-5",
+    "seedream-5.5"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 2000,
+  "description": "ByteDance Seedream 5.5 (Dola Seedream 5.5) image generation and editing model with consistent multi-turn edits, accurate small and multilingual text, transparent backgrounds, and up to 2K output",
+  "last_updated": "2026-11-09",
+  "name": "Seedream 5.5",
+  "release_date": "2026-10-28",
+  "slug": "seedream-5-5",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

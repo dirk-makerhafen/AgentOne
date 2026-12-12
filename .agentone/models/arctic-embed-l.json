@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "arctic-embed-l",
+    "snowflake/arctic-embed-l"
+  ],
+  "canonical_id": "snowflake/arctic-embed-l",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "arctic-embed-l",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

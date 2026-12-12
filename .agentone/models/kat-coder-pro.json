@@ -1,0 +1,45 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "KAT Coder Pro V1",
+    "KAT-Coder-Pro-V1",
+    "KAT-Coder-Pro-V1 Free",
+    "Kat Coder Pro",
+    "Kwaipilot: KAT-Coder-Pro V1",
+    "kat-coder-pro",
+    "kat-coder-pro-v1",
+    "kuaishou/kat-coder-pro-v1",
+    "kuaishou/kat-coder-pro-v1-free",
+    "kwaipilot/kat-coder-pro"
+  ],
+  "attachment": false,
+  "canonical_id": "kwaipilot/kat-coder-pro",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 256000,
+  "knowledge_cutoff": "2025-01-01",
+  "last_updated": "2025-10-24",
+  "leaderboard_rank_estimated": "~65",
+  "max_output_tokens": 128000,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Kwaipilot: KAT-Coder-Pro V1",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-09-30",
+  "slug": "kat-coder-pro",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": false,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "kat-coder-pro-v1"
+  ]
+}

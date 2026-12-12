@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Ling 3.0 Flash VL",
+    "inclusionAI/Ling-3.0-flash-VL",
+    "inclusionAI: Ling 3.0 Flash VL",
+    "inclusionAI: Ling-3.0-flash-VL",
+    "inclusionai/ling-3.0-flash-vl",
+    "ling-3-0-flash-vl",
+    "ling-3.0-flash-vl"
+  ],
+  "canonical_id": "inclusionai/ling-3.0-flash-vl",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "description": "Multimodal version of Ling-3.0-flash (124B total, ~5.5B active) with native text, image and video understanding for multimodal agentic workflows.",
+  "max_output_tokens": 32768,
+  "name": "inclusionAI: Ling 3.0 Flash VL",
+  "release_date": "2026-09-08",
+  "slug": "ling-3-0-flash-vl",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen/Qwen3.5-2B",
+    "Qwen3.5-2B",
+    "deepinfra/Qwen/Qwen3.5-2B",
+    "qwen3-5-2b",
+    "qwen3.5:2b"
+  ],
+  "canonical_id": "Qwen/Qwen3.5-2B",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 262000,
+  "description": "Qwen3.5-2B is a compact yet capable model from Alibaba's Qwen3.5 series. It features a 262K token context window, support for 201 languages, thinking/reasoning mode, and tool calling for agentic workflows. A strong choice for prototyping, fine-tuning, and efficient multilingual deployments.",
+  "max_output_tokens": 1000,
+  "name": "qwen3.5:2b",
+  "release_date": "2026-09-23",
+  "slug": "qwen3-5-2b",
+  "source_names": [
+    "awesome-free-llm-apis",
+    "provider-models-api"
+  ]
+}

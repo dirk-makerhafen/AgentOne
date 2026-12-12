@@ -1,0 +1,42 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "EVA Llama 3.33 70B",
+    "EVA-LLaMA-3.33-70B-v0.1",
+    "EVA-UNIT-01/EVA-LLaMA-3.33-70B-v0.0",
+    "EVA-UNIT-01/EVA-LLaMA-3.33-70B-v0.1",
+    "eva-llama-3-33-70b",
+    "eva-llama-3-33-70b-v0-0",
+    "eva-llama-3-33-70b-v0-1"
+  ],
+  "attachment": false,
+  "canonical_id": "EVA-UNIT-01/EVA-LLaMA-3.33-70B-v0.1",
+  "catalog_updated_at": "2026-12-12T16:37:27Z",
+  "context_window": 16384,
+  "family": "llama",
+  "last_updated": "2025-09-25",
+  "leaderboard_rank_estimated": "~330",
+  "max_output_tokens": 16384,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "EVA-LLaMA-3.33-70B-v0.1",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-09-25",
+  "slug": "eva-llama-3-33-70b",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": false,
+  "tool_call": false,
+  "variants": [
+    "eva-llama-3-33-70b-v0-0",
+    "eva-llama-3-33-70b-v0-1"
+  ]
+}

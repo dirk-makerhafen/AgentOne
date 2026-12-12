@@ -1,10 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "@cf/openai/gpt-oss-120b",
-    "GPT OSS 120B"
-  ],
-  "attachment": false,
   "candidate_evidence": {
     "aliases": [
       "GPT-OSS 120B (CF)"
@@ -115,42 +110,22 @@
       "@cf/openai/gpt-oss-120b"
     ]
   },
-  "canonical_id": "@cf/openai/gpt-oss-120b",
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_window": 128000,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "cost": {
     "input": 0.35,
     "output": 0.75
   },
-  "last_updated": "2025-08-05",
-  "leaderboard_id": "gpt-oss-120b",
-  "leaderboard_rank": 219,
-  "max_output_tokens": 16384,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "gpt-oss-120b",
-  "name": "GPT OSS 120B",
-  "open_weights": false,
   "provider": "cloudflare-workers-ai",
   "provider_model_id": "@cf/openai/gpt-oss-120b",
   "provider_model_ids": [
     "@cf/openai/gpt-oss-120b"
   ],
-  "reasoning": false,
-  "release_date": "2025-08-05",
   "sources": [
     {
       "provider": "cloudflare-workers-ai",
       "raw_id": "@cf/openai/gpt-oss-120b",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": false
+  ]
 }

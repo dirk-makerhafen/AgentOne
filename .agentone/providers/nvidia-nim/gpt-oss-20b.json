@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "GPT-OSS 20B (NV)",
-    "openai/gpt-oss-20b"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://integrate.api.nvidia.com/v1"
@@ -55,7 +51,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 89,
   "catalog_quirks": [
     {
       "body": "NVIDIA NIM replaced its depleting trial credits with a recurring per-account rate limit (40 RPM default, varies by model), verified June 2026. The trial ToS still scopes usage to evaluation/prototyping, not production.",
@@ -64,12 +59,8 @@
       "title": "Recurring free, 40 RPM, eval-only ToS"
     }
   ],
-  "catalog_size_label": "Medium",
-  "catalog_speed_rank": 6,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "context_window": 131072,
-  "leaderboard_id": "gpt-oss-20b",
-  "leaderboard_rank": 303,
   "model": "gpt-oss-20b",
   "name": "GPT-OSS 20B (NV)",
   "provider": "nvidia-nim",
@@ -84,6 +75,5 @@
       "raw_id": "openai/gpt-oss-20b",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true
+  ]
 }

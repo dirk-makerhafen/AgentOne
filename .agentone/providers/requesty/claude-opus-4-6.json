@@ -1,12 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Claude Opus 4.6",
-    "anthropic/claude-opus-4-6"
-  ],
-  "attachment": true,
-  "canonical_id": "anthropic/claude-opus-4-6",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-12-12T16:37:27Z",
   "context_window": 1000000,
   "cost": {
     "cache_read": 0.5,
@@ -20,40 +14,41 @@
     "input": 5,
     "output": 25
   },
-  "family": "claude-opus",
-  "knowledge_cutoff": "2025-05-30",
-  "last_updated": "2026-02-05",
-  "leaderboard_id": "claude-opus-4-6-high",
-  "leaderboard_rank": 35,
-  "max_output_tokens": 128000,
-  "modalities": {
-    "input": [
-      "text",
-      "image",
-      "pdf"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "claude-opus-4-6",
-  "name": "Claude Opus 4.6",
-  "open_weights": false,
   "provider": "requesty",
   "provider_model_id": "anthropic/claude-opus-4-6",
   "provider_model_ids": [
-    "anthropic/claude-opus-4-6"
+    "anthropic/claude-opus-4-6",
+    "bedrock/claude-opus-4-6",
+    "vertex/claude-opus-4-6",
+    "vertex/claude-opus-4-6@europe-west1",
+    "vertex/claude-opus-4-6@us-east5"
   ],
-  "reasoning": true,
-  "release_date": "2026-02-05",
   "sources": [
     {
       "provider": "requesty",
       "raw_id": "anthropic/claude-opus-4-6",
       "source": "opencode-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "bedrock/claude-opus-4-6",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/claude-opus-4-6",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/claude-opus-4-6@europe-west1",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/claude-opus-4-6@us-east5",
+      "source": "provider-models-api"
     }
-  ],
-  "structured_output": true,
-  "temperature": true,
-  "tool_call": true
+  ]
 }

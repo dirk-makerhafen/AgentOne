@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GPT Realtime Whisper",
+    "gpt-realtime-whisper"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 16000,
+  "description": "GPT Realtime Whisper",
+  "knowledge_cutoff": "2025-06-01",
+  "max_output_tokens": 2000,
+  "name": "GPT Realtime Whisper",
+  "slug": "gpt-realtime-whisper",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

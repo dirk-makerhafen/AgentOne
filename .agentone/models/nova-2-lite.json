@@ -1,0 +1,46 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Amazon: Nova 2 Lite",
+    "Nova 2 Lite",
+    "amazon/nova-2-lite-v1",
+    "nova-2-Lite",
+    "nova-2-lite",
+    "nova-2-lite-v1",
+    "nova-2-lite:latest"
+  ],
+  "attachment": true,
+  "canonical_id": "amazon/nova-2-lite-v1",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Nova 2 Lite is a fast, cost-effective reasoning model for everyday workloads that can process text, images, and videos to generate text. Nova 2 Lite demonstrates standout capabilities in processing...",
+  "family": "nova-lite",
+  "last_updated": "2026-03-15",
+  "leaderboard_rank": 217,
+  "max_output_tokens": 65535,
+  "modalities": {
+    "input": [
+      "image",
+      "pdf",
+      "text",
+      "video"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Amazon: Nova 2 Lite",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2025-12-02",
+  "slug": "nova-2-lite",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "nova-2-lite-v1"
+  ]
+}

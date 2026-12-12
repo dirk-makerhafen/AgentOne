@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GLM 5.3 Flash Z Ai",
+    "glm-5-3-flash-z-ai",
+    "zai-org/glm-5.3-flash-z-ai"
+  ],
+  "canonical_id": "zai-org/glm-5.3-flash-z-ai",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "GLM-5.3-Flash is a native multimodal model from Z.ai. It is suited for efficient coding and long-horizon agent tasks. Its hybrid sparse and linear attention architecture maintains accurate long-context behavior while reducing compute overhead.",
+  "max_output_tokens": 131072,
+  "name": "GLM 5.3 Flash Z Ai",
+  "release_date": "2026-12-03",
+  "slug": "glm-5-3-flash-z-ai",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

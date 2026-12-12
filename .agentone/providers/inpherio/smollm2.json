@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "smollm2",
+  "provider": "inpherio",
+  "provider_model_id": "smollm2:360m",
+  "provider_model_ids": [
+    "smollm2:360m"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "smollm2:360m",
+      "source": "provider-models-api"
+    }
+  ]
+}

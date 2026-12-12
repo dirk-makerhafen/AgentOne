@@ -1,46 +1,26 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "GLM 5",
-    "GLM 5 TEE",
-    "GLM 5 Thinking",
-    "TEE/glm-5",
-    "zai-org/glm-5",
-    "zai-org/glm-5:thinking"
-  ],
-  "attachment": false,
-  "canonical_id": "TEE/glm-5",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "context_window": 203000,
   "cost": {
     "input": 1.2,
     "output": 3.5
   },
-  "family": "glm",
-  "last_updated": "2026-02-11",
-  "leaderboard_id": "glm-5",
-  "leaderboard_rank": 111,
   "max_output_tokens": 65535,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "glm-5",
   "name": "GLM 5 TEE",
-  "open_weights": false,
   "provider": "nano-gpt",
   "provider_model_id": "TEE/glm-5",
   "provider_model_ids": [
     "TEE/glm-5",
     "zai-org/glm-5",
-    "zai-org/glm-5:thinking"
+    "zai-org/glm-5:thinking",
+    "z-ai/glm-5",
+    "z-ai/glm-5:thinking",
+    "z-ai/glm-5-turbo",
+    "z-ai/glm-5-original",
+    "z-ai/glm-5-original:thinking"
   ],
-  "reasoning": false,
-  "release_date": "2026-02-11",
   "sources": [
     {
       "provider": "nano-gpt",
@@ -56,8 +36,31 @@
       "provider": "nano-gpt",
       "raw_id": "zai-org/glm-5:thinking",
       "source": "opencode-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "z-ai/glm-5",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "z-ai/glm-5-original",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "z-ai/glm-5-original:thinking",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "z-ai/glm-5-turbo",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "z-ai/glm-5:thinking",
+      "source": "provider-models-api"
     }
-  ],
-  "structured_output": false,
-  "tool_call": false
+  ]
 }

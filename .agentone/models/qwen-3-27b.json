@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen-3-27b",
+    "qwen-3-27b:latest"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Qwen3.8 27B is a compact open-weight multimodal model optimized for efficient reasoning, coding, and agentic workflows on local hardware.",
+  "max_output_tokens": 500000,
+  "release_date": "2026-08-17",
+  "slug": "qwen-3-27b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

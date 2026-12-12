@@ -1,28 +1,9 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "SenseNova 6.8 Flash-Lite (xKiro)",
-    "sensenova/sensenova-6.8-flash-lite"
-  ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 65,
-  "catalog_size_label": "Large",
-  "catalog_speed_rank": 6,
-  "catalog_updated_at": "2026-11-24T04:00:00Z",
-  "context_window": 262144,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~340",
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "sensenova-6-8-flash-lite",
-  "name": "SenseNova 6.8 Flash-Lite (xKiro)",
   "provider": "xkiro",
   "provider_model_ids": [
     "sensenova/sensenova-6.8-flash-lite"
@@ -61,9 +42,5 @@
       "raw_id": "sensenova/sensenova-6.8-flash-lite",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true,
-  "variants": [
-    "sensenova/sensenova-6.8-flash-lite"
   ]
 }

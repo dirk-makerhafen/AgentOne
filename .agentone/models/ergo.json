@@ -1,0 +1,27 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Amazon Ergo",
+    "Amazon-FMR/Ergo",
+    "Amazon-FMR/Ergo-TEE",
+    "ergo",
+    "ergo-abliterated",
+    "ergo-tee",
+    "hf:Amazon-FMR/Ergo",
+    "lyber/ergo-abliterated"
+  ],
+  "canonical_id": "Amazon-FMR/Ergo-TEE",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "A medium-sized, Fable-equivalent text model, especially good at coding.",
+  "name": "Amazon Ergo",
+  "release_date": "2026-12-12",
+  "slug": "ergo",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "ergo-abliterated",
+    "ergo-tee"
+  ]
+}

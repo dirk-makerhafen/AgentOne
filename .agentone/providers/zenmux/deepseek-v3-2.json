@@ -1,0 +1,28 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "cost": {
+    "input": 0.28,
+    "output": 0.43
+  },
+  "max_output_tokens": 64000,
+  "model": "deepseek-v3-2",
+  "provider": "zenmux",
+  "provider_model_id": "deepseek/deepseek-v3.2",
+  "provider_model_ids": [
+    "deepseek/deepseek-v3.2",
+    "deepseek/deepseek-v3.2-exp"
+  ],
+  "sources": [
+    {
+      "provider": "zenmux",
+      "raw_id": "deepseek/deepseek-v3.2",
+      "source": "opencode-models-api"
+    },
+    {
+      "provider": "zenmux",
+      "raw_id": "deepseek/deepseek-v3.2-exp",
+      "source": "opencode-models-api"
+    }
+  ]
+}

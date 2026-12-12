@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemma-4-31B-Dark-Gemistry",
+    "gemma-4-31b-dark-gemistry"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2026-05-15",
+  "slug": "gemma-4-31b-dark-gemistry",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

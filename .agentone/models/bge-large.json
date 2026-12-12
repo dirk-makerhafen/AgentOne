@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "bge-large",
+    "bge-large-335m",
+    "bge-large:335m"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "slug": "bge-large",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "bge-large-335m"
+  ]
+}

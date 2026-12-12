@@ -1,0 +1,33 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Claude 3.7 Sonnet Thinking (32K)",
+    "claude-3-7-sonnet-thinking-32768",
+    "claude-3-7-sonnet-thinking:32768"
+  ],
+  "attachment": true,
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 200000,
+  "last_updated": "2025-07-15",
+  "max_output_tokens": 64000,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "pdf"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Claude 3.7 Sonnet Thinking (32K)",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2025-07-15",
+  "slug": "claude-3-7-sonnet-thinking-32768",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": true,
+  "tool_call": true
+}

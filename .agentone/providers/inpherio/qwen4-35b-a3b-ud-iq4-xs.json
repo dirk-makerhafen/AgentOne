@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "qwen4-35b-a3b-ud-iq4-xs",
+  "provider": "inpherio",
+  "provider_model_id": "qwen4-35b-a3b-ud-iq4_xs",
+  "provider_model_ids": [
+    "qwen4-35b-a3b-ud-iq4_xs"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "qwen4-35b-a3b-ud-iq4_xs",
+      "source": "provider-models-api"
+    }
+  ]
+}

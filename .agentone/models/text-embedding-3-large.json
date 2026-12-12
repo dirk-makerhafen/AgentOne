@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "OpenAI: Text Embedding 3 Large",
+    "openai/text-embedding-3-large",
+    "text-embedding-3-large"
+  ],
+  "canonical_id": "openai/text-embedding-3-large",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 8192,
+  "name": "OpenAI: Text Embedding 3 Large",
+  "release_date": "2025-10-31",
+  "slug": "text-embedding-3-large",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

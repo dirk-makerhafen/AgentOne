@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "model": "hermes-4-405b",
+  "provider": "requesty",
+  "provider_model_id": "nebius/nousresearch/hermes-4-405b",
+  "provider_model_ids": [
+    "nebius/nousresearch/hermes-4-405b"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "nebius/nousresearch/hermes-4-405b",
+      "source": "provider-models-api"
+    }
+  ]
+}

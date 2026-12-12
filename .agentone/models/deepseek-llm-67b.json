@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "deepseek-ai/deepseek-llm-67b-chat",
+    "deepseek-llm-67b",
+    "deepseek-llm-67b-chat"
+  ],
+  "canonical_id": "deepseek-ai/deepseek-llm-67b-chat",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "developer": "DeepSeek",
+  "slug": "deepseek-llm-67b",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "deepseek-llm-67b-chat"
+  ]
+}

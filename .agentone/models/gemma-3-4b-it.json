@@ -1,0 +1,47 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemma 3 4B",
+    "Google: Gemma 3 4B",
+    "gemma 3 4b it",
+    "gemma-3-4b-it",
+    "google-gemma-3-4b-it",
+    "google/gemma-3-4b-it",
+    "unsloth/gemma-3-4b-it"
+  ],
+  "attachment": false,
+  "canonical_id": "unsloth/gemma-3-4b-it",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 96000,
+  "description": "Gemma 3 introduces multimodality, supporting vision-language input and text outputs. It handles context windows up to 128k tokens, understands over 140 languages, and offers improved math, reasoning, and chat capabilities,...",
+  "developer": "Google",
+  "family": "unsloth",
+  "last_updated": "2026-01-10",
+  "leaderboard_id": "gemma-3-4b-it",
+  "leaderboard_rank": 580,
+  "max_output_tokens": 96000,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "gemma 3 4b it",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-12-29",
+  "slug": "gemma-3-4b-it",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": false,
+  "variants": [
+    "google-gemma-3-4b-it"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen2.5 Coder 32B Instruct",
+    "qwen-2-5-coder-32b",
+    "qwen-2-5-coder-32b-instruct",
+    "qwen/qwen-2.5-coder-32b-instruct"
+  ],
+  "attachment": false,
+  "canonical_id": "qwen/qwen-2.5-coder-32b-instruct",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32768,
+  "description": "Qwen2.5-Coder is the latest series of Code-Specific Qwen large language models (formerly known as CodeQwen). Qwen2.5-Coder brings the following improvements upon CodeQwen1.5: - Significantly improvements in **code generation**, **code reasoning**...",
+  "developer": "Alibaba Qwen",
+  "last_updated": "2026-03-15",
+  "leaderboard_id": "qwen2-5-coder-32b-instruct",
+  "leaderboard_rank": 457,
+  "max_output_tokens": 8192,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen2.5 Coder 32B Instruct",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2024-11-11",
+  "slug": "qwen-2-5-coder-32b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": false,
+  "variants": [
+    "qwen-2-5-coder-32b-instruct"
+  ]
+}

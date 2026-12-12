@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "mimo-v2-6-flash-mopd",
+  "provider": "openrouter",
+  "provider_model_id": "xiaomi/mimo-v2.6-flash-mopd",
+  "provider_model_ids": [
+    "xiaomi/mimo-v2.6-flash-mopd"
+  ],
+  "sources": [
+    {
+      "provider": "openrouter",
+      "raw_id": "xiaomi/mimo-v2.6-flash-mopd",
+      "source": "provider-models-api"
+    }
+  ]
+}

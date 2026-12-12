@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "KLING 3.0 Omni",
+    "kling-v3-0-omni"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 2500,
+  "description": "AtlasCloud KLING 3.0 Omni (Kling Video O3) video generation from 3 to 15 seconds with optional native audio. Routes text, first/last-frame, and reference image/video requests to the matching 720p, 1080p, or 4K upstream model.",
+  "name": "KLING 3.0 Omni",
+  "release_date": "2026-06-20",
+  "slug": "kling-v3-0-omni",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

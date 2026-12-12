@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "glm-4-flash",
+    "glm-4-flash:latest"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "GLM-4.7-Flash is a fast, resource-efficient variant of GLM-4.7 optimized for low-latency text and code generation.",
+  "max_output_tokens": 203000,
+  "release_date": "2026-02-19",
+  "slug": "glm-4-flash",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

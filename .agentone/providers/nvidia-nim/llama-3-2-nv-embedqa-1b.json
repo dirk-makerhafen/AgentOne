@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "llama-3-2-nv-embedqa-1b",
+  "provider": "nvidia-nim",
+  "provider_model_id": "nvidia/llama-3.2-nv-embedqa-1b-v1",
+  "provider_model_ids": [
+    "nvidia/llama-3.2-nv-embedqa-1b-v1"
+  ],
+  "sources": [
+    {
+      "provider": "nvidia-nim",
+      "raw_id": "nvidia/llama-3.2-nv-embedqa-1b-v1",
+      "source": "provider-models-api"
+    }
+  ]
+}

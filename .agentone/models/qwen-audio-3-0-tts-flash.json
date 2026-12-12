@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen-Audio-3.0-TTS Flash",
+    "qwen-audio-3-0-tts-flash",
+    "qwen-audio-3.0-tts-flash"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 20000,
+  "description": "Alibaba's low-latency Qwen-Audio-3.0 text-to-speech model optimized for real-time interaction across 16 languages. Generates speech via the /v1/audio/speech endpoint.",
+  "name": "Qwen-Audio-3.0-TTS Flash",
+  "release_date": "2026-07-20",
+  "slug": "qwen-audio-3-0-tts-flash",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "MN-Violet-Lotus-12B Q8 0 (AI Horde)",
+    "koboldcpp/MN-Violet-Lotus-12B.Q8_0",
+    "mn-violet-lotus-12b-q8-0"
+  ],
+  "catalog_intelligence_rank": 105,
+  "catalog_size_label": "Small",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
+  "generated_from": "free-candidates",
+  "leaderboard_rank_estimated": "~530",
+  "name": "MN-Violet-Lotus-12B Q8 0 (AI Horde)",
+  "slug": "mn-violet-lotus-12b-q8-0",
+  "source_names": [
+    "freellmapi-catalog"
+  ],
+  "tool_call": false,
+  "variants": [
+    "koboldcpp/MN-Violet-Lotus-12B.Q8_0"
+  ]
+}

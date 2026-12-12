@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "syn-large-text",
+    "syn:large:text"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 524288,
+  "description": "An efficient near-Fable model with vision.",
+  "name": "syn:large:text",
+  "release_date": "2026-10-17",
+  "slug": "syn-large-text",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

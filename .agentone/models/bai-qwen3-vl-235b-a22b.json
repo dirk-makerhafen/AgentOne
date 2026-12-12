@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "bai-qwen3-vl-235b-a22b",
+    "bai-qwen3-vl-235b-a22b-instruct"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "bai-qwen3-vl-235b-a22b",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "bai-qwen3-vl-235b-a22b-instruct"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:05:06Z",
+  "model": "moark-search",
+  "provider": "moark",
+  "provider_model_id": "search",
+  "provider_model_ids": [
+    "search"
+  ],
+  "sources": [
+    {
+      "provider": "moark",
+      "raw_id": "search",
+      "source": "provider-models-api"
+    }
+  ]
+}

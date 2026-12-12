@@ -1,0 +1,56 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "NVIDIA Nemotron 3 Nano 30B",
+    "NVIDIA Nemotron 3 Nano 30B A3B BF16",
+    "NVIDIA: Nemotron 3 Nano 30B A3B",
+    "Nemotron 3 Nano 30B A3B (free)",
+    "Nemotron-3-Nano-30B-A3B",
+    "Nvidia Nemotron 3 Nano 30B",
+    "deepinfra/nvidia/Nemotron-3-Nano-30B-A3B",
+    "deepinfra/nvidia/Nemotron-3-Nano-30B-A3B:flex",
+    "nemotron-3-nano-30b-a3b",
+    "nvidia-nemotron-3-nano-30b-a3b",
+    "nvidia-nemotron-3-nano-30b-a3b-bf16",
+    "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
+    "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+    "nvidia/nemotron-3-nano-30b-a3b",
+    "nvidia/nemotron-3-nano-30b-a3b:free"
+  ],
+  "attachment": false,
+  "canonical_id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "NVIDIA Nemotron 3 Nano 30B A3B is a small language MoE model with highest compute efficiency and accuracy for developers to build specialized agentic AI systems. The model is fully...",
+  "developer": "NVIDIA",
+  "family": "nemotron",
+  "knowledge_cutoff": "2025-05",
+  "last_updated": "2026-01-10",
+  "leaderboard_id": "nvidia-nemotron-3-nano-30b-a3b-bf16",
+  "leaderboard_rank": 356,
+  "max_output_tokens": 262144,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "NVIDIA Nemotron 3 Nano 30B A3B BF16",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-12-29",
+  "slug": "nemotron-3-nano-30b-a3b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "nvidia-nemotron-3-nano-30b-a3b",
+    "nvidia-nemotron-3-nano-30b-a3b-bf16"
+  ]
+}

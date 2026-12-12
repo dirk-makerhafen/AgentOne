@@ -1,0 +1,27 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Aion 3.0 Mini",
+    "AionLabs: Aion 3.0 Mini",
+    "AionLabs: Aion-3.0-Mini",
+    "aion-3-0-mini",
+    "aion-labs/aion-3.0-mini"
+  ],
+  "canonical_id": "aion-labs/aion-3.0-mini",
+  "catalog_intelligence_rank": 75,
+  "catalog_size_label": "Large",
+  "catalog_speed_rank": 5,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "description": "A multi-model system built on the DeepSeek family of models. Aion 3.0 Mini employs a collaborative generation process in which multiple specialized models contribute to each response. The result is stronger narrative structure, more compelling tension and conflict, and a nuanced treatment of mature and darker themes.",
+  "leaderboard_rank_estimated": "~270",
+  "max_output_tokens": 32768,
+  "name": "Aion 3.0 Mini",
+  "release_date": "2026-05-14",
+  "slug": "aion-3-0-mini",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-models-api"
+  ],
+  "tool_call": false
+}

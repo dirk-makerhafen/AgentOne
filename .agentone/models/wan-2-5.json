@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "wan-2-5",
+    "wan-2.5"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Wan-2.5 Video Generation bot. Has text-to-video and image-to-video capabilities. Optionally, send an audio file (mp3) to guide the video generation. \n\nOptional Parameters:\nControl the output's resolution. Select from 480p, 720p or 1080p defaults to 720. Pricing varies on the basis of resolution.\nAspect ratio. Select from 16:9, 1:1, 9:16 defaults to 16:9 aspect ratio.\nDuration. Select video duration either 5 seconds or 10 seconds. Defaults to 5 seconds.",
+  "release_date": "2025-09-26",
+  "slug": "wan-2-5",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,18 +1,9 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "DreamShaper 8 LCM (Pollinations, legacy sana alias)",
-    "sana"
-  ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 216,
-  "catalog_size_label": "Image",
-  "catalog_speed_rank": 216,
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~550",
   "model": "sana",
-  "name": "DreamShaper 8 LCM (Pollinations, legacy sana alias)",
   "provider": "pollinations",
   "provider_model_ids": [
     "sana"
@@ -65,6 +56,5 @@
       "raw_id": "sana",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

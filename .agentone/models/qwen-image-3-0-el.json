@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen-image-3-0-el",
+    "qwen-image-3.0-el"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Qwen Image 3.0 supports image generation and editing with Base and Pro variants, multilingual typography, multi-image references, and controllable 1K or 2K output.\n\nGeneration & Editing\n- Generate from a text prompt\n- Edit or combine one to three attached images\n- Generate one to six images per request\n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2026-08-08",
+  "slug": "qwen-image-3-0-el",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

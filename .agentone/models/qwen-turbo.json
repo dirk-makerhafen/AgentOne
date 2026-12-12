@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen-Turbo",
+    "Qwen: Qwen-Turbo",
+    "qwen-turbo",
+    "qwen-turbo-latest",
+    "qwen/qwen-turbo"
+  ],
+  "attachment": false,
+  "canonical_id": "qwen/qwen-turbo",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 131072,
+  "last_updated": "2026-03-15",
+  "max_output_tokens": 8192,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen: Qwen-Turbo",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2024-11-01",
+  "slug": "qwen-turbo",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": false,
+  "temperature": true,
+  "tool_call": true
+}

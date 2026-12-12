@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "LiquidAI/LFM3-1.7B",
+    "lfm3-1-7b"
+  ],
+  "canonical_id": "LiquidAI/LFM3-1.7B",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2026-10-23",
+  "slug": "lfm3-1-7b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

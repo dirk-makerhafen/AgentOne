@@ -1,0 +1,38 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Mistral Large 4",
+    "Mistral: Mistral Large 4",
+    "mistral-large-4",
+    "mistral/mistral-large-4",
+    "mistralai/mistral-large-4"
+  ],
+  "canonical_id": "mistralai/mistral-large-4",
+  "catalog_intelligence_rank": 50,
+  "catalog_size_label": "—",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "Mistral's open-weight multimodal flagship: a granular Mixture-of-Experts model with 49B active and 1.05T total parameters, plus a 1.6B vision encoder.",
+  "last_updated": "2026-10-05",
+  "leaderboard_id": "mistral-large-4",
+  "leaderboard_rank": 140,
+  "max_output_tokens": 262144,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "mistral-large-4",
+  "release_date": "2026-10-06",
+  "slug": "mistral-large-4",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-models-api"
+  ],
+  "tool_call": true
+}

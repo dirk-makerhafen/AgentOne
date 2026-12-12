@@ -1,43 +1,13 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Claude 4.6 Opus",
-    "Claude 4.6 Opus Thinking",
-    "Claude 4.6 Opus Thinking Low",
-    "Claude 4.6 Opus Thinking Max",
-    "Claude 4.6 Opus Thinking Medium",
-    "anthropic/claude-opus-4.6",
-    "anthropic/claude-opus-4.6:thinking",
-    "anthropic/claude-opus-4.6:thinking:low",
-    "anthropic/claude-opus-4.6:thinking:max",
-    "anthropic/claude-opus-4.6:thinking:medium"
-  ],
-  "attachment": true,
-  "canonical_id": "anthropic/claude-opus-4.6",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-12-12T16:37:27Z",
   "context_window": 1000000,
   "cost": {
     "input": 4.998,
     "output": 25.007
   },
-  "family": "claude-opus",
-  "last_updated": "2026-02-05",
-  "leaderboard_id": "claude-opus-4-6-high",
-  "leaderboard_rank": 35,
-  "max_output_tokens": 128000,
-  "modalities": {
-    "input": [
-      "text",
-      "image",
-      "pdf"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "claude-opus-4-6",
   "name": "Claude 4.6 Opus",
-  "open_weights": false,
   "provider": "nano-gpt",
   "provider_model_id": "anthropic/claude-opus-4.6",
   "provider_model_ids": [
@@ -47,8 +17,6 @@
     "anthropic/claude-opus-4.6:thinking:max",
     "anthropic/claude-opus-4.6:thinking:medium"
   ],
-  "reasoning": true,
-  "release_date": "2026-02-05",
   "sources": [
     {
       "provider": "nano-gpt",
@@ -75,7 +43,5 @@
       "raw_id": "anthropic/claude-opus-4.6:thinking:medium",
       "source": "opencode-models-api"
     }
-  ],
-  "structured_output": true,
-  "tool_call": true
+  ]
 }

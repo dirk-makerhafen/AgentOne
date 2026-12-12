@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "nvidia-llama-3-3-nemotron-super-49b",
+    "nvidia-llama-3-3-nemotron-super-49b-v1-5",
+    "nvidia-llama-3.3-nemotron-super-49b-v1.5"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "nvidia-llama-3-3-nemotron-super-49b",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "nvidia-llama-3-3-nemotron-super-49b-v1-5"
+  ]
+}

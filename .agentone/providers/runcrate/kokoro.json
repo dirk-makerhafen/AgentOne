@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "kokoro",
+  "provider": "runcrate",
+  "provider_model_id": "hexgrad/Kokoro-82M",
+  "provider_model_ids": [
+    "hexgrad/Kokoro-82M"
+  ],
+  "sources": [
+    {
+      "provider": "runcrate",
+      "raw_id": "hexgrad/Kokoro-82M",
+      "source": "provider-models-api"
+    }
+  ]
+}

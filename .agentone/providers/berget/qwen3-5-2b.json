@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "qwen3-5-2b",
+  "name": "Qwen3.5-2B",
+  "provider": "berget",
+  "provider_model_id": "Qwen/Qwen3.5-2B",
+  "provider_model_ids": [
+    "Qwen/Qwen3.5-2B"
+  ],
+  "sources": [
+    {
+      "provider": "berget",
+      "raw_id": "Qwen/Qwen3.5-2B",
+      "source": "provider-models-api"
+    }
+  ]
+}

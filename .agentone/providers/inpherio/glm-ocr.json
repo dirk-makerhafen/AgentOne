@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "glm-ocr",
+  "provider": "inpherio",
+  "provider_model_id": "glm-ocr:latest",
+  "provider_model_ids": [
+    "glm-ocr:latest"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "glm-ocr:latest",
+      "source": "provider-models-api"
+    }
+  ]
+}

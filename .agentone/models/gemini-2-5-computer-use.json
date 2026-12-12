@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemini 2.5 Computer Use Preview 10-2025",
+    "gemini-2-5-computer-use",
+    "gemini-2-5-computer-use-preview-10-2025",
+    "gemini-2.5-computer-use-preview-10-2025"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Gemini 2.5 Computer Use Preview 10-2025",
+  "developer": "Google",
+  "name": "Gemini 2.5 Computer Use Preview 10-2025",
+  "slug": "gemini-2-5-computer-use",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "gemini-2-5-computer-use-preview-10-2025"
+  ]
+}

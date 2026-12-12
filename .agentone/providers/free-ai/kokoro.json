@@ -1,11 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Kokoro (Free.ai)",
-    "kokoro"
-  ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 50,
   "catalog_quirks": [
     {
       "body": "Free accounts share 30,000 internal tokens per day and 1,000 API requests per month across eligible self-hosted models. No card is required. These are shared account allowances, not grants per model. Kokoro returns WAV audio; other formats are not supported by this adapter. Automatic key validation is inconclusive because the tested public endpoints did not distinguish valid and bogus credentials. Use your own Free.ai key for generation. Verified 2026-10-11 against the free-account dashboard and live Kokoro output. https://free.ai/api/ https://free.ai/account/#api-keys",
@@ -14,13 +9,9 @@
       "title": "Shared daily free allowance"
     }
   ],
-  "catalog_size_label": "TTS",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~650",
   "model": "kokoro",
-  "name": "Kokoro (Free.ai)",
   "provider": "free-ai",
   "provider_model_ids": [
     "kokoro"
@@ -74,6 +65,5 @@
       "raw_id": "kokoro",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

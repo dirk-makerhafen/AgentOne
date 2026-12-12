@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 32000,
+  "model": "qwen3-vl-plus",
+  "name": "Qwen3 VL Plus",
+  "provider": "novita-ai",
+  "provider_model_id": "qwen/qwen3-vl-plus",
+  "provider_model_ids": [
+    "qwen/qwen3-vl-plus"
+  ],
+  "sources": [
+    {
+      "provider": "novita-ai",
+      "raw_id": "qwen/qwen3-vl-plus",
+      "source": "provider-models-api"
+    }
+  ]
+}

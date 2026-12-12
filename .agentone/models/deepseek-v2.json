@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "deepseek-ai/DeepSeek-V2-Chat",
+    "deepseek-v2",
+    "deepseek-v2-chat"
+  ],
+  "canonical_id": "deepseek-ai/DeepSeek-V2-Chat",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "developer": "DeepSeek",
+  "slug": "deepseek-v2",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "deepseek-v2-chat"
+  ]
+}

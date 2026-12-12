@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Anthropic: Claude Sonnet Latest",
+    "anthropic/claude-sonnet-latest",
+    "claude-sonnet",
+    "~anthropic/claude-sonnet-latest"
+  ],
+  "canonical_id": "~anthropic/claude-sonnet-latest",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "This model always redirects to the latest model in the Claude Sonnet family.\n\nThis alias currently points to Anthropic: Claude Sonnet 5.5 (`anthropic/claude-sonnet-5.5`).",
+  "max_output_tokens": 128000,
+  "name": "Anthropic: Claude Sonnet Latest",
+  "release_date": "2026-04-27",
+  "slug": "claude-sonnet",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "azure/gpt-5-nano@swedencentral",
+    "gpt-5-nano-swedencentral"
+  ],
+  "canonical_id": "azure/gpt-5-nano@swedencentral",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 200000,
+  "description": "GPT-5 Nano is our fastest, cheapest version of GPT-5. It's great for summarization and classification tasks.",
+  "max_output_tokens": 100000,
+  "release_date": "2025-08-07",
+  "slug": "gpt-5-nano-swedencentral",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

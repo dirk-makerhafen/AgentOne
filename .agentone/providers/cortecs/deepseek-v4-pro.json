@@ -1,0 +1,30 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 64000,
+  "model": "deepseek-v4-pro",
+  "provider": "cortecs",
+  "provider_model_id": "deepseek-v4-pro-0813",
+  "provider_model_ids": [
+    "deepseek-v4-pro-0813",
+    "deepseek-v4-pro",
+    "deepseek-v4-pro:latest"
+  ],
+  "sources": [
+    {
+      "provider": "cortecs",
+      "raw_id": "deepseek-v4-pro",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "cortecs",
+      "raw_id": "deepseek-v4-pro-0813",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "cortecs",
+      "raw_id": "deepseek-v4-pro:latest",
+      "source": "provider-models-api"
+    }
+  ]
+}

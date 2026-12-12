@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Ling 3.0 Flash",
+    "inclusionAI/Ling-3.0-flash",
+    "inclusionAI: Ling 3.0 Flash",
+    "inclusionAI: Ling-3.0-flash",
+    "inclusionai/ling-3.0-flash",
+    "inclusionai/ling-3.0-flash:thinking",
+    "ling-3-0-flash",
+    "ling-3.0-flash"
+  ],
+  "canonical_id": "inclusionai/ling-3.0-flash",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "description": "Ling-3.0-flash prioritizes token efficiency and agentic inference at production scale within limited token, latency and serving-cost budgets.",
+  "max_output_tokens": 32768,
+  "name": "inclusionAI: Ling 3.0 Flash",
+  "release_date": "2026-07-23",
+  "slug": "ling-3-0-flash",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

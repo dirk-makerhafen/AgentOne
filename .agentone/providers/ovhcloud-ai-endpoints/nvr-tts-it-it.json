@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "NVIDIA Riva TTS Italian (OVH AI Endpoints)",
-    "nvr-tts-it-it"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1"
@@ -67,7 +63,6 @@
     }
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 220,
   "catalog_media_note": "WAV · Ongoing free, keyless endpoints; anonymous rate limits apply",
   "catalog_quirks": [
     {
@@ -89,13 +84,9 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_size_label": "TTS",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-12-02T16:37:02Z",
-  "leaderboard_rank_estimated": "~560",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "media_note": "WAV · Ongoing free, keyless endpoints; anonymous rate limits apply",
   "model": "nvr-tts-it-it",
-  "name": "NVIDIA Riva TTS Italian (OVH AI Endpoints)",
   "premium_since": "2026-11-01T22:03:45.407Z",
   "provider": "ovhcloud-ai-endpoints",
   "provider_model_id": "nvr-tts-it-it",
@@ -109,6 +100,5 @@
       "raw_id": "nvr-tts-it-it",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

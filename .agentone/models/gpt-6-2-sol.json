@@ -1,0 +1,42 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GPT-6.2 Sol",
+    "GPT-6.2-Sol",
+    "OpenAI: GPT-6.2 Sol",
+    "OpenAI: GPT-6.2 Sol (Fast)",
+    "OpenAI: GPT-6.2 Sol (batch)",
+    "bedrock/gpt-6.2-sol@us-east-1",
+    "bedrock/gpt-6.2-sol@us-east-2",
+    "bedrock/gpt-6.2-sol@us-west-2",
+    "gpt-6-2-sol",
+    "gpt-6-2-sol-fast",
+    "gpt-6-2-sol-us-east-1",
+    "gpt-6-2-sol-us-east-2",
+    "gpt-6-2-sol-us-west-2",
+    "gpt-6.2-sol",
+    "openai/gpt-6.2-sol",
+    "openai/gpt-6.2-sol-fast",
+    "openai/gpt-6.2-sol:batch"
+  ],
+  "canonical_id": "openai/gpt-6.2-sol",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "GPT-6.2 Sol from OpenAI is a flagship model for complex reasoning, coding and agentic work, with a 1M context window.",
+  "developer": "OpenAI",
+  "knowledge_cutoff": "2026-06-01",
+  "last_updated": "2026-11-17",
+  "max_output_tokens": 128000,
+  "name": "GPT-6.2 Sol",
+  "release_date": "2026-11-19",
+  "slug": "gpt-6-2-sol",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "gpt-6-2-sol-fast",
+    "gpt-6-2-sol-us-east-1",
+    "gpt-6-2-sol-us-east-2",
+    "gpt-6-2-sol-us-west-2"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gpt-6-2-astra-francecentral",
+  "provider": "requesty",
+  "provider_model_id": "azure/gpt-6.2-astra@francecentral",
+  "provider_model_ids": [
+    "azure/gpt-6.2-astra@francecentral"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "azure/gpt-6.2-astra@francecentral",
+      "source": "provider-models-api"
+    }
+  ]
+}

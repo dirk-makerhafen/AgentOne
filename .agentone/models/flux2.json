@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "FLUX.2",
+    "flux2"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "FLUX.2",
+  "name": "FLUX.2",
+  "slug": "flux2",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

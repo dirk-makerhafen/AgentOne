@@ -1,0 +1,31 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Alibaba: Wan 2.6 ",
+    "Alibaba: Wan 2.7",
+    "Alibaba: Wan 3.0",
+    "wan",
+    "wan-v2-6",
+    "wan-v2-7",
+    "wan-v3-0",
+    "wanx/wan-v2-6",
+    "wanx/wan-v2-7",
+    "wanx/wan-v3-0"
+  ],
+  "canonical_id": "wanx/wan-v3-0",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 4096,
+  "description": "Wan 3.0 is Alibaba Tongyi Lab's all-in-one multimodal video generation model for longer, reference-heavy, production-oriented work. One endpoint covers text-to-video, first- and last-frame image-to-video, reference-driven generation (up to 10 images, 5 videos, and 5 audio clips), localized video editing, and temporal extension, with documents and public webpages accepted as additional inputs. It generates 2-30 second clips at 480P, 720P, or 1080P with native synchronized audio on by default. API access only; no open weights.",
+  "max_output_tokens": 4096,
+  "name": "Alibaba: Wan 3.0",
+  "release_date": "2026-08-24",
+  "slug": "wan",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "wan-v2-6",
+    "wan-v2-7",
+    "wan-v3-0"
+  ]
+}

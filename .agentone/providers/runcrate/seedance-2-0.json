@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "seedance-2-0",
+  "name": "Seedance 2.0 Fast",
+  "provider": "runcrate",
+  "provider_model_id": "bytedance/seedance-2.0-fast",
+  "provider_model_ids": [
+    "bytedance/seedance-2.0-fast"
+  ],
+  "sources": [
+    {
+      "provider": "runcrate",
+      "raw_id": "bytedance/seedance-2.0-fast",
+      "source": "provider-models-api"
+    }
+  ]
+}

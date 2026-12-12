@@ -1,0 +1,31 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "solar-pro3"
+  ],
+  "attachment": false,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "family": "solar-pro",
+  "knowledge_cutoff": "2025-03",
+  "last_updated": "2026-01",
+  "max_output_tokens": 8192,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "solar-pro3",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2026-01",
+  "slug": "solar-pro3",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true
+}

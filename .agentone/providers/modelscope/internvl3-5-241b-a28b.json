@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "internvl3-5-241b-a28b",
+  "provider": "modelscope",
+  "provider_model_id": "OpenGVLab/InternVL3_5-241B-A28B",
+  "provider_model_ids": [
+    "OpenGVLab/InternVL3_5-241B-A28B"
+  ],
+  "sources": [
+    {
+      "provider": "modelscope",
+      "raw_id": "OpenGVLab/InternVL3_5-241B-A28B",
+      "source": "provider-models-api"
+    }
+  ]
+}

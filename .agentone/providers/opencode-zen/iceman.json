@@ -1,14 +1,11 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Iceman Free",
-    "iceman-free"
-  ],
   "api": {
     "chat-completions": {
       "base_url": "https://opencode.ai/inference/openai/v1",
       "capabilities": {
         "tools": {
+          "async": false,
           "updates": []
         }
       },
@@ -32,8 +29,7 @@
       "supported": true
     }
   },
-  "catalog_updated_at": "2026-11-29T15:33:29Z",
-  "context_window": 262144,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "cost": {
     "text": {
       "input": {
@@ -47,28 +43,14 @@
       }
     }
   },
-  "created": 1795966407,
-  "description": "Stealth model, free for a limited time",
+  "created": 1797097474,
   "generated_from": "free-candidates",
-  "last_updated": "2026-11-06",
-  "leaderboard_rank_estimated": "~650",
   "limit": {
     "context": 262144,
     "output": 131072
   },
-  "max_output_tokens": 131072,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "iceman",
-  "name": "Iceman Free",
   "object": "model",
-  "open_weights": false,
   "owned_by": "opencode",
   "provider": "opencode-zen",
   "provider_model_ids": [
@@ -82,6 +64,7 @@
             "base_url": "https://opencode.ai/inference/openai/v1",
             "capabilities": {
               "tools": {
+                "async": false,
                 "updates": []
               }
             },
@@ -114,7 +97,7 @@
             }
           }
         },
-        "created": 1795966403,
+        "created": 1797097470,
         "description": "Stealth model, free for a limited time",
         "id": "iceman-free",
         "last_updated": "2026-11-06",
@@ -146,6 +129,7 @@
             "base_url": "https://opencode.ai/inference/openai/v1",
             "capabilities": {
               "tools": {
+                "async": false,
                 "updates": []
               }
             },
@@ -178,7 +162,7 @@
             }
           }
         },
-        "created": 1795966407,
+        "created": 1797097474,
         "description": "Stealth model, free for a limited time",
         "id": "iceman-free",
         "last_updated": "2026-11-06",
@@ -204,24 +188,13 @@
       }
     ]
   },
-  "reasoning": true,
   "recommended_api": "chat-completions",
-  "release_date": "2026-11-06",
   "sources": [
-    {
-      "provider": "opencode-zen",
-      "raw_id": "iceman-free",
-      "source": "opencode-live-models"
-    },
     {
       "provider": "opencode-zen",
       "raw_id": "iceman-free",
       "source": "provider-models-api"
     }
   ],
-  "tool_call": true,
-  "type": "chat",
-  "variants": [
-    "iceman-free"
-  ]
+  "type": "chat"
 }

@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "nemotron-3-5-super-vl-120b-a12b",
+    "nvidia-nemotron-3-5-super-vl-120b-a12b",
+    "nvidia-nemotron-3-5-super-vl-120b-a12b-bf16",
+    "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+    "nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ],
+  "canonical_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "developer": "NVIDIA",
+  "release_date": "2026-10-12",
+  "slug": "nemotron-3-5-super-vl-120b-a12b",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "nvidia-nemotron-3-5-super-vl-120b-a12b",
+    "nvidia-nemotron-3-5-super-vl-120b-a12b-bf16"
+  ]
+}

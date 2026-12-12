@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GPT-6 Luna Decisions",
+    "gpt-6-luna-decisions"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1050000,
+  "description": "GPT-6 Luna served through OpenAI's Decisions API. Reads text or images and returns typed predicate, choice and score answers with probabilities instead of generated text. Served via the /v1/decisions endpoint.",
+  "name": "GPT-6 Luna Decisions",
+  "release_date": "2026-10-06",
+  "slug": "gpt-6-luna-decisions",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

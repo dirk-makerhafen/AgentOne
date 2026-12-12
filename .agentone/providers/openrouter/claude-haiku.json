@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "claude-haiku",
+  "provider": "openrouter",
+  "provider_model_id": "~anthropic/claude-haiku-latest",
+  "provider_model_ids": [
+    "~anthropic/claude-haiku-latest"
+  ],
+  "sources": [
+    {
+      "provider": "openrouter",
+      "raw_id": "~anthropic/claude-haiku-latest",
+      "source": "provider-models-api"
+    }
+  ]
+}

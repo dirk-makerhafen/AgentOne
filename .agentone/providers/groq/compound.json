@@ -1,10 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Compound",
-    "groq/compound"
-  ],
-  "attachment": false,
   "candidate_evidence": {
     "api_bases": [
       "https://api.groq.com/openai/v1"
@@ -46,43 +41,22 @@
       "groq/compound"
     ]
   },
-  "canonical_id": "groq/compound",
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_window": 131072,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "cost": {
     "input": 0,
     "output": 0
   },
-  "family": "groq",
-  "knowledge_cutoff": "2025-09-04",
-  "last_updated": "2025-09-04",
-  "leaderboard_rank_estimated": "~320",
-  "max_output_tokens": 8192,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "compound",
-  "name": "Compound",
-  "open_weights": false,
   "provider": "groq",
   "provider_model_id": "groq/compound",
   "provider_model_ids": [
     "groq/compound"
   ],
-  "reasoning": true,
-  "release_date": "2025-09-04",
   "sources": [
     {
       "provider": "groq",
       "raw_id": "groq/compound",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true
+  ]
 }

@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen-3-guard-8b",
+    "qwen-3-guard-8b:latest"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Qwen3Guard-Gen-8B is a large-scale multilingual safety moderation model designed for high-accuracy prompt and response classification.",
+  "max_output_tokens": 32000,
+  "release_date": "2026-02-04",
+  "slug": "qwen-3-guard-8b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

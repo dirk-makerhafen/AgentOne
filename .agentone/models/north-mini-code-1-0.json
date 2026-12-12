@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "North Mini Code",
+    "north-mini-code-1-0"
+  ],
+  "catalog_intelligence_rank": 87,
+  "catalog_size_label": "Medium",
+  "catalog_speed_rank": 11,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 256000,
+  "leaderboard_rank": 348,
+  "name": "North Mini Code",
+  "slug": "north-mini-code-1-0",
+  "source_names": [
+    "freellmapi-catalog"
+  ],
+  "tool_call": true
+}

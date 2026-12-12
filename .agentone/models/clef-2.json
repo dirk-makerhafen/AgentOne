@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Cloudflare: clef-2",
+    "clef-2",
+    "cloudflare/clef-2"
+  ],
+  "canonical_id": "cloudflare/clef-2",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 64000,
+  "name": "Cloudflare: clef-2",
+  "release_date": "2026-12-12",
+  "slug": "clef-2",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

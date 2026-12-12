@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "veo-3-vfast",
+  "provider": "poe",
+  "provider_model_id": "veo-3-vfast",
+  "provider_model_ids": [
+    "veo-3-vfast"
+  ],
+  "sources": [
+    {
+      "provider": "poe",
+      "raw_id": "veo-3-vfast",
+      "source": "provider-models-api"
+    }
+  ]
+}

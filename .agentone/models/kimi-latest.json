@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "MoonshotAI: Kimi Latest",
+    "kimi-latest",
+    "moonshotai-kimi-latest",
+    "moonshotai/kimi-latest",
+    "~moonshotai/kimi-latest"
+  ],
+  "canonical_id": "~moonshotai/kimi-latest",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 1048576,
+  "description": "This model always redirects to the latest model in the Kimi family.\n\nThis alias currently points to MoonshotAI: Kimi K3 (`moonshotai/kimi-k3`).",
+  "developer": "Moonshot AI",
+  "max_output_tokens": 943718,
+  "name": "MoonshotAI: Kimi Latest",
+  "release_date": "2026-04-27",
+  "slug": "kimi-latest",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "moonshotai-kimi-latest"
+  ]
+}

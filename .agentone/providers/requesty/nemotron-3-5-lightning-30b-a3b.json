@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Nemotron 3.5 Lightning 30B (Requesty)",
-    "nvidia/nemotron-3.5-lightning-30b-a3b"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://router.requesty.ai/v1"
@@ -42,12 +38,8 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 81,
-  "catalog_size_label": "Medium",
-  "catalog_speed_rank": 3,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "context_window": 1048576,
-  "leaderboard_rank": 367,
   "model": "nemotron-3-5-lightning-30b-a3b",
   "name": "Nemotron 3.5 Lightning 30B (Requesty)",
   "premium_since": "2026-08-14T16:57:07.000Z",
@@ -63,6 +55,5 @@
       "raw_id": "nvidia/nemotron-3.5-lightning-30b-a3b",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true
+  ]
 }

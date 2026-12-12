@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 65536,
+  "max_output_tokens": 32768,
+  "model": "gemini-3-pro-image",
+  "name": "Nano Banana (Gemini 3 Pro Image)",
+  "provider": "abacus",
+  "provider_model_id": "gemini-3-pro-image",
+  "provider_model_ids": [
+    "gemini-3-pro-image"
+  ],
+  "sources": [
+    {
+      "provider": "abacus",
+      "raw_id": "gemini-3-pro-image",
+      "source": "provider-models-api"
+    }
+  ]
+}

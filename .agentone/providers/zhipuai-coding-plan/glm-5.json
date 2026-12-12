@@ -1,12 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "GLM-5",
-    "GLM-5-Turbo",
-    "glm-5",
-    "glm-5-turbo"
-  ],
-  "attachment": false,
   "candidate_evidence": {
     "api_bases": [
       "https://open.bigmodel.cn/api/coding/paas/v4"
@@ -83,7 +76,7 @@
       ]
     }
   },
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "context_window": 200000,
   "cost": {
     "cache_read": 0,
@@ -91,35 +84,15 @@
     "input": 0,
     "output": 0
   },
-  "developer": "Zhipu AI",
-  "family": "glm",
-  "interleaved": {
-    "field": "reasoning_content"
-  },
-  "last_updated": "2026-03-16",
-  "leaderboard_id": "glm-5",
-  "leaderboard_rank": 111,
   "max_output_tokens": 131072,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "glm-5",
   "name": "GLM-5-Turbo",
-  "open_weights": false,
   "provider": "zhipuai-coding-plan",
   "provider_model_id": "glm-5-turbo",
   "provider_model_ids": [
     "glm-5-turbo",
     "glm-5"
   ],
-  "reasoning": true,
-  "release_date": "2026-03-16",
-  "slug": "glm-5",
   "sources": [
     {
       "provider": "zhipuai-coding-plan",
@@ -131,11 +104,5 @@
       "raw_id": "glm-5-turbo",
       "source": "opencode-models-api"
     }
-  ],
-  "structured_output": true,
-  "temperature": true,
-  "tool_call": true,
-  "variants": [
-    "glm-5-turbo"
   ]
 }

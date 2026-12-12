@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Upstage: Solar Pro 4 Contributor",
+    "solar-pro-4-contributor",
+    "upstage/solar-pro-4-contributor",
+    "upstage/solar-pro-4-contributor:thinking"
+  ],
+  "canonical_id": "upstage/solar-pro-4-contributor",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 524288,
+  "description": "Solar Pro 4 Contributor is the same Solar Pro 4 model from Upstage, offered at a lower rate in exchange for allowing Upstage to use interaction data to improve its...",
+  "max_output_tokens": 131072,
+  "name": "Upstage: Solar Pro 4 Contributor",
+  "release_date": "2026-11-24",
+  "slug": "solar-pro-4-contributor",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

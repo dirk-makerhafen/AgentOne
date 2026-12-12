@@ -1,0 +1,30 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 256000,
+  "model": "mistral-small",
+  "provider": "cortecs",
+  "provider_model_id": "mistral-small-2603",
+  "provider_model_ids": [
+    "mistral-small-2603",
+    "mistral-small-2503",
+    "mistral-small:latest"
+  ],
+  "sources": [
+    {
+      "provider": "cortecs",
+      "raw_id": "mistral-small-2503",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "cortecs",
+      "raw_id": "mistral-small-2603",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "cortecs",
+      "raw_id": "mistral-small:latest",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,11 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Muse Glimmer 30B (BlockRun)",
-    "nvidia/muse-glimmer-30b"
-  ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 67,
   "catalog_quirks": [
     {
       "body": "Ongoing zero-priced, rate-limited routes, not a monthly credit grant. These four routes returned their requested model IDs and valid text on 2026-10-03; inference ledger costs settled at $0 on a zero-funded account. BlockRun may substitute another free model when capacity is unavailable; FreeLLMAPI v0.13.4 rejects substitutions rather than mislabeling responses. Tool and vision flags remain off until tested separately. https://blockrun.ai/free and https://blockrun.ai/docs/getting-started/enterprise-api",
@@ -14,14 +9,9 @@
       "title": "Zero-priced routes; exact-model guard"
     }
   ],
-  "catalog_size_label": "Large",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_window": 131072,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank": 145,
   "model": "muse-glimmer-30b",
-  "name": "Muse Glimmer 30B (BlockRun)",
   "provider": "blockrun",
   "provider_model_ids": [
     "nvidia/muse-glimmer-30b"
@@ -74,9 +64,5 @@
       "raw_id": "nvidia/muse-glimmer-30b",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "nvidia/muse-glimmer-30b"
   ]
 }

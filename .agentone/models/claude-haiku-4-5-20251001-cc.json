@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "claude-haiku-4-5-20251001-cc"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 64000,
+  "name": "claude-haiku-4-5-20251001-cc",
+  "release_date": "2026-06-17",
+  "slug": "claude-haiku-4-5-20251001-cc",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "kling-v3-motion-control",
+  "provider": "runcrate",
+  "provider_model_id": "kuaishou/kling-v3-motion-control",
+  "provider_model_ids": [
+    "kuaishou/kling-v3-motion-control"
+  ],
+  "sources": [
+    {
+      "provider": "runcrate",
+      "raw_id": "kuaishou/kling-v3-motion-control",
+      "source": "provider-models-api"
+    }
+  ]
+}

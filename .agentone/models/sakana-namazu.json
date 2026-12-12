@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Sakana Namazu",
+    "Sakana: Sakana Namazu",
+    "sakana-namazu",
+    "sakana/sakana-namazu"
+  ],
+  "canonical_id": "sakana/sakana-namazu",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Sakana Namazu is a Japanese-specialized reasoning model from Sakana AI, based on Kimi K2.6 with additional training for Japanese language and business contexts. It is suited for Japanese instruction following,...",
+  "max_output_tokens": 65536,
+  "name": "Sakana: Sakana Namazu",
+  "release_date": "2026-08-11",
+  "slug": "sakana-namazu",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

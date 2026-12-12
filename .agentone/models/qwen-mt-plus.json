@@ -1,0 +1,35 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen MT Plus",
+    "qwen-mt-plus",
+    "qwen/qwen-mt-plus"
+  ],
+  "attachment": false,
+  "canonical_id": "qwen/qwen-mt-plus",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 16384,
+  "description": "Qwen-MT is a large language model optimized for machine translation, built upon the foundation of the Tongyi Qianwen model. It supports translation across 92 languages — including Chinese, English, Japanese, Korean, French, Spanish, German, Thai, Indonesian, Vietnamese, Arabic, and more — enabling seamless multilingual communication.",
+  "last_updated": "2025-09-03",
+  "leaderboard_rank_estimated": "~500",
+  "max_output_tokens": 8192,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen MT Plus",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-09-03",
+  "slug": "qwen-mt-plus",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": false
+}

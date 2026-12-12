@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "deepseek-ocr-2",
+  "name": "DeepSeek-OCR 2",
+  "provider": "jiekou",
+  "provider_model_id": "deepseek/deepseek-ocr-2",
+  "provider_model_ids": [
+    "deepseek/deepseek-ocr-2"
+  ],
+  "sources": [
+    {
+      "provider": "jiekou",
+      "raw_id": "deepseek/deepseek-ocr-2",
+      "source": "provider-models-api"
+    }
+  ]
+}

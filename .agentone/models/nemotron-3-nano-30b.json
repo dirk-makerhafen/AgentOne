@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "NVIDIA: Nemotron 3 Nano 30B (Free)",
+    "nemotron-3-nano-30b",
+    "nemotron-3-nano:30b",
+    "nvidia/nemotron-3-nano-30b:free"
+  ],
+  "attachment": false,
+  "canonical_id": "nvidia/nemotron-3-nano-30b:free",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 1048576,
+  "description": "NVIDIA Nemotron 3 Nano 30B is a hybrid Mamba-2/MoE/Attention model with 3.5B active parameters, trained from scratch as a unified model for both reasoning and non-reasoning tasks. Reasoning traces can be toggled via a chat template flag, and the model supports tool use within a 1M-token context window, making it well suited for specialized agentic applications.",
+  "family": "nemotron",
+  "last_updated": "2026-01-19",
+  "leaderboard_rank_estimated": "~360",
+  "max_output_tokens": 131072,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "nemotron-3-nano:30b",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2025-12-15",
+  "slug": "nemotron-3-nano-30b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "tool_call": true
+}

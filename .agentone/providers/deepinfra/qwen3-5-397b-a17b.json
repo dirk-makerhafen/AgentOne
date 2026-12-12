@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "qwen3-5-397b-a17b",
+  "provider": "deepinfra",
+  "provider_model_id": "Qwen/Qwen3.5-397B-A17B",
+  "provider_model_ids": [
+    "Qwen/Qwen3.5-397B-A17B"
+  ],
+  "sources": [
+    {
+      "provider": "deepinfra",
+      "raw_id": "Qwen/Qwen3.5-397B-A17B",
+      "source": "provider-models-api"
+    }
+  ]
+}

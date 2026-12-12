@@ -1,0 +1,40 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ElevenLabs-Music",
+    "elevenlabs-music",
+    "elevenlabs-music-v2",
+    "elevenlabs/elevenlabs-music"
+  ],
+  "attachment": true,
+  "canonical_id": "elevenlabs/elevenlabs-music",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 2000,
+  "description": "ElevenLabs Music v2 is an advanced AI music generation model that creates original songs, instrumentals, and tracks with vocals from text prompts. Describe the music you want—genre, mood, tempo, key signature, instruments, or lyrics—and the model composes a royalty-free track tailored to your needs.\n\nKey capabilities:\n- Better vocals, instrumentation, and arrangement across every genre\n- Mid-track genre transitions and complex vocal delivery, including fast rap\n- Sound effects embedded within tracks\n- Multilingual lyrics and vocals (English, Spanish, French, German, Japanese, and more)\n\nGenerated tracks are trained on licensed data and cleared for commercial use. Music length ranges from 3 seconds to 5 minutes.",
+  "family": "elevenlabs",
+  "last_updated": "2025-08-29",
+  "leaderboard_rank_estimated": "~600",
+  "max_output_tokens": 0,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "audio"
+    ]
+  },
+  "name": "ElevenLabs-Music",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2026-06-18",
+  "slug": "elevenlabs-music",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": false,
+  "tool_call": true,
+  "variants": [
+    "elevenlabs-music-v2"
+  ]
+}

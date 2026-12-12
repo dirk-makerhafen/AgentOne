@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "mistral-nemo",
+  "name": "Mistral Nemo 2407",
+  "provider": "runcrate",
+  "provider_model_id": "mistralai/Mistral-Nemo-Instruct-2407",
+  "provider_model_ids": [
+    "mistralai/Mistral-Nemo-Instruct-2407"
+  ],
+  "sources": [
+    {
+      "provider": "runcrate",
+      "raw_id": "mistralai/Mistral-Nemo-Instruct-2407",
+      "source": "provider-models-api"
+    }
+  ]
+}

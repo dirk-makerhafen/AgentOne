@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "legalone-8b",
+  "provider": "moark",
+  "provider_model_id": "LegalOne-8B",
+  "provider_model_ids": [
+    "LegalOne-8B"
+  ],
+  "sources": [
+    {
+      "provider": "moark",
+      "raw_id": "LegalOne-8B",
+      "source": "provider-models-api"
+    }
+  ]
+}

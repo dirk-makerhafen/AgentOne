@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen3-5-4b-el",
+    "qwen3.5-4b-el"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Qwen3.5 4B is a low-cost multimodal reasoning model with 256K context, image and video input, function tools, and structured output.\n\nWeight Precision: FP8\n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2026-05-17",
+  "slug": "qwen3-5-4b-el",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

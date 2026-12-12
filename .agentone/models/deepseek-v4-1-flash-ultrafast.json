@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "DeepSeek: DeepSeek V4.1 Flash Ultrafast",
+    "deepseek-v4-1-flash-ultrafast",
+    "deepseek/deepseek-v4.1-flash-ultrafast"
+  ],
+  "canonical_id": "deepseek/deepseek-v4.1-flash-ultrafast",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "DeepSeek V4.1 Flash Ultrafast is OpenGateway's high-throughput serving tier of DeepSeek's open-weight V4.1 Flash multimodal reasoning model. It accepts text and images and returns text, with a 1M-token context window, configurable reasoning effort, and tool calling through an OpenAI-compatible chat completions endpoint. Pricing is tiered, with higher rates once total input exceeds 256K tokens.",
+  "max_output_tokens": 384000,
+  "name": "DeepSeek: DeepSeek V4.1 Flash Ultrafast",
+  "release_date": "2026-09-10",
+  "slug": "deepseek-v4-1-flash-ultrafast",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

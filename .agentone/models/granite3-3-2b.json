@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "granite3-3-2b",
+    "granite3.3:2b"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 131000,
+  "max_output_tokens": 300,
+  "name": "granite3.3:2b",
+  "slug": "granite3-3-2b",
+  "source_names": [
+    "awesome-free-llm-apis",
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "deep-ai-search"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Deep search engine that integrates Brave AI with real-time web search. This research assistant executes commands, validates facts and scrapes websites at scale while preserving its hallmark speed and intelligence advantage. Deep-AI-Search doesn't accept file attachments.",
+  "release_date": "2025-07-23",
+  "slug": "deep-ai-search",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

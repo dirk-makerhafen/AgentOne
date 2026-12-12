@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "ling-3-2-flash",
+  "provider": "nano-gpt",
+  "provider_model_id": "lyber/ling-3.2-flash-abliterated",
+  "provider_model_ids": [
+    "lyber/ling-3.2-flash-abliterated",
+    "inclusionai/ling-3.2-flash"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "inclusionai/ling-3.2-flash",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "lyber/ling-3.2-flash-abliterated",
+      "source": "provider-models-api"
+    }
+  ]
+}

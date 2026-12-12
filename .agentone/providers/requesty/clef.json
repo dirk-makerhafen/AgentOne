@@ -1,0 +1,29 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "clef",
+  "provider": "requesty",
+  "provider_model_id": "sference/clef",
+  "provider_model_ids": [
+    "sference/clef",
+    "cloudflare/clef",
+    "melious/clef"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "cloudflare/clef",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "melious/clef",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "sference/clef",
+      "source": "provider-models-api"
+    }
+  ]
+}

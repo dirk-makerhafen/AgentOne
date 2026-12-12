@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "qwen3-8-27b-uncensored",
+  "provider": "chutes",
+  "provider_model_id": "orcarouter/Qwen3.8-27B-Uncensored-TEE",
+  "provider_model_ids": [
+    "orcarouter/Qwen3.8-27B-Uncensored-TEE"
+  ],
+  "sources": [
+    {
+      "provider": "chutes",
+      "raw_id": "orcarouter/Qwen3.8-27B-Uncensored-TEE",
+      "source": "provider-models-api"
+    }
+  ]
+}

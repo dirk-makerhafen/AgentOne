@@ -1,0 +1,26 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "DeepSeek V4 Flash Vision Exp",
+    "DeepSeek: DeepSeek V4 Flash Vision Exp",
+    "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+    "deepseek-v4-flash-vision",
+    "deepseek-v4-flash-vision-exp",
+    "deepseek/deepseek-v4-flash-vision-exp"
+  ],
+  "canonical_id": "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "DeepSeek-V4-Flash-Vision-Exp is an experimental multimodal model in the V4-Flash family with a 1M-token context, image input with visual grounding, tool calling, JSON output and configurable reasoning effort.",
+  "developer": "DeepSeek",
+  "max_output_tokens": 262144,
+  "name": "DeepSeek: DeepSeek V4 Flash Vision Exp",
+  "release_date": "2026-08-21",
+  "slug": "deepseek-v4-flash-vision",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "deepseek-v4-flash-vision-exp"
+  ]
+}

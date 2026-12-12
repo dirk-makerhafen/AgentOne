@@ -1,17 +1,11 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "flint-latest-free",
-    "flint-v1.0-free",
-    "flint-v1.1-free"
-  ],
   "api_bases": [
     "https://aihubmix.com/v1/models"
   ],
-  "catalog_updated_at": "2026-12-06T22:39:32Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "created": 1626777600,
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~420",
   "model": "flint",
   "object": "model",
   "owned_by": "Recursive",
@@ -59,10 +53,5 @@
       "raw_id": "flint-v1.1-free",
       "source": "provider-models-api"
     }
-  ],
-  "variants": [
-    "flint-latest-free",
-    "flint-v1.0-free",
-    "flint-v1.1-free"
   ]
 }

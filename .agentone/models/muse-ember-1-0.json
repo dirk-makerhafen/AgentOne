@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Meta: Muse Ember 1.0",
+    "Muse Ember 1.0",
+    "meta/muse-ember-1.0",
+    "muse-ember-1-0",
+    "muse-ember-1.0"
+  ],
+  "canonical_id": "meta/muse-ember-1.0",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "Muse Ember is Meta's efficient execution model for high-volume sub-agent tasks, tool calls, routing, and processing large collections of images, files, and records, with a 1M token context window, image and PDF inputs, native tool use, and always-on reasoning.",
+  "knowledge_cutoff": "2026-01-01",
+  "last_updated": "2026-11-09",
+  "max_output_tokens": 131072,
+  "name": "Muse Ember 1.0",
+  "release_date": "2026-11-09",
+  "slug": "muse-ember-1-0",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

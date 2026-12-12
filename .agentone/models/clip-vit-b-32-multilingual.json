@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "clip-vit-b-32-multilingual",
+    "clip-vit-b-32-multilingual-v1",
+    "sentence-transformers/clip-ViT-B-32-multilingual-v1"
+  ],
+  "canonical_id": "sentence-transformers/clip-ViT-B-32-multilingual-v1",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "clip-vit-b-32-multilingual",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "clip-vit-b-32-multilingual-v1"
+  ]
+}

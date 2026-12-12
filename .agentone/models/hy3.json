@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Hy3",
+    "Tencent: Hy3",
+    "Tencent: Tencent Hy3",
+    "hy3",
+    "tencent/hy3",
+    "tencent/hy3-preview"
+  ],
+  "canonical_id": "tencent/hy3",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Built for real-world business scenarios, Hy3 features a 295B/21B active MoE architecture, native 256K context support, and three reasoning modes. It enhances coding, long-form comprehension, multi-turn dialogue, and agentic task execution, balancing reliability, efficiency, and cost across both high-frequency interactions and complex workflows.",
+  "max_output_tokens": 262144,
+  "name": "Tencent: Tencent Hy3",
+  "release_date": "2026-07-06",
+  "slug": "hy3",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Anthropic: Claude Fable 5.2",
+    "Anthropic: Claude Fable 5.2 ($$$$)",
+    "Anthropic: Claude Fable 5.2 (Fast)",
+    "Anthropic: Claude Fable 5.2 (batch)",
+    "Claude Fable 5.2",
+    "Claude-Fable-5.2",
+    "anthropic/claude-fable-5-2",
+    "anthropic/claude-fable-5.2",
+    "anthropic/claude-fable-5.2-fast",
+    "anthropic/claude-fable-5.2:batch",
+    "claude-fable-5-2",
+    "claude-fable-5-2-fast"
+  ],
+  "canonical_id": "anthropic/claude-fable-5.2",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Claude Fable 5.2 from Anthropic is the most capable Claude model for technical work, setting a new bar in coding, finance and the sciences. It plans, orchestrates subagents and runs autonomously on long multi-step problems, and is faster than Fable 5.1.",
+  "developer": "Anthropic",
+  "knowledge_cutoff": "2026-01-01",
+  "last_updated": "2026-11-09",
+  "max_output_tokens": 128000,
+  "name": "Claude Fable 5.2",
+  "release_date": "2026-11-09",
+  "slug": "claude-fable-5-2",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "claude-fable-5-2-fast"
+  ]
+}

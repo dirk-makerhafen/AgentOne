@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "llama-3-2-nv-embedqa-1b",
+    "llama-3-2-nv-embedqa-1b-v1",
+    "nvidia/llama-3.2-nv-embedqa-1b-v1"
+  ],
+  "canonical_id": "nvidia/llama-3.2-nv-embedqa-1b-v1",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "developer": "Meta",
+  "slug": "llama-3-2-nv-embedqa-1b",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "llama-3-2-nv-embedqa-1b-v1"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "kilo-auto-efficient",
+  "provider": "kilo-code",
+  "provider_model_id": "kilo-auto/efficient",
+  "provider_model_ids": [
+    "kilo-auto/efficient"
+  ],
+  "sources": [
+    {
+      "provider": "kilo-code",
+      "raw_id": "kilo-auto/efficient",
+      "source": "provider-models-api"
+    }
+  ]
+}

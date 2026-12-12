@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "azure/gpt-6.1-terra@polandcentral",
+    "gpt-6-1-terra-polandcentral"
+  ],
+  "canonical_id": "azure/gpt-6.1-terra@polandcentral",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1050000,
+  "description": "GPT-6.1 Terra, a fast, efficient model that combines detailed visual reasoning and precise computer use alongside clearer, more natural writing. A significant step up from GPT‑5.6 Terra, it excels at the communication and computer-based tasks that fill the workday, from drafting proposals and interpreting technical drawings to filling out forms and editing videos.",
+  "max_output_tokens": 128000,
+  "release_date": "2026-10-26",
+  "slug": "gpt-6-1-terra-polandcentral",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

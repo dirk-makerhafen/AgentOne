@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "happywan",
+  "name": "Alibaba: HappyWan",
+  "provider": "zenmux",
+  "provider_model_id": "alibaba/happywan",
+  "provider_model_ids": [
+    "alibaba/happywan"
+  ],
+  "sources": [
+    {
+      "provider": "zenmux",
+      "raw_id": "alibaba/happywan",
+      "source": "provider-models-api"
+    }
+  ]
+}

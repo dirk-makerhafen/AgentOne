@@ -1,14 +1,9 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Qwen2.5 VL 72B (OVH)",
-    "Qwen2.5-VL-72B-Instruct"
-  ],
   "api_bases": [
     "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1"
   ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 92,
   "catalog_quirks": [
     {
       "body": "OVH AI Endpoints anonymous mode is documented at 2 req/min per IP per model (observed even stricter across models). The 400 req/min authenticated tier requires a Public Cloud project with a payment method, so the catalog ships the keyless path. Treat as a breadth/fallback tier, not a throughput tier.",
@@ -23,24 +18,10 @@
       "title": "No API key required"
     }
   ],
-  "catalog_size_label": "Small",
-  "catalog_speed_rank": 9,
-  "catalog_updated_at": "2026-11-29T15:56:47Z",
-  "context_window": 32768,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank": 362,
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "modality_label": "Text + Vision",
   "model": "qwen2-5-vl-72b",
-  "name": "Qwen2.5 VL 72B (OVH)",
   "provider": "ovhcloud-ai-endpoints",
   "provider_model_ids": [
     "Qwen2.5-VL-72B-Instruct"
@@ -122,9 +103,5 @@
       "raw_id": "Qwen2.5-VL-72B-Instruct",
       "source": "awesome-free-llm-apis"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "Qwen2.5-VL-72B-Instruct"
   ]
 }

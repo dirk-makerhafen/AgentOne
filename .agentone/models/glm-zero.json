@@ -1,0 +1,12 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "glm-zero",
+    "glm-zero-preview"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "glm-zero",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

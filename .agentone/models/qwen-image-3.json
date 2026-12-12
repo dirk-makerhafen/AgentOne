@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen: Qwen Image 3.0",
+    "qwen-image-3",
+    "qwen/qwen-image-3"
+  ],
+  "canonical_id": "qwen/qwen-image-3",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 4096,
+  "description": "Qwen-Image 3.0 is a general-purpose image generation and editing model that balances quality and speed. It excels at complex text rendering (multi-line, paragraph-level layouts), fine detail, and realistic textures, and supports both text-to-image (T2I) and image-to-image/editing (I2I) on DashScope's multimodal-generation endpoint.",
+  "max_output_tokens": 4096,
+  "name": "Qwen: Qwen Image 3.0",
+  "release_date": "2026-07-21",
+  "slug": "qwen-image-3",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

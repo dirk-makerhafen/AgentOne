@@ -1,0 +1,42 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Nvidia Nemotron Ultra 253B",
+    "llama-3-1-nemotron-ultra-253b",
+    "llama-3-1-nemotron-ultra-253b-v1",
+    "nvidia/Llama-3.1-Nemotron-Ultra-253B-v1",
+    "nvidia/Llama-3_1-Nemotron-Ultra-253B-v1"
+  ],
+  "attachment": false,
+  "canonical_id": "nvidia/Llama-3.1-Nemotron-Ultra-253B-v1",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "developer": "Meta",
+  "family": "nemotron",
+  "last_updated": "2025-07-03",
+  "leaderboard_id": "llama-3-1-nemotron-ultra-253b-v1",
+  "leaderboard_rank": 280,
+  "max_output_tokens": 16384,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Nvidia Nemotron Ultra 253B",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-07-03",
+  "slug": "llama-3-1-nemotron-ultra-253b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": false,
+  "tool_call": false,
+  "variants": [
+    "llama-3-1-nemotron-ultra-253b-v1"
+  ]
+}

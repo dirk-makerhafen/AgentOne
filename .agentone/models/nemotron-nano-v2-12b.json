@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Nemotron-Nano-V2-12b",
+    "nemotron-nano-v2-12b",
+    "nvidia/Nemotron-Nano-V2-12b"
+  ],
+  "attachment": false,
+  "canonical_id": "nvidia/Nemotron-Nano-V2-12b",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32000,
+  "description": "NVIDIA Nemotron Nano v2 12B is a 12-billion-parameter multimodal reasoning model designed for advanced video understanding, document intelligence, and visual reasoning, built with a hybrid Transformer-Mamba architecture for high efficiency and low latency.",
+  "knowledge_cutoff": "2025-01",
+  "last_updated": "2026-02-04",
+  "max_output_tokens": 4096,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Nemotron-Nano-V2-12b",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-03-15",
+  "slug": "nemotron-nano-v2-12b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true
+}

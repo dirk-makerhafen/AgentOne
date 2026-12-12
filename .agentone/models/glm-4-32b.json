@@ -1,0 +1,42 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "THUDM/GLM-4-32B-0414",
+    "Z.ai: GLM 4 32B ",
+    "glm-4-32b",
+    "glm-4-32b-0414",
+    "z-ai/glm-4-32b"
+  ],
+  "attachment": false,
+  "canonical_id": "z-ai/glm-4-32b",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "developer": "Zhipu AI",
+  "family": "glm",
+  "last_updated": "2026-03-15",
+  "leaderboard_rank_estimated": "~440",
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Z.ai: GLM 4 32B ",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-07-25",
+  "slug": "glm-4-32b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "glm-4-32b-0414"
+  ]
+}

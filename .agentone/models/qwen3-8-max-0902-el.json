@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen3-8-max-0902-el",
+    "qwen3.8-max-0902-el"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Qwen3.8 Max 0902 is the upgraded September 2026 snapshot of Alibaba's flagship Qwen3.8 Max, with stronger coding, steadier multi-tool agent work, and sharper chart and document understanding. It accepts text, image, and video input with a 1M token context, and supports deep thinking, function calling, and structured JSON output.\n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2026-09-02",
+  "slug": "qwen3-8-max-0902-el",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

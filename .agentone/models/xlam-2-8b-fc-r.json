@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "xlam-2-8b-fc-r",
+    "xlam-2:8b-fc-r"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 131072,
+  "slug": "xlam-2-8b-fc-r",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

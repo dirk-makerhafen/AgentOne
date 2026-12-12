@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Orenguteng: Llama 3.1 8B Lexi v2",
+    "llama-3-1-8b-lexi-uncensored",
+    "llama-3.1-8b-lexi-uncensored-v2"
+  ],
+  "catalog_intelligence_rank": 50,
+  "catalog_size_label": "—",
+  "catalog_speed_rank": 50,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
+  "context_window": 16000,
+  "generated_from": "free-candidates",
+  "leaderboard_rank_estimated": "~545",
+  "name": "Orenguteng: Llama 3.1 8B Lexi v2",
+  "slug": "llama-3-1-8b-lexi-uncensored",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-docs"
+  ],
+  "tool_call": true,
+  "variants": [
+    "llama-3.1-8b-lexi-uncensored-v2"
+  ]
+}

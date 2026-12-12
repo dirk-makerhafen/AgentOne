@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Meta: Muse Ember 1.1 (free)",
-    "meta/muse-ember-1.1:free"
-  ],
   "api_bases": [
     "https://openrouter.ai/api/v1/models"
   ],
@@ -23,10 +19,9 @@
     "tokenizer": "Other"
   },
   "canonical_slug": "meta/muse-ember-1.1-20261208",
-  "catalog_updated_at": "2026-12-10T03:33:14Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "context_length": 1048576,
   "created": 1796741635,
-  "description": "Muse Ember 1.1 is a lightweight execution model from Meta and the successor to [Muse Ember](/meta/muse-ember). It is suited for high-volume coding and agent work, such as coding subtasks, document...",
   "endpoints": [
     "/api/v1/chat/completions",
     "/api/v1/completions",
@@ -35,7 +30,6 @@
   ],
   "generated_from": "free-candidates",
   "is_open_weight": false,
-  "leaderboard_rank_estimated": "~160",
   "links": {
     "details": "/api/v1/models/meta/muse-ember-1.1-20261208/endpoints"
   },
@@ -127,18 +121,6 @@
       }
     ]
   },
-  "reasoning": {
-    "default_effort": "max",
-    "mandatory": true,
-    "supported_efforts": [
-      "max",
-      "xhigh",
-      "high",
-      "medium",
-      "low",
-      "minimal"
-    ]
-  },
   "sources": [
     {
       "provider": "openrouter",
@@ -165,8 +147,5 @@
     "context_length": 1048576,
     "is_moderated": false,
     "max_completion_tokens": 524288
-  },
-  "variants": [
-    "meta/muse-ember-1.1:free"
-  ]
+  }
 }

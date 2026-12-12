@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "veo-3-1-i2v",
+  "provider": "meganova",
+  "provider_model_id": "Google/veo-3.1-i2v",
+  "provider_model_ids": [
+    "Google/veo-3.1-i2v"
+  ],
+  "sources": [
+    {
+      "provider": "meganova",
+      "raw_id": "Google/veo-3.1-i2v",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "inkling-small",
+  "provider": "nano-gpt",
+  "provider_model_id": "thinkingmachines/Inkling-Small",
+  "provider_model_ids": [
+    "thinkingmachines/Inkling-Small",
+    "thinkingmachines/Inkling-Small:thinking"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "thinkingmachines/Inkling-Small",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "thinkingmachines/Inkling-Small:thinking",
+      "source": "provider-models-api"
+    }
+  ]
+}

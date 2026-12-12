@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "sensenova-6-8-flash-lite",
+  "provider": "qiniu-ai",
+  "provider_model_id": "sensenova/sensenova-6.8-flash-lite",
+  "provider_model_ids": [
+    "sensenova/sensenova-6.8-flash-lite"
+  ],
+  "sources": [
+    {
+      "provider": "qiniu-ai",
+      "raw_id": "sensenova/sensenova-6.8-flash-lite",
+      "source": "provider-models-api"
+    }
+  ]
+}

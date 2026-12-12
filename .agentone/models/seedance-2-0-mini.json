@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Byteplus/seedance-2-0-mini-260615",
+    "Seedance 2.0 Mini",
+    "Seedance-2.0-Mini",
+    "seedance-2-0-mini",
+    "seedance-2-0-mini-260615",
+    "seedance-2.0-mini"
+  ],
+  "canonical_id": "Byteplus/seedance-2-0-mini-260615",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 2000,
+  "description": "ByteDance Seedance 2.0 Mini - lightweight and highly efficient video generation model designed for rapid iteration",
+  "name": "Seedance 2.0 Mini",
+  "release_date": "2026-06-15",
+  "slug": "seedance-2-0-mini",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "seedance-2-0-mini-260615"
+  ]
+}

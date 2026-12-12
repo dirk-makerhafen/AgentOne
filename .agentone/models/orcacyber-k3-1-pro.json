@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "orca/orcacyber-k3.1-pro",
+    "orcacyber-k3-1-pro"
+  ],
+  "canonical_id": "orca/orcacyber-k3.1-pro",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2026-11-05",
+  "slug": "orcacyber-k3-1-pro",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

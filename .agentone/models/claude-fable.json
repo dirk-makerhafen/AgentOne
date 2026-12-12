@@ -1,0 +1,21 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Anthropic: Claude Fable Latest",
+    "Anthropic: Claude Fable Latest ($$$$)",
+    "anthropic/claude-fable-latest",
+    "claude-fable",
+    "~anthropic/claude-fable-latest"
+  ],
+  "canonical_id": "~anthropic/claude-fable-latest",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "This model always redirects to the latest model in the Claude Fable family.\n\nThis alias currently points to Anthropic: Claude Fable 5.2 (`anthropic/claude-fable-5.2`).",
+  "max_output_tokens": 128000,
+  "name": "Anthropic: Claude Fable Latest ($$$$)",
+  "release_date": "2026-06-09",
+  "slug": "claude-fable",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

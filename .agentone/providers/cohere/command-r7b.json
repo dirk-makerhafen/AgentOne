@@ -1,25 +1,13 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Command R7B",
-    "Command R7B (12-2024)",
-    "command-r7b-12-2024"
-  ],
   "api_bases": [
     "https://api.cohere.com/v2"
   ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 103,
-  "catalog_size_label": "Small",
-  "catalog_speed_rank": 6,
-  "catalog_updated_at": "2026-11-24T04:00:00Z",
-  "context_window": 131072,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~600",
-  "max_output_tokens": 4000,
   "modality_label": "Text",
   "model": "command-r7b",
-  "name": "Command R7B (12-2024)",
   "provider": "cohere",
   "provider_model_ids": [
     "command-r7b-12-2024"
@@ -75,9 +63,5 @@
       "raw_id": "command-r7b-12-2024",
       "source": "awesome-free-llm-apis"
     }
-  ],
-  "tool_call": true,
-  "variants": [
-    "command-r7b-12-2024"
   ]
 }

@@ -1,21 +1,12 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Ministral 3 3B (ACLIDE)",
-    "mistralai/ministral-3b"
-  ],
   "api_bases": [
     "https://aclide.com/v1"
   ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 97,
-  "catalog_size_label": "Small",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank": 406,
   "model": "ministral-3b",
-  "name": "Ministral 3 3B (ACLIDE)",
   "provider": "aclide",
   "provider_model_ids": [
     "mistralai/ministral-3b"
@@ -66,9 +57,5 @@
       "raw_id": "https://aclide.com/en",
       "source": "provider-docs"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "mistralai/ministral-3b"
   ]
 }

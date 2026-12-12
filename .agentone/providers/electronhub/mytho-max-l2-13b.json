@@ -1,14 +1,9 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "MythoMax L2 13B (ElectronHub)",
-    "mytho-max-l2-13b"
-  ],
   "api_bases": [
     "https://api.electronhub.ai/v1"
   ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 100,
   "catalog_quirks": [
     {
       "body": "ElectronHub Free renews $0.25 each week (Sunday 21:00 UTC), shared across eligible non-premium models; unused weekly credit does not roll over. These are credit-backed routes, not the separate daily :free aliases. Paid top-ups are optional and not included in this allowance. Text inference was tested; other capability flags come from the provider roster.",
@@ -17,14 +12,9 @@
       "title": "Shared weekly free credits"
     }
   ],
-  "catalog_size_label": "Medium",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_window": 4000,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~640",
   "model": "mytho-max-l2-13b",
-  "name": "MythoMax L2 13B (ElectronHub)",
   "provider": "electronhub",
   "provider_model_ids": [
     "mytho-max-l2-13b"
@@ -88,6 +78,5 @@
       "raw_id": "https://docs.electronhub.ai/guides/openai-sdks",
       "source": "provider-docs"
     }
-  ],
-  "tool_call": false
+  ]
 }

@@ -1,0 +1,32 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "BGE Multilingual Gemma2",
+    "bge-multilingual-gemma2"
+  ],
+  "attachment": false,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 8191,
+  "family": "gemma",
+  "last_updated": "2025-06-15",
+  "leaderboard_rank_estimated": "~640",
+  "max_output_tokens": 3072,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "BGE Multilingual Gemma2",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2024-07-26",
+  "slug": "bge-multilingual-gemma2",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": false,
+  "tool_call": false
+}

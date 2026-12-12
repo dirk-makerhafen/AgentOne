@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Recursive: Flint 1.1 (free)",
-    "recursive/flint-v1.1:free"
-  ],
   "api_bases": [
     "https://api.kilo.ai/api/gateway",
     "https://api.kilo.ai/api/gateway/v1/models"
@@ -18,16 +14,14 @@
     ],
     "tokenizer": "Other"
   },
-  "catalog_updated_at": "2026-12-06T22:39:32Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "context_length": 262144,
-  "created": 1792622765,
-  "description": "Flint 1.1 is an open-weight mixture-of-experts model from Recursive, with about 2.5B active parameters out of 39.8B total, built for coding agents. It improves agentic coding, multi-turn tool use, and...",
+  "created": 1796248465,
   "generated_from": "free-candidates",
   "inference_provider_ids": [
     "recursive"
   ],
   "isFree": true,
-  "leaderboard_rank_estimated": "~420",
   "mayTrainOnYourPrompts": true,
   "model": "flint",
   "opencode": {
@@ -136,8 +130,5 @@
     "context_length": 262144,
     "is_moderated": false,
     "max_completion_tokens": 235929
-  },
-  "variants": [
-    "recursive/flint-v1.1:free"
-  ]
+  }
 }

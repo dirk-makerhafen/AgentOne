@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 393216,
+  "model": "deepseek-v4-pro",
+  "name": "DeepSeek V4 Pro 0813",
+  "provider": "novita-ai",
+  "provider_model_id": "deepseek/deepseek-v4-pro-0813",
+  "provider_model_ids": [
+    "deepseek/deepseek-v4-pro-0813",
+    "deepseek/deepseek-v4-pro"
+  ],
+  "sources": [
+    {
+      "provider": "novita-ai",
+      "raw_id": "deepseek/deepseek-v4-pro",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "novita-ai",
+      "raw_id": "deepseek/deepseek-v4-pro-0813",
+      "source": "provider-models-api"
+    }
+  ]
+}

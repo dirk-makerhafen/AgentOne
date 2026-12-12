@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "mistral-code-agent",
+    "mistral-code-agent-latest"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2026-06-02",
+  "slug": "mistral-code-agent",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

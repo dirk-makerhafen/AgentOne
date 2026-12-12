@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "gemma-4-31b-it-nvfp4",
+    "sail/gemma-4-31b-it-nvfp4"
+  ],
+  "canonical_id": "sail/gemma-4-31b-it-nvfp4",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "NVFP4-quantized Gemma 4 31B IT, NVIDIA's efficient quantization of Google's open multimodal model, at lower cost than the BF16 checkpoint. Served via Sail Research.",
+  "max_output_tokens": 65536,
+  "release_date": "2026-04-02",
+  "slug": "gemma-4-31b-it-nvfp4",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

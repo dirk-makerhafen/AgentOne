@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GPT Image 2.6",
+    "gpt-image26",
+    "gpt_image26"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "GPT Image 2.6",
+  "name": "GPT Image 2.6",
+  "slug": "gpt-image26",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

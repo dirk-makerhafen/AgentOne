@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Pythia 70M Deduped (AI Horde)",
+    "koboldcpp/mradermacher/pythia-70m-deduped.f16.gguf",
+    "pythia-70m-deduped-f16-gguf"
+  ],
+  "catalog_intelligence_rank": 203,
+  "catalog_size_label": "70M",
+  "catalog_speed_rank": 206,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
+  "context_window": 4096,
+  "generated_from": "free-candidates",
+  "leaderboard_rank_estimated": "~750",
+  "name": "Pythia 70M Deduped (AI Horde)",
+  "slug": "pythia-70m-deduped-f16-gguf",
+  "source_names": [
+    "freellmapi-catalog"
+  ],
+  "tool_call": false,
+  "variants": [
+    "koboldcpp/mradermacher/pythia-70m-deduped.f16.gguf"
+  ]
+}

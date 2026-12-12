@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "dark-beast-krea2",
+  "provider": "llm7",
+  "provider_model_id": "dark-beast-krea2",
+  "provider_model_ids": [
+    "dark-beast-krea2"
+  ],
+  "sources": [
+    {
+      "provider": "llm7",
+      "raw_id": "dark-beast-krea2",
+      "source": "provider-models-api"
+    }
+  ]
+}

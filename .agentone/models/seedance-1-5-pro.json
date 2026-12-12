@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ByteDance: Seedance 1.5 Pro",
+    "bytedance/seedance-1.5-pro",
+    "seedance-1-5-pro"
+  ],
+  "canonical_id": "bytedance/seedance-1.5-pro",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 400000,
+  "description": "Seedance 1.5 Pro is an advanced, joint audio-video AI generation model from ByteDance Seed, designed to create high-fidelity, cinematic, 4–12 second clips with synchronized audio, dialogue, and sound effects in a single pass. Utilizing a dual-branch diffusion transformer (DB-DiT), it specializes in realistic human motion, emotional nuance, and precise lip-sync for storytelling, advertising, and short-form content.",
+  "max_output_tokens": 4096,
+  "name": "ByteDance: Seedance 1.5 Pro",
+  "release_date": "2025-12-23",
+  "slug": "seedance-1-5-pro",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

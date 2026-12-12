@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "seedance-2-0-pro-el",
+    "seedance-2.0-pro-el"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Seedance 2.0 Pro is a multimodal AI video generation model built for cinematic, high-quality output from text, images, audio, and video inputs, with strong motion stability, native audio-video generation, and consistent character handling. It is best suited for creators who want more control over references, editing, pacing, and polished storytelling across multiple assets in one workflow.\nThis model is served from Malaysia.\n\nNote: 4K videos may fail to render, it's recommended to download them and play them locally.\n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2026-04-10",
+  "slug": "seedance-2-0-pro-el",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 65535,
+  "model": "gemini-3-6-flash",
+  "provider": "requesty",
+  "provider_model_id": "google/gemini-3.6-flash",
+  "provider_model_ids": [
+    "google/gemini-3.6-flash",
+    "google/gemini-3.6-flash:flex",
+    "vertex/gemini-3.6-flash",
+    "vertex/gemini-3.6-flash:flex"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "google/gemini-3.6-flash",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "google/gemini-3.6-flash:flex",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/gemini-3.6-flash",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/gemini-3.6-flash:flex",
+      "source": "provider-models-api"
+    }
+  ]
+}

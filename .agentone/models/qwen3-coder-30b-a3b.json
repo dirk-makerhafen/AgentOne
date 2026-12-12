@@ -1,0 +1,49 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "Qwen3 Coder 30B A3B Instruct",
+    "Qwen3 Coder 30b A3B Instruct",
+    "Qwen3-Coder 30B-A3B Instruct",
+    "Qwen3-Coder-30B-A3B-Instruct",
+    "Qwen: Qwen3 Coder 30B A3B Instruct",
+    "qwen/qwen3-coder-30b-a3b-instruct",
+    "qwen/qwenCoder/models/Qwen3-Coder-30B-A3B-Instruct",
+    "qwen3-coder-30b-a3b",
+    "qwen3-coder-30b-a3b-instruct"
+  ],
+  "attachment": false,
+  "canonical_id": "qwen/qwenCoder/models/Qwen3-Coder-30B-A3B-Instruct",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Qwen3-Coder-30B-A3B-Instruct is a 30.5B parameter Mixture-of-Experts (MoE) model with 128 experts (8 active per forward pass), designed for advanced code generation, repository-scale understanding, and agentic tool use. Built on the...",
+  "developer": "Alibaba Qwen",
+  "family": "qwen",
+  "knowledge_cutoff": "2025-04",
+  "last_updated": "2026-02-12",
+  "leaderboard_rank_estimated": "~350",
+  "max_output_tokens": 65536,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen3 Coder 30B A3B Instruct",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-07-31",
+  "slug": "qwen3-coder-30b-a3b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "qwen3-coder-30b-a3b-instruct"
+  ]
+}

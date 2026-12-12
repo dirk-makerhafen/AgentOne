@@ -1,0 +1,34 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen3-5-397b",
+    "qwen3.5:397b"
+  ],
+  "attachment": true,
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 262144,
+  "family": "qwen",
+  "interleaved": {
+    "field": "reasoning_details"
+  },
+  "last_updated": "2026-02-17",
+  "max_output_tokens": 81920,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "qwen3.5:397b",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2026-02-15",
+  "slug": "qwen3-5-397b",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "tool_call": true
+}

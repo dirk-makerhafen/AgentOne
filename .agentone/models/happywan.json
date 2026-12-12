@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Alibaba: HappyWan",
+    "HappyWan",
+    "alibaba/happywan",
+    "happywan"
+  ],
+  "canonical_id": "alibaba/happywan",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 20000,
+  "description": "Alibaba's all-in-one HappyWan video model for text-to-video, first/last-frame image-to-video, and reference-image video generation up to 45 seconds with optional synchronized audio.",
+  "name": "HappyWan",
+  "release_date": "2026-12-07",
+  "slug": "happywan",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

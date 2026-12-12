@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "seedance-2-0",
+  "provider": "deepinfra",
+  "provider_model_id": "ByteDance/Seedance-2.0",
+  "provider_model_ids": [
+    "ByteDance/Seedance-2.0"
+  ],
+  "sources": [
+    {
+      "provider": "deepinfra",
+      "raw_id": "ByteDance/Seedance-2.0",
+      "source": "provider-models-api"
+    }
+  ]
+}

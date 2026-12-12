@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "ling-1t",
+  "provider": "aihubmix",
+  "provider_model_id": "inclusionAI/Ling-1T",
+  "provider_model_ids": [
+    "inclusionAI/Ling-1T"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "inclusionAI/Ling-1T",
+      "source": "provider-models-api"
+    }
+  ]
+}

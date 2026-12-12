@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "APUS-OpenJev-v1-9B",
+    "apus-openjev-v1-9b"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2026-09-23",
+  "slug": "apus-openjev-v1-9b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

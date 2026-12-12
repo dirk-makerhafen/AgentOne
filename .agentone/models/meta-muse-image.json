@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Meta Muse Image",
+    "meta-muse-image",
+    "meta_muse_image"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Meta Muse Image",
+  "name": "Meta Muse Image",
+  "slug": "meta-muse-image",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "kling-v2-5-turbo-pro",
+  "provider": "runcrate",
+  "provider_model_id": "kuaishou/kling-v2.5-turbo-pro",
+  "provider_model_ids": [
+    "kuaishou/kling-v2.5-turbo-pro"
+  ],
+  "sources": [
+    {
+      "provider": "runcrate",
+      "raw_id": "kuaishou/kling-v2.5-turbo-pro",
+      "source": "provider-models-api"
+    }
+  ]
+}

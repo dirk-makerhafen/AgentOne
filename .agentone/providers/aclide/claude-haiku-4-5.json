@@ -1,14 +1,9 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Claude Haiku 4.5 (ACLIDE)",
-    "anthropic/claude-haiku-4.5"
-  ],
   "api_bases": [
     "https://aclide.com/v1"
   ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 73,
   "catalog_quirks": [
     {
       "body": "ACLIDE Free includes EUR20 internal usage credits renewed monthly, shared across eligible models, with no card required and a hard stop. This route returned a valid text completion and matching model ID on 2026-09-29. Tool and vision flags are not enabled without separate tests. See https://aclide.com/en/pricing.",
@@ -17,12 +12,8 @@
       "title": "Shared monthly free usage credits"
     }
   ],
-  "catalog_size_label": "Large",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_id": "claude-haiku-4-5-20251001",
-  "leaderboard_rank": 218,
   "model": "claude-haiku-4-5",
   "name": "Claude Haiku 4.5 (ACLIDE)",
   "provider": "aclide",
@@ -82,9 +73,5 @@
       "raw_id": "https://aclide.com/en",
       "source": "provider-docs"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "anthropic/claude-haiku-4.5"
   ]
 }

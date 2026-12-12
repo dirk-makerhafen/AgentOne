@@ -1,0 +1,49 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GPT 5 Mini",
+    "GPT-5 Mini",
+    "GPT-5-Mini",
+    "GPT-5-mini",
+    "OpenAI GPT-5 Mini",
+    "OpenAI: GPT-5 Mini",
+    "gpt-5-mini",
+    "gpt-5-mini-2025-08-07",
+    "openai/gpt-5-mini"
+  ],
+  "attachment": false,
+  "canonical_id": "openai/gpt-5-mini",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 400000,
+  "description": "GPT-5 Mini is a compact version of GPT-5, designed to handle lighter-weight reasoning tasks. It provides the same instruction-following and safety-tuning benefits as GPT-5, but with reduced latency and cost....",
+  "family": "gpt-mini",
+  "knowledge_cutoff": "2025-01",
+  "last_updated": "2025-01-01",
+  "leaderboard_id": "gpt-5-mini-high",
+  "leaderboard_rank": 236,
+  "max_output_tokens": 128000,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "OpenAI GPT-5 Mini",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-08-07",
+  "slug": "gpt-5-mini",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": false,
+  "tool_call": true,
+  "variants": [
+    "gpt-5-mini-2025-08-07"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Nemotron 3.5 Lightning 30B (Requesty)",
+    "Nemotron 3.5 Lightning 30B A3B (NV)",
+    "nebius/nemotron-3.5-lightning-30b-a3b",
+    "nemotron-3-5-lightning-30b-a3b",
+    "nemotron-3.5-lightning-30b-a3b",
+    "nvidia-nemotron-3-5-lightning-30b-a3b",
+    "nvidia-nemotron-3-5-lightning-30b-a3b-bf16",
+    "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+  ],
+  "canonical_id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "catalog_intelligence_rank": 81,
+  "catalog_size_label": "Medium",
+  "catalog_speed_rank": 4,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "NVIDIA Nemotron 3.5 Lightning 30B-A3B is a hybrid Mamba-2 + MoE + Attention model with 30B total and 3B active parameters, pre-trained on over 20T tokens with an NVFP4 recipe and Multi-Token Prediction for fast generation. Up to 1M token context for long-running autonomous agents, sub-agent workhorse deployments, and agentic workflows. Supports reasoning and tool calling. English and coding languages plus Spanish, French, German, Italian, and Japanese. Open weights under the OpenMDW License Agreement v1.1. Part of the NVIDIA Nemotron family.",
+  "developer": "NVIDIA",
+  "leaderboard_rank": 367,
+  "max_output_tokens": 65536,
+  "name": "Nemotron 3.5 Lightning 30B A3B (NV)",
+  "release_date": "2026-08-11",
+  "slug": "nemotron-3-5-lightning-30b-a3b",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-models-api"
+  ],
+  "tool_call": true,
+  "variants": [
+    "nvidia-nemotron-3-5-lightning-30b-a3b",
+    "nvidia-nemotron-3-5-lightning-30b-a3b-bf16"
+  ]
+}

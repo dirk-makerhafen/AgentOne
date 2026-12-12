@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Mistral Code FIM",
+    "mistral-code-fim",
+    "mistral-code-fim-latest"
+  ],
+  "catalog_intelligence_rank": 99,
+  "catalog_size_label": "Small",
+  "catalog_speed_rank": 7,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 256000,
+  "leaderboard_rank_estimated": "~400",
+  "name": "Mistral Code FIM",
+  "slug": "mistral-code-fim",
+  "source_names": [
+    "freellmapi-catalog"
+  ],
+  "tool_call": false
+}

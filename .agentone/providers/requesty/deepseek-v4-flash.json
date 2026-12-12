@@ -1,0 +1,79 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "max_output_tokens": 1048576,
+  "model": "deepseek-v4-flash",
+  "provider": "requesty",
+  "provider_model_id": "deepinfra/deepseek-v4-flash-0731",
+  "provider_model_ids": [
+    "deepinfra/deepseek-v4-flash-0731",
+    "deepinfra/deepseek-v4-flash-0731:flex",
+    "inceptron/deepseek-v4-flash-0731",
+    "sference/deepseek-v4-flash-0731",
+    "tensorx/deepseek-v4-flash-0731",
+    "melious/deepseek-v4-flash-0731",
+    "sail/deepseek-v4-flash-0731",
+    "scaleway/deepseek-v4-flash-0731",
+    "deepinfra/deepseek-v4-flash-0424",
+    "deepinfra/deepseek-v4-flash-0424:flex",
+    "parasail/deepseek-v4-flash-0424"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "deepinfra/deepseek-v4-flash-0424",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "deepinfra/deepseek-v4-flash-0424:flex",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "deepinfra/deepseek-v4-flash-0731",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "deepinfra/deepseek-v4-flash-0731:flex",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "inceptron/deepseek-v4-flash-0731",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "melious/deepseek-v4-flash-0731",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "parasail/deepseek-v4-flash-0424",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "sail/deepseek-v4-flash-0731",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "scaleway/deepseek-v4-flash-0731",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "sference/deepseek-v4-flash-0731",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "tensorx/deepseek-v4-flash-0731",
+      "source": "provider-models-api"
+    }
+  ]
+}

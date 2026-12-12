@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "step3",
+  "provider": "aihubmix",
+  "provider_model_id": "stepfun-ai/step3",
+  "provider_model_ids": [
+    "stepfun-ai/step3"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "stepfun-ai/step3",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "alibaba/qwen-audio-3.1-understanding",
+    "qwen-audio-3-1-understanding"
+  ],
+  "canonical_id": "alibaba/qwen-audio-3.1-understanding",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2026-12-08",
+  "slug": "qwen-audio-3-1-understanding",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

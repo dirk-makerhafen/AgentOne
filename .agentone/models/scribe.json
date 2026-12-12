@@ -1,0 +1,28 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ElevenLabs: Scribe v2",
+    "ElevenLabs: Scribe v3",
+    "Scribe v3",
+    "elevenlabs/scribe-v2",
+    "elevenlabs/scribe-v3",
+    "scribe",
+    "scribe-v2",
+    "scribe-v3"
+  ],
+  "canonical_id": "elevenlabs/scribe-v3",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 4096,
+  "description": "Scribe v3 is ElevenLabs' most accurate batch speech-to-text model, released November 10, 2026 as the successor to Scribe v2 at the same price. ElevenLabs reports 27% fewer word errors than Scribe v2 across 102 languages and 12% fewer diarization errors. It transcribes audio and video files in 90+ languages through POST /v1/speech-to-text, with word- or character-level timestamps, speaker diarization for up to 32 speakers, audio event tagging, entity detection and redaction, keyterm biasing, secondary-language hints for multilingual audio, digits-or-words number formatting, and optional verbatim removal. Files can be up to 5 GB, or supplied by URL including YouTube and TikTok.",
+  "max_output_tokens": 4096,
+  "name": "ElevenLabs: Scribe v3",
+  "release_date": "2026-11-10",
+  "slug": "scribe",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "scribe-v2",
+    "scribe-v3"
+  ]
+}

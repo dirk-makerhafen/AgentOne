@@ -1,0 +1,21 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Ling 3.0 Flash Sante",
+    "inclusionAI: Ling 3.0 Flash Sante",
+    "inclusionAI: Ling-3.0-flash-Sante",
+    "inclusionai/ling-3.0-flash-sante",
+    "ling-3-0-flash-sante"
+  ],
+  "canonical_id": "inclusionai/ling-3.0-flash-sante",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 256000,
+  "description": "Ling-3.0-Flash-Sante is inclusionAI’s language model specialized for health and medicine, built on a Mixture-of-Experts architecture with 124 billion total parameters and approximately 5.1 billion active per token. With a 256K context window and function calling, it supports medical knowledge reasoning, evidence-based retrieval, and complex medical workflows while retaining general reasoning, coding, and agentic capabilities.",
+  "max_output_tokens": 32000,
+  "name": "inclusionAI: Ling 3.0 Flash Sante",
+  "release_date": "2026-09-04",
+  "slug": "ling-3-0-flash-sante",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "mistral-large-4-1t-a52b",
+  "provider": "huggingface",
+  "provider_model_id": "mistralai/Mistral-Large-4-1T-A52B",
+  "provider_model_ids": [
+    "mistralai/Mistral-Large-4-1T-A52B"
+  ],
+  "sources": [
+    {
+      "provider": "huggingface",
+      "raw_id": "mistralai/Mistral-Large-4-1T-A52B",
+      "source": "provider-models-api"
+    }
+  ]
+}

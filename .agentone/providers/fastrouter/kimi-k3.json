@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 1048576,
+  "model": "kimi-k3",
+  "name": "MoonshotAI: Kimi K3",
+  "provider": "fastrouter",
+  "provider_model_id": "moonshotai/kimi-k3",
+  "provider_model_ids": [
+    "moonshotai/kimi-k3"
+  ],
+  "sources": [
+    {
+      "provider": "fastrouter",
+      "raw_id": "moonshotai/kimi-k3",
+      "source": "provider-models-api"
+    }
+  ]
+}

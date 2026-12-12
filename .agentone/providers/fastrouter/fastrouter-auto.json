@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "fastrouter-auto",
+  "provider": "fastrouter",
+  "provider_model_id": "fastrouter/auto",
+  "provider_model_ids": [
+    "fastrouter/auto"
+  ],
+  "sources": [
+    {
+      "provider": "fastrouter",
+      "raw_id": "fastrouter/auto",
+      "source": "provider-models-api"
+    }
+  ]
+}

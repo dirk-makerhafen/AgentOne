@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Chatterbox Multilingual",
+    "ResembleAI/chatterbox-multilingual",
+    "chatterbox-multilingual"
+  ],
+  "canonical_id": "ResembleAI/chatterbox-multilingual",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "name": "Chatterbox Multilingual",
+  "release_date": "2026-04-12",
+  "slug": "chatterbox-multilingual",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

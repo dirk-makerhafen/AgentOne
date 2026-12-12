@@ -1,0 +1,48 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen3 Coder",
+    "Qwen3 Coder (exacto)",
+    "Qwen3 Coder 480B A35B Instruct (free)",
+    "Qwen3 Coder 480B A35B Instruct Turbo",
+    "Qwen3 Coder 480B TEE",
+    "Qwen: Qwen3 Coder 480B A35B",
+    "TEE/qwen3-coder",
+    "qwen/qwen3-coder",
+    "qwen/qwen3-coder:exacto",
+    "qwen/qwen3-coder:free",
+    "qwen3-coder"
+  ],
+  "attachment": false,
+  "canonical_id": "qwen/qwen3-coder",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 262144,
+  "description": "Qwen3-Coder-480B-A35B-Instruct is a Mixture-of-Experts (MoE) code generation model developed by the Qwen team. It is optimized for agentic coding tasks such as function calling, tool use, and long-context reasoning over...",
+  "family": "qwen",
+  "knowledge_cutoff": "2025-04",
+  "last_updated": "2025-07-23",
+  "leaderboard_id": "qwen3-coder-480b-a35b-instruct",
+  "leaderboard_rank": 306,
+  "max_output_tokens": 66536,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen3 Coder",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-07-23",
+  "slug": "qwen3-coder",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "status": "deprecated",
+  "structured_output": false,
+  "temperature": true,
+  "tool_call": true
+}

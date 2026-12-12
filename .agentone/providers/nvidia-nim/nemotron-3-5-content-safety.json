@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Nemotron 3.5 Content Safety (NV)",
-    "nvidia/nemotron-3.5-content-safety"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://integrate.api.nvidia.com/v1"
@@ -56,7 +52,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 103,
   "catalog_quirks": [
     {
       "body": "NVIDIA NIM replaced its depleting trial credits with a recurring per-account rate limit (40 RPM default, varies by model), verified June 2026. The trial ToS still scopes usage to evaluation/prototyping, not production.",
@@ -65,13 +60,8 @@
       "title": "Recurring free, 40 RPM, eval-only ToS"
     }
   ],
-  "catalog_size_label": "Small",
-  "catalog_speed_rank": 9,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
-  "context_window": 131072,
-  "leaderboard_rank_estimated": "~620",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "model": "nemotron-3-5-content-safety",
-  "name": "Nemotron 3.5 Content Safety (NV)",
   "premium_since": "2026-07-23T22:58:14.000Z",
   "provider": "nvidia-nim",
   "provider_model_id": "nvidia/nemotron-3.5-content-safety",
@@ -85,6 +75,5 @@
       "raw_id": "nvidia/nemotron-3.5-content-safety",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

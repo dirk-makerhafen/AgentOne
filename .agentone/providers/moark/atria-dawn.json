@@ -1,15 +1,11 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Atria-Dawn-Free"
-  ],
   "api_bases": [
     "https://moark.com/v1/models"
   ],
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "created": 1777564800,
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~350",
   "model": "atria-dawn",
   "object": "model",
   "owned_by": "internlm",
@@ -33,8 +29,5 @@
       "raw_id": "Atria-Dawn-Free",
       "source": "provider-models-api"
     }
-  ],
-  "variants": [
-    "Atria-Dawn-Free"
   ]
 }

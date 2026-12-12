@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ByteDance/Seedream-4",
+    "seedream-4"
+  ],
+  "canonical_id": "ByteDance/Seedream-4",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "seedream-4",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

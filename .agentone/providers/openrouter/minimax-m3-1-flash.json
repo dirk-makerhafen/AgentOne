@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "max_output_tokens": 524288,
+  "model": "minimax-m3-1-flash",
+  "name": "MiniMax: MiniMax M3.1 Flash",
+  "provider": "openrouter",
+  "provider_model_id": "minimax/minimax-m3.1-flash",
+  "provider_model_ids": [
+    "minimax/minimax-m3.1-flash"
+  ],
+  "sources": [
+    {
+      "provider": "openrouter",
+      "raw_id": "minimax/minimax-m3.1-flash",
+      "source": "provider-models-api"
+    }
+  ]
+}

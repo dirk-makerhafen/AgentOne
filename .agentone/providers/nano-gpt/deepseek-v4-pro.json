@@ -1,0 +1,35 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "deepseek-v4-pro",
+  "provider": "nano-gpt",
+  "provider_model_id": "deepseek/deepseek-v4-pro-0813",
+  "provider_model_ids": [
+    "deepseek/deepseek-v4-pro-0813",
+    "deepseek/deepseek-v4-pro-0813:thinking",
+    "deepseek/deepseek-v4-pro-20260423",
+    "deepseek/deepseek-v4-pro-20260423:thinking"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "deepseek/deepseek-v4-pro-0813",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "deepseek/deepseek-v4-pro-0813:thinking",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "deepseek/deepseek-v4-pro-20260423",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "deepseek/deepseek-v4-pro-20260423:thinking",
+      "source": "provider-models-api"
+    }
+  ]
+}

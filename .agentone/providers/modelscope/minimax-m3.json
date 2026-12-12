@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "MiniMax M3 (ModelScope)",
-    "MiniMax/MiniMax-M3"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://api-inference.modelscope.cn/v1"
@@ -49,7 +45,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 48,
   "catalog_quirks": [
     {
       "body": "Free, but requires binding your ModelScope account to an Alibaba Cloud CHINA-site (cn) account with Chinese real-name verification — international (alibabacloud.com) accounts do not qualify (maintainer-confirmed). The API token mints without the binding, but every call then fails with `401 please bind your alibaba cloud account before use`.",
@@ -58,12 +53,8 @@
       "title": "Requires Alibaba Cloud (China) account binding"
     }
   ],
-  "catalog_size_label": "Large",
-  "catalog_speed_rank": 9,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "context_window": 196608,
-  "leaderboard_id": "minimax-m3",
-  "leaderboard_rank": 106,
   "model": "minimax-m3",
   "name": "MiniMax M3 (ModelScope)",
   "premium_since": "2026-07-28T15:12:31.000Z",
@@ -79,6 +70,5 @@
       "raw_id": "MiniMax/MiniMax-M3",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

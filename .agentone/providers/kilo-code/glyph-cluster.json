@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Glyph Cluster",
-    "stealth/glyph-cluster"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://api.kilo.ai/api/gateway"
@@ -27,7 +23,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 50,
   "catalog_quirks": [
     {
       "body": "Routes anonymously — the catalog ships a keyless sentinel row and calls work with no account or key.",
@@ -36,13 +31,8 @@
       "title": "No API key required"
     }
   ],
-  "catalog_size_label": "Gateway",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-27T20:37:28Z",
-  "context_window": 256000,
-  "leaderboard_rank_estimated": "~400",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "model": "glyph-cluster",
-  "name": "Glyph Cluster",
   "premium_since": "2026-10-27T12:30:16.926Z",
   "provider": "kilo-code",
   "provider_model_id": "stealth/glyph-cluster",
@@ -56,6 +46,5 @@
       "raw_id": "stealth/glyph-cluster",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "bedrock/claude-opus-4-8@ap-northeast-3",
+    "claude-opus-4-8-ap-northeast-3"
+  ],
+  "canonical_id": "bedrock/claude-opus-4-8@ap-northeast-3",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Claude Opus 4.8 is Anthropic's most capable generally available model, advancing performance across coding, enterprise workflows, and long-running agentic tasks. Coding: Claude Opus 4.8 is built for agentic coding at scale, excelling at long-horizon projects, complex implementations, and polished UI design. It handles the full lifecycle from architecture to deployment, including design-quality UI so senior engineers can delegate complex work with confidence. Enterprise workflows: Claude Opus 4.8 sets the standard for enterprise knowledge work, carrying context across sessions to manage complex, multi-day projects end-to-end. It delivers professional polish on the documents, spreadsheets, and presentations that move work forward.",
+  "max_output_tokens": 128000,
+  "release_date": "2026-05-27",
+  "slug": "claude-opus-4-8-ap-northeast-3",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

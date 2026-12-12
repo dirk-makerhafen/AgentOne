@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Anthropic: Claude Opus Latest",
+    "anthropic/claude-opus-latest",
+    "claude-opus",
+    "~anthropic/claude-opus-latest"
+  ],
+  "canonical_id": "~anthropic/claude-opus-latest",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "This model always redirects to the latest model in the Claude Opus family.\n\nThis alias currently points to Anthropic: Claude Opus 5.5 (`anthropic/claude-opus-5.5`).",
+  "max_output_tokens": 128000,
+  "name": "Anthropic: Claude Opus Latest",
+  "release_date": "2026-04-21",
+  "slug": "claude-opus",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

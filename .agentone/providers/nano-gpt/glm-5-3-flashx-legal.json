@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "glm-5-3-flashx-legal",
+  "provider": "nano-gpt",
+  "provider_model_id": "z-ai/glm-5.3-flashx-legal",
+  "provider_model_ids": [
+    "z-ai/glm-5.3-flashx-legal"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "z-ai/glm-5.3-flashx-legal",
+      "source": "provider-models-api"
+    }
+  ]
+}

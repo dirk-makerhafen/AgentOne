@@ -1,0 +1,39 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Perplexity: Sonar Pro",
+    "Sonar Pro",
+    "perplexity/sonar-pro",
+    "sonar-pro"
+  ],
+  "attachment": true,
+  "canonical_id": "perplexity/sonar-pro",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 200000,
+  "description": "Note: Sonar Pro pricing includes Perplexity search pricing. See [details here](https://docs.perplexity.ai/guides/pricing#detailed-pricing-breakdown-for-sonar-reasoning-pro-and-sonar-pro) For enterprises seeking more advanced capabilities, the Sonar Pro API can handle in-depth, multi-step queries with added extensibility, like...",
+  "family": "sonar-pro",
+  "knowledge_cutoff": "2025-09-01",
+  "last_updated": "2025-09-01",
+  "leaderboard_rank_estimated": "~440",
+  "max_output_tokens": 8000,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Perplexity: Sonar Pro",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2024-01-01",
+  "slug": "sonar-pro",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": false
+}

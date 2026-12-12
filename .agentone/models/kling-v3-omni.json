@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Kling AI: Kling V3 Omni",
+    "kling-ai/kling-v3-omni",
+    "kling-v3-omni"
+  ],
+  "canonical_id": "kling-ai/kling-v3-omni",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 400000,
+  "description": "Kling V3 Omni is Kuaishou's unified multimodal video generation model from the Kling 3.0 series, built for reference-driven generation with consistent characters, subjects, and voices. Via Pollo it generates 3-15 second clips at 720P, 1080P, or native 4K from a text prompt plus up to 7 reference images, subjects, videos, or audio clips, with optional native audio and up to 4 videos per request. Suited to cinematic storytelling, branded content with recurring characters, and multi-reference ad production.",
+  "max_output_tokens": 4096,
+  "name": "Kling AI: Kling V3 Omni",
+  "release_date": "2026-02-05",
+  "slug": "kling-v3-omni",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

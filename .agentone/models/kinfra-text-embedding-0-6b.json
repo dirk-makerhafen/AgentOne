@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Kinfra Text Embedding 0.6B",
+    "kinfra-text-embedding-0-6b",
+    "kinfra-text-embedding-0.6b"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32768,
+  "description": "Lightweight text embedding model with 1024-dimensional output and a 32K context, aimed at large-scale retrieval where latency and cost matter most.",
+  "name": "Kinfra Text Embedding 0.6B",
+  "release_date": "2026-06-30",
+  "slug": "kinfra-text-embedding-0-6b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

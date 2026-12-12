@@ -1,0 +1,44 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 400000,
+  "max_output_tokens": 4096,
+  "model": "kling",
+  "name": "Kling AI: Kling V4",
+  "provider": "fastrouter",
+  "provider_model_id": "kling-ai/kling-v4",
+  "provider_model_ids": [
+    "kling-ai/kling-v4",
+    "kling-ai/kling-v3",
+    "kling-ai/kling-v2",
+    "kling-ai/kling-v2-1",
+    "kling-ai/kling-v1-6"
+  ],
+  "sources": [
+    {
+      "provider": "fastrouter",
+      "raw_id": "kling-ai/kling-v1-6",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "fastrouter",
+      "raw_id": "kling-ai/kling-v2",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "fastrouter",
+      "raw_id": "kling-ai/kling-v2-1",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "fastrouter",
+      "raw_id": "kling-ai/kling-v3",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "fastrouter",
+      "raw_id": "kling-ai/kling-v4",
+      "source": "provider-models-api"
+    }
+  ]
+}

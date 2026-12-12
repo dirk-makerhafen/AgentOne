@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "shibing624/text2vec-base-chinese",
+    "text2vec-base-chinese"
+  ],
+  "canonical_id": "shibing624/text2vec-base-chinese",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "text2vec-base-chinese",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

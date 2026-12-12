@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Gemini 3.8 Flash",
-    "gemini-3.8-flash"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://generativelanguage.googleapis.com/v1beta"
@@ -78,7 +74,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 25,
   "catalog_quirks": [
     {
       "body": "Gemini Flash can spend hidden thinking tokens inside maxOutputTokens. Avoid tiny max_tokens values or set thinkingBudget to 0 when provider support is available.",
@@ -87,23 +82,8 @@
       "title": "Thinking tokens use output cap"
     }
   ],
-  "catalog_size_label": "Frontier",
-  "catalog_speed_rank": 4,
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_window": 1048576,
-  "leaderboard_id": "gemini-3-8-flash-high",
-  "leaderboard_rank": 43,
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "model": "gemini-3-8-flash",
-  "name": "Gemini 3.8 Flash",
   "premium_since": "2026-09-04T23:06:44.000Z",
   "provider": "google-gemini",
   "provider_model_id": "gemini-3.8-flash",
@@ -117,6 +97,5 @@
       "raw_id": "gemini-3.8-flash",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true
+  ]
 }

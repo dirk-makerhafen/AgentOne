@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "max_output_tokens": 131072,
+  "model": "mimo-v2-6-flash",
+  "name": "MiMo-V2.6-Flash",
+  "provider": "opencode-go",
+  "provider_model_id": "mimo-v2.6-flash",
+  "provider_model_ids": [
+    "mimo-v2.6-flash"
+  ],
+  "sources": [
+    {
+      "provider": "opencode-go",
+      "raw_id": "mimo-v2.6-flash",
+      "source": "provider-models-api"
+    }
+  ]
+}

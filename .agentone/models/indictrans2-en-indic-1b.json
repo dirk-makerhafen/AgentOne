@@ -1,0 +1,34 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "@cf/ai4bharat/indictrans2-en-indic-1B",
+    "IndicTrans2 EN-Indic 1B",
+    "indictrans2-en-indic-1b"
+  ],
+  "attachment": false,
+  "canonical_id": "@cf/ai4bharat/indictrans2-en-indic-1B",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "family": "indictrans",
+  "last_updated": "2025-09-25",
+  "leaderboard_rank_estimated": "~700",
+  "max_output_tokens": 16384,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "IndicTrans2 EN-Indic 1B",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-09-25",
+  "slug": "indictrans2-en-indic-1b",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": true,
+  "tool_call": false
+}

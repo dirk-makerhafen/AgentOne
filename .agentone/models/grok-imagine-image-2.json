@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "grok-imagine-image-2"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Grok Imagine Image 2.0 generates images from a text prompt and edits up to five attached images from a plain-language instruction, with selectable quality, 1K or 2K output, and fifteen aspect ratios.\n\nWith more than one image, refer to them in your prompt as IMAGE_0, IMAGE_1, and so on.\n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2026-08-12",
+  "slug": "grok-imagine-image-2",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

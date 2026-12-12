@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "grok-4-7",
+  "provider": "poe",
+  "provider_model_id": "grok-4.7",
+  "provider_model_ids": [
+    "grok-4.7"
+  ],
+  "sources": [
+    {
+      "provider": "poe",
+      "raw_id": "grok-4.7",
+      "source": "provider-models-api"
+    }
+  ]
+}

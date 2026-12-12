@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "fibo-2-0-edit",
+  "provider": "moark",
+  "provider_model_id": "Fibo-2.0-edit-turbo",
+  "provider_model_ids": [
+    "Fibo-2.0-edit-turbo"
+  ],
+  "sources": [
+    {
+      "provider": "moark",
+      "raw_id": "Fibo-2.0-edit-turbo",
+      "source": "provider-models-api"
+    }
+  ]
+}

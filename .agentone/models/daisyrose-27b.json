@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "RadixArk/DaisyRose-27B",
+    "RadixArk: DaisyRose 27B",
+    "daisyrose-27b",
+    "radixark/daisyrose-27b"
+  ],
+  "canonical_id": "RadixArk/DaisyRose-27B",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "DaisyRose 27B is an open-weight multimodal reasoning model from RadixArk, trained from [Qwen3.8 27B](https://openrouter.ai/qwen/qwen3.8-27b) using reinforcement learning only on long-horizon agent tasks, with no supervised fine-tuning or distillation. It is...",
+  "max_output_tokens": 235929,
+  "name": "RadixArk: DaisyRose 27B",
+  "release_date": "2026-11-18",
+  "slug": "daisyrose-27b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

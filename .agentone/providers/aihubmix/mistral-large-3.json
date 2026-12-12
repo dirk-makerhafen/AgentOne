@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "mistral-large-3",
+  "provider": "aihubmix",
+  "provider_model_id": "mistral-large-3",
+  "provider_model_ids": [
+    "mistral-large-3"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "mistral-large-3",
+      "source": "provider-models-api"
+    }
+  ]
+}

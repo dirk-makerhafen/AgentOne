@@ -1,0 +1,42 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Coding-GLM-5-Free",
+    "coding-glm-5",
+    "coding-glm-5-free",
+    "coding-glm-5-turbo",
+    "coding-glm-5-turbo-free"
+  ],
+  "attachment": false,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 204800,
+  "family": "glm",
+  "interleaved": {
+    "field": "reasoning_content"
+  },
+  "last_updated": "2026-02-11",
+  "leaderboard_rank": 111,
+  "max_output_tokens": 131072,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Coding-GLM-5-Free",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2026-02-11",
+  "slug": "coding-glm-5",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "coding-glm-5-turbo"
+  ]
+}

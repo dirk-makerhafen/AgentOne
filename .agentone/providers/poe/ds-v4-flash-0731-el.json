@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "ds-v4-flash-0731-el",
+  "provider": "poe",
+  "provider_model_id": "ds-v4-flash-0731-el",
+  "provider_model_ids": [
+    "ds-v4-flash-0731-el"
+  ],
+  "sources": [
+    {
+      "provider": "poe",
+      "raw_id": "ds-v4-flash-0731-el",
+      "source": "provider-models-api"
+    }
+  ]
+}

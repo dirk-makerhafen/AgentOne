@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "d3-2b",
+  "provider": "inpherio",
+  "provider_model_id": "d3:2b",
+  "provider_model_ids": [
+    "d3:2b"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "d3:2b",
+      "source": "provider-models-api"
+    }
+  ]
+}

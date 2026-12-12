@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Step 3.7 Flash",
+    "Step-3.7-Flash",
+    "StepFun: Step 3.7 Flash",
+    "step-3-7-flash",
+    "step-3.7-flash",
+    "stepfun-ai/Step-3.7-Flash",
+    "stepfun/step-3.7-flash",
+    "stepfun/step-3.7-flash:thinking"
+  ],
+  "canonical_id": "stepfun/step-3.7-flash",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 256000,
+  "description": "Step 3.7 Flash is StepFun's latest high-efficiency multimodal Mixture-of-Experts model. It pairs a 196B-parameter language backbone with a vision encoder for native image and video understanding, activating roughly 11B parameters...",
+  "max_output_tokens": 230400,
+  "name": "StepFun: Step 3.7 Flash",
+  "release_date": "2026-05-28",
+  "slug": "step-3-7-flash",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

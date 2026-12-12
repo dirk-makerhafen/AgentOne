@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "DiffusionGemma-26B-A4B-it-Jev",
+    "diffusiongemma-26b-a4b-it-jev"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2026-09-24",
+  "slug": "diffusiongemma-26b-a4b-it-jev",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gpt-4o",
+  "provider": "vaaya",
+  "provider_model_id": "openai/gpt-4o-2024-11-20",
+  "provider_model_ids": [
+    "openai/gpt-4o-2024-11-20",
+    "openai/gpt-4o-2024-08-06",
+    "openai/gpt-4o-2024-05-13",
+    "openai/gpt-4o"
+  ],
+  "sources": [
+    {
+      "provider": "vaaya",
+      "raw_id": "openai/gpt-4o",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "vaaya",
+      "raw_id": "openai/gpt-4o-2024-05-13",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "vaaya",
+      "raw_id": "openai/gpt-4o-2024-08-06",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "vaaya",
+      "raw_id": "openai/gpt-4o-2024-11-20",
+      "source": "provider-models-api"
+    }
+  ]
+}

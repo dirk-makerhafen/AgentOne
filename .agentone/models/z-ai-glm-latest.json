@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Z.ai: GLM Latest",
+    "z-ai-glm-latest",
+    "z-ai/glm-latest",
+    "~z-ai/glm-latest"
+  ],
+  "canonical_id": "~z-ai/glm-latest",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 1048576,
+  "description": "This model always redirects to the latest GLM model from Z.ai.\n\nThis alias currently points to Z.ai: GLM 5.4 (`z-ai/glm-5.4`).",
+  "max_output_tokens": 943718,
+  "name": "Z.ai: GLM Latest",
+  "release_date": "2026-08-19",
+  "slug": "z-ai-glm-latest",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

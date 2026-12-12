@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "deepseek-r1-14b",
+  "provider": "inpherio",
+  "provider_model_id": "deepseek-r1:14b",
+  "provider_model_ids": [
+    "deepseek-r1:14b"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "deepseek-r1:14b",
+      "source": "provider-models-api"
+    }
+  ]
+}

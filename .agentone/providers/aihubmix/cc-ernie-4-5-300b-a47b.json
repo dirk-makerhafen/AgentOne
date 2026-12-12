@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "cc-ernie-4-5-300b-a47b",
+  "provider": "aihubmix",
+  "provider_model_id": "cc-ernie-4.5-300b-a47b",
+  "provider_model_ids": [
+    "cc-ernie-4.5-300b-a47b"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "cc-ernie-4.5-300b-a47b",
+      "source": "provider-models-api"
+    }
+  ]
+}

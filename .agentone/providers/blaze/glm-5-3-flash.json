@@ -1,14 +1,9 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "GLM 5.3 Flash (BlazeAPI)",
-    "free/glm-5.3-flash"
-  ],
   "api_bases": [
     "https://blazeai.boxu.dev/api"
   ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 23,
   "catalog_quirks": [
     {
       "body": "BlazeAPI Free includes 200,000 shared tokens per day, with email verification. This is a daily allowance, not monthly credits or a per-model grant. All eight listed routes returned valid, matching-model text completions on October 5, 2026 with blaze_plan=free and blaze_billing=plan. Use https://api.blazeapi.org/paid/v1 even on Free. Provider metadata advertises a 128,000-token context and 16,000-token maximum output for these routes; tools, vision and streaming were not verified in this audit. Optional paid balances and upgrades are outside this allowance. See https://blazeapi.org/pricing.",
@@ -17,15 +12,9 @@
       "title": "Shared daily free allowance"
     }
   ],
-  "catalog_size_label": "Frontier",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-24T04:00:00Z",
-  "context_window": 128000,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_id": "glm-5-3-flash",
-  "leaderboard_rank": 50,
   "model": "glm-5-3-flash",
-  "name": "GLM 5.3 Flash (BlazeAPI)",
   "provider": "blaze",
   "provider_model_ids": [
     "free/glm-5.3-flash"
@@ -83,9 +72,5 @@
       "raw_id": "https://api.tsukiai.org/",
       "source": "provider-docs"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "free/glm-5.3-flash"
   ]
 }

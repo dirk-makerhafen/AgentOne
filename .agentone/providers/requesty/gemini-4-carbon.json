@@ -1,0 +1,29 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gemini-4-carbon",
+  "provider": "requesty",
+  "provider_model_id": "vertex/gemini-4-carbon",
+  "provider_model_ids": [
+    "vertex/gemini-4-carbon",
+    "vertex/gemini-4-carbon@eu",
+    "vertex/gemini-4-carbon@us"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/gemini-4-carbon",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/gemini-4-carbon@eu",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/gemini-4-carbon@us",
+      "source": "provider-models-api"
+    }
+  ]
+}

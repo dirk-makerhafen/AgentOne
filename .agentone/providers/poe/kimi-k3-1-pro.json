@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "kimi-k3-1-pro",
+  "provider": "poe",
+  "provider_model_id": "kimi-k3.1-pro",
+  "provider_model_ids": [
+    "kimi-k3.1-pro"
+  ],
+  "sources": [
+    {
+      "provider": "poe",
+      "raw_id": "kimi-k3.1-pro",
+      "source": "provider-models-api"
+    }
+  ]
+}

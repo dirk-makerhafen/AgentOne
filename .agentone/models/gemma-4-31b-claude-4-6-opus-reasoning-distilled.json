@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemma-4-31B-Claude-4.6-Opus-Reasoning-Distilled",
+    "gemma-4-31b-claude-4-6-opus-reasoning-distilled"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2026-05-01",
+  "slug": "gemma-4-31b-claude-4-6-opus-reasoning-distilled",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

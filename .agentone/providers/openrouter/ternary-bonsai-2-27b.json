@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "ternary-bonsai-2-27b",
+  "provider": "openrouter",
+  "provider_model_id": "prism-ml/ternary-bonsai-2-27b",
+  "provider_model_ids": [
+    "prism-ml/ternary-bonsai-2-27b"
+  ],
+  "sources": [
+    {
+      "provider": "openrouter",
+      "raw_id": "prism-ml/ternary-bonsai-2-27b",
+      "source": "provider-models-api"
+    }
+  ]
+}

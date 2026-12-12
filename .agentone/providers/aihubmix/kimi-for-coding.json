@@ -1,15 +1,11 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "kimi-for-coding-free"
-  ],
   "api_bases": [
     "https://aihubmix.com/v1/models"
   ],
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "created": 1626777600,
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~100",
   "model": "kimi-for-coding",
   "object": "model",
   "owned_by": "Moonshot AI",
@@ -33,8 +29,5 @@
       "raw_id": "kimi-for-coding-free",
       "source": "provider-models-api"
     }
-  ],
-  "variants": [
-    "kimi-for-coding-free"
   ]
 }

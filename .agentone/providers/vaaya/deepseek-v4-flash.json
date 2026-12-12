@@ -1,0 +1,66 @@
+{
+  "_generated_by": "registry.catalog",
+  "candidate_evidence": {
+    "api_bases": [
+      "https://vaaya.ai/api/llm/v1/models"
+    ],
+    "facts": {
+      "created": 1796860800,
+      "object": "model",
+      "owned_by": "deepseek"
+    },
+    "raw": {
+      "awesome-free-llm-apis": [
+        {
+          "baseUrl": "https://vaaya.ai/api/llm/v1",
+          "context": "1M",
+          "id": "deepseek/deepseek-v4-flash:free",
+          "maxOutput": "8K",
+          "modality": "Text (reasoning)",
+          "name": "deepseek/deepseek-v4-flash:free",
+          "platform": "Vaaya",
+          "rateLimit": "30 RPM, 200,000 TPD"
+        }
+      ],
+      "provider-models-api": [
+        {
+          "created": 1796860800,
+          "id": "deepseek/deepseek-v4-flash:free",
+          "object": "model",
+          "owned_by": "deepseek"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "provider": "vaaya",
+        "raw_id": "deepseek/deepseek-v4-flash:free",
+        "source": "provider-models-api"
+      }
+    ],
+    "variants": [
+      "deepseek/deepseek-v4-flash:free"
+    ]
+  },
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
+  "context_label": "1M",
+  "context_window": 1000000,
+  "max_output_label": "8K",
+  "max_output_tokens": 8000,
+  "modality_label": "Text (reasoning)",
+  "model": "deepseek-v4-flash",
+  "name": "deepseek/deepseek-v4-flash:free",
+  "provider": "vaaya",
+  "provider_model_id": "deepseek/deepseek-v4-flash:free",
+  "provider_model_ids": [
+    "deepseek/deepseek-v4-flash:free"
+  ],
+  "rate_limit_label": "30 RPM, 200,000 TPD",
+  "sources": [
+    {
+      "provider": "Vaaya",
+      "raw_id": "deepseek/deepseek-v4-flash:free",
+      "source": "awesome-free-llm-apis"
+    }
+  ]
+}

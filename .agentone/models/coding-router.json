@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "coding-router",
+    "nanogpt/coding-router",
+    "nanogpt/coding-router:high",
+    "nanogpt/coding-router:low",
+    "nanogpt/coding-router:max",
+    "nanogpt/coding-router:medium"
+  ],
+  "canonical_id": "nanogpt/coding-router",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2026-05-12",
+  "slug": "coding-router",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

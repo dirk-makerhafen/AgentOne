@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "nvidia-llama-3-1-nemotron-70b",
+  "provider": "aihubmix",
+  "provider_model_id": "nvidia-llama-3.1-nemotron-70b-instruct",
+  "provider_model_ids": [
+    "nvidia-llama-3.1-nemotron-70b-instruct"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "nvidia-llama-3.1-nemotron-70b-instruct",
+      "source": "provider-models-api"
+    }
+  ]
+}

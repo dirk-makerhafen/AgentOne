@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Kimi K2.8 Preview",
+    "MoonshotAI: Kimi K2.8 Preview",
+    "kimi-k2-8",
+    "kimi-k2.8-preview",
+    "moonshotai/kimi-k2.8-preview"
+  ],
+  "canonical_id": "moonshotai/kimi-k2.8-preview",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Moonshot's Kimi K2.8 preview model with vision, reasoning, tool calling, and a 1M-token context window.",
+  "name": "Kimi K2.8 Preview",
+  "release_date": "2026-09-11",
+  "slug": "kimi-k2-8",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

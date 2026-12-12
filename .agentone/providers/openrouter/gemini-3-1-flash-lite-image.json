@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 58982,
+  "model": "gemini-3-1-flash-lite-image",
+  "name": "Google: Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image)",
+  "provider": "openrouter",
+  "provider_model_id": "google/gemini-3.1-flash-lite-image",
+  "provider_model_ids": [
+    "google/gemini-3.1-flash-lite-image",
+    "google/gemini-3.1-flash-lite-image:batch"
+  ],
+  "sources": [
+    {
+      "provider": "openrouter",
+      "raw_id": "google/gemini-3.1-flash-lite-image",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "openrouter",
+      "raw_id": "google/gemini-3.1-flash-lite-image:batch",
+      "source": "provider-models-api"
+    }
+  ]
+}

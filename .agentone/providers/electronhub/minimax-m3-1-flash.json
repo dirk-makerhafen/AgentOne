@@ -1,14 +1,9 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "MiniMax M3.1 Flash",
-    "minimax-m3.1-flash"
-  ],
   "api_bases": [
     "https://api.electronhub.ai/v1"
   ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 50,
   "catalog_quirks": [
     {
       "body": "$0.25/week shared Free-plan credits. Shared account allowance, not a separate grant per model. Inference tested 2026-10-27; provider response identity is not independent proof of underlying weights. Source: https://docs.electronhub.ai/billing/credits",
@@ -17,14 +12,9 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_size_label": "Gateway",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-27T20:38:30Z",
-  "context_window": 1000000,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank": 80,
   "model": "minimax-m3-1-flash",
-  "name": "MiniMax M3.1 Flash",
   "provider": "electronhub",
   "provider_model_ids": [
     "minimax-m3.1-flash"
@@ -88,9 +78,5 @@
       "raw_id": "https://docs.electronhub.ai/guides/openai-sdks",
       "source": "provider-docs"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "minimax-m3.1-flash"
   ]
 }

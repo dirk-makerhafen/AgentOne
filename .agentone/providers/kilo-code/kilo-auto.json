@@ -1,0 +1,21 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "cost": {
+    "input": 5,
+    "output": 25
+  },
+  "model": "kilo-auto",
+  "provider": "kilo-code",
+  "provider_model_id": "kilo/auto",
+  "provider_model_ids": [
+    "kilo/auto"
+  ],
+  "sources": [
+    {
+      "provider": "kilo",
+      "raw_id": "kilo/auto",
+      "source": "opencode-models-api"
+    }
+  ]
+}

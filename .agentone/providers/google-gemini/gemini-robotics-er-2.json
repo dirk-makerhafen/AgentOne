@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Gemini Robotics-ER 2 Preview",
-    "gemini-robotics-er-2-preview"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://generativelanguage.googleapis.com/v1beta"
@@ -42,23 +38,8 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 57,
-  "catalog_size_label": "Large",
-  "catalog_speed_rank": 5,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
-  "context_window": 131072,
-  "leaderboard_rank_estimated": "~400",
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "model": "gemini-robotics-er-2",
-  "name": "Gemini Robotics-ER 2 Preview",
   "premium_since": "2026-08-05T15:29:52.000Z",
   "provider": "google-gemini",
   "provider_model_id": "gemini-robotics-er-2-preview",
@@ -72,6 +53,5 @@
       "raw_id": "gemini-robotics-er-2-preview",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

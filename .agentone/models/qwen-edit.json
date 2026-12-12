@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen-edit"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Image editing model based on Qwen-Image, with superior text editing capabilities.",
+  "release_date": "2025-08-19",
+  "slug": "qwen-edit",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

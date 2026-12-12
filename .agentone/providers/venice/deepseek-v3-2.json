@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 160000,
+  "cost": {
+    "cache_read": 0.16,
+    "input": 0.33,
+    "output": 0.48
+  },
+  "max_output_tokens": 32768,
+  "model": "deepseek-v3-2",
+  "provider": "venice",
+  "provider_model_id": "deepseek-v3.2",
+  "provider_model_ids": [
+    "deepseek-v3.2"
+  ],
+  "sources": [
+    {
+      "provider": "venice",
+      "raw_id": "deepseek-v3.2",
+      "source": "opencode-models-api"
+    }
+  ]
+}

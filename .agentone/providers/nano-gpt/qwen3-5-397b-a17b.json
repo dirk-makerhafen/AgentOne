@@ -1,43 +1,20 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Qwen3.5 397B A17B",
-    "Qwen3.5 397B A17B TEE",
-    "TEE/qwen3.5-397b-a17b",
-    "qwen/qwen3.5-397b-a17b"
-  ],
-  "attachment": false,
-  "canonical_id": "TEE/qwen3.5-397b-a17b",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-12-12T16:37:27Z",
   "context_window": 258048,
   "cost": {
     "input": 0.6,
     "output": 3.6
   },
-  "family": "qwen",
-  "last_updated": "2026-02-28",
-  "leaderboard_id": "qwen3-5-397b-a17b",
-  "leaderboard_rank": 83,
-  "max_output_tokens": 65536,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "qwen3-5-397b-a17b",
   "name": "Qwen3.5 397B A17B TEE",
-  "open_weights": false,
   "provider": "nano-gpt",
   "provider_model_id": "TEE/qwen3.5-397b-a17b",
   "provider_model_ids": [
     "TEE/qwen3.5-397b-a17b",
-    "qwen/qwen3.5-397b-a17b"
+    "qwen/qwen3.5-397b-a17b",
+    "qwen/qwen3.5-397b-a17b:thinking"
   ],
-  "reasoning": false,
-  "release_date": "2026-02-28",
   "sources": [
     {
       "provider": "nano-gpt",
@@ -48,8 +25,11 @@
       "provider": "nano-gpt",
       "raw_id": "qwen/qwen3.5-397b-a17b",
       "source": "opencode-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "qwen/qwen3.5-397b-a17b:thinking",
+      "source": "provider-models-api"
     }
-  ],
-  "structured_output": false,
-  "tool_call": false
+  ]
 }

@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen3guard-0-6b",
+    "sileader/qwen3guard:0.6b"
+  ],
+  "canonical_id": "sileader/qwen3guard:0.6b",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 32768,
+  "slug": "qwen3guard-0-6b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

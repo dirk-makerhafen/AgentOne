@@ -1,0 +1,37 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen/Qwen3.5-4B",
+    "qwen3-5-4b",
+    "qwen3.5:4b"
+  ],
+  "attachment": false,
+  "canonical_id": "Qwen/Qwen3.5-4B",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 262144,
+  "family": "qwen",
+  "knowledge_cutoff": "2025-04",
+  "last_updated": "2026-03-03",
+  "max_output_tokens": 65536,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen/Qwen3.5-4B",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2026-03-03",
+  "slug": "qwen3-5-4b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true
+}

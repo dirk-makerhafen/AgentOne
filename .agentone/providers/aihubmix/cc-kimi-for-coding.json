@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "cc-kimi-for-coding",
+  "provider": "aihubmix",
+  "provider_model_id": "cc-kimi-for-coding",
+  "provider_model_ids": [
+    "cc-kimi-for-coding"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "cc-kimi-for-coding",
+      "source": "provider-models-api"
+    }
+  ]
+}

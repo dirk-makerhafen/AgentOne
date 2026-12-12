@@ -15,12 +15,12 @@ Two rules to keep straight:
 
 | What | Where | Who writes it |
 |---|---|---|
-| Upstream provider/model records | `.agentone/providers/<provider>/*.json` | `refresh_catalog`, `refresh_free` |
+| Upstream provider/model records | `.agentone/models/<model>.json` (common card) + `.agentone/providers/<provider>/*.json` (offerings) | `refresh_catalog`, `refresh_free` |
 | Free-candidate leads (re-creatable, Git-ignored) | `docs/free-tier-verification/var/free-tier/candidates/` | `refresh_free` |
 | Curated verdicts (re-creatable, Git-ignored) | `docs/free-tier-verification/var/free-tier/reviews/` | agent task files `03`/`04`/`05` |
 | Final reviewed dataset (versioned) | `.agentone/free/` | `merge_free_reviews` only |
 | Provider metadata curated in place | allowlisted keys in `.agentone/providers/<provider>/<provider>.json` | agent task files `02`/`05` |
-| Leaderboard ranks | model JSON + `docs/model-ranks.md` | `sync_model_ranks` |
+| Leaderboard ranks | common model cards + `docs/model-ranks.md` | `sync_model_ranks` |
 
 Run everything from the repository root with the repo venv. None of the
 research commands need the database; only the final `reload_all` does.
@@ -35,7 +35,9 @@ venv/bin/python manage.py merge_free_reviews --root .agentone --dry-run  # check
 
 Useful flags: `--offline` rebuilds from cached payloads, `--dry-run` reports
 without writing, `--no-prune` keeps stale generated JSON, and
-`refresh_free --skip-model-lists` skips live `/v1/models` discovery.
+`refresh_free --skip-model-lists` skips live `/v1/models` discovery. The
+discovery pass authenticates with an enabled DB key, the provider's documented
+env var, or its keyless default, so authenticated model lists are visible too.
 `--root`, `--cache-dir` and `--candidates-dir` override the defaults.
 
 Raw upstream payloads land in

@@ -1,0 +1,33 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "TheDrummer: Rocinante 12B",
+    "rocinante-12b",
+    "thedrummer/rocinante-12b"
+  ],
+  "attachment": false,
+  "canonical_id": "thedrummer/rocinante-12b",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32768,
+  "last_updated": "2026-03-15",
+  "leaderboard_rank_estimated": "~550",
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "TheDrummer: Rocinante 12B",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2024-09-30",
+  "slug": "rocinante-12b",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true
+}

@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 943718,
+  "model": "glm-5-4",
+  "name": "Z.ai: GLM 5.4",
+  "provider": "openrouter",
+  "provider_model_id": "z-ai/glm-5.4",
+  "provider_model_ids": [
+    "z-ai/glm-5.4"
+  ],
+  "sources": [
+    {
+      "provider": "openrouter",
+      "raw_id": "z-ai/glm-5.4",
+      "source": "provider-models-api"
+    }
+  ]
+}

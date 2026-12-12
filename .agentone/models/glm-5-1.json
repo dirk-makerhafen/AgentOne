@@ -1,0 +1,61 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GLM 5.1",
+    "GLM 5.1 Thinking",
+    "GLM-5.1",
+    "Z.AI: GLM 5.1",
+    "Z.ai: GLM 5.1",
+    "Z.ai: GLM 5.1 (TEE)",
+    "deepinfra/zai-org/GLM-5.1",
+    "deepinfra/zai-org/GLM-5.1:flex",
+    "glm-5-1",
+    "glm-5-1-tee",
+    "glm-5.1",
+    "z-ai/glm-5.1",
+    "z-ai/glm-5.1:tee",
+    "z-ai/glm-5.1:thinking",
+    "zai-org/GLM-5.1",
+    "zai-org/GLM-5.1-TEE",
+    "zai-org/glm-5.1",
+    "zai-org/glm-5.1:thinking",
+    "zai/glm-5.1"
+  ],
+  "attachment": false,
+  "canonical_id": "zai-org/glm-5.1",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 200000,
+  "description": "zai-org/GLM-5.1 is Z.AI's (formerly Zhipu AI) open-weight, instruction-tuned coding flagship model—a refreshed upgrade over GLM-5—excelling in agentic engineering, complex system programming, and long-horizon tasks with SOTA open-source performance approaching Claude Opus 4.6.",
+  "developer": "Zhipu AI",
+  "family": "glm",
+  "interleaved": {
+    "field": "reasoning_content"
+  },
+  "last_updated": "2026-03-27",
+  "leaderboard_id": "glm-5-1",
+  "leaderboard_rank": 117,
+  "max_output_tokens": 131072,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "GLM 5.1",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2026-03-27",
+  "slug": "glm-5-1",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "glm-5-1-tee"
+  ]
+}

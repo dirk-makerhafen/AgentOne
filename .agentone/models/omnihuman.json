@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "omnihuman"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "OmniHuman, by Bytedance, generates video using an image of a human figure paired with an audio file. It produces vivid, high-quality videos where the character’s emotions and movements maintain a strong correlation with the audio. Send an image including a human figure with a visible face, and an audio, and the bot will return a video. The maximum audio length accepted is 30 seconds.",
+  "release_date": "2025-07-30",
+  "slug": "omnihuman",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

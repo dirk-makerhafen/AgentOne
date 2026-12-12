@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gpt-image-2-6-flare-oai",
+  "provider": "jiekou",
+  "provider_model_id": "gpt-image-2.6-flare-oai",
+  "provider_model_ids": [
+    "gpt-image-2.6-flare-oai"
+  ],
+  "sources": [
+    {
+      "provider": "jiekou",
+      "raw_id": "gpt-image-2.6-flare-oai",
+      "source": "provider-models-api"
+    }
+  ]
+}

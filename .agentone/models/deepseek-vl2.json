@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "deepseek-ai/deepseek-vl2",
+    "deepseek-vl2"
+  ],
+  "attachment": true,
+  "canonical_id": "deepseek-ai/deepseek-vl2",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 4000,
+  "family": "deepseek",
+  "last_updated": "2025-11-25",
+  "leaderboard_rank": 615,
+  "max_output_tokens": 4000,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "deepseek-ai/deepseek-vl2",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2024-12-13",
+  "slug": "deepseek-vl2",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true
+}

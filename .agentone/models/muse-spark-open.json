@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Meta: Muse Spark Open",
+    "Muse Spark Open",
+    "fireworks/muse-spark-open",
+    "meta/muse-spark-open",
+    "muse-spark-open",
+    "nebius/muse-spark-open",
+    "together/muse-spark-open"
+  ],
+  "canonical_id": "meta/muse-spark-open",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "Muse Spark Open is Meta's open-weight 816B-parameter Mixture-of-Experts model (42B active) tuned for agentic coding. It accepts text, image, video and audio input with a 1M-token context window and supports reasoning and tool calling.",
+  "max_output_tokens": 943718,
+  "name": "Meta: Muse Spark Open",
+  "release_date": "2026-10-15",
+  "slug": "muse-spark-open",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

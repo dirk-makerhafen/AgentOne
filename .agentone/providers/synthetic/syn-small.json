@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "syn-small",
+  "provider": "synthetic",
+  "provider_model_id": "syn:small:vision",
+  "provider_model_ids": [
+    "syn:small:vision"
+  ],
+  "sources": [
+    {
+      "provider": "synthetic",
+      "raw_id": "syn:small:vision",
+      "source": "provider-models-api"
+    }
+  ]
+}

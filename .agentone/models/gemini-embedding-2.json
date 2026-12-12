@@ -1,0 +1,38 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemini Embedding 2",
+    "Google: Gemini Embedding 2",
+    "gemini-embedding-2",
+    "google/gemini-embedding-2"
+  ],
+  "attachment": false,
+  "canonical_id": "google/gemini-embedding-2",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 0,
+  "description": "Google's recommended embedding model — first multimodal embedding model in the Gemini API (text-only via this endpoint today). Default output dimension 3072; supports the `dimensions` parameter (recommended: 768, 1536, 3072). Embedding space is incompatible with gemini-embedding-001.",
+  "family": "gemini-embedding",
+  "knowledge_cutoff": "2025-11",
+  "last_updated": "2026-03-23",
+  "leaderboard_rank_estimated": "~550",
+  "max_output_tokens": 0,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Gemini Embedding 2",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2026-03-10",
+  "slug": "gemini-embedding-2",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": false
+}

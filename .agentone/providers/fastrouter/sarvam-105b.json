@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Sarvam: Sarvam 105B (Free)",
-    "sarvam/sarvam-105b:free"
-  ],
   "api_bases": [
     "https://go.fastrouter.ai/api/v1/models"
   ],
@@ -17,14 +13,12 @@
     ],
     "tokenizer": ""
   },
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "context_length": 128000,
   "created": 1771399185,
   "creator": "Sarvam",
-  "description": "Sarvam 105B is Sarvam AI's flagship open-source Mixture-of-Experts (MoE) large language model, trained from scratch as India's first competitive 105-billion-parameter model. It delivers strong performance across Indian languages and excels in enterprise-grade applications, with capabilities in multi-step reasoning, mathematics, coding, knowledge retrieval, and instruction-following.",
   "generated_from": "free-candidates",
   "is_active": true,
-  "leaderboard_rank": 192,
   "model": "sarvam-105b",
   "models_extra_params": {
     "category": [
@@ -227,8 +221,5 @@
     "context_length": 128000,
     "is_moderated": false,
     "max_completion_tokens": 128000
-  },
-  "variants": [
-    "sarvam/sarvam-105b:free"
-  ]
+  }
 }

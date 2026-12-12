@@ -1,0 +1,44 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "OpenAI: o3 Mini",
+    "OpenAI: o3-mini",
+    "o3-mini",
+    "o3-mini-global",
+    "openai/o3-mini"
+  ],
+  "attachment": true,
+  "canonical_id": "openai/o3-mini",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "description": "o3-mini is OpenAI's most recent small reasoning model, providing high intelligence at the same cost and latency targets of o1-mini.",
+  "family": "o",
+  "last_updated": "2026-01",
+  "leaderboard_id": "o3-mini",
+  "leaderboard_rank": 271,
+  "max_output_tokens": 131072,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "o3-mini",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2026-01",
+  "slug": "o3-mini",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "o3-mini-global"
+  ]
+}

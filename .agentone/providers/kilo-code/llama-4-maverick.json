@@ -1,46 +1,26 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Meta: Llama 4 Maverick",
-    "meta-llama/llama-4-maverick"
-  ],
-  "attachment": true,
-  "canonical_id": "meta-llama/llama-4-maverick",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "context_window": 1048576,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "cost": {
     "input": 0.15,
     "output": 0.6
   },
-  "last_updated": "2025-12-24",
-  "leaderboard_rank": 281,
-  "max_output_tokens": 16384,
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "llama-4-maverick",
-  "name": "Meta: Llama 4 Maverick",
-  "open_weights": true,
   "provider": "kilo-code",
   "provider_model_id": "meta-llama/llama-4-maverick",
   "provider_model_ids": [
     "meta-llama/llama-4-maverick"
   ],
-  "reasoning": false,
-  "release_date": "2025-04-05",
   "sources": [
     {
       "provider": "kilo",
       "raw_id": "meta-llama/llama-4-maverick",
       "source": "opencode-models-api"
+    },
+    {
+      "provider": "kilo-code",
+      "raw_id": "meta-llama/llama-4-maverick",
+      "source": "provider-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true
+  ]
 }

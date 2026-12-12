@@ -1,0 +1,80 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GLM 4.7",
+    "GLM 4.7 FP8",
+    "GLM 4.7 TEE",
+    "GLM-4.7",
+    "GLM-4.7 (FP8)",
+    "GLM-4.7 Free",
+    "Pro/zai-org/GLM-4.7",
+    "TEE/glm-4.7",
+    "Z-Ai/GLM 4.7",
+    "Z.AI GLM-4.7",
+    "Z.AI: GLM 4.7",
+    "Z.ai: GLM 4.7",
+    "glm-4-7",
+    "glm-4-7-fp8",
+    "glm-4-7-maas",
+    "glm-4-7-original",
+    "glm-4-7-tee",
+    "glm-4.7",
+    "glm-4.7-free",
+    "hf:zai-org/GLM-4.7",
+    "novita/glm-4.7",
+    "z-ai/glm-4.7",
+    "z-ai/glm-4.7-original",
+    "z-ai/glm-4.7-original:thinking",
+    "z-ai/glm-4.7:thinking",
+    "zai-glm-4.7",
+    "zai-org-glm-4.7",
+    "zai-org/GLM-4.7",
+    "zai-org/GLM-4.7-FP8",
+    "zai-org/GLM-4.7-TEE",
+    "zai-org/glm-4.7",
+    "zai-org/glm-4.7-maas",
+    "zai/GLM-4.7"
+  ],
+  "attachment": false,
+  "canonical_id": "zai-org/GLM-4.7",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 200000,
+  "description": "GLM-4.7 is Z.AI's latest flagship model, with major upgrades focused on advanced coding capabilities and more reliable multi-step reasoning and execution. It shows clear gains in complex agent workflows, while delivering a more natural conversational experience and stronger front-end design sensibility.",
+  "developer": "Zhipu AI",
+  "family": "glm",
+  "interleaved": {
+    "field": "reasoning_details"
+  },
+  "knowledge_cutoff": "2025-06",
+  "last_updated": "2025-12-22",
+  "leaderboard_id": "glm-4-7",
+  "leaderboard_rank": 135,
+  "max_output_tokens": 131072,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "glm-4.7",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-12-22",
+  "slug": "glm-4-7",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "status": "deprecated",
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "glm-4-7-fp8",
+    "glm-4-7-maas",
+    "glm-4-7-original",
+    "glm-4-7-tee"
+  ]
+}

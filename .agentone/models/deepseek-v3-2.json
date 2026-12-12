@@ -1,0 +1,84 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "DeepSeek V3.2",
+    "DeepSeek V3.2 Exp",
+    "DeepSeek V3.2 Exp Thinking",
+    "DeepSeek V3.2 TEE",
+    "DeepSeek V3.2 Thinking",
+    "DeepSeek-V3.2",
+    "DeepSeek-V3.2-Exp",
+    "DeepSeek/DeepSeek-V3.2-Exp",
+    "DeepSeek/DeepSeek-V3.2-Exp-Thinking",
+    "DeepSeek: DeepSeek V3.2",
+    "DeepSeek: DeepSeek V3.2 Exp",
+    "DeepSeek: DeepSeek V3.2 Thinking",
+    "Deepseek V3.2",
+    "Deepseek V3.2 Exp",
+    "Deepseek/DeepSeek-V3.2",
+    "Pro/deepseek-ai/DeepSeek-V3.2",
+    "TEE/deepseek-v3.2",
+    "deepseek-ai/DeepSeek-V3.2",
+    "deepseek-ai/DeepSeek-V3.2-Exp",
+    "deepseek-ai/DeepSeek-V3.2-TEE",
+    "deepseek-ai/deepseek-v3.2-exp",
+    "deepseek-ai/deepseek-v3.2-exp-thinking",
+    "deepseek-v3-2",
+    "deepseek-v3-2-251201",
+    "deepseek-v3-2-exp",
+    "deepseek-v3-2-exp-thinking",
+    "deepseek-v3-2-tee",
+    "deepseek-v3-2-thinking",
+    "deepseek-v3.2",
+    "deepseek/deepseek-v3.2",
+    "deepseek/deepseek-v3.2-251201",
+    "deepseek/deepseek-v3.2-exp",
+    "deepseek/deepseek-v3.2-exp-thinking",
+    "deepseek/deepseek-v3.2-thinking",
+    "deepseek/deepseek-v3.2:thinking",
+    "hf:deepseek-ai/DeepSeek-V3.2",
+    "novita/deepseek-v3.2",
+    "siliconflow/deepseek-v3.2"
+  ],
+  "attachment": false,
+  "canonical_id": "deepseek-ai/DeepSeek-V3.2",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 128000,
+  "description": "DeepSeek-V3.2 is a large language model designed to harmonize high computational efficiency with strong reasoning and agentic tool-use performance. It introduces DeepSeek Sparse Attention (DSA), a fine-grained sparse attention mechanism...",
+  "developer": "DeepSeek",
+  "family": "deepseek",
+  "interleaved": {
+    "field": "reasoning_content"
+  },
+  "knowledge_cutoff": "2025-10",
+  "last_updated": "2025-06-15",
+  "max_output_tokens": 8192,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "DeepSeek V3.2",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2025-06-15",
+  "slug": "deepseek-v3-2",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "status": "deprecated",
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "deepseek-v3-2-251201",
+    "deepseek-v3-2-exp",
+    "deepseek-v3-2-exp-thinking",
+    "deepseek-v3-2-tee",
+    "deepseek-v3-2-thinking"
+  ]
+}

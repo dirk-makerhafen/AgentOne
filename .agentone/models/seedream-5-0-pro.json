@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Seedream 5.0 Pro",
+    "seedream-5-0-pro",
+    "seedream-5.0-pro"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 2000,
+  "description": "ByteDance Seedream 5.0 Pro flagship image generation and editing model with precise layout control, multilingual text rendering, and up to 2K output",
+  "name": "Seedream 5.0 Pro",
+  "release_date": "2026-06-28",
+  "slug": "seedream-5-0-pro",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "ideogram45",
+  "provider": "abacus",
+  "provider_model_id": "ideogram45",
+  "provider_model_ids": [
+    "ideogram45"
+  ],
+  "sources": [
+    {
+      "provider": "abacus",
+      "raw_id": "ideogram45",
+      "source": "provider-models-api"
+    }
+  ]
+}

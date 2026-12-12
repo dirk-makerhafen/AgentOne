@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Ricursive: Ripple 65B Preview",
+    "ricursiveai/ripple-65b-preview",
+    "ripple-65b"
+  ],
+  "canonical_id": "ricursiveai/ripple-65b-preview",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "description": "Ripple-65B-Preview by ricursiveAI, a 65B model with native tool calling, served in BF16.",
+  "max_output_tokens": 117964,
+  "name": "Ricursive: Ripple 65B Preview",
+  "release_date": "2026-11-04",
+  "slug": "ripple-65b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

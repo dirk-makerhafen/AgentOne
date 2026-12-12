@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen2-5-math-1-5b",
+    "qwen2-5-math-1-5b-instruct",
+    "qwen2.5-math-1.5b-instruct"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "qwen2-5-math-1-5b",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "qwen2-5-math-1-5b-instruct"
+  ]
+}

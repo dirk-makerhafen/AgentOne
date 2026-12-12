@@ -1,0 +1,28 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen3.7 Plus",
+    "Qwen3.7-Plus",
+    "Qwen: Qwen3.7 Plus",
+    "Qwen: Qwen3.7 Plus (batch)",
+    "Qwen: Qwen3.7-Plus",
+    "alibaba/qwen3.7-plus",
+    "qwen/qwen3.7-plus",
+    "qwen/qwen3.7-plus:batch",
+    "qwen/qwen3.7-plus:thinking",
+    "qwen3-7-plus",
+    "qwen3.7-plus"
+  ],
+  "canonical_id": "qwen/qwen3.7-plus",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Qwen3.7-Plus is the cost-efficient model in Alibaba's Qwen3.7 series, taking text and image input with a 1M-token context window, hybrid reasoning and tool calling for chat, coding and agent workloads.",
+  "last_updated": "2026-06-02",
+  "max_output_tokens": 131072,
+  "name": "Qwen: Qwen3.7 Plus",
+  "release_date": "2026-06-14",
+  "slug": "qwen3-7-plus",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

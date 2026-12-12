@@ -1,0 +1,37 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemini 4 Carbon",
+    "Gemini-4-Carbon",
+    "Google: Gemini 4 Carbon",
+    "Google: Gemini 4 Carbon (batch)",
+    "gemini-4-carbon",
+    "gemini-4-carbon-eu",
+    "gemini-4-carbon-us",
+    "gemini-4-carbon:latest",
+    "gemini/gemini-4-carbon",
+    "google/gemini-4-carbon",
+    "google/gemini-4-carbon:batch",
+    "vertex/gemini-4-carbon",
+    "vertex/gemini-4-carbon@eu",
+    "vertex/gemini-4-carbon@us"
+  ],
+  "canonical_id": "google/gemini-4-carbon",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "Gemini 4 Carbon",
+  "developer": "Google",
+  "knowledge_cutoff": "2025-01-01",
+  "last_updated": "2026-11-10",
+  "max_output_tokens": 65536,
+  "name": "Gemini 4 Carbon",
+  "release_date": "2026-11-11",
+  "slug": "gemini-4-carbon",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "gemini-4-carbon-eu",
+    "gemini-4-carbon-us"
+  ]
+}

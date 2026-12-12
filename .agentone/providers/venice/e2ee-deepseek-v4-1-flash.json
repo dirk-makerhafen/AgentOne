@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "e2ee-deepseek-v4-1-flash",
+  "provider": "venice",
+  "provider_model_id": "e2ee-deepseek-v4-1-flash-1017-abliterated",
+  "provider_model_ids": [
+    "e2ee-deepseek-v4-1-flash-1017-abliterated",
+    "e2ee-deepseek-v4-1-flash-1017"
+  ],
+  "sources": [
+    {
+      "provider": "venice",
+      "raw_id": "e2ee-deepseek-v4-1-flash-1017",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "venice",
+      "raw_id": "e2ee-deepseek-v4-1-flash-1017-abliterated",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "command-a-plus",
+  "provider": "huggingface",
+  "provider_model_id": "CohereLabs/command-a-plus-05-2026-bf16",
+  "provider_model_ids": [
+    "CohereLabs/command-a-plus-05-2026-bf16"
+  ],
+  "sources": [
+    {
+      "provider": "huggingface",
+      "raw_id": "CohereLabs/command-a-plus-05-2026-bf16",
+      "source": "provider-models-api"
+    }
+  ]
+}

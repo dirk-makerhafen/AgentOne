@@ -1,33 +1,13 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Aya Vision 32B",
-    "c4ai-aya-vision-32b"
-  ],
   "api_bases": [
     "https://api.cohere.com/v2"
   ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 103,
-  "catalog_size_label": "Small",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-29T15:56:47Z",
-  "context_window": 16384,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~600",
-  "max_output_tokens": 4000,
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "modality_label": "Text + Image",
   "model": "c4ai-aya-vision-32b",
-  "name": "Aya Vision 32B",
   "provider": "cohere",
   "provider_model_ids": [
     "c4ai-aya-vision-32b"
@@ -83,6 +63,5 @@
       "raw_id": "c4ai-aya-vision-32b",
       "source": "awesome-free-llm-apis"
     }
-  ],
-  "tool_call": false
+  ]
 }

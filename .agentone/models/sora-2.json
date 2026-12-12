@@ -1,0 +1,38 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "OpenAI: Sora 2",
+    "Sora-2",
+    "openai/sora-2",
+    "sora-2"
+  ],
+  "attachment": true,
+  "canonical_id": "openai/sora-2",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 0,
+  "description": "Sora-2 is OpenAI's state-of-the-art AI video and audio generation model, released in September 2025, and marks a major leap in controllable, realistic, and physically accurate video synthesis. It transforms text prompts and images into cinematic HD videos with synchronized audio, realistic motion, and advanced world simulation—enabling users to generate scenes with perfect lip-sync, sound effects, and genuine continuity.",
+  "family": "sora",
+  "last_updated": "2025-10-06",
+  "leaderboard_rank_estimated": "~350",
+  "max_output_tokens": 0,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "video"
+    ]
+  },
+  "name": "Sora-2",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-10-06",
+  "slug": "sora-2",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": false,
+  "tool_call": true
+}

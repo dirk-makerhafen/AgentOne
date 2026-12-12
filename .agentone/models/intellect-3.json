@@ -1,0 +1,39 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "INTELLECT 3",
+    "INTELLECT-3",
+    "Prime Intellect: INTELLECT-3",
+    "PrimeIntellect/INTELLECT-3",
+    "intellect-3",
+    "prime-intellect/intellect-3"
+  ],
+  "attachment": true,
+  "canonical_id": "prime-intellect/intellect-3",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "knowledge_cutoff": "2025-11",
+  "last_updated": "2025-11-26",
+  "leaderboard_id": "intellect-3",
+  "leaderboard_rank": 465,
+  "max_output_tokens": 128000,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "INTELLECT 3",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2025-11-26",
+  "slug": "intellect-3",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true
+}

@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Veo 3.0 Fast Audio",
+    "google/veo-3.0-fast-audio",
+    "veo-3-0-fast-audio"
+  ],
+  "canonical_id": "google/veo-3.0-fast-audio",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "name": "Veo 3.0 Fast Audio",
+  "release_date": "2026-04-12",
+  "slug": "veo-3-0-fast-audio",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

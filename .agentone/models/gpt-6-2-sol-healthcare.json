@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "gpt-6-2-sol-healthcare",
+    "openai/gpt-6.2-sol-healthcare"
+  ],
+  "canonical_id": "openai/gpt-6.2-sol-healthcare",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1050000,
+  "description": "GPT-6.2 Sol Healthcare pairs GPT-6.2 Sol with OpenAI's harness for clinical questions; its web search uses a dedicated index of medical sources. 1M context, 128K output, reasoning effort from low to max.",
+  "max_output_tokens": 128000,
+  "release_date": "2026-11-02",
+  "slug": "gpt-6-2-sol-healthcare",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

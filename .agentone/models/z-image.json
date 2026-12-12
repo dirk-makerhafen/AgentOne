@@ -1,0 +1,44 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Alibaba-Z-Image-Turbo",
+    "Alibaba/z-image-turbo",
+    "Z Image Turbo",
+    "Z-Image Turbo",
+    "Z-Image: Turbo",
+    "z-image",
+    "z-image-turbo",
+    "z-image/turbo"
+  ],
+  "attachment": true,
+  "canonical_id": "z-image/turbo",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 0,
+  "description": "Z-Image Turbo is a super fast text-to-image model of 6B parameters developed by Tongyi-MAI. It compresses inference to as few as 1-8 diffusion steps (default 8), delivering high-volume, low-cost image generation at $0.005 per megapixel while maintaining strong prompt adherence. Optimized for rapid prototyping, content variation testing, and high-throughput asset generation, with optional prompt expansion to enrich brief prompts automatically.",
+  "last_updated": "2025-11-27",
+  "leaderboard_rank_estimated": "~400",
+  "max_output_tokens": 0,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "image"
+    ]
+  },
+  "name": "Z Image Turbo",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-11-27",
+  "slug": "z-image",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": false,
+  "temperature": true,
+  "tool_call": false,
+  "variants": [
+    "z-image-turbo"
+  ]
+}

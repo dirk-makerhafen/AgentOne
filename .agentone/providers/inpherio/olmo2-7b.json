@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "olmo2-7b",
+  "provider": "inpherio",
+  "provider_model_id": "olmo2:7b",
+  "provider_model_ids": [
+    "olmo2:7b"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "olmo2:7b",
+      "source": "provider-models-api"
+    }
+  ]
+}

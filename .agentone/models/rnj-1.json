@@ -1,0 +1,40 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "EssentialAI: Rnj 1 Instruct",
+    "RNJ-1 Instruct 8B",
+    "essentialai/rnj-1-instruct",
+    "rnj-1",
+    "rnj-1-instruct"
+  ],
+  "attachment": false,
+  "canonical_id": "essentialai/rnj-1-instruct",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 32768,
+  "family": "rnj",
+  "last_updated": "2026-03-15",
+  "leaderboard_rank_estimated": "~500",
+  "max_output_tokens": 6554,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "EssentialAI: Rnj 1 Instruct",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-12-05",
+  "slug": "rnj-1",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": false,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "rnj-1-instruct"
+  ]
+}

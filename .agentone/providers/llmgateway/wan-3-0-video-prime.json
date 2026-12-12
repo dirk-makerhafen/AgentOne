@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "wan-3-0-video-prime",
+  "provider": "llmgateway",
+  "provider_model_id": "wan-3-0-video-prime",
+  "provider_model_ids": [
+    "wan-3-0-video-prime"
+  ],
+  "sources": [
+    {
+      "provider": "llmgateway",
+      "raw_id": "wan-3-0-video-prime",
+      "source": "provider-models-api"
+    }
+  ]
+}

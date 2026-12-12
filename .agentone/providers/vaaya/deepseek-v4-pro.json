@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "deepseek-v4-pro",
+  "provider": "vaaya",
+  "provider_model_id": "deepseek/deepseek-v4-pro-0813",
+  "provider_model_ids": [
+    "deepseek/deepseek-v4-pro-0813",
+    "deepseek/deepseek-v4-pro"
+  ],
+  "sources": [
+    {
+      "provider": "vaaya",
+      "raw_id": "deepseek/deepseek-v4-pro",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "vaaya",
+      "raw_id": "deepseek/deepseek-v4-pro-0813",
+      "source": "provider-models-api"
+    }
+  ]
+}

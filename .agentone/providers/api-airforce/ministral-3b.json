@@ -1,13 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "ministral-3b-2512",
-    "ministral-3b-2512 (Api.Airforce)",
-    "ministral-3b-latest",
-    "ministral-3b-latest (Api.Airforce)"
-  ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 97,
   "catalog_quirks": [
     {
       "body": "Api.Airforce Free grants 1,000 requests per day at 1 request per minute per account with per-model token caps and no card. The 21 listed routes returned matching model IDs on September 15. kimi-k2.7-code requires a paid plan; gpt-oss-120b, Mistral Large and Mistral Medium returned 503 and are excluded. Most routes are proxied Mistral free-plan models; treat them as sharing that upstream capacity.",
@@ -16,12 +9,8 @@
       "title": "Free plan is 1 request per minute"
     }
   ],
-  "catalog_size_label": "Small",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-24T04:00:00Z",
-  "context_window": 262144,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank": 406,
   "model": "ministral-3b",
   "name": "ministral-3b-2512 (Api.Airforce)",
   "provider": "api-airforce",
@@ -118,10 +107,5 @@
       "raw_id": "ministral-3b-latest",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "ministral-3b-2512",
-    "ministral-3b-latest"
   ]
 }

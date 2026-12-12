@@ -1,0 +1,33 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "AlfredPros: CodeLLaMa 7B Instruct Solidity",
+    "alfredpros/codellama-7b-instruct-solidity",
+    "codellama-7b-instruct-solidity"
+  ],
+  "attachment": false,
+  "canonical_id": "alfredpros/codellama-7b-instruct-solidity",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 4096,
+  "last_updated": "2026-03-15",
+  "leaderboard_rank_estimated": "~620",
+  "max_output_tokens": 4096,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "AlfredPros: CodeLLaMa 7B Instruct Solidity",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-04-14",
+  "slug": "codellama-7b-instruct-solidity",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": true,
+  "tool_call": false
+}

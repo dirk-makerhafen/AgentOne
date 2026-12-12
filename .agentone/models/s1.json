@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "S1 Fast",
+    "s1",
+    "s1-fast"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 16192,
+  "description": "Fast typed-decision model for text decisions: noul/choice/score answers with probabilities in milliseconds. Text only, 1 question per request. Output tokens free.",
+  "name": "S1 Fast",
+  "release_date": "2026-11-24",
+  "slug": "s1",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "s1-fast"
+  ]
+}

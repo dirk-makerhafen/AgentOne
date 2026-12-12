@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen3-5-flash-el",
+    "qwen3.5-flash-el"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "This model is retiring on 2027-02-27. Please switch to: https://poe.com/Qwen3.8-Flash-EL\n\nThe Qwen3.5 native vision-language Flash models are built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. Compared to the 3 series, these models deliver a leap forward in performance for both pure text and multimodal tasks, offering fast response times while balancing inference speed and overall performance.\nThis model is served by Alibaba Cloud Int. from Singapore.\nSave 10% on input tokens and 8% on output tokens compared to standard API rates.\n\nNotes:\n- Context Window: 1,000,000\n- Text, Image, & Video input are supported\n- Built-in tool calls are not supported with video attachments\n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2026-02-24",
+  "slug": "qwen3-5-flash-el",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

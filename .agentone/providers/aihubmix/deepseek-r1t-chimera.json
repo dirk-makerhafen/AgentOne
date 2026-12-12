@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "deepseek-r1t-chimera",
+  "provider": "aihubmix",
+  "provider_model_id": "tngtech/DeepSeek-R1T-Chimera",
+  "provider_model_ids": [
+    "tngtech/DeepSeek-R1T-Chimera"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "tngtech/DeepSeek-R1T-Chimera",
+      "source": "provider-models-api"
+    }
+  ]
+}

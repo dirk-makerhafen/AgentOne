@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "wan-animate"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Wan Animate takes in an image and a video to generate another video where a character in the image replaces a character in the video(default), or the video character's motion is used to animate the character in the image. Pass --animate for the second functionality.\nThe bot supports only four file types: JPEG, PNG, WebP, and MP4",
+  "release_date": "2025-09-22",
+  "slug": "wan-animate",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

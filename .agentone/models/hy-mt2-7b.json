@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "HY-MT2-7B",
+    "Tencent: Hy-MT2-7B",
+    "hy-mt2-7b",
+    "tencent/hy-mt2-7b"
+  ],
+  "canonical_id": "tencent/hy-mt2-7b",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 8192,
+  "description": "Hy-MT2-7B is a 7B-parameter translation model from Tencent. It supports 33 language pairs and five Chinese dialect and minority-language pairs, with workflows for structured, delimiter-based, contextual, glossary-based, and style-guided translation.",
+  "max_output_tokens": 4096,
+  "name": "Tencent: Hy-MT2-7B",
+  "release_date": "2026-08-19",
+  "slug": "hy-mt2-7b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

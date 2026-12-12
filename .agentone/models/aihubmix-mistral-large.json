@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "aihubmix-Mistral-Large-2411",
+    "aihubmix-Mistral-large",
+    "aihubmix-Mistral-large-2407",
+    "aihubmix-mistral-large",
+    "aihubmix-mistral-large-2407",
+    "aihubmix-mistral-large-2411"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "aihubmix-mistral-large",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "aihubmix-mistral-large-2407",
+    "aihubmix-mistral-large-2411"
+  ]
+}

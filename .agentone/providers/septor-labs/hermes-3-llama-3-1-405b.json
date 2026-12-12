@@ -1,11 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Hermes 3 Llama 3.1 405B (Septor Labs)",
-    "hermes-3-llama-3.1-405b-free"
-  ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 93,
   "catalog_quirks": [
     {
       "body": "Septor zero-price routes share 50 requests and 500K tokens per day. This resets daily, not monthly. Its separate $1 signup grant expires after 90 days and is not recurring. These four routes returned matching model IDs in text and streaming tests with usage.cost=0; model-ID matching is not independent verification of weights. Other aliases that silently substituted MiniMax M2.5 are excluded. Tool capability flags are provider-advertised, not live-tested.",
@@ -20,14 +15,9 @@
       "title": "Most -free aliases serve MiniMax M2.5"
     }
   ],
-  "catalog_size_label": "Small",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_window": 128000,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~300",
   "model": "hermes-3-llama-3-1-405b",
-  "name": "Hermes 3 Llama 3.1 405B (Septor Labs)",
   "provider": "septor-labs",
   "provider_model_ids": [
     "hermes-3-llama-3.1-405b-free"
@@ -92,9 +82,5 @@
       "raw_id": "hermes-3-llama-3.1-405b-free",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true,
-  "variants": [
-    "hermes-3-llama-3.1-405b-free"
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "e5-base",
+    "e5-base-v2",
+    "intfloat/e5-base-v2"
+  ],
+  "canonical_id": "intfloat/e5-base-v2",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "e5-base",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "e5-base-v2"
+  ]
+}

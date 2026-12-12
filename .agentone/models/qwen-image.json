@@ -1,0 +1,47 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen Image",
+    "Qwen/Qwen-Image",
+    "Qwen: Qwen Image",
+    "Qwen: Qwen Image 2512",
+    "qwen-image",
+    "qwen-image-2512",
+    "qwen/qwen-image",
+    "qwen/qwen-image-2512"
+  ],
+  "attachment": false,
+  "canonical_id": "qwen/qwen-image",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 2000,
+  "description": "Qwen Image 2512 is an improved version of Qwen Image with better text rendering, finer natural textures, and more realistic human generation. This 20B MMDiT model achieved top ranking among open-source models after 10,000 blind comparison rounds on AI Arena, released December 31, 2025, and is licensed under Apache 2.0.",
+  "developer": "Alibaba Qwen",
+  "family": "qwen",
+  "last_updated": "2025-08-04",
+  "leaderboard_rank_estimated": "~400",
+  "max_output_tokens": 4096,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text",
+      "image"
+    ]
+  },
+  "name": "Qwen Image",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-08-04",
+  "slug": "qwen-image",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": false,
+  "temperature": true,
+  "tool_call": false,
+  "variants": [
+    "qwen-image-2512"
+  ]
+}

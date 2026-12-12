@@ -1,0 +1,30 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen3-coder-480b",
+    "qwen3-coder:480b"
+  ],
+  "attachment": false,
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 262144,
+  "family": "qwen",
+  "last_updated": "2026-01-19",
+  "max_output_tokens": 65536,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "qwen3-coder:480b",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-07-22",
+  "slug": "qwen3-coder-480b",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "tool_call": true
+}

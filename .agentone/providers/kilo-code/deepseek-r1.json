@@ -1,47 +1,20 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "DeepSeek: R1",
-    "DeepSeek: R1 0528",
-    "deepseek-r1",
-    "deepseek-r1-0528",
-    "deepseek/deepseek-r1",
-    "deepseek/deepseek-r1-0528"
-  ],
-  "attachment": false,
-  "canonical_id": "deepseek/deepseek-r1",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
-  "context_window": 163840,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "cost": {
     "cache_read": 0.2,
     "input": 0.45,
     "output": 2.15
   },
-  "developer": "DeepSeek",
-  "last_updated": "2026-03-15",
-  "leaderboard_id": "deepseek-r1-0528",
-  "leaderboard_rank": 241,
-  "max_output_tokens": 65536,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
+  "max_output_tokens": 32768,
   "model": "deepseek-r1",
   "name": "DeepSeek: R1 0528",
-  "open_weights": true,
   "provider": "kilo-code",
   "provider_model_id": "deepseek/deepseek-r1-0528",
   "provider_model_ids": [
     "deepseek/deepseek-r1-0528",
     "deepseek/deepseek-r1"
   ],
-  "reasoning": true,
-  "release_date": "2025-05-28",
-  "slug": "deepseek-r1",
   "sources": [
     {
       "provider": "kilo",
@@ -52,11 +25,16 @@
       "provider": "kilo",
       "raw_id": "deepseek/deepseek-r1-0528",
       "source": "opencode-models-api"
+    },
+    {
+      "provider": "kilo-code",
+      "raw_id": "deepseek/deepseek-r1",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "kilo-code",
+      "raw_id": "deepseek/deepseek-r1-0528",
+      "source": "provider-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true,
-  "variants": [
-    "deepseek-r1-0528"
   ]
 }

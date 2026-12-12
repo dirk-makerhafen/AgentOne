@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Nemotron 3.5 Lightning (Kilo)",
-    "nvidia/nemotron-3.5-lightning:free"
-  ],
   "candidate_evidence": {
     "aliases": [
       "NVIDIA: Nemotron 3.5 Lightning (free)"
@@ -214,7 +210,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 81,
   "catalog_quirks": [
     {
       "body": "Routes anonymously — the catalog ships a keyless sentinel row and calls work with no account or key.",
@@ -223,11 +218,7 @@
       "title": "No API key required"
     }
   ],
-  "catalog_size_label": "Medium",
-  "catalog_speed_rank": 2,
-  "catalog_updated_at": "2026-11-24T04:00:00Z",
-  "context_window": 1048576,
-  "leaderboard_rank_estimated": "~365",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "model": "nemotron-3-5-lightning",
   "name": "Nemotron 3.5 Lightning (Kilo)",
   "premium_since": "2026-08-14T16:57:07.000Z",
@@ -243,6 +234,5 @@
       "raw_id": "nvidia/nemotron-3.5-lightning:free",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true
+  ]
 }

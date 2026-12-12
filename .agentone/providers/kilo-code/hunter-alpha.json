@@ -1,10 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Hunter Alpha",
-    "openrouter/hunter-alpha"
-  ],
-  "attachment": false,
   "candidate_evidence": {
     "api_bases": [
       "https://api.kilo.ai/api/gateway"
@@ -51,41 +46,22 @@
       "openrouter/hunter-alpha"
     ]
   },
-  "canonical_id": "openrouter/hunter-alpha",
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_window": 1048576,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "cost": {
     "input": 0,
     "output": 0
   },
-  "last_updated": "2026-03-15",
-  "leaderboard_rank_estimated": "~620",
-  "max_output_tokens": 32000,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "hunter-alpha",
-  "name": "Hunter Alpha",
-  "open_weights": false,
   "provider": "kilo-code",
   "provider_model_id": "openrouter/hunter-alpha",
   "provider_model_ids": [
     "openrouter/hunter-alpha"
   ],
-  "reasoning": true,
-  "release_date": "2026-03-12",
   "sources": [
     {
       "provider": "kilo",
       "raw_id": "openrouter/hunter-alpha",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true
+  ]
 }

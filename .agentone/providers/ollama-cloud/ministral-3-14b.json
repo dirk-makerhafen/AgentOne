@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "max_output_tokens": 128000,
+  "model": "ministral-3-14b",
+  "name": "ministral-3:14b",
+  "provider": "ollama-cloud",
+  "provider_model_id": "ministral-3:14b",
+  "provider_model_ids": [
+    "ministral-3:14b"
+  ],
+  "sources": [
+    {
+      "provider": "ollama-cloud",
+      "raw_id": "ministral-3:14b",
+      "source": "opencode-models-api"
+    }
+  ]
+}

@@ -1,8 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "mistral-large-4"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://api.mistral.ai/v1"
@@ -58,7 +55,6 @@
     }
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 50,
   "catalog_quirks": [
     {
       "body": "On September 15, 2026 the Free-plan key returned x-ratelimit-limit-req-minute: 0 for this model on every attempt over 30 minutes, while Codestral, Ministral and Voxtral routes served at 30 to 750 RPM. The row is disabled until Mistral includes the model in the Free plan again. Retired Magistral and Medium 3 rows were removed.",
@@ -73,23 +69,8 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_size_label": "—",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-12-01T01:30:13Z",
-  "context_window": 1048576,
-  "leaderboard_id": "mistral-large-4",
-  "leaderboard_rank": 140,
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "model": "mistral-large-4",
-  "name": "mistral-large-4",
   "premium_since": "2026-10-30T08:32:08.411Z",
   "provider": "mistral",
   "provider_model_id": "mistral-large-4",
@@ -103,6 +84,5 @@
       "raw_id": "mistral-large-4",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true
+  ]
 }

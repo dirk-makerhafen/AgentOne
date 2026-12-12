@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Nemotron 3.5 Bolt E4B",
+    "nemotron-3-5-bolt-e4b",
+    "nemotron-3.5-bolt:e4b",
+    "nvidia/nemotron-3.5-bolt-e4b"
+  ],
+  "canonical_id": "nvidia/nemotron-3.5-bolt-e4b",
+  "catalog_intelligence_rank": 50,
+  "catalog_size_label": "Gateway",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 65536,
+  "leaderboard_rank_estimated": "~390",
+  "name": "Nemotron 3.5 Bolt E4B",
+  "slug": "nemotron-3-5-bolt-e4b",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-models-api"
+  ],
+  "tool_call": false
+}

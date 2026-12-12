@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Perplexity Search",
+    "Perplexity Search Fast",
+    "perplexity-search",
+    "perplexity-search-fast"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Lower-latency, lower-cost variant of Perplexity's Search API. Returns ranked web results with extracted page snippets instead of generated text. Served via the /v1/search endpoint.",
+  "name": "Perplexity Search Fast",
+  "release_date": "2026-09-24",
+  "slug": "perplexity-search",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "perplexity-search-fast"
+  ]
+}

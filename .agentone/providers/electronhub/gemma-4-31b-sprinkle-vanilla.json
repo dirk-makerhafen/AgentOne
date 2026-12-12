@@ -1,14 +1,9 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "HuggingFace: Gemma-4-31B-Sprinkle-Vanilla",
-    "gemma-4-31b-sprinkle-vanilla"
-  ],
   "api_bases": [
     "https://api.electronhub.ai/v1"
   ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 50,
   "catalog_quirks": [
     {
       "body": "Free plan $0.25/week, shared across freemium models. Inference and streaming tested 2026-10-29. Provider model identity is not independent verification of underlying weights. https://docs.electronhub.ai/billing/credits",
@@ -17,23 +12,9 @@
       "title": "Renewable shared free allowance"
     }
   ],
-  "catalog_size_label": "—",
-  "catalog_speed_rank": 50,
-  "catalog_updated_at": "2026-11-29T06:50:32Z",
-  "context_window": 262000,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~180",
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "gemma-4-31b-sprinkle-vanilla",
-  "name": "HuggingFace: Gemma-4-31B-Sprinkle-Vanilla",
   "provider": "electronhub",
   "provider_model_ids": [
     "gemma-4-31b-sprinkle-vanilla"
@@ -97,6 +78,5 @@
       "raw_id": "https://docs.electronhub.ai/guides/openai-sdks",
       "source": "provider-docs"
     }
-  ],
-  "tool_call": true
+  ]
 }

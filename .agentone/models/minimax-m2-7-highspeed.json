@@ -1,0 +1,42 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "MiniMax M2.7 High Speed",
+    "MiniMax M2.7 highspeed",
+    "MiniMax M2.7-highspeed",
+    "MiniMax-M2.7-highspeed",
+    "MiniMax: MiniMax M2.7 Highspeed",
+    "MiniMax: MiniMax M2.7 highspeed",
+    "minimax-m2-7-highspeed",
+    "minimax/minimax-m2.7-highspeed"
+  ],
+  "attachment": false,
+  "canonical_id": "minimax/minimax-m2.7-highspeed",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 204800,
+  "description": "MiniMax-M2.7-HighSpeed is the ultra-fast variant of MiniMax's M2.7 flagship model, delivering approximately 100 tokens per second—3x faster than competitors like Claude Opus 4.6 (~33 tps) and GPT-5 (~40 tps)—while maintaining identical performance on complex tasks at a fraction of the cost.",
+  "family": "minimax",
+  "knowledge_cutoff": "2025-01-01",
+  "last_updated": "2026-03-18",
+  "leaderboard_rank_estimated": "~180",
+  "max_output_tokens": 131072,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "MiniMax-M2.7-highspeed",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2026-03-18",
+  "slug": "minimax-m2-7-highspeed",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true
+}

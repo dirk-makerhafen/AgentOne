@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen-3-coder-next",
+    "qwen-3-coder-next:latest"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Qwen3 Coder Next 80B is a high-performance coding model optimized for complex software development, agentic workflows, and multi-language programming.",
+  "max_output_tokens": 256000,
+  "release_date": "2026-04-02",
+  "slug": "qwen-3-coder-next",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "qwen3-8-27b-cybersecurity",
+  "provider": "nano-gpt",
+  "provider_model_id": "qwen/qwen3.8-27b-cybersecurity",
+  "provider_model_ids": [
+    "qwen/qwen3.8-27b-cybersecurity"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "qwen/qwen3.8-27b-cybersecurity",
+      "source": "provider-models-api"
+    }
+  ]
+}

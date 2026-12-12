@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gpt-4o-zh",
+  "provider": "aihubmix",
+  "provider_model_id": "gpt-4o-zh",
+  "provider_model_ids": [
+    "gpt-4o-zh"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "gpt-4o-zh",
+      "source": "provider-models-api"
+    }
+  ]
+}

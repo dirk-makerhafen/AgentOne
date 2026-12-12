@@ -1,0 +1,52 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen 3.5 9B",
+    "Qwen/Qwen3.5-9B",
+    "Qwen3.5 9B",
+    "Qwen3.5 9B (OVH)",
+    "Qwen3.5-9B",
+    "Qwen: Qwen3.5 9B",
+    "Qwen: Qwen3.5-9B",
+    "qwen/qwen3.5-9b",
+    "qwen3-5-9b",
+    "qwen3.5-9b",
+    "qwen3.5:9b"
+  ],
+  "attachment": true,
+  "canonical_id": "qwen/qwen3.5-9b",
+  "catalog_intelligence_rank": 79,
+  "catalog_size_label": "Medium",
+  "catalog_speed_rank": 9,
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 256000,
+  "description": "Qwen3.5-9B is a multimodal foundation model from the Qwen3.5 family, designed to deliver strong reasoning, coding, and visual understanding in an efficient 9B-parameter architecture. It uses a unified vision-language design...",
+  "family": "qwen",
+  "knowledge_cutoff": "2025-04",
+  "last_updated": "2026-03-15",
+  "leaderboard_rank": 291,
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "image",
+      "text",
+      "video"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen: Qwen3.5-9B",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2026-03-10",
+  "slug": "qwen3-5-9b",
+  "source_names": [
+    "freellmapi-catalog",
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true
+}

@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "model": "glm-5-2",
+  "provider": "qiniu-ai",
+  "provider_model_id": "z-ai/glm-5.2",
+  "provider_model_ids": [
+    "z-ai/glm-5.2"
+  ],
+  "sources": [
+    {
+      "provider": "qiniu-ai",
+      "raw_id": "z-ai/glm-5.2",
+      "source": "provider-models-api"
+    }
+  ]
+}

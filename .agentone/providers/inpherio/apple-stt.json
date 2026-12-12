@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "apple-stt",
+  "provider": "inpherio",
+  "provider_model_id": "apple-stt",
+  "provider_model_ids": [
+    "apple-stt"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "apple-stt",
+      "source": "provider-models-api"
+    }
+  ]
+}

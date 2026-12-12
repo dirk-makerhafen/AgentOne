@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "nvidia-llama-3-3-nemotron-super-49b",
+  "provider": "aihubmix",
+  "provider_model_id": "nvidia-llama-3.3-nemotron-super-49b-v1.5",
+  "provider_model_ids": [
+    "nvidia-llama-3.3-nemotron-super-49b-v1.5"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "nvidia-llama-3.3-nemotron-super-49b-v1.5",
+      "source": "provider-models-api"
+    }
+  ]
+}

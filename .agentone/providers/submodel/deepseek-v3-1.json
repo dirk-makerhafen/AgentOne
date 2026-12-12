@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 75000,
+  "cost": {
+    "input": 0.2,
+    "output": 0.8
+  },
+  "max_output_tokens": 163840,
+  "model": "deepseek-v3-1",
+  "provider": "submodel",
+  "provider_model_id": "deepseek-ai/DeepSeek-V3.1",
+  "provider_model_ids": [
+    "deepseek-ai/DeepSeek-V3.1"
+  ],
+  "sources": [
+    {
+      "provider": "submodel",
+      "raw_id": "deepseek-ai/DeepSeek-V3.1",
+      "source": "opencode-models-api"
+    }
+  ]
+}

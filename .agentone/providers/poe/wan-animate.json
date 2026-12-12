@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "wan-animate",
+  "provider": "poe",
+  "provider_model_id": "wan-animate",
+  "provider_model_ids": [
+    "wan-animate"
+  ],
+  "sources": [
+    {
+      "provider": "poe",
+      "raw_id": "wan-animate",
+      "source": "provider-models-api"
+    }
+  ]
+}

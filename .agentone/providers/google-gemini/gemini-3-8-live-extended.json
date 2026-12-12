@@ -1,11 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Gemini 3.8 Live Extended Thinking (Google AI Studio)",
-    "gemini-3-8-live-extended",
-    "gemini-3-8-live-extended-thinking",
-    "gemini-3.8-live-extended-thinking"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://generativelanguage.googleapis.com/v1beta"
@@ -60,23 +54,8 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 49,
-  "catalog_size_label": "Large",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
-  "developer": "Google",
-  "leaderboard_rank_estimated": "~105",
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "model": "gemini-3-8-live-extended",
-  "name": "Gemini 3.8 Live Extended Thinking (Google AI Studio)",
   "premium_since": "2026-09-15T21:30:07.321Z",
   "provider": "google-gemini",
   "provider_model_id": "gemini-3.8-live-extended-thinking",
@@ -84,16 +63,11 @@
     "gemini-3.8-live-extended-thinking"
   ],
   "quota_label": "~3M",
-  "slug": "gemini-3-8-live-extended",
   "sources": [
     {
       "provider": "google",
       "raw_id": "gemini-3.8-live-extended-thinking",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true,
-  "variants": [
-    "gemini-3-8-live-extended-thinking"
   ]
 }

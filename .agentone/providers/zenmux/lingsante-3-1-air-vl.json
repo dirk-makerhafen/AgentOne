@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "model": "lingsante-3-1-air-vl",
+  "name": "inclusionAI: LingSante-3.1-air-VL",
+  "provider": "zenmux",
+  "provider_model_id": "inclusionai/lingsante-3.1-air-vl",
+  "provider_model_ids": [
+    "inclusionai/lingsante-3.1-air-vl"
+  ],
+  "sources": [
+    {
+      "provider": "zenmux",
+      "raw_id": "inclusionai/lingsante-3.1-air-vl",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Hy-MT2 Plus",
+    "hy-mt2-plus"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 8192,
+  "description": "Tencent's Hunyuan translation model, tuned for translation quality and instruction following across a short 8K context.",
+  "name": "Hy-MT2 Plus",
+  "release_date": "2026-05-21",
+  "slug": "hy-mt2-plus",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

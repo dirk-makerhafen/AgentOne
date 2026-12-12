@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "indextts-2",
+  "provider": "moark",
+  "provider_model_id": "IndexTTS-2",
+  "provider_model_ids": [
+    "IndexTTS-2"
+  ],
+  "sources": [
+    {
+      "provider": "moark",
+      "raw_id": "IndexTTS-2",
+      "source": "provider-models-api"
+    }
+  ]
+}

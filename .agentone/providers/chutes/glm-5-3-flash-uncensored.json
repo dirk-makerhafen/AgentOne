@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "glm-5-3-flash-uncensored",
+  "provider": "chutes",
+  "provider_model_id": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+  "provider_model_ids": [
+    "dealignai/GLM-5.3-Flash-UNCENSORED-TEE"
+  ],
+  "sources": [
+    {
+      "provider": "chutes",
+      "raw_id": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+      "source": "provider-models-api"
+    }
+  ]
+}

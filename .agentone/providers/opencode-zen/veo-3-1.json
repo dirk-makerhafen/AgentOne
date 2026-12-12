@@ -1,0 +1,26 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1024,
+  "max_output_tokens": 1,
+  "model": "veo-3-1",
+  "name": "Veo 3.1 Fast",
+  "provider": "opencode-zen",
+  "provider_model_id": "veo-3.1-fast",
+  "provider_model_ids": [
+    "veo-3.1-fast",
+    "veo-3.1"
+  ],
+  "sources": [
+    {
+      "provider": "opencode-zen",
+      "raw_id": "veo-3.1",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "opencode-zen",
+      "raw_id": "veo-3.1-fast",
+      "source": "provider-models-api"
+    }
+  ]
+}

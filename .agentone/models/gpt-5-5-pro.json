@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GPT-5.5 Pro",
+    "OpenAI: GPT-5.5 Pro",
+    "OpenAI: GPT-5.5 Pro ($$$$)",
+    "gpt-5-5-pro",
+    "gpt-5.5-pro",
+    "openai/gpt-5.5-pro"
+  ],
+  "canonical_id": "openai/gpt-5.5-pro",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1050000,
+  "description": "OpenAI's GPT-5.5 Pro is a premium variant of the GPT-5.5 model, designed for higher-tier users (Pro, Business, Enterprise) handling demanding workloads like advanced research, business analysis, legal tasks, and deep reasoning with superior accuracy and depth. It builds on GPT-5.5's agentic capabilities but adds extended reasoning modes for complex, multi-step workflows.",
+  "knowledge_cutoff": "2025-12-01",
+  "last_updated": "2026-04-23",
+  "max_output_tokens": 128000,
+  "name": "OpenAI: GPT-5.5 Pro",
+  "release_date": "2026-04-24",
+  "slug": "gpt-5-5-pro",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

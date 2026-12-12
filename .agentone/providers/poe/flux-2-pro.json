@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "flux-2-pro",
+  "provider": "poe",
+  "provider_model_id": "flux-2-pro",
+  "provider_model_ids": [
+    "flux-2-pro"
+  ],
+  "sources": [
+    {
+      "provider": "poe",
+      "raw_id": "flux-2-pro",
+      "source": "provider-models-api"
+    }
+  ]
+}

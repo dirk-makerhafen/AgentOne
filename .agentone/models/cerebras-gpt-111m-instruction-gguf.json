@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Cerebras GPT 111M Instruct (AI Horde)",
+    "cerebras-gpt-111m-instruction-gguf",
+    "koboldcpp/mradermacher/Cerebras-GPT-111M-instruction-GGUF"
+  ],
+  "catalog_intelligence_rank": 202,
+  "catalog_size_label": "111M",
+  "catalog_speed_rank": 206,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
+  "context_window": 4096,
+  "generated_from": "free-candidates",
+  "leaderboard_rank_estimated": "~750",
+  "name": "Cerebras GPT 111M Instruct (AI Horde)",
+  "slug": "cerebras-gpt-111m-instruction-gguf",
+  "source_names": [
+    "freellmapi-catalog"
+  ],
+  "tool_call": false,
+  "variants": [
+    "koboldcpp/mradermacher/Cerebras-GPT-111M-instruction-GGUF"
+  ]
+}

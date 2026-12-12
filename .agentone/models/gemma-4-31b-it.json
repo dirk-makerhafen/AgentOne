@@ -1,0 +1,63 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemma 4 31B",
+    "Gemma 4 31B (Requesty)",
+    "Gemma 4 31B (free)",
+    "Gemma 4 31B IT",
+    "Gemma-4-31B",
+    "Google: Gemma 4 31B",
+    "Google: Gemma 4 31B (TEE)",
+    "Google: Gemma 4 31B (free)",
+    "Google: Gemma 4 31B IT Turbo",
+    "TEE/gemma-4-31b-it",
+    "deepinfra/google/gemma-4-31B-it",
+    "deepinfra/google/gemma-4-31B-it:flex",
+    "gemma-4-31B-it",
+    "gemma-4-31b-it",
+    "gemma-4-31b-it-free",
+    "gemma-4-31b-it-turbo",
+    "google-gemma-4-31b-it",
+    "google/gemma-4-31B-it",
+    "google/gemma-4-31B-it-turbo",
+    "google/gemma-4-31b-it",
+    "google/gemma-4-31b-it-turbo",
+    "google/gemma-4-31b-it:free",
+    "google/gemma-4-31b-it:tee",
+    "google/gemma-4-31b-it:thinking",
+    "sail/gemma-4-31b-it"
+  ],
+  "canonical_id": "google/gemma-4-31b-it",
+  "catalog_intelligence_rank": 69,
+  "catalog_size_label": "Large",
+  "catalog_speed_rank": 4,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32768,
+  "description": "Gemma 4 31B IT",
+  "developer": "Google",
+  "knowledge_cutoff": "2025-01-01",
+  "leaderboard_id": "gemma-4-31b",
+  "leaderboard_rank": 139,
+  "max_output_tokens": 16384,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Gemma 4 31B IT",
+  "release_date": "2026-04-02",
+  "slug": "gemma-4-31b-it",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-models-api"
+  ],
+  "tool_call": false,
+  "variants": [
+    "gemma-4-31b-it-turbo",
+    "google-gemma-4-31b-it"
+  ]
+}

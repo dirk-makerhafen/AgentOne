@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Llama Guard 4 12B",
+    "llama-guard-4-12b",
+    "meta-llama/Llama-Guard-4-12B",
+    "meta-llama/llama-guard-4-12b"
+  ],
+  "canonical_id": "meta-llama/Llama-Guard-4-12B",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 163840,
+  "name": "Llama Guard 4 12B",
+  "release_date": "2026-05-12",
+  "slug": "llama-guard-4-12b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

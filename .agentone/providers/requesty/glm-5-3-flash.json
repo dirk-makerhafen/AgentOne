@@ -1,0 +1,97 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "max_output_tokens": 1048576,
+  "model": "glm-5-3-flash",
+  "provider": "requesty",
+  "provider_model_id": "fireworks/glm-5.3-flash",
+  "provider_model_ids": [
+    "fireworks/glm-5.3-flash",
+    "sference/glm-5.3-flash",
+    "tensorx/glm-5.3-flash",
+    "zai/glm-5.3-flash",
+    "doubleword/glm-5.3-flash",
+    "doubleword/glm-5.3-flash:flex",
+    "inceptron/glm-5.3-flash",
+    "nebius/glm-5.3-flash",
+    "parasail/glm-5.3-flash",
+    "deepinfra/glm-5.3-flash",
+    "lyceum/glm-5.3-flash",
+    "tencent/glm-5.3-flash",
+    "together/glm-5.3-flash",
+    "melious/glm-5.3-flash"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "deepinfra/glm-5.3-flash",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "doubleword/glm-5.3-flash",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "doubleword/glm-5.3-flash:flex",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "fireworks/glm-5.3-flash",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "inceptron/glm-5.3-flash",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "lyceum/glm-5.3-flash",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "melious/glm-5.3-flash",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "nebius/glm-5.3-flash",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "parasail/glm-5.3-flash",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "sference/glm-5.3-flash",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "tencent/glm-5.3-flash",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "tensorx/glm-5.3-flash",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "together/glm-5.3-flash",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "zai/glm-5.3-flash",
+      "source": "provider-models-api"
+    }
+  ]
+}

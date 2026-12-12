@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Nemotron 3 Ultra 550B (Kilo)",
-    "nvidia/nemotron-3-ultra-550b-a55b:free"
-  ],
   "candidate_evidence": {
     "aliases": [
       "NVIDIA: Nemotron 3 Ultra (free)"
@@ -237,7 +233,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 61,
   "catalog_quirks": [
     {
       "body": "Routes anonymously — the catalog ships a keyless sentinel row and calls work with no account or key.",
@@ -246,11 +241,7 @@
       "title": "No API key required"
     }
   ],
-  "catalog_size_label": "Large",
-  "catalog_speed_rank": 9,
-  "catalog_updated_at": "2026-11-24T04:00:00Z",
-  "context_window": 1000000,
-  "leaderboard_rank": 132,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "model": "nemotron-3-ultra-550b-a55b",
   "name": "Nemotron 3 Ultra 550B (Kilo)",
   "provider": "kilo-code",
@@ -265,6 +256,5 @@
       "raw_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true
+  ]
 }

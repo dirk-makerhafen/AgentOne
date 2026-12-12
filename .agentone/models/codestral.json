@@ -1,0 +1,49 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Codestral",
+    "Codestral 2508",
+    "Mistral: Codestral 2508",
+    "Mistral: Codestral 2508 (batch)",
+    "Mistral: Mistral Codestral",
+    "codestral",
+    "codestral-2508",
+    "codestral-latest",
+    "mistralai/codestral",
+    "mistralai/codestral-2508",
+    "mistralai/codestral-2508:batch"
+  ],
+  "attachment": false,
+  "canonical_id": "mistralai/codestral-2508",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 256000,
+  "description": "Mistral's cutting-edge language model for coding released end of July 2025. Codestral specializes in low-latency, high-frequency tasks such as fill-in-the-middle (FIM), code correction and test generation.\n\n[Blog Post](https://mistral.ai/news/codestral-25-08)",
+  "family": "mistral",
+  "knowledge_cutoff": "2025-03-31",
+  "last_updated": "2025-08-01",
+  "leaderboard_rank_estimated": "~330",
+  "max_output_tokens": 204800,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Mistral: Codestral 2508",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-08-01",
+  "slug": "codestral",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "codestral-2508"
+  ]
+}

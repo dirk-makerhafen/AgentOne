@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "x-ai-grok-latest",
+  "provider": "kilo-code",
+  "provider_model_id": "~x-ai/grok-latest",
+  "provider_model_ids": [
+    "~x-ai/grok-latest"
+  ],
+  "sources": [
+    {
+      "provider": "kilo-code",
+      "raw_id": "~x-ai/grok-latest",
+      "source": "provider-models-api"
+    }
+  ]
+}

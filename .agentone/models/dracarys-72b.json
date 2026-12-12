@@ -1,0 +1,38 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Llama 3.1 70B Dracarys 2",
+    "abacusai/Dracarys-72B-Instruct",
+    "dracarys-72b",
+    "dracarys-72b-instruct"
+  ],
+  "attachment": false,
+  "canonical_id": "abacusai/Dracarys-72B-Instruct",
+  "catalog_updated_at": "2026-12-12T16:37:27Z",
+  "context_window": 16384,
+  "family": "llama",
+  "last_updated": "2025-08-02",
+  "leaderboard_rank_estimated": "~400",
+  "max_output_tokens": 8192,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Llama 3.1 70B Dracarys 2",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-08-02",
+  "slug": "dracarys-72b",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": false,
+  "tool_call": false,
+  "variants": [
+    "dracarys-72b-instruct"
+  ]
+}

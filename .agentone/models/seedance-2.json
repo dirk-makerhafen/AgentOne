@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ByteDance: Seedance 2",
+    "ByteDance: Seedance 2 Fast",
+    "bytedance/seedance-2",
+    "bytedance/seedance-2-fast",
+    "seedance-2",
+    "seedance-2-fast"
+  ],
+  "canonical_id": "bytedance/seedance-2",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 4096,
+  "description": "bytedance/seedance-2 is ByteDance’s next-generation multimodal AI video generation model for creating cinematic videos from text, images, video, and audio. It focuses on high motion quality, strong prompt adherence, realistic physics, and improved visual consistency, making it well-suited for professional video creation, storyboarding, and controllable multimedia generation.",
+  "max_output_tokens": 4096,
+  "name": "ByteDance: Seedance 2",
+  "release_date": "2026-02-12",
+  "slug": "seedance-2",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "seedance-2-fast"
+  ]
+}

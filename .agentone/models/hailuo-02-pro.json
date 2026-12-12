@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "hailuo-02-pro"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "MiniMax Hailuo-02 Pro Video Generation model: Advanced image-to-video generation model with 1080p resolution. Send a prompt with an image for image-to-video, and just a prompt for text-to-video generation. Generates 5 second video.",
+  "release_date": "2025-07-23",
+  "slug": "hailuo-02-pro",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

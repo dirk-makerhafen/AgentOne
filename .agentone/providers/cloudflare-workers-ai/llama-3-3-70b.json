@@ -1,15 +1,9 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-    "Llama 3.3 70B fp8-fast (CF)"
-  ],
   "api_bases": [
     "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1"
   ],
-  "canonical_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 91,
   "catalog_quirks": [
     {
       "body": "Cloudflare Workers AI authenticates with a combined credential in the form \"account_id:token\", not a bare token.",
@@ -18,16 +12,10 @@
       "title": "Key is account_id:token"
     }
   ],
-  "catalog_size_label": "Medium",
-  "catalog_speed_rank": 11,
-  "catalog_updated_at": "2026-11-29T15:56:47Z",
-  "context_window": 24000,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_id": "llama-3-3-70b-instruct",
-  "leaderboard_rank": 317,
   "modality_label": "Text",
   "model": "llama-3-3-70b",
-  "name": "Llama 3.3 70B fp8-fast (CF)",
   "provider": "cloudflare-workers-ai",
   "provider_model_ids": [
     "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
@@ -97,9 +85,5 @@
       "raw_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
       "source": "awesome-free-llm-apis"
     }
-  ],
-  "tool_call": true,
-  "variants": [
-    "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
   ]
 }

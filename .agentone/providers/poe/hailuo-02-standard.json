@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "hailuo-02-standard",
+  "provider": "poe",
+  "provider_model_id": "hailuo-02-standard",
+  "provider_model_ids": [
+    "hailuo-02-standard"
+  ],
+  "sources": [
+    {
+      "provider": "poe",
+      "raw_id": "hailuo-02-standard",
+      "source": "provider-models-api"
+    }
+  ]
+}

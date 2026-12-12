@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "nano-banana-3"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Google’s Nano Banana 3 generates and edits images with precise text rendering and consistent subjects across edits. Supports 1K, 2K, and 4K output with adjustable aspect ratios. Upload an image to edit it.",
+  "release_date": "2026-12-08",
+  "slug": "nano-banana-3",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

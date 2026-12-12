@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Tiny Aya Earth",
-    "tiny-aya-earth"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://api.cohere.com/v2"
@@ -39,14 +35,8 @@
     }
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 99,
-  "catalog_size_label": "Small",
-  "catalog_speed_rank": 6,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
-  "context_window": 8192,
-  "leaderboard_rank_estimated": "~700",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "model": "tiny-aya-earth",
-  "name": "Tiny Aya Earth",
   "premium_since": "2026-08-09T12:08:13.000Z",
   "provider": "cohere",
   "provider_model_id": "tiny-aya-earth",
@@ -60,6 +50,5 @@
       "raw_id": "tiny-aya-earth",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

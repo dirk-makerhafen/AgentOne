@@ -1,0 +1,69 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_enabled": true,
+  "catalog_quirks": [
+    {
+      "body": "PowerTokens lists glm-4.7-flash at $0 / 1M input and output tokens (0 Credits); no RPM/RPD/TPD is published. Tested November 10, 2026 through the app router: non-streaming chat, streaming and tool calling all returned 200, in 3 to 18 s. Availability is low: PowerTokens often answers 429 code 1305 (\"temporarily overloaded\"; about 5 of 6 attempts during testing), which the router treats as an ordinary cooldown and skips, so treat it as an extra fallback rather than a primary route. Keys can be restricted per model in the PowerTokens dashboard: 403 token_model_forbidden means the key does not include glm-4.7-flash. Context window mirrors the upstream GLM-4.7 Flash model and was not long-context tested on PowerTokens. Requires app v0.16.24 or newer. https://www.powertokens.ai",
+      "severity": "info",
+      "slug": "nov10-powertokens-glm-4-7-flash",
+      "title": "Free zero-credit model; frequent overload 429s"
+    }
+  ],
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
+  "generated_from": "free-candidates",
+  "model": "glm-4-7-flash",
+  "name": "GLM-4.7 Flash (PowerTokens)",
+  "provider": "powertokens",
+  "provider_model_ids": [
+    "glm-4.7-flash"
+  ],
+  "quota_label": "$0 model (0 Credits); limits unpublished",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": 131072,
+        "displayName": "GLM-4.7 Flash (PowerTokens)",
+        "enabled": true,
+        "intelligenceRank": 77,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "modelId": "glm-4.7-flash",
+        "monthlyTokenBudget": "$0 model (0 Credits); limits unpublished",
+        "platform": "powertokens",
+        "premiumSince": "2026-11-10T16:08:24.391Z",
+        "quirks": [
+          {
+            "body": "PowerTokens lists glm-4.7-flash at $0 / 1M input and output tokens (0 Credits); no RPM/RPD/TPD is published. Tested November 10, 2026 through the app router: non-streaming chat, streaming and tool calling all returned 200, in 3 to 18 s. Availability is low: PowerTokens often answers 429 code 1305 (\"temporarily overloaded\"; about 5 of 6 attempts during testing), which the router treats as an ordinary cooldown and skips, so treat it as an extra fallback rather than a primary route. Keys can be restricted per model in the PowerTokens dashboard: 403 token_model_forbidden means the key does not include glm-4.7-flash. Context window mirrors the upstream GLM-4.7 Flash model and was not long-context tested on PowerTokens. Requires app v0.16.24 or newer. https://www.powertokens.ai",
+            "severity": "info",
+            "slug": "nov10-powertokens-glm-4-7-flash",
+            "title": "Free zero-credit model; frequent overload 429s"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "PowerTokens lists glm-4.7-flash at $0 / 1M input and output tokens (0 Credits); no RPM/RPD/TPD is published. Tested November 10, 2026 through the app router: non-streaming chat, streaming and tool calling all returned 200, in 3 to 18 s. Availability is low: PowerTokens often answers 429 code 1305 (\"temporarily overloaded\"; about 5 of 6 attempts during testing), which the router treats as an ordinary cooldown and skips, so treat it as an extra fallback rather than a primary route. Keys can be restricted per model in the PowerTokens dashboard: 403 token_model_forbidden means the key does not include glm-4.7-flash. Context window mirrors the upstream GLM-4.7 Flash model and was not long-context tested on PowerTokens. Requires app v0.16.24 or newer. https://www.powertokens.ai",
+            "severity": "info",
+            "slug": "nov10-powertokens-glm-4-7-flash",
+            "title": "Free zero-credit model; frequent overload 429s"
+          }
+        ],
+        "sizeLabel": "Large",
+        "speedRank": 11,
+        "supportsTools": true,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "powertokens",
+      "raw_id": "glm-4.7-flash",
+      "source": "freellmapi-catalog"
+    }
+  ]
+}

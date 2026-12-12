@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Alibaba: Wan3.0-Video",
+    "alibaba/wan3.0-video",
+    "wan3-0-video",
+    "wan3.0-video"
+  ],
+  "canonical_id": "alibaba/wan3.0-video",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 20000,
+  "name": "Alibaba: Wan3.0-Video",
+  "release_date": "2026-08-27",
+  "slug": "wan3-0-video",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

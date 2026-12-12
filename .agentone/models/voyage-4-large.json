@@ -1,0 +1,33 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "voyage-4-large",
+    "voyage/voyage-4-large"
+  ],
+  "attachment": false,
+  "canonical_id": "voyage/voyage-4-large",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32000,
+  "family": "voyage",
+  "last_updated": "2026-03-06",
+  "leaderboard_rank_estimated": "~530",
+  "max_output_tokens": 0,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "voyage-4-large",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2026-03-06",
+  "slug": "voyage-4-large",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": true,
+  "tool_call": false
+}

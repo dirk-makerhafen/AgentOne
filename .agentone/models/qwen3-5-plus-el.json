@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen3-5-plus-el",
+    "qwen3.5-plus-el"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "This model is retiring on 2027-01-18. Please switch to: https://poe.com/Qwen3.8-Flash-EL\nQwen3.5-Plus is a state-of-the-art multimodal model featuring a hybrid architecture designed for efficient deep thinking and robust visual understanding. It supports text, image, and video inputs within a massive 1M token context window, delivering performance comparable to leading global models across diverse tasks.\nThis model is served by Alibaba Cloud Int. from Singapore.\n\nNotes:\n- Save 10% on input tokens and 8% on output tokens compared to standard API rates.\n- Pricing is 3x when input tokens >256K\n- Context Window: 1,000,000\n- Text, Image, & Video input are supported\n- Built-in tool calls are not supported with video attachments\n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2026-02-16",
+  "slug": "qwen3-5-plus-el",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

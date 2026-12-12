@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "olala-v1-0-summarise",
+  "provider": "ovhcloud-ai-endpoints",
+  "provider_model_id": "Olala-v1.0-summarise",
+  "provider_model_ids": [
+    "Olala-v1.0-summarise"
+  ],
+  "sources": [
+    {
+      "provider": "ovhcloud-ai-endpoints",
+      "raw_id": "Olala-v1.0-summarise",
+      "source": "provider-models-api"
+    }
+  ]
+}

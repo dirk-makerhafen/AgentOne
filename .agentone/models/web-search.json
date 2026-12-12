@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "MegaNova/Web-Search",
+    "Web Search",
+    "web-search"
+  ],
+  "canonical_id": "MegaNova/Web-Search",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Real-time managed natural-language web search that returns ranked results, optionally enriched with full extracted page text in a single call—includes 50 free queries per user per day, with additional queries priced at $0.002 each",
+  "name": "Web Search",
+  "release_date": "2026-09-21",
+  "slug": "web-search",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

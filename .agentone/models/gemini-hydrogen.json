@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Google: Gemini Hydrogen Latest",
+    "gemini-hydrogen",
+    "~google/gemini-hydrogen-latest"
+  ],
+  "canonical_id": "~google/gemini-hydrogen-latest",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "This model always redirects to the latest model in the Gemini Hydrogen family.\n\nThis alias currently points to Google: Gemini 4 Hydrogen (`google/gemini-4-hydrogen`).",
+  "max_output_tokens": 943718,
+  "name": "Google: Gemini Hydrogen Latest",
+  "release_date": "2026-11-30",
+  "slug": "gemini-hydrogen",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

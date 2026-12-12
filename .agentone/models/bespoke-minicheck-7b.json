@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "bespoke-minicheck-7b",
+    "bespoke-minicheck:7b"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 32768,
+  "slug": "bespoke-minicheck-7b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

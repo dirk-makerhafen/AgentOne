@@ -1,0 +1,65 @@
+{
+  "_generated_by": "registry.catalog",
+  "candidate_evidence": {
+    "api_bases": [
+      "https://vaaya.ai/api/llm/v1/models"
+    ],
+    "facts": {
+      "created": 1796860800,
+      "object": "model",
+      "owned_by": "google"
+    },
+    "raw": {
+      "awesome-free-llm-apis": [
+        {
+          "baseUrl": "https://vaaya.ai/api/llm/v1",
+          "context": "262K",
+          "id": "google/gemma-4-26b-a4b-it:free",
+          "maxOutput": "8K",
+          "modality": "Text + Image",
+          "name": "google/gemma-4-26b-a4b-it:free",
+          "platform": "Vaaya",
+          "rateLimit": "30 RPM, 200,000 TPD"
+        }
+      ],
+      "provider-models-api": [
+        {
+          "created": 1796860800,
+          "id": "google/gemma-4-26b-a4b-it:free",
+          "object": "model",
+          "owned_by": "google"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "provider": "vaaya",
+        "raw_id": "google/gemma-4-26b-a4b-it:free",
+        "source": "provider-models-api"
+      }
+    ],
+    "variants": [
+      "google/gemma-4-26b-a4b-it:free"
+    ]
+  },
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
+  "context_label": "262K",
+  "context_window": 262000,
+  "max_output_label": "8K",
+  "modality_label": "Text + Image",
+  "model": "gemma-4-26b-a4b-it",
+  "name": "google/gemma-4-26b-a4b-it:free",
+  "provider": "vaaya",
+  "provider_model_id": "google/gemma-4-26b-a4b-it:free",
+  "provider_model_ids": [
+    "google/gemma-4-26b-a4b-it:free"
+  ],
+  "rate_limit_label": "30 RPM, 200,000 TPD",
+  "sources": [
+    {
+      "provider": "Vaaya",
+      "raw_id": "google/gemma-4-26b-a4b-it:free",
+      "source": "awesome-free-llm-apis"
+    }
+  ]
+}

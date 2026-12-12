@@ -1,0 +1,33 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ByteDance/Seedance-2.0",
+    "Byteplus/seedance-2-0-260128",
+    "Byteplus/seedance-2-0-fast-260128",
+    "Seedance 2.0",
+    "Seedance 2.0 Fast",
+    "Seedance-2.0",
+    "Seedance-2.0-Fast",
+    "bytedance/seedance-2.0-fast",
+    "seedance-2-0",
+    "seedance-2-0-260128",
+    "seedance-2-0-fast",
+    "seedance-2-0-fast-260128",
+    "seedance-2.0"
+  ],
+  "canonical_id": "ByteDance/Seedance-2.0",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 2000,
+  "description": "ByteDance Seedance 2.0 high-quality video generation model with text-to-video and image-to-video support",
+  "name": "Seedance 2.0",
+  "release_date": "2026-04-14",
+  "slug": "seedance-2-0",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "seedance-2-0-260128",
+    "seedance-2-0-fast",
+    "seedance-2-0-fast-260128"
+  ]
+}

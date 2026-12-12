@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "@cf/deepgram/aura-1",
-    "Deepgram Aura 1 (Cloudflare Workers AI)"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1"
@@ -51,7 +47,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 212,
   "catalog_media_note": "MP3 output - English - shared 10k neurons/day",
   "catalog_quirks": [
     {
@@ -61,13 +56,9 @@
       "title": "Key is account_id:token"
     }
   ],
-  "catalog_size_label": "TTS",
-  "catalog_speed_rank": 212,
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "leaderboard_rank_estimated": "~300",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "media_note": "MP3 output - English - shared 10k neurons/day",
   "model": "aura-1",
-  "name": "Deepgram Aura 1 (Cloudflare Workers AI)",
   "premium_since": "2026-08-18T11:02:42.000Z",
   "provider": "cloudflare-workers-ai",
   "provider_model_id": "@cf/deepgram/aura-1",
@@ -80,6 +71,5 @@
       "raw_id": "@cf/deepgram/aura-1",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

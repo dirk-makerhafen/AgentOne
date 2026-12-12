@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 262144,
+  "model": "mimo",
+  "provider": "requesty",
+  "provider_model_id": "deepinfra/XiaomiMiMo/MiMo-V2.5",
+  "provider_model_ids": [
+    "deepinfra/XiaomiMiMo/MiMo-V2.5",
+    "deepinfra/XiaomiMiMo/MiMo-V2.5:flex"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "deepinfra/XiaomiMiMo/MiMo-V2.5",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "deepinfra/XiaomiMiMo/MiMo-V2.5:flex",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "XingChen-AGI/Xing4.0-29B-A4B",
+    "xing4-0-29b-a4b"
+  ],
+  "canonical_id": "XingChen-AGI/Xing4.0-29B-A4B",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2026-12-09",
+  "slug": "xing4-0-29b-a4b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

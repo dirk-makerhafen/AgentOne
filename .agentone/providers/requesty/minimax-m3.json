@@ -1,0 +1,31 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 512000,
+  "max_output_tokens": 512000,
+  "model": "minimax-m3",
+  "provider": "requesty",
+  "provider_model_id": "fireworks/minimax-m3",
+  "provider_model_ids": [
+    "fireworks/minimax-m3",
+    "tencent/minimax-m3",
+    "tensorx/minimax-m3"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "fireworks/minimax-m3",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "tencent/minimax-m3",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "tensorx/minimax-m3",
+      "source": "provider-models-api"
+    }
+  ]
+}

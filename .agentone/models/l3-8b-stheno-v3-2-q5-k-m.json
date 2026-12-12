@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "L3-8B-Stheno-v3 2-Q5 K M (AI Horde)",
+    "koboldcpp/L3-8B-Stheno-v3.2-Q5_K_M",
+    "l3-8b-stheno-v3-2-q5-k-m"
+  ],
+  "catalog_intelligence_rank": 105,
+  "catalog_size_label": "Small",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
+  "generated_from": "free-candidates",
+  "leaderboard_rank_estimated": "~655",
+  "name": "L3-8B-Stheno-v3 2-Q5 K M (AI Horde)",
+  "slug": "l3-8b-stheno-v3-2-q5-k-m",
+  "source_names": [
+    "freellmapi-catalog"
+  ],
+  "tool_call": false,
+  "variants": [
+    "koboldcpp/L3-8B-Stheno-v3.2-Q5_K_M"
+  ]
+}

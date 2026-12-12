@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Mistral Medium 3",
+    "mistral-medium-3",
+    "mistralai/mistral-medium-3"
+  ],
+  "attachment": true,
+  "canonical_id": "mistralai/mistral-medium-3",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "family": "mistral-medium",
+  "last_updated": "2025-09-25",
+  "leaderboard_id": "mistral-medium-3-2505",
+  "leaderboard_rank": 444,
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Mistral Medium 3",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-09-25",
+  "slug": "mistral-medium-3",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": false,
+  "tool_call": false
+}

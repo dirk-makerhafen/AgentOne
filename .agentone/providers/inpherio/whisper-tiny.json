@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "whisper-tiny",
+  "provider": "inpherio",
+  "provider_model_id": "whisper-tiny",
+  "provider_model_ids": [
+    "whisper-tiny"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "whisper-tiny",
+      "source": "provider-models-api"
+    }
+  ]
+}

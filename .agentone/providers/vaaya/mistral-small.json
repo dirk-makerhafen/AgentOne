@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "mistral-small",
+  "provider": "vaaya",
+  "provider_model_id": "mistralai/mistral-small-2603",
+  "provider_model_ids": [
+    "mistralai/mistral-small-2603"
+  ],
+  "sources": [
+    {
+      "provider": "vaaya",
+      "raw_id": "mistralai/mistral-small-2603",
+      "source": "provider-models-api"
+    }
+  ]
+}

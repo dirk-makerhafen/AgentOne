@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "moark-search",
+    "search"
+  ],
+  "catalog_updated_at": "2026-12-12T17:05:06Z",
+  "release_date": "2025-11-25",
+  "slug": "moark-search",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

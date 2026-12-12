@@ -1,0 +1,34 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "MiniMax-M2.5 High Throughput",
+    "minimax-m2-5-high-throughput",
+    "minimaxai/chat-completion/models/MiniMax-M2_5-high-throughput"
+  ],
+  "attachment": false,
+  "canonical_id": "minimaxai/chat-completion/models/MiniMax-M2_5-high-throughput",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 204800,
+  "family": "minimax",
+  "last_updated": "2026-02-25",
+  "leaderboard_rank_estimated": "~180",
+  "max_output_tokens": 131072,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "MiniMax-M2.5 High Throughput",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2026-02-12",
+  "slug": "minimax-m2-5-high-throughput",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true
+}

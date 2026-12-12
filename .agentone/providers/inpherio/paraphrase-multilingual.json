@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "paraphrase-multilingual",
+  "provider": "inpherio",
+  "provider_model_id": "paraphrase-multilingual:278m",
+  "provider_model_ids": [
+    "paraphrase-multilingual:278m"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "paraphrase-multilingual:278m",
+      "source": "provider-models-api"
+    }
+  ]
+}

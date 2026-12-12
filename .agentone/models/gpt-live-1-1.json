@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GPT-Live 1.1",
+    "gpt-live-1-1",
+    "gpt-live-1.1"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Full-duplex voice model for multilingual conversations, with more accurate transcription and steadier accents than GPT-Live 1",
+  "last_updated": "2026-11-19",
+  "name": "GPT-Live 1.1",
+  "release_date": "2026-11-19",
+  "slug": "gpt-live-1-1",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "v1-128k-vision",
+  "provider": "aihubmix",
+  "provider_model_id": "moonshot-v1-128k-vision-preview",
+  "provider_model_ids": [
+    "moonshot-v1-128k-vision-preview"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "moonshot-v1-128k-vision-preview",
+      "source": "provider-models-api"
+    }
+  ]
+}

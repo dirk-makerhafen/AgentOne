@@ -1,12 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Qwen/Qwen3-Coder-30B-A3B-Instruct",
-    "Qwen3 Coder 30B A3B Instruct",
-    "qwen3-coder-30b-a3b",
-    "qwen3-coder-30b-a3b-instruct"
-  ],
-  "attachment": false,
   "candidate_evidence": {
     "aliases": [
       "Qwen3 Coder 30B A3B Instruct (ModelScope)"
@@ -97,48 +90,22 @@
       "Qwen/Qwen3-Coder-30B-A3B-Instruct"
     ]
   },
-  "canonical_id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
-  "catalog_updated_at": "2026-12-10T05:05:42Z",
-  "context_window": 262144,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "cost": {
     "input": 0,
     "output": 0
   },
-  "developer": "Alibaba Qwen",
-  "family": "qwen",
-  "knowledge_cutoff": "2025-04",
-  "last_updated": "2025-07-31",
-  "leaderboard_rank_estimated": "~350",
-  "max_output_tokens": 65536,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "qwen3-coder-30b-a3b",
-  "name": "Qwen3 Coder 30B A3B Instruct",
-  "open_weights": true,
   "provider": "modelscope",
   "provider_model_id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
   "provider_model_ids": [
     "Qwen/Qwen3-Coder-30B-A3B-Instruct"
   ],
-  "reasoning": false,
-  "release_date": "2025-07-31",
-  "slug": "qwen3-coder-30b-a3b",
   "sources": [
     {
       "provider": "modelscope",
       "raw_id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true,
-  "variants": [
-    "qwen3-coder-30b-a3b-instruct"
   ]
 }

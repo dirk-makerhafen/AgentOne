@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "minimax-latest",
+  "provider": "nano-gpt",
+  "provider_model_id": "minimax/minimax-latest",
+  "provider_model_ids": [
+    "minimax/minimax-latest"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "minimax/minimax-latest",
+      "source": "provider-models-api"
+    }
+  ]
+}

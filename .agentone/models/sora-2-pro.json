@@ -1,0 +1,38 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "OpenAI: Sora 2 Pro",
+    "Sora-2-Pro",
+    "openai/sora-2-pro",
+    "sora-2-pro"
+  ],
+  "attachment": true,
+  "canonical_id": "openai/sora-2-pro",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 0,
+  "description": "Sora-2 Pro is OpenAI’s premium offering for its latest AI-powered video and audio generation system, Sora 2, launched in October 2025. Sora-2 Pro is designed for professional creators and advanced users, giving them enhanced creative controls, access to longer and higher-quality generative video clips, and advanced editing tools.",
+  "family": "sora",
+  "last_updated": "2025-10-06",
+  "leaderboard_rank_estimated": "~310",
+  "max_output_tokens": 0,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "video"
+    ]
+  },
+  "name": "Sora-2-Pro",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-10-06",
+  "slug": "sora-2-pro",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": false,
+  "tool_call": true
+}

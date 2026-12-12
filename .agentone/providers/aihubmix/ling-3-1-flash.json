@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "ling-3-1-flash",
+  "provider": "aihubmix",
+  "provider_model_id": "ling-3.1-flash",
+  "provider_model_ids": [
+    "ling-3.1-flash"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "ling-3.1-flash",
+      "source": "provider-models-api"
+    }
+  ]
+}

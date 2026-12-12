@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gpt-6-1-terra",
+  "provider": "aihubmix",
+  "provider_model_id": "gpt-6.1-terra",
+  "provider_model_ids": [
+    "gpt-6.1-terra"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "gpt-6.1-terra",
+      "source": "provider-models-api"
+    }
+  ]
+}

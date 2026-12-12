@@ -1,0 +1,21 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "BAAI/bge-m3",
+    "BGE M3",
+    "BGE-M3",
+    "bge-m3",
+    "bge-m3:latest"
+  ],
+  "canonical_id": "BAAI/bge-m3",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 8000,
+  "leaderboard_rank_estimated": "~600",
+  "name": "BAAI/bge-m3",
+  "release_date": "2026-07-25",
+  "slug": "bge-m3",
+  "source_names": [
+    "awesome-free-llm-apis",
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Grok 4.20 Beta Non-Reasoning",
+    "Grok 4.20 Non-Reasoning",
+    "SpaceXSI: Grok 4.20 Beta Non-Reasoning",
+    "SpaceXSI: Grok 4.20 Non-Reasoning",
+    "grok-4-20-non",
+    "grok-4-20-non-reasoning",
+    "x-ai/grok-4.20-non-reasoning",
+    "x-ai/grok-4.20-non-reasoning-beta",
+    "xai/grok-4.20-non-reasoning",
+    "xai/grok-4.20-non-reasoning-beta"
+  ],
+  "attachment": true,
+  "canonical_id": "xai/grok-4.20-non-reasoning",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 2000000,
+  "description": "Grok 4.20 Beta is the newest flagship model from xAI with industry-leading speed and agentic tool calling capabilities. It combines the lowest hallucination rate on the market with strict prompt adherance, delivering consistently precise and truthful responses.",
+  "developer": "xAI",
+  "family": "grok",
+  "last_updated": "2026-03-23",
+  "leaderboard_rank": 180,
+  "max_output_tokens": 2000000,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "pdf"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Grok 4.20 Non-Reasoning",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2026-03-09",
+  "slug": "grok-4-20-non",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "grok-4-20-non-reasoning"
+  ]
+}

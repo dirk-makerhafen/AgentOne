@@ -1,0 +1,33 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemini 3.8 Live",
+    "Gemini 3.8 Live (Google AI Studio)",
+    "gemini-3-8-live",
+    "gemini-3.8-live"
+  ],
+  "catalog_intelligence_rank": 49,
+  "catalog_size_label": "Large",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "description": "Google's default low-latency Gemini Live model for real-time voice agents. Served via the gateway's /v1/realtime WebSocket endpoint using Gemini's own BidiGenerateContent protocol, with text and audio input/output and function calling.",
+  "leaderboard_rank_estimated": "~110",
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Gemini 3.8 Live (Google AI Studio)",
+  "release_date": "2026-09-15",
+  "slug": "gemini-3-8-live",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-models-api"
+  ],
+  "tool_call": true
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "deepseek-v3-1-671b",
+  "provider": "ollama-cloud",
+  "provider_model_id": "deepseek-v3.1:671b",
+  "provider_model_ids": [
+    "deepseek-v3.1:671b"
+  ],
+  "sources": [
+    {
+      "provider": "ollama-cloud",
+      "raw_id": "deepseek-v3.1:671b",
+      "source": "opencode-models-api"
+    }
+  ]
+}

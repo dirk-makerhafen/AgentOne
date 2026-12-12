@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen-audio-3-1-jev",
+    "qwen-audio-3.1-jev"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2026-12-04",
+  "slug": "qwen-audio-3-1-jev",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

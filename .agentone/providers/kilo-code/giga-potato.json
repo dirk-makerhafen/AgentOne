@@ -1,12 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Giga Potato (free)",
-    "Giga Potato Thinking (free)",
-    "giga-potato",
-    "giga-potato-thinking"
-  ],
-  "attachment": true,
   "candidate_evidence": {
     "api_bases": [
       "https://api.kilo.ai/api/gateway"
@@ -84,36 +77,18 @@
       }
     ]
   },
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_window": 256000,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "cost": {
     "input": 0,
     "output": 0
   },
-  "last_updated": "2026-03-15",
-  "leaderboard_rank_estimated": "~680",
-  "max_output_tokens": 32000,
-  "modalities": {
-    "input": [
-      "image",
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "giga-potato",
-  "name": "Giga Potato (free)",
-  "open_weights": false,
   "provider": "kilo-code",
   "provider_model_id": "giga-potato",
   "provider_model_ids": [
     "giga-potato",
     "giga-potato-thinking"
   ],
-  "reasoning": false,
-  "release_date": "2025-08-27",
-  "slug": "giga-potato",
   "sources": [
     {
       "provider": "kilo",
@@ -125,10 +100,5 @@
       "raw_id": "giga-potato-thinking",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true,
-  "variants": [
-    "giga-potato-thinking"
   ]
 }

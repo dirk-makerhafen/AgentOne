@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Google: Gemini Neon Latest",
+    "gemini-neon",
+    "~google/gemini-neon-latest"
+  ],
+  "canonical_id": "~google/gemini-neon-latest",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "This model always redirects to the latest model in the Gemini Neon family.\n\nThis alias currently points to Google: Gemini 4 Neon (`google/gemini-4-neon`).",
+  "max_output_tokens": 65536,
+  "name": "Google: Gemini Neon Latest",
+  "release_date": "2026-11-30",
+  "slug": "gemini-neon",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "NVIDIA: Nemotron 3 Ultra",
+    "NVIDIA: Nemotron 3 Ultra (free)",
+    "NVIDIA: Nemotron 3 Ultra 550B A55B",
+    "Nemotron 3 Ultra 550B (Kilo)",
+    "Nemotron 3 Ultra 550B (Requesty)",
+    "Nemotron 3 Ultra 550B (free, slow)",
+    "Nemotron 3 Ultra 550B A55B",
+    "Nemotron-3 Ultra 550B (NV)",
+    "nebius/nvidia/nemotron-3-ultra-550b-a55b",
+    "nemotron-3-ultra-550b-a55b",
+    "nemotron-3-ultra-550b-a55b-free",
+    "nvidia-nemotron-3-ultra-550b-a55b",
+    "nvidia-nemotron-3-ultra-550b-a55b-bf16",
+    "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B",
+    "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+    "nvidia/nemotron-3-ultra-550b-a55b",
+    "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "nvidia/nemotron-3-ultra-550b-a55b:thinking"
+  ],
+  "canonical_id": "nvidia/nemotron-3-ultra-550b-a55b",
+  "catalog_intelligence_rank": 61,
+  "catalog_size_label": "Large",
+  "catalog_speed_rank": 9,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "NVIDIA Nemotron 3 Ultra is an open frontier-reasoning and orchestration model from NVIDIA, with 55B active parameters out of 550B total (MoE). Built on a hybrid Transformer-Mamba mixture-of-experts architecture, it...",
+  "developer": "NVIDIA",
+  "leaderboard_rank": 132,
+  "max_output_tokens": 235929,
+  "name": "Nemotron 3 Ultra 550B (Kilo)",
+  "release_date": "2026-06-04",
+  "slug": "nemotron-3-ultra-550b-a55b",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-models-api"
+  ],
+  "tool_call": true,
+  "variants": [
+    "nvidia-nemotron-3-ultra-550b-a55b",
+    "nvidia-nemotron-3-ultra-550b-a55b-bf16"
+  ]
+}

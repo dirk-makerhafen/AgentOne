@@ -1,0 +1,43 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Mistral: Pixtral Large 2411",
+    "Mistral: Pixtral Large 2502",
+    "mistralai/pixtral-large-2411",
+    "mistralai/pixtral-large-2502",
+    "pixtral-large",
+    "pixtral-large-2411",
+    "pixtral-large-2502"
+  ],
+  "attachment": true,
+  "canonical_id": "mistralai/pixtral-large-2411",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "description": "Pixtral Large 2502 is the February 2025 version of Mistral AI's large multimodal model, following [Pixtral Large 2411](https://openrouter.ai/mistralai/pixtral-large-2411). It accepts text and image input, including documents, charts, and natural images,...",
+  "last_updated": "2026-03-15",
+  "leaderboard_rank": 301,
+  "max_output_tokens": 102400,
+  "modalities": {
+    "input": [
+      "image",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Mistral: Pixtral Large 2502",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2026-11-20",
+  "slug": "pixtral-large",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "pixtral-large-2502"
+  ]
+}

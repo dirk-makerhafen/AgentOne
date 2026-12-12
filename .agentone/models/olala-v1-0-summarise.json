@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Olala-v1.0-summarise",
+    "olala-v1-0-summarise"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32768,
+  "max_output_tokens": 16384,
+  "release_date": "2026-11-19",
+  "slug": "olala-v1-0-summarise",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

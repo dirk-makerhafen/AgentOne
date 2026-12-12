@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "voyage-code-4"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32000,
+  "description": "Code embedding model for code retrieval and coding agents",
+  "last_updated": "2026-08-13",
+  "name": "voyage-code-4",
+  "release_date": "2026-08-13",
+  "slug": "voyage-code-4",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

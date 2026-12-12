@@ -1,0 +1,12 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "aihubmix-gpt-chat-latest",
+    "gpt-chat-latest"
+  ],
+  "catalog_updated_at": "2026-12-12T17:05:06Z",
+  "slug": "aihubmix-gpt-chat-latest",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

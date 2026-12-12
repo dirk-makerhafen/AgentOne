@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "text-embedding-3-large",
+  "provider": "zenmux",
+  "provider_model_id": "openai/text-embedding-3-large",
+  "provider_model_ids": [
+    "openai/text-embedding-3-large"
+  ],
+  "sources": [
+    {
+      "provider": "zenmux",
+      "raw_id": "openai/text-embedding-3-large",
+      "source": "provider-models-api"
+    }
+  ]
+}

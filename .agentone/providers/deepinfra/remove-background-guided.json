@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "remove-background-guided",
+  "provider": "deepinfra",
+  "provider_model_id": "Bria/remove_background_guided",
+  "provider_model_ids": [
+    "Bria/remove_background_guided"
+  ],
+  "sources": [
+    {
+      "provider": "deepinfra",
+      "raw_id": "Bria/remove_background_guided",
+      "source": "provider-models-api"
+    }
+  ]
+}

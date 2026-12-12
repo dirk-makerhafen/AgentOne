@@ -1,0 +1,43 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Aion 2.0",
+    "AionLabs: Aion 2.0",
+    "AionLabs: Aion-2.0",
+    "aion-2-0",
+    "aion-labs.aion-2-0",
+    "aion-labs/aion-2.0"
+  ],
+  "attachment": false,
+  "canonical_id": "aion-labs/aion-2.0",
+  "catalog_intelligence_rank": 83,
+  "catalog_size_label": "Medium",
+  "catalog_speed_rank": 7,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "description": "Aion-2.0 is a variant of DeepSeek V3.2 optimized for immersive roleplaying and storytelling. It is particularly strong at introducing tension, crises, and conflict into stories, making narratives feel more engaging....",
+  "family": "o",
+  "last_updated": "2026-03-15",
+  "leaderboard_rank_estimated": "~230",
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "AionLabs: Aion-2.0",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2026-02-24",
+  "slug": "aion-2-0",
+  "source_names": [
+    "freellmapi-catalog",
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": false
+}

@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "multilingual-e5-large",
+  "name": "Multilingual E5 Large Instruct",
+  "provider": "runcrate",
+  "provider_model_id": "intfloat/multilingual-e5-large-instruct",
+  "provider_model_ids": [
+    "intfloat/multilingual-e5-large-instruct"
+  ],
+  "sources": [
+    {
+      "provider": "runcrate",
+      "raw_id": "intfloat/multilingual-e5-large-instruct",
+      "source": "provider-models-api"
+    }
+  ]
+}

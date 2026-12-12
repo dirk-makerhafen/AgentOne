@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "qwen3-5-122b-a10b",
+  "provider": "nano-gpt",
+  "provider_model_id": "qwen/qwen3.5-122b-a10b",
+  "provider_model_ids": [
+    "qwen/qwen3.5-122b-a10b",
+    "qwen/qwen3.5-122b-a10b:thinking"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "qwen/qwen3.5-122b-a10b",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "qwen/qwen3.5-122b-a10b:thinking",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "learnlm-1-5-pro",
+    "learnlm-1.5-pro-experimental"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "learnlm-1-5-pro",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

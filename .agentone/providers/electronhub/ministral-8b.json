@@ -1,14 +1,9 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Ministral 8B (2512) (ElectronHub)",
-    "ministral-8b-2512"
-  ],
   "api_bases": [
     "https://api.electronhub.ai/v1"
   ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 97,
   "catalog_quirks": [
     {
       "body": "ElectronHub Free renews $0.25 each week (Sunday 21:00 UTC), shared across eligible non-premium models; unused weekly credit does not roll over. These are credit-backed routes, not the separate daily :free aliases. Paid top-ups are optional and not included in this allowance. Text inference was tested; other capability flags come from the provider roster.",
@@ -23,22 +18,9 @@
       "title": "The :free aliases need phone verification"
     }
   ],
-  "catalog_size_label": "Small",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "context_window": 262000,
   "generated_from": "free-candidates",
-  "leaderboard_id": "ministral-8b-2410",
-  "leaderboard_rank": 332,
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "ministral-8b",
   "name": "Ministral 8B (2512) (ElectronHub)",
   "provider": "electronhub",
@@ -110,9 +92,5 @@
       "raw_id": "https://docs.electronhub.ai/guides/openai-sdks",
       "source": "provider-docs"
     }
-  ],
-  "tool_call": true,
-  "variants": [
-    "ministral-8b-2512"
   ]
 }

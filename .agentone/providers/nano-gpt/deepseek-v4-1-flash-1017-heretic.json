@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "deepseek-v4-1-flash-1017-heretic",
+  "provider": "nano-gpt",
+  "provider_model_id": "pqhaz/DeepSeek-V4.1-Flash-1017-heretic",
+  "provider_model_ids": [
+    "pqhaz/DeepSeek-V4.1-Flash-1017-heretic",
+    "pqhaz/DeepSeek-V4.1-Flash-1017-heretic:thinking"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "pqhaz/DeepSeek-V4.1-Flash-1017-heretic",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "pqhaz/DeepSeek-V4.1-Flash-1017-heretic:thinking",
+      "source": "provider-models-api"
+    }
+  ]
+}

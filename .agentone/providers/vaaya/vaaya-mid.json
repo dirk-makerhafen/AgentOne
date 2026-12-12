@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "vaaya-mid",
+  "provider": "vaaya",
+  "provider_model_id": "vaaya/mid",
+  "provider_model_ids": [
+    "vaaya/mid"
+  ],
+  "sources": [
+    {
+      "provider": "vaaya",
+      "raw_id": "vaaya/mid",
+      "source": "provider-models-api"
+    }
+  ]
+}

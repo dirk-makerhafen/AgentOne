@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "inclusionAI: Ling 3.2 Air",
+    "inclusionAI: Ling-3.2-Air",
+    "inclusionai/ling-3.2-air",
+    "ling-3-2-air"
+  ],
+  "canonical_id": "inclusionai/ling-3.2-air",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Ling-3.2-air is an open-weight, native multimodal model from inclusionAI designed to combine computational efficiency with strong reasoning, workflow automation, and professional document understanding. It employs a hybrid-linear Mixture-of-Experts (MoE) architecture...",
+  "max_output_tokens": 32768,
+  "name": "inclusionAI: Ling 3.2 Air",
+  "release_date": "2026-11-25",
+  "slug": "ling-3-2-air",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

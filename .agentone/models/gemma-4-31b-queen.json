@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemma-4-31B-Queen",
+    "gemma-4-31b-queen"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2026-05-01",
+  "slug": "gemma-4-31b-queen",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "claude-opus-4-8",
+  "provider": "requesty",
+  "provider_model_id": "anthropic/claude-opus-4-8",
+  "provider_model_ids": [
+    "anthropic/claude-opus-4-8",
+    "bedrock/claude-opus-4-8",
+    "vertex/claude-opus-4-8",
+    "bedrock/claude-opus-4-8@eu-central-1",
+    "bedrock/claude-opus-4-8@eu-north-1",
+    "bedrock/claude-opus-4-8@eu-west-1",
+    "bedrock/claude-opus-4-8@eu-west-3",
+    "vertex/claude-opus-4-8@eu",
+    "vertex/claude-opus-4-8@us"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "anthropic/claude-opus-4-8",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "bedrock/claude-opus-4-8",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "bedrock/claude-opus-4-8@eu-central-1",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "bedrock/claude-opus-4-8@eu-north-1",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "bedrock/claude-opus-4-8@eu-west-1",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "bedrock/claude-opus-4-8@eu-west-3",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/claude-opus-4-8",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/claude-opus-4-8@eu",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "vertex/claude-opus-4-8@us",
+      "source": "provider-models-api"
+    }
+  ]
+}

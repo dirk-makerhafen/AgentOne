@@ -1,0 +1,69 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "@cf/openai/gpt-oss-20b",
+    "GPT OSS 20B",
+    "GPT-OSS 20B (NV)",
+    "GPT-OSS 20B TEE",
+    "GPT-OSS-20B",
+    "OpenAI: GPT OSS 20B",
+    "OpenAI: gpt-oss-20b",
+    "OpenAI: gpt-oss-20b (Free)",
+    "TEE/gpt-oss-20b",
+    "accounts/fireworks/models/gpt-oss-20b",
+    "gpt oss 20b",
+    "gpt-oss 20B",
+    "gpt-oss-20b",
+    "gpt-oss-20b-maas",
+    "gpt-oss-20b:latest",
+    "gpt-oss:20b",
+    "groq/openai/gpt-oss-20b",
+    "openai/chat-completion/models/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b-maas",
+    "openai/gpt-oss-20b:free"
+  ],
+  "attachment": false,
+  "canonical_id": "openai/gpt-oss-20b",
+  "catalog_intelligence_rank": 89,
+  "catalog_size_label": "Medium",
+  "catalog_speed_rank": 6,
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 131072,
+  "description": "GPT-OSS-20B is a lightweight, efficient open-weight model optimized for low-latency, on-device, and edge deployments. With 21 billion parameters and a similar MoE structure as its larger sibling, it supports 128K token contexts while running comfortably on 16GB consumer hardware. It matches or beats o3-mini on standard tasks and excels in coding, math, and health-related reasoning. ",
+  "developer": "OpenAI",
+  "family": "gpt-oss",
+  "interleaved": {
+    "field": "reasoning_content"
+  },
+  "knowledge_cutoff": "2025-09",
+  "last_updated": "2026-01-10",
+  "leaderboard_id": "gpt-oss-20b",
+  "leaderboard_rank": 303,
+  "max_output_tokens": 131072,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "gpt oss 20b",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2025-12-29",
+  "slug": "gpt-oss-20b",
+  "source_names": [
+    "awesome-free-llm-apis",
+    "freellmapi-catalog",
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "gpt-oss-20b-maas"
+  ]
+}

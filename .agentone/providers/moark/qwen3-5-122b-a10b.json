@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "qwen3-5-122b-a10b",
+  "provider": "moark",
+  "provider_model_id": "Qwen3.5-122B-A10B",
+  "provider_model_ids": [
+    "Qwen3.5-122B-A10B"
+  ],
+  "sources": [
+    {
+      "provider": "moark",
+      "raw_id": "Qwen3.5-122B-A10B",
+      "source": "provider-models-api"
+    }
+  ]
+}

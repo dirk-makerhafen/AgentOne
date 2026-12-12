@@ -1,0 +1,21 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Jev 1.14",
+    "TypeSafe: Jev 1.14",
+    "jev-1-14-0",
+    "jev-1.14.0",
+    "typesafe/jev-1.14.0"
+  ],
+  "canonical_id": "typesafe/jev-1.14.0",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 64000,
+  "description": "Jev 1.14 is the newest release of TypeSafe's flagship System One model, served by POST /v1/systemone. It evaluates a `state` (text sent as a string, JSON object, or array of text values, plus PNG and JPEG images anywhere in the request) against a map of typed `questions` and returns one calibrated `answer` per question. Supported question types are choice, score, noul (yes/no), and box, with box questions requiring Jev 1.14. The context limit is 64k tokens per request and 32k per question, rising to 262k for both with the TypeSafe-Danger-Zone-Long-Context header. Trained with RLCD for calibrated decisions; not fine-tuned on customer data or trained on customer requests. Charged per input token, output tokens are free.",
+  "max_output_tokens": 4096,
+  "name": "TypeSafe: Jev 1.14",
+  "release_date": "2026-10-14",
+  "slug": "jev-1-14-0",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

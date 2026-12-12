@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1050000,
+  "model": "gpt-5-6-sol",
+  "name": "OpenAI: GPT-5.6 Sol",
+  "provider": "kilo-code",
+  "provider_model_id": "openai/gpt-5.6-sol",
+  "provider_model_ids": [
+    "openai/gpt-5.6-sol",
+    "openai/gpt-5.6-sol-fast"
+  ],
+  "sources": [
+    {
+      "provider": "kilo-code",
+      "raw_id": "openai/gpt-5.6-sol",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "kilo-code",
+      "raw_id": "openai/gpt-5.6-sol-fast",
+      "source": "provider-models-api"
+    }
+  ]
+}

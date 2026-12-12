@@ -1,0 +1,35 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Claude Opus 4",
+    "anthropic/claude-4-opus",
+    "claude-4-opus"
+  ],
+  "attachment": true,
+  "canonical_id": "anthropic/claude-4-opus",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 200000,
+  "family": "claude-opus",
+  "knowledge_cutoff": "2025-03-31",
+  "last_updated": "2025-06-12",
+  "max_output_tokens": 32000,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Claude Opus 4",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2025-06-12",
+  "slug": "claude-4-opus",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true
+}

@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Kling AI: Kling Video O1",
+    "kling-ai/kling-video-o1",
+    "kling-video-o1"
+  ],
+  "canonical_id": "kling-ai/kling-video-o1",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 400000,
+  "description": "Kling Video O1 is the world's first unified multimodal AI video generation model developed by Kuaishou, offering an integrated platform for multiple video creation and editing tasks.",
+  "max_output_tokens": 4096,
+  "name": "Kling AI: Kling Video O1",
+  "release_date": "2025-12-01",
+  "slug": "kling-video-o1",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

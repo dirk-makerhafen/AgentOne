@@ -1,0 +1,34 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "HuggingFace: Gemma-4-31B-Pantheon-Reasoning-1.1",
+    "gemma-4-31b-pantheon-reasoning-1-1",
+    "gemma-4-31b-pantheon-reasoning-1.1"
+  ],
+  "catalog_intelligence_rank": 50,
+  "catalog_size_label": "—",
+  "catalog_speed_rank": 50,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
+  "context_window": 262000,
+  "generated_from": "free-candidates",
+  "leaderboard_rank_estimated": "~155",
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "HuggingFace: Gemma-4-31B-Pantheon-Reasoning-1.1",
+  "slug": "gemma-4-31b-pantheon-reasoning-1-1",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-docs"
+  ],
+  "tool_call": true,
+  "variants": [
+    "gemma-4-31b-pantheon-reasoning-1.1"
+  ]
+}

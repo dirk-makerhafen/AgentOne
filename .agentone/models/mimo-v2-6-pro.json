@@ -1,0 +1,28 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "MiMo V2.6 Pro",
+    "MiMo-V2.6-Pro",
+    "Xiaomi: MiMo V2.6 Pro",
+    "Xiaomi: MiMo-V2.6-Pro",
+    "XiaomiMiMo/MiMo-V2.6-Pro",
+    "deepinfra/mimo-v2.6-pro",
+    "mimo-v2-6-pro",
+    "mimo-v2.6-pro",
+    "tencent/mimo-v2.6-pro",
+    "xiaomi/mimo-v2.6-pro",
+    "xiaomimimo/mimo-v2.6-pro"
+  ],
+  "canonical_id": "XiaomiMiMo/MiMo-V2.6-Pro",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "MiMo-V2.6-Pro is the flagship of Xiaomi's MiMo-V2.6 series: a sparse MoE model (1.02T total, 42B active), natively omnimodal with a 1M-token context window, built for long-horizon coding and multi-tool agents.",
+  "last_updated": "2026-09-22",
+  "max_output_tokens": 131072,
+  "name": "Xiaomi: MiMo V2.6 Pro",
+  "release_date": "2026-09-21",
+  "slug": "mimo-v2-6-pro",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

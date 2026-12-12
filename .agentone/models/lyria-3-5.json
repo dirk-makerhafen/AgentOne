@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Lyria 3.5",
+    "lyria-3-5",
+    "lyria-3.5"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Music Generation model",
+  "name": "Lyria 3.5",
+  "release_date": "2026-09-03",
+  "slug": "lyria-3-5",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

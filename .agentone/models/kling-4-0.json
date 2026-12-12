@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "KlingAI: Kling-4.0",
+    "kling-4-0",
+    "klingai/kling-4.0"
+  ],
+  "canonical_id": "klingai/kling-4.0",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 20000,
+  "name": "KlingAI: Kling-4.0",
+  "release_date": "2026-11-20",
+  "slug": "kling-4-0",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "max_output_tokens": 131072,
+  "model": "glm-5-4",
+  "provider": "requesty",
+  "provider_model_id": "bedrock/glm-5.4@us-west-2",
+  "provider_model_ids": [
+    "bedrock/glm-5.4@us-west-2",
+    "bedrock/glm-5.4@us-west-1",
+    "bedrock/glm-5.4@us-east-2",
+    "bedrock/glm-5.4@us-east-1",
+    "mistral/glm-5-4",
+    "zai/glm-5.4"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "bedrock/glm-5.4@us-east-1",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "bedrock/glm-5.4@us-east-2",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "bedrock/glm-5.4@us-west-1",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "bedrock/glm-5.4@us-west-2",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "mistral/glm-5-4",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "zai/glm-5.4",
+      "source": "provider-models-api"
+    }
+  ]
+}

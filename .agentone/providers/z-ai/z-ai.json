@@ -19,8 +19,8 @@
       "title": "Works with existing Zhipu key"
     }
   ],
-  "catalog_updated_at": "2026-12-10T05:05:27Z",
-  "catalog_version": "2026.12.09",
+  "catalog_updated_at": "2026-12-12T10:08:28Z",
+  "catalog_version": "2026.12.11.e9d0e7",
   "category": "provider_api",
   "country": "CN",
   "description": "Permanent free models, no credit card required.",
@@ -31,7 +31,7 @@
   "flag": "🇨🇳",
   "footnote_ref": 12,
   "litellm_prefix": "zai",
-  "model_count": 11,
+  "model_count": 18,
   "name": "Z.AI",
   "npm": "@ai-sdk/openai-compatible",
   "setup_instructions": "1. Visit https://open.bigmodel.cn and register/login\n2. Go to https://bigmodel.cn/usercenter/proj-mgmt/apikeys and create an API Key\n3. Set environment variable: export ZAI_API_KEY=your-key\n4. Make OpenAI-compatible requests to https://open.bigmodel.cn/api/paas/v4/chat/completions",

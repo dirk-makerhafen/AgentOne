@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Hunyuan Image 3.0",
+    "hunyuan-image",
+    "hunyuan_image"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Hunyuan Image 3.0",
+  "name": "Hunyuan Image 3.0",
+  "slug": "hunyuan-image",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

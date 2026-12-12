@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gemini-pro-vision",
+  "provider": "aihubmix",
+  "provider_model_id": "gemini-pro-vision",
+  "provider_model_ids": [
+    "gemini-pro-vision"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "gemini-pro-vision",
+      "source": "provider-models-api"
+    }
+  ]
+}

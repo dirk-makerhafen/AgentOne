@@ -1,0 +1,49 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GLM 4.5V",
+    "GLM 4.5V Thinking",
+    "GLM-4.5V",
+    "Z.ai: GLM 4.5V",
+    "glm-4-5v",
+    "glm-4.5v",
+    "z-ai/glm-4.5v",
+    "z-ai/glm-4.5v:thinking",
+    "zai-org/GLM-4.5V",
+    "zai-org/glm-4.5v",
+    "zai/glm-4.5v"
+  ],
+  "attachment": true,
+  "canonical_id": "zai-org/glm-4.5v",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 65536,
+  "description": "Z.ai's GLM-4.5V sets a new standard in visual reasoning, achieving SOTA performance across 42 benchmarks among open-source models. Beyond benchmarks, it excels in real-world applications through hybrid training, enabling comprehensive visual understanding—from image/video analysis and GUI interaction to complex document processing and precise visual grounding.  In China's GeoGuessr challenge, GLM-4.5V surpassed 99% of 21,000 human players within 16 hours, reaching 66th place in a week. Built on the GLM-4.5-Air foundation and inheriting GLM-4.1V-Thinking's approach, it leverages a 106B-parameter MoE architecture for scalable, efficient performance. This model bridges advanced AI research with practical deployment, delivering unmatched visual intelligence",
+  "family": "glmv",
+  "knowledge_cutoff": "2025-04",
+  "last_updated": "2026-01",
+  "leaderboard_id": "glm-4-5v",
+  "leaderboard_rank": 498,
+  "max_output_tokens": 16384,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "GLM 4.5V",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2026-01",
+  "slug": "glm-4-5v",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true
+}

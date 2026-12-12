@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "nemotron-3-lightning",
+    "nemotron-3-lightning:latest"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "NVIDIA's 30B-parameter hybrid MoE model with 3B active parameters per token, designed for efficient agentic reasoning, tool use, coding, and long-context workflows.",
+  "max_output_tokens": 1048576,
+  "release_date": "2026-12-09",
+  "slug": "nemotron-3-lightning",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

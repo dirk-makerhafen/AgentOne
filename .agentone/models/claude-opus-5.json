@@ -1,0 +1,52 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Anthropic: Claude Opus 5",
+    "Anthropic: Claude Opus 5 (Fast)",
+    "Anthropic: Claude Opus 5 (batch)",
+    "Claude Opus 5",
+    "Claude-Opus-5",
+    "anthropic/claude-opus-5",
+    "anthropic/claude-opus-5-fast",
+    "anthropic/claude-opus-5:batch",
+    "bedrock/claude-opus-5",
+    "bedrock/claude-opus-5@eu-central-1",
+    "bedrock/claude-opus-5@eu-north-1",
+    "bedrock/claude-opus-5@eu-west-1",
+    "bedrock/claude-opus-5@eu-west-3",
+    "claude-opus-5",
+    "claude-opus-5-eu",
+    "claude-opus-5-eu-central-1",
+    "claude-opus-5-eu-north-1",
+    "claude-opus-5-eu-west-1",
+    "claude-opus-5-eu-west-3",
+    "claude-opus-5-fast",
+    "claude-opus-5-us",
+    "claude-opus-5:latest",
+    "vertex/claude-opus-5",
+    "vertex/claude-opus-5@eu",
+    "vertex/claude-opus-5@us"
+  ],
+  "canonical_id": "anthropic/claude-opus-5",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Claude Opus 5 from Anthropic is a highly capable AI model, focused on advanced coding, reasoning, and agentic tasks, with improved performance in multi-file code refactoring, debugging, and detail-oriented reasoning. It excels in tasks requiring long, complex reasoning chains, but is also expensive.",
+  "developer": "Anthropic",
+  "knowledge_cutoff": "2026-01-01",
+  "max_output_tokens": 128000,
+  "name": "Claude Opus 5",
+  "release_date": "2026-07-27",
+  "slug": "claude-opus-5",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "claude-opus-5-eu",
+    "claude-opus-5-eu-central-1",
+    "claude-opus-5-eu-north-1",
+    "claude-opus-5-eu-west-1",
+    "claude-opus-5-eu-west-3",
+    "claude-opus-5-fast",
+    "claude-opus-5-us"
+  ]
+}

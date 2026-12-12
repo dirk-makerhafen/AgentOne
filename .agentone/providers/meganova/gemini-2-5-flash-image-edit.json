@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gemini-2-5-flash-image-edit",
+  "provider": "meganova",
+  "provider_model_id": "gemini/gemini-2.5-flash-image-edit",
+  "provider_model_ids": [
+    "gemini/gemini-2.5-flash-image-edit"
+  ],
+  "sources": [
+    {
+      "provider": "meganova",
+      "raw_id": "gemini/gemini-2.5-flash-image-edit",
+      "source": "provider-models-api"
+    }
+  ]
+}

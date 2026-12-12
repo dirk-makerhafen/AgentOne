@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Auto route (DreamPrompting)",
+    "auto",
+    "dreamprompting-auto"
+  ],
+  "catalog_intelligence_rank": 83,
+  "catalog_size_label": "Medium",
+  "catalog_speed_rank": 7,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
+  "context_window": 131072,
+  "generated_from": "free-candidates",
+  "name": "Auto route (DreamPrompting)",
+  "slug": "dreamprompting-auto",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-docs"
+  ],
+  "tool_call": false,
+  "variants": [
+    "auto"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "abliterated-model",
+  "provider": "nano-gpt",
+  "provider_model_id": "abliteration-ai/abliterated-model",
+  "provider_model_ids": [
+    "abliteration-ai/abliterated-model"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "abliteration-ai/abliterated-model",
+      "source": "provider-models-api"
+    }
+  ]
+}

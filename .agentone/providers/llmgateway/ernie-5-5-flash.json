@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "model": "ernie-5-5-flash",
+  "name": "ERNIE 5.5 Flash Preview",
+  "provider": "llmgateway",
+  "provider_model_id": "ernie-5.5-flash-preview",
+  "provider_model_ids": [
+    "ernie-5.5-flash-preview"
+  ],
+  "sources": [
+    {
+      "provider": "llmgateway",
+      "raw_id": "ernie-5.5-flash-preview",
+      "source": "provider-models-api"
+    }
+  ]
+}

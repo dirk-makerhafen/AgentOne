@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "ScaleDown: Toolcall (free)",
-    "scaledown/toolcall:free"
-  ],
   "api_bases": [
     "https://api.kilo.ai/api/gateway",
     "https://api.kilo.ai/api/gateway/v1/models"
@@ -18,16 +14,14 @@
     ],
     "tokenizer": "Other"
   },
-  "catalog_updated_at": "2026-12-02T16:37:02Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "context_length": 1000000,
   "created": 1796133865,
-  "description": "Toolcall is a Constrained Decoding Model (CDM) from ScaleDown. ScaleDown Toolcall is constrained to the tools you supply, so it never generates text or content: it only returns the tool...",
   "generated_from": "free-candidates",
   "inference_provider_ids": [
     "scaledown"
   ],
   "isFree": true,
-  "leaderboard_rank_estimated": "~600",
   "mayTrainOnYourPrompts": true,
   "model": "toolcall",
   "pricing": {
@@ -97,8 +91,5 @@
     "context_length": 1000000,
     "is_moderated": false,
     "max_completion_tokens": 900000
-  },
-  "variants": [
-    "scaledown/toolcall:free"
-  ]
+  }
 }

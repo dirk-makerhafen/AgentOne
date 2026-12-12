@@ -1,10 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Uncensored (free)",
-    "cognitivecomputations/dolphin-mistral-24b-venice-edition:free"
-  ],
-  "attachment": false,
   "candidate_evidence": {
     "api_bases": [
       "https://openrouter.ai/api/v1"
@@ -47,44 +42,22 @@
       "cognitivecomputations/dolphin-mistral-24b-venice-edition:free"
     ]
   },
-  "canonical_id": "cognitivecomputations/dolphin-mistral-24b-venice-edition:free",
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_window": 32768,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "cost": {
     "input": 0,
     "output": 0
   },
-  "family": "mistral",
-  "knowledge_cutoff": "2025-06",
-  "last_updated": "2026-01-31",
-  "leaderboard_rank_estimated": "~475",
-  "max_output_tokens": 32768,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "dolphin-mistral-24b-venice-edition",
-  "name": "Uncensored (free)",
-  "open_weights": true,
   "provider": "openrouter",
   "provider_model_id": "cognitivecomputations/dolphin-mistral-24b-venice-edition:free",
   "provider_model_ids": [
     "cognitivecomputations/dolphin-mistral-24b-venice-edition:free"
   ],
-  "reasoning": false,
-  "release_date": "2025-07-09",
   "sources": [
     {
       "provider": "openrouter",
       "raw_id": "cognitivecomputations/dolphin-mistral-24b-venice-edition:free",
       "source": "opencode-models-api"
     }
-  ],
-  "structured_output": true,
-  "temperature": true,
-  "tool_call": false
+  ]
 }

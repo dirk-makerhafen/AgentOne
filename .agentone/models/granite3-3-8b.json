@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "granite3-3-8b",
+    "granite3.3:8b"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 131072,
+  "slug": "granite3-3-8b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

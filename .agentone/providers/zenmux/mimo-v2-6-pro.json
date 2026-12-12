@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "mimo-v2-6-pro",
+  "name": "Xiaomi: MiMo-V2.6-Pro",
+  "provider": "zenmux",
+  "provider_model_id": "xiaomi/mimo-v2.6-pro",
+  "provider_model_ids": [
+    "xiaomi/mimo-v2.6-pro"
+  ],
+  "sources": [
+    {
+      "provider": "zenmux",
+      "raw_id": "xiaomi/mimo-v2.6-pro",
+      "source": "provider-models-api"
+    }
+  ]
+}

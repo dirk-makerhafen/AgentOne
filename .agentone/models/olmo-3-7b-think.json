@@ -1,0 +1,33 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "AllenAI: Olmo 3 7B Think",
+    "allenai/olmo-3-7b-think",
+    "olmo-3-7b-think"
+  ],
+  "attachment": false,
+  "canonical_id": "allenai/olmo-3-7b-think",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 65536,
+  "last_updated": "2026-03-15",
+  "leaderboard_rank_estimated": "~630",
+  "max_output_tokens": 65536,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "AllenAI: Olmo 3 7B Think",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2025-11-22",
+  "slug": "olmo-3-7b-think",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": true,
+  "tool_call": false
+}

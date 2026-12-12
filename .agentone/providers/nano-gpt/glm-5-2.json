@@ -1,0 +1,35 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "glm-5-2",
+  "provider": "nano-gpt",
+  "provider_model_id": "z-ai/glm-5.2",
+  "provider_model_ids": [
+    "z-ai/glm-5.2",
+    "z-ai/glm-5.2:thinking",
+    "TEE/glm-5.2",
+    "TEE/glm-5.2:thinking"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "TEE/glm-5.2",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "TEE/glm-5.2:thinking",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "z-ai/glm-5.2",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "z-ai/glm-5.2:thinking",
+      "source": "provider-models-api"
+    }
+  ]
+}

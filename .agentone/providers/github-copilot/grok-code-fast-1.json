@@ -1,10 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Grok Code Fast 1",
-    "grok-code-fast-1"
-  ],
-  "attachment": false,
   "candidate_evidence": {
     "api_bases": [
       "https://api.githubcopilot.com"
@@ -44,42 +39,22 @@
       ]
     }
   },
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_window": 128000,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "cost": {
     "input": 0,
     "output": 0
   },
-  "family": "grok",
-  "knowledge_cutoff": "2025-08",
-  "last_updated": "2025-08-27",
-  "leaderboard_rank": 394,
-  "max_output_tokens": 64000,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "grok-code-fast-1",
-  "name": "Grok Code Fast 1",
-  "open_weights": false,
   "provider": "github-copilot",
   "provider_model_id": "grok-code-fast-1",
   "provider_model_ids": [
     "grok-code-fast-1"
   ],
-  "reasoning": true,
-  "release_date": "2025-08-27",
   "sources": [
     {
       "provider": "github-copilot",
       "raw_id": "grok-code-fast-1",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true
+  ]
 }

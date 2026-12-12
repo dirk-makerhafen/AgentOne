@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "IndexTTS-2",
+    "indextts-2"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2025-09-12",
+  "slug": "indextts-2",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

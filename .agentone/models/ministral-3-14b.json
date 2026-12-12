@@ -1,0 +1,41 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Ministral 3 14B Reasoning 2512",
+    "ministral-3-14b",
+    "ministral-3-14b-reasoning-2512",
+    "ministral-3:14b",
+    "mistralai/completion/models/Ministral-3-14B-Reasoning-2512"
+  ],
+  "attachment": true,
+  "canonical_id": "mistralai/completion/models/Ministral-3-14B-Reasoning-2512",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 262144,
+  "family": "ministral",
+  "knowledge_cutoff": "2025-12",
+  "last_updated": "2025-12-12",
+  "leaderboard_rank_estimated": "~240",
+  "max_output_tokens": 262144,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Ministral 3 14B Reasoning 2512",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2025-12-01",
+  "slug": "ministral-3-14b",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "ministral-3-14b-reasoning-2512"
+  ]
+}

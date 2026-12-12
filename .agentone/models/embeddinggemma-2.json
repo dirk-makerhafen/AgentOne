@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "embeddinggemma-2",
+    "embeddinggemma-2-270m",
+    "embeddinggemma-2-440m",
+    "embeddinggemma-2:270m",
+    "embeddinggemma-2:440m"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "slug": "embeddinggemma-2",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "embeddinggemma-2-270m",
+    "embeddinggemma-2-440m"
+  ]
+}

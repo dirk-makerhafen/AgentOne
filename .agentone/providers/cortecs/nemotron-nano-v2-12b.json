@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 128000,
+  "model": "nemotron-nano-v2-12b",
+  "provider": "cortecs",
+  "provider_model_id": "nemotron-nano-v2-12b",
+  "provider_model_ids": [
+    "nemotron-nano-v2-12b"
+  ],
+  "sources": [
+    {
+      "provider": "cortecs",
+      "raw_id": "nemotron-nano-v2-12b",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Faster-Whisper-Large-V3",
+    "Systran/faster-whisper-large-v3",
+    "faster-whisper-large",
+    "faster-whisper-large-v3"
+  ],
+  "canonical_id": "Systran/faster-whisper-large-v3",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "High-performance speech-to-text model optimized for fast, accurate transcription using an efficient Whisper-based architecture",
+  "name": "faster-whisper-large-v3",
+  "release_date": "2026-07-14",
+  "slug": "faster-whisper-large",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "faster-whisper-large-v3"
+  ]
+}

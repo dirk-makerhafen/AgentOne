@@ -1,0 +1,34 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "K2-Think",
+    "LLM360/K2-Think",
+    "k2-think"
+  ],
+  "attachment": false,
+  "canonical_id": "LLM360/K2-Think",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "family": "kimi-thinking",
+  "last_updated": "2025-07-26",
+  "leaderboard_rank_estimated": "~105",
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "K2-Think",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-07-26",
+  "slug": "k2-think",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": false,
+  "tool_call": false
+}

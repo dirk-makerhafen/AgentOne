@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "gpt-latest",
+  "provider": "nano-gpt",
+  "provider_model_id": "openai/gpt-latest",
+  "provider_model_ids": [
+    "openai/gpt-latest"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "openai/gpt-latest",
+      "source": "provider-models-api"
+    }
+  ]
+}

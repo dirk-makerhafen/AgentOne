@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "bodybuilder",
+  "provider": "vaaya",
+  "provider_model_id": "openrouter/bodybuilder",
+  "provider_model_ids": [
+    "openrouter/bodybuilder"
+  ],
+  "sources": [
+    {
+      "provider": "vaaya",
+      "raw_id": "openrouter/bodybuilder",
+      "source": "provider-models-api"
+    }
+  ]
+}

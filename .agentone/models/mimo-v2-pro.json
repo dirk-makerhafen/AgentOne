@@ -1,0 +1,45 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "MiMo V2 Pro",
+    "MiMo-V2-Pro",
+    "XiaomiMiMo/MiMo-V2-Pro",
+    "mimo-v2-pro",
+    "xiaomi/mimo-v2-pro",
+    "xiaomimimo/mimo-v2-pro"
+  ],
+  "attachment": false,
+  "canonical_id": "xiaomi/mimo-v2-pro",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "Xiaomi’s MiMo-V2-Pro is a flagship, >1T parameter foundation model with a 1M context window, specifically optimized for advanced agentic workflows. Highly compatible with frameworks like OpenClaw, it secures top-tier global rankings on PinchBench and ClawBench, with a perceived capability approaching Opus 4.6. Built to act as the cognitive core of intelligent systems, MiMo-V2-Pro seamlessly orchestrates complex tasks, drives engineering automation, and consistently delivers dependable real-world outcomes.",
+  "family": "mimo",
+  "interleaved": {
+    "field": "reasoning_details"
+  },
+  "knowledge_cutoff": "2025-01-01",
+  "last_updated": "2026-03-18",
+  "leaderboard_id": "mimo-v2-pro",
+  "leaderboard_rank": 130,
+  "max_output_tokens": 65536,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "MiMo-V2-Pro",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2026-03-18",
+  "slug": "mimo-v2-pro",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true
+}

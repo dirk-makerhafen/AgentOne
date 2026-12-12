@@ -1,48 +1,22 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Step-3",
-    "stepfun/step-3"
-  ],
-  "attachment": true,
-  "canonical_id": "stepfun/step-3",
-  "catalog_updated_at": "2026-12-10T05:05:27Z",
-  "context_window": 65536,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "cost": {
     "input": 0.21,
     "output": 0.57
   },
-  "knowledge_cutoff": "2025-01-01",
-  "last_updated": "2025-07-31",
-  "leaderboard_id": "step-3",
-  "leaderboard_rank": 478,
   "max_output_tokens": 64000,
-  "modalities": {
-    "input": [
-      "image",
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "step-3",
-  "name": "Step-3",
-  "open_weights": false,
   "provider": "zenmux",
   "provider_model_id": "stepfun/step-3",
   "provider_model_ids": [
     "stepfun/step-3"
   ],
-  "reasoning": true,
-  "release_date": "2025-07-31",
   "sources": [
     {
       "provider": "zenmux",
       "raw_id": "stepfun/step-3",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true
+  ]
 }

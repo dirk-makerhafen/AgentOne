@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GPT Realtime 2.1 Mini",
+    "gpt-realtime-2-1-mini",
+    "gpt-realtime-2.1-mini"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "description": "Cost-efficient variant of OpenAI's current speech-to-speech realtime model. Served via the gateway's /v1/realtime WebSocket endpoint with text and audio input/output and function calling.",
+  "name": "GPT Realtime 2.1 Mini",
+  "release_date": "2026-07-06",
+  "slug": "gpt-realtime-2-1-mini",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

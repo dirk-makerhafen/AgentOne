@@ -1,0 +1,79 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GLM 4.6",
+    "GLM 4.6 (exacto)",
+    "GLM 4.6 FP8",
+    "GLM 4.6 TEE",
+    "GLM 4.6 Thinking",
+    "GLM-4.6",
+    "TEE/glm-4.6",
+    "Z-AI/GLM 4.6",
+    "Z.AI: GLM 4.6",
+    "Z.ai: GLM 4.6",
+    "ZhipuAI/GLM-4.6",
+    "glm-4-6",
+    "glm-4-6-fp8",
+    "glm-4-6-original",
+    "glm-4-6-tee",
+    "glm-4-6-turbo",
+    "glm-4.6",
+    "hf:zai-org/GLM-4.6",
+    "novita/glm-4.6",
+    "z-ai/GLM-4.6-turbo",
+    "z-ai/GLM-4.6-turbo:thinking",
+    "z-ai/glm-4.6",
+    "z-ai/glm-4.6-original",
+    "z-ai/glm-4.6:exacto",
+    "z-ai/glm-4.6:thinking",
+    "zai-org-glm-4.6",
+    "zai-org/GLM-4.6",
+    "zai-org/GLM-4.6-FP8",
+    "zai-org/GLM-4.6-TEE",
+    "zai-org/glm-4.6",
+    "zai/GLM-4.6",
+    "zai/glm-4.6"
+  ],
+  "attachment": false,
+  "canonical_id": "zai-org/GLM-4.6",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 200000,
+  "description": "Compared with GLM-4.5, this generation brings several key improvements: Longer context window: The context window has been expanded from 128K to 200K tokens, enabling the model to handle more complex...",
+  "developer": "Zhipu AI",
+  "family": "glm",
+  "interleaved": {
+    "field": "reasoning_content"
+  },
+  "knowledge_cutoff": "2025-03",
+  "last_updated": "2025-09-30",
+  "leaderboard_id": "glm-4-6",
+  "leaderboard_rank": 174,
+  "max_output_tokens": 131072,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "glm-4.6",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-09-30",
+  "slug": "glm-4-6",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "status": "deprecated",
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "glm-4-6-fp8",
+    "glm-4-6-original",
+    "glm-4-6-tee",
+    "glm-4-6-turbo"
+  ]
+}

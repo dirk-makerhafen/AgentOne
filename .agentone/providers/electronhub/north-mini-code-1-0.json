@@ -1,14 +1,9 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "North Mini Code (ElectronHub)",
-    "north-mini-code-1-0"
-  ],
   "api_bases": [
     "https://api.electronhub.ai/v1"
   ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 50,
   "catalog_quirks": [
     {
       "body": "ElectronHub Free renews $0.25 weekly, shared across eligible freemium models. This route uses that credit balance, not the separate phone-verified :free Neutrino tier. Optional paid credits are not part of the free allowance. Two HTTP 200 completions. Failed exact-format nonce echo; coding arithmetic was correct as 42. rather than exact 42. No claim of tools, quality benchmark, or strict formatting reliability. Source: https://docs.electronhub.ai/billing/credits",
@@ -17,12 +12,8 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_size_label": "30B MoE",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_window": 256000,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank": 348,
   "model": "north-mini-code-1-0",
   "name": "North Mini Code (ElectronHub)",
   "provider": "electronhub",
@@ -88,6 +79,5 @@
       "raw_id": "https://docs.electronhub.ai/guides/openai-sdks",
       "source": "provider-docs"
     }
-  ],
-  "tool_call": false
+  ]
 }

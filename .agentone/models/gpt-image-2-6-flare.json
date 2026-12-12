@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GPT Image 2.6 Flare",
+    "OpenAI: GPT Image 2.6 Flare",
+    "OpenAI: GPT-Image-2.6-Flare",
+    "gpt-image-2-6-flare",
+    "gpt-image-2.6-flare",
+    "openai/gpt-image-2.6-flare"
+  ],
+  "canonical_id": "openai/gpt-image-2.6-flare",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "description": "GPT Image 2.6 Flare is OpenAI's speed-focused image generation and editing model, built for interactive workflows and fast iteration, returning an image in about 6 seconds at low quality. Images 2.6 adds complexity control, markup-guided edits and animated GIF output through the Image API. It accepts text and image input and returns images, and shares Sunburst's token pricing.",
+  "max_output_tokens": 4096,
+  "name": "OpenAI: GPT Image 2.6 Flare",
+  "release_date": "2026-11-04",
+  "slug": "gpt-image-2-6-flare",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

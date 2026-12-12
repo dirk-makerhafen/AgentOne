@@ -1,10 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Claude Sonnet 4.6",
-    "claude-sonnet-4.6"
-  ],
-  "attachment": true,
   "candidate_evidence": {
     "api_bases": [
       "https://api.githubcopilot.com"
@@ -47,43 +42,22 @@
       "claude-sonnet-4.6"
     ]
   },
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_window": 200000,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "cost": {
     "input": 0,
     "output": 0
   },
-  "family": "claude-sonnet",
-  "last_updated": "2026-02-17",
-  "leaderboard_id": "claude-sonnet-4-6",
-  "leaderboard_rank": 74,
-  "max_output_tokens": 32000,
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "claude-sonnet-4-6",
-  "name": "Claude Sonnet 4.6",
-  "open_weights": false,
   "provider": "github-copilot",
   "provider_model_id": "claude-sonnet-4.6",
   "provider_model_ids": [
     "claude-sonnet-4.6"
   ],
-  "reasoning": true,
-  "release_date": "2026-02-17",
   "sources": [
     {
       "provider": "github-copilot",
       "raw_id": "claude-sonnet-4.6",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true
+  ]
 }

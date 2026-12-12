@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen4-uncensored-roleplay",
+    "routerhub/qwen4-uncensored-roleplay"
+  ],
+  "canonical_id": "routerhub/qwen4-uncensored-roleplay",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2026-12-07",
+  "slug": "qwen4-uncensored-roleplay",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,14 +1,9 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "GPT-4o Mini TTS (ElectronHub)",
-    "gpt-4o-mini-tts"
-  ],
   "api_bases": [
     "https://api.electronhub.ai/v1"
   ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 220,
   "catalog_quirks": [
     {
       "body": "$0.25/week shared free credits; test account had no purchased balance. Live tested 2026-11-01. Model entries share the provider allowance; they do not each grant separate credits. https://docs.electronhub.ai/billing/credits",
@@ -17,13 +12,9 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_size_label": "TTS",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-12-02T16:37:02Z",
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~300",
   "model": "gpt-4o-mini-tts",
-  "name": "GPT-4o Mini TTS (ElectronHub)",
   "provider": "electronhub",
   "provider_model_ids": [
     "gpt-4o-mini-tts"
@@ -95,6 +86,5 @@
       "raw_id": "https://docs.electronhub.ai/guides/openai-sdks",
       "source": "provider-docs"
     }
-  ],
-  "tool_call": false
+  ]
 }

@@ -1,0 +1,62 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "@cf/qwen/qwen3.8-27b",
+    "Qwen 3.8 27B",
+    "Qwen 3.8 27B (Cloudflare Workers AI)",
+    "Qwen/Qwen3.8-27B",
+    "Qwen/Qwen3.8-27B-TEE",
+    "Qwen3.8 27B",
+    "Qwen3.8 27B (Groq)",
+    "Qwen3.8 27B (OVH)",
+    "Qwen3.8-27B",
+    "Qwen: Qwen3.8 27B",
+    "Qwen: Qwen3.8 27B (TEE)",
+    "Qwen: Qwen3.8 27B (batch)",
+    "Qwen: Qwen3.8-27B",
+    "TEE/qwen3.8-27b",
+    "deepinfra/qwen3.8-27b",
+    "hf:Qwen/Qwen3.8-27B",
+    "nebius/qwen3.8-27b",
+    "qwen/qwen3.8-27b",
+    "qwen/qwen3.8-27b:batch",
+    "qwen/qwen3.8-27b:tee",
+    "qwen/qwen3.8-27b:thinking",
+    "qwen3-8-27b",
+    "qwen3-8-27b-tee",
+    "qwen3.8-27b"
+  ],
+  "canonical_id": "qwen/qwen3.8-27b",
+  "catalog_intelligence_rank": 39,
+  "catalog_size_label": "Frontier",
+  "catalog_speed_rank": 9,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Qwen3.8 27B is an open-weight dense 27B-parameter vision-language model from Alibaba's Qwen3.8 series, with native image and video input, a 262K context window (1M with YaRN), and default-on configurable thinking. It is optimized for coding, research, and long-horizon agentic workflows.",
+  "developer": "Alibaba Qwen",
+  "knowledge_cutoff": "2025-07-01",
+  "leaderboard_id": "qwen3-8-27b",
+  "leaderboard_rank": 85,
+  "max_output_tokens": 16384,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen 3.8 27B (Cloudflare Workers AI)",
+  "release_date": "2026-08-17",
+  "slug": "qwen3-8-27b",
+  "source_names": [
+    "awesome-free-llm-apis",
+    "freellmapi-catalog",
+    "provider-models-api"
+  ],
+  "tool_call": true,
+  "variants": [
+    "qwen3-8-27b-tee"
+  ]
+}

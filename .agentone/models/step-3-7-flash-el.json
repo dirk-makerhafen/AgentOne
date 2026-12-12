@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "step-3-7-flash-el",
+    "step-3.7-flash-el"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "StepFun multimodal reasoning model with image and video input, tool calling, adjustable reasoning effort, and 256K context.\n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2026-07-09",
+  "slug": "step-3-7-flash-el",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

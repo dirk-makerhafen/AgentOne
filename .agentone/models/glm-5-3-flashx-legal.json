@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Z.ai: GLM 5.3 FlashX Legal",
+    "glm-5-3-flashx-legal",
+    "glm-5.3-flashx-legal",
+    "z-ai/glm-5.3-flashx-legal"
+  ],
+  "canonical_id": "z-ai/glm-5.3-flashx-legal",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "GLM-5.3-FlashX-Legal (GLM-Legal) is Z.ai's legal-domain variant of GLM-5.3-FlashX, a native multimodal model that accepts text, image, and video input and produces text. It adds legal-domain mid-training and post-training with reinforcement...",
+  "max_output_tokens": 131072,
+  "name": "Z.ai: GLM 5.3 FlashX Legal",
+  "release_date": "2026-11-02",
+  "slug": "glm-5-3-flashx-legal",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

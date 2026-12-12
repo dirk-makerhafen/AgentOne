@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "MiniMax: MiniMax H3 Highspeed",
+    "MiniMax: MiniMax-H3-Highspeed",
+    "minimax-h3-highspeed",
+    "minimax/minimax-h3-highspeed"
+  ],
+  "canonical_id": "minimax/minimax-h3-highspeed",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 7000,
+  "description": "MiniMax-H3-Highspeed is a faster, lower-cost tier of the omni-modal MiniMax-H3 video generation model, balancing quality and speed for everyday content creation. It produces 4-15 second clips at 480P or 768P (no 2K) with native synchronized audio. It accepts a text prompt plus optional first-frame and last-frame images, and up to 9 reference images, 3 reference videos, and 3 reference audio clips, and supports text-to-video, image-to-video, first-and-last-frame, and reference generation.",
+  "max_output_tokens": 4096,
+  "name": "MiniMax: MiniMax-H3-Highspeed",
+  "release_date": "2026-07-29",
+  "slug": "minimax-h3-highspeed",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

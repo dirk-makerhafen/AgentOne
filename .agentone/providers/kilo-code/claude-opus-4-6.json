@@ -1,12 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Anthropic: Claude Opus 4.6",
-    "anthropic/claude-opus-4.6"
-  ],
-  "attachment": true,
-  "canonical_id": "anthropic/claude-opus-4.6",
-  "catalog_updated_at": "2026-11-24T03:40:43Z",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "context_window": 1000000,
   "cost": {
     "cache_read": 0.5,
@@ -14,36 +8,23 @@
     "input": 5,
     "output": 25
   },
-  "last_updated": "2026-02-05",
-  "leaderboard_id": "claude-opus-4-6-high",
-  "leaderboard_rank": 35,
-  "max_output_tokens": 128000,
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "claude-opus-4-6",
   "name": "Anthropic: Claude Opus 4.6",
-  "open_weights": false,
   "provider": "kilo-code",
   "provider_model_id": "anthropic/claude-opus-4.6",
   "provider_model_ids": [
     "anthropic/claude-opus-4.6"
   ],
-  "reasoning": true,
-  "release_date": "2026-02-05",
   "sources": [
     {
       "provider": "kilo",
       "raw_id": "anthropic/claude-opus-4.6",
       "source": "opencode-models-api"
+    },
+    {
+      "provider": "kilo-code",
+      "raw_id": "anthropic/claude-opus-4.6",
+      "source": "provider-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true
+  ]
 }

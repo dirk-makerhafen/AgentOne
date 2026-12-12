@@ -1,0 +1,29 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "wan",
+  "provider": "fastrouter",
+  "provider_model_id": "wanx/wan-v3-0",
+  "provider_model_ids": [
+    "wanx/wan-v3-0",
+    "wanx/wan-v2-7",
+    "wanx/wan-v2-6"
+  ],
+  "sources": [
+    {
+      "provider": "fastrouter",
+      "raw_id": "wanx/wan-v2-6",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "fastrouter",
+      "raw_id": "wanx/wan-v2-7",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "fastrouter",
+      "raw_id": "wanx/wan-v3-0",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Ultramarine 1 Flash",
+    "fireworks/ultramarine-1-flash",
+    "paperinstruments/ultramarine-1-flash",
+    "ultramarine-1-flash"
+  ],
+  "canonical_id": "paperinstruments/ultramarine-1-flash",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "Ultramarine 1 Flash is an open-weight multimodal reasoning model from Paper Instruments, post-trained from GLM-5.3 Flash for knowledge work in enterprise operations, finance, law, and consulting. It supports long-context document analysis and agentic workflows.",
+  "max_output_tokens": 131000,
+  "name": "Ultramarine 1 Flash",
+  "release_date": "2026-11-12",
+  "slug": "ultramarine-1-flash",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Perplexity: Sonar",
+    "Sonar",
+    "perplexity/sonar",
+    "sonar"
+  ],
+  "attachment": true,
+  "canonical_id": "perplexity/sonar",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 127072,
+  "description": "Sonar is lightweight, affordable, fast, and simple to use — now featuring citations and the ability to customize sources. It is designed for companies seeking to integrate lightweight question-and-answer features...",
+  "family": "sonar",
+  "knowledge_cutoff": "2025-09-01",
+  "last_updated": "2025-09-01",
+  "leaderboard_rank_estimated": "~540",
+  "max_output_tokens": 25415,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Perplexity: Sonar",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2024-01-01",
+  "slug": "sonar",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": false
+}

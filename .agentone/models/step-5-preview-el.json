@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "step-5-preview-el"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1024000,
+  "description": "Step 5 Preview is StepFun's frontier reasoning model. It accepts text, image, and video input with a 1M token context, and supports parallel function calling, strict JSON Schema structured output, and adjustable reasoning effort.\n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2026-09-20",
+  "slug": "step-5-preview-el",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

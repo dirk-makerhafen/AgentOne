@@ -1,0 +1,12 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen3-Embedding-0.6B-Q8_0",
+    "qwen3-embedding-0-6b-q8-0"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "qwen3-embedding-0-6b-q8-0",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

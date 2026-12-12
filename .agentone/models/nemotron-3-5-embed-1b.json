@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "nemotron-3-5-embed-1b",
+    "nvidia/nemotron-3.5-embed-1b"
+  ],
+  "canonical_id": "nvidia/nemotron-3.5-embed-1b",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "nemotron-3-5-embed-1b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

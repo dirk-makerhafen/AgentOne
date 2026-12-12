@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "veo-3-vfast"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Veo-3 Fast is a faster and more cost effective version of Google's Veo 3. \n\nOptional parameters:\nSet the aspect ratio of the generated image (one of `16:9`, `1:1`, `9:16`). \nToggle `on` the generate audio with your video at a higher cost. \nNegative prompt on what to exclude e.g. `blur`, `low resolution`, `poor quality`. \nDuration is limited to 7 seconds. This is a text to video generation model only.",
+  "release_date": "2025-07-10",
+  "slug": "veo-3-vfast",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

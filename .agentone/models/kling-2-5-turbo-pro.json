@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "kling-2-5-turbo-pro",
+    "kling-2.5-turbo-pro"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Generate high-quality videos from text and images using Kling 2.5 Turbo Pro. \n\nOptional parameters:\n- Negative prompt. Type things to avoid in generated images\n- CFG Scale. To send a classifier-free guidance scale between 0.0 and 1.0. This is set to 0.5 as default\n- Set aspect ratio. Select from (16:9, 1:1, 9:16). It is set to 16:9 aspect ratio as default. Only works for text-to-video\n- Set Duration. Select from (5 seconds or 10 seconds) to specify video length in seconds. Set to 5 seconds as default.",
+  "release_date": "2025-09-23",
+  "slug": "kling-2-5-turbo-pro",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

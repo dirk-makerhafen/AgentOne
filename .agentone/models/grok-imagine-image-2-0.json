@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Grok Imagine Image 2.0",
+    "grok-imagine-image-2-0",
+    "grok-imagine-image-2.0",
+    "x-ai/grok-imagine-image-2-0",
+    "x-ai/grok-imagine-image-2.0",
+    "xAI: Grok Imagine Image 2.0"
+  ],
+  "canonical_id": "x-ai/grok-imagine-image-2-0",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 4096,
+  "description": "Grok Imagine Image 2.0 is xAI's quality-tier image generation and editing model, accessed through the Grok Imagine API. It generates images from text prompts with control over aspect ratio (including an automatic mode), 1K or 2K resolution, low or medium quality, and batch generation of up to 10 images per request. It supports base64 or temporary-URL output and deferred generation for long-running batches. It is proprietary and closed-weight.",
+  "last_updated": "2026-08-07",
+  "name": "xAI: Grok Imagine Image 2.0",
+  "release_date": "2026-08-11",
+  "slug": "grok-imagine-image-2-0",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

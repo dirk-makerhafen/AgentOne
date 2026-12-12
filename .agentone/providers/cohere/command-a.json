@@ -1,18 +1,9 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Command A (111B)",
-    "Command A Reasoning",
-    "Command A Reasoning (08-2025)",
-    "Command-A (03-2025)",
-    "command-a-03-2025",
-    "command-a-reasoning-08-2025"
-  ],
   "api_bases": [
     "https://api.cohere.com/v2"
   ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 93,
   "catalog_quirks": [
     {
       "body": "Cohere Command A Reasoning can spend output budget explaining its thought process on terse prompts. Use a larger max_tokens cap or a stricter no-reasoning instruction when exact short answers are required.",
@@ -21,17 +12,10 @@
       "title": "May emit reasoning prose"
     }
   ],
-  "catalog_size_label": "Small",
-  "catalog_speed_rank": 11,
-  "catalog_updated_at": "2026-11-29T15:56:47Z",
-  "context_window": 131072,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_id": "command-a-03",
-  "leaderboard_rank": 500,
-  "max_output_tokens": 8000,
   "modality_label": "Text",
   "model": "command-a",
-  "name": "Command-A (03-2025)",
   "provider": "cohere",
   "provider_model_ids": [
     "command-a-03-2025",
@@ -143,10 +127,5 @@
       "raw_id": "command-a-reasoning-08-2025",
       "source": "awesome-free-llm-apis"
     }
-  ],
-  "tool_call": true,
-  "variants": [
-    "command-a-03-2025",
-    "command-a-reasoning-08-2025"
   ]
 }

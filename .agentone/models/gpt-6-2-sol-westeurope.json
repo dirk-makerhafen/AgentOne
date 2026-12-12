@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "azure/gpt-6.2-sol@westeurope",
+    "gpt-6-2-sol-westeurope"
+  ],
+  "canonical_id": "azure/gpt-6.2-sol@westeurope",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1050000,
+  "description": "GPT-6.2 Sol balances intelligence and cost for coding agents, tool use and everyday complex work. It succeeds GPT-6.1 Sol at the same token prices with 1M context, 128K output and reasoning effort from low to max.",
+  "max_output_tokens": 128000,
+  "release_date": "2026-11-17",
+  "slug": "gpt-6-2-sol-westeurope",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "nemotron-3-nano-30b-a3b",
+  "provider": "huggingface",
+  "provider_model_id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+  "provider_model_ids": [
+    "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16"
+  ],
+  "sources": [
+    {
+      "provider": "huggingface",
+      "raw_id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+      "source": "provider-models-api"
+    }
+  ]
+}

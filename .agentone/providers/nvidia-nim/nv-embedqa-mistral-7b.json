@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "nv-embedqa-mistral-7b",
+  "provider": "nvidia-nim",
+  "provider_model_id": "nvidia/nv-embedqa-mistral-7b-v2",
+  "provider_model_ids": [
+    "nvidia/nv-embedqa-mistral-7b-v2"
+  ],
+  "sources": [
+    {
+      "provider": "nvidia-nim",
+      "raw_id": "nvidia/nv-embedqa-mistral-7b-v2",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,12 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "MiniMax: MiniMax M2.5",
-    "MiniMax: MiniMax M2.5 (free)",
-    "minimax/minimax-m2.5",
-    "minimax/minimax-m2.5:free"
-  ],
-  "attachment": false,
   "candidate_evidence": {
     "api_bases": [
       "https://api.kilo.ai/api/gateway"
@@ -54,37 +47,21 @@
       "minimax/minimax-m2.5:free"
     ]
   },
-  "canonical_id": "minimax/minimax-m2.5",
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_window": 196608,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "cost": {
     "cache_read": 0.029,
     "input": 0.25,
     "output": 1.2
   },
-  "last_updated": "2026-03-15",
-  "leaderboard_id": "minimax-m2-5",
-  "leaderboard_rank": 170,
   "max_output_tokens": 196608,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "minimax-m2-5",
   "name": "MiniMax: MiniMax M2.5",
-  "open_weights": true,
   "provider": "kilo-code",
   "provider_model_id": "minimax/minimax-m2.5",
   "provider_model_ids": [
     "minimax/minimax-m2.5",
     "minimax/minimax-m2.5:free"
   ],
-  "reasoning": true,
-  "release_date": "2026-02-12",
   "sources": [
     {
       "provider": "kilo",
@@ -96,7 +73,5 @@
       "raw_id": "minimax/minimax-m2.5:free",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true
+  ]
 }

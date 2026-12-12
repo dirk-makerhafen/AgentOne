@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen3 4B (free)",
+    "qwen/qwen3-4b:free",
+    "qwen3-4b"
+  ],
+  "attachment": false,
+  "canonical_id": "qwen/qwen3-4b:free",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 40960,
+  "family": "qwen",
+  "knowledge_cutoff": "2025-04",
+  "last_updated": "2025-07-23",
+  "max_output_tokens": 40960,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen3 4B (free)",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2025-04-30",
+  "slug": "qwen3-4b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true
+}

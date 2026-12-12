@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ByteDance: Seedance 2.5 Flash",
+    "Seedance 2.5 Flash",
+    "bytedance/seedance-2.5-flash",
+    "seedance-2-5-flash",
+    "seedance-2.5-flash"
+  ],
+  "canonical_id": "bytedance/seedance-2.5-flash",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 4096,
+  "description": "Seedance 2.5 Flash is ByteDance's faster, lower-cost version of Seedance 2.5, with results ByteDance describes as close to the flagship at nearly twice the generation speed. It generates clips of 4 to 30 seconds with native synchronized audio at 480p or 720p (no 1080p or 4K), from text, a first and last frame, or up to 20 reference images, videos, and audio clips, and supports video editing and forward or backward extension. It is billed per token on BytePlus ModelArk and suits rapid iteration, previews, and high-volume social and brand content.",
+  "last_updated": "2026-11-12",
+  "max_output_tokens": 4096,
+  "name": "ByteDance: Seedance 2.5 Flash",
+  "release_date": "2026-11-15",
+  "slug": "seedance-2-5-flash",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

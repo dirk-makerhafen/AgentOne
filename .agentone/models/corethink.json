@@ -1,0 +1,32 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "CoreThink (free)",
+    "corethink",
+    "corethink:free"
+  ],
+  "attachment": false,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 78000,
+  "last_updated": "2026-03-15",
+  "leaderboard_rank_estimated": "~330",
+  "max_output_tokens": 8192,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "CoreThink (free)",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-08-27",
+  "slug": "corethink",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true
+}

@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Upstage: Solar Pro 4",
+    "solar-pro4",
+    "upstage/solar-pro4",
+    "upstage/solar-pro4:thinking"
+  ],
+  "canonical_id": "upstage/solar-pro4",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 524288,
+  "description": "Solar Pro 4 is Upstage's cost-efficient large language model, featuring a 524K context window. It is built for long-horizon tasks and agentic workflows, with strong capabilities in office productivity, document-intensive...",
+  "max_output_tokens": 131072,
+  "name": "Upstage: Solar Pro 4",
+  "release_date": "2026-08-10",
+  "slug": "solar-pro4",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "l3-lunaris-8b",
+  "provider": "vaaya",
+  "provider_model_id": "sao10k/l3-lunaris-8b",
+  "provider_model_ids": [
+    "sao10k/l3-lunaris-8b"
+  ],
+  "sources": [
+    {
+      "provider": "vaaya",
+      "raw_id": "sao10k/l3-lunaris-8b",
+      "source": "provider-models-api"
+    }
+  ]
+}

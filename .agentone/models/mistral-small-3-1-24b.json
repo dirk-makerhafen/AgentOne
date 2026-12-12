@@ -1,0 +1,48 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Mistral Small 3.1 24B Instruct 2503",
+    "Mistral: Mistral Small 3.1 24B",
+    "chutesai/Mistral-Small-3.1-24B-Instruct-2503",
+    "mistral-small-3-1-24b",
+    "mistral-small-3-1-24b-instruct",
+    "mistral-small-3-1-24b-instruct-2503",
+    "mistralai/mistral-small-3.1-24b-instruct"
+  ],
+  "attachment": false,
+  "canonical_id": "chutesai/Mistral-Small-3.1-24B-Instruct-2503",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "description": "Mistral Small 3.1 24B Instruct is an upgraded variant of Mistral Small 3 (2501), featuring 24 billion parameters with advanced multimodal capabilities. It provides state-of-the-art performance in text-based reasoning and...",
+  "developer": "Mistral AI",
+  "family": "chutesai",
+  "last_updated": "2026-01-10",
+  "leaderboard_id": "mistral-small-3-1-24b-instruct-2503",
+  "leaderboard_rank": 433,
+  "max_output_tokens": 131072,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Mistral Small 3.1 24B Instruct 2503",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2025-12-29",
+  "slug": "mistral-small-3-1-24b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "mistral-small-3-1-24b-instruct",
+    "mistral-small-3-1-24b-instruct-2503"
+  ]
+}

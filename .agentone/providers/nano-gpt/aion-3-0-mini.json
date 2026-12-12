@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "aion-3-0-mini",
+  "provider": "nano-gpt",
+  "provider_model_id": "aion-labs/aion-3.0-mini",
+  "provider_model_ids": [
+    "aion-labs/aion-3.0-mini"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "aion-labs/aion-3.0-mini",
+      "source": "provider-models-api"
+    }
+  ]
+}

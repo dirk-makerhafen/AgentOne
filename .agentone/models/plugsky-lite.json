@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Plugsky Lite",
+    "plugsky-lite"
+  ],
+  "catalog_intelligence_rank": 50,
+  "catalog_size_label": "Gateway",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
+  "context_window": 131072,
+  "generated_from": "free-candidates",
+  "leaderboard_rank_estimated": "~480",
+  "name": "Plugsky Lite",
+  "slug": "plugsky-lite",
+  "source_names": [
+    "freellmapi-catalog"
+  ],
+  "tool_call": false
+}

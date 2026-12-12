@@ -1,0 +1,115 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "max_output_tokens": 1048576,
+  "model": "glm-5-3",
+  "provider": "requesty",
+  "provider_model_id": "inceptron/glm-5.3",
+  "provider_model_ids": [
+    "inceptron/glm-5.3",
+    "nebius/glm-5.3",
+    "relace/glm-5.3",
+    "scaleway/glm-5.3",
+    "deepinfra/glm-5.3",
+    "fireworks/glm-5.3",
+    "tensorx/glm-5.3",
+    "together/glm-5.3",
+    "zai/glm-5.3",
+    "lyceum/glm-5.3",
+    "melious/glm-5.3",
+    "mistral/glm-5-3",
+    "sference/glm-5.3",
+    "tencent/glm-5.3",
+    "bedrock/glm-5.3@us-east-1",
+    "bedrock/glm-5.3@us-east-2",
+    "bedrock/glm-5.3@us-west-2"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "bedrock/glm-5.3@us-east-1",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "bedrock/glm-5.3@us-east-2",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "bedrock/glm-5.3@us-west-2",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "deepinfra/glm-5.3",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "fireworks/glm-5.3",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "inceptron/glm-5.3",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "lyceum/glm-5.3",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "melious/glm-5.3",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "mistral/glm-5-3",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "nebius/glm-5.3",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "relace/glm-5.3",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "scaleway/glm-5.3",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "sference/glm-5.3",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "tencent/glm-5.3",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "tensorx/glm-5.3",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "together/glm-5.3",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "zai/glm-5.3",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Hy-MT2-30B-A3B",
+    "Tencent: Hy-MT2-30B-A3B",
+    "hy-mt2-30b-a3b",
+    "tencent/hy-mt2-30b-a3b"
+  ],
+  "canonical_id": "tencent/hy-mt2-30b-a3b",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 8192,
+  "description": "Hy-MT2-30B-A3B is Tencent's flagship translation model in the Hy-MT2 family. It supports 33 language pairs and five Chinese dialect and minority-language pairs, with workflows for structured, delimiter-based, contextual, glossary-based, and...",
+  "max_output_tokens": 4096,
+  "name": "Tencent: Hy-MT2-30B-A3B",
+  "release_date": "2026-08-20",
+  "slug": "hy-mt2-30b-a3b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

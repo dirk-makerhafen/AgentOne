@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Beam Contributor",
+    "Reflection: Beam 1.0 Contributor",
+    "beam-contributor",
+    "reflection/beam-contributor"
+  ],
+  "canonical_id": "reflection/beam-contributor",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "Beam 1.0 Contributor is Reflection's Beam reasoning model for coding and agentic workflows, offered free under contributor terms: Reflection may use prompts and outputs to improve its models.",
+  "knowledge_cutoff": "2026-06-30",
+  "last_updated": "2026-12-01",
+  "max_output_tokens": 131072,
+  "name": "Reflection: Beam 1.0 Contributor",
+  "release_date": "2026-12-01",
+  "slug": "beam-contributor",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

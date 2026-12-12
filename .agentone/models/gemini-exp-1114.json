@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "gemini-exp-1114",
+    "google/gemini-exp-1114"
+  ],
+  "canonical_id": "google/gemini-exp-1114",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "slug": "gemini-exp-1114",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

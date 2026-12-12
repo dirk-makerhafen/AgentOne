@@ -1,0 +1,21 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "cost": {
+    "input": 0.85,
+    "output": 3.4
+  },
+  "model": "switchpoint-router",
+  "provider": "kilo-code",
+  "provider_model_id": "switchpoint/router",
+  "provider_model_ids": [
+    "switchpoint/router"
+  ],
+  "sources": [
+    {
+      "provider": "kilo",
+      "raw_id": "switchpoint/router",
+      "source": "opencode-models-api"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Inkling 2 Small",
+    "TEE/inkling-2-small",
+    "Thinking Machines: Inkling 2 Small",
+    "Tinker Inkling 2 Small",
+    "inkling-2-small",
+    "inkling-2-small:latest",
+    "nebius/inkling-2-small",
+    "thinkingmachines/Inkling-2-Small",
+    "thinkingmachines/inkling-2-small"
+  ],
+  "canonical_id": "thinkingmachines/Inkling-2-Small",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 65536,
+  "description": "Inkling 2 Small is Thinking Machines Lab's second-generation open-weights model, a 594B-parameter mixture-of-experts (17B active) that reasons across text and images, served with a 65,536 token context window. Supports tools and streaming.",
+  "knowledge_cutoff": "2026-01-01",
+  "max_output_tokens": 32768,
+  "name": "Tinker Inkling 2 Small",
+  "release_date": "2026-11-13",
+  "slug": "inkling-2-small",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

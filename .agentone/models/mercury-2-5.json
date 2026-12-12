@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Inception: Mercury 2.5",
+    "inception/mercury-2.5-preview",
+    "mercury-2-5",
+    "mercury-2.5"
+  ],
+  "canonical_id": "inception/mercury-2.5-preview",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 260000,
+  "description": "Mercury 2.5",
+  "name": "Inception: Mercury 2.5",
+  "release_date": "2026-09-01",
+  "slug": "mercury-2-5",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

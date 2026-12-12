@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "FastRouter: Auto",
+    "fastrouter-auto",
+    "fastrouter/auto"
+  ],
+  "canonical_id": "fastrouter/auto",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 1000000,
+  "description": "fastrouter/auto is an enhanced meta-model that intelligently routes each prompt to the best-fit model from dozens of options — optimizing for quality, contextual relevance, and cost. You will be billed at the exact rate of the selected model, with full transparency in the Activity page and response metadata. With improved query understanding and a next-gen selection engine, Auto delivers sharper routing decisions and more consistent outputs — making it the most reliable way to get started.",
+  "max_output_tokens": 1000000,
+  "name": "FastRouter: Auto",
+  "release_date": "2026-01-01",
+  "slug": "fastrouter-auto",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

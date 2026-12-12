@@ -1,0 +1,38 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "CrucibleLab/L3.3-70B-Loki-V2.0",
+    "L3.3 70B Loki v2.0",
+    "l3-3-70b-loki",
+    "l3-3-70b-loki-v2-0"
+  ],
+  "attachment": false,
+  "canonical_id": "CrucibleLab/L3.3-70B-Loki-V2.0",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 16384,
+  "family": "llama",
+  "last_updated": "2026-01-22",
+  "leaderboard_rank_estimated": "~320",
+  "max_output_tokens": 16384,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "L3.3 70B Loki v2.0",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2026-01-22",
+  "slug": "l3-3-70b-loki",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": false,
+  "tool_call": false,
+  "variants": [
+    "l3-3-70b-loki-v2-0"
+  ]
+}

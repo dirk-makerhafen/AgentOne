@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Alibaba-Wan-2.6-T2V",
+    "Alibaba/wan2.6-t2v",
+    "wan2-6-t2v"
+  ],
+  "canonical_id": "Alibaba/wan2.6-t2v",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Alibaba Wan 2.6 Flash - Fast text-to-video generation. Supports 2-15 seconds at 720p/1080p.",
+  "name": "Alibaba-Wan-2.6-T2V",
+  "release_date": "2026-02-25",
+  "slug": "wan2-6-t2v",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

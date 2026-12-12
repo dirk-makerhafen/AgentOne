@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "infinite-small",
+  "provider": "synthetic",
+  "provider_model_id": "infinite:small:vision",
+  "provider_model_ids": [
+    "infinite:small:vision"
+  ],
+  "sources": [
+    {
+      "provider": "synthetic",
+      "raw_id": "infinite:small:vision",
+      "source": "provider-models-api"
+    }
+  ]
+}

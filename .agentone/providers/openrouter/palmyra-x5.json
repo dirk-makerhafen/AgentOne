@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "palmyra-x5",
+  "provider": "openrouter",
+  "provider_model_id": "writer/palmyra-x5",
+  "provider_model_ids": [
+    "writer/palmyra-x5"
+  ],
+  "sources": [
+    {
+      "provider": "openrouter",
+      "raw_id": "writer/palmyra-x5",
+      "source": "provider-models-api"
+    }
+  ]
+}

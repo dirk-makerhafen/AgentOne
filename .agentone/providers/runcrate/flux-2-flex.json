@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "flux-2-flex",
+  "provider": "runcrate",
+  "provider_model_id": "black-forest-labs/FLUX.2-flex",
+  "provider_model_ids": [
+    "black-forest-labs/FLUX.2-flex"
+  ],
+  "sources": [
+    {
+      "provider": "runcrate",
+      "raw_id": "black-forest-labs/FLUX.2-flex",
+      "source": "provider-models-api"
+    }
+  ]
+}

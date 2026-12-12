@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 131100,
+  "model": "minimax-m2-5-highspeed",
+  "name": "MiniMax M2.5-highspeed",
+  "provider": "jiekou",
+  "provider_model_id": "minimax/minimax-m2.5-highspeed",
+  "provider_model_ids": [
+    "minimax/minimax-m2.5-highspeed"
+  ],
+  "sources": [
+    {
+      "provider": "jiekou",
+      "raw_id": "minimax/minimax-m2.5-highspeed",
+      "source": "provider-models-api"
+    }
+  ]
+}

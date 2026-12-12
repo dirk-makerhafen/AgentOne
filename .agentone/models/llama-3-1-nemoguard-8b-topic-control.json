@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Llama 3.1 NemoGuard 8B Topic Control (NVIDIA NIM)",
+    "llama-3-1-nemoguard-8b-topic-control",
+    "nvidia/llama-3.1-nemoguard-8b-topic-control"
+  ],
+  "canonical_id": "nvidia/llama-3.1-nemoguard-8b-topic-control",
+  "catalog_intelligence_rank": 103,
+  "catalog_size_label": "Small",
+  "catalog_speed_rank": 9,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "leaderboard_rank_estimated": "~610",
+  "name": "Llama 3.1 NemoGuard 8B Topic Control (NVIDIA NIM)",
+  "slug": "llama-3-1-nemoguard-8b-topic-control",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-models-api"
+  ],
+  "tool_call": false
+}

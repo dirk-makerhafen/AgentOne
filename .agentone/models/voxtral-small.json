@@ -1,0 +1,30 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Voxtral Small",
+    "Voxtral Small 2507",
+    "voxtral-small",
+    "voxtral-small-2507",
+    "voxtral-small-latest",
+    "voxtral-small:latest"
+  ],
+  "catalog_intelligence_rank": 101,
+  "catalog_size_label": "Small",
+  "catalog_speed_rank": 7,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32768,
+  "description": "Voxtral Small is a multimodal model with audio input, combining advanced speech capabilities with strong text performance for transcription, translation, and audio understanding.",
+  "leaderboard_rank_estimated": "~420",
+  "max_output_tokens": 32000,
+  "name": "Voxtral Small 2507",
+  "release_date": "2026-02-02",
+  "slug": "voxtral-small",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-models-api"
+  ],
+  "tool_call": true,
+  "variants": [
+    "voxtral-small-2507"
+  ]
+}

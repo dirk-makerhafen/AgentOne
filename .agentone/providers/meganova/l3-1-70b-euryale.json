@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "l3-1-70b-euryale",
+  "provider": "meganova",
+  "provider_model_id": "Sao10K/L3.1-70B-Euryale-v2.2",
+  "provider_model_ids": [
+    "Sao10K/L3.1-70B-Euryale-v2.2"
+  ],
+  "sources": [
+    {
+      "provider": "meganova",
+      "raw_id": "Sao10K/L3.1-70B-Euryale-v2.2",
+      "source": "provider-models-api"
+    }
+  ]
+}

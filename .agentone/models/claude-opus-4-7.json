@@ -1,0 +1,48 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Anthropic: Claude Opus 4.7",
+    "Claude Opus 4.7",
+    "Claude-Opus-4.7",
+    "anthropic/claude-opus-4-7",
+    "anthropic/claude-opus-4.7",
+    "anthropic/claude-opus-4.7:thinking",
+    "bedrock/claude-opus-4-7",
+    "bedrock/claude-opus-4-7@eu-central-1",
+    "bedrock/claude-opus-4-7@eu-north-1",
+    "bedrock/claude-opus-4-7@eu-west-1",
+    "bedrock/claude-opus-4-7@eu-west-3",
+    "claude-opus-4-7",
+    "claude-opus-4-7-eu",
+    "claude-opus-4-7-eu-central-1",
+    "claude-opus-4-7-eu-north-1",
+    "claude-opus-4-7-eu-west-1",
+    "claude-opus-4-7-eu-west-3",
+    "claude-opus-4-7-us",
+    "claude-opus-4.7",
+    "vertex/claude-opus-4-7",
+    "vertex/claude-opus-4-7@eu",
+    "vertex/claude-opus-4-7@us"
+  ],
+  "canonical_id": "anthropic/claude-opus-4-7",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Claude Opus 4.7 from Anthropic is a highly capable AI model, focused on advanced coding, reasoning, and agentic tasks, with improved performance in multi-file code refactoring, debugging, and detail-oriented reasoning. It excels in tasks requiring long, complex reasoning chains, but is also expensive.",
+  "developer": "Anthropic",
+  "knowledge_cutoff": "2026-01-01",
+  "max_output_tokens": 128000,
+  "name": "Claude Opus 4.7",
+  "release_date": "2026-04-16",
+  "slug": "claude-opus-4-7",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "claude-opus-4-7-eu",
+    "claude-opus-4-7-eu-central-1",
+    "claude-opus-4-7-eu-north-1",
+    "claude-opus-4-7-eu-west-1",
+    "claude-opus-4-7-eu-west-3",
+    "claude-opus-4-7-us"
+  ]
+}

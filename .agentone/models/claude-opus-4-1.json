@@ -1,0 +1,52 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Anthropic: Claude Opus 4.1",
+    "Anthropic: Claude Opus 4.1 (20250805)",
+    "Claude Opus 4.1",
+    "Claude Opus 4.1 (latest)",
+    "Claude-Opus-4.1",
+    "anthropic/claude-opus-4-1",
+    "anthropic/claude-opus-4.1",
+    "claude-opus-4-1",
+    "claude-opus-4-1-20250805",
+    "claude-opus-4-1-20250805-thinking"
+  ],
+  "attachment": true,
+  "canonical_id": "anthropic/claude-opus-4.1",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 200000,
+  "description": "Claude Opus 4.1, a direct replacement for Opus 4, excels in real-world coding and agentic tasks with enhanced performance and precision. It autonomously handles complex, end-to-end development tasks, adapting to user styles while maintaining high-quality output, particularly in frontend code generation and intricate logic. With superior long-horizon task management and problem-solving, it serves as an ideal virtual collaborator for sustained reasoning and multi-step actions. Opus 4.1 also boosts AI agent capabilities, enabling accurate execution of complex tasks and shining in agentic search, research, content creation, and context management for comprehensive insights and high-quality summarization.",
+  "developer": "Anthropic",
+  "family": "claude-opus",
+  "knowledge_cutoff": "2025-03",
+  "last_updated": "2025-08-05",
+  "leaderboard_id": "claude-opus-4-1-20250805",
+  "leaderboard_rank": 152,
+  "max_output_tokens": 32000,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "claude-opus-4-1-20250805",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-08-05",
+  "slug": "claude-opus-4-1",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "claude-opus-4-1-20250805",
+    "claude-opus-4-1-20250805-thinking"
+  ]
+}

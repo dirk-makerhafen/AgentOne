@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "TheDrummer Behemoth-128B-v3-Q4 K M (AI Horde)",
+    "koboldcpp/TheDrummer_Behemoth-128B-v3-Q4_K_M",
+    "thedrummer-behemoth-128b-v3-q4-k-m"
+  ],
+  "catalog_intelligence_rank": 101,
+  "catalog_size_label": "Small",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
+  "generated_from": "free-candidates",
+  "leaderboard_rank_estimated": "~390",
+  "name": "TheDrummer Behemoth-128B-v3-Q4 K M (AI Horde)",
+  "slug": "thedrummer-behemoth-128b-v3-q4-k-m",
+  "source_names": [
+    "freellmapi-catalog"
+  ],
+  "tool_call": false,
+  "variants": [
+    "koboldcpp/TheDrummer_Behemoth-128B-v3-Q4_K_M"
+  ]
+}

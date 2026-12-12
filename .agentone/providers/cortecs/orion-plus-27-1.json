@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "orion-plus-27-1",
+  "provider": "cortecs",
+  "provider_model_id": "orion-plus-27.1",
+  "provider_model_ids": [
+    "orion-plus-27.1"
+  ],
+  "sources": [
+    {
+      "provider": "cortecs",
+      "raw_id": "orion-plus-27.1",
+      "source": "provider-models-api"
+    }
+  ]
+}

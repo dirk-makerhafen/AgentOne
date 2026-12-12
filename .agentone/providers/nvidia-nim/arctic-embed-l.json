@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "arctic-embed-l",
+  "provider": "nvidia-nim",
+  "provider_model_id": "snowflake/arctic-embed-l",
+  "provider_model_ids": [
+    "snowflake/arctic-embed-l"
+  ],
+  "sources": [
+    {
+      "provider": "nvidia-nim",
+      "raw_id": "snowflake/arctic-embed-l",
+      "source": "provider-models-api"
+    }
+  ]
+}

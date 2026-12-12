@@ -1,0 +1,32 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "grok-code-fast-1-optimized",
+    "x-ai/grok-code-fast-1:optimized:free",
+    "xAI: Grok Code Fast 1 Optimized (experimental, free)"
+  ],
+  "attachment": false,
+  "canonical_id": "x-ai/grok-code-fast-1:optimized:free",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 256000,
+  "last_updated": "2026-03-15",
+  "max_output_tokens": 10000,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "xAI: Grok Code Fast 1 Optimized (experimental, free)",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2025-08-27",
+  "slug": "grok-code-fast-1-optimized",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true
+}

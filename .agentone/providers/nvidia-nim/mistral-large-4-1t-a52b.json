@@ -1,8 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "mistralai/mistral-large-4-1t-a52b"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://integrate.api.nvidia.com/v1"
@@ -61,7 +58,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 50,
   "catalog_quirks": [
     {
       "body": "NVIDIA NIM replaced its depleting trial credits with a recurring per-account rate limit (40 RPM default, varies by model), verified June 2026. The trial ToS still scopes usage to evaluation/prototyping, not production.",
@@ -76,12 +72,8 @@
       "title": "Evaluation-only free access"
     }
   ],
-  "catalog_size_label": "—",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-12-01T01:30:13Z",
-  "leaderboard_rank_estimated": "~150",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "model": "mistral-large-4-1t-a52b",
-  "name": "mistralai/mistral-large-4-1t-a52b",
   "premium_since": "2026-10-30T08:32:08.411Z",
   "provider": "nvidia-nim",
   "provider_model_id": "mistralai/mistral-large-4-1t-a52b",
@@ -95,6 +87,5 @@
       "raw_id": "mistralai/mistral-large-4-1t-a52b",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

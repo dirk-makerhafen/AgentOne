@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "paraphrase-multilingual",
+    "paraphrase-multilingual-278m",
+    "paraphrase-multilingual:278m"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "slug": "paraphrase-multilingual",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "paraphrase-multilingual-278m"
+  ]
+}

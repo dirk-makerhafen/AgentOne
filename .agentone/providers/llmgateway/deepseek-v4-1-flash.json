@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1050000,
+  "model": "deepseek-v4-1-flash",
+  "provider": "llmgateway",
+  "provider_model_id": "deepseek-v4.1-flash-1017",
+  "provider_model_ids": [
+    "deepseek-v4.1-flash-1017",
+    "deepseek-v4.1-flash-abliterated",
+    "deepseek-v4.1-flash",
+    "deepseek-v4.1-flash-latest"
+  ],
+  "sources": [
+    {
+      "provider": "llmgateway",
+      "raw_id": "deepseek-v4.1-flash",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "llmgateway",
+      "raw_id": "deepseek-v4.1-flash-1017",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "llmgateway",
+      "raw_id": "deepseek-v4.1-flash-abliterated",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "llmgateway",
+      "raw_id": "deepseek-v4.1-flash-latest",
+      "source": "provider-models-api"
+    }
+  ]
+}

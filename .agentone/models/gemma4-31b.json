@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "TEE/gemma4-31b",
+    "TEE/gemma4-31b:thinking",
+    "gemma4-31b",
+    "gemma4:31b"
+  ],
+  "canonical_id": "TEE/gemma4-31b",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "release_date": "2026-12-12",
+  "slug": "gemma4-31b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

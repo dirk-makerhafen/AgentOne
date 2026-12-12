@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "model": "inkling-2-small",
+  "name": "Inkling 2 Small",
+  "provider": "llmgateway",
+  "provider_model_id": "inkling-2-small",
+  "provider_model_ids": [
+    "inkling-2-small"
+  ],
+  "sources": [
+    {
+      "provider": "llmgateway",
+      "raw_id": "inkling-2-small",
+      "source": "provider-models-api"
+    }
+  ]
+}

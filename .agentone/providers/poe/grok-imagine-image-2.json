@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "grok-imagine-image-2",
+  "provider": "poe",
+  "provider_model_id": "grok-imagine-image-2",
+  "provider_model_ids": [
+    "grok-imagine-image-2"
+  ],
+  "sources": [
+    {
+      "provider": "poe",
+      "raw_id": "grok-imagine-image-2",
+      "source": "provider-models-api"
+    }
+  ]
+}

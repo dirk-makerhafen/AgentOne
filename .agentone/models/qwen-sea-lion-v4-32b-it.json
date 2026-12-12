@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "aisingapore/qwen-sea-lion-v4-32b-it",
+    "qwen-sea-lion-v4-32b-it"
+  ],
+  "canonical_id": "aisingapore/qwen-sea-lion-v4-32b-it",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2026-10-15",
+  "slug": "qwen-sea-lion-v4-32b-it",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

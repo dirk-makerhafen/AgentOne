@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Impish LLAMA 4B (AI Horde)",
+    "aphrodite/SicariusSicariiStuff/Impish_LLAMA_4B",
+    "impish-llama-4b"
+  ],
+  "catalog_intelligence_rank": 99,
+  "catalog_size_label": "Small",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
+  "generated_from": "free-candidates",
+  "leaderboard_rank_estimated": "~620",
+  "name": "Impish LLAMA 4B (AI Horde)",
+  "slug": "impish-llama-4b",
+  "source_names": [
+    "freellmapi-catalog"
+  ],
+  "tool_call": false,
+  "variants": [
+    "aphrodite/SicariusSicariiStuff/Impish_LLAMA_4B"
+  ]
+}

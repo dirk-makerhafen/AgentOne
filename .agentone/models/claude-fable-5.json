@@ -1,0 +1,33 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Anthropic: Claude Fable 5",
+    "Anthropic: Claude Fable 5 ($$$$)",
+    "Claude Fable 5",
+    "Claude-Fable-5",
+    "anthropic/claude-fable-5",
+    "bedrock/claude-fable-5@us-east-1",
+    "claude-fable-5",
+    "claude-fable-5-eu",
+    "claude-fable-5-us-east-1",
+    "vertex/claude-fable-5",
+    "vertex/claude-fable-5@eu"
+  ],
+  "canonical_id": "anthropic/claude-fable-5",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Claude Fable 5 from Anthropic is the next-generation Claude model, delivering major advances in coding, reasoning, and agentic tasks. It excels in tasks requiring long, complex reasoning chains, but is also expensive.",
+  "developer": "Anthropic",
+  "knowledge_cutoff": "2026-01-01",
+  "max_output_tokens": 128000,
+  "name": "Claude Fable 5",
+  "release_date": "2026-06-09",
+  "slug": "claude-fable-5",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "claude-fable-5-eu",
+    "claude-fable-5-us-east-1"
+  ]
+}

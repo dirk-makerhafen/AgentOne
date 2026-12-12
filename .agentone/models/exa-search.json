@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "exa-search"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Exa-Search runs Exa's web search, similar-page search, page contents and code search, and returns the results directly. For a written answer, use https://poe.com/Exa-Answer or https://poe.com/Exa-Research. File upload is not supported.\n\nOperations\n- Web Search: Auto, Lite, Deep Lite or Deep, with category, domain and published-date filters\n- Find Similar Pages: pages like a URL you send\n- Get Page Contents: text, highlights or a summary for the URLs you send, one per line\n- Code Search: code examples and documentation for a query\n\nLite is the fastest and lowest priced search; it takes no summary, page age or subpages.\n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2025-11-26",
+  "slug": "exa-search",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

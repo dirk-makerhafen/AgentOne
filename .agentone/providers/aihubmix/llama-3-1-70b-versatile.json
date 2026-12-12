@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "llama-3-1-70b-versatile",
+  "provider": "aihubmix",
+  "provider_model_id": "llama-3.1-70b-versatile",
+  "provider_model_ids": [
+    "llama-3.1-70b-versatile"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "llama-3.1-70b-versatile",
+      "source": "provider-models-api"
+    }
+  ]
+}

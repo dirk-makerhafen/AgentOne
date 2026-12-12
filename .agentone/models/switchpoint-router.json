@@ -1,0 +1,32 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Switchpoint Router",
+    "switchpoint-router",
+    "switchpoint/router"
+  ],
+  "attachment": false,
+  "canonical_id": "switchpoint/router",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 131072,
+  "last_updated": "2026-03-15",
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Switchpoint Router",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2025-07-12",
+  "slug": "switchpoint-router",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": true,
+  "tool_call": false
+}

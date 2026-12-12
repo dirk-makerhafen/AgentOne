@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Gemma 4 26B IT",
-    "gemma-4-26b-a4b-it"
-  ],
   "candidate_evidence": {
     "aliases": [
       "Gemma 4 26B A4B"
@@ -63,22 +59,8 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 73,
-  "catalog_size_label": "Large",
-  "catalog_speed_rank": 4,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "context_window": 32768,
-  "leaderboard_id": "gemma-4-26b-a4b",
-  "leaderboard_rank": 198,
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "gemma-4-26b-a4b-it",
   "name": "Gemma 4 26B IT",
   "provider": "google-gemini",
@@ -93,6 +75,5 @@
       "raw_id": "gemma-4-26b-a4b-it",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

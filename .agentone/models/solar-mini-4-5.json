@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Upstage: Solar Mini 4.5",
+    "solar-mini-4-5",
+    "upstage/solar-mini-4-5",
+    "upstage/solar-mini-4-5:thinking"
+  ],
+  "canonical_id": "upstage/solar-mini-4-5",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 524288,
+  "description": "Solar Mini 4.5 is Upstage's compact language model, built on a proprietary mixture-of-experts architecture with 34B total and 3B active parameters and a 524K context window. It is a step...",
+  "max_output_tokens": 131072,
+  "name": "Upstage: Solar Mini 4.5",
+  "release_date": "2026-11-24",
+  "slug": "solar-mini-4-5",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:05:06Z",
+  "model": "aihubmix-auto",
+  "provider": "aihubmix",
+  "provider_model_id": "auto",
+  "provider_model_ids": [
+    "auto"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "auto",
+      "source": "provider-models-api"
+    }
+  ]
+}

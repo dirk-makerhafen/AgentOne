@@ -1,0 +1,29 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gpt-4o-mini",
+  "provider": "aihubmix",
+  "provider_model_id": "gpt-4o-mini-2024-07-18",
+  "provider_model_ids": [
+    "gpt-4o-mini-2024-07-18",
+    "gpt-4o-mini",
+    "gpt-4o-mini-global"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "gpt-4o-mini",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "aihubmix",
+      "raw_id": "gpt-4o-mini-2024-07-18",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "aihubmix",
+      "raw_id": "gpt-4o-mini-global",
+      "source": "provider-models-api"
+    }
+  ]
+}

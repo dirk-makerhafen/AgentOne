@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "l3-3-ms-nevoria-70b",
+  "provider": "meganova",
+  "provider_model_id": "Steelskull/L3.3-MS-Nevoria-70b",
+  "provider_model_ids": [
+    "Steelskull/L3.3-MS-Nevoria-70b"
+  ],
+  "sources": [
+    {
+      "provider": "meganova",
+      "raw_id": "Steelskull/L3.3-MS-Nevoria-70b",
+      "source": "provider-models-api"
+    }
+  ]
+}

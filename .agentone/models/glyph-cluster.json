@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Glyph Cluster",
+    "glyph-cluster",
+    "stealth/glyph-cluster"
+  ],
+  "canonical_id": "stealth/glyph-cluster",
+  "catalog_intelligence_rank": 50,
+  "catalog_size_label": "Gateway",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 256000,
+  "description": "Glyph Cluster is an anonymous reasoning model in early access. Prompts and outputs will be retained by the provider.",
+  "leaderboard_rank_estimated": "~400",
+  "max_output_tokens": 256000,
+  "name": "Glyph Cluster",
+  "release_date": "2026-10-07",
+  "slug": "glyph-cluster",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-models-api"
+  ],
+  "tool_call": false
+}

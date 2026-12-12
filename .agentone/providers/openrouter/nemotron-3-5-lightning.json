@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Nemotron 3.5 Lightning (free)",
-    "nvidia/nemotron-3.5-lightning:free"
-  ],
   "candidate_evidence": {
     "aliases": [
       "NVIDIA: Nemotron 3.5 Lightning (free)"
@@ -228,7 +224,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 81,
   "catalog_quirks": [
     {
       "body": "OpenRouter’s :free daily cap (50/day, or 1000/day once you have ever bought $10 of credits) is shared across ALL :free models on the account, not per model. Per-row rpd values here are therefore optimistic; the router’s cooldown handling absorbs the shared 429s.",
@@ -237,11 +232,7 @@
       "title": "Daily :free cap is account-wide"
     }
   ],
-  "catalog_size_label": "Medium",
-  "catalog_speed_rank": 2,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
-  "context_window": 1048576,
-  "leaderboard_rank_estimated": "~365",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "model": "nemotron-3-5-lightning",
   "name": "Nemotron 3.5 Lightning (free)",
   "premium_since": "2026-08-14T16:57:07.000Z",
@@ -257,6 +248,5 @@
       "raw_id": "nvidia/nemotron-3.5-lightning:free",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true
+  ]
 }

@@ -1,0 +1,40 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Grok 4.1 Fast",
+    "grok-41",
+    "grok-41-fast"
+  ],
+  "attachment": true,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "developer": "xAI",
+  "family": "grok",
+  "knowledge_cutoff": "2025-07",
+  "last_updated": "2026-03-12",
+  "leaderboard_rank": 248,
+  "max_output_tokens": 30000,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Grok 4.1 Fast",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2025-12-01",
+  "slug": "grok-41",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "grok-41-fast"
+  ]
+}

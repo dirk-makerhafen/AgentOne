@@ -1,0 +1,41 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemini 4 Neon",
+    "Gemini-4-Neon",
+    "Google: Gemini 4 Neon",
+    "Google: Gemini 4 Neon (Fast)",
+    "Google: Gemini 4 Neon (batch)",
+    "gemini-4-neon",
+    "gemini-4-neon-eu",
+    "gemini-4-neon-fast",
+    "gemini-4-neon-us",
+    "gemini-4-neon:latest",
+    "gemini/gemini-4-neon",
+    "google/gemini-4-neon",
+    "google/gemini-4-neon-fast",
+    "google/gemini-4-neon:batch",
+    "vertex/gemini-4-neon",
+    "vertex/gemini-4-neon@eu",
+    "vertex/gemini-4-neon@us"
+  ],
+  "canonical_id": "google/gemini-4-neon",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "Gemini 4 Neon",
+  "developer": "Google",
+  "knowledge_cutoff": "2026-03-01",
+  "last_updated": "2026-11-18",
+  "max_output_tokens": 65536,
+  "name": "Gemini 4 Neon",
+  "release_date": "2026-11-19",
+  "slug": "gemini-4-neon",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "gemini-4-neon-eu",
+    "gemini-4-neon-fast",
+    "gemini-4-neon-us"
+  ]
+}

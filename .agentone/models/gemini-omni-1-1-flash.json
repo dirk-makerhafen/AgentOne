@@ -1,0 +1,21 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemini Omni 1.1 Flash",
+    "Google: Gemini Omni 1.1 Flash",
+    "gemini-omni-1-1-flash",
+    "gemini-omni-1.1-flash",
+    "google/gemini-omni-1.1-flash"
+  ],
+  "canonical_id": "google/gemini-omni-1.1-flash",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "Gemini Omni 1.1 Flash is Google's high-performance multimodal video generation and editing model, built on native multimodality (processing text, image, audio, and video simultaneously), conversational editing via the Interactions API, and world knowledge combining physics understanding with Gemini's broader knowledge. It generates 3-10 second video clips with audio at up to 4K (upscaled), supports text-to-video, image-to-video, first/last frame interpolation, subject and video reference conditioning, and stateful multi-turn editing and extension up to a cumulative 40 seconds. All outputs carry SynthID watermarking.",
+  "max_output_tokens": 57920,
+  "name": "Google: Gemini Omni 1.1 Flash",
+  "release_date": "2025-08-27",
+  "slug": "gemini-omni-1-1-flash",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

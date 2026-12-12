@@ -1,16 +1,11 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "meta-llama/llama-3.2-3b-instruct:free"
-  ],
   "api_bases": [
     "https://aihubmix.com/v1/models"
   ],
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "created": 1626777600,
   "generated_from": "free-candidates",
-  "leaderboard_id": "llama-3-2-3b-instruct",
-  "leaderboard_rank": 593,
   "model": "llama-3-2-3b",
   "object": "model",
   "owned_by": "Meta",
@@ -34,8 +29,5 @@
       "raw_id": "meta-llama/llama-3.2-3b-instruct:free",
       "source": "provider-models-api"
     }
-  ],
-  "variants": [
-    "meta-llama/llama-3.2-3b-instruct:free"
   ]
 }

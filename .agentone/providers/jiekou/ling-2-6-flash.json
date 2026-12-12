@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "ling-2-6-flash",
+  "provider": "jiekou",
+  "provider_model_id": "inclusionai/ling-2.6-flash",
+  "provider_model_ids": [
+    "inclusionai/ling-2.6-flash"
+  ],
+  "sources": [
+    {
+      "provider": "jiekou",
+      "raw_id": "inclusionai/ling-2.6-flash",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "seedream-5-0-lite",
+  "name": "Bytedance-Seedream-5.0-Lite",
+  "provider": "meganova",
+  "provider_model_id": "Bytedance/seedream-5-0-lite-260128",
+  "provider_model_ids": [
+    "Bytedance/seedream-5-0-lite-260128"
+  ],
+  "sources": [
+    {
+      "provider": "meganova",
+      "raw_id": "Bytedance/seedream-5-0-lite-260128",
+      "source": "provider-models-api"
+    }
+  ]
+}

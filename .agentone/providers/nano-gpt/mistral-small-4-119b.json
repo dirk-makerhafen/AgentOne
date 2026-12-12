@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "mistral-small-4-119b",
+  "provider": "nano-gpt",
+  "provider_model_id": "mistralai/mistral-small-4-119b-2603",
+  "provider_model_ids": [
+    "mistralai/mistral-small-4-119b-2603",
+    "mistralai/mistral-small-4-119b-2603:thinking"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "mistralai/mistral-small-4-119b-2603",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "mistralai/mistral-small-4-119b-2603:thinking",
+      "source": "provider-models-api"
+    }
+  ]
+}

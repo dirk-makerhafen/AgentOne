@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "dots3-note-prev",
+  "provider": "zenmux",
+  "provider_model_id": "dots-studio/dots3-note-prev",
+  "provider_model_ids": [
+    "dots-studio/dots3-note-prev"
+  ],
+  "sources": [
+    {
+      "provider": "zenmux",
+      "raw_id": "dots-studio/dots3-note-prev",
+      "source": "provider-models-api"
+    }
+  ]
+}

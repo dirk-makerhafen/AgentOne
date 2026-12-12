@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "deepseek-v4-pro-0813-el"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "DeepSeek V4 Pro 0813 is the official DeepSeek Pro release with stronger agent, coding, and tool-use performance. It accepts text input with a 1M token context, hybrid thinking, and function calling.\n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2026-08-14",
+  "slug": "deepseek-v4-pro-0813-el",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

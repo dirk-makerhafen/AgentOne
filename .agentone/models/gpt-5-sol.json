@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "gpt-5-sol",
+    "gpt-5-sol:latest"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "GPT-5.6 Sol is the flagship model of the GPT-5.6 family, built for advanced reasoning, deep research, and complex multi-step execution.",
+  "max_output_tokens": 128000,
+  "release_date": "2026-07-13",
+  "slug": "gpt-5-sol",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

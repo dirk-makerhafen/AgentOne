@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ahm-Phi-3-medium-128k",
+    "ahm-Phi-3-medium-4k",
+    "ahm-phi-3-medium",
+    "ahm-phi-3-medium-128k",
+    "ahm-phi-3-medium-4k"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "ahm-phi-3-medium",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "ahm-phi-3-medium-128k",
+    "ahm-phi-3-medium-4k"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen4-max-el"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Qwen4 Max is Alibaba's next-generation Qwen flagship for coding, frontend design, office work, and complex agentic tasks. It accepts text, image, and video input with a 1M token context, and supports deep thinking with adjustable reasoning effort, function calling, and structured JSON output.\n\nNotes:\n- Built-in tools are off by default and run only when enabled\n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2026-11-16",
+  "slug": "qwen4-max-el",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -11,14 +11,15 @@ given, ask for it.
 
 - `docs/free-tier-verification/var/free-tier/candidates/<PROVIDER>.json` — generated candidates.
 - `docs/free-tier-verification/var/free-tier/reviews/<PROVIDER>.json` — the review under audit.
-- `.agentone/providers/<PROVIDER>/<model>.json` for each referenced candidate.
+- `.agentone/models/<model>.json` and
+  `.agentone/providers/<PROVIDER>/<model>.json` for each referenced candidate.
 
 ## Fix only
 
 `docs/free-tier-verification/var/free-tier/reviews/<PROVIDER>.json`
 
-Never edit the reviewed dataset in `.agentone/free/`, model files, or the
-generated fields of the provider file.
+Never edit the reviewed dataset in `.agentone/free/`, common model cards or
+provider offering records, or the generated fields of the provider file.
 
 ## Expected review shape
 
@@ -65,8 +66,8 @@ generated fields of the provider file.
    no missing, extra or misspelled keys.
 3. Every `source_ids` value resolves to a top-level `sources` id.
 4. Every `provider_model_id` equals the generated candidate's
-   `provider_model_id` and appears in the model file as `provider_model_id`,
-   in `provider_model_ids`, or in `aliases`.
+   `provider_model_id` and appears in the provider offering record as
+   `provider_model_id`, in `provider_model_ids`, or in `aliases`.
 5. Every `free` / `payment_gated` entry has `provider_model_id`, `conditions`,
    `verified` and at least one `source_ids` entry.
 6. Every `rejected` / `needs_followup` entry has `reason`, `verified` and at

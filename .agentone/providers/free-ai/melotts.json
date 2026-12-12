@@ -1,11 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "MeloTTS (Free.ai)",
-    "melotts"
-  ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 220,
   "catalog_quirks": [
     {
       "body": "30,000 shared internal tokens/day; 1,000 API requests/month. Live tested 2026-11-01. Model entries share the provider allowance; they do not each grant separate credits. https://free.ai/api/",
@@ -14,11 +9,8 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_size_label": "TTS",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-12-02T16:37:02Z",
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~680",
   "model": "melotts",
   "name": "MeloTTS (Free.ai)",
   "provider": "free-ai",
@@ -81,6 +73,5 @@
       "raw_id": "melotts",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

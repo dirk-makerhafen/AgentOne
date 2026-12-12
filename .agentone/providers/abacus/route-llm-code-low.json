@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "route-llm-code-low",
+  "provider": "abacus",
+  "provider_model_id": "route-llm-code-low",
+  "provider_model_ids": [
+    "route-llm-code-low"
+  ],
+  "sources": [
+    {
+      "provider": "abacus",
+      "raw_id": "route-llm-code-low",
+      "source": "provider-models-api"
+    }
+  ]
+}

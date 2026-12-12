@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Healer Alpha",
+    "healer-alpha",
+    "openrouter/healer-alpha"
+  ],
+  "attachment": true,
+  "canonical_id": "openrouter/healer-alpha",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "last_updated": "2026-03-15",
+  "leaderboard_rank_estimated": "~600",
+  "max_output_tokens": 32000,
+  "modalities": {
+    "input": [
+      "audio",
+      "image",
+      "text",
+      "video"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Healer Alpha",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2026-03-12",
+  "slug": "healer-alpha",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true
+}

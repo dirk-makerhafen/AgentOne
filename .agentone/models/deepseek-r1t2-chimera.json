@@ -1,0 +1,35 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "TNG: DeepSeek R1T2 Chimera",
+    "deepseek-r1t2-chimera",
+    "tngtech/deepseek-r1t2-chimera"
+  ],
+  "attachment": false,
+  "canonical_id": "tngtech/deepseek-r1t2-chimera",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 163840,
+  "description": "DeepSeek-TNG-R1T2-Chimera is the second-generation Chimera model from TNG Tech. It is a 671 B-parameter mixture-of-experts text-generation model assembled from DeepSeek-AI’s R1-0528, R1, and V3-0324 checkpoints with an Assembly-of-Experts merge. The...",
+  "last_updated": "2025-07-08",
+  "leaderboard_rank_estimated": "~185",
+  "max_output_tokens": 163840,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "TNG: DeepSeek R1T2 Chimera",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2025-07-08",
+  "slug": "deepseek-r1t2-chimera",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true
+}

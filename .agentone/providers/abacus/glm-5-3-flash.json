@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "max_output_tokens": 131072,
+  "model": "glm-5-3-flash",
+  "name": "GLM 5.3 Flash",
+  "provider": "abacus",
+  "provider_model_id": "zai-org/GLM-5.3-Flash",
+  "provider_model_ids": [
+    "zai-org/GLM-5.3-Flash"
+  ],
+  "sources": [
+    {
+      "provider": "abacus",
+      "raw_id": "zai-org/GLM-5.3-Flash",
+      "source": "provider-models-api"
+    }
+  ]
+}

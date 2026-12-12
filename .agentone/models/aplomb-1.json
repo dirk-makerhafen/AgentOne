@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "aplomb-1"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Aplomb 1 is EmpirioLabs' decision model. Ask a question about your text, images, or video, and it answers with a calibrated probability, such as \"Yes (97%)\", instead of generated text. Set Answer Type to Choice to pick one of your options, or to Score to rate on a scale. It accepts text, image, and video input with a 1M token context.\n\nWeight Precision: BF16\n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2026-10-06",
+  "slug": "aplomb-1",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

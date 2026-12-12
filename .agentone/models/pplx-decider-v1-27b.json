@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "perplexity/pplx-decider-v1-27b",
+    "pplx-decider-v1-27b"
+  ],
+  "canonical_id": "perplexity/pplx-decider-v1-27b",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Perplexity decision model. Answers typed questions (noul, choice, score) about the provided state with probabilities instead of text.",
+  "max_output_tokens": 1024,
+  "release_date": "2026-09-30",
+  "slug": "pplx-decider-v1-27b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

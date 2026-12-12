@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen-4-35b",
+    "qwen-4-35b:latest"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Qwen4 35B A3B is a Mixture-of-Experts model from Alibaba's Qwen series activating approximately 3 billion parameters per token from a 35-billion-parameter architecture for efficient, capable inference.",
+  "max_output_tokens": 65536,
+  "release_date": "2026-12-05",
+  "slug": "qwen-4-35b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

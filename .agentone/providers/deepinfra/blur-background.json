@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "blur-background",
+  "provider": "deepinfra",
+  "provider_model_id": "Bria/blur_background",
+  "provider_model_ids": [
+    "Bria/blur_background"
+  ],
+  "sources": [
+    {
+      "provider": "deepinfra",
+      "raw_id": "Bria/blur_background",
+      "source": "provider-models-api"
+    }
+  ]
+}

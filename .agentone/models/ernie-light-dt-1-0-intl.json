@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Baidu: ERNIE-Light-DT-1.0",
+    "baidu/ernie-light-dt-1.0-intl",
+    "ernie-light-dt-1-0-intl"
+  ],
+  "canonical_id": "baidu/ernie-light-dt-1.0-intl",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1024000,
+  "description": "ERNIE-Light-DT-1.0 is based on open-source GLM models and includes research findings from Baidu Search's Lightning large model. It features Baidu Sparse Attention (BSA), a unique sparse attention mechanism developed by...",
+  "max_output_tokens": 131072,
+  "name": "Baidu: ERNIE-Light-DT-1.0",
+  "release_date": "2026-11-10",
+  "slug": "ernie-light-dt-1-0-intl",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

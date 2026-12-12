@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ByteDance: Seedance 2.5",
+    "bytedance/dreamina-seedance-2-5",
+    "dreamina-seedance-2-5"
+  ],
+  "canonical_id": "bytedance/dreamina-seedance-2-5",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 4096,
+  "description": "Seedance 2.5 is ByteDance's flagship multimodal video generation model, producing up to 30-second clips with native synchronized audio in a single pass. It accepts text, image, and reference-video/audio inputs, supports up to 30 image references, 10 video references, and 10 audio references, and offers real-person reference and timestamp-level editing/extension, aimed at cinematic storytelling and reference-driven creation.",
+  "max_output_tokens": 4096,
+  "name": "ByteDance: Seedance 2.5",
+  "release_date": "2026-08-04",
+  "slug": "dreamina-seedance-2-5",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

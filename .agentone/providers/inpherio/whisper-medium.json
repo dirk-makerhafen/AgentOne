@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "whisper-medium",
+  "provider": "inpherio",
+  "provider_model_id": "whisper-medium",
+  "provider_model_ids": [
+    "whisper-medium"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "whisper-medium",
+      "source": "provider-models-api"
+    }
+  ]
+}

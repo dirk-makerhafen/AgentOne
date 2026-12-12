@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Perceptron: Perceptron Mk1.5",
+    "perceptron-mk1-5",
+    "perceptron/perceptron-mk1.5"
+  ],
+  "canonical_id": "perceptron/perceptron-mk1.5",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 36864,
+  "description": "Perceptron Mk1.5 is Perceptron's multimodal perception model for image, video, and audio understanding with visual grounding, reasoning, and function calling. It accepts text, images, video, and audio (WAV, MP3, FLAC) and returns text, spatial and temporal annotations (points, boxes, polygons, clips, and video tracks), structured JSON or regex-constrained responses, and function calls for the caller to execute. It supports configurable reasoning effort, multiple assets per conversation, optional video soundtrack analysis, and Multilook for independent prompts over a shared context. The context window is 36,864 tokens.",
+  "max_output_tokens": 8192,
+  "name": "Perceptron: Perceptron Mk1.5",
+  "release_date": "2026-09-25",
+  "slug": "perceptron-mk1-5",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

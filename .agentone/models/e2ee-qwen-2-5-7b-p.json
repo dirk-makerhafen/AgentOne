@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "e2ee-qwen-2-5-7b-p"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32000,
+  "release_date": "2026-03-18",
+  "slug": "e2ee-qwen-2-5-7b-p",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "midjourney",
+  "provider": "abacus",
+  "provider_model_id": "midjourney",
+  "provider_model_ids": [
+    "midjourney"
+  ],
+  "sources": [
+    {
+      "provider": "abacus",
+      "raw_id": "midjourney",
+      "source": "provider-models-api"
+    }
+  ]
+}

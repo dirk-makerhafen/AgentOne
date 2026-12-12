@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1050000,
+  "model": "gpt-6-1-terra",
+  "name": "OpenAI: GPT-6.1 Terra",
+  "provider": "kilo-code",
+  "provider_model_id": "openai/gpt-6.1-terra",
+  "provider_model_ids": [
+    "openai/gpt-6.1-terra",
+    "openai/gpt-6.1-terra-fast"
+  ],
+  "sources": [
+    {
+      "provider": "kilo-code",
+      "raw_id": "openai/gpt-6.1-terra",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "kilo-code",
+      "raw_id": "openai/gpt-6.1-terra-fast",
+      "source": "provider-models-api"
+    }
+  ]
+}

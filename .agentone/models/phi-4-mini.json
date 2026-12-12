@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Phi 4 Mini",
+    "phi-4-mini",
+    "phi-4-mini-instruct"
+  ],
+  "attachment": false,
+  "catalog_updated_at": "2026-12-12T16:37:27Z",
+  "context_window": 128000,
+  "developer": "Microsoft",
+  "last_updated": "2025-07-26",
+  "leaderboard_rank": 550,
+  "max_output_tokens": 16384,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Phi 4 Mini",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-07-26",
+  "slug": "phi-4-mini",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": false,
+  "tool_call": false,
+  "variants": [
+    "phi-4-mini-instruct"
+  ]
+}

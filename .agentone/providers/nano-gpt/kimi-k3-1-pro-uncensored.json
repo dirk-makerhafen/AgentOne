@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "kimi-k3-1-pro-uncensored",
+  "provider": "nano-gpt",
+  "provider_model_id": "astorias/kimi-k3.1-pro-uncensored",
+  "provider_model_ids": [
+    "astorias/kimi-k3.1-pro-uncensored"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "astorias/kimi-k3.1-pro-uncensored",
+      "source": "provider-models-api"
+    }
+  ]
+}

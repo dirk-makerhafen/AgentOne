@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Macaron V1 Venti",
+    "Mind Lab: Macaron V1 Venti",
+    "macaron-v1-venti",
+    "mindai/macaron-v1-venti"
+  ],
+  "canonical_id": "mindai/macaron-v1-venti",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Macaron-V1-Venti is a 748B-parameter flagship model in the Macaron-V1 family, built for personal intelligence, tool use, coding workflows, and code-native Generative UI. The model uses a Mixture of LoRA (MoL) architecture on top of GLM-5.2, consisting of a 744B-parameter base model and four 1B-parameter LoRA specialists. The specialists cover chat, personal-agent tasks, coding, and GenUI, with an L0 router selecting the most suitable specialist for each new user request.",
+  "max_output_tokens": 131072,
+  "name": "Macaron V1 Venti",
+  "release_date": "2026-07-21",
+  "slug": "macaron-v1-venti",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

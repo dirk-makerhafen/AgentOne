@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "vaaya-cheap",
+    "vaaya/cheap"
+  ],
+  "canonical_id": "vaaya/cheap",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "slug": "vaaya-cheap",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

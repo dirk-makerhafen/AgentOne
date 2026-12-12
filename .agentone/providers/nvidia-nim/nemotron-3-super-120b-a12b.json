@@ -1,14 +1,9 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Nemotron 3 Super 120B (NV)",
-    "nvidia/nemotron-3-super-120b-a12b"
-  ],
   "api_bases": [
     "https://integrate.api.nvidia.com/v1"
   ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 81,
   "catalog_quirks": [
     {
       "body": "NVIDIA NIM replaced its depleting trial credits with a recurring per-account rate limit (40 RPM default, varies by model), verified June 2026. The trial ToS still scopes usage to evaluation/prototyping, not production.",
@@ -17,13 +12,8 @@
       "title": "Recurring free, 40 RPM, eval-only ToS"
     }
   ],
-  "catalog_size_label": "Medium",
-  "catalog_speed_rank": 9,
-  "catalog_updated_at": "2026-11-29T15:56:47Z",
-  "context_window": 262144,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_id": "nvidia-nemotron-3-super-120b-a12b",
-  "leaderboard_rank": 266,
   "model": "nemotron-3-super-120b-a12b",
   "name": "Nemotron 3 Super 120B (NV)",
   "provider": "nvidia-nim",
@@ -77,9 +67,5 @@
       "raw_id": "nvidia/nemotron-3-super-120b-a12b",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true,
-  "variants": [
-    "nvidia/nemotron-3-super-120b-a12b"
   ]
 }

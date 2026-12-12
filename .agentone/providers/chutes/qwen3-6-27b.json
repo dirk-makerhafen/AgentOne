@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "model": "qwen3-6-27b",
+  "provider": "chutes",
+  "provider_model_id": "Qwen/Qwen3.6-27B-TEE",
+  "provider_model_ids": [
+    "Qwen/Qwen3.6-27B-TEE"
+  ],
+  "sources": [
+    {
+      "provider": "chutes",
+      "raw_id": "Qwen/Qwen3.6-27B-TEE",
+      "source": "provider-models-api"
+    }
+  ]
+}

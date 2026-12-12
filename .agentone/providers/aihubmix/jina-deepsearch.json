@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "jina-deepsearch",
+  "provider": "aihubmix",
+  "provider_model_id": "jina-deepsearch-v1",
+  "provider_model_ids": [
+    "jina-deepsearch-v1"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "jina-deepsearch-v1",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "aihubmix-jamba-1-5-large",
+  "provider": "aihubmix",
+  "provider_model_id": "aihubmix-Jamba-1-5-Large",
+  "provider_model_ids": [
+    "aihubmix-Jamba-1-5-Large"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "aihubmix-Jamba-1-5-Large",
+      "source": "provider-models-api"
+    }
+  ]
+}

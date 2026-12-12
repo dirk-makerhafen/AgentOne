@@ -1,0 +1,58 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Ministral 14B",
+    "Ministral 14B (2512)",
+    "Ministral 3 14B",
+    "Ministral 3 14B Instruct 2512",
+    "Mistral: Ministral 14B",
+    "Mistral: Ministral 3 14B 2512",
+    "ministral-14b",
+    "ministral-14b-2512",
+    "ministral-14b-instruct-2512",
+    "ministral-14b-latest",
+    "ministral-14b:latest",
+    "mistralai/ministral-14b",
+    "mistralai/ministral-14b-2512",
+    "mistralai/ministral-14b-instruct-2512"
+  ],
+  "attachment": true,
+  "canonical_id": "mistralai/ministral-14b-2512",
+  "catalog_intelligence_rank": 95,
+  "catalog_size_label": "Small",
+  "catalog_speed_rank": 8,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "The largest model in the Ministral 3 family, Ministral 3 14B offers frontier capabilities and performance comparable to its larger Mistral Small 3.2 24B counterpart. A powerful and efficient language...",
+  "family": "mistral",
+  "knowledge_cutoff": "2025-12",
+  "last_updated": "2025-12-16",
+  "leaderboard_rank": 247,
+  "max_output_tokens": 209715,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Mistral: Ministral 3 14B 2512",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-12-02",
+  "slug": "ministral-14b",
+  "source_names": [
+    "freellmapi-catalog",
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "ministral-14b-2512",
+    "ministral-14b-instruct-2512"
+  ]
+}

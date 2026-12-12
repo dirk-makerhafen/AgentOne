@@ -1,0 +1,35 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "doubao-seed-1-6-vision",
+    "doubao-seed-1-6-vision-250815"
+  ],
+  "attachment": true,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 256000,
+  "last_updated": "2025-09-30",
+  "leaderboard_rank_estimated": "~260",
+  "max_output_tokens": 32000,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "doubao-seed-1-6-vision-250815",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2025-09-30",
+  "slug": "doubao-seed-1-6-vision",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "doubao-seed-1-6-vision-250815"
+  ]
+}

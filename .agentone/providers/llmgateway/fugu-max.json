@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "fugu-max",
+  "name": "Fugu Max",
+  "provider": "llmgateway",
+  "provider_model_id": "fugu-max",
+  "provider_model_ids": [
+    "fugu-max"
+  ],
+  "sources": [
+    {
+      "provider": "llmgateway",
+      "raw_id": "fugu-max",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "MiMo V2 Omni",
+    "MiMo-V2-Omni",
+    "mimo-v2-omni",
+    "xiaomi/mimo-v2-omni"
+  ],
+  "attachment": true,
+  "canonical_id": "xiaomi/mimo-v2-omni",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "family": "mimo",
+  "interleaved": {
+    "field": "reasoning_details"
+  },
+  "knowledge_cutoff": "2025-01-01",
+  "last_updated": "2026-03-18",
+  "leaderboard_id": "mimo-v2-omni",
+  "leaderboard_rank": 259,
+  "max_output_tokens": 65536,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video",
+      "audio"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "MiMo-V2-Omni",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2026-03-18",
+  "slug": "mimo-v2-omni",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true
+}

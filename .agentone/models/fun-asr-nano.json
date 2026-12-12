@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Fun-ASR-Nano-2512",
+    "fun-asr-nano",
+    "fun-asr-nano-2512"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "release_date": "2025-12-29",
+  "slug": "fun-asr-nano",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "fun-asr-nano-2512"
+  ]
+}

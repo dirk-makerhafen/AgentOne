@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "kling-v3-pro"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 256,
+  "description": "Kling v3 Pro Video bot, capable of text to video and image to video. Send a text prompt for text to video, and optionally up to two images for start frame and end frame functionality. \nCheck parameter controls for further details.\n\nNote: Generations may take upwards of 20 minutes to complete.",
+  "release_date": "2026-02-11",
+  "slug": "kling-v3-pro",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

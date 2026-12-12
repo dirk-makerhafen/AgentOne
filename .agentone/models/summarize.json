@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ScaleDown: Summarize",
+    "scaledown/summarize",
+    "summarize"
+  ],
+  "canonical_id": "scaledown/summarize",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Summarize is an abstractive summarization model from ScaleDown. It condenses long text and documents into a fluent, faithful rewrite rather than lifting sentences from the source, and is suited for...",
+  "max_output_tokens": 4000,
+  "name": "ScaleDown: Summarize",
+  "release_date": "2026-10-13",
+  "slug": "summarize",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

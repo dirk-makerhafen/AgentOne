@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "max_output_tokens": 4096,
+  "model": "glm-4-5",
+  "provider": "requesty",
+  "provider_model_id": "deepinfra/zai-org/GLM-4.5",
+  "provider_model_ids": [
+    "deepinfra/zai-org/GLM-4.5",
+    "zai/GLM-4.5"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "deepinfra/zai-org/GLM-4.5",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "zai/GLM-4.5",
+      "source": "provider-models-api"
+    }
+  ]
+}

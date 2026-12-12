@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "unlimited-svg",
+  "provider": "zenmux",
+  "provider_model_id": "baidu/unlimited-svg",
+  "provider_model_ids": [
+    "baidu/unlimited-svg"
+  ],
+  "sources": [
+    {
+      "provider": "zenmux",
+      "raw_id": "baidu/unlimited-svg",
+      "source": "provider-models-api"
+    }
+  ]
+}

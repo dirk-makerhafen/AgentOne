@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Baidu: ERNIE 5.1",
+    "baidu/ernie-5.1",
+    "ernie-5-1",
+    "ernie-5.1"
+  ],
+  "canonical_id": "baidu/ernie-5.1",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "name": "Baidu: ERNIE 5.1",
+  "release_date": "2026-05-09",
+  "slug": "ernie-5-1",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

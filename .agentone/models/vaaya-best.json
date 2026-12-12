@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "vaaya-best",
+    "vaaya/best"
+  ],
+  "canonical_id": "vaaya/best",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "slug": "vaaya-best",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

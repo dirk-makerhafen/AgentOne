@@ -1,11 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Qwen3.8 Flash Next (AMD Radeon Cloud)",
-    "Qwen3.8-Flash-Next"
-  ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 27,
   "catalog_quirks": [
     {
       "body": "AMD Radeon Cloud's shared Model API is free and does not consume GPU-instance credits. Its public models are experimental and may rotate; per-account request and daily allowance values are reported dynamically in response headers rather than guaranteed as fixed catalog limits.",
@@ -20,14 +15,9 @@
       "title": "Strict Qwen request shape"
     }
   ],
-  "catalog_size_label": "Frontier",
-  "catalog_speed_rank": 5,
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_window": 262144,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank": 49,
   "model": "qwen3-8-flash-next",
-  "name": "Qwen3.8 Flash Next (AMD Radeon Cloud)",
   "provider": "amd-radeon",
   "provider_model_ids": [
     "Qwen3.8-Flash-Next"
@@ -92,9 +82,5 @@
       "raw_id": "Qwen3.8-Flash-Next",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true,
-  "variants": [
-    "Qwen3.8-Flash-Next"
   ]
 }

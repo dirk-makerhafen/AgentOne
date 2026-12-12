@@ -1,0 +1,21 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "cost": {
+    "input": 2.992,
+    "output": 14.994
+  },
+  "model": "claude-3-7-sonnet-thinking-32768",
+  "provider": "nano-gpt",
+  "provider_model_id": "claude-3-7-sonnet-thinking:32768",
+  "provider_model_ids": [
+    "claude-3-7-sonnet-thinking:32768"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "claude-3-7-sonnet-thinking:32768",
+      "source": "opencode-models-api"
+    }
+  ]
+}

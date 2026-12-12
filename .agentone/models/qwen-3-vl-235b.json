@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen-3-vl-235b",
+    "qwen-3-vl-235b:latest"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Qwen3 VL 235B A22B is a 235B-parameter MoE vision-language flagship model (≈22B active) designed for frontier-level multimodal understanding across text, images, documents, and long videos.",
+  "max_output_tokens": 256000,
+  "release_date": "2026-01-13",
+  "slug": "qwen-3-vl-235b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

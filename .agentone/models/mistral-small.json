@@ -1,0 +1,59 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Mistral Small (latest)",
+    "Mistral Small 3.2",
+    "Mistral Small 4",
+    "Mistral: Mistral Small",
+    "Mistral: Mistral Small 4",
+    "Mistral: Mistral Small 4 (batch)",
+    "mistral-small",
+    "mistral-small-2503",
+    "mistral-small-2506",
+    "mistral-small-2603",
+    "mistral-small-latest",
+    "mistral-small:latest",
+    "mistral/mistral-small",
+    "mistralai/mistral-small",
+    "mistralai/mistral-small-2603",
+    "mistralai/mistral-small-2603:batch"
+  ],
+  "attachment": true,
+  "canonical_id": "mistralai/mistral-small-2603",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Mistral's hybrid MoE small model (119B total, 6.5B active) unifying instruction, reasoning, and coding with image input.",
+  "developer": "Mistral AI",
+  "family": "mistral",
+  "knowledge_cutoff": "2025-06",
+  "last_updated": "2025-06-20",
+  "leaderboard_id": "mistral-small-3-2-2506",
+  "leaderboard_rank": 292,
+  "max_output_tokens": 16384,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Mistral Small 4",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2026-03-17",
+  "slug": "mistral-small",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": false,
+  "variants": [
+    "mistral-small-2503",
+    "mistral-small-2506",
+    "mistral-small-2603"
+  ]
+}

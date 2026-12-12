@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "LongCat 2.5",
+    "LongCat-2.5",
+    "Meituan: LongCat-2.5",
+    "longcat-2-5",
+    "longcat-2.5",
+    "meituan/longcat-2.5"
+  ],
+  "canonical_id": "meituan/longcat-2.5",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "description": "LongCat 2.5 is Meituan’s native multimodal model for coding and long-running agent workflows. It combines visual understanding with multi-step reasoning and tool use to work across complex codebases and full-project development. Its 1M-token context window supports tasks involving large documents, codebases, and text and image inputs.",
+  "last_updated": "2026-11-02",
+  "max_output_tokens": 131072,
+  "name": "LongCat 2.5",
+  "release_date": "2026-11-02",
+  "slug": "longcat-2-5",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

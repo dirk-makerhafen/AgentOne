@@ -1,14 +1,9 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "@cf/qwen/qwen2.5-coder-32b-instruct",
-    "Qwen2.5 Coder 32B (CF)"
-  ],
   "api_bases": [
     "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1"
   ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 94,
   "catalog_quirks": [
     {
       "body": "Cloudflare Workers AI authenticates with a combined credential in the form \"account_id:token\", not a bare token.",
@@ -17,14 +12,9 @@
       "title": "Key is account_id:token"
     }
   ],
-  "catalog_size_label": "Small",
-  "catalog_speed_rank": 7,
-  "catalog_updated_at": "2026-11-29T15:56:47Z",
-  "context_window": 32768,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank": 457,
   "model": "qwen2-5-coder-32b",
-  "name": "Qwen2.5 Coder 32B (CF)",
   "provider": "cloudflare-workers-ai",
   "provider_model_ids": [
     "@cf/qwen/qwen2.5-coder-32b-instruct"
@@ -76,9 +66,5 @@
       "raw_id": "@cf/qwen/qwen2.5-coder-32b-instruct",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true,
-  "variants": [
-    "@cf/qwen/qwen2.5-coder-32b-instruct"
   ]
 }

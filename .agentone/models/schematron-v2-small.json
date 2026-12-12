@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Inference.net: Schematron V2 Small",
+    "inference-net/schematron-v2-small",
+    "schematron-v2-small"
+  ],
+  "canonical_id": "inference-net/schematron-v2-small",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "description": "Schematron V2 Small is a 3B-parameter HTML-to-JSON extraction model from Inference.net. It prioritizes extraction quality for complex schemas and long pages. Extraction instructions must be supplied through a JSON schema...",
+  "max_output_tokens": 8192,
+  "name": "Inference.net: Schematron V2 Small",
+  "release_date": "2026-09-12",
+  "slug": "schematron-v2-small",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

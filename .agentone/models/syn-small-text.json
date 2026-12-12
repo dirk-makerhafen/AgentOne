@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "syn-small-text",
+    "syn:small:text"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 196608,
+  "description": "The smaller, faster sibling of GLM 4.7, in the 30B parameter class, balancing performance and efficiency. Consumes rate limits more slowly.",
+  "name": "syn:small:text",
+  "release_date": "2026-01-19",
+  "slug": "syn-small-text",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

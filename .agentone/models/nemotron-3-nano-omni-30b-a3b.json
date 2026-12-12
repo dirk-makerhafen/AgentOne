@@ -1,0 +1,46 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "NVIDIA: Nemotron 3 Nano Omni (free)",
+    "Nemotron 3 Nano 30B Reasoning (free)",
+    "Nemotron 3 Nano Omni 30B A3B Reasoning (NVIDIA NIM)",
+    "Nemotron 3 Nano Omni Reasoning (Kilo)",
+    "Nemotron 3 Nano Omni Reasoning (Requesty)",
+    "nemotron-3-nano-omni-30b-a3b",
+    "nemotron-3-nano-omni-30b-a3b-reasoning",
+    "nemotron-3-nano-omni-30b-a3b-reasoning-free",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+  ],
+  "canonical_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "catalog_intelligence_rank": 89,
+  "catalog_size_label": "Medium",
+  "catalog_speed_rank": 9,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 256000,
+  "description": "NVIDIA Nemotron™ 3 Nano Omni is a 30B-A3B open multimodal model designed to function as a perception and context sub-agent in enterprise agent systems. It accepts text, image, video, and...\n\n**Terms of service** For NVIDIA free endpoints (Super/Ultra/etc): Trial use only - do not submit personal or confidential data. Your use is logged for security purposes and to improve NVIDIA products and services. The logged session data for improvement purposes is not linked to your identity or any persistent identifier. For more information about our data processing practices, see our [Privacy Policy](https://www.nvidia.com/en-us/about-nvidia/privacy-policy/). By interacting with this endpoint, you consent to our collection, recording, and use of such information and the [NVIDIA API Trial Terms of Service](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf).",
+  "developer": "NVIDIA",
+  "leaderboard_rank_estimated": "~370",
+  "max_output_tokens": 65000,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Nemotron 3 Nano Omni Reasoning (Kilo)",
+  "release_date": "2026-04-28",
+  "slug": "nemotron-3-nano-omni-30b-a3b",
+  "source_names": [
+    "awesome-free-llm-apis",
+    "freellmapi-catalog",
+    "provider-models-api"
+  ],
+  "tool_call": false,
+  "variants": [
+    "nemotron-3-nano-omni-30b-a3b-reasoning"
+  ]
+}

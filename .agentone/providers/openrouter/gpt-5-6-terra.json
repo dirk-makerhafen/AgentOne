@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1050000,
+  "model": "gpt-5-6-terra",
+  "name": "OpenAI: GPT-5.6 Terra",
+  "provider": "openrouter",
+  "provider_model_id": "openai/gpt-5.6-terra",
+  "provider_model_ids": [
+    "openai/gpt-5.6-terra",
+    "openai/gpt-5.6-terra:batch"
+  ],
+  "sources": [
+    {
+      "provider": "openrouter",
+      "raw_id": "openai/gpt-5.6-terra",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "openrouter",
+      "raw_id": "openai/gpt-5.6-terra:batch",
+      "source": "provider-models-api"
+    }
+  ]
+}

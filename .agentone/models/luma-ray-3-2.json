@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Luma Ray 3.2",
+    "luma-ray-3-2"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 2000,
+  "description": "Luma Ray 3.2 cinematic video generation through AtlasCloud: text-to-video (5 or 10 seconds) and first/last-frame image-to-video (5 seconds) at 540p, 720p, or 1080p, without audio.",
+  "name": "Luma Ray 3.2",
+  "release_date": "2026-10-01",
+  "slug": "luma-ray-3-2",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

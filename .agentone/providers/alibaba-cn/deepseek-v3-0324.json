@@ -1,0 +1,21 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "cost": {
+    "input": 0.25,
+    "output": 1
+  },
+  "model": "deepseek-v3-0324",
+  "provider": "alibaba-cn",
+  "provider_model_id": "siliconflow/deepseek-v3-0324",
+  "provider_model_ids": [
+    "siliconflow/deepseek-v3-0324"
+  ],
+  "sources": [
+    {
+      "provider": "alibaba-cn",
+      "raw_id": "siliconflow/deepseek-v3-0324",
+      "source": "opencode-models-api"
+    }
+  ]
+}

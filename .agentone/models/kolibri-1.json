@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Kolibri 1",
+    "aleph-alpha/kolibri-1",
+    "kolibri-1",
+    "kolibri-1:latest"
+  ],
+  "canonical_id": "aleph-alpha/kolibri-1",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "description": "Kolibri-1 is Aleph Alpha’s open-weight English-German MoE language model, designed for enterprise use with efficient inference and advanced reasoning.",
+  "max_output_tokens": 81920,
+  "name": "Kolibri 1",
+  "release_date": "2026-10-22",
+  "slug": "kolibri-1",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

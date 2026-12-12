@@ -1,0 +1,50 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "OpenPipe Qwen3 14B Instruct",
+    "OpenPipe/Qwen3-14B-Instruct",
+    "Qwen/Qwen3-14B",
+    "Qwen3 14B",
+    "Qwen3-14B",
+    "Qwen: Qwen3 14B",
+    "qwen/qwen3-14b",
+    "qwen3-14b",
+    "qwen3-14b-instruct",
+    "qwen3:14b"
+  ],
+  "attachment": false,
+  "canonical_id": "Qwen/Qwen3-14B",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 40960,
+  "description": "Qwen3-14B is a dense 14.8B parameter causal language model from the Qwen3 series, designed for both complex reasoning and efficient dialogue. It supports seamless switching between a \"thinking\" mode for...",
+  "family": "qwen",
+  "interleaved": {
+    "field": "reasoning_content"
+  },
+  "last_updated": "2026-01-10",
+  "leaderboard_rank": 308,
+  "max_output_tokens": 40960,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Qwen3 14B",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2025-12-29",
+  "slug": "qwen3-14b",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "qwen3-14b-instruct"
+  ]
+}

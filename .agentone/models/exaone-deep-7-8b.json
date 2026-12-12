@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "exaone-deep-7-8b",
+    "exaone-deep:7.8b"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 32768,
+  "slug": "exaone-deep-7-8b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

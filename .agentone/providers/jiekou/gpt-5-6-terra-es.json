@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gpt-5-6-terra-es",
+  "provider": "jiekou",
+  "provider_model_id": "gpt-5.6-terra-es",
+  "provider_model_ids": [
+    "gpt-5.6-terra-es"
+  ],
+  "sources": [
+    {
+      "provider": "jiekou",
+      "raw_id": "gpt-5.6-terra-es",
+      "source": "provider-models-api"
+    }
+  ]
+}

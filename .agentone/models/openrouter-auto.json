@@ -1,0 +1,40 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Auto Router",
+    "OpenRouter Auto Router",
+    "openrouter-auto",
+    "openrouter/auto"
+  ],
+  "attachment": true,
+  "canonical_id": "openrouter/auto",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 2000000,
+  "description": "Auto is OpenRouter’s flagship model router, built for general-purpose usage. It adapts to each request, choosing cost-optimal models and adjusting reasoning effort. It balances task difficulty, benchmark results, live prices,...",
+  "last_updated": "2026-03-15",
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "audio",
+      "image",
+      "pdf",
+      "text",
+      "video"
+    ],
+    "output": [
+      "image",
+      "text"
+    ]
+  },
+  "name": "Auto Router",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2026-03-15",
+  "slug": "openrouter-auto",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true
+}

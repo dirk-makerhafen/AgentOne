@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:44:13Z",
+  "model": "bge-m3-multi",
+  "provider": "deepinfra",
+  "provider_model_id": "BAAI/bge-m3-multi-8k",
+  "provider_model_ids": [
+    "BAAI/bge-m3-multi-8k",
+    "BAAI/bge-m3-multi"
+  ],
+  "sources": [
+    {
+      "provider": "deepinfra",
+      "raw_id": "BAAI/bge-m3-multi",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "deepinfra",
+      "raw_id": "BAAI/bge-m3-multi-8k",
+      "source": "provider-models-api"
+    }
+  ]
+}

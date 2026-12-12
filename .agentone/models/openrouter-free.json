@@ -1,0 +1,37 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Free Models Router",
+    "OpenRouter Free Models Router",
+    "openrouter-free",
+    "openrouter/free"
+  ],
+  "attachment": true,
+  "canonical_id": "openrouter/free",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 200000,
+  "description": "The simplest way to get free inference. openrouter/free is a router that selects free models at random from the models available on OpenRouter. The router smartly filters for models that...",
+  "last_updated": "2026-03-15",
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "image",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Free Models Router",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2026-02-01",
+  "slug": "openrouter-free",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true
+}

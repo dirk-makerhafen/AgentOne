@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "mistral-7b",
+    "mistral-7b-instruct",
+    "mistral:7b",
+    "mistralai/mistral-7b-instruct:free"
+  ],
+  "canonical_id": "mistralai/mistral-7b-instruct:free",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 32768,
+  "developer": "Mistral AI",
+  "leaderboard_id": "mistral-7b-instruct",
+  "leaderboard_rank": 734,
+  "slug": "mistral-7b",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "mistral-7b-instruct"
+  ]
+}

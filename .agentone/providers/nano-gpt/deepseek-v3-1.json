@@ -1,0 +1,35 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "cost": {
+    "input": 1,
+    "output": 2.5
+  },
+  "max_output_tokens": 8192,
+  "model": "deepseek-v3-1",
+  "name": "DeepSeek V3.1 TEE",
+  "provider": "nano-gpt",
+  "provider_model_id": "TEE/deepseek-v3.1",
+  "provider_model_ids": [
+    "TEE/deepseek-v3.1",
+    "deepseek-ai/DeepSeek-V3.1",
+    "deepseek-ai/DeepSeek-V3.1:thinking"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "TEE/deepseek-v3.1",
+      "source": "opencode-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "deepseek-ai/DeepSeek-V3.1",
+      "source": "opencode-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "deepseek-ai/DeepSeek-V3.1:thinking",
+      "source": "opencode-models-api"
+    }
+  ]
+}

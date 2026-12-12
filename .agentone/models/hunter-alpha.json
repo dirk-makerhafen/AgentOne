@@ -1,0 +1,33 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Hunter Alpha",
+    "hunter-alpha",
+    "openrouter/hunter-alpha"
+  ],
+  "attachment": false,
+  "canonical_id": "openrouter/hunter-alpha",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1048576,
+  "last_updated": "2026-03-15",
+  "leaderboard_rank_estimated": "~620",
+  "max_output_tokens": 32000,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Hunter Alpha",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2026-03-12",
+  "slug": "hunter-alpha",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true
+}

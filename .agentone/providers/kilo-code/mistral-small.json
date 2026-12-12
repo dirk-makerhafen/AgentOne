@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 209715,
+  "model": "mistral-small",
+  "name": "Mistral: Mistral Small 4",
+  "provider": "kilo-code",
+  "provider_model_id": "mistralai/mistral-small-2603",
+  "provider_model_ids": [
+    "mistralai/mistral-small-2603",
+    "mistralai/mistral-small"
+  ],
+  "sources": [
+    {
+      "provider": "kilo-code",
+      "raw_id": "mistralai/mistral-small",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "kilo-code",
+      "raw_id": "mistralai/mistral-small-2603",
+      "source": "provider-models-api"
+    }
+  ]
+}

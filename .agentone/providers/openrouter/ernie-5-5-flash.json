@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "ernie-5-5-flash",
+  "provider": "openrouter",
+  "provider_model_id": "baidu/ernie-5.5-flash-preview",
+  "provider_model_ids": [
+    "baidu/ernie-5.5-flash-preview"
+  ],
+  "sources": [
+    {
+      "provider": "openrouter",
+      "raw_id": "baidu/ernie-5.5-flash-preview",
+      "source": "provider-models-api"
+    }
+  ]
+}

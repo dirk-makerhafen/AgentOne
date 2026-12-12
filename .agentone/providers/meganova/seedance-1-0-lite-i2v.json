@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "seedance-1-0-lite-i2v",
+  "provider": "meganova",
+  "provider_model_id": "Byteplus/seedance-1-0-lite-i2v-250428",
+  "provider_model_ids": [
+    "Byteplus/seedance-1-0-lite-i2v-250428"
+  ],
+  "sources": [
+    {
+      "provider": "meganova",
+      "raw_id": "Byteplus/seedance-1-0-lite-i2v-250428",
+      "source": "provider-models-api"
+    }
+  ]
+}

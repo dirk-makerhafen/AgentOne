@@ -1,0 +1,45 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ByteDance Seed: Seed 1.6",
+    "Seed 1.6 (250615)",
+    "Seed 1.6 (250915)",
+    "bytedance-seed/seed-1.6",
+    "seed-1-6",
+    "seed-1-6-250615",
+    "seed-1-6-250915"
+  ],
+  "attachment": true,
+  "canonical_id": "bytedance-seed/seed-1.6",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 262144,
+  "family": "seed",
+  "last_updated": "2025-09",
+  "leaderboard_rank_estimated": "~220",
+  "max_output_tokens": 32768,
+  "modalities": {
+    "input": [
+      "image",
+      "text",
+      "video"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "ByteDance Seed: Seed 1.6",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2025-09",
+  "slug": "seed-1-6",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "seed-1-6-250615",
+    "seed-1-6-250915"
+  ]
+}

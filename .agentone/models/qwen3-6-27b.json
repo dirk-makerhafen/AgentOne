@@ -1,0 +1,40 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen/Qwen3.6-27B",
+    "Qwen/Qwen3.6-27B-TEE",
+    "Qwen3.6 27B",
+    "Qwen3.6 27B (OVH)",
+    "Qwen3.6-27B",
+    "Qwen: Qwen3.6 27B",
+    "Qwen: Qwen3.6 27B (TEE)",
+    "TEE/qwen3.6-27b",
+    "qwen/qwen3.6-27b",
+    "qwen/qwen3.6-27b:tee",
+    "qwen/qwen3.6-27b:thinking",
+    "qwen3-6-27b",
+    "qwen3-6-27b-tee",
+    "qwen3.6-27b"
+  ],
+  "canonical_id": "Qwen/Qwen3.6-27B-TEE",
+  "catalog_intelligence_rank": 65,
+  "catalog_size_label": "Large",
+  "catalog_speed_rank": 9,
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "description": "Qwen3.6 27B is a dense multimodal model offering strong agentic coding and reasoning performance with easy deployment at a practical scale.",
+  "developer": "Alibaba Qwen",
+  "leaderboard_rank": 116,
+  "max_output_tokens": 262144,
+  "name": "Qwen3.6 27B (OVH)",
+  "release_date": "2026-06-01",
+  "slug": "qwen3-6-27b",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-models-api"
+  ],
+  "tool_call": true,
+  "variants": [
+    "qwen3-6-27b-tee"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "qwen3-6-plus",
+  "name": "Qwen: Qwen3.6 Plus",
+  "provider": "kilo-code",
+  "provider_model_id": "qwen/qwen3.6-plus",
+  "provider_model_ids": [
+    "qwen/qwen3.6-plus"
+  ],
+  "sources": [
+    {
+      "provider": "kilo-code",
+      "raw_id": "qwen/qwen3.6-plus",
+      "source": "provider-models-api"
+    }
+  ]
+}

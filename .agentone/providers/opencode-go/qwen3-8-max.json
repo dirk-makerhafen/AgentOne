@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "model": "qwen3-8-max",
+  "provider": "opencode-go",
+  "provider_model_id": "qwen3.8-max",
+  "provider_model_ids": [
+    "qwen3.8-max"
+  ],
+  "sources": [
+    {
+      "provider": "opencode-go",
+      "raw_id": "qwen3.8-max",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Wan 2.7",
+    "wan27"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Wan 2.7",
+  "name": "Wan 2.7",
+  "slug": "wan27",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

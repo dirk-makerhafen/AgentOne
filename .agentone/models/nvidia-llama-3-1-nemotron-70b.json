@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "nvidia-llama-3-1-nemotron-70b",
+    "nvidia-llama-3-1-nemotron-70b-instruct",
+    "nvidia-llama-3.1-nemotron-70b-instruct"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "nvidia-llama-3-1-nemotron-70b",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "nvidia-llama-3-1-nemotron-70b-instruct"
+  ]
+}

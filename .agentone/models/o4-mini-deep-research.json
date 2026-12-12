@@ -1,0 +1,36 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "OpenAI: o4 Mini Deep Research",
+    "o4-mini-deep-research",
+    "openai/o4-mini-deep-research"
+  ],
+  "attachment": true,
+  "canonical_id": "openai/o4-mini-deep-research",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 200000,
+  "family": "o-mini",
+  "last_updated": "2026-03-15",
+  "leaderboard_rank_estimated": "~175",
+  "max_output_tokens": 100000,
+  "modalities": {
+    "input": [
+      "image",
+      "pdf",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "OpenAI: o4 Mini Deep Research",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2024-06-26",
+  "slug": "o4-mini-deep-research",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "temperature": true,
+  "tool_call": true
+}

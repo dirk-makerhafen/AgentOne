@@ -1,11 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "DeepSeek V4 Flash (FreeInference)",
-    "deepseek-v4-flash"
-  ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 50,
   "catalog_quirks": [
     {
       "body": "Free research/education API. Shared account quota resets at 00:00 UTC; no fixed amount is published. Prompts and responses are logged for research and anonymized data may be published; do not send sensitive data. Access may require approval. Normal and streaming chat passed through the app adapter November 7, 2026. Returned identity and context are provider asserted, not independent weight or long-context verification. Tools and vision remain disabled without tests. Requires app v0.16.21+ for this DeepSeek route. https://doc.freeinference.org/agents https://freeinference.org/terms",
@@ -14,13 +9,9 @@
       "title": "Research service: logged requests; shared daily quota"
     }
   ],
-  "catalog_size_label": "Gateway",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-12-10T03:33:14Z",
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "context_window": 1000000,
   "generated_from": "free-candidates",
-  "leaderboard_id": "deepseek-v4-flash",
-  "leaderboard_rank": 102,
   "model": "deepseek-v4-flash",
   "name": "DeepSeek V4 Flash (FreeInference)",
   "provider": "freeinference",
@@ -75,6 +66,5 @@
       "raw_id": "deepseek-v4-flash",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

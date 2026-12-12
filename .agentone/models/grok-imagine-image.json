@@ -1,0 +1,42 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Grok Imagine Image",
+    "grok-imagine-image",
+    "grok_imagine_image",
+    "x-ai/grok-imagine-image",
+    "xAI: Grok Imagine Image",
+    "xai/grok-imagine-image"
+  ],
+  "attachment": true,
+  "canonical_id": "xai/grok-imagine-image",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 2000,
+  "description": "xAI's fast image generation model with image-to-image support.",
+  "family": "grok",
+  "last_updated": "2026-03-02",
+  "leaderboard_rank_estimated": "~300",
+  "max_output_tokens": 4096,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text",
+      "image"
+    ]
+  },
+  "name": "Grok Imagine Image",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2026-03-02",
+  "slug": "grok-imagine-image",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": false,
+  "temperature": true,
+  "tool_call": false
+}

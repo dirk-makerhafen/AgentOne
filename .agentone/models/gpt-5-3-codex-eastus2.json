@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "azure/gpt-5.3-codex@eastus2",
+    "gpt-5-3-codex-eastus2"
+  ],
+  "canonical_id": "azure/gpt-5.3-codex@eastus2",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 400000,
+  "description": "GPT-5.3-Codex is OpenAI’s most advanced agentic coding model, combining the frontier software engineering performance of GPT-5.2-Codex with the broader reasoning and professional knowledge capabilities of GPT-5.2.",
+  "max_output_tokens": 128000,
+  "release_date": "2026-02-24",
+  "slug": "gpt-5-3-codex-eastus2",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

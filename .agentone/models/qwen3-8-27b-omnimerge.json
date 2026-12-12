@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen3.8-27B-Omnimerge-v6 (ElectronHub)",
+    "qwen3-8-27b-omnimerge",
+    "qwen3.8-27b-omnimerge-v6"
+  ],
+  "catalog_intelligence_rank": 50,
+  "catalog_size_label": "Gateway",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
+  "context_window": 262000,
+  "generated_from": "free-candidates",
+  "leaderboard_rank_estimated": "~100",
+  "name": "Qwen3.8-27B-Omnimerge-v6 (ElectronHub)",
+  "slug": "qwen3-8-27b-omnimerge",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-docs"
+  ],
+  "tool_call": false,
+  "variants": [
+    "qwen3.8-27b-omnimerge-v6"
+  ]
+}

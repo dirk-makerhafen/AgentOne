@@ -1,14 +1,9 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Llama 3.3 70B (OVH)",
-    "Meta-Llama-3_3-70B-Instruct"
-  ],
   "api_bases": [
     "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1"
   ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 91,
   "catalog_quirks": [
     {
       "body": "OVH AI Endpoints anonymous mode is documented at 2 req/min per IP per model (observed even stricter across models). The 400 req/min authenticated tier requires a Public Cloud project with a payment method, so the catalog ships the keyless path. Treat as a breadth/fallback tier, not a throughput tier.",
@@ -23,13 +18,9 @@
       "title": "No API key required"
     }
   ],
-  "catalog_size_label": "Medium",
-  "catalog_speed_rank": 9,
-  "catalog_updated_at": "2026-11-29T15:56:47Z",
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "context_window": 131072,
   "generated_from": "free-candidates",
-  "leaderboard_id": "llama-3-3-70b-instruct",
-  "leaderboard_rank": 317,
   "modality_label": "Text",
   "model": "llama-3-3-70b",
   "name": "Llama 3.3 70B (OVH)",
@@ -114,9 +105,5 @@
       "raw_id": "Meta-Llama-3_3-70B-Instruct",
       "source": "awesome-free-llm-apis"
     }
-  ],
-  "tool_call": true,
-  "variants": [
-    "Meta-Llama-3_3-70B-Instruct"
   ]
 }

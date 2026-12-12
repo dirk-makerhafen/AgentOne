@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "deepseek-v4-1-flash-1017-uncensored",
+  "provider": "chutes",
+  "provider_model_id": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE",
+  "provider_model_ids": [
+    "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE"
+  ],
+  "sources": [
+    {
+      "provider": "chutes",
+      "raw_id": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE",
+      "source": "provider-models-api"
+    }
+  ]
+}

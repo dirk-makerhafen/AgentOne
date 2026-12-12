@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "scribe",
+  "provider": "fastrouter",
+  "provider_model_id": "elevenlabs/scribe-v3",
+  "provider_model_ids": [
+    "elevenlabs/scribe-v3",
+    "elevenlabs/scribe-v2"
+  ],
+  "sources": [
+    {
+      "provider": "fastrouter",
+      "raw_id": "elevenlabs/scribe-v2",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "fastrouter",
+      "raw_id": "elevenlabs/scribe-v3",
+      "source": "provider-models-api"
+    }
+  ]
+}

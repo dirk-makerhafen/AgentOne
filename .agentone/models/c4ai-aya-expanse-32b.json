@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Aya Expanse 32B",
+    "c4ai-aya-expanse-32b"
+  ],
+  "catalog_intelligence_rank": 103,
+  "catalog_size_label": "Small",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
+  "context_window": 131072,
+  "generated_from": "free-candidates",
+  "leaderboard_id": "aya-expanse-32b",
+  "leaderboard_rank": 611,
+  "max_output_tokens": 4000,
+  "name": "Aya Expanse 32B",
+  "slug": "c4ai-aya-expanse-32b",
+  "source_names": [
+    "awesome-free-llm-apis",
+    "freellmapi-catalog"
+  ],
+  "tool_call": false
+}

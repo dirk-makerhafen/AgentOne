@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "azure/gpt-5-mini@swedencentral",
+    "gpt-5-mini-swedencentral"
+  ],
+  "canonical_id": "azure/gpt-5-mini@swedencentral",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 200000,
+  "description": "GPT-5 mini is a faster, more cost-efficient version of GPT-5. It's great for well-defined tasks and precise prompts.",
+  "max_output_tokens": 100000,
+  "release_date": "2025-08-07",
+  "slug": "gpt-5-mini-swedencentral",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

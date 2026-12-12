@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Interfaze Beta",
+    "interfaze",
+    "interfaze/interfaze-beta"
+  ],
+  "canonical_id": "interfaze/interfaze-beta",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Interfaze is an AI model built on a new architecture that merges specialized DNN/CNN models with LLMs for developer tasks that require deterministic output and high consistency like OCR, scraping, classification, STT and more.",
+  "max_output_tokens": 32000,
+  "name": "Interfaze Beta",
+  "release_date": "2025-10-07",
+  "slug": "interfaze",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

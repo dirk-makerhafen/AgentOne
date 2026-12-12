@@ -1,49 +1,21 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Qwen3 235B A22B Instruct 2507",
-    "Qwen3 235B A22B Thinking 2507",
-    "qwen/qwen3-235b-a22b-07-25",
-    "qwen/qwen3-235b-a22b-thinking-2507",
-    "qwen3-235b-a22b",
-    "qwen3-235b-a22b-07-25",
-    "qwen3-235b-a22b-thinking-2507"
-  ],
-  "attachment": false,
-  "canonical_id": "qwen/qwen3-235b-a22b-07-25",
-  "catalog_updated_at": "2026-12-10T05:05:27Z",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "context_window": 262144,
   "cost": {
     "input": 0.15,
     "output": 0.85
   },
-  "developer": "Alibaba Qwen",
-  "family": "qwen",
-  "knowledge_cutoff": "2025-04",
-  "last_updated": "2025-07-21",
-  "leaderboard_id": "qwen3-235b-a22b-instruct-2507",
-  "leaderboard_rank": 167,
-  "max_output_tokens": 131072,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
+  "max_output_tokens": 16384,
   "model": "qwen3-235b-a22b",
-  "name": "Qwen3 235B A22B Instruct 2507",
-  "open_weights": true,
+  "name": "Qwen: Qwen3 235B A22B Instruct 2507",
   "provider": "openrouter",
-  "provider_model_id": "qwen/qwen3-235b-a22b-07-25",
+  "provider_model_id": "qwen/qwen3-235b-a22b-2507",
   "provider_model_ids": [
+    "qwen/qwen3-235b-a22b-2507",
     "qwen/qwen3-235b-a22b-07-25",
     "qwen/qwen3-235b-a22b-thinking-2507"
   ],
-  "reasoning": false,
-  "release_date": "2025-04-28",
-  "slug": "qwen3-235b-a22b",
   "sources": [
     {
       "provider": "openrouter",
@@ -54,13 +26,11 @@
       "provider": "openrouter",
       "raw_id": "qwen/qwen3-235b-a22b-thinking-2507",
       "source": "opencode-models-api"
+    },
+    {
+      "provider": "openrouter",
+      "raw_id": "qwen/qwen3-235b-a22b-2507",
+      "source": "provider-models-api"
     }
-  ],
-  "structured_output": true,
-  "temperature": true,
-  "tool_call": true,
-  "variants": [
-    "qwen3-235b-a22b-07-25",
-    "qwen3-235b-a22b-thinking-2507"
   ]
 }

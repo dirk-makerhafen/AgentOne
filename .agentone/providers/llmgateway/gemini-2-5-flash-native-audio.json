@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gemini-2-5-flash-native-audio",
+  "provider": "llmgateway",
+  "provider_model_id": "gemini-2.5-flash-native-audio-preview-12-2025",
+  "provider_model_ids": [
+    "gemini-2.5-flash-native-audio-preview-12-2025"
+  ],
+  "sources": [
+    {
+      "provider": "llmgateway",
+      "raw_id": "gemini-2.5-flash-native-audio-preview-12-2025",
+      "source": "provider-models-api"
+    }
+  ]
+}

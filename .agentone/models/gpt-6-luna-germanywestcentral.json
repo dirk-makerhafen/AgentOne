@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "azure/gpt-6-luna@germanywestcentral",
+    "gpt-6-luna-germanywestcentral"
+  ],
+  "canonical_id": "azure/gpt-6-luna@germanywestcentral",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1050000,
+  "description": "GPT-6 Luna is the fast, cost-efficient model in OpenAI's GPT-6 series, positioned below GPT-6 Sol. It is suited for high-volume and latency-sensitive workloads such as chat, classification, and lightweight agentic tasks, and at higher reasoning effort it can take on complex software engineering and computer-use tasks that previously called for a Sol-tier model.",
+  "max_output_tokens": 128000,
+  "release_date": "2026-09-22",
+  "slug": "gpt-6-luna-germanywestcentral",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

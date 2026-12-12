@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GPT Image 2.5 Sunburst",
+    "OpenAI: GPT Image 2.5 Sunburst",
+    "OpenAI: GPT-Image-2.5-Sunburst",
+    "gpt image 2.5 sunburst",
+    "gpt-image-2-5-sunburst",
+    "gpt-image-2.5-sunburst",
+    "openai/gpt-image-2.5-sunburst"
+  ],
+  "canonical_id": "openai/gpt-image-2.5-sunburst",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "description": "GPT Image 2.5 Sunburst is OpenAI's high-fidelity text-to-image generation and editing model, offering an extra level of precision for detailed creative work at the cost of longer generation times than Flare. It shares Images 2.5's improvements in reference fidelity, precise edits, and multi-turn consistency, with sharper detail, more natural lighting, richer textures, and better handling of complex layouts and transparent backgrounds. Recommended for premium visual workflows like production-ready campaign creative or polished product imagery.",
+  "last_updated": "2026-09-08",
+  "max_output_tokens": 4096,
+  "name": "OpenAI: GPT Image 2.5 Sunburst",
+  "release_date": "2026-09-08",
+  "slug": "gpt-image-2-5-sunburst",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "istupakov/parakeet-tdt-0.6b-v3-onnx",
+    "parakeet-tdt-0-6b-v3-onnx"
+  ],
+  "canonical_id": "istupakov/parakeet-tdt-0.6b-v3-onnx",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "parakeet-tdt-0-6b-v3-onnx",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

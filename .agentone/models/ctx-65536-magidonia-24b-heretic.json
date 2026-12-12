@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "[ctx:65536] Magidonia-24B-heretic- (AI Horde)",
+    "ctx-65536-magidonia-24b-heretic",
+    "koboldcpp/[ctx:65536] Magidonia-24B-heretic-"
+  ],
+  "catalog_intelligence_rank": 101,
+  "catalog_size_label": "Small",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
+  "generated_from": "free-candidates",
+  "name": "[ctx:65536] Magidonia-24B-heretic- (AI Horde)",
+  "slug": "ctx-65536-magidonia-24b-heretic",
+  "source_names": [
+    "freellmapi-catalog"
+  ],
+  "tool_call": false,
+  "variants": [
+    "koboldcpp/[ctx:65536] Magidonia-24B-heretic-"
+  ]
+}

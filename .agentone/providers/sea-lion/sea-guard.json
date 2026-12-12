@@ -1,11 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "SEA-Guard (SEA-LION)",
-    "aisingapore/SEA-Guard"
-  ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 200,
   "catalog_quirks": [
     {
       "body": "This route returns moderation/safety labels rather than normal assistant prose. Use it as a guardrail model, not a primary chat model.",
@@ -14,14 +9,9 @@
       "title": "Safety classifier output"
     }
   ],
-  "catalog_size_label": "Safety",
-  "catalog_speed_rank": 6,
-  "catalog_updated_at": "2026-11-24T04:00:00Z",
-  "context_window": 8192,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~660",
   "model": "sea-guard",
-  "name": "SEA-Guard (SEA-LION)",
   "provider": "sea-lion",
   "provider_model_ids": [
     "aisingapore/SEA-Guard"
@@ -67,9 +57,5 @@
       "raw_id": "aisingapore/SEA-Guard",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "aisingapore/SEA-Guard"
   ]
 }

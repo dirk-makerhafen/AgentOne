@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "bedrock/gpt-oss-safeguard-120b@ap-southeast-2",
+    "gpt-oss-safeguard-120b-ap-southeast-2"
+  ],
+  "canonical_id": "bedrock/gpt-oss-safeguard-120b@ap-southeast-2",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "description": "gpt-oss-safeguard-120b is OpenAI's open-weight safety reasoning model, built on gpt-oss-120b. It classifies content against a policy you write and supply at inference time, and returns its reasoning with the decision.",
+  "max_output_tokens": 32768,
+  "release_date": "2025-10-29",
+  "slug": "gpt-oss-safeguard-120b-ap-southeast-2",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

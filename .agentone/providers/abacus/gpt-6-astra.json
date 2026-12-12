@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gpt-6-astra",
+  "provider": "abacus",
+  "provider_model_id": "gpt-6-astra",
+  "provider_model_ids": [
+    "gpt-6-astra"
+  ],
+  "sources": [
+    {
+      "provider": "abacus",
+      "raw_id": "gpt-6-astra",
+      "source": "provider-models-api"
+    }
+  ]
+}

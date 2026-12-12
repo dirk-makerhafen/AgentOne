@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 400000,
+  "model": "gpt-6-luna",
+  "name": "OpenAI: GPT-6 Luna",
+  "provider": "fastrouter",
+  "provider_model_id": "openai/gpt-6-luna",
+  "provider_model_ids": [
+    "openai/gpt-6-luna"
+  ],
+  "sources": [
+    {
+      "provider": "fastrouter",
+      "raw_id": "openai/gpt-6-luna",
+      "source": "provider-models-api"
+    }
+  ]
+}

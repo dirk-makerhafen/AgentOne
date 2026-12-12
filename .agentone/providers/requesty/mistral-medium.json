@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "model": "mistral-medium",
+  "provider": "requesty",
+  "provider_model_id": "mistral/mistral-medium-latest",
+  "provider_model_ids": [
+    "mistral/mistral-medium-latest"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "mistral/mistral-medium-latest",
+      "source": "provider-models-api"
+    }
+  ]
+}

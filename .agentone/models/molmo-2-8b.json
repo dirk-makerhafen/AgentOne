@@ -1,0 +1,39 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "AllenAI: Molmo2 8B",
+    "Molmo 2 8B",
+    "allenai/molmo-2-8b",
+    "molmo-2-8b"
+  ],
+  "attachment": true,
+  "canonical_id": "allenai/molmo-2-8b",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 36864,
+  "family": "allenai",
+  "last_updated": "2026-01-31",
+  "leaderboard_id": "molmo-2-8b",
+  "leaderboard_rank": 535,
+  "max_output_tokens": 36864,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "AllenAI: Molmo2 8B",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2026-01-09",
+  "slug": "molmo-2-8b",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": false,
+  "temperature": true,
+  "tool_call": false
+}

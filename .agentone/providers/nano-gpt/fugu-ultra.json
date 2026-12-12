@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "fugu-ultra",
+  "provider": "nano-gpt",
+  "provider_model_id": "sakana/fugu-ultra-v1.1",
+  "provider_model_ids": [
+    "sakana/fugu-ultra-v1.1",
+    "sakana/fugu-ultra"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "sakana/fugu-ultra",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "sakana/fugu-ultra-v1.1",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gemini-3-6-flash",
+  "provider": "nano-gpt",
+  "provider_model_id": "google/gemini-3.6-flash",
+  "provider_model_ids": [
+    "google/gemini-3.6-flash"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "google/gemini-3.6-flash",
+      "source": "provider-models-api"
+    }
+  ]
+}

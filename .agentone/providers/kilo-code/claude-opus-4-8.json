@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "claude-opus-4-8",
+  "name": "Anthropic: Claude Opus 4.8 (Fast)",
+  "provider": "kilo-code",
+  "provider_model_id": "anthropic/claude-opus-4.8-fast",
+  "provider_model_ids": [
+    "anthropic/claude-opus-4.8-fast",
+    "anthropic/claude-opus-4.8"
+  ],
+  "sources": [
+    {
+      "provider": "kilo-code",
+      "raw_id": "anthropic/claude-opus-4.8",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "kilo-code",
+      "raw_id": "anthropic/claude-opus-4.8-fast",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GLM 4.7 FlashX",
+    "GLM-4.7 FlashX",
+    "GLM-4.7-FlashX",
+    "Z.AI: GLM 4.7 FlashX",
+    "Z.ai: GLM 4.7 FlashX",
+    "glm-4-7-flashx",
+    "glm-4.7-flashx",
+    "z-ai/glm-4.7-flashx"
+  ],
+  "attachment": false,
+  "canonical_id": "z-ai/glm-4.7-flashx",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 200000,
+  "description": "Lightweight, high-speed GLM-4.7 variant.",
+  "family": "glm",
+  "interleaved": {
+    "field": "reasoning_content"
+  },
+  "knowledge_cutoff": "2025-04",
+  "last_updated": "2025-12-22",
+  "leaderboard_rank_estimated": "~285",
+  "max_output_tokens": 128000,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "GLM-4.7 FlashX",
+  "open_weights": false,
+  "reasoning": true,
+  "release_date": "2025-12-22",
+  "slug": "glm-4-7-flashx",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true
+}

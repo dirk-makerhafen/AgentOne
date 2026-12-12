@@ -1,0 +1,42 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Arcee AI: Trinity Large Preview (free)",
+    "Trinity Large",
+    "Trinity Large Preview",
+    "arcee-ai/trinity-large",
+    "arcee-ai/trinity-large-preview:free",
+    "trinity-large",
+    "trinity-large-preview-free"
+  ],
+  "attachment": false,
+  "canonical_id": "arcee-ai/trinity-large-preview:free",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131000,
+  "family": "trinity",
+  "knowledge_cutoff": "2025-06",
+  "last_updated": "2026-01-28",
+  "leaderboard_id": "trinity-large",
+  "leaderboard_rank": 491,
+  "max_output_tokens": 26200,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "Arcee AI: Trinity Large Preview (free)",
+  "open_weights": true,
+  "reasoning": false,
+  "release_date": "2026-01-28",
+  "slug": "trinity-large",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "status": "deprecated",
+  "structured_output": false,
+  "temperature": true,
+  "tool_call": true
+}

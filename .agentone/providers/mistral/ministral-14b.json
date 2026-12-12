@@ -1,12 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Ministral 14B",
-    "Ministral 14B (2512)",
-    "ministral-14b",
-    "ministral-14b-2512",
-    "ministral-14b-latest"
-  ],
   "candidate_evidence": {
     "api_bases": [
       "https://api.mistral.ai/v1"
@@ -80,7 +73,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 95,
   "catalog_quirks": [
     {
       "body": "On September 15, 2026 the Free-plan key returned x-ratelimit-limit-req-minute: 0 for this model on every attempt over 30 minutes, while Codestral, Ministral and Voxtral routes served at 30 to 750 RPM. The row is disabled until Mistral includes the model in the Free plan again. Retired Magistral and Medium 3 rows were removed.",
@@ -89,20 +81,7 @@
       "title": "Free plan caps this model at 0 requests per minute"
     }
   ],
-  "catalog_size_label": "Small",
-  "catalog_speed_rank": 8,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
-  "context_window": 262144,
-  "leaderboard_rank": 247,
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
   "model": "ministral-14b",
   "name": "Ministral 14B (2512)",
   "premium_since": "2026-08-22T23:16:32.000Z",
@@ -113,7 +92,6 @@
     "ministral-14b-latest"
   ],
   "quota_label": "Free plan · $10/month shared API credits",
-  "slug": "ministral-14b",
   "sources": [
     {
       "provider": "mistral",
@@ -125,9 +103,5 @@
       "raw_id": "ministral-14b-latest",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": true,
-  "variants": [
-    "ministral-14b-2512"
   ]
 }

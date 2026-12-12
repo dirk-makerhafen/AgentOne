@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Nano-Banana-Pro-Edit",
+    "gemini-3-pro-image-edit",
+    "gemini/gemini-3-pro-image-edit"
+  ],
+  "canonical_id": "gemini/gemini-3-pro-image-edit",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Premium AI-powered image editing with Gemini 3 Pro. Advanced editing capabilities with better quality, supports multiple resolution outputs (1K/2K/4K).",
+  "name": "Nano-Banana-Pro-Edit",
+  "release_date": "2026-02-14",
+  "slug": "gemini-3-pro-image-edit",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

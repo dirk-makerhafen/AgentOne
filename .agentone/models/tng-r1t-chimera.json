@@ -1,0 +1,48 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "TNG R1T Chimera",
+    "TNG R1T Chimera TEE",
+    "TNG R1T Chimera Turbo",
+    "tng-r1t-chimera",
+    "tng-r1t-chimera-tee",
+    "tng-r1t-chimera-turbo",
+    "tngtech/TNG-R1T-Chimera-TEE",
+    "tngtech/TNG-R1T-Chimera-Turbo",
+    "tngtech/tng-r1t-chimera"
+  ],
+  "attachment": false,
+  "canonical_id": "tngtech/TNG-R1T-Chimera-Turbo",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 163840,
+  "family": "tngtech",
+  "interleaved": {
+    "field": "reasoning_content"
+  },
+  "last_updated": "2026-01-27",
+  "leaderboard_rank_estimated": "~450",
+  "max_output_tokens": 65536,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "name": "TNG R1T Chimera Turbo",
+  "open_weights": true,
+  "reasoning": true,
+  "release_date": "2026-01-27",
+  "slug": "tng-r1t-chimera",
+  "source_names": [
+    "opencode-models-api"
+  ],
+  "structured_output": true,
+  "temperature": true,
+  "tool_call": true,
+  "variants": [
+    "tng-r1t-chimera-tee",
+    "tng-r1t-chimera-turbo"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "MiniMax H3 Max",
+    "MiniMax: MiniMax H3 Max",
+    "minimax-h3-max",
+    "minimax/minimax-h3-max"
+  ],
+  "canonical_id": "minimax/minimax-h3-max",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 7000,
+  "description": "MiniMax's fast H3 video model with native synchronized audio, supporting text-to-video and first/last-frame image-to-video from 5 to 15 seconds at 480p or 768p.",
+  "name": "MiniMax H3 Max",
+  "release_date": "2026-09-08",
+  "slug": "minimax-h3-max",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,10 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Gemini Flash Latest",
-    "gemini-flash-latest"
-  ],
-  "attachment": true,
   "candidate_evidence": {
     "aliases": [
       "Gemini Flash (latest alias) (Google AI Studio)"
@@ -72,49 +67,24 @@
       "gemini-flash-latest"
     ]
   },
-  "catalog_updated_at": "2026-12-10T05:05:42Z",
-  "context_window": 1048576,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "cost": {
     "cache_read": 0.075,
     "input": 0.3,
     "input_audio": 1,
     "output": 2.5
   },
-  "family": "gemini-flash",
-  "knowledge_cutoff": "2025-01",
-  "last_updated": "2025-09-25",
-  "leaderboard_rank_estimated": "~100",
-  "max_output_tokens": 65536,
-  "modalities": {
-    "input": [
-      "text",
-      "image",
-      "audio",
-      "video",
-      "pdf"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "gemini-flash",
-  "name": "Gemini Flash Latest",
-  "open_weights": false,
   "provider": "google-gemini",
   "provider_model_id": "gemini-flash-latest",
   "provider_model_ids": [
     "gemini-flash-latest"
   ],
-  "reasoning": true,
-  "release_date": "2025-09-25",
   "sources": [
     {
       "provider": "google",
       "raw_id": "gemini-flash-latest",
       "source": "opencode-models-api"
     }
-  ],
-  "structured_output": true,
-  "temperature": true,
-  "tool_call": true
+  ]
 }

@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Sarvam: Saaras V3",
+    "saaras",
+    "saaras-v3",
+    "sarvam/saaras:v3"
+  ],
+  "canonical_id": "sarvam/saaras:v3",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 2046,
+  "description": "Saaras V3 is Sarvam AI's next-generation automatic speech recognition (ASR) model engineered for Indian languages and real-world speech conditions.\nSaaras V3 supports 23 languages (22 official Indian languages plus English) within a unified multilingual model. The model achieves approximately 19% Word Error Rate (WER) on the IndicVoices benchmark, improving significantly from its predecessor Saaras V2.5 which had ~22% WER. On the 10 most popular languages in the IndicVoices dataset, it achieves 19.3% WER, and performance advantages widen for lower-resource Indian languages",
+  "name": "Sarvam: Saaras V3",
+  "release_date": "2026-02-11",
+  "slug": "saaras",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "saaras-v3"
+  ]
+}

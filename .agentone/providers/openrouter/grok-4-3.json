@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 900000,
+  "model": "grok-4-3",
+  "name": "SpaceXSI: Grok 4.3",
+  "provider": "openrouter",
+  "provider_model_id": "x-ai/grok-4.3",
+  "provider_model_ids": [
+    "x-ai/grok-4.3",
+    "x-ai/grok-4.3:batch"
+  ],
+  "sources": [
+    {
+      "provider": "openrouter",
+      "raw_id": "x-ai/grok-4.3",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "openrouter",
+      "raw_id": "x-ai/grok-4.3:batch",
+      "source": "provider-models-api"
+    }
+  ]
+}

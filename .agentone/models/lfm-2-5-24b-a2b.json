@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "LiquidAI: LFM2.5-24B-A2B",
+    "lfm-2-5-24b-a2b",
+    "liquid/lfm-2.5-24b-a2b"
+  ],
+  "canonical_id": "liquid/lfm-2.5-24b-a2b",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "description": "LFM2.5-24B-A2B is a mixture-of-experts reasoning model from Liquid AI with 24B total and 2.45B active parameters. It always reasons before answering and is built for agents that call tools. Liquid...",
+  "max_output_tokens": 8192,
+  "name": "LiquidAI: LFM2.5-24B-A2B",
+  "release_date": "2026-10-13",
+  "slug": "lfm-2-5-24b-a2b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

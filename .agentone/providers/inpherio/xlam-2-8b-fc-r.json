@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "xlam-2-8b-fc-r",
+  "provider": "inpherio",
+  "provider_model_id": "xlam-2:8b-fc-r",
+  "provider_model_ids": [
+    "xlam-2:8b-fc-r"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "xlam-2:8b-fc-r",
+      "source": "provider-models-api"
+    }
+  ]
+}

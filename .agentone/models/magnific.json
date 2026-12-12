@@ -1,0 +1,14 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Magnific Upscaler",
+    "magnific"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Magnific Upscaler",
+  "name": "Magnific Upscaler",
+  "slug": "magnific",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

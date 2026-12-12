@@ -1,0 +1,37 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "OpenAI: GPT Audio",
+    "gpt-audio",
+    "openai/gpt-audio"
+  ],
+  "attachment": false,
+  "canonical_id": "openai/gpt-audio",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "description": "The gpt-audio model is OpenAI's first generally available audio model. The new snapshot features an upgraded decoder for more natural sounding voices and maintains better voice consistency. Audio is priced...",
+  "last_updated": "2026-03-15",
+  "leaderboard_rank_estimated": "~400",
+  "max_output_tokens": 16384,
+  "modalities": {
+    "input": [
+      "audio",
+      "text"
+    ],
+    "output": [
+      "audio",
+      "text"
+    ]
+  },
+  "name": "OpenAI: GPT Audio",
+  "open_weights": false,
+  "reasoning": false,
+  "release_date": "2026-01-20",
+  "slug": "gpt-audio",
+  "source_names": [
+    "opencode-models-api",
+    "provider-models-api"
+  ],
+  "temperature": true,
+  "tool_call": false
+}

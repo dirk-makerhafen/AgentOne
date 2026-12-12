@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "MiniMax H3",
+    "MiniMax-H3",
+    "MiniMax: MiniMax H3",
+    "MiniMax: MiniMax-H3",
+    "minimax-h3",
+    "minimax/minimax-h3"
+  ],
+  "canonical_id": "minimax/minimax-h3",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 7000,
+  "description": "MiniMax-H3 is an omni-modal video generation model that produces 4-15 second clips at up to 2K resolution with native synchronized stereo audio in a single pass. It accepts a text prompt plus optional first-frame and last-frame images, and up to 9 reference images, 3 reference videos, and 3 reference audio clips, making it suited to storyboard continuation, style and subject transfer, and audio-driven performance.",
+  "max_output_tokens": 4096,
+  "name": "MiniMax: MiniMax-H3",
+  "release_date": "2026-07-29",
+  "slug": "minimax-h3",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

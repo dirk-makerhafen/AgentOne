@@ -1,11 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Qwen3 0.6B IQ4 (AI Horde)",
-    "koboldcpp/Qwen_Qwen3-0.6B-IQ4_XS"
-  ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 97,
   "catalog_quirks": [
     {
       "body": "AI Horde routes to volunteer-run workers through a priority queue, so latency is seconds to minutes, not the sub-second of hosted providers. The anonymous key 0000000000 runs at the lowest priority; register a free key at aihorde.net for higher priority. The provider uses a 120s timeout.",
@@ -38,14 +33,9 @@
       "title": "Uneven quality"
     }
   ],
-  "catalog_size_label": "Small",
-  "catalog_speed_rank": 206,
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
-  "context_window": 4096,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank_estimated": "~730",
   "model": "qwen3-0-6b-iq4-xs",
-  "name": "Qwen3 0.6B IQ4 (AI Horde)",
   "provider": "ai-horde",
   "provider_model_ids": [
     "koboldcpp/Qwen_Qwen3-0.6B-IQ4_XS"
@@ -146,9 +136,5 @@
       "raw_id": "koboldcpp/Qwen_Qwen3-0.6B-IQ4_XS",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "koboldcpp/Qwen_Qwen3-0.6B-IQ4_XS"
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Arrow 2 Telos",
+    "arrow-2-telos",
+    "quiverai/arrow-2-telos"
+  ],
+  "canonical_id": "quiverai/arrow-2-telos",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "description": "Higher-refinement Arrow 2 variant combining Arrow's speed with frontier-model reasoning.",
+  "max_output_tokens": 131072,
+  "name": "Arrow 2 Telos",
+  "release_date": "2026-09-16",
+  "slug": "arrow-2-telos",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

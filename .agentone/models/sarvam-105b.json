@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Sarvam: Sarvam 105B",
+    "Sarvam: Sarvam 105B (Free)",
+    "sarvam-105b",
+    "sarvam/sarvam-105b",
+    "sarvam/sarvam-105b:free"
+  ],
+  "canonical_id": "sarvam/sarvam-105b",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 128000,
+  "description": "Sarvam 105B is Sarvam AI's flagship open-source Mixture-of-Experts (MoE) large language model (LLM), trained from scratch as India's first competitive 105-billion-parameter model. It delivers state-of-the-art performance across Indian languages and excels in enterprise-grade applications, with strong capabilities in multi-step reasoning, mathematics, coding, knowledge retrieval, and instruction-following.",
+  "leaderboard_rank": 192,
+  "max_output_tokens": 128000,
+  "name": "Sarvam: Sarvam 105B",
+  "release_date": "2026-02-18",
+  "slug": "sarvam-105b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

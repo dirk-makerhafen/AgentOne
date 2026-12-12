@@ -1,0 +1,31 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 131072,
+  "max_output_tokens": 32768,
+  "model": "gpt-oss-120b",
+  "provider": "requesty",
+  "provider_model_id": "groq/openai/gpt-oss-120b",
+  "provider_model_ids": [
+    "groq/openai/gpt-oss-120b",
+    "nebius/openai/gpt-oss-120b",
+    "scaleway/gpt-oss-120b"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "groq/openai/gpt-oss-120b",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "nebius/openai/gpt-oss-120b",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "requesty",
+      "raw_id": "scaleway/gpt-oss-120b",
+      "source": "provider-models-api"
+    }
+  ]
+}

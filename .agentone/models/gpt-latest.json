@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "gpt-latest",
+    "openai-gpt-latest",
+    "openai/gpt-latest"
+  ],
+  "canonical_id": "openai/gpt-latest",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "developer": "OpenAI",
+  "release_date": "2026-03-29",
+  "slug": "gpt-latest",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "openai-gpt-latest"
+  ]
+}

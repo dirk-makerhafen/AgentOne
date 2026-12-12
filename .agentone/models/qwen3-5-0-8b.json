@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen3-5-0-8b",
+    "qwen3.5:0.8b"
+  ],
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "context_window": 262000,
+  "leaderboard_rank": 720,
+  "max_output_tokens": 1000,
+  "name": "qwen3.5:0.8b",
+  "slug": "qwen3-5-0-8b",
+  "source_names": [
+    "awesome-free-llm-apis",
+    "provider-models-api"
+  ]
+}

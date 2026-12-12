@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "qwen3-next-80b",
+  "provider": "ollama-cloud",
+  "provider_model_id": "qwen3-next:80b",
+  "provider_model_ids": [
+    "qwen3-next:80b"
+  ],
+  "sources": [
+    {
+      "provider": "ollama-cloud",
+      "raw_id": "qwen3-next:80b",
+      "source": "opencode-models-api"
+    }
+  ]
+}

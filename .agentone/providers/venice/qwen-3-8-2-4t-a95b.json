@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "qwen-3-8-2-4t-a95b",
+  "provider": "venice",
+  "provider_model_id": "qwen-3-8-2-4t-a95b",
+  "provider_model_ids": [
+    "qwen-3-8-2-4t-a95b"
+  ],
+  "sources": [
+    {
+      "provider": "venice",
+      "raw_id": "qwen-3-8-2-4t-a95b",
+      "source": "provider-models-api"
+    }
+  ]
+}

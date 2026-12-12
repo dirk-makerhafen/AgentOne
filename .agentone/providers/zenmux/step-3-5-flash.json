@@ -1,12 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Step 3.5 Flash",
-    "Step 3.5 Flash (Free)",
-    "stepfun/step-3.5-flash",
-    "stepfun/step-3.5-flash-free"
-  ],
-  "attachment": false,
   "candidate_evidence": {
     "api_bases": [
       "https://zenmux.ai/api/v1"
@@ -47,37 +40,20 @@
       "stepfun/step-3.5-flash-free"
     ]
   },
-  "canonical_id": "stepfun/step-3.5-flash",
-  "catalog_updated_at": "2026-12-10T05:05:42Z",
-  "context_window": 256000,
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "cost": {
     "input": 0.1,
     "output": 0.3
   },
-  "knowledge_cutoff": "2025-01-01",
-  "last_updated": "2026-02-02",
-  "leaderboard_id": "step-3-5-flash",
-  "leaderboard_rank": 109,
   "max_output_tokens": 64000,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "step-3-5-flash",
   "name": "Step 3.5 Flash",
-  "open_weights": false,
   "provider": "zenmux",
   "provider_model_id": "stepfun/step-3.5-flash",
   "provider_model_ids": [
     "stepfun/step-3.5-flash",
     "stepfun/step-3.5-flash-free"
   ],
-  "reasoning": false,
-  "release_date": "2026-02-02",
   "sources": [
     {
       "provider": "zenmux",
@@ -89,7 +65,5 @@
       "raw_id": "stepfun/step-3.5-flash-free",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true
+  ]
 }

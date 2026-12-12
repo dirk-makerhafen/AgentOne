@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "max_output_tokens": 262000,
+  "model": "qwen3-30b-a3b",
+  "provider": "cortecs",
+  "provider_model_id": "qwen3-30b-a3b-instruct-2507",
+  "provider_model_ids": [
+    "qwen3-30b-a3b-instruct-2507"
+  ],
+  "sources": [
+    {
+      "provider": "cortecs",
+      "raw_id": "qwen3-30b-a3b-instruct-2507",
+      "source": "provider-models-api"
+    }
+  ]
+}

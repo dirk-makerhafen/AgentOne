@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Qwen/Qwen3-ASR-0.6B",
+    "qwen3-asr-0-6b"
+  ],
+  "canonical_id": "Qwen/Qwen3-ASR-0.6B",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "slug": "qwen3-asr-0-6b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

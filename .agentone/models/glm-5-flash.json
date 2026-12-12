@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "glm-5-flash",
+    "glm-5-flash:latest"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "GLM 5.3 Flash is a fast, cost-efficient multimodal model built for long-context reasoning and scalable workflows.",
+  "max_output_tokens": 1048576,
+  "release_date": "2026-08-28",
+  "slug": "glm-5-flash",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

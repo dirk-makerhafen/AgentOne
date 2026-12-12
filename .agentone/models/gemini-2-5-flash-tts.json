@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemini-2.5-Flash-TTS",
+    "gemini-2-5-flash-tts",
+    "gemini-2.5-flash-tts",
+    "gemini/gemini-2.5-flash-tts"
+  ],
+  "canonical_id": "gemini/gemini-2.5-flash-tts",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "A low-latency, cost-efficient text-to-speech model that converts text into expressive single or multi-speaker audio with controllable tone, style, and pacing",
+  "name": "Gemini-2.5-Flash-TTS",
+  "release_date": "2026-03-12",
+  "slug": "gemini-2-5-flash-tts",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

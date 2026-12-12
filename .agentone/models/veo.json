@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "veo",
+    "veo-v3-1",
+    "veo-v3-1-fast",
+    "veo-v3.1-fast"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Google's Veo 3.1 Fast is a fast version of Veo 3.1.\n\nOptional parameters:\nSet the aspect ratio of the generated image (one of `16:9`, `9:16`).\nSilent to generate a silent video at a lower cost.\nSet negative prompt option `blur`, `low resolution`, `poor quality`. (only for T2V).\nSet the duration `4s`, `6s`, `8s`, default `8s`. `4s` and `6s` are only supported for text-to-video generation\n\nNote: Pass a single image for image to video tasks. Pass two images for a first-frame-to-last-frame video generation task.",
+  "release_date": "2025-10-16",
+  "slug": "veo",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "veo-v3-1-fast"
+  ]
+}

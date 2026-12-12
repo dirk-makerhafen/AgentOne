@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Cloudflare/clef-flash",
+    "Cloudflare: Clef Flash",
+    "clef-flash",
+    "cloudflare/clef-flash",
+    "melious/clef-flash"
+  ],
+  "canonical_id": "Cloudflare/clef-flash",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 16384,
+  "description": "Clef-flash is a fast 9B multimodal decision model that turns a state and a schema of typed questions into decisions. It reads the state as text, JSON, images, or video, and returns a probability for every allowed option of every question.",
+  "name": "clef-flash",
+  "release_date": "2026-09-30",
+  "slug": "clef-flash",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

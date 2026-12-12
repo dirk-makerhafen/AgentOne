@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "fugu-ultra-v1-1-el",
+    "fugu-ultra-v1.1-el"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "description": "Fugu Ultra v1.1 is Sakana AI's multi-agent conductor with a 1M token context window, built for hard reasoning, coding, and research. It accepts text and image input and coordinates expert agents to produce one answer.\n\nNotes:\n- Responses can take from a few seconds to a few minutes to complete.\n- The full answer arrives at once rather than token by token (ie. streaming is not available), because the model finishes its internal work before it replies.\n\nThis bot supports optional parameters for additional customization.",
+  "release_date": "2026-07-24",
+  "slug": "fugu-ultra-v1-1-el",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

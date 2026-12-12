@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "e2ee-kimi-k3-1-pro-p"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1000000,
+  "release_date": "2026-11-17",
+  "slug": "e2ee-kimi-k3-1-pro-p",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,12 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Mistral Large 3 675B Instruct 2512",
-    "mistral-large-3-675b",
-    "mistral-large-3-675b-instruct-2512",
-    "mistralai/mistral-large-3-675b-instruct-2512"
-  ],
-  "attachment": true,
   "candidate_evidence": {
     "api_bases": [
       "https://integrate.api.nvidia.com/v1"
@@ -57,50 +50,22 @@
       "mistralai/mistral-large-3-675b-instruct-2512"
     ]
   },
-  "canonical_id": "mistralai/mistral-large-3-675b-instruct-2512",
-  "catalog_updated_at": "2026-12-10T05:05:42Z",
-  "context_window": 262144,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "cost": {
     "input": 0,
     "output": 0
   },
-  "developer": "Mistral AI",
-  "family": "mistral-large",
-  "knowledge_cutoff": "2025-01",
-  "last_updated": "2025-12-02",
-  "leaderboard_rank": 310,
-  "max_output_tokens": 262144,
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "mistral-large-3-675b",
-  "name": "Mistral Large 3 675B Instruct 2512",
-  "open_weights": true,
   "provider": "nvidia-nim",
   "provider_model_id": "mistralai/mistral-large-3-675b-instruct-2512",
   "provider_model_ids": [
     "mistralai/mistral-large-3-675b-instruct-2512"
   ],
-  "reasoning": false,
-  "release_date": "2025-12-02",
-  "slug": "mistral-large-3-675b",
   "sources": [
     {
       "provider": "nvidia",
       "raw_id": "mistralai/mistral-large-3-675b-instruct-2512",
       "source": "opencode-models-api"
     }
-  ],
-  "structured_output": true,
-  "temperature": true,
-  "tool_call": true,
-  "variants": [
-    "mistral-large-3-675b-instruct-2512"
   ]
 }

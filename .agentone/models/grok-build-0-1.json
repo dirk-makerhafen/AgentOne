@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Grok Build 0.1",
+    "grok-build-0-1",
+    "grok-build-0.1",
+    "x-ai/grok-build-0.1",
+    "xAI: Grok Build 1"
+  ],
+  "canonical_id": "x-ai/grok-build-0.1",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 256000,
+  "description": "grok-build-0.1 is xAI's specialized, ultra-fast AI model explicitly engineered for agentic software engineering and multi-step coding workflows. Rather than operating as a general-purpose conversational chatbot, it is optimized to run tools, handle debugging, and execute complex programming instructions autonomously.",
+  "last_updated": "2026-04-16",
+  "max_output_tokens": 256000,
+  "name": "xAI: Grok Build 1",
+  "release_date": "2026-05-22",
+  "slug": "grok-build-0-1",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,21 +1,12 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Devstral 2 (ACLIDE)",
-    "mistralai/devstral-medium"
-  ],
   "api_bases": [
     "https://aclide.com/v1"
   ],
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 89,
-  "catalog_size_label": "Medium",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-11-24T03:54:57Z",
+  "catalog_updated_at": "2026-12-12T16:29:52Z",
   "generated_from": "free-candidates",
-  "leaderboard_rank": 560,
   "model": "devstral-medium",
-  "name": "Devstral 2 (ACLIDE)",
   "provider": "aclide",
   "provider_model_ids": [
     "mistralai/devstral-medium"
@@ -66,9 +57,5 @@
       "raw_id": "https://aclide.com/en",
       "source": "provider-docs"
     }
-  ],
-  "tool_call": false,
-  "variants": [
-    "mistralai/devstral-medium"
   ]
 }

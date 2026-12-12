@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "bonsai-2-9b",
+  "provider": "inpherio",
+  "provider_model_id": "bonsai-2:9b",
+  "provider_model_ids": [
+    "bonsai-2:9b"
+  ],
+  "sources": [
+    {
+      "provider": "inpherio",
+      "raw_id": "bonsai-2:9b",
+      "source": "provider-models-api"
+    }
+  ]
+}

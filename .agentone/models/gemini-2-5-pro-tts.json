@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemini-2.5-Pro-TTS",
+    "gemini-2-5-pro-tts",
+    "gemini-2.5-pro-tts",
+    "gemini/gemini-2.5-pro-tts"
+  ],
+  "canonical_id": "gemini/gemini-2.5-pro-tts",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "A high-quality text-to-speech model designed to generate natural, expressive audio with fine-grained control over tone, pacing, and emotion for narration, assistants, and conversational voice applications",
+  "name": "Gemini-2.5-Pro-TTS",
+  "release_date": "2026-03-12",
+  "slug": "gemini-2-5-pro-tts",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

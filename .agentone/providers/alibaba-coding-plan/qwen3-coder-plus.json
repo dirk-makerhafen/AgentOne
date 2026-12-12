@@ -1,10 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Qwen3 Coder Plus",
-    "qwen3-coder-plus"
-  ],
-  "attachment": false,
   "candidate_evidence": {
     "api_bases": [
       "https://coding-intl.dashscope.aliyuncs.com/v1"
@@ -45,44 +40,24 @@
       ]
     }
   },
-  "catalog_updated_at": "2026-12-10T05:05:42Z",
-  "context_window": 1000000,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "cost": {
     "cache_read": 0,
     "cache_write": 0,
     "input": 0,
     "output": 0
   },
-  "family": "qwen",
-  "knowledge_cutoff": "2025-04",
-  "last_updated": "2025-07-23",
-  "leaderboard_rank_estimated": "~250",
-  "max_output_tokens": 65536,
-  "modalities": {
-    "input": [
-      "text"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "qwen3-coder-plus",
-  "name": "Qwen3 Coder Plus",
-  "open_weights": true,
   "provider": "alibaba-coding-plan",
   "provider_model_id": "qwen3-coder-plus",
   "provider_model_ids": [
     "qwen3-coder-plus"
   ],
-  "reasoning": false,
-  "release_date": "2025-07-23",
   "sources": [
     {
       "provider": "alibaba-coding-plan",
       "raw_id": "qwen3-coder-plus",
       "source": "opencode-models-api"
     }
-  ],
-  "temperature": true,
-  "tool_call": true
+  ]
 }

@@ -1,9 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Gemma 4 31B (free)",
-    "google/gemma-4-31b-it:free"
-  ],
   "candidate_evidence": {
     "aliases": [
       "Google: Gemma 4 31B (free)"
@@ -250,7 +246,6 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_intelligence_rank": 69,
   "catalog_quirks": [
     {
       "body": "OpenRouter’s :free daily cap (50/day, or 1000/day once you have ever bought $10 of credits) is shared across ALL :free models on the account, not per model. Per-row rpd values here are therefore optimistic; the router’s cooldown handling absorbs the shared 429s.",
@@ -259,12 +254,8 @@
       "title": "Daily :free cap is account-wide"
     }
   ],
-  "catalog_size_label": "Large",
-  "catalog_speed_rank": 9,
-  "catalog_updated_at": "2026-11-24T03:59:58Z",
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "context_window": 262144,
-  "leaderboard_id": "gemma-4-31b",
-  "leaderboard_rank": 139,
   "model": "gemma-4-31b-it",
   "name": "Gemma 4 31B (free)",
   "provider": "openrouter",
@@ -279,6 +270,5 @@
       "raw_id": "google/gemma-4-31b-it:free",
       "source": "freellmapi-catalog"
     }
-  ],
-  "tool_call": false
+  ]
 }

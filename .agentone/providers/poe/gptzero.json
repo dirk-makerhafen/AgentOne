@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "gptzero",
+  "provider": "poe",
+  "provider_model_id": "gptzero",
+  "provider_model_ids": [
+    "gptzero"
+  ],
+  "sources": [
+    {
+      "provider": "poe",
+      "raw_id": "gptzero",
+      "source": "provider-models-api"
+    }
+  ]
+}

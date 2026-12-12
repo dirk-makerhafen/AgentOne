@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "model": "viduq3",
+  "provider": "moark",
+  "provider_model_id": "ViduQ3-Turbo",
+  "provider_model_ids": [
+    "ViduQ3-Turbo"
+  ],
+  "sources": [
+    {
+      "provider": "moark",
+      "raw_id": "ViduQ3-Turbo",
+      "source": "provider-models-api"
+    }
+  ]
+}

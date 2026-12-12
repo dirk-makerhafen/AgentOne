@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Vaaya"
+  ],
+  "api_base": "https://vaaya.ai/api/llm/v1",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "category": "inference_provider",
+  "country": "US",
+  "description": "Permanent free tier, no credit card. 200,000 tokens/day and 30 RPM per account on open-weight models. Sign-up needs a GitHub account at least 90 days old.",
+  "flag": "🇺🇸",
+  "footnote_ref": 19,
+  "model_count": 323,
+  "name": "Vaaya",
+  "slug": "vaaya",
+  "sources": [
+    {
+      "provider": "Vaaya",
+      "raw_id": "Vaaya",
+      "source": "awesome-free-llm-apis"
+    }
+  ],
+  "url": "https://vaaya.ai/free-llm-api/key"
+}

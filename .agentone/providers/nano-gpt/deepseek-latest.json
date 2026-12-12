@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "model": "deepseek-latest",
+  "provider": "nano-gpt",
+  "provider_model_id": "deepseek/deepseek-latest",
+  "provider_model_ids": [
+    "deepseek/deepseek-latest"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "deepseek/deepseek-latest",
+      "source": "provider-models-api"
+    }
+  ]
+}

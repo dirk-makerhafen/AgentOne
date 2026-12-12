@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "qwen-3-2-4t",
+    "qwen-3-2.4t:latest"
+  ],
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "description": "Qwen3.8-2.4T-A95B is an open-weight flagship MoE model built for advanced reasoning, coding, and long-horizon agentic workflows.",
+  "max_output_tokens": 262144,
+  "release_date": "2026-08-14",
+  "slug": "qwen-3-2-4t",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

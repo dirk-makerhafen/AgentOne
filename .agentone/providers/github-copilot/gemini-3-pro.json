@@ -1,10 +1,5 @@
 {
   "_generated_by": "registry.catalog",
-  "aliases": [
-    "Gemini 3 Pro Preview",
-    "gemini-3-pro-preview"
-  ],
-  "attachment": true,
   "candidate_evidence": {
     "api_bases": [
       "https://api.githubcopilot.com"
@@ -51,47 +46,22 @@
       "gemini-3-pro-preview"
     ]
   },
-  "catalog_updated_at": "2026-12-10T05:05:42Z",
-  "context_window": 128000,
+  "catalog_updated_at": "2026-12-12T17:44:52Z",
   "cost": {
     "input": 0,
     "output": 0
   },
-  "family": "gemini-pro",
-  "knowledge_cutoff": "2025-01",
-  "last_updated": "2025-11-18",
-  "leaderboard_id": "gemini-3-pro",
-  "leaderboard_rank": 68,
-  "max_output_tokens": 64000,
-  "modalities": {
-    "input": [
-      "text",
-      "image",
-      "audio",
-      "video"
-    ],
-    "output": [
-      "text"
-    ]
-  },
   "model": "gemini-3-pro",
-  "name": "Gemini 3 Pro Preview",
-  "open_weights": false,
   "provider": "github-copilot",
   "provider_model_id": "gemini-3-pro-preview",
   "provider_model_ids": [
     "gemini-3-pro-preview"
   ],
-  "reasoning": true,
-  "release_date": "2025-11-18",
   "sources": [
     {
       "provider": "github-copilot",
       "raw_id": "gemini-3-pro-preview",
       "source": "opencode-models-api"
     }
-  ],
-  "structured_output": true,
-  "temperature": true,
-  "tool_call": true
+  ]
 }

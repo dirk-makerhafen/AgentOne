@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 1050000,
+  "model": "gpt-5-6-luna",
+  "name": "OpenAI: GPT-5.6 Luna",
+  "provider": "kilo-code",
+  "provider_model_id": "openai/gpt-5.6-luna",
+  "provider_model_ids": [
+    "openai/gpt-5.6-luna",
+    "openai/gpt-5.6-luna-fast"
+  ],
+  "sources": [
+    {
+      "provider": "kilo-code",
+      "raw_id": "openai/gpt-5.6-luna",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "kilo-code",
+      "raw_id": "openai/gpt-5.6-luna-fast",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "GPT Realtime Mini",
+    "gpt-realtime-mini",
+    "openai/gpt-realtime-mini"
+  ],
+  "canonical_id": "openai/gpt-realtime-mini",
+  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "context_window": 32000,
+  "description": "A cost-efficient version of GPT Realtime, capable of responding to audio and text inputs in realtime over WebRTC, WebSocket, or SIP connections. Supports a 32,000 token context window and up to 4,096 output tokens per response (knowledge cutoff: Oct 01, 2023). Also supports image input (text/audio/image → text/audio).",
+  "max_output_tokens": 4096,
+  "name": "GPT Realtime Mini",
+  "release_date": "2025-10-06",
+  "slug": "gpt-realtime-mini",
+  "source_names": [
+    "provider-models-api"
+  ]
+}
