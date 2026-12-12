@@ -18,7 +18,7 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
-from registry.catalog.normalize import sort_sources
+from registry.catalog.normalize import is_generic_model_slug, sort_sources
 
 _VENDOR_FAMILIES: dict[str, tuple[str, ...]] = {
     "anthropic": ("claude",),
@@ -37,6 +37,14 @@ _VENDOR_FAMILIES: dict[str, tuple[str, ...]] = {
 
 _VARIANT = re.compile(r"^v\d+$")
 _CONTEXT_TOKEN = re.compile(r"^\d+[km]$", re.I)
+# Cloud deployment regions are suffixes of the same model, not new models.
+# Provider model lists frequently expose one entry per region
+# (``claude-haiku-4-5-us-east-1``, ``gpt-4o-2024-08-06-global``).
+_REGION_SUFFIX = re.compile(
+    r"[-@](?:us|eu|apac|global|asia|europe|australia|canada|southamerica|me|africa)"
+    r"(?:-(?:east|west|north|south|central))?(?:-?\d+)?$",
+    re.I,
+)
 
 # A few upstream feeds abbreviate a model ID by dropping its architecture tag.
 # Keep this table explicit; fuzzy prefix matching would merge unrelated models.
@@ -144,6 +152,8 @@ def _four_digit_date(token: str, record: dict[str, Any] | None) -> tuple[int, in
 def _take_date(parts: list[str], record: dict[str, Any] | None) -> str:
     # pylint: disable=too-many-branches,too-many-return-statements
     """Remove a trailing date token from *parts* and return normalized YYYYMMDD."""
+    if not parts:
+        return ""
     if len(parts) >= 3:
         first, second, third = parts[-3:]
         if all(part.isdigit() for part in (first, second, third)):
@@ -198,6 +208,11 @@ def _is_modifier(token: str) -> bool:
 def version_info(slug: str, record: dict[str, Any] | None = None) -> VersionInfo:
     """Split a slug into its clean base, embedded date, variant and modifiers."""
     clean = _strip_vendor_prefix(slug)
+    region = ""
+    region_match = _REGION_SUFFIX.search(clean)
+    if region_match and region_match.start() > 0:
+        region = clean[region_match.start() + 1:]
+        clean = clean[: region_match.start()]
     parts = clean.split("-")
 
     variant = 0
@@ -227,6 +242,8 @@ def version_info(slug: str, record: dict[str, Any] | None = None) -> VersionInfo
             break
 
     base = "-".join(parts) or clean
+    if region:
+        modifiers.append(region)
     return VersionInfo(
         base=base,
         date=date,
@@ -251,8 +268,14 @@ def _rank(slug: str, record: dict[str, Any]) -> tuple[Any, ...]:
 
 def model_base(slug: str, record: dict[str, Any] | None = None) -> str:
     """Return the canonical base slug used to group provider-local variants."""
-    base = version_info(slug, record).base
-    return MODEL_BASE_ALIASES.get(base, base)
+    info = version_info(slug, record)
+    base = MODEL_BASE_ALIASES.get(info.base, info.base)
+    if is_generic_model_slug(base) and slug != base:
+        # Stripping a version/modifier from a family-only token loses the model
+        # identity (``deepseek-v3-2`` -> ``deepseek``, ``qwen-turbo`` ->
+        # ``qwen``).  Keep the full slug instead of collapsing into the family.
+        return slug
+    return base
 
 
 def _merge_model_into(target: dict[str, Any], source: dict[str, Any]) -> None:
@@ -280,8 +303,8 @@ def consolidate_versions(
     """
     infos = {key: version_info(key[1], record) for key, record in models.items()}
     groups: dict[tuple[str, str], list[tuple[str, str]]] = {}
-    for key, info in infos.items():
-        base = MODEL_BASE_ALIASES.get(info.base, info.base)
+    for key in infos:
+        base = model_base(key[1], models[key])
         groups.setdefault((key[0], base), []).append(key)
 
     collapsed: dict[tuple[str, str], list[str]] = {}

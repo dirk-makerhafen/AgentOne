@@ -28,11 +28,14 @@ from registry.catalog.build import (
     AWESOME,
     FREELLMAPI,
     OPENCODE,
+    PROVIDER_MODELS,
 )
 from registry.catalog.cards import DOC_SOURCE, SOURCE as SOURCE_CARDS
 from registry.catalog.dates import (
     DEFAULT_AGE_CUTOFF_MONTHS,
     DEFAULT_KNOWLEDGE_CUTOFF_MONTHS,
+    is_constant_model_list_field,
+    model_list_dates,
     too_old,
 )
 from registry.catalog.normalize import (
@@ -44,12 +47,13 @@ from registry.catalog.normalize import (
     parse_rate_limit,
     parse_size,
     resolve_provider_slug,
-    sort_sources,
+    dedupe_sources,
 )
+from registry.catalog.sources import model_item_id, model_list_items
 from registry.catalog.versions import model_base
 
 SOURCE_LIVE = "opencode-live-models"
-SOURCE_PROVIDER_MODELS = "provider-models-api"
+SOURCE_PROVIDER_MODELS = PROVIDER_MODELS
 SOURCE_CATALOG = "catalog-provider"
 SCHEMA_VERSION = 3
 FACT_PRIORITY = (SOURCE_LIVE, OPENCODE, FREELLMAPI, AWESOME, SOURCE_PROVIDER_MODELS)
@@ -89,46 +93,6 @@ def all_zero_prices(value: Any) -> bool:
 
     collect(value)
     return bool(prices) and all(price == 0 for price in prices)
-
-
-def model_list_items(payload: Any) -> list[dict[str, Any]]:
-    # pylint: disable=too-many-return-statements
-    """Normalize the common provider ``/models`` response shapes."""
-    if isinstance(payload, list):
-        return [item for item in payload if isinstance(item, dict)]
-    if not isinstance(payload, dict):
-        return []
-
-    data = payload.get("data")
-    if isinstance(data, list):
-        return [item for item in data if isinstance(item, dict)]
-    if isinstance(data, dict) and isinstance(data.get("models"), list):
-        return [item for item in data["models"] if isinstance(item, dict)]
-
-    models = payload.get("models")
-    if isinstance(models, list):
-        return [item for item in models if isinstance(item, dict)]
-    if isinstance(models, dict):
-        return [
-            {**value, "id": key} if isinstance(value, dict) else {"id": key}
-            for key, value in models.items()
-        ]
-
-    items: list[dict[str, Any]] = []
-    for key, value in payload.items():
-        if key.startswith("_"):
-            continue
-        items.append({**value, "id": key} if isinstance(value, dict) else {"id": key})
-    return items
-
-
-def model_item_id(item: dict[str, Any]) -> str:
-    """Best-effort raw model ID from an arbitrary provider model item."""
-    for key in ("id", "model", "model_id", "name", "slug"):
-        value = item.get(key)
-        if value not in (None, ""):
-            return str(value)
-    return ""
 
 
 def _new_candidate(provider: str, slug: str) -> dict[str, Any]:
@@ -179,9 +143,10 @@ def _add_item(
     signals: Iterable[str] = (),
     aliases: Iterable[Any] = (),
     source_provider: Any = None,
+    use_created: bool = True,
 ) -> dict[str, Any]:
     # pylint: disable=too-many-arguments
-    slug = model_base(canonical_model_slug(raw_id), item)
+    slug = model_base(canonical_model_slug(raw_id, provider_slug=provider), item)
     key = (provider, slug)
     candidate = candidates.setdefault(key, _new_candidate(provider, slug))
     raw = str(raw_id)
@@ -195,7 +160,11 @@ def _add_item(
         {"source": source, "provider": str(source_provider if source_provider is not None else provider), "raw_id": raw},
     )
     _add_raw(candidate, source, item)
-    _add_facts(candidate, source, _extract_facts(source, item))
+    _add_facts(
+        candidate,
+        source,
+        _extract_facts(source, item, use_created=use_created),
+    )
     return candidate
 
 
@@ -322,7 +291,32 @@ def _awesome_facts(item: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _extract_facts(source: str, item: dict[str, Any]) -> dict[str, Any]:
+def _provider_model_facts(
+    item: dict[str, Any],
+    *,
+    use_created: bool = True,
+) -> dict[str, Any]:
+    """Facts for one provider ``/models`` entry, with canonical dates."""
+    facts = {
+        key: value
+        for key, value in item.items()
+        if key not in ("id", "name") and value not in (None, "", [], {})
+    }
+    facts.update(
+        model_list_dates(
+            item,
+            use_created=use_created,
+        )
+    )
+    return facts
+
+
+def _extract_facts(
+    source: str,
+    item: dict[str, Any],
+    *,
+    use_created: bool = True,
+) -> dict[str, Any]:
     if source == SOURCE_LIVE:
         return _live_facts(item)
     if source == OPENCODE:
@@ -331,6 +325,8 @@ def _extract_facts(source: str, item: dict[str, Any]) -> dict[str, Any]:
         return _freellmapi_facts(item)
     if source == AWESOME:
         return _awesome_facts(item)
+    if source == SOURCE_PROVIDER_MODELS:
+        return _provider_model_facts(item, use_created=use_created)
     return {key: value for key, value in item.items() if key not in ("id", "name") and value not in (None, "")}
 
 
@@ -465,7 +461,9 @@ def _ingest_provider_models(
     for provider, cached in sorted(bundle.provider_models.items()):
         meta = cached.get("_meta") or {}
         provider_signals.setdefault(provider, set()).add("provider-models:model-list")
-        for item in model_list_items(cached.get("data")):
+        items = model_list_items(cached.get("data"))
+        created_placeholder = is_constant_model_list_field(items, "created")
+        for item in items:
             raw_id = model_item_id(item)
             if not raw_id:
                 continue
@@ -480,6 +478,7 @@ def _ingest_provider_models(
                 item=item,
                 signals=signals,
                 aliases=[item.get("name"), item.get("displayName")],
+                use_created=not created_placeholder,
             )
             if meta.get("url"):
                 candidate["api_bases"].add(str(meta["url"]))
@@ -524,7 +523,7 @@ def _finalize_candidate(  # pylint: disable=too-many-arguments
         "limits": limits or {},
         "facts": facts,
         "raw": raw,
-        "sources": sort_sources(candidate["sources"]),
+        "sources": dedupe_sources(candidate["sources"]),
         "source_names": sorted({ref["source"] for ref in candidate["sources"]}),
     }
 
@@ -596,7 +595,7 @@ def _merge_model(
             if values:
                 record[field] = values
         if candidate.get("sources"):
-            record["sources"] = sort_sources(candidate["sources"])
+            record["sources"] = dedupe_sources(candidate["sources"])
         if candidate.get("raw"):
             record["raw"] = copy.deepcopy(candidate["raw"])
         return record
@@ -622,7 +621,7 @@ def _merge_model(
     known_sources = {_json_key(source) for source in record.get("sources") or []}
     new_sources = [source for source in candidate.get("sources") or [] if _json_key(source) not in known_sources]
     if new_sources:
-        evidence["sources"] = sort_sources(new_sources)
+        evidence["sources"] = dedupe_sources(new_sources)
     if candidate.get("raw"):
         evidence["raw"] = copy.deepcopy(candidate["raw"])
 
@@ -656,7 +655,7 @@ def _merge_evidence(
         if values:
             result[field] = values
     if incoming.get("sources"):
-        result["sources"] = sort_sources(
+        result["sources"] = dedupe_sources(
             _dedupe_records([*(result.get("sources") or []), *incoming["sources"]])
         )
     return result
@@ -718,7 +717,7 @@ def _free_provider_record(
         result["api_base"] = cleaned[0]
         result["api_base_source"] = _api_base_source(records, cleaned[0])
     if sources:
-        result["sources"] = sort_sources(sources)
+        result["sources"] = dedupe_sources(sources)
     return result
 
 
@@ -805,7 +804,7 @@ def _apply_api_base_sources(
         bases = {_api_base(value) for value in candidate.get("api_bases") or []}
         if base not in bases:
             candidate["api_bases"] = sorted({*(candidate.get("api_bases") or []), base})
-        candidate["sources"] = sort_sources([*(candidate.get("sources") or []), source["ref"]])
+        candidate["sources"] = dedupe_sources([*(candidate.get("sources") or []), source["ref"]])
         candidate["source_names"] = sorted({*(candidate.get("source_names") or []), source["source"]})
         candidate["signals"] = sorted({*(candidate.get("signals") or []), f"{source['source']}:api-base"})
         used.add(source["source"])

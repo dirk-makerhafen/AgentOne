@@ -8,6 +8,10 @@ JSON dataset under ``.agentone/providers/`` and ``.agentone/models/``:
 * ``opencode-models-api``   — detailed model metadata (capabilities, costs,
   release/update dates, reasoning options)
 
+A fourth, additive pass asks each generated provider's own ``/models``
+endpoint (authenticated when a credential is available) for models the curated
+feeds miss.
+
 Raw downloads are cached in
 ``docs/free-tier-verification/var/provider-catalog/`` so rebuilds are fast,
 reproducible and visible to agents working in the checkout; use ``--offline``

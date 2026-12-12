@@ -138,6 +138,7 @@ def _download_parquet(cache_dir: Path) -> dict[str, list[float]]:
 
 
 def _download_zeroeval(cache_dir: Path, token: str) -> tuple[dict[str, list[float]], dict[str, str], dict[str, str]]:
+    # pylint: disable=unused-argument,too-many-locals
     import requests  # pylint: disable=import-outside-toplevel
 
     scores: dict[str, list[float]] = {}
@@ -177,6 +178,7 @@ def compute_leaderboard(
     names: dict[str, str] | None = None,
     orgs: dict[str, str] | None = None,
 ) -> list[dict[str, Any]]:
+    # pylint: disable=too-many-locals
     """Combine benchmark contests into one conservative TrueSkill ranking."""
     import pandas as pd  # pylint: disable=import-outside-toplevel
     import trueskill  # pylint: disable=import-outside-toplevel
@@ -293,7 +295,7 @@ def download_leaderboard(
                 zeroeval_scores, zeroeval_names, zeroeval_orgs = _download_zeroeval(
                     cache_dir, token or ""
                 )
-            except Exception as exc:  # noqa: BLE001 - partial data still useful
+            except Exception as exc:  # noqa: BLE001 - partial data still useful  # pylint: disable=broad-exception-caught
                 warnings.append(f"ZeroEval fetch failed ({exc}); using arena ratings only")
                 zeroeval_scores, zeroeval_names, zeroeval_orgs = {}, {}, {}
             scores.update(zeroeval_scores)
@@ -303,7 +305,7 @@ def download_leaderboard(
             write_json(cache_dir / SCORES_JSON, scores)
             _write_csv(output, rows)
             return rows, warnings
-        except Exception as exc:  # noqa: BLE001 - fall back to cached data
+        except Exception as exc:  # noqa: BLE001 - fall back to cached data  # pylint: disable=broad-exception-caught
             warnings.append(f"live leaderboard download failed ({exc}); using cached data")
 
     if output.is_file():
@@ -326,10 +328,41 @@ def display_name(name: Any, slug: str) -> str:
 
 
 def collect_models(root: Path) -> tuple[dict[str, list[Path]], dict[str, str]]:
-    """Map canonical slugs to model files and to a clean display name."""
+    """Map canonical slugs to model files and to a clean display name.
+
+    Generated common cards (``models/<slug>.json``) are the rank target when
+    present: one write per model instead of one per provider.  Legacy datasets
+    without common cards fall back to every provider-local model record.
+    """
     paths: dict[str, list[Path]] = {}
     names: dict[str, str] = {}
     penalties: dict[str, tuple[int, int]] = {}
+
+    def remember_name(slug: str, raw_name: str) -> None:
+        if not raw_name:
+            return
+        label = display_name(raw_name, slug)
+        penalty = (label != raw_name, len(label))
+        if slug not in names or penalty < penalties[slug]:
+            names[slug] = label
+            penalties[slug] = penalty
+
+    common_paths: dict[str, Path] = {}
+    models_dir = Path(root) / "models"
+    if models_dir.is_dir():
+        for path in sorted(models_dir.glob("*.json")):
+            try:
+                payload = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if not isinstance(payload, dict) or payload.get("_generated_by") != "registry.catalog":
+                continue
+            slug = str(payload.get("slug") or payload.get("model") or "").strip()
+            if not slug:
+                continue
+            common_paths[slug] = path
+            remember_name(slug, str(payload.get("name") or "").strip())
+
     for path in sorted(Path(root).glob("providers/*/*.json")):
         try:
             payload = json.loads(path.read_text(encoding="utf-8"))
@@ -340,21 +373,23 @@ def collect_models(root: Path) -> tuple[dict[str, list[Path]], dict[str, str]]:
         slug = str(payload.get("model") or "").strip()
         if not slug:
             continue
-        paths.setdefault(slug, []).append(path)
-        raw_name = str(payload.get("name") or "").strip()
-        if not raw_name:
-            continue
-        label = display_name(raw_name, slug)
-        penalty = (label != raw_name, len(label))
-        if slug not in names or penalty < penalties[slug]:
-            names[slug] = label
-            penalties[slug] = penalty
+        if slug not in common_paths:
+            paths.setdefault(slug, []).append(path)
+        remember_name(slug, str(payload.get("name") or "").strip())
+
+    for slug, path in common_paths.items():
+        paths[slug] = [path]
     return paths, names
 
 
 def model_ids(payload: dict[str, Any]) -> set[str]:
     """Every identifier a generated model record is known by."""
-    values = [payload.get("model"), payload.get("canonical_id"), payload.get("provider_model_id")]
+    values = [
+        payload.get("model"),
+        payload.get("slug"),
+        payload.get("canonical_id"),
+        payload.get("provider_model_id"),
+    ]
     for key in ("aliases", "provider_model_ids", "provider_model_id_variants"):
         value = payload.get(key)
         if isinstance(value, list):
@@ -368,6 +403,7 @@ def match_leaderboard(
     rows: list[dict[str, Any]],
     root: Path,
 ) -> dict[str, dict[str, Any]]:
+    # pylint: disable=too-many-locals
     """Match ranked leaderboard rows onto canonical model slugs.
 
     Exact slug wins, then normalized ID, then a raw alias.  When several rows
@@ -481,7 +517,8 @@ def apply_ranks(
     clear_unranked: bool = True,
     dry_run: bool = False,
 ) -> dict[str, int]:
-    """Write rank fields onto every model file; return change counts."""
+    # pylint: disable=too-many-locals
+    """Write rank fields onto each common model card (or legacy provider record)."""
     paths, _ = collect_models(root)
     written = 0
     unchanged = 0
@@ -545,7 +582,8 @@ def export_markdown(
         "`rank` cell means the leaderboard has no entry for",
         "that model: research it and fill in an exact integer or an estimate such as",
         "`~120`, then run `venv/bin/python manage.py sync_model_ranks --import` to",
-        "write the table back into `.agentone/providers/<provider>/<model>.json`.",
+        "write the table back into `.agentone/models/<slug>.json` (or legacy",
+        "provider records when no common card exists).",
         "",
         "Do not edit other columns. Ranks are re-applied on every `--refresh`.",
         "",

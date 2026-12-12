@@ -1,16 +1,18 @@
-"""Deterministic writer for the provider-local JSON dataset.
+"""Deterministic writer for the split model-card JSON dataset.
 
-OpenCode-style layout only: ``providers/<provider>/<provider>.json`` plus one
-``<model>.json`` per model in the same directory.  There is no global
-``models/`` JSON output.  Writes are atomic and byte-stable (sorted keys,
-UTF-8, trailing newline).
+Layout: one common card per canonical model under ``models/<slug>.json`` and a
+thin provider offering under ``providers/<provider>/<model>.json`` (plus the
+provider identity file ``providers/<provider>/<provider>.json``).  Common facts
+live on the card; provider-specific availability, pricing and overrides stay on
+the offering.  Writes are atomic and byte-stable (sorted keys, UTF-8, trailing
+newline).
 
 Pruning is marker-based: only files carrying our ``_generated_by`` marker are
 ever removed, so hand-written JSON and the markdown research cards are left
-alone.  Legacy generated ``models/*.json`` files are removed; stale provider
-directories are removed once empty.  Free candidates are split into one file
-per provider plus a small index in the free-tier cache, so an LLM can read them
-incrementally.
+alone.  Stale provider offering files and orphaned common cards are removed;
+provider directories are removed once empty.  Free candidates are split into one
+file per provider plus a small index in the free-tier cache, so an LLM can read
+them incrementally.
 """
 
 from __future__ import annotations
@@ -21,6 +23,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from registry.catalog.model_cards import (
+    build_common_cards,
+    common_card_path,
+    offering_record,
+)
 from registry.catalog.normalize import FREE_MODEL_SOURCE, GENERATED_BY, slugify
 from registry.catalog.sources import read_json
 
@@ -59,28 +66,52 @@ CATALOG_UPDATED_AT = "catalog_updated_at"
 VOLATILE_FIELDS = frozenset({"created"})
 
 
+def split_dataset_paths(
+    providers: dict[str, dict],
+    models: dict[tuple[str, str], dict],
+    root: Path,
+) -> tuple[dict[Path, dict[str, Any]], dict[Path, dict[str, Any]]]:
+    """Map output paths to provider offerings and common model cards.
+
+    Returns ``(provider_paths, common_paths)``.  Provider paths contain the
+    provider identity file and one slim offering per provider-local model;
+    common paths contain one card per canonical model slug.
+    """
+    root = Path(root)
+    common_cards = build_common_cards(models)
+    provider_expected: dict[Path, dict[str, Any]] = {}
+
+    for slug, record in providers.items():
+        provider_expected[root / "providers" / slug / f"{slug}.json"] = record
+    for (provider_slug, model_slug), record in models.items():
+        path = root / "providers" / provider_slug / f"{model_slug}.json"
+        if path in provider_expected:
+            # A model slug can equal its provider slug (e.g. morph/morph).
+            # Keep both records instead of letting the model overwrite the
+            # provider file the loader reads first.
+            path = path.with_name(f"{model_slug}.model.json")
+            if path in provider_expected:
+                raise ValueError(f"Catalog filename collision: {path}")
+        provider_expected[path] = offering_record(
+            provider_slug,
+            model_slug,
+            record,
+            common_cards[model_slug],
+        )
+
+    common_expected = {
+        common_card_path(root, slug): card for slug, card in sorted(common_cards.items())
+    }
+    return provider_expected, common_expected
+
+
 def dataset_paths(
     providers: dict[str, dict],
     models: dict[tuple[str, str], dict],
     root: Path,
 ) -> dict[Path, dict[str, Any]]:
-    """Map every expected output path to its record."""
-    root = Path(root)
-    expected: dict[Path, dict[str, Any]] = {}
-
-    for slug, record in providers.items():
-        expected[root / "providers" / slug / f"{slug}.json"] = record
-    for (provider_slug, model_slug), record in models.items():
-        path = root / "providers" / provider_slug / f"{model_slug}.json"
-        if path in expected:
-            # A model slug can equal its provider slug (e.g. morph/morph).
-            # Keep both records instead of letting the model overwrite the
-            # provider file the loader reads first.
-            path = path.with_name(f"{model_slug}.model.json")
-            if path in expected:
-                raise ValueError(f"Catalog filename collision: {path}")
-        expected[path] = record
-    return expected
+    """Backward-compatible provider-path view of :func:`split_dataset_paths`."""
+    return split_dataset_paths(providers, models, root)[0]
 
 
 CURATED_PROVIDER_FIELDS = (
@@ -134,10 +165,8 @@ def _with_preserved_provider_fields(path: Path, record: dict[str, Any]) -> dict[
     return {**record, **curated} if curated else record
 
 
-def _with_preserved_rank_fields(path: Path, record: dict[str, Any]) -> dict[str, Any]:
-    """Keep curated leaderboard ranks on generated model files."""
-    if path.parent.name == path.stem:
-        return record
+def _with_preserved_common_fields(path: Path, record: dict[str, Any]) -> dict[str, Any]:
+    """Keep curated rank overlays on generated common model cards."""
     existing = read_json(path, {})
     if not isinstance(existing, dict):
         return record
@@ -244,6 +273,91 @@ def _remove_empty_dirs(base: Path, *, remove_base: bool = False) -> None:
         base.rmdir()
 
 
+def _sync_record(path: Path, record: dict[str, Any], dry_run: bool) -> bool:
+    """Write one record; return True when written, False when already current."""
+    if path.exists():
+        if _files_semantically_equal(path, record):
+            return False
+        if not _is_generated(path):
+            raise ValueError(f"Refusing to overwrite non-generated file: {path}")
+    if not dry_run:
+        write_json(path, record)
+    return True
+
+
+def _write_provider_records(
+    expected: dict[Path, dict[str, Any]],
+    *,
+    dry_run: bool,
+    stamp: str,
+) -> tuple[int, int]:
+    written = 0
+    unchanged = 0
+    for path, record in sorted(expected.items(), key=lambda item: str(item[0])):
+        record = _with_preserved_evidence(path, record)
+        record = _with_preserved_provider_fields(path, record)
+        record = _with_preserved_volatile_fields(path, record)
+        record = _with_update_timestamp(path, record, stamp)
+        if _sync_record(path, record, dry_run):
+            written += 1
+        else:
+            unchanged += 1
+    return written, unchanged
+
+
+def _write_common_records(
+    expected: dict[Path, dict[str, Any]],
+    *,
+    dry_run: bool,
+    stamp: str,
+    free_only: bool,
+) -> tuple[int, int]:
+    written = 0
+    unchanged = 0
+    for path, record in sorted(expected.items(), key=lambda item: str(item[0])):
+        if free_only and path.exists() and _is_generated(path) and not _is_free_generated(path):
+            # A common card already owned by the main catalog is authoritative;
+            # the free pass must not overwrite it with a thinner subset.
+            unchanged += 1
+            continue
+        record = _with_preserved_common_fields(path, record)
+        record = _with_update_timestamp(path, record, stamp)
+        if _sync_record(path, record, dry_run):
+            written += 1
+        else:
+            unchanged += 1
+    return written, unchanged
+
+
+def _seed_common_rank_fields(
+    root: Path,
+    models: dict[tuple[str, str], dict],
+) -> None:
+    """Move curated rank overlays from legacy provider files onto new cards.
+
+    Before the common-card split, ranks lived on every provider-local model
+    file.  On the first generation of a card, copy those overlays into the
+    in-memory record so the curated rank is not lost.
+    """
+    for (provider_slug, model_slug), record in models.items():
+        if common_card_path(root, model_slug).exists():
+            continue
+        path = root / "providers" / provider_slug / f"{model_slug}.json"
+        if model_slug == provider_slug:
+            path = path.with_name(f"{model_slug}.model.json")
+        existing = read_json(path, {})
+        if not isinstance(existing, dict):
+            continue
+        for key in CURATED_RANK_FIELDS:
+            if record.get(key) in (None, "", [], {}) and existing.get(key) not in (
+                None,
+                "",
+                [],
+                {},
+            ):
+                record[key] = existing[key]
+
+
 def sync_dataset(  # pylint: disable=too-many-arguments
     providers: dict[str, dict],
     models: dict[tuple[str, str], dict],
@@ -256,39 +370,32 @@ def sync_dataset(  # pylint: disable=too-many-arguments
     # pylint: disable=too-many-locals,too-many-branches
     """Write the dataset and remove generated files no longer in the sources.
 
-    Returns a summary with written/removed counts and example paths.  When
-    ``dry_run`` is true nothing is written or deleted; the summary describes
-    what would change.
+    Writes slim provider offering records plus one common card per canonical
+    model slug.  Returns a summary with written/removed counts and example
+    paths.  When ``dry_run`` is true nothing is written or deleted; the summary
+    describes what would change.
     """
     root = Path(root)
-    expected = dataset_paths(providers, models, root)
+    _seed_common_rank_fields(root, models)
+    provider_expected, common_expected = split_dataset_paths(providers, models, root)
     stamp = updated_at or generation_timestamp()
-    written = 0
-    unchanged = 0
+    written, unchanged = _write_provider_records(
+        provider_expected, dry_run=dry_run, stamp=stamp
+    )
+    common_written, common_unchanged = _write_common_records(
+        common_expected, dry_run=dry_run, stamp=stamp, free_only=False
+    )
+    written += common_written
+    unchanged += common_unchanged
     removed: list[str] = []
-
-    for path, record in sorted(expected.items(), key=lambda item: str(item[0])):
-        record = _with_preserved_evidence(path, record)
-        record = _with_preserved_provider_fields(path, record)
-        record = _with_preserved_rank_fields(path, record)
-        record = _with_preserved_volatile_fields(path, record)
-        record = _with_update_timestamp(path, record, stamp)
-        text = json.dumps(record, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
-        if path.exists():
-            if _files_semantically_equal(path, record):
-                unchanged += 1
-                continue
-            if not _is_generated(path):
-                raise ValueError(f"Refusing to overwrite non-generated file: {path}")
-        if not dry_run:
-            write_json(path, record)
-        written += 1
+    expected = {**provider_expected, **common_expected}
 
     if prune:
         for base in (root / "providers", root / "models"):
             if not base.is_dir():
                 continue
-            for path in sorted(base.rglob("*.json")):
+            paths = base.glob("*.json") if base.name == "models" else base.rglob("*.json")
+            for path in sorted(paths):
                 if path.name.endswith(".tmp") or path in expected or not _is_generated(path):
                     continue
                 if _is_free_generated(path):
@@ -299,7 +406,7 @@ def sync_dataset(  # pylint: disable=too-many-arguments
 
         if not dry_run:
             _remove_empty_dirs(root / "providers")
-            _remove_empty_dirs(root / "models", remove_base=True)
+            _remove_empty_dirs(root / "models")
 
     return {
         "written": written,
@@ -319,35 +426,26 @@ def sync_free_models(
     dry_run: bool = False,
     updated_at: str | None = None,
 ) -> dict[str, Any]:
-    """Write free-backed model files and prune only those generated by us."""
+    # pylint: disable=too-many-locals
+    """Write free-backed offering records and common cards; prune our own files."""
     root = Path(root)
-    expected = dataset_paths(providers, models, root)
+    _seed_common_rank_fields(root, models)
+    provider_expected, common_expected = split_dataset_paths(providers, models, root)
     stamp = updated_at or generation_timestamp()
-    written = 0
-    unchanged = 0
+    written, unchanged = _write_provider_records(
+        provider_expected, dry_run=dry_run, stamp=stamp
+    )
+    common_written, common_unchanged = _write_common_records(
+        common_expected, dry_run=dry_run, stamp=stamp, free_only=True
+    )
+    written += common_written
+    unchanged += common_unchanged
     removed: list[str] = []
-
-    for path, record in sorted(expected.items(), key=lambda item: str(item[0])):
-        record = _with_preserved_evidence(path, record)
-        record = _with_preserved_provider_fields(path, record)
-        record = _with_preserved_rank_fields(path, record)
-        record = _with_preserved_volatile_fields(path, record)
-        record = _with_update_timestamp(path, record, stamp)
-        text = json.dumps(record, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
-        if path.exists():
-            if _files_semantically_equal(path, record):
-                unchanged += 1
-                continue
-            if not _is_generated(path):
-                raise ValueError(f"Refusing to overwrite non-generated file: {path}")
-        if not dry_run:
-            write_json(path, record)
-        written += 1
 
     base = root / "providers"
     if base.is_dir():
         for path in sorted(base.rglob("*.json")):
-            if path in expected or not _is_free_generated(path):
+            if path in provider_expected or not _is_free_generated(path):
                 continue
             if not dry_run:
                 path.unlink()
@@ -355,12 +453,23 @@ def sync_free_models(
         if not dry_run:
             _remove_empty_dirs(base)
 
+    common_base = root / "models"
+    if common_base.is_dir():
+        for path in sorted(common_base.glob("*.json")):
+            if path in common_expected or not _is_free_generated(path):
+                continue
+            if not dry_run:
+                path.unlink()
+            removed.append(path.relative_to(root).as_posix())
+        if not dry_run:
+            _remove_empty_dirs(common_base)
+
     return {
         "written": written,
         "unchanged": unchanged,
         "removed": len(removed),
         "removed_examples": removed[:20],
-        "total_files": len(expected),
+        "total_files": len(provider_expected) + len(common_expected),
         "dry_run": dry_run,
     }
 
@@ -443,7 +552,6 @@ def sync_free_candidates(
     removed: list[str] = []
 
     for path, record in sorted(expected.items(), key=lambda item: str(item[0])):
-        text = json.dumps(record, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
         if path.exists():
             if _files_semantically_equal(path, record):
                 unchanged += 1

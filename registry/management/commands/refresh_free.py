@@ -12,6 +12,7 @@ from django.core.management.base import BaseCommand, CommandError
 
 from registry.catalog.build import build_dataset
 from registry.catalog.cards import load_api_bases
+from registry.catalog.credentials import resolve_credentials
 from registry.catalog.dates import DEFAULT_AGE_CUTOFF_MONTHS, DEFAULT_KNOWLEDGE_CUTOFF_MONTHS
 from registry.catalog.free import build_free_dataset, prepare_free_output
 from registry.catalog.reviews import CANDIDATES_DIR
@@ -108,6 +109,7 @@ class Command(BaseCommand):
                 providers,
                 target_cache,
                 offline=options["offline"],
+                credentials=resolve_credentials(providers),
             )
 
         candidates = build_free_dataset(

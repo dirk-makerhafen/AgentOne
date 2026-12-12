@@ -22,6 +22,77 @@ KNOWLEDGE_DATE_FIELDS = ("knowledge_cutoff", "knowledge")
 _YEAR = re.compile(r"^(\d{4})$")
 _YEAR_MONTH = re.compile(r"^(\d{4})-(\d{1,2})$")
 _YEAR_MONTH_DAY = re.compile(r"^(\d{4})-(\d{1,2})-(\d{1,2})$")
+_MIN_PLAUSIBLE_EPOCH = 315532800  # 1980-01-01
+_MAX_PLAUSIBLE_EPOCH = 4102444800  # 2100-01-01
+
+
+def parse_timestamp(value: Any) -> date | None:
+    """Parse an epoch timestamp in seconds or milliseconds (OpenAI ``created``)."""
+    if value in (None, "", [], {}) or isinstance(value, bool):
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    if number <= 0:
+        return None
+    if number > 10_000_000_000:  # milliseconds
+        number /= 1000
+    if not _MIN_PLAUSIBLE_EPOCH <= number <= _MAX_PLAUSIBLE_EPOCH:
+        return None
+    try:
+        return datetime.fromtimestamp(number, timezone.utc).date()
+    except (OverflowError, OSError, ValueError):
+        return None
+
+
+def is_constant_model_list_field(items: list[Mapping[str, Any]], field: str) -> bool:
+    """True when every entry repeats one ``created``/``updated`` value.
+
+    Provider model lists frequently echo a placeholder timestamp (or the fetch
+    time) on every row.  Treat such a value as absent rather than as a release
+    date, so it neither drops unrelated models nor churns timestamps.
+    """
+    values = {
+        str(item.get(field)).strip()
+        for item in items
+        if item.get(field) not in (None, "", 0)
+    }
+    return len(items) > 1 and len(values) == 1
+
+
+def model_list_dates(
+    item: Mapping[str, Any],
+    *,
+    use_created: bool = True,
+) -> dict[str, str]:
+    """Derive canonical catalog dates from one provider ``/models`` entry.
+
+    Explicit ``release_date``/``last_updated``/``knowledge`` fields win.
+    Otherwise the OpenAI-style ``created`` epoch timestamp is used as the
+    release date (when not detected as a repeated placeholder).  A generic
+    ``updated`` timestamp is deliberately ignored: on model-list endpoints it
+    usually means "provider refreshed this row", not "the model was updated",
+    and treating it as ``last_updated`` would defeat the age cutoff.
+    """
+    release = item.get("release_date") or item.get("date") or item.get("publish_time")
+    if not release and use_created:
+        created = parse_timestamp(item.get("created"))
+        release = created.isoformat() if created else None
+
+    last_updated = item.get("last_updated")
+    knowledge = (
+        item.get("knowledge_cutoff")
+        or item.get("knowledge")
+        or item.get("cutoff_date")
+    )
+
+    dates = {
+        "release_date": release,
+        "last_updated": last_updated,
+        "knowledge_cutoff": knowledge,
+    }
+    return {key: str(value) for key, value in dates.items() if value not in (None, "")}
 
 
 def parse_date(value: Any) -> date | None:

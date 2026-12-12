@@ -16,6 +16,7 @@ SOURCE_PRIORITY: tuple[str, ...] = (
     "opencode-models-api",
     "freellmapi-catalog",
     "awesome-free-llm-apis",
+    "provider-models-api",
 )
 
 GENERATED_BY = "registry.catalog"
@@ -45,6 +46,102 @@ SDK_DEFAULT_API_BASES: dict[str, str] = {
 # Access/edition suffixes that are provider-specific noise for identity
 # purposes.  They are kept in the record's aliases, just not in the slug.
 _MODEL_NOISE_SUFFIXES = ("free", "preview", "beta", "latest", "experimental")
+
+# Colon suffixes that describe access, effort or a deployment mode rather than
+# the model itself.  Size/quantization/context tags (``:7b``, ``:q4``,
+# ``:8192``) are kept so ``llama3.2:1b`` and ``llama3.2:3b`` stay distinct.
+_COLON_ACCESS_SUFFIXES = frozenset(
+    {
+        "batch",
+        "beta",
+        "chat",
+        "exacto",
+        "experimental",
+        "fast",
+        "flex",
+        "free",
+        "high",
+        "instruct",
+        "latest",
+        "low",
+        "max",
+        "medium",
+        "minimal",
+        "non-reasoning",
+        "online",
+        "original",
+        "preview",
+        "priority",
+        "reasoning",
+        "tee",
+        "thinking",
+        "turbo",
+        "vision",
+    }
+)
+
+# A namespaced ID whose final segment is one of these describes a lane,
+# deployment or variant, not a model name on its own.  Dropping the namespace
+# would collapse unrelated products (``openrouter/free`` and ``kilo/free``)
+# onto one generic card, so the namespace is kept for these finals.
+_GENERIC_MODEL_SLUGS = frozenset(
+    {
+        "alpha",
+        "audio",
+        "auto",
+        "balanced",
+        "base",
+        "basic",
+        "best",
+        "beta",
+        "chat",
+        "cheap",
+        "claude",
+        "code",
+        "deepseek",
+        "default",
+        "efficient",
+        "embed",
+        "embedding",
+        "fast",
+        "flash",
+        "free",
+        "frontier",
+        "gemini",
+        "glm",
+        "gpt",
+        "gpt-chat",
+        "grok",
+        "image",
+        "kimi",
+        "large",
+        "latest",
+        "llama",
+        "lite",
+        "max",
+        "medium",
+        "mid",
+        "mini",
+        "minimax",
+        "mistral",
+        "plus",
+        "preview",
+        "pro",
+        "qwen",
+        "reasoning",
+        "router",
+        "search",
+        "small",
+        "standard",
+        "text",
+        "thinking",
+        "translate",
+        "tts",
+        "turbo",
+        "video",
+        "vision",
+    }
+)
 
 # Some upstream feeds join the org to the model with a dash instead of a slash
 # (``zai-org-glm-4.6``). Slash namespaces are dropped generically below, so
@@ -163,26 +260,25 @@ def slugify(value: Any) -> str:
     return slug or "unknown"
 
 
-def canonical_model_slug(raw_id: Any) -> str:
-    """Return the canonical slug for a provider-specific model ID.
+def is_generic_model_slug(value: Any) -> bool:
+    """Whether a slug is only a lane/family token, not a specific model name."""
+    return str(value or "").strip().lower() in _GENERIC_MODEL_SLUGS
 
-    Handles the messy real-world variants found in the three upstream feeds:
 
-    * namespaces (``openai/gpt-oss-120b``, ``@cf/meta/llama-3.2-1b``)
-    * access suffixes (``:free``, ``-free``, ``-preview``)
-    * separator/case differences (``GLM-5.3`` vs ``glm_5_3`` vs ``glm-5-3``)
-    * cloud region prefixes (``us.anthropic.claude-...``)
-    * known hyphenated org prefixes (``zai-org-glm-4.6`` → ``glm-4-6``)
-    * dotted org prefixes (``aion-labs.aion-2-0`` → ``aion-2-0``)
-    """
-    text = str(raw_id or "").strip().lower()
-    if not text:
-        return "unknown"
+def _apply_colon_suffixes(text: str) -> str:
+    """Drop access/mode suffixes, keep size/quantization/context tags."""
+    parts = text.split(":")
+    base = parts[0]
+    kept = [
+        suffix.strip()
+        for suffix in parts[1:]
+        if suffix.strip() and suffix.strip().lower() not in _COLON_ACCESS_SUFFIXES
+    ]
+    return "-".join([base, *kept]) if kept else base
 
-    if text.startswith("accounts/") and "/models/" in text:
-        text = text.split("/models/", 1)[1]
-    text = text.split("/", -1)[-1]
-    text = text.split(":", 1)[0]
+
+def _normalize_model_text(text: str, *, strip_noise: bool) -> str:
+    """Normalize one model-id segment (or a namespace-free id)."""
     text = _HYPHENATED_ORG_PREFIX.sub("", text, count=1)
     text = _REGION_PREFIX.sub("", text)
     if _DOTTED_ORG_PREFIX.match(text):
@@ -195,15 +291,62 @@ def canonical_model_slug(raw_id: Any) -> str:
     text = re.sub(r"[^a-z0-9._-]+", "-", text)
     text = re.sub(r"[-_.]+", "-", text).strip("-")
 
-    # Iterate: suffixes can stack, e.g. ``model-free-preview``.
-    changed = True
-    while changed:
-        changed = False
-        for suffix in _MODEL_NOISE_SUFFIXES:
-            if text.endswith("-" + suffix):
-                text = text[: -(len(suffix) + 1)]
-                changed = True
+    if strip_noise:
+        # Iterate: suffixes can stack, e.g. ``model-free-preview``.
+        changed = True
+        while changed:
+            changed = False
+            for suffix in _MODEL_NOISE_SUFFIXES:
+                if text.endswith("-" + suffix):
+                    text = text[: -(len(suffix) + 1)]
+                    changed = True
     return text.strip("-") or "unknown"
+
+
+def canonical_model_slug(raw_id: Any, *, provider_slug: str = "") -> str:
+    """Return the canonical slug for a provider-specific model ID.
+
+    Handles the messy real-world variants found in the three upstream feeds:
+
+    * namespaces (``openai/gpt-oss-120b``, ``@cf/meta/llama-3.2-1b``)
+    * access suffixes (``:free``, ``-free``, ``-preview``)
+    * separator/case differences (``GLM-5.3`` vs ``glm_5_3`` vs ``glm-5-3``)
+    * cloud region prefixes (``us.anthropic.claude-...``)
+    * known hyphenated org prefixes (``zai-org-glm-4.6`` → ``glm-4-6``)
+    * dotted org prefixes (``aion-labs.aion-2-0`` → ``aion-2-0``)
+
+    A namespaced ID normally collapses to its final segment, but a final
+    segment that is only a lane/variant (``free``, ``cheap``, ``base``,
+    ``auto``, ``chat-latest``, ...) keeps the namespace: ``z-image/base`` →
+    ``z-image-base`` and ``openrouter/free`` → ``openrouter-free``.  When the
+    raw ID has no namespace at all but is generic (``auto``), the caller's
+    provider slug is used instead (``aihubmix-auto``).
+    """
+    text = str(raw_id or "").strip().lower()
+    if not text:
+        return "unknown"
+
+    if text.startswith("accounts/") and "/models/" in text:
+        text = text.split("/models/", 1)[1]
+
+    namespace = ""
+    if "/" in text:
+        namespace, _, text = text.rpartition("/")
+    text = _apply_colon_suffixes(text)
+
+    final = _normalize_model_text(text, strip_noise=True)
+    generic = final in _GENERIC_MODEL_SLUGS or final == "unknown"
+    if generic:
+        raw_final = _normalize_model_text(text, strip_noise=False)
+        if raw_final == "unknown":
+            return final
+        prefix = slugify(namespace or provider_slug)
+        if prefix and prefix != "unknown" and raw_final != prefix and not raw_final.startswith(
+            prefix + "-"
+        ):
+            return f"{prefix}-{raw_final}".strip("-") or final
+        return raw_final
+    return final
 
 
 def resolve_provider_slug(raw_id: Any, name: Any = "") -> str:
@@ -340,6 +483,32 @@ def sort_sources(sources: list[dict[str, Any]]) -> list[dict[str, Any]]:
         return priority, str(item.get("provider", "")), str(item.get("raw_id", ""))
 
     return sorted(sources, key=key)
+
+
+def dedupe_sources(sources: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """One provenance entry per provider-side ID, keeping the best source.
+
+    Ingesters run in ``SOURCE_PRIORITY`` order, so the first entry for a
+    ``(provider, raw_id)`` pair is the authoritative one.  A lower-priority feed
+    that lists the exact same ID adds no new identity and is collapsed; a
+    different raw ID (variant, alias, deployment) is still kept.
+    """
+    seen: set[tuple[str, str]] = set()
+    result: list[dict[str, Any]] = []
+    for ref in sort_sources(sources):
+        if not isinstance(ref, dict):
+            continue
+        provider = str(ref.get("provider", ""))
+        raw_id = str(ref.get("raw_id", ""))
+        if provider or raw_id:
+            key = (provider, raw_id)
+        else:
+            key = (str(sorted(ref.items())), "")
+        if key in seen:
+            continue
+        seen.add(key)
+        result.append(ref)
+    return result
 
 
 def dedupe(values: Iterable[Any]) -> list[str]:

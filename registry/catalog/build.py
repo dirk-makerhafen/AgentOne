@@ -1,10 +1,10 @@
-"""Build the provider-local JSON dataset from raw upstream payloads.
+"""Build the model records from raw upstream payloads.
 
 OpenCode's curated models fixture is the base: it decides which providers and
 models exist.  The two free-LLM catalogs are a second pass that only adds
 providers and models OpenCode does not list; they never overwrite an existing
-OpenCode record.  Every model file lives next to its provider file, so there is
-no global ``models/`` output.
+OpenCode record.  This step yields provider-local model records; the writer
+splits them into common cards plus thin provider offerings.
 
 This is a pure transform: no network, no database, no filesystem writes.  For a
 new record, source priority is fixed in ``normalize.SOURCE_PRIORITY``.  This
@@ -21,6 +21,8 @@ from typing import Any
 from registry.catalog.dates import (
     DEFAULT_AGE_CUTOFF_MONTHS,
     DEFAULT_KNOWLEDGE_CUTOFF_MONTHS,
+    is_constant_model_list_field,
+    model_list_dates,
     too_old,
 )
 from registry.catalog.normalize import (
@@ -29,17 +31,18 @@ from registry.catalog.normalize import (
     SOURCE_PRIORITY,
     canonical_model_slug,
     catalog_quirks,
+    dedupe_sources,
     infer_developer,
     parse_size,
     resolve_provider_slug,
-    sort_sources,
 )
-from registry.catalog.sources import SourceBundle
+from registry.catalog.sources import SourceBundle, model_item_id, model_list_items
 from registry.catalog.versions import consolidate_versions, model_base
 
 AWESOME = "awesome-free-llm-apis"
 FREELLMAPI = "freellmapi-catalog"
 OPENCODE = "opencode-models-api"
+PROVIDER_MODELS = "provider-models-api"
 
 
 def _source_ref(source: str, provider: Any, raw_id: Any) -> dict[str, str]:
@@ -78,9 +81,16 @@ def _add_raw_model_id(record: dict[str, Any], raw_id: Any, display_name: Any = N
     if raw not in record["provider_model_ids"]:
         record["provider_model_ids"].append(raw)
     record.setdefault("provider_model_id", raw)
-    record["aliases"].add(raw)
-    if display_name:
-        record["aliases"].add(str(display_name))
+    # ``consolidate_versions`` finalizes aliases to a list; the ingesters run
+    # in several passes, so tolerate both accumulators here.
+    aliases = record.setdefault("aliases", set())
+    for value in (raw, str(display_name) if display_name else None):
+        if not value:
+            continue
+        if isinstance(aliases, set):
+            aliases.add(value)
+        elif value not in aliases:
+            aliases.append(value)
 
 
 def _ingest_opencode(
@@ -119,7 +129,7 @@ def _ingest_opencode(
             raw_model = raw_provider["models"][model_id]
             if not isinstance(raw_model, dict):
                 continue
-            model_slug = canonical_model_slug(model_id)
+            model_slug = canonical_model_slug(model_id, provider_slug=slug)
             key = (slug, model_slug)
             record = models.setdefault(key, _new_model(slug, model_slug))
             model_ref = _source_ref(OPENCODE, provider_id, model_id)
@@ -195,7 +205,7 @@ def _ingest_freellmapi(
         if not model_id:
             continue
         provider_slug = resolve_provider_slug(platform_id, platform_names.get(platform_id, ""))
-        model_slug = canonical_model_slug(model_id)
+        model_slug = canonical_model_slug(model_id, provider_slug=provider_slug)
         model_fields = {
             "name": item.get("displayName"),
             "context_window": item.get("contextWindow"),
@@ -267,7 +277,7 @@ def _ingest_awesome(
             model_id = str(item.get("id") or "")
             if not model_id:
                 continue
-            model_slug = canonical_model_slug(model_id)
+            model_slug = canonical_model_slug(model_id, provider_slug=provider["slug"])
             model_fields = {
                 "name": item.get("name"),
                 "context_label": item.get("context"),
@@ -291,6 +301,88 @@ def _ingest_awesome(
             _add_fields(record, {"rate_limit_label": item.get("rateLimit")})
 
 
+def _int_or_none(value: Any) -> int | None:
+    """Coerce a model-list size/count field to a positive int when possible."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        return int(value) if value > 0 else None
+    try:
+        number = int(str(value).strip())
+    except (TypeError, ValueError):
+        return None
+    return number if number > 0 else None
+
+
+def _model_list_sizes(item: dict[str, Any]) -> dict[str, int | None]:
+    """Extract context/output sizes from the common provider list shapes."""
+    limit = item.get("limit") if isinstance(item.get("limit"), dict) else {}
+    top_provider = item.get("top_provider") if isinstance(item.get("top_provider"), dict) else {}
+    return {
+        "context_window": _int_or_none(
+            item.get("context_length")
+            or item.get("context_window")
+            or item.get("max_context_length")
+            or limit.get("context")
+        ),
+        "max_output_tokens": _int_or_none(
+            item.get("max_output_tokens")
+            or item.get("max_completion_tokens")
+            or top_provider.get("max_completion_tokens")
+            or limit.get("output")
+        ),
+    }
+
+
+def _ingest_provider_models(
+    payloads: dict[str, Any],
+    providers: dict[str, dict],
+    models: dict[tuple[str, str], dict],
+) -> None:
+    # pylint: disable=too-many-locals
+    """Add models reported by a provider's own ``/models`` endpoint.
+
+    This is the lowest-priority source: it only fills records that the curated
+    feeds miss and never overwrites a field they set.  Records are only added
+    for providers that already exist in the dataset, so a cached payload for a
+    pruned provider cannot resurrect it.
+    """
+    for slug, cached in sorted(payloads.items()):
+        provider = providers.get(slug)
+        if provider is None or not isinstance(cached, dict):
+            continue
+        items = model_list_items(cached.get("data"))
+        created_placeholder = is_constant_model_list_field(items, "created")
+        for item in items:
+            raw_id = model_item_id(item).strip()
+            if raw_id.startswith("models/"):
+                raw_id = raw_id.split("/", 1)[1]
+            if not raw_id:
+                continue
+            display_name = (
+                item.get("display_name") or item.get("displayName") or item.get("name")
+            )
+            model_slug = canonical_model_slug(raw_id, provider_slug=slug)
+            key = (slug, model_slug)
+            record = models.setdefault(key, _new_model(slug, model_slug))
+            model_ref = _source_ref(PROVIDER_MODELS, slug, raw_id)
+            _add_source(record, model_ref)
+            _add_raw_model_id(record, raw_id, display_name)
+            _add_fields(
+                record,
+                {
+                    "name": display_name,
+                    "description": item.get("description"),
+                    "canonical_id": raw_id if "/" in raw_id else None,
+                    **_model_list_sizes(item),
+                    **model_list_dates(
+                        item,
+                        use_created=not created_placeholder,
+                    ),
+                },
+            )
+
+
 def _finalize(record: dict[str, Any]) -> dict[str, Any]:
     """Normalize accumulators into stable, JSON-serializable records."""
     result: dict[str, Any] = {}
@@ -298,7 +390,7 @@ def _finalize(record: dict[str, Any]) -> dict[str, Any]:
         if key == "aliases":
             result[key] = sorted(value)
         elif key == "sources":
-            result[key] = sort_sources(value)
+            result[key] = dedupe_sources(value)
         elif key == "provider_model_ids":
             result[key] = list(dict.fromkeys(value))
         elif value not in (None, "", [], {}):
@@ -384,11 +476,13 @@ def build_dataset(  # pylint: disable=too-many-arguments
         OPENCODE: _ingest_opencode,
         FREELLMAPI: _ingest_freellmapi,
         AWESOME: _ingest_awesome,
+        PROVIDER_MODELS: _ingest_provider_models,
     }
     payloads = {
         OPENCODE: bundle.opencode,
         FREELLMAPI: bundle.freellmapi,
         AWESOME: bundle.awesome,
+        PROVIDER_MODELS: bundle.provider_models,
     }
     for source in SOURCE_PRIORITY:
         payload = payloads.get(source) or {}

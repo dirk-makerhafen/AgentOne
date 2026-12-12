@@ -203,6 +203,7 @@ def _provider_model_ids(record: dict[str, Any]) -> list[str]:
 
 
 def _model_defaults(records: list[dict[str, Any]]) -> dict[str, Any]:
+    # pylint: disable=too-many-branches
     """Merge raw-model facts from every offering of one canonical model."""
     merged: dict[str, Any] = {}
     rank: int | None = None
@@ -356,6 +357,7 @@ def load_providers_json(
     details: list[dict[str, str]] | None = None,
     disable_missing: bool = False,
 ) -> int:
+    # pylint: disable=too-many-locals,too-many-branches,too-many-statements
     """Upsert providers, raw models and offerings from the generated JSON dataset.
 
     ``providers_dir`` is ``<root>/.agentone/providers``.  ``free_dir`` is the
@@ -376,6 +378,16 @@ def load_providers_json(
     by_provider: dict[str, dict[str, Any]] = {}
     model_records: dict[str, list[dict[str, Any]]] = {}
     model_record_paths: dict[str, list[Path]] = {}
+    common_cards: dict[str, dict[str, Any]] = {}
+    models_dir = providers_dir.parent / "models"
+    if models_dir.is_dir():
+        for path in sorted(models_dir.glob("*.json")):
+            record = _read_json(path)
+            if not _generated(record):
+                continue
+            slug = _first_str(record.get("slug"), record.get("model"))
+            if slug:
+                common_cards[slug] = record
     for provider_dir in sorted(p for p in providers_dir.iterdir() if p.is_dir()):
         provider_record = _read_json(provider_dir / f"{provider_dir.name}.json")
         if not _generated(provider_record):
@@ -397,10 +409,12 @@ def load_providers_json(
 
     # 2. Upsert the provider-independent raw model catalog (one row per slug).
     raw_models: dict[str, RawModel] = {}
-    for slug, records in sorted(model_records.items()):
+    for slug in sorted(set(common_cards) | set(model_records)):
+        records = model_records.get(slug) or []
+        card = common_cards.get(slug)
         try:
             with transaction.atomic():
-                defaults = _model_defaults(records)
+                defaults = _model_defaults(([card] if card else []) + records)
                 raw, _ = RawModel.objects.update_or_create(slug=slug, defaults=defaults)
                 changed = [f for f, v in defaults.items() if getattr(raw, f) != v]
                 if changed:
@@ -487,7 +501,7 @@ def load_providers_json(
                         conditions = conditions[:_CONDITIONS_MAX_LENGTH].rstrip()
                     defaults: dict[str, Any] = {
                         "model": raw,
-                        "name": raw.name,
+                        "name": _first_str(record.get("name"), raw.name),
                         "is_free": is_free,
                         "conditions": conditions,
                         "free_verified": free_verified,
@@ -541,7 +555,7 @@ def load_providers_json(
     # are reapplied here so a catalog refresh cannot lose the dev-curated
     # shortlist.  User stars (``favorite_origin="user"``) are never touched.
     try:
-        from registry.catalog.favorites import apply_curated_favorites
+        from registry.catalog.favorites import apply_curated_favorites  # pylint: disable=import-outside-toplevel
 
         apply_curated_favorites(providers_dir.parent)
     except Exception:  # pylint: disable=broad-exception-caught
