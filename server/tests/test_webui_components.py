@@ -223,6 +223,38 @@ def test_publish_after_a_real_write_rebuilds(client, fake_redis, monkeypatch):
     assert calls == [session.pk, session.pk]
 
 
+def test_inline_thread_render_reuses_prefetched_rows(client, monkeypatch):
+    """Inlined child rows must not re-run their per-row builders/queries.
+
+    ``_build_rows`` already prefetched and built every Row; the inline
+    ``{% component %}`` tags hand those Rows to the child builders, which
+    only re-derive context/keys.  The standalone component URL (placeholder
+    path) still loads by pk as before.
+    """
+    from runtime.observable_queries.conversation import MessageObservables
+
+    _agent, _version, session, _sv, message = _chat_session("inline-rows")
+    calls = []
+    original = MessageObservables.by_pk
+
+    def counting(self, pk):
+        calls.append(pk)
+        return original(self, pk)
+
+    monkeypatch.setattr(MessageObservables, "by_pk", counting)
+
+    thread = _get(client, "chat-thread", session.pk, render="htmx")
+    assert thread.status_code == 200
+    assert calls == []
+    # Internal hand-off params must never leak into a component URL.
+    assert "_row=" not in thread.content.decode()
+    assert f"hx-get=\"/app/c/chat-message/{message.pk}?render=htmx\"" in thread.content.decode()
+
+    standalone = _get(client, "chat-message", message.pk, render="htmx")
+    assert standalone.status_code == 200
+    assert calls == [message.pk]
+
+
 def test_live_component_carries_sse_triggers_on_the_wrapper(client):
     _agent, _version, session, _sv, _message = _chat_session("triggers")
     response = _get(client, "chat-header", session.pk, render="htmx")

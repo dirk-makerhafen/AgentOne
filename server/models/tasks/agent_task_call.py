@@ -680,7 +680,7 @@ class AgentTaskCall(BaseModel):
                 queue.append((child.pk, parent_depth + 1))
         return tree
 
-    def count_subcalls(
+    def count_subcalls(  # pylint: disable=too-many-branches
         self, max_depth: int = 6, max_nodes: int = 200
     ) -> dict[str, Any]:
         """Return cheap descendant stats without loading full objects.
@@ -714,23 +714,34 @@ class AgentTaskCall(BaseModel):
             active_status = TaskCallStatus.ACTIVE
         except Exception:
             active_status = "ACTIVE"
+        # Level-wise batched BFS: one ``(pk, status)`` query per depth level
+        # for the whole frontier, instead of one query per tree node.  The
+        # caps (depth, total nodes, executing list) and the ``truncated``
+        # meaning are unchanged from the per-node walk.
         visited: set[int] = {self.pk}
-        queue: list[tuple[int, int]] = [(self.pk, 0)]
+        frontier: list[int] = [self.pk]
         seen_total = 0
-        while queue and seen_total < max_nodes:
-            parent_pk, parent_depth = queue.pop(0)
-            if parent_depth >= max_depth:
-                continue
+        for depth in range(1, max_depth + 1):
+            if not frontier:
+                break
+            remaining = max_nodes - seen_total
+            if remaining <= 0:
+                counts["truncated"] = True
+                break
             try:
                 rows = list(
                     AgentTaskCall.objects.filter(
-                        parent_taskrun__agent_task_call_id=parent_pk
+                        parent_taskrun__agent_task_call_id__in=frontier
                     )
-                    .order_by("pk")
-                    .values_list("pk", "status")[: max_nodes - seen_total]
+                    .order_by("parent_taskrun__agent_task_call_id", "pk")
+                    .values_list("pk", "status")[: remaining + 1]
                 )
             except Exception:
                 return counts
+            if len(rows) > remaining:
+                counts["truncated"] = True
+                rows = rows[:remaining]
+            next_frontier: list[int] = []
             for child_pk, status in rows:
                 if child_pk in visited:
                     continue
@@ -741,12 +752,9 @@ class AgentTaskCall(BaseModel):
                 else:
                     counts["active"] += 1
                     if status == active_status and len(counts["executing"]) < 10:
-                        counts["executing"].append((child_pk, parent_depth + 1))
-                if seen_total >= max_nodes:
-                    break
-                queue.append((child_pk, parent_depth + 1))
-        if queue and seen_total >= max_nodes:
-            counts["truncated"] = True
+                        counts["executing"].append((child_pk, depth))
+                next_frontier.append(child_pk)
+            frontier = next_frontier
         return counts
 
     def get_executing_subcalls(

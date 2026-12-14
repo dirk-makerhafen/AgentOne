@@ -162,11 +162,18 @@ def get_spec(name: str) -> ComponentSpec:
 # URLs and ids
 # ---------------------------------------------------------------------------
 
+#: Params that exist only for one in-process render (a pre-built row handed
+#: from a container builder to an inline child builder).  They must never
+#: leak into a component URL or id: the URL is fetched later by a fresh
+#: request that has no such object.
+INTERNAL_PARAMS = frozenset({"_row", "_session"})
+
+
 def _clean_params(params: dict[str, Any]) -> dict[str, str]:
     return {
         key: str(value)
         for key, value in params.items()
-        if value not in (None, "") and key != "render"
+        if value not in (None, "") and key != "render" and key not in INTERNAL_PARAMS
     }
 
 

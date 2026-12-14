@@ -50,6 +50,10 @@ from webui.features.chats.parts.calls import (
     status_text as _status_text,
     subcall_counts as _subcall_counts,
 )
+from webui.features.chats.parts.thread_ordering import (
+    _select_older_pks,
+    _select_thread_pks,
+)
 
 DEFAULT_LIMIT = 120
 
@@ -808,6 +812,9 @@ def build_thread(
     with the newest messages so scrolling down from a jump still reaches the
     end of the conversation.
     """
+    selected_pks = _select_thread_pks(session_model, limit, end_pk, around_pk)
+    if selected_pks is not None:
+        return _build_rows(session_model, selected_pks)
     ordered_pks = _chain_ordered_pks(session_model, end_pk)
     selected_pks = ordered_pks[-limit:]
     if around_pk is not None:
@@ -837,6 +844,11 @@ def build_thread_older(
     Also returns whether even older rows remain and the pk of the oldest row in
     this page, which the next "load older" request uses as its cursor.
     """
+    selected = _select_older_pks(session_model, before_pk, limit)
+    if selected is not None:
+        selected_pks, has_older = selected
+        rows = _build_rows(session_model, selected_pks)
+        return rows, has_older, (selected_pks[0] if selected_pks else None)
     ordered_pks = _chain_ordered_pks(session_model)
     try:
         index = ordered_pks.index(before_pk)

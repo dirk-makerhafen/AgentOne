@@ -163,13 +163,22 @@ def _build_chat_message(request, pk, params):
     from webui.features.chats.parts.thread import _message_row
 
     subscribe((f"Message:{pk}", f"MessagePart.message:{pk}"))
-    result = MessageObservables().by_pk(pk)
-    if not result.rows:
-        raise Http404(f"no message {pk}")
-    message = result.rows[0]
-    row = _message_row(message)
-    session = message.session
-    keys = [*result.keys, f"MessagePart.message:{pk}"]
+    # Inline thread renders hand over the Row _build_rows already built from
+    # its prefetched messages/parts; use it instead of re-querying the row.
+    prebuilt = params.get("_row")
+    if prebuilt is not None and getattr(prebuilt.obj, "pk", None) == pk:
+        message = prebuilt.obj
+        row = prebuilt
+        session = params.get("_session") or message.session
+        keys = [f"Message:{pk}", f"MessagePart.message:{pk}"]
+    else:
+        result = MessageObservables().by_pk(pk)
+        if not result.rows:
+            raise Http404(f"no message {pk}")
+        message = result.rows[0]
+        row = _message_row(message)
+        session = message.session
+        keys = [*result.keys, f"MessagePart.message:{pk}"]
     # The message footer renders the linked response's status and token count.
     if message.response_id:
         keys.append(f"Response:{message.response_id}")
@@ -202,16 +211,27 @@ def _build_chat_query(request, pk, params):
     from webui.features.chats.parts.thread import Row
 
     subscribe((f"Query:{pk}", f"Response.query:{pk}"))
-    query_result = QueryObservables().by_pk(pk)
-    if not query_result.rows:
-        raise Http404(f"no query {pk}")
-    query = query_result.rows[0]
-    response_result = ResponseObservables().by_query(pk)
-    response = response_result.rows[-1] if response_result.rows else None
-    row = Row("query", query, response=response)
+    # Inline thread renders hand over the Row _build_rows already built.
+    prebuilt = params.get("_row")
+    if prebuilt is not None and getattr(prebuilt.obj, "pk", None) == pk:
+        query = prebuilt.obj
+        response = prebuilt.response
+        row = prebuilt
+        session = params.get("_session") or query.session
+        keys = (f"Query:{pk}", f"Response.query:{pk}")
+    else:
+        query_result = QueryObservables().by_pk(pk)
+        if not query_result.rows:
+            raise Http404(f"no query {pk}")
+        query = query_result.rows[0]
+        response_result = ResponseObservables().by_query(pk)
+        response = response_result.rows[-1] if response_result.rows else None
+        row = Row("query", query, response=response)
+        session = query.session
+        keys = tuple(dict.fromkeys((*query_result.keys, *response_result.keys)))
     return ComponentData(
-        {"row": row, "session": query.session, "failure": query_failure(query, response)},
-        tuple(dict.fromkeys((*query_result.keys, *response_result.keys))),
+        {"row": row, "session": session, "failure": query_failure(query, response)},
+        keys,
         immutable=_terminal_query(query),
         reset=False,
     )
@@ -223,19 +243,29 @@ def _build_chat_response(request, pk, params):
     from webui.features.chats.parts.thread import Row
 
     subscribe((f"Response:{pk}",))
-    result = ResponseObservables().by_pk(pk)
-    if not result.rows:
-        raise Http404(f"no response {pk}")
-    response = result.rows[0]
-    row = Row(
-        "response",
-        response,
-        body_html=render_markdown(response.content or ""),
-        reasoning=response.reasoning or "",
-    )
+    # Inline thread renders hand over the Row _build_rows already built.
+    prebuilt = params.get("_row")
+    if prebuilt is not None and getattr(prebuilt.obj, "pk", None) == pk:
+        response = prebuilt.obj
+        row = prebuilt
+        session = params.get("_session") or response.session
+        keys = (f"Response:{pk}",)
+    else:
+        result = ResponseObservables().by_pk(pk)
+        if not result.rows:
+            raise Http404(f"no response {pk}")
+        response = result.rows[0]
+        row = Row(
+            "response",
+            response,
+            body_html=render_markdown(response.content or ""),
+            reasoning=response.reasoning or "",
+        )
+        session = response.session
+        keys = result.keys
     return ComponentData(
-        {"row": row, "session": response.session},
-        result.keys,
+        {"row": row, "session": session},
+        keys,
         immutable=_terminal_response(response),
         reset=False,
     )

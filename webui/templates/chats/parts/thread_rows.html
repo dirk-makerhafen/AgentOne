@@ -1,10 +1,12 @@
 {% load webui %}
 {% for row in rows %}
+    {% comment %}Inline renders reuse the Row _build_rows already built (and
+    prefetched); placeholder renders ignore _row/_session and load by pk.{% endcomment %}
     {% if row.kind == "message" %}
-        {% component "chat-message" row.obj.pk %}
+        {% component "chat-message" row.obj.pk _row=row _session=session %}
     {% elif row.kind == "query" %}
-        {% component "chat-query" row.obj.pk %}
+        {% component "chat-query" row.obj.pk _row=row _session=session %}
     {% else %}
-        {% component "chat-response" row.obj.pk %}
+        {% component "chat-response" row.obj.pk _row=row _session=session %}
     {% endif %}
 {% endfor %}

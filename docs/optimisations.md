@@ -346,6 +346,36 @@ Three separate inefficiencies in thread rendering
 - Reuse the batched `_fetch_graph` for subcall counts, so a tool card's
   counts and its expanded flow come from one batched fetch.
 
+**Status:** Landed 2026-12-15, all three parts (with one deviation):
+1. *Rows passed through.* `thread_rows.html` now emits
+   `{% component ... _row=row _session=session %}`; `_row`/`_session` are
+   internal params (filtered from URLs/ids in `_clean_params`) that the
+   `chat-message`/`chat-query`/`chat-response` builders consume when
+   inlined — no per-row re-query, same keys/immutable/live derivation.
+   Placeholder (standalone component URL) renders ignore them and load by
+   pk as before.
+2. *Bounded ordering* (`webui/features/chats/parts/thread_ordering.py`).
+   For sessions over 256 messages (and over 2× the requested limit),
+   `build_thread`/`build_thread_older` walk `prev_message` backwards from
+   the unique chain tail (iterative pk lookups, bounded by the window)
+   instead of loading every pk. The walk is verified before use — exactly
+   one tail, no branching inside the window, no cycles, root-reached
+   totals — and anything irregular (multi-tail/forked sessions, splices
+   crossing the window, missing anchor on a disconnected chain) falls
+   back to the existing full topological ordering. `around_pk` windows
+   (merged or disjoint tail+anchor) follow the old index arithmetic via
+   distance-from-tail. A recursive-CTE version was tried first and
+   dropped: MariaDB rejects recursive CTEs over `server_message` here
+   (error 1932), even in trivial forms.
+3. *Batched subcall counting — deviation:* counts are **not** derived from
+   `_fetch_graph` (it stops at session boundaries and caps at 400 nodes,
+   which would change counts for delegated/cross-session subtrees).
+   Instead `AgentTaskCall.count_subcalls` itself is now level-wise: one
+   `values_list(pk, status)` query per depth level for the whole frontier,
+   same depth/node/executing caps and `truncated` meaning. Both the
+   collapsed chip (`_tool_entry_for_call`) and `build_subcall_flow`'s
+   counts now cost O(depth) queries instead of O(nodes).
+
 **Verification:** ✅ Confirmed — template component refs, the re-querying
 child builders, `_chain_ordered_pks` loading all pairs at `:654`, the
 `[-limit:]` slice at `:812`, and the BFS-vs-`_fetch_graph` split all read

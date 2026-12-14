@@ -2941,6 +2941,82 @@ def test_around_anchor_keeps_latest_messages_reachable():
 
 
 @pytest.mark.django_db
+def test_thread_walk_orders_long_session_without_full_topo(monkeypatch):
+    """Long sessions order their tail by walking prev_message backwards.
+
+    The full topological ordering must not run: the walk is one recursive
+    CTE from the unique chain tail, and a late-created splice row must land
+    in its chain position, not at the end by pk.
+    """
+    from server.models.message import Message
+    from webui.features.chats.parts import thread as thread_module
+    from webui.features.chats.parts.thread import build_thread
+
+    session, version = _session_with_version("walk-order")
+    messages = [_user_message(session, version, f"m{index}") for index in range(300)]
+    for previous, current in zip(messages, messages[1:], strict=False):
+        Message.objects.filter(pk=current.pk).update(prev_message=previous)
+    # Splice near the tail: created last (largest pk) but chained before m295.
+    splice = _user_message(session, version, "spliced")
+    Message.objects.filter(pk=splice.pk).update(prev_message=messages[294])
+    Message.objects.filter(pk=messages[295].pk).update(prev_message=splice)
+
+    def _forbidden(*_args, **_kwargs):
+        raise AssertionError("full topological ordering must not run")
+
+    monkeypatch.setattr(thread_module, "_chain_ordered_pks", _forbidden)
+
+    rows = build_thread(session, limit=10)
+    pks = [row.obj.pk for row in rows if row.kind == "message"]
+    assert pks == [
+        messages[291].pk,
+        messages[292].pk,
+        messages[293].pk,
+        messages[294].pk,
+        splice.pk,
+        messages[295].pk,
+        messages[296].pk,
+        messages[297].pk,
+        messages[298].pk,
+        messages[299].pk,
+    ]
+
+    # An anchor inside the tail keeps the tail window (and stays reachable).
+    anchored = build_thread(session, limit=10, around_pk=messages[295].pk)
+    anchored_pks = [row.obj.pk for row in anchored if row.kind == "message"]
+    assert anchored_pks == pks
+
+
+@pytest.mark.django_db
+def test_thread_walk_pages_older_rows(monkeypatch):
+    """``build_thread_older`` walks backwards from the cursor in long sessions."""
+    from server.models.message import Message
+    from webui.features.chats.parts import thread as thread_module
+    from webui.features.chats.parts.thread import build_thread_older
+
+    session, version = _session_with_version("walk-older")
+    messages = [_user_message(session, version, f"m{index}") for index in range(300)]
+    for previous, current in zip(messages, messages[1:], strict=False):
+        Message.objects.filter(pk=current.pk).update(prev_message=previous)
+
+    def _forbidden(*_args, **_kwargs):
+        raise AssertionError("full topological ordering must not run")
+
+    monkeypatch.setattr(thread_module, "_chain_ordered_pks", _forbidden)
+
+    rows, has_older, first_pk = build_thread_older(session, messages[295].pk, limit=5)
+    assert [row.obj.pk for row in rows if row.kind == "message"] == [
+        messages[290].pk,
+        messages[291].pk,
+        messages[292].pk,
+        messages[293].pk,
+        messages[294].pk,
+    ]
+    assert has_older is True
+    assert first_pk == messages[290].pk
+
+
+@pytest.mark.django_db
 def test_thread_uses_prev_message_chain_for_bootstrap_order():
     """Bootstraps are created late but spliced in front of the trigger."""
     from server.models.content import GenericContent

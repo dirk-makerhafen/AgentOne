@@ -693,6 +693,62 @@ def test_subcall_publishes_every_ancestor_call_key():
 
 
 @pytest.mark.django_db
+def test_count_subcalls_batches_by_depth_level():
+    """``count_subcalls`` walks level-wise: one query per depth, not per node."""
+    from django.db import connection
+    from django.test.utils import CaptureQueriesContext
+
+    from server.models.enums.task_enums import TaskCallStatus
+    from server.models.tasks.agent_task_run import AgentTaskRun
+
+    agent, version = create_agent("subcall-count-agent")
+    session, sv = create_session(agent, version)
+
+    def run_for(call):
+        return AgentTaskRun.objects.create(
+            agent_task_call=call,
+            session=session,
+            session_version=sv,
+            requires_approval=False,
+            max_subtask_errors=0,
+            max_subtask_error_rate=0,
+            limit_subtask_parallel_runs=0,
+            limit_per_instance_parallel_runs=1,
+        )
+
+    root = _task_call(session, sv)
+    root_run = run_for(root)
+    child_active = _task_call(session, sv, parent_taskrun=root_run, status=TaskCallStatus.ACTIVE)
+    child_ended = _task_call(session, sv, parent_taskrun=root_run, status=TaskCallStatus.ENDED)
+    grandchild = _task_call(
+        session, sv, parent_taskrun=run_for(child_active), status=TaskCallStatus.ACTIVE
+    )
+    _task_call(session, sv, parent_taskrun=run_for(child_ended), status=TaskCallStatus.ENDED)
+    great_grandchild = _task_call(
+        session, sv, parent_taskrun=run_for(grandchild), status=TaskCallStatus.ACTIVE
+    )
+
+    with CaptureQueriesContext(connection) as captured:
+        counts = root.count_subcalls(max_depth=6, max_nodes=500)
+
+    assert counts["active"] == 3
+    assert counts["finished"] == 2
+    assert {pk for pk, _depth in counts["executing"]} == {
+        child_active.pk,
+        grandchild.pk,
+        great_grandchild.pk,
+    }
+    assert not counts.get("truncated")
+    # Batched by level: depth 1..3 plus the empty depth-4 probe — not one
+    # query per node (6 descendants would have meant 6 BFS queries before).
+    assert len(captured) <= 4
+
+    capped = root.count_subcalls(max_depth=6, max_nodes=2)
+    assert capped["active"] + capped["finished"] == 2
+    assert capped["truncated"] is True
+
+
+@pytest.mark.django_db
 def test_ancestor_keys_are_memoised_after_first_walk():
     """The parent chain is immutable, so repeat key computation (one per FSM
     transition) must not re-walk it: the second call runs zero queries."""
