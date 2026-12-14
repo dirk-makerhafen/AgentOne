@@ -15,7 +15,8 @@
     {% endif %}
 
     {% if send_error %}
-        <div class="webui-error">Could not send: {{ send_error }}</div>
+        {# data-send-error scopes the composer's clear-on-success check to this send. #}
+        <div class="webui-error" data-send-error>Could not send: {{ send_error }}</div>
     {% endif %}
 
     {% if pending_text or pending_images %}

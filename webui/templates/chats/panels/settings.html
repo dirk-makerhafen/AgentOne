@@ -21,25 +21,27 @@
                 <span class="webui-form-value">{{ settings_type_label }}</span>
                 <span></span>
             </div>
-            <form class="webui-form-row" hx-post="{% url 'webui:chat_config' session.pk %}"
-                  hx-trigger="change" hx-target="#chat-panel-body" hx-swap="innerHTML">
-                {% csrf_token %}
-                <input type="hidden" name="panel" value="settings">
-                <label for="settings-workspace">Workspace</label>
-                <select id="settings-workspace" name="workspace">
-                    <option value="">No workspace</option>
-                    {% for ws in composer_workspaces %}
-                    <option value="{{ ws.pk }}"{% if ws.pk == composer_workspace_id %} selected{% endif %}>{{ ws.name }}</option>
-                    {% endfor %}
-                </select>
+            {# The workspace is chosen under the composer of a new chat and is
+               fixed once the session starts; the Workspace tab shows its tree. #}
+            <div class="webui-form-row">
+                <span class="webui-form-label">Workspace</span>
+                <span class="webui-form-value">
+                    {% if settings_workspace %}{{ settings_workspace.name }}{% else %}—{% endif %}
+                </span>
                 <span></span>
-            </form>
+            </div>
             <form class="webui-form-row" hx-post="{% url 'webui:chat_config' session.pk %}"
                   hx-trigger="change" hx-target="#chat-panel-body" hx-swap="innerHTML">
                 {% csrf_token %}
                 <input type="hidden" name="panel" value="settings">
                 <label for="settings-agent">Agent</label>
                 <select id="settings-agent" name="agent">
+                    {# Framework agents (internal/mixin) are not pickable, but if
+                       this session already runs one, show it instead of
+                       silently displaying the first user agent. #}
+                    {% if settings_agent and settings_agent not in composer_agents %}
+                    <option value="{{ settings_agent.pk }}" selected>{{ settings_agent.name }}</option>
+                    {% endif %}
                     {% for agent in composer_agents %}
                     <option value="{{ agent.pk }}"{% if agent.pk == composer_agent_id %} selected{% endif %}>{{ agent.name }}</option>
                     {% endfor %}

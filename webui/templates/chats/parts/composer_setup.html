@@ -1,0 +1,89 @@
+{% if composer_setup_editable and composer_config_visible %}
+<div class="composer-setup" id="composer-setup"
+     hx-get="{% url 'webui:chat_composer_setup' session.pk %}"
+     hx-trigger="sse:Message.session:{{ session.pk }} delay:150ms"
+     hx-target="this" hx-swap="outerHTML"
+     {# stop hx-target/hx-swap leaking into links: a boosted nav (e.g. "Manage
+        workspaces") must swap the body, not this strip. #}
+     hx-disinherit="hx-target hx-swap">
+    <div class="composer-setup-chips">
+        <details class="composer-picker composer-setup-picker" data-composer-picker>
+            <summary class="composer-setup-chip" title="Agent for this chat">
+                <span class="composer-setup-agent-dot" aria-hidden="true">{{ composer_agent_name|slice:":1"|upper|default:"A" }}</span>
+                <span class="composer-setup-label">{{ composer_agent_name|default:"Choose agent" }}</span>
+                <span class="composer-setup-chevron" aria-hidden="true">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+            </summary>
+            <div class="composer-setup-menu" role="listbox" aria-label="Agent">
+                <div class="composer-setup-menu-title">Agent</div>
+                {% for agent in composer_agents %}
+                <button type="button" role="option"
+                        class="composer-setup-option{% if agent.pk == composer_agent_id %} is-active{% endif %}"
+                        aria-selected="{% if agent.pk == composer_agent_id %}true{% else %}false{% endif %}"
+                        hx-post="{% url 'webui:chat_config' session.pk %}"
+                        hx-vals='{"composer":"1","setup":"1","agent":"{{ agent.pk }}"}'
+                        hx-params="composer,setup,agent"
+                        hx-target="#composer-setup" hx-swap="outerHTML">
+                    <span class="composer-setup-option-agent" aria-hidden="true">{{ agent.name|slice:":1"|upper }}</span>
+                    <span class="composer-setup-option-body">
+                        <span class="composer-setup-option-name">{{ agent.name }}</span>
+                        {% if agent.description %}<span class="composer-setup-option-hint">{{ agent.description|truncatechars:80 }}</span>{% endif %}
+                    </span>
+                    {% if agent.pk == composer_agent_id %}<span class="composer-setup-check" aria-hidden="true">✓</span>{% endif %}
+                </button>
+                {% empty %}
+                <div class="composer-setup-empty">No agents available.</div>
+                {% endfor %}
+            </div>
+        </details>
+
+        <details class="composer-picker composer-setup-picker" data-composer-picker>
+            <summary class="composer-setup-chip" title="Workspace for this chat">
+                <span class="composer-setup-icon" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+                </span>
+                <span class="composer-setup-label">{% if composer_workspace_name %}{{ composer_workspace_name }}{% else %}No workspace{% endif %}</span>
+                <span class="composer-setup-chevron" aria-hidden="true">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+            </summary>
+            <div class="composer-setup-menu composer-setup-menu--wide" role="listbox" aria-label="Workspace">
+                <div class="composer-setup-menu-title">Workspace</div>
+                <button type="button" role="option"
+                        class="composer-setup-option{% if not composer_workspace_id %} is-active{% endif %}"
+                        aria-selected="{% if not composer_workspace_id %}true{% else %}false{% endif %}"
+                        hx-post="{% url 'webui:chat_config' session.pk %}"
+                        hx-vals='{"composer":"1","setup":"1","workspace":""}'
+                        hx-params="composer,setup,workspace"
+                        hx-target="#composer-setup" hx-swap="outerHTML">
+                    <span class="composer-setup-option-body">
+                        <span class="composer-setup-option-name">No workspace</span>
+                        <span class="composer-setup-option-hint">The chat can only use its own session folder.</span>
+                    </span>
+                    {% if not composer_workspace_id %}<span class="composer-setup-check" aria-hidden="true">✓</span>{% endif %}
+                </button>
+                {% for workspace in composer_workspaces %}
+                <button type="button" role="option"
+                        class="composer-setup-option{% if workspace.pk == composer_workspace_id %} is-active{% endif %}"
+                        aria-selected="{% if workspace.pk == composer_workspace_id %}true{% else %}false{% endif %}"
+                        hx-post="{% url 'webui:chat_config' session.pk %}"
+                        hx-vals='{"composer":"1","setup":"1","workspace":"{{ workspace.pk }}"}'
+                        hx-params="composer,setup,workspace"
+                        hx-target="#composer-setup" hx-swap="outerHTML">
+                    <span class="composer-setup-option-body">
+                        <span class="composer-setup-option-name">{{ workspace.name }}</span>
+                        <span class="composer-setup-option-hint">{{ workspace.path }}</span>
+                    </span>
+                    {% if workspace.pk == composer_workspace_id %}<span class="composer-setup-check" aria-hidden="true">✓</span>{% endif %}
+                </button>
+                {% endfor %}
+                <a class="composer-setup-manage" href="{% url 'webui:workspaces' %}">Manage workspaces</a>
+            </div>
+        </details>
+    </div>
+    {% if composer_workspace_path %}
+    <span class="composer-setup-path" title="{{ composer_workspace_path }}">{{ composer_workspace_path }}</span>
+    {% endif %}
+</div>
+{% endif %}

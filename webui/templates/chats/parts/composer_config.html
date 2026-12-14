@@ -90,39 +90,6 @@
                             {% endif %}
                         </div>
                     </details>
-
-                    {% if composer_setup_editable %}
-                    <details class="composer-picker-section">
-                        <summary><span>Session setup</span></summary>
-                        <div class="composer-picker-section-body">
-                            <label class="composer-picker-field">Agent
-                                <select name="agent"
-                                        hx-post="{% url 'webui:chat_config' session.pk %}"
-                                        hx-trigger="change"
-                                        hx-vals='{"composer":"1"}'
-                                        hx-params="composer,agent"
-                                        hx-target="#composer-config" hx-swap="outerHTML">
-                                    {% for agent in composer_agents %}
-                                    <option value="{{ agent.pk }}"{% if agent.pk == composer_agent_id %} selected{% endif %}>{{ agent.name }}</option>
-                                    {% endfor %}
-                                </select>
-                            </label>
-                            <label class="composer-picker-field">Workspace
-                                <select name="workspace"
-                                        hx-post="{% url 'webui:chat_config' session.pk %}"
-                                        hx-trigger="change"
-                                        hx-vals='{"composer":"1"}'
-                                        hx-params="composer,workspace"
-                                        hx-target="#composer-config" hx-swap="outerHTML">
-                                    <option value=""{% if not composer_workspace_id %} selected{% endif %}>No workspace</option>
-                                    {% for workspace in composer_workspaces %}
-                                    <option value="{{ workspace.pk }}"{% if workspace.pk == composer_workspace_id %} selected{% endif %}>{{ workspace.name }}</option>
-                                    {% endfor %}
-                                </select>
-                            </label>
-                        </div>
-                    </details>
-                    {% endif %}
                 </div>
             </div>
         </details>

@@ -4,7 +4,7 @@
           hx-target="#thread"
           hx-swap="innerHTML"
           hx-disabled-elt="find button[type='submit']"
-          hx-on::after-request="if (event.detail.successful && !document.querySelector('#thread .webui-error')) { this.reset(); var t = this.querySelector('textarea'); if (t) { t.style.height = ''; t.focus(); } }">
+          hx-on::after-request="if (event.detail.successful && !document.querySelector('#thread [data-send-error]')) { this.reset(); var t = this.querySelector('textarea'); if (t) { t.style.height = ''; t.focus(); } }">
         {% csrf_token %}
         <div class="webui-attach-tray" data-attach-tray hidden></div>
         <input type="hidden" name="images" value="">
@@ -14,6 +14,8 @@
                   data-send-key="{{ send_key|default:'ctrl+enter' }}"></textarea>
         {% include "chats/parts/composer_footer.html" %}
     </form>
+
+    {% include "chats/parts/composer_setup.html" %}
 
     <div class="webui-cmd-palette" data-cmd-palette hidden>
         <div class="webui-cmd-head">
