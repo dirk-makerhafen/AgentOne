@@ -1258,8 +1258,8 @@ class Session:
 
         The child inherits this session's settings (with trailing keyword
         arguments applied on top as field overrides — e.g. ``access={...}`` —
-        not a nested ``settings_overrides=`` dict) and query-template/adhoc-tool
-        links. Use :meth:`spawn_subagent` to run a *different* agent's session.
+        not a nested ``settings_overrides=`` dict). Use
+        :meth:`spawn_subagent` to run a *different* agent's session.
 
         ``group_key`` is a non-unique grouping key (``domain:task``) stored on
         the child session; unlike settings it is never inherited implicitly.
@@ -1281,7 +1281,6 @@ class Session:
             settings_inherit=True,
             settings=settings,
             settings_overrides=settings_overrides or None,
-            inherit_links=True,
         )
         child = Session(session_model=child_sv.session, pinned_session_version=child_sv)
         if anchor is None and preserve_history:
@@ -1318,7 +1317,7 @@ class Session:
         resolved — callers decide how to report that.
 
         Unlike :meth:`fork`, the child inherits **none** of this session's
-        settings or links — the parent's agent-config overrides must never
+        settings — the parent's agent-config overrides must never
         shadow the child agent's own settings. Pass ``settings`` for an exact
         row, or settings **fields** as trailing keyword arguments (for example
         ``access={...}``) for anything the child explicitly needs. There is no
@@ -1357,7 +1356,6 @@ class Session:
             settings_inherit=False,
             settings=settings,
             settings_overrides=settings_overrides or None,
-            inherit_links=False,
         )
         child = Session(session_model=child_sv.session, pinned_session_version=child_sv)
         if project is not None:

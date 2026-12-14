@@ -2286,7 +2286,7 @@ def test_provider_detail_post_forms_preserve_show_disabled(client):
 
 
 # ---------------------------------------------------------------------------
-# Composer config, message actions, transcript/export, templates, probe
+# Composer config, message actions, transcript/export, probe
 # ---------------------------------------------------------------------------
 
 
@@ -2626,27 +2626,6 @@ def test_import_conversation_preserves_template_data(client):
     assert part.content_type == "TEMPLATE"
     assert part.template_data.get() == {"name": "Ada"}
     assert part.rendered_text() == "Hi Ada"
-
-
-@pytest.mark.django_db
-def test_panel_templates_tab_renders_empty_state(client):
-    session, _version = _session_with_version("templates-empty")
-    response = client.get(
-        reverse("webui:chat_panel_tab", args=[session.pk, "templates"])
-    )
-    assert response.status_code == 200
-    assert b"No templates yet" in response.content
-
-
-@pytest.mark.django_db
-def test_template_preview_reports_unknown_template(client):
-    session, _version = _session_with_version("templates-preview")
-    response = client.post(
-        reverse("webui:template_preview", args=[session.pk]),
-        {"name": "does-not-exist"},
-    )
-    assert response.status_code == 200
-    assert b"not found" in response.content.lower()
 
 
 @pytest.mark.django_db

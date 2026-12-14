@@ -2967,28 +2967,6 @@ details[open] > summary.composer-reasoning-chip {
     }
 }
 
-/* ── Templates panel ────────────────────────────────────────────────── */
-.webui-template-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 8px;
-}
-.webui-template-preview {
-    max-height: 260px;
-    overflow: auto;
-    margin: 6px 0 0;
-    padding: 8px 10px;
-    border: 1px solid var(--border2, var(--border));
-    border-radius: 7px;
-    background: var(--surface);
-    color: var(--text);
-    font-size: 11px;
-    line-height: 1.5;
-    white-space: pre-wrap;
-    word-break: break-word;
-}
-
 /* ── Provider probe ─────────────────────────────────────────────────── */
 .webui-probe-row {
     display: flex;

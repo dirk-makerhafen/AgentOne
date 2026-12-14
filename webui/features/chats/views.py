@@ -10,7 +10,6 @@ import secrets
 import string
 from urllib.parse import urlencode
 
-from django.core.cache import cache
 from django.db.models import Prefetch
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -64,29 +63,10 @@ PANEL_TABS = (
     ("tasks", "Tasks"),
     ("calls", "Calls"),
     ("subagents", "Subagents"),
-    ("templates", "Templates"),
     ("todos", "Todos"),
     ("terminals", "Terminals"),
     ("history", "History"),
 )
-
-#: Cache keys for the templates tab.  The panel is stateless between htmx
-#: fetches, so the preview text and the last dispatched run live in the cache.
-_TEMPLATE_PREVIEW_TTL = 600
-_TEMPLATE_RUN_TTL = 3600
-
-
-def _template_preview_key(session_pk: int) -> str:
-    return f"webui:template:preview:{session_pk}"
-
-
-def _template_run_key(session_pk: int) -> str:
-    return f"webui:template:run:{session_pk}"
-
-
-def _template_error_key(session_pk: int) -> str:
-    return f"webui:template:error:{session_pk}"
-
 
 # ---------------------------------------------------------------------------
 # Pages
@@ -498,7 +478,7 @@ def chat_panel_body(request, session_id: int, tab: str):
 def _panel_context(session_model: SessionModel, tab: str, request=None) -> dict:
     allowed = (
         "details", "workspace", "settings", "capabilities", "tasks", "calls",
-        "subagents", "templates", "terminals", "todos", "history",
+        "subagents", "terminals", "todos", "history",
     )
     if tab not in allowed:
         tab = "details"
@@ -556,11 +536,6 @@ def _panel_context(session_model: SessionModel, tab: str, request=None) -> dict:
         except Exception:  # pylint: disable=broad-exception-caught
             log.exception("could not read todo auto state for session %s", session_model.pk)
             context["todo_auto"] = False
-    elif tab == "templates":
-        context["templates"] = _template_rows(session_model)
-        context["template_preview"] = cache.get(_template_preview_key(session_model.pk))
-        context["template_run"] = _template_run_state(session_model)
-        context["template_error"] = cache.get(_template_error_key(session_model.pk)) or ""
     elif tab == "history":
         context["history_results"] = _search_history(session_model, request)
     return context
@@ -1025,49 +1000,6 @@ def subagent_close(request, session_id: int, child_id: int):
         "chats/panels/inner.html",
         _panel_context(session_model, "subagents", request),
     )
-
-
-def _template_rows(session_model: SessionModel) -> list[dict]:
-    """Session-scoped query templates for the Templates panel tab."""
-    from runtime.query_templates import list_templates
-
-    try:
-        return list_templates(session_model.pk)
-    except Exception:  # pylint: disable=broad-exception-caught
-        log.exception("could not list templates for session %s", session_model.pk)
-        return []
-
-
-def _template_run_state(session_model: SessionModel) -> dict:
-    """Read the last template run dispatched from this session, if any."""
-    state = cache.get(_template_run_key(session_model.pk))
-    if not state:
-        return {}
-    call_pk = state.get("call_pk")
-    if not call_pk:
-        return state
-    call = AgentTaskCall.objects.filter(pk=call_pk).first()
-    if call is None:
-        return {"name": state.get("name", ""), "status": "call not found", "content": ""}
-    try:
-        result = call.get_result(timeout=0)
-    except TimeoutError:
-        return {
-            "name": state.get("name", ""),
-            "status": f"running ({call.status_detail})",
-            "content": "",
-        }
-    except Exception as exc:  # pylint: disable=broad-exception-caught
-        return {"name": state.get("name", ""), "status": "ended", "content": str(exc)}
-    if not isinstance(result, dict):
-        result = {"content": str(result)}
-    status = result.get("status", "")
-    return {
-        "name": state.get("name", ""),
-        "status": "done" if status == "SUCCESS" else f"ended ({status})",
-        "content": result.get("content") or result.get("error") or "",
-        "model": result.get("model", ""),
-    }
 
 
 def _read_todos(session_model: SessionModel) -> list[dict]:
@@ -1868,85 +1800,6 @@ def _panel_response(request, session_model: SessionModel, tab: str):
         "chats/panels/inner.html",
         _panel_context(session_model, tab),
     )
-
-
-def _template_inputs(session_model: SessionModel, name: str, post):
-    """Load *name* and collect its declared variables from the POST body."""
-    from runtime.query_templates import get_template
-
-    template = get_template(session_model.pk, name)
-    variables = {
-        variable.name: post.get(f"var_{variable.name}", "")
-        for variable in template.variables
-    }
-    return template, variables
-
-
-@require_POST
-def template_preview(request, session_id: int):
-    """Render a query template without dispatching it."""
-    session_model = get_object_or_404(SessionModel, pk=session_id)
-    name = (request.POST.get("name") or "").strip()
-    try:
-        from runtime.query_templates import render_template_by_name
-
-        template, variables = _template_inputs(session_model, name, request.POST)
-        _, rendered = render_template_by_name(session_model.pk, name, variables)
-        cache.set(
-            _template_preview_key(session_model.pk),
-            {"name": template.name, "text": rendered},
-            _TEMPLATE_PREVIEW_TTL,
-        )
-        cache.delete(_template_error_key(session_model.pk))
-    except Exception as exc:  # pylint: disable=broad-exception-caught
-        cache.set(_template_error_key(session_model.pk), str(exc), _TEMPLATE_PREVIEW_TTL)
-    return _panel_response(request, session_model, "templates")
-
-
-@require_POST
-def template_run(request, session_id: int):
-    """Render a template and dispatch ``call_llm_direct`` for it."""
-    session_model = get_object_or_404(SessionModel, pk=session_id)
-    name = (request.POST.get("name") or "").strip()
-    try:
-        from runtime.query_templates import render_template_by_name
-
-        template, variables = _template_inputs(session_model, name, request.POST)
-        _, rendered = render_template_by_name(session_model.pk, name, variables)
-        task = session_model.get_runtime().get_task("call_llm_direct")
-        if task is None:
-            raise RuntimeError("Task 'call_llm_direct' is not available for this session.")
-        call = task.delay(messages=[{"role": "user", "content": rendered}], model_name=None)
-        cache.set(
-            _template_run_key(session_model.pk),
-            {
-                "name": template.name,
-                "call_pk": getattr(call, "pk", None),
-                "rendered": rendered,
-            },
-            _TEMPLATE_RUN_TTL,
-        )
-        cache.delete(_template_error_key(session_model.pk))
-    except Exception as exc:  # pylint: disable=broad-exception-caught
-        cache.set(_template_error_key(session_model.pk), str(exc), _TEMPLATE_PREVIEW_TTL)
-    return _panel_response(request, session_model, "templates")
-
-
-@require_POST
-def template_delete(request, session_id: int):
-    """Delete a session template link."""
-    session_model = get_object_or_404(SessionModel, pk=session_id)
-    name = (request.POST.get("name") or "").strip()
-    try:
-        from runtime.query_templates import delete_template
-
-        delete_template(session_model.pk, name)
-        cache.delete(_template_preview_key(session_model.pk))
-        cache.delete(_template_run_key(session_model.pk))
-        cache.delete(_template_error_key(session_model.pk))
-    except Exception as exc:  # pylint: disable=broad-exception-caught
-        cache.set(_template_error_key(session_model.pk), str(exc), _TEMPLATE_PREVIEW_TTL)
-    return _panel_response(request, session_model, "templates")
 
 
 def _thread_response(request, session_model: SessionModel):

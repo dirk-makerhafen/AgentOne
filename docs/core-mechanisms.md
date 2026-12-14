@@ -237,7 +237,7 @@ Every session owns an isolated private folder at
 `<AGENTONE_SESSIONS_DIR>` (`~/.agentone/var/sessions` by default, overridable
 via `config/settings_local.py`), project/workspace sessions use their own
 scope's `var/`. It holds scratch files,
-temporary memory, ad-hoc prompts/tools, intermediate results, generated
+temporary memory, ad-hoc prompts, intermediate results, generated
 scripts and other session-specific artifacts; subsessions get their own
 folder. Agents can announce it with `{{session_dir}}` in their
 `sessionBootstrap` template (the built-in chat agents do). Bootstrap
@@ -254,25 +254,6 @@ folders whose session row was hard-deleted, plus empty folders of ended
 (`is_active=False`) sessions; it runs at startup
 (`server/tasks/startup_cleanup.py`) and roughly every 10 minutes from the tick
 scheduler (`_sweep_session_folders`).
-
-Reusable query templates live in the database, not the folder
-(`runtime/query_templates.py`, models `QueryTemplateVersion` +
-`SessionQueryTemplate` in `server/models/queries/query_template.py`).
-Each version is an immutable row pointing at content-addressed
-`GenericContent` (frontmatter head with `name`, `description`, typed
-`variables` + Jinja body, rendered with `StrictUndefined`); a session's
-current template is a link row `(session, name, version)`. Saves mint a new
-version and move only the writer's link, same-agent forks copy the parent's
-links (`inherit_templates`, hooked into
-`AgentVersionModel.get_or_create_session` and enabled only when
-`inherit_links=True` — i.e. via `Session.fork`, never for a different-agent
-`Session.spawn_subagent`), and deletes remove the link
-only — version rows stay as the audit trail. The `template_*` tools
-(`.agentone/scripts/core/query_template.py`) list/get/save/delete/render
-them, and `template_execute` dispatches the rendered prompt through the
-`call_llm_direct` ephemeral pipeline; the Templates panel
-(`webui/chat/_panel_body.html`) offers the same flow in the UI and tracks the
-run via the `AgentTaskCall.session:<sid>` observable.
 
 ### Tool-Result Spill Budgets
 

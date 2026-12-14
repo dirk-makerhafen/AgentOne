@@ -103,8 +103,8 @@ and start services; otherwise set `AGENTONE_RESTART_COMMAND` explicitly.
 
 ### Windows support status
 
-Native Windows (not WSL) runs the server, UI, Celery tasks, browser tools and
-ad-hoc flows, with these caveats:
+Native Windows (not WSL) runs the server, UI, Celery tasks and browser
+tools, with these caveats:
 
 - **Redis is required** (Celery broker, Channels layer, cache). There is no
   fallback — install a native Windows Redis build or use WSL.

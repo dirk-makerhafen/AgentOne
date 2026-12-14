@@ -33,7 +33,7 @@ for the tick filters, which currently rely on single-column indexes:)
 
 These models raise on save-after-create and **cannot change**:
 `AgentVersionModel`, `TaskDefinitionVersion`, `SkillModelVersion`,
-`SessionVersionModel`, `AdhocToolVersion`, `QueryTemplateVersion`,
+`SessionVersionModel`,
 `SettingsModel` snapshots, and `GenericContent` by sha256 (only
 `expires_at` ever moves). Today: one DB round-trip per `GenericContent` ref
 per render (`content.py:247` `resolve_generic_content_refs`, recursive per
@@ -97,12 +97,11 @@ pygments/highlighting exists — don't add one.)
 
 ### 6. Blocking 1s polls pin prefork workers
 
-`_await_call` (`runtime/adhoc_tools.py:891-914`) loops
-`refresh_from_db()` + `sleep(1)` for the whole sub-call duration, holding a
-worker (prefetch=1): 20 adhoc flows ≈ 20/32 workers parked and starving the
-tick. Short-term: 2-3s poll with jitter. Proper fix: async continuation
-(resume on call-ended observable event) instead of a parked worker.
-`AgentTaskCall/Run.get_result` have the same shape on cached status.
+`AgentTaskCall/Run.get_result` loops `refresh_from_db()` + `sleep(1)` for
+the whole sub-call duration, holding a worker (prefetch=1): enough parked
+workers starve the tick. Short-term: 2-3s poll with jitter. Proper fix:
+async continuation (resume on call-ended observable event) instead of a
+parked worker.
 
 ### 7. Table retention / archival
 

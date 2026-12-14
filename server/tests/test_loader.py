@@ -900,27 +900,6 @@ class SchemaUnionTest(SimpleTestCase):
         props = self._schema_of(f)["properties"]
         self.assertIn("anyOf", props["v"])
 
-    def test_template_tool_schemas(self):
-        import importlib.util
-        from pathlib import Path
-
-        path = (
-            Path(__file__).resolve().parent.parent.parent
-            / ".agentone" / "scripts" / "adhoc" / "query_template.py"
-        )
-        spec = importlib.util.spec_from_file_location(
-            "_query_template_schema_test", path
-        )
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        save_schema = self._schema_of(module.template_save)["properties"]
-        self.assertEqual(save_schema["variables"]["type"], "array")
-        render_schema = self._schema_of(module.template_render)["properties"]
-        self.assertEqual(render_schema["variables"]["type"], "object")
-        exec_schema = self._schema_of(module.template_execute)["properties"]
-        self.assertEqual(exec_schema["variables"]["type"], "object")
-
-
 class ManifestLoadReportingTest(TestCase):
     """Load failures must name the file and entry that caused them."""
 

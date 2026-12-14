@@ -501,7 +501,6 @@ class ForkSessionSettingsTest(TestCase):
             parent_session_version=self.sv,
             session_type="subtask_fork",
             settings_inherit=True,
-            inherit_links=True,
         )
         self.assertIsNotNone(child_sv.session_settings)
         self.assertNotEqual(child_sv.session_settings.pk, parent_settings.pk)

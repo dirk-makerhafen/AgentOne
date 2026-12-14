@@ -176,9 +176,9 @@ installer downloads into `~/.agentone/var/bin/` as `tmux.exe` (pinned release,
 SHA-256 verified). No admin rights or PATH edits are needed; set
 `AGENTONE_TMUX_BINARY` to use a custom binary or `--skip-terminal-binaries` to
 skip the download. Git for Windows supplies the bash shell used by the
-terminal sentinel — `AGENTONE_BASH` overrides its location. The browser daemon,
-ad-hoc flow bridge and ingress locks use cross-platform sockets/locks;
-`mysqlclient` is skipped on Windows in favour of PyMySQL.
+terminal sentinel — `AGENTONE_BASH` overrides its location. The browser daemon
+and ingress locks use cross-platform sockets/locks; `mysqlclient` is skipped
+on Windows in favour of PyMySQL.
 
 Staff users can trigger the same pipeline from **Settings → System → Update
 AgentOne**; it queues `agentone.update` on Celery and streams logs into the

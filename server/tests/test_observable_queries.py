@@ -129,7 +129,6 @@ def test_every_server_model_has_a_read_api():
 
     # Row-only models
     row_only = {
-        "AdhocToolVersion",
         "AgentTaskRun",
         "AiModelOffering",
         "ApiKey",
@@ -138,10 +137,7 @@ def test_every_server_model_has_a_read_api():
         "MessagePart",
         "QueryMessage",
         "QueryMessagePart",
-        "QueryTemplateVersion",
         "ScriptsGeneration",
-        "SessionAdhocTool",
-        "SessionQueryTemplate",
         "SessionRoute",
         "SessionVersionModel",
         "SettingsModel",

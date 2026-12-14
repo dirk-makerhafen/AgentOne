@@ -108,7 +108,6 @@ class AgentVersionModel(BaseModel):
         settings_inherit: bool = False,
         settings: Optional["SettingsModel"] = None,
         settings_overrides: Optional[dict] = None,
-        inherit_links: bool = False,
     ) -> SessionVersionModel:
         """Get or create a session for this agent version.
 
@@ -131,8 +130,6 @@ class AgentVersionModel(BaseModel):
                 precedence over inheritance/overrides.
             settings_overrides: Field overrides applied on top of the inherited
                 parent settings, or on top of a blank row when not inheriting.
-            inherit_links: When ``True``, copy the parent's query-template and
-                adhoc-tool links (copy-on-write). Same-agent forks only.
 
         Returns:
             The existing or newly created SessionVersionModel.
@@ -207,18 +204,6 @@ class AgentVersionModel(BaseModel):
 
         if parent_session_version:
             parent_session_version.child_session_versions.add(session_version)
-
-        # Forks inherit the parent's query-template and adhoc-tool links
-        # (copy-on-write: no version rows minted, history shared until the
-        # child first saves).  Only for newly created, same-agent forks — a
-        # pre-existing session already has its own links.
-        if aiv_created and inherit_links and parent_session_version:
-            from runtime.query_templates import inherit_templates
-
-            inherit_templates(parent_session_version.session_id, session.pk)
-            from runtime.adhoc_tools import inherit_adhoc_tools
-
-            inherit_adhoc_tools(parent_session_version.session_id, session.pk)
 
         return session_version
 

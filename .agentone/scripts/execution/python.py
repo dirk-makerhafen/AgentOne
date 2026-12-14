@@ -21,8 +21,8 @@ def python(source: str) -> tuple[bool, dict]:
             include all imports (a bare interpreter runs it, nothing is
             pre-imported). Stdlib only. The source runs top to bottom as
             a script — use print() to produce stdout. This is NOT a
-            function definition: a bare `def run(...)` does nothing
-            (that pattern belongs to adhoc tools, not this tool).
+            function definition: a bare `def run(...)` does nothing —
+            put the logic in top-level statements and print the result.
 
     Returns:
         A tuple of (success, result).
@@ -32,10 +32,8 @@ def python(source: str) -> tuple[bool, dict]:
             - stderr: str
             - return_code: int
         On error, result contains the same keys with status "error".
-        Like any script runner: text out, exit code back. If you need
-        structured data flowing between steps, write an adhoc tool
-        (def run(...) returning JSON natively, with call_tool_async
-        for orchestrating other tools) instead of parsing stdout.
+        Like any script runner: text out, exit code back. For structured
+        output between steps, print JSON and parse it from stdout.
     '''
 
     # --- Guardrail check ---

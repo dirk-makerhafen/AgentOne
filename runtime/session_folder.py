@@ -13,7 +13,7 @@ Default ``SESSIONS_BASE`` is ``~/.agentone/var/sessions`` (overridable via
 the ``AGENTONE_SESSIONS_DIR`` Django setting, see ``config/settings.py`` and
 ``config/settings_local.example.py``).
 
-The folder is for scratch files, temporary memory, ad-hoc prompts/tools,
+The folder is for scratch files, temporary memory, ad-hoc prompts,
 intermediate results, generated scripts and other session-specific artifacts.
 Isolation is enforced by the filesystem guardrail
 (``runtime/workspace_access.py``): a session may read/write its own folder

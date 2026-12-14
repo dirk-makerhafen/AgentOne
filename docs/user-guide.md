@@ -89,7 +89,7 @@ allowed; access outside the workspace defaults to **deny** unless an agent
 
 Each session also has a **private session folder** at
 `~/.agentone/var/sessions/<agent>/<session_pk>/` (subsessions get their own). It is for
-scratch files, temporary memory, ad-hoc prompts/tools, intermediate results,
+scratch files, temporary memory, ad-hoc prompts, intermediate results,
 and other session-specific artifacts. The agent is told its folder and uses
 the normal filesystem tools with it — no `access:` configuration needed:
 reads and writes to your own folder are always allowed, while other
@@ -336,64 +336,6 @@ Each cron job shows:
 - **Status** — last run result
 - **Next run** — scheduled time
 - **Total runs** — execution count
-
----
-
-## Query templates
-
-Reusable prompts with typed variables. Each template is a database row scoped
-to one session: an immutable, content-addressed version plus a per-session
-link to the current version. Every save mints a new version (old ones are
-kept as history); forks inherit the parent's templates and diverge on first
-edit; deleting removes the link only. Templates belong to one session;
-archived sessions keep theirs forever.
-
-### Running a template
-
-1. Open any chat session and switch the right panel to the **Templates** tab
-2. Click a template — a form is generated from its variable schema, with
-   defaults prefilled and required fields marked `*`
-3. Fill in the values and click **Preview** to render locally, or **Run** to
-   execute: the rendered prompt is sent to the LLM in an isolated call (same
-   pipeline as `llm_query`, no chat history attached) and the result streams
-   back into the panel. **Check result** re-polls if the live update was missed
-
-### Writing a template
-
-```
----
-name: summarize
-description: Summarize text into N bullet points
-variables:
-  - name: text
-    type: string
-    required: true
-    description: Text to summarize
-  - name: max_points
-    type: integer
-    required: false
-    default: 5
----
-Summarize the following in {{ max_points }} bullet points:
-
-{{ text }}
-```
-
-The same frontmatter is stored inside each version row (body + schema
-together, content-addressed); the `name` is also kept as a column so
-template lineage never requires parsing stored text.
-
-Variable types are `string`, `integer`, `number` (`float` is an alias) and
-`boolean`. Values are coerced leniently: `"5"` becomes `5` for numeric types,
-and `"true"`/`"1"`/`"yes"` (case-insensitive) count as true. Missing or blank
-required variables — and misspelled `{{ names }}` in the body — fail with an
-error instead of rendering silently. A plain string entry (`variables: [text]`)
-means a required string.
-
-Agents manage templates with the `core` tools: `template_list`,
-`template_get`, `template_save`, `template_delete`, `template_render` and
-`template_execute` (render + run in one step, auto-awaited). Pass `variables`
-as an object (`{"text": "..."}`), never as a bare string.
 
 ---
 
