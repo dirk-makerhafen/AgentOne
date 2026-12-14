@@ -106,8 +106,12 @@ def _as_text(value: Any) -> str:
 
 
 def _content_of(part: MessagePart) -> Any:
+    """Display content of a part: TEMPLATE parts rendered with their data."""
     try:
-        return part.content.get() if part.content_id else ""
+        if not part.content_id:
+            return ""
+        rendered = getattr(part, "rendered_text", None)
+        return rendered() if callable(rendered) else part.content.get()
     except Exception:  # pylint: disable=broad-exception-caught
         return ""
 

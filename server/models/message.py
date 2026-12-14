@@ -145,6 +145,24 @@ class MessagePart(BaseModel):
                 keys.append(relation_key(self, field, value))
         return keys
 
+    def rendered_text(self):
+        """Plain display text for this part: TEMPLATE parts rendered with
+        their ``template_data``, everything else the raw stored content.
+
+        Unlike :meth:`to_string`, a template failure collapses to the error
+        string (``to_string`` returns a one-block list there for LLM callers),
+        so UI/history readers never see raw ``{{ ... }}`` Jinja.
+        """
+        if self.content_type == MessageContentType.TEMPLATE:
+            rendered = self.to_string()
+            if isinstance(rendered, list):
+                return "\n".join(
+                    str(block.get("text", "")) if isinstance(block, dict) else str(block)
+                    for block in rendered
+                )
+            return rendered if isinstance(rendered, str) else ""
+        return self.content.get() if self.content else ""
+
     def to_string(self):
         if self.content_type == MessageContentType.TEMPLATE:
             try:

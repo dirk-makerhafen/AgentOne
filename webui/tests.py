@@ -2573,6 +2573,62 @@ def test_chat_transcript_and_export_downloads(client):
 
 
 @pytest.mark.django_db
+def test_template_part_renders_in_chat_thread(client):
+    """A TEMPLATE part shows its rendered text, never raw ``{{ ... }}``."""
+    import json
+
+    from server.models.enums.message_enums import MessageContentType, MessagePartType, MessageRole
+    from server.models.message import Message
+
+    session, version = _session_with_version("template-render")
+    message = Message.objects.create(role=MessageRole.USER, session=session, session_version=version)
+    message.add_part(
+        type=MessagePartType.MESSAGE,
+        content_type=MessageContentType.TEMPLATE,
+        content="Hello {{ name }}, you have {{ count }} tasks",
+        template_data={"name": "Ada", "count": 3},
+    )
+
+    body = client.get(reverse("webui:component", args=["chat-message", message.pk])).content.decode()
+    assert "Hello Ada, you have 3 tasks" in body
+    assert "{{" not in body
+    assert "{{ name }}" not in body
+
+    # The JSON export keeps the raw template plus its data for re-import.
+    payload = json.loads(client.get(reverse("webui:chat_export", args=[session.pk])).content)
+    part = payload["messages"][0]["parts"][0]
+    assert part["content_type"] == "TEMPLATE"
+    assert part["content"] == "Hello {{ name }}, you have {{ count }} tasks"
+    assert part["template_data"] == {"name": "Ada", "count": 3}
+
+
+@pytest.mark.django_db
+def test_import_conversation_preserves_template_data(client):
+    import json
+
+    from django.core.files.uploadedfile import SimpleUploadedFile
+
+    session, _version = _session_with_version("import-template")
+    payload = {
+        "messages": [{
+            "role": "user",
+            "parts": [{
+                "type": "MESSAGE", "content_type": "TEMPLATE",
+                "content": "Hi {{ name }}", "template_data": {"name": "Ada"},
+            }],
+        }],
+    }
+    upload = SimpleUploadedFile(
+        "chat.json", json.dumps(payload).encode("utf-8"), content_type="application/json"
+    )
+    client.post(reverse("webui:import_conversation", args=[session.pk]), {"file": upload})
+    part = session.related_messages.first().parts.first()
+    assert part.content_type == "TEMPLATE"
+    assert part.template_data.get() == {"name": "Ada"}
+    assert part.rendered_text() == "Hi Ada"
+
+
+@pytest.mark.django_db
 def test_panel_templates_tab_renders_empty_state(client):
     session, _version = _session_with_version("templates-empty")
     response = client.get(

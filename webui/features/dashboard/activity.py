@@ -69,11 +69,11 @@ def _prompt_preview(query) -> str:
     if message is None:
         return ""
     texts: list[str] = []
-    for part in message.parts.select_related("content").order_by("pk")[:8]:
+    for part in message.parts.select_related("content", "template_data").order_by("pk")[:8]:
         if part.content_id is None or str(part.content_type) == "IMAGE":
             continue
         try:
-            value = part.content.get()
+            value = part.rendered_text()
         except Exception:  # pylint: disable=broad-exception-caught
             continue
         text = _text(value).strip()

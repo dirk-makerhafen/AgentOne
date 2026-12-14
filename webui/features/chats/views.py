@@ -11,6 +11,7 @@ import string
 from urllib.parse import urlencode
 
 from django.core.cache import cache
+from django.db.models import Prefetch
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -1653,8 +1654,10 @@ def edit_message(request, session_id: int, message_id: int):
         return redirect("webui:chat", session_id=session_id)
 
     try:
+        # The edit box shows the rendered text, so a TEMPLATE part must be
+        # replaced too — otherwise the raw Jinja part renders alongside it.
         part = (
-            message.parts.filter(content_type="TEXT", type="MESSAGE")
+            message.parts.filter(content_type__in=("TEXT", "TEMPLATE"), type="MESSAGE")
             .order_by("pk")
             .first()
         )
@@ -1662,7 +1665,9 @@ def edit_message(request, session_id: int, message_id: int):
             message.add_part("MESSAGE", "TEXT", text)
         else:
             part.content = GenericContent.from_text(text)
-            part.save(update_fields=["content"])
+            part.content_type = "TEXT"
+            part.template_data = None
+            part.save(update_fields=["content", "content_type", "template_data"])
         # Editing a prompt invalidates every later turn; drop them before the
         # rerun so the context is exactly what the user now sees.
         Message.objects.filter(session=session_model, pk__gt=message.pk).delete()
@@ -1727,6 +1732,7 @@ def import_conversation(request, session_id: int):
                     type=part.get("type") or "MESSAGE",
                     content_type=part.get("content_type") or "TEXT",
                     content=content,
+                    template_data=part.get("template_data"),
                 )
             created.publish("create")
             previous = created
@@ -1782,7 +1788,12 @@ def chat_export(request, session_id: int):
     messages = (
         Message.objects.filter(session=session_model)
         .select_related("response")
-        .prefetch_related("parts")
+        .prefetch_related(
+            Prefetch(
+                "parts",
+                queryset=MessagePart.objects.select_related("content", "template_data"),
+            )
+        )
         .order_by("pk")
     )
     payload = {
@@ -1803,6 +1814,9 @@ def chat_export(request, session_id: int):
                         "type": part.type,
                         "content_type": part.content_type,
                         "content": _part_content(part),
+                        # Raw template + data, so a re-import renders the
+                        # same text the LLM saw instead of empty variables.
+                        "template_data": _part_template_data(part),
                     }
                     for part in message.parts.all()
                     # Exclude reasoning/reflection parts
@@ -1830,6 +1844,13 @@ def _part_content(part) -> str:
         return part.content.get() if part.content_id else ""
     except Exception:  # pylint: disable=broad-exception-caught
         return ""
+
+
+def _part_template_data(part):
+    try:
+        return part.template_data.get() if part.template_data_id else None
+    except Exception:  # pylint: disable=broad-exception-caught
+        return None
 
 
 def _safe_filename(name: str) -> str:
