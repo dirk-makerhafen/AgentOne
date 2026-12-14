@@ -132,7 +132,66 @@ _SUPPLEMENTARY_BUILTINS: dict[str, int] = {
 }
 
 
+# Bandit runs the full plugin suite per invocation (~200-800ms CPU) and the
+# same source is re-checked by the scheduling pass, the execution pass, and
+# every retry — usually in different worker processes.  Results are a pure
+# function of the source text, so cache them content-addressed: an in-process
+# LRU in front of the shared Django (Redis) cache.  The key embeds the bandit
+# version and the override table hash, so upgrades invalidate naturally.
+_BANDIT_CACHE_VERSION = "v1"
+_bandit_memory_cache: dict[str, list[tuple[int, str]]] = {}
+_BANDIT_MEMORY_CACHE_MAX = 256
+
+
+def _bandit_cache_key(source: str) -> str:
+    import hashlib
+
+    try:
+        import bandit
+
+        version = getattr(bandit, "__version__", "?")
+    except Exception:  # pylint: disable=broad-exception-caught
+        version = "?"
+    overrides = hashlib.sha256(
+        repr(sorted(_BANDIT_OVERRIDES.items())).encode()
+    ).hexdigest()[:12]
+    digest = hashlib.sha256(source.encode()).hexdigest()
+    return f"agentone:bandit:{_BANDIT_CACHE_VERSION}:{version}:{overrides}:{digest}"
+
+
 def _bandit_check(source: str) -> list[tuple[int, str]]:
+    """Run bandit on *source* (cached by content hash) — (score, reason) findings."""
+    if not source:
+        return []
+    key = _bandit_cache_key(source)
+    hit = _bandit_memory_cache.get(key)
+    if hit is not None:
+        return list(hit)
+    try:
+        from django.core.cache import cache
+
+        cached = cache.get(key)
+    except Exception:  # pylint: disable=broad-exception-caught
+        cached = None
+    if cached is not None:
+        _bandit_memory_cache[key] = cached
+        return list(cached)
+
+    results = _run_bandit_check(source)
+
+    if len(_bandit_memory_cache) >= _BANDIT_MEMORY_CACHE_MAX:
+        _bandit_memory_cache.pop(next(iter(_bandit_memory_cache)))
+    _bandit_memory_cache[key] = results
+    try:
+        from django.core.cache import cache
+
+        cache.set(key, results, timeout=60 * 60 * 24 * 7)
+    except Exception:  # pylint: disable=broad-exception-caught
+        pass
+    return list(results)
+
+
+def _run_bandit_check(source: str) -> list[tuple[int, str]]:
     """Run bandit on *source* and return (score, reason) findings."""
     import tempfile
     import os as _os

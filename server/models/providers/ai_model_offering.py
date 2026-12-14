@@ -16,6 +16,7 @@ from django.utils import timezone
 
 from server.models.base_model import BaseModel
 from server.models.providers.health import HealthTrackedModel
+from server.models.providers.usage_windows import window_stats
 from runtime.observable_keys import id_values, relation_key, row_key
 
 
@@ -355,19 +356,11 @@ class AiModelOffering(HealthTrackedModel, BaseModel):
         so without this the checker counts *itself* against the parallel cap
         and a single call at ``limit_parallel_calls=1`` deadlocks.
         """
-        from server.models.enums.task_enums import TaskRunStatus
         from server.models.tasks.agent_task_run import AgentTaskRun
 
-        qs = AgentTaskRun.objects.filter(status=TaskRunStatus.ACTIVE)
-        if exclude_taskrun_id is not None:
-            qs = qs.exclude(pk=exclude_taskrun_id)
-
-        count = 0
-        for run in qs:
-            offering = run.session_version.unresolved_aimodel()
-            if offering is not None and offering.pk == self.pk:
-                count += 1
-        return count
+        return AgentTaskRun.census_active_count(
+            aimodel=self, exclude_taskrun_id=exclude_taskrun_id
+        )
 
     def is_rate_limited(self, exclude_taskrun_id: int | None = None) -> tuple[bool, str]:
         """Check all offering-level limits.
@@ -383,35 +376,22 @@ class AiModelOffering(HealthTrackedModel, BaseModel):
             if active >= self.limit_parallel_calls:
                 return True, f"parallel_calls:{active}/{self.limit_parallel_calls}"
 
-        if self.limit_request_per_minute > 0:
-            rpm = self.requests_last_minute()
-            if rpm >= self.limit_request_per_minute:
-                return True, f"rpm:{rpm}/{self.limit_request_per_minute}"
-
-        if self.limit_request_per_hour > 0:
-            rph = self.requests_last_hour()
-            if rph >= self.limit_request_per_hour:
-                return True, f"rph:{rph}/{self.limit_request_per_hour}"
-
-        if self.limit_request_per_day > 0:
-            rpd = self.requests_today()
-            if rpd >= self.limit_request_per_day:
-                return True, f"rpd:{rpd}/{self.limit_request_per_day}"
-
-        if self.limit_tokens_per_minute > 0:
-            tpm = self.tokens_last_minute()
-            if tpm >= self.limit_tokens_per_minute:
-                return True, f"tpm:{tpm}/{self.limit_tokens_per_minute}"
-
-        if self.limit_tokens_per_hour > 0:
-            tph = self.tokens_last_hour()
-            if tph >= self.limit_tokens_per_hour:
-                return True, f"tph:{tph}/{self.limit_tokens_per_hour}"
-
-        if self.limit_tokens_per_day > 0:
-            tpd = self.tokens_today()
-            if tpd >= self.limit_tokens_per_day:
-                return True, f"tpd:{tpd}/{self.limit_tokens_per_day}"
+        # All six windows from one conditional aggregate (was up to six
+        # separate COUNT/SUM queries).  ``related_responses`` is scoped to
+        # this offering; the helper applies the SUCCESS filter.
+        stats = window_stats(self.related_responses.all())
+        windows = (
+            ("limit_request_per_minute", stats["rpm"], "rpm"),
+            ("limit_request_per_hour", stats["rph"], "rph"),
+            ("limit_request_per_day", stats["rpd"], "rpd"),
+            ("limit_tokens_per_minute", stats["tpm"], "tpm"),
+            ("limit_tokens_per_hour", stats["tph"], "tph"),
+            ("limit_tokens_per_day", stats["tpd"], "tpd"),
+        )
+        for field, value, label in windows:
+            limit = getattr(self, field)
+            if limit > 0 and value >= limit:
+                return True, f"{label}:{value}/{limit}"
 
         return False, ""
 

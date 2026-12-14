@@ -25,7 +25,7 @@ from server.models.sessions.session import SessionModel
 from server.models.sessions.session_version import SessionVersionModel
 from server.models.settings import SettingsModel
 from server.models.tasks.agent_task_call import AgentTaskCall
-from server.tasks.tick_scheduler import _compact_idle_sessions
+from server.tasks.tick_scheduler import _IDLE_COMPACT_THROTTLE_KEY, _compact_idle_sessions
 
 BUILD_COMPACT_PATH = (
     Path(__file__).parent.parent.parent
@@ -57,6 +57,10 @@ class FakeCompactTask:
 
 class IdleCompactionTest(TestCase):
     def setUp(self):
+        # The scan is cache-throttled to 60s; each test wants a fresh run.
+        from django.core.cache import cache
+
+        cache.delete(_IDLE_COMPACT_THROTTLE_KEY)
         self.agent = AgentModel.objects.create(name="test-agent")
         self.av = AgentVersionModel.objects.create(
             agent=self.agent,

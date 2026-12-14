@@ -1033,7 +1033,9 @@ class CallScheduler:
             return False
 
     @staticmethod
-    def _llm_route_has_capacity(taskcall: AgentTaskCall) -> bool:
+    def _llm_route_has_capacity(
+        taskcall: AgentTaskCall, *, _memo: dict | None = None
+    ) -> bool:
         """Whether any candidate on the call's route has a free parallel slot.
 
         This is the pre-dispatch counterpart to the authoritative check inside
@@ -1041,7 +1043,18 @@ class CallScheduler:
         known to be parallel-capped; anything ambiguous (no candidates, route
         resolution errors, mixed failure reasons) is allowed through so the
         real error or failover still happens.
+
+        ``_memo`` is an optional per-tick dict {(session_id, version_id): bool}
+        supplied by the scheduler's release passes: calls sharing a session
+        version in one tick share one route-chain rebuild instead of
+        rebuilding it per parked call.  The capacity verdict is a preflight
+        only (``call_llm`` re-checks authoritatively), so a verdict memoised
+        moments earlier in the same tick is safe.
         """
+        memo_key = (taskcall.session_id, taskcall.session_version_id)
+        if _memo is not None and memo_key in _memo:
+            return _memo[memo_key]
+        result = True
         try:
             from runtime.rate_limiter import RateLimitChecker
             from runtime.routing import (
@@ -1061,28 +1074,36 @@ class CallScheduler:
             # Provider-pinned routes may carry an explicit key.  Checking the
             # current offering's aggregate capacity would let a busy sibling
             # key hide the pinned key's own cap, so go straight to the chain.
+            result = False
             if intent.pin not in (PIN_OFFERING, PIN_OFFERING_KEY):
                 current = session.aimodel
                 if current is not None and RateLimitChecker.has_parallel_capacity(
                     current
                 ):
-                    return True
+                    result = True
 
-            chain = list(build_chain(session, intent))
-            if not chain:
-                return True
-            return any(
-                RateLimitChecker.has_parallel_capacity(
-                    candidate.offering, api_key=candidate.api_key
-                )
-                for candidate in chain
-            )
+            if not result:
+                chain = list(build_chain(session, intent))
+                if not chain:
+                    result = True
+                else:
+                    result = any(
+                        RateLimitChecker.has_parallel_capacity(
+                            candidate.offering, api_key=candidate.api_key
+                        )
+                        for candidate in chain
+                    )
         except Exception:  # pylint: disable=broad-exception-caught
             # Never turn a preflight bug into a stuck queue.
-            return True
+            result = True
+        if _memo is not None:
+            _memo[memo_key] = result
+        return result
 
     @staticmethod
-    def start_new_taskrun(task_call_id: int) -> None:
+    def start_new_taskrun(
+        task_call_id: int, *, _route_capacity_memo: dict | None = None
+    ) -> None:
         """
         Transition the call to ``ACTIVE_QUEUED`` and create a new
         :class:`AgentTaskRun` for it.
@@ -1107,7 +1128,7 @@ class CallScheduler:
             return  # Stay in WAITING_QUEUE — resume releases later
 
         if CallScheduler._is_llm_task(taskcall) and not CallScheduler._llm_route_has_capacity(
-            taskcall
+            taskcall, _memo=_route_capacity_memo
         ):
             return  # Stay in WAITING_QUEUE — parallel capacity is exhausted
 

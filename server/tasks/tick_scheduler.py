@@ -50,6 +50,10 @@ from celery import shared_task
 from django.utils import timezone
 
 
+_TICK_LOCK_KEY = "agentone:tick-scheduler-lock"
+_TICK_LOCK_SECONDS = 9
+
+
 @shared_task(name="tasks.tick_scheduler")
 def tick_scheduler() -> None:
     """Main scheduler tick - each routine is independent.
@@ -57,7 +61,36 @@ def tick_scheduler() -> None:
     Routines are isolated: a recurring error in one (e.g. a broken data-flow
     processor raising on every tick) must never starve the release passes
     behind it.
+
+    A cache lease (~9s, token-checked on release) keeps ticks from
+    overlapping: if a tick overruns its 10s beat, the next enqueue is
+    dropped instead of running the same scans concurrently and doubling
+    the load that caused the overrun.  Fail-open on cache errors.
     """
+    import uuid
+
+    token = uuid.uuid4().hex
+    lock_r = None
+    try:
+        from django.core.cache import cache
+
+        lock_r = cache
+        if not cache.add(_TICK_LOCK_KEY, token, _TICK_LOCK_SECONDS):
+            return
+    except Exception:  # pylint: disable=broad-exception-caught
+        lock_r = None
+    try:
+        _tick_scheduler_body()
+    finally:
+        if lock_r is not None:
+            try:
+                if lock_r.get(_TICK_LOCK_KEY) == token:
+                    lock_r.delete(_TICK_LOCK_KEY)
+            except Exception:  # pylint: disable=broad-exception-caught
+                pass
+
+
+def _tick_scheduler_body() -> None:
     for routine in (
         _dispatch_data_flows,
         _propagate_from_collections,
@@ -79,6 +112,131 @@ def tick_scheduler() -> None:
             print(f"[scheduler] error in {routine.__name__}: {e} {traceback.format_exc()}")
 
 
+def _paused_session_ids(session_ids: Any) -> set[int]:
+    """Soft-paused sessions among *session_ids* in one query.
+
+    Replaces the per-call ``CallScheduler._session_is_paused`` probe in the
+    release passes (one query per parked call per tick).  The snapshot is
+    per-routine; ``start_new_taskrun`` re-checks freshness before creating
+    a run, so a pause landing mid-tick is still honoured on dispatch.
+    Fail-open like the per-call probe.
+    """
+    ids = {sid for sid in session_ids if sid}
+    if not ids:
+        return set()
+    try:
+        from server.models.sessions.session import SessionModel
+
+        return set(
+            SessionModel.objects.filter(pk__in=ids, is_paused=True).values_list(
+                "pk", flat=True
+            )
+        )
+    except Exception:  # pylint: disable=broad-exception-caught
+        return set()
+
+
+def _dangling_call_pks(calls: Any) -> set[int]:
+    """Queued calls whose serialized args reference a deleted AgentTaskCall.
+
+    Collects every ``{"_type": "AgentTaskCall", "pk": N}`` ref across the
+    batch and resolves existence in one query (was one exists() per ref per
+    call per tick).  A ref with a missing pk counts as dangling, matching
+    the old per-ref probe.
+    """
+    from server.models.tasks.agent_task_call import AgentTaskCall
+
+    refs_by_call: dict[int, set[Any]] = {}
+
+    def _collect(data: Any, out: set) -> None:
+        if isinstance(data, dict):
+            if data.get("_type") == "AgentTaskCall":
+                ref = data.get("pk")
+                if isinstance(ref, str) and ref.isdigit():
+                    ref = int(ref)
+                out.add(ref)
+                return
+            for value in data.values():
+                _collect(value, out)
+        elif isinstance(data, (list, tuple)):
+            for value in data:
+                _collect(value, out)
+
+    all_refs: set[Any] = set()
+    for call in calls:
+        refs: set[Any] = set()
+        _collect(call.carguments_json, refs)
+        refs_by_call[call.pk] = refs
+        all_refs.update(refs)
+
+    concrete = {ref for ref in all_refs if ref is not None}
+    existing = (
+        set(
+            AgentTaskCall.objects.filter(pk__in=concrete).values_list("pk", flat=True)
+        )
+        if concrete
+        else set()
+    )
+    return {
+        pk
+        for pk, refs in refs_by_call.items()
+        if refs and (None in refs or not refs.issubset(existing))
+    }
+
+
+def _queue_blocked_call_ids(calls: Any, task_names_by_id: dict) -> set[int]:
+    """WAITING_QUEUE calls blocked by session FIFO, batched.
+
+    Equivalent to per-call ``CallScheduler._session_queue_blocked``: an
+    ingest-family call is blocked when its session has other live work or
+    an older parked ingest call ahead of it.  Two queries for the whole
+    batch instead of 2-3 exists() per call.
+    """
+    from server.models.enums.task_enums import TaskCallStatus, TaskCallStatusDetail
+    from server.models.tasks.agent_task_call import AgentTaskCall
+    from runtime.tasks.call_scheduler import CallScheduler
+
+    ingest = CallScheduler.INGEST_TURN_TASK_NAMES
+    ingest_calls = [
+        call
+        for call in calls
+        if task_names_by_id.get(call.task_definition_id) in ingest
+    ]
+    if not ingest_calls:
+        return set()
+
+    session_ids = {call.session_id for call in ingest_calls} - {None}
+    live_sessions = set(
+        AgentTaskCall.objects.filter(session_id__in=session_ids)
+        .exclude(status=TaskCallStatus.ENDED)
+        .exclude(status_detail=TaskCallStatusDetail.WAITING_QUEUE)
+        .values_list("session_id", flat=True)
+        .distinct()
+    )
+    oldest_by_session: dict[Any, tuple] = {}
+    for row in (
+        AgentTaskCall.objects.filter(
+            session_id__in=session_ids,
+            status_detail=TaskCallStatusDetail.WAITING_QUEUE,
+            task_definition__name__in=ingest,
+        )
+        .order_by("session_id", "created_at", "pk")
+        .values("session_id", "created_at", "pk")
+    ):
+        oldest_by_session.setdefault(
+            row["session_id"], (row["created_at"], row["pk"])
+        )
+
+    blocked = set()
+    for call in ingest_calls:
+        oldest = oldest_by_session.get(call.session_id)
+        if call.session_id in live_sessions or (
+            oldest is not None and oldest < (call.created_at, call.pk)
+        ):
+            blocked.add(call.pk)
+    return blocked
+
+
 def _release_queued_calls() -> None:
     """Release WAITING_QUEUE calls — the normal-path fallback for the
     drain-in-``_on_taskcall_ended`` path.
@@ -95,18 +253,47 @@ def _release_queued_calls() -> None:
     from runtime.tasks.call_scheduler import CallScheduler
     from server.tasks.recovery_scheduler import _is_ancient
 
-    for call in AgentTaskCall.objects.filter(
-        status_detail=TaskCallStatusDetail.WAITING_QUEUE,
-    ).order_by("priority", "created_at"):
+    # Status-only scan: carguments_json is genuinely read below (dangling-ref
+    # check) and the FIFO probe reads task_definition/created_at —
+    # everything else (reason texts, scheduling blobs) stays in the DB.
+    calls = list(
+        AgentTaskCall.objects.filter(
+            status_detail=TaskCallStatusDetail.WAITING_QUEUE,
+        ).only(
+            "pk", "session_id", "task_definition_id", "carguments_json",
+            "created_at", "updated_at",
+        ).order_by("priority", "created_at")
+    )
+    if not calls:
+        return
+
+    # Batch the per-call probes for the whole scan: paused sessions,
+    # dangling arg refs, and session-FIFO blocking each cost one query
+    # instead of one per parked call per tick.  The route-capacity memo
+    # additionally keeps unchanged blockers from rebuilding the candidate
+    # chain for every call sharing a session version this tick.
+    paused_ids = _paused_session_ids(call.session_id for call in calls)
+    dangling_ids = _dangling_call_pks(calls)
+    from server.models.tasks.task_definition import TaskDefinition
+
+    task_names_by_id = dict(
+        TaskDefinition.objects.filter(
+            pk__in={c.task_definition_id for c in calls if c.task_definition_id}
+        ).values_list("pk", "name")
+    )
+    blocked_ids = _queue_blocked_call_ids(calls, task_names_by_id)
+    route_capacity_memo: dict = {}
+
+    for call in calls:
         try:
             # Soft-paused sessions keep their queue parked until resume —
-            # start_new_taskrun would refuse anyway; skip early.
-            if CallScheduler._session_is_paused(call.session_id):
+            # start_new_taskrun refines this with a fresh check anyway.
+            if call.session_id in paused_ids:
                 continue
             # A call whose serialized arguments reference a deleted AgentTaskCall
             # can never create a run (AgentTaskRun.create raises DoesNotExist).
             # Cancel it instead of erroring on every tick.
-            if _has_dangling_call_refs(call.carguments_json):
+            if call.pk in dangling_ids:
                 if _cancel_dangling_queue_call(call.pk):
                     print(f"[scheduler] cancelled WAITING_QUEUE call {call.pk} — dangling arg reference")
                 continue
@@ -114,11 +301,13 @@ def _release_queued_calls() -> None:
             # older parked message is ahead of it — releasing everything at
             # once would run turns concurrently and collide on the Query.
             # Ancient rows are left to the recovery pass (see TURN_DEATH_AGE).
-            if CallScheduler._session_queue_blocked(call):
+            if call.pk in blocked_ids:
                 continue
             if _is_ancient(call.updated_at):
                 continue
-            CallScheduler.start_new_taskrun(call.pk)
+            CallScheduler.start_new_taskrun(
+                call.pk, _route_capacity_memo=route_capacity_memo
+            )
         except Exception as e:
             print(f"[scheduler] error releasing queued call {call.pk}: {e} {traceback.format_exc()}")
 
@@ -155,11 +344,14 @@ def _cancel_dangling_queue_call(call_pk: int) -> bool:
         extra={"ended_at": timezone.now()},
     ):
         return False
-    last_run = AgentTaskRun.objects.filter(
-        agent_task_call_id=call_pk,
-    ).order_by("-pk").first()
+    last_run_pk = (
+        AgentTaskRun.objects.filter(agent_task_call_id=call_pk)
+        .order_by("-pk")
+        .values_list("pk", flat=True)
+        .first()
+    )
     CallScheduler._on_taskcall_ended(
-        call_pk, last_run.pk if last_run else 0, TaskCallStatusDetail.ENDED_CANCELLED,
+        call_pk, last_run_pk or 0, TaskCallStatusDetail.ENDED_CANCELLED,
     )
     return True
 
@@ -181,26 +373,43 @@ def _release_rate_limited_calls() -> None:
         AgentTaskCall.objects.filter(
             status_detail=TaskCallStatusDetail.WAITING_RATELIMIT
         )
+        # session/session_version are consumed whole by Session() below and
+        # arrive via the join; the call's own wide columns stay in the DB.
+        .only("pk", "session", "session_version", "updated_at")
+        .select_related("session", "session_version")
         .order_by("priority", "created_at")
     )
     blocked_models: set[int] = set()
     from runtime.session.session import Session
     from server.tasks.recovery_scheduler import _is_ancient
 
-    for call in waiting:
+    waiting_calls = list(waiting)
+    paused_ids = _paused_session_ids(call.session_id for call in waiting_calls)
+    # Per-tick memo: calls sharing a session version share one Session
+    # construction + aimodel resolution (and the capacity memo below keeps
+    # start_new_taskrun from rebuilding the route chain per call).
+    session_by_version: dict[Any, tuple[Any, Any]] = {}
+    route_capacity_memo: dict = {}
+
+    for call in waiting_calls:
         try:
             # Soft-paused sessions keep rate-limited calls parked until resume.
-            if CallScheduler._session_is_paused(call.session_id):
+            if call.session_id in paused_ids:
                 continue
             # Ancient parked turns are left to the recovery pass, which fails
             # them instead of resuming day-old context (see TURN_DEATH_AGE).
             if _is_ancient(call.updated_at):
                 continue
-            session = Session(
-                session_model=call.session,
-                pinned_session_version=call.session_version,
-            )
-            aimodel = session.aimodel
+            cached = session_by_version.get(call.session_version_id)
+            if cached is None:
+                session = Session(
+                    session_model=call.session,
+                    pinned_session_version=call.session_version,
+                )
+                aimodel = session.aimodel
+                session_by_version[call.session_version_id] = (session, aimodel)
+            else:
+                session, aimodel = cached
             if aimodel is None or aimodel.pk in blocked_models:
                 continue
             # Low-battery pause: keep the call parked until power recovers.
@@ -219,7 +428,9 @@ def _release_rate_limited_calls() -> None:
                 continue
 
             if TaskCallStateMachine.release_rate_limit(call.pk):
-                CallScheduler.start_new_taskrun(call.pk)
+                CallScheduler.start_new_taskrun(
+                    call.pk, _route_capacity_memo=route_capacity_memo
+                )
 
         except Exception as e:
             print(f"[scheduler] error releasing rate-limited call {call.pk}: {e}")
@@ -232,24 +443,24 @@ def _release_retry_calls() -> None:
     from runtime.tasks.call_fsm import TaskCallStateMachine
     from runtime.tasks.call_scheduler import CallScheduler
 
-    due = AgentTaskCall.objects.filter(
+    due = list(AgentTaskCall.objects.filter(
         status_detail=TaskCallStatusDetail.WAITING_RETRY,
         dont_start_before__lte=timezone.now(),
-    ).order_by("priority", "dont_start_before")
+    ).only("pk", "session_id", "updated_at").order_by("priority", "dont_start_before"))
     from server.tasks.recovery_scheduler import _is_ancient
 
+    paused_ids = _paused_session_ids(call.session_id for call in due)
     for call in due:
         try:
             # Soft-paused sessions keep retries parked until resume.
-            if CallScheduler._session_is_paused(call.session_id):
+            if call.session_id in paused_ids:
                 continue
             # Ancient retries are left to the recovery pass, which fails them
             # instead of replaying day-old context (see TURN_DEATH_AGE).
             if _is_ancient(call.updated_at):
                 continue
             if TaskCallStateMachine.enter_dependency_wait(call.pk):
-                tc = AgentTaskCall.objects.get(pk=call.pk)
-                if tc.taskcall_arg_references.exclude(status=TaskCallStatus.ENDED).exists():
+                if AgentTaskCall.objects.get(pk=call.pk).taskcall_arg_references.exclude(status=TaskCallStatus.ENDED).exists():
                     continue  # Still waiting for dependencies
                 CallScheduler.on_all_arg_reference_tasks_ended(call.pk)
         except Exception as e:
@@ -262,16 +473,17 @@ def _release_scheduled_calls() -> None:
     from server.models.enums.task_enums import TaskCallStatusDetail
     from runtime.tasks.call_scheduler import CallScheduler
 
-    due = AgentTaskCall.objects.filter(
+    due = list(AgentTaskCall.objects.filter(
         status_detail=TaskCallStatusDetail.NEW,
         dont_start_before__lte=timezone.now(),
-    ).order_by("priority", "dont_start_before")
+    ).only("pk", "session_id", "updated_at").order_by("priority", "dont_start_before"))
     from server.tasks.recovery_scheduler import _is_ancient
 
+    paused_ids = _paused_session_ids(call.session_id for call in due)
     for call in due:
         try:
             # Soft-paused sessions keep scheduled calls parked until resume.
-            if CallScheduler._session_is_paused(call.session_id):
+            if call.session_id in paused_ids:
                 continue
             # Ancient scheduled calls are left to the recovery pass, which
             # cancels them instead of dispatching day-old work.
@@ -709,6 +921,27 @@ def _trigger_on_removed(collection, source_calls):
         oc.apply_async()
 
 
+def _throttled(key: str, seconds: int) -> bool:
+    """True when *key* was already claimed within *seconds* (skip this tick).
+
+    Mirrors the session-folder sweep pattern.  Fail-open: a cache outage
+    runs the routine rather than silently disabling it.
+    """
+    try:
+        from django.core.cache import cache
+
+        return not cache.add(key, 1, seconds)
+    except Exception:  # pylint: disable=broad-exception-caught
+        return False
+
+
+# Per-flow watermark into ``AgentTaskCall`` pk space (see _dispatch_data_flows).
+_DATA_FLOW_WATERMARK_PREFIX = "agentone:data-flow-watermark:"
+_DATA_FLOW_LEASE_KEY = "agentone:data-flow-lease"
+_DATA_FLOW_LEASE_SECONDS = 8
+_DATA_FLOW_BATCH = 500
+
+
 def _dispatch_data_flows() -> None:
     """Dispatch new source items to active data flows (streams and sets).
 
@@ -721,55 +954,115 @@ def _dispatch_data_flows() -> None:
     same ``(collection, member)`` already exists — the member is derived
     from the source call's PK and timestamp, so each source call produces
     exactly one downstream item.
+
+    Scanning is watermark-based (per flow, in Redis): each tick only
+    fetches ``ENDED_SUCCESS`` calls newer than the flow's watermark —
+    typically a handful — instead of re-materialising the latest 500 wide
+    rows every 10s.  The watermark advances past every examined call
+    except that it stops just before the first matching call that is
+    still pending dispatch (the one-per-tick throttle below), so pending
+    backlog is never skipped.  A new flow (or a lost watermark) initialises
+    to ``latest_pk - batch`` — the same recent window the old latest-500
+    scan used — and the CollectionItem dedup checks make any re-scan safe.
+    A short cache lease prevents overlapping ticks from racing the same
+    batch.
     """
+    from django.core.cache import cache
+    from django.db.models import Max
+
     from server.models.collections import DataCollection, CollectionItem
     from server.models.tasks.agent_task_call import AgentTaskCall
     from server.models.enums.task_enums import TaskCallStatusDetail
 
-    # Fetch the most recent completed calls and process them
-    # from oldest to newest so data-flow items are created
-    # in chronological order.
-    calls = list(
-        AgentTaskCall.objects.filter(
-            status_detail=TaskCallStatusDetail.ENDED_SUCCESS,
-        ).select_related(
-            "session",
-            "task_instance__task_definition_version__task_definition__parent_agent",
-            "session_version__agent__parent_project",
-        ).order_by("-pk")[:500]
-    )
-    if not calls:
+    # Cheap gate first: with no query-sourcing flow active there is no
+    # scan at all (previously the 500-row fetch ran unconditionally).
+    flows = []
+    for flow in DataCollection.objects.filter(is_active=True):
+        sources = flow.sources
+        if sources and any(s.get("type", "query") == "query" for s in sources):
+            flows.append((flow, sources))
+    if not flows:
         return
 
-    # Oldest of this batch first
-    calls.reverse()
+    try:
+        if not cache.add(_DATA_FLOW_LEASE_KEY, 1, _DATA_FLOW_LEASE_SECONDS):
+            return  # another tick is mid-scan; the next one retries
+    except Exception:  # pylint: disable=broad-exception-caught
+        pass  # fail open — dedup checks keep re-dispatch safe
 
-    for flow in DataCollection.objects.filter(is_active=True):
-        flow_sources = flow.sources
-        if not flow_sources:
-            continue
+    try:
+        return _dispatch_data_flows_locked(cache, flows)
+    finally:
+        try:
+            cache.delete(_DATA_FLOW_LEASE_KEY)
+        except Exception:  # pylint: disable=broad-exception-caught
+            pass
 
-        # Only process query-type sources here; stream/set sources
-        # are handled via _propagate_from_collections.
-        has_query_source = any(
-            s.get("type", "query") == "query" for s in flow_sources
+
+def _dispatch_data_flows_locked(cache, flows) -> None:
+    """Watermark scan body for _dispatch_data_flows (lease held by caller)."""
+    from django.db.models import Max
+
+    from server.models.collections import CollectionItem
+    from server.models.tasks.agent_task_call import AgentTaskCall
+    from server.models.enums.task_enums import TaskCallStatusDetail
+
+    latest_pk = (
+        AgentTaskCall.objects.filter(
+            status_detail=TaskCallStatusDetail.ENDED_SUCCESS
+        ).aggregate(pk=Max("pk"))["pk"]
+        or 0
+    )
+
+    for flow, flow_sources in flows:
+        wm_key = f"{_DATA_FLOW_WATERMARK_PREFIX}{flow.pk}"
+        try:
+            watermark = cache.get(wm_key)
+        except Exception:  # pylint: disable=broad-exception-caught
+            watermark = None
+        if watermark is None:
+            watermark = max(0, latest_pk - _DATA_FLOW_BATCH)
+            cache.set(wm_key, watermark, timeout=None)
+
+        calls = list(
+            AgentTaskCall.objects.filter(
+                status_detail=TaskCallStatusDetail.ENDED_SUCCESS,
+                pk__gt=watermark,
+            ).select_related(
+                "session",
+                "task_instance__task_definition_version__task_definition__parent_agent",
+                "session_version__agent__parent_project",
+            ).order_by("pk")[:_DATA_FLOW_BATCH]
         )
-        if not has_query_source:
+        if not calls:
             continue
 
+        # Everything up to the last examined call is settled, unless the
+        # per-tick dispatch throttle leaves a matching call pending.
+        settled_up_to = calls[-1].pk
+        dispatched = False
         for call in calls:
             if flow.parent_project_id and _call_project_id(call) != flow.parent_project_id:
                 continue
-            if any(_matches_data_flow_source(call, s) for s in flow_sources):
-                if CollectionItem.objects.filter(collection=flow, dispatch_source_call=call).exists():
-                    continue  # Already dispatched
-                member = _extract_member(flow, None, call)
-                if CollectionItem.objects.filter(collection=flow, member=member).exists():
-                    continue  # Already dispatched (legacy token)
-                _dispatch_processor(flow, call)
-                break  # One fresh dispatch per flow per tick (conservative
+            if not any(_matches_data_flow_source(call, s) for s in flow_sources):
+                continue
+            if CollectionItem.objects.filter(collection=flow, dispatch_source_call=call).exists():
+                continue  # Already dispatched
+            member = _extract_member(flow, None, call)
+            if CollectionItem.objects.filter(collection=flow, member=member).exists():
+                continue  # Already dispatched (legacy token)
+            if dispatched:
+                # One fresh dispatch per flow per tick (conservative
                 # throttling — drains catch-up backlogs over several ticks
-                # instead of flooding processors after downtime).
+                # instead of flooding processors after downtime).  This
+                # call stays pending: stop the watermark before it.
+                settled_up_to = call.pk - 1
+                break
+            _dispatch_processor(flow, call)
+            dispatched = True
+
+        if settled_up_to > watermark:
+            cache.set(wm_key, settled_up_to, timeout=None)
 
 
 def _propagate_from_collections(collection: Any = None) -> None:
@@ -812,6 +1105,21 @@ def _propagate_from_collections(collection: Any = None) -> None:
     if not all_flows:
         return
 
+    # Resolve each distinct (source name, project scope) once per tick —
+    # previously resolve_in_scope ran a DB query per (item × flow × source).
+    resolved_pk_by_key: dict[tuple[str, int | None], int | None] = {}
+
+    def _resolve_pk(source_name: str, flow: Any) -> int | None:
+        key = (source_name, flow.parent_project_id)
+        if key not in resolved_pk_by_key:
+            try:
+                resolved_pk_by_key[key] = DataCollection.resolve_in_scope(
+                    source_name, flow.parent_project
+                ).pk
+            except DataCollection.DoesNotExist:
+                resolved_pk_by_key[key] = None
+        return resolved_pk_by_key[key]
+
     for item in recent_items:
         for flow in all_flows:
             for source_def in flow.sources:
@@ -819,13 +1127,7 @@ def _propagate_from_collections(collection: Any = None) -> None:
                 source_name = source_def.get(src_type, "") if src_type in ("stream", "set") else ""
                 if not source_name:
                     continue
-                try:
-                    source_collection = DataCollection.resolve_in_scope(
-                        source_name, flow.parent_project
-                    )
-                except DataCollection.DoesNotExist:
-                    continue
-                if source_collection.pk != item.collection_id:
+                if _resolve_pk(source_name, flow) != item.collection_id:
                     continue
                 if flow.parent_project_id and item.collection.parent_project_id != flow.parent_project_id:
                     continue
@@ -858,6 +1160,24 @@ def _reconcile_collection_items(collection: Any = None) -> None:
         qs = qs.filter(collection=collection)
     # Bound the work per tick.
     items = list(qs.order_by("-pk")[:200])
+    if not items:
+        return
+
+    # Batch 1: the SUCCESS result run for every processor call in the batch
+    # (was one fallback query per item whose pinned result run was absent
+    # or not SUCCESS).  First-by-pk per call, matching .first() semantics.
+    from server.models.tasks.agent_task_run import AgentTaskRun
+
+    success_run_by_call: dict[int, Any] = {}
+    for run in AgentTaskRun.objects.filter(
+        agent_task_call_id__in=[i.source_call_id for i in items if i.source_call_id],
+        status=TaskRunStatus.SUCCESS,
+    ).only("pk", "agent_task_call", "result_json").order_by("pk"):
+        success_run_by_call.setdefault(run.agent_task_call_id, run)
+
+    # Phase 1: classify items; streams apply immediately, sets defer to the
+    # batched existing-member lookup below.
+    set_entries = []  # (item, flow, processor_call, processor_result, member, score)
     for item in items:
         flow = item.collection
         processor_call = item.source_call
@@ -882,9 +1202,7 @@ def _reconcile_collection_items(collection: Any = None) -> None:
 
         result_run = getattr(processor_call, "taskcall_result_run", None)
         if result_run is None or result_run.status != TaskRunStatus.SUCCESS:
-            result_run = processor_call.related_agent_task_runs.filter(
-                status=TaskRunStatus.SUCCESS
-            ).first()
+            result_run = success_run_by_call.get(processor_call.pk)
         processor_result = result_run.result_json if result_run is not None else None
 
         if processor_result is None:
@@ -898,23 +1216,44 @@ def _reconcile_collection_items(collection: Any = None) -> None:
         if flow.collection_type == "set":
             target_member = _extract_member(flow, processor_call, source_call, processor_result)
             target_score = _extract_score(flow, processor_call, source_call, processor_result)
-            if target_member != item.member:
-                existing = CollectionItem.objects.filter(
-                    collection=flow, member=target_member
-                ).exclude(pk=item.pk).first()
-                if existing is not None:
-                    existing.score = target_score
-                    existing.value = processor_result
-                    existing.source_call = processor_call
-                    existing.dispatch_source_call = item.dispatch_source_call
-                    existing.source_item = item.source_item
-                    existing.reconciled_at = timezone.now()
-                    existing.save()
-                    _cascade_deletion([item])
-                    item.delete()
-                    continue
-                item.member = target_member
-            item.score = target_score
+            set_entries.append(
+                (item, flow, processor_call, processor_result, target_member, target_score)
+            )
+            continue
+        item.value = processor_result
+        item.source_call = processor_call
+        item.reconciled_at = timezone.now()
+        item.save()
+
+    if not set_entries:
+        return
+
+    # Batch 2: existing items colliding with a set member rename — one query
+    # for the whole batch (was one exists/first query per renamed item).
+    existing_by_key: dict[tuple[int, str], Any] = {}
+    for existing in CollectionItem.objects.filter(
+        collection_id__in={flow.pk for _, flow, *_ in set_entries},
+        member__in={entry[4] for entry in set_entries},
+    ).exclude(pk__in=[entry[0].pk for entry in set_entries]):
+        existing_by_key.setdefault((existing.collection_id, existing.member), existing)
+
+    # Phase 2: apply set entries in batch order.
+    for item, flow, processor_call, processor_result, target_member, target_score in set_entries:
+        if target_member != item.member:
+            existing = existing_by_key.get((flow.pk, target_member))
+            if existing is not None:
+                existing.score = target_score
+                existing.value = processor_result
+                existing.source_call = processor_call
+                existing.dispatch_source_call = item.dispatch_source_call
+                existing.source_item = item.source_item
+                existing.reconciled_at = timezone.now()
+                existing.save()
+                _cascade_deletion([item])
+                item.delete()
+                continue
+            item.member = target_member
+        item.score = target_score
         item.value = processor_result
         item.source_call = processor_call
         item.reconciled_at = timezone.now()
@@ -1045,6 +1384,10 @@ def _dispatch_work_items() -> None:
             WorkItemStateMachine.mark_blocked(item.pk, f"dispatch failed: {e}")
 
 
+#: Terminal-outcome reports processed per tick (see _report_work_item_outcomes).
+_WORKITEM_OUTCOME_LIMIT = 100
+
+
 def _report_work_item_outcomes() -> None:
     """Observe finished dispatches and move items to review or blocked.
 
@@ -1056,7 +1399,17 @@ def _report_work_item_outcomes() -> None:
     from server.models.workitems.enums import WorkItemStatus
     from server.models.workitems.work_item import WorkItem
 
-    for item in WorkItem.objects.filter(status=WorkItemStatus.IN_PROGRESS):
+    # Status-only probe: outcome routing reads root_task.status(_detail) and
+    # requires_verification; the verifier re-queries by root pk itself.
+    # Filter to terminal root tasks in SQL (the loop's own gate) and bound
+    # the scan: reported items transition out of IN_PROGRESS, so a LIMIT
+    # drains deterministically instead of scanning every in-flight item
+    # (non-terminal ones would otherwise fill the window every tick).
+    for item in WorkItem.objects.filter(
+        status=WorkItemStatus.IN_PROGRESS, root_task__status=TaskCallStatus.ENDED
+    ).only(
+        "pk", "requires_verification", "root_task__status", "root_task__status_detail"
+    ).order_by("pk")[:_WORKITEM_OUTCOME_LIMIT]:
         try:
             if not item.root_task_id:
                 # The dispatch claimed the item but died before recording its
@@ -1128,7 +1481,7 @@ def _verify_work_items() -> None:
 
     for item in WorkItem.objects.filter(
         status=WorkItemStatus.IN_REVIEW, verify_status__isnull=True
-    ):
+    ).only("pk", "requires_verification"):
         try:
             if not item.requires_verification:
                 continue
@@ -1157,6 +1510,13 @@ _IDLE_PRECHECK_FLOOR_SECONDS = 120
 # Max idle compactions dispatched per tick: drains a backlog of stale
 # sessions over several ticks instead of spiking LLM spend at once.
 _MAX_IDLE_COMPACTIONS_PER_TICK = 2
+
+# The candidate scan (GROUP BY over active sessions) is throttled to once a
+# minute — the idle thresholds it evaluates are >= 120s, so 10s granularity
+# is wasted work — and bounded to this many candidates per run.
+_IDLE_COMPACT_THROTTLE_KEY = "agentone:idle-compaction"
+_IDLE_COMPACT_THROTTLE_SECONDS = 60
+_IDLE_COMPACT_CANDIDATE_LIMIT = 50
 
 
 def _compact_idle_sessions() -> None:
@@ -1196,10 +1556,13 @@ def _compact_idle_sessions() -> None:
     from server.models.sessions.session import SessionModel
     from server.models.tasks.agent_task_call import AgentTaskCall
 
+    if _throttled(_IDLE_COMPACT_THROTTLE_KEY, _IDLE_COMPACT_THROTTLE_SECONDS):
+        return
+
     floor = timezone.now() - timedelta(seconds=_IDLE_PRECHECK_FLOOR_SECONDS)
     floor_1 = timezone.now() - timedelta(seconds=_IDLE_PRECHECK_FLOOR_SECONDS*20)
 
-    candidates = (
+    candidate_models = list((
         SessionModel.objects.filter(
             is_active=True,
             is_paused=False,
@@ -1217,21 +1580,36 @@ def _compact_idle_sessions() -> None:
         .annotate(last_msg_at=Max("related_messages__created_at"))
         .filter(last_msg_at__lt=floor)
         .filter(last_msg_at__gt=floor_1)
-        .order_by("last_msg_at")
-    )
+        .order_by("last_msg_at")[:_IDLE_COMPACT_CANDIDATE_LIMIT]
+    ))
+    if not candidate_models:
+        return
+
+    # Batch the live-work probes for all candidates into one query
+    # (was 2 exists() per candidate, every tick).
+    live_by_session: dict[int, tuple[bool, bool]] = {}
+    for row in (
+        AgentTaskCall.objects.filter(
+            session_id__in=[m.pk for m in candidate_models]
+        )
+        .exclude(status=TaskCallStatus.ENDED)
+        .values("session_id", "status", "status_detail")
+    ):
+        has_live, has_paused = live_by_session.get(row["session_id"], (False, False))
+        live_by_session[row["session_id"]] = (
+            has_live or row["status"] != TaskCallStatus.HALTED,
+            has_paused or row["status_detail"] == TaskCallStatusDetail.HALTED_PAUSED,
+        )
+
     dispatched = 0
-    for session_model in candidates:
+    for session_model in candidate_models:
         if dispatched >= _MAX_IDLE_COMPACTIONS_PER_TICK:
             break
         try:
-            live = AgentTaskCall.objects.filter(
-                session_id=session_model.pk
-            ).exclude(status=TaskCallStatus.ENDED)
-            if live.exclude(status=TaskCallStatus.HALTED).exists():
+            has_live, has_paused = live_by_session.get(session_model.pk, (False, False))
+            if has_live:
                 continue  # live turn, queued work, or retry pending
-            if live.filter(
-                status_detail=TaskCallStatusDetail.HALTED_PAUSED
-            ).exists():
+            if has_paused:
                 continue  # paused by user: hands off
             if getattr(session_model, "is_paused", False):
                 continue  # soft-paused session: hands off
@@ -1305,12 +1683,19 @@ def _sweep_session_folders() -> None:
     cleanup_orphaned_session_folders()
 
 
+_TERMINAL_REAP_THROTTLE_KEY = "agentone:terminal-reap"
+_TERMINAL_REAP_THROTTLE_SECONDS = 60
+
+
 def _reap_idle_terminals() -> None:
     """Kill persistent terminals idle past ``TERMINAL_IDLE_TTL_SECONDS``.
 
     Thin launcher over ``runtime.terminal.reap_idle_terminals`` (which owns
     the tmux calls). Disabled when ``TERMINAL_ENABLED`` is false or the
     TTL is 0. Never raises — errors are logged by the tick isolation.
+
+    Throttled to once a minute: the TTL is an hour, so a 10s cadence only
+    re-scans the table (and re-stats tmux sessions) for nothing.
     """
     from django.conf import settings
 
@@ -1318,6 +1703,8 @@ def _reap_idle_terminals() -> None:
         return
     ttl = getattr(settings, "TERMINAL_IDLE_TTL_SECONDS", 3600) or 0
     if ttl <= 0:
+        return
+    if _throttled(_TERMINAL_REAP_THROTTLE_KEY, _TERMINAL_REAP_THROTTLE_SECONDS):
         return
     from runtime.terminal import reap_idle_terminals
 

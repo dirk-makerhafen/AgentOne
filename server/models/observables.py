@@ -246,13 +246,26 @@ def _fan_out(keys: list[str], envelope: dict[str, Any]) -> None:
     try:
         r = get_redis()
         r.incr(SEQ_KEY)
+
+        # Fast path: one pipelined EXISTS sweep.  The common headless case
+        # (tasks running with no tab open) publishes constantly and listens
+        # never — when no key has subscribers, skip the SMEMBERS round-trip
+        # (and its empty-set payloads) entirely.  EXISTS is also the cheap
+        # probe for the bare model key the other keys imply subscribers for.
         with r.pipeline() as pipe:
             for key in keys:
+                pipe.exists(KEYS_PREFIX + key)
+            watched = [key for key, has in zip(keys, pipe.execute()) if has]
+        if not watched:
+            return
+
+        with r.pipeline() as pipe:
+            for key in watched:
                 pipe.smembers(KEYS_PREFIX + key)
             members = pipe.execute()
 
         subscriptions: dict[str, list[str]] = {}
-        for key, clients in zip(keys, members):
+        for key, clients in zip(watched, members):
             for client in clients:
                 subscriptions.setdefault(client, []).append(key)
         if not subscriptions:
@@ -263,6 +276,16 @@ def _fan_out(keys: list[str], envelope: dict[str, Any]) -> None:
                 pipe.exists(_watch_key(client))
             alive = pipe.execute()
 
+        # Serialise the envelope once; per-key payloads differ only in the
+        # leading key field, so splice instead of re-dumping per client.
+        envelope_body = json.dumps(envelope, default=str)[1:]  # strip "{"
+        payload_by_key: dict[str, str] = {}
+
+        def payload(key: str) -> str:
+            if key not in payload_by_key:
+                payload_by_key[key] = '{"key": ' + json.dumps(key) + ", " + envelope_body
+            return payload_by_key[key]
+
         with r.pipeline() as pipe:
             for (client, client_keys), is_alive in zip(subscriptions.items(), alive):
                 if not is_alive:
@@ -270,10 +293,7 @@ def _fan_out(keys: list[str], envelope: dict[str, Any]) -> None:
                         pipe.srem(KEYS_PREFIX + key, client)
                     continue
                 for key in client_keys:
-                    pipe.publish(
-                        CLIENT_PREFIX + client,
-                        json.dumps({"key": key, **envelope}, default=str),
-                    )
+                    pipe.publish(CLIENT_PREFIX + client, payload(key))
             pipe.execute()
     except Exception:  # pylint: disable=broad-exception-caught
         # A redis hiccup must never fail a database write.

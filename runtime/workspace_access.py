@@ -318,6 +318,13 @@ def _session_pk(session: Any) -> int | None:
     return None
 
 
+# The parent-session chain is set at session creation and never re-pointed,
+# while ``resolve_policy`` runs 4-6× per tool call and each FK hop is a query.
+# Memoise per session pk (bounded; stand-ins without a pk are not cached).
+_ancestor_pk_cache: dict[int, tuple[int, ...]] = {}
+_ANCESTOR_PK_CACHE_MAX = 4096
+
+
 def _ancestor_session_pks(session: Any) -> tuple[int, ...]:
     """Walk ``parent_session`` links from the session's model upwards.
 
@@ -325,6 +332,18 @@ def _ancestor_session_pks(session: Any) -> tuple[int, ...]:
     evaluation. Runtime sessions expose their model at ``.model``; lightweight
     test stand-ins often expose the model fields directly.
     """
+    session_pk = _session_pk(session)
+    if session_pk is not None and session_pk in _ancestor_pk_cache:
+        return _ancestor_pk_cache[session_pk]
+    result = _walk_ancestor_session_pks(session)
+    if session_pk is not None:
+        if len(_ancestor_pk_cache) >= _ANCESTOR_PK_CACHE_MAX:
+            _ancestor_pk_cache.pop(next(iter(_ancestor_pk_cache)))
+        _ancestor_pk_cache[session_pk] = result
+    return result
+
+
+def _walk_ancestor_session_pks(session: Any) -> tuple[int, ...]:
     model = getattr(session, "model", session)
     pks: list[int] = []
     seen: set[int] = set()

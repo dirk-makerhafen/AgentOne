@@ -11,6 +11,7 @@ from django.utils import timezone
 from server.models.base_model import BaseModel
 from server.models.enums.provider_enums import HealthStatus
 from server.models.providers.health import HealthTrackedModel
+from server.models.providers.usage_windows import window_stats
 from server.models.providers.status import (
     recent_query_error_stats,
     status_summary as _status_summary,
@@ -305,25 +306,19 @@ class ApiKey(HealthTrackedModel, BaseModel):  # pylint: disable=too-many-instanc
         if blocking:
             return True, blocking
 
-        if self.limit_request_per_minute > 0:
-            rpm = self.requests_last_minute()
-            if rpm >= self.limit_request_per_minute:
-                return True, f"rpm:{rpm}/{self.limit_request_per_minute}"
-
-        if self.limit_request_per_day > 0:
-            rpd = self.requests_today()
-            if rpd >= self.limit_request_per_day:
-                return True, f"rpd:{rpd}/{self.limit_request_per_day}"
-
-        if self.limit_tokens_per_minute > 0:
-            tpm = self.tokens_last_minute()
-            if tpm >= self.limit_tokens_per_minute:
-                return True, f"tpm:{tpm}/{self.limit_tokens_per_minute}"
-
-        if self.limit_tokens_per_day > 0:
-            tpd = self.tokens_today()
-            if tpd >= self.limit_tokens_per_day:
-                return True, f"tpd:{tpd}/{self.limit_tokens_per_day}"
+        # One conditional aggregate for all windows (was up to four
+        # separate COUNT/SUM queries per check).
+        stats = window_stats(Response.objects.filter(query__apikey=self))
+        windows = (
+            ("limit_request_per_minute", stats["rpm"], "rpm"),
+            ("limit_request_per_day", stats["rpd"], "rpd"),
+            ("limit_tokens_per_minute", stats["tpm"], "tpm"),
+            ("limit_tokens_per_day", stats["tpd"], "tpd"),
+        )
+        for field, value, label in windows:
+            limit = getattr(self, field)
+            if limit > 0 and value >= limit:
+                return True, f"{label}:{value}/{limit}"
 
         return False, ""
 

@@ -2,6 +2,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from django.db import models
 from django.utils import timezone
 
 from runtime.llm_errors import ModelUnavailableError
@@ -299,7 +300,12 @@ class RateLimitChecker:
         if not available:
             return None
 
-        def load(key: "ApiKey") -> int:
-            return Query.objects.filter(apikey=key, status='ACTIVE').count()
-
-        return min(available, key=load)
+        # One grouped census for all available keys instead of one COUNT
+        # per key (the ``min`` key function used to run a query per key).
+        loads = dict(
+            Query.objects.filter(apikey__in=available, status="ACTIVE")
+            .values_list("apikey_id")
+            .annotate(n=models.Count("pk"))
+            .values_list("apikey_id", "n")
+        )
+        return min(available, key=lambda key: loads.get(key.pk, 0))

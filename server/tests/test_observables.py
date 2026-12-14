@@ -383,6 +383,40 @@ def test_fan_out_only_reaches_watching_clients(fake_redis):
     assert payload["action"] == "create"
 
 
+def test_fan_out_without_subscribers_only_bumps_sequence(fake_redis):
+    """Headless publishes (no tab watching any key) take the EXISTS fast path:
+    the sequence still advances (so reconnecting tabs see a gap) but nothing
+    errors and no SMEMBERS/publish pipelines run."""
+    observables._fan_out(
+        ["Message.session:99"],
+        {"model": "Message", "pk": 5, "action": "create", "data": None},
+    )
+    assert int(fake_redis.get(observables.SEQ_KEY)) == 1
+
+
+def test_fan_out_payload_splicing_matches_full_dump(fake_redis):
+    """Per-key payloads are spliced from one envelope dump; the bytes must
+    decode to exactly the old per-client ``{"key": key, **envelope}`` dict."""
+    _registry(fake_redis, "client-one", ["A:1", "A.session:7"])
+    pubsub = fake_redis.pubsub()
+    pubsub.subscribe("agentone:sse:client-one")
+    pubsub.get_message(timeout=0.1)
+
+    envelope = {"model": "A", "pk": 1, "action": "update", "data": {"x": [1, 2]}}
+    observables._fan_out(["A:1", "A.session:7"], envelope)
+
+    got = {}
+    for _ in range(2):
+        msg = pubsub.get_message(ignore_subscribe_messages=True, timeout=0.5)
+        assert msg is not None
+        payload = json.loads(msg["data"])
+        got[payload["key"]] = payload
+    assert got == {
+        "A:1": {"key": "A:1", **envelope},
+        "A.session:7": {"key": "A.session:7", **envelope},
+    }
+
+
 def test_fan_out_prunes_dead_clients(fake_redis):
     _registry(fake_redis, "client-dead", ["A:1"])
     fake_redis.delete("agentone:sse:watch:client-dead")
@@ -640,6 +674,40 @@ def test_subcall_publishes_every_ancestor_call_key():
     assert f"AgentTaskCall:{grandchild.pk}" in grandchild_keys
     assert f"AgentTaskCall:{child.pk}" in grandchild_keys
     assert f"AgentTaskCall:{parent.pk}" in grandchild_keys
+
+
+@pytest.mark.django_db
+def test_ancestor_keys_are_memoised_after_first_walk():
+    """The parent chain is immutable, so repeat key computation (one per FSM
+    transition) must not re-walk it: the second call runs zero queries."""
+    from django.db import connection
+    from django.test.utils import CaptureQueriesContext
+
+    from server.models.tasks.agent_task_call import _ANCESTOR_CACHE
+    from server.models.tasks.agent_task_run import AgentTaskRun
+
+    _ANCESTOR_CACHE.clear()
+    agent, version = create_agent("ancestor-memo-agent")
+    session, sv = create_session(agent, version)
+    parent = _task_call(session, sv)
+    run = AgentTaskRun.objects.create(
+        agent_task_call=parent,
+        session=session,
+        session_version=sv,
+        requires_approval=False,
+        max_subtask_errors=0,
+        max_subtask_error_rate=0,
+        limit_subtask_parallel_runs=0,
+        limit_per_instance_parallel_runs=1,
+    )
+    child = _task_call(session, sv, parent_taskrun=run)
+
+    first = observable_keys(child)
+    assert f"AgentTaskCall:{parent.pk}" in first
+    with CaptureQueriesContext(connection) as ctx:
+        second = observable_keys(child)
+    assert second == first
+    assert len(ctx.captured_queries) == 0
 
 
 @pytest.mark.django_db

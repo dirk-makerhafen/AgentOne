@@ -29,6 +29,14 @@ if TYPE_CHECKING:
 
 log = logging.getLogger(__name__)
 
+# Ancestor memo for observable_keys: the parent_taskrun chain is fixed at
+# creation (calls are immutable; FSM transitions never re-point it), while
+# every transition/streaming publish used to re-walk up to 20 ancestors at
+# one query each.  Keyed by (call pk, parent_taskrun_id) so even a
+# hypothetical re-point misses the stale entry.  Bounded LRU-style dict.
+_ANCESTOR_CACHE: dict[tuple[int, int], tuple[tuple[int, ...], tuple[int, ...]]] = {}
+_ANCESTOR_CACHE_MAX = 4096
+
 
 def pending_rate_limit_call_ids(
     provider_id: int | None = None, model_id: int | None = None
@@ -44,7 +52,7 @@ def pending_rate_limit_call_ids(
     matching = []
     for call in AgentTaskCall.objects.filter(
         status_detail=TaskCallStatusDetail.WAITING_RATELIMIT,
-    ).iterator():
+    ).only("pk", "session_version").select_related("session_version").iterator():
         aimodel = call.session_version.unresolved_aimodel()
         if aimodel is None:
             continue
@@ -135,31 +143,50 @@ class AgentTaskCall(BaseModel):
         # chat.
         if getattr(self, "parent_taskrun_id", None):
             try:
-                ancestors = self.get_ancestor_call_pks()
+                ancestors, ancestor_session_ids = self._ancestor_call_and_session_pks()
             except Exception:  # pylint: disable=broad-exception-caught
                 log.exception(
                     "Could not resolve ancestor call keys for AgentTaskCall %s", self.pk
                 )
-                ancestors = []
+                ancestors, ancestor_session_ids = (), ()
             keys.extend(f"AgentTaskCall:{pk}" for pk in ancestors)
             # The right-bar Calls panel subscribes per session, so a delegated
             # child session's calls must refresh the parent panel too.
-            if ancestors:
-                try:
-                    session_ids = (
-                        AgentTaskCall.objects.filter(pk__in=ancestors)
-                        .values_list("session_id", flat=True)
-                        .distinct()
-                    )
-                    keys.extend(
-                        f"AgentTaskCall.session:{sid}" for sid in session_ids if sid
-                    )
-                except Exception:  # pylint: disable=broad-exception-caught
-                    log.exception(
-                        "Could not resolve ancestor session keys for AgentTaskCall %s",
-                        self.pk,
-                    )
+            keys.extend(
+                f"AgentTaskCall.session:{sid}" for sid in ancestor_session_ids if sid
+            )
         return keys
+
+    def _ancestor_call_and_session_pks(
+        self,
+    ) -> tuple[tuple[int, ...], tuple[int, ...]]:
+        """(ancestor call pks, their distinct session ids), memoised.
+
+        The walk and the session lookup happen once per (call, parent) pair
+        and are then served from ``_ANCESTOR_CACHE``; see its definition for
+        why the chain cannot change underneath the memo.
+        """
+        cache_key = (self.pk, self.parent_taskrun_id)
+        hit = _ANCESTOR_CACHE.get(cache_key)
+        if hit is not None:
+            return hit
+        walked, completed = self._walk_ancestor_call_pks()
+        ancestors = tuple(walked)
+        session_ids: tuple[int, ...] = ()
+        if ancestors:
+            session_ids = tuple(
+                AgentTaskCall.objects.filter(pk__in=ancestors)
+                .values_list("session_id", flat=True)
+                .distinct()
+            )
+        result = (ancestors, session_ids)
+        if completed:
+            # Only memoise walks that ran to completion — a prefix cut short
+            # by a transient DB error must be retried next publish.
+            if len(_ANCESTOR_CACHE) >= _ANCESTOR_CACHE_MAX:
+                _ANCESTOR_CACHE.pop(next(iter(_ANCESTOR_CACHE)))
+            _ANCESTOR_CACHE[cache_key] = result
+        return result
 
     @classmethod
     def create(
@@ -799,40 +826,65 @@ class AgentTaskCall(BaseModel):
         sessions for delegated subtasks). Never raises — returns whatever
         prefix was resolvable.
         """
+        return self._walk_ancestor_call_pks(max_depth)[0]
+
+    def _walk_ancestor_call_pks(self, max_depth: int = 20) -> tuple[list[int], bool]:
+        """Walk the ancestor chain; also report whether it ran to completion.
+
+        ``completed`` is False when a lookup failed mid-walk (the result is
+        a prefix) — callers memoising the walk must not cache those.
+        """
         ancestors: list[int] = []
+        completed = True
         try:
             from server.models.tasks.agent_task_run import AgentTaskRun as _Run
 
             current = self.parent_taskrun
             if current is not None and getattr(current, "agent_task_call_id", None) is None:
                 try:
-                    current = _Run.objects.select_related(
-                        "agent_task_call"
-                    ).get(pk=current.pk)
+                    current = _Run.objects.only("pk", "agent_task_call").get(pk=current.pk)
                 except Exception:
-                    return ancestors
+                    return ancestors, False
         except Exception:
-            return ancestors
+            return ancestors, False
         seen: set[int] = set()
         depth = 0
         while current is not None and depth < max_depth:
             try:
                 parent_pk = getattr(current, "agent_task_call_id", None)
             except Exception:
+                completed = False
                 break
-            if not parent_pk or parent_pk in seen:
+            if not parent_pk:
+                break
+            if parent_pk in seen:
+                completed = False  # cycle: malformed chain, do not memoise
                 break
             seen.add(parent_pk)
             ancestors.append(parent_pk)
             depth += 1
             try:
-                parent_call = AgentTaskCall.objects.select_related(
-                    "parent_taskrun"
+                parent_call = AgentTaskCall.objects.only(
+                    "pk", "parent_taskrun"
                 ).get(pk=parent_pk)
             except Exception:
+                completed = False
                 break
-            current = parent_call.parent_taskrun
-        return ancestors
+            try:
+                current_run_id = parent_call.parent_taskrun_id
+            except Exception:  # pylint: disable=broad-exception-caught
+                completed = False
+                break
+            if current_run_id is None:
+                break
+            try:
+                from server.models.tasks.agent_task_run import AgentTaskRun as _Run2
+
+                current = _Run2.objects.only("pk", "agent_task_call").get(pk=current_run_id)
+            except Exception:  # pylint: disable=broad-exception-caught
+                completed = False
+                break
+        return ancestors, completed
 
     def save(self, *args: Any, **kwargs: Any) -> None:
         """Prevent updates to existing AgentTaskCall instances."""

@@ -56,6 +56,13 @@ class Response(BaseModel):
     error_type = models.CharField(max_length=64, default="", blank=True, db_index=True)
     error_message = models.TextField(default="", blank=True, max_length=50000)
 
+    class Meta:
+        indexes = [
+            # Rate-limit window aggregates filter (aimodel, status,
+            # created_at) over the full history — without this they scan.
+            models.Index(fields=["aimodel", "status", "created_at"], name="resp_aimodel_status_created"),
+        ]
+
     def observable_keys(self, previous=None):
         keys = [row_key(self, self.pk)]
         for field in ("query", "session", "session_version"):

@@ -22,7 +22,9 @@ class AiModel(BaseModel):
     # Stable identity for file-based loading: the ``models/<slug>.md`` filename
     # stem.  Upserts match on slug so a frontmatter ``name:`` rename updates
     # the row instead of creating a duplicate.
-    slug = models.CharField(max_length=256, unique=True, null=True, blank=True, default=None)
+    # 255 (not 256): a unique CharField over 255 chars triggers MySQL/MariaDB
+    # system check W003 — the unique index may exceed legacy key limits.
+    slug = models.CharField(max_length=255, unique=True, null=True, blank=True, default=None)
 
     name = models.CharField(max_length=512)
     developer = models.CharField(max_length=512, default="", blank=True)
@@ -129,7 +131,7 @@ class AiModel(BaseModel):
 
             base = (
                 re.sub(r"[^a-z0-9]+", "-", (self.canonical_id or self.name or "").lower())
-                .strip("-")
+                .strip("-")[:240]
                 or "model"
             )
             slug, n = base, 2

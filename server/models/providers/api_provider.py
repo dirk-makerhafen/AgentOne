@@ -17,6 +17,11 @@ from server.models.providers.status import (
 )
 from server.models.queries.query import Query
 from server.models.queries.response import Response
+from server.models.providers.usage_windows import (
+    EMPTY_WINDOW_STATS,
+    grouped_window_stats,
+    window_stats,
+)
 from runtime.observable_keys import root_key, row_key
 
 
@@ -129,19 +134,11 @@ class ApiProvider(HealthTrackedModel, BaseModel):
         the parallel cap and a single call at ``limit_parallel_calls=1``
         deadlocks.
         """
-        from server.models.enums.task_enums import TaskRunStatus
         from server.models.tasks.agent_task_run import AgentTaskRun
 
-        qs = AgentTaskRun.objects.filter(status=TaskRunStatus.ACTIVE)
-        if exclude_taskrun_id is not None:
-            qs = qs.exclude(pk=exclude_taskrun_id)
-
-        count = 0
-        for run in qs:
-            aimodel = run.session_version.unresolved_aimodel()
-            if aimodel is not None and aimodel.api_provider_id == self.pk:
-                count += 1
-        return count
+        return AgentTaskRun.census_active_count(
+            api_provider=self, exclude_taskrun_id=exclude_taskrun_id
+        )
 
     def _responses_since(self, since, apikey=None) -> int:
         """Successful responses since *since*, optionally scoped to one key.
@@ -244,6 +241,28 @@ class ApiProvider(HealthTrackedModel, BaseModel):
             return True
         return all(key.status == HealthStatus.AUTH_ERROR for key in keys)
 
+    def _check_windows(self, stats: dict[str, int]) -> tuple[bool, str]:
+        """Evaluate the six request/token windows from one aggregate row.
+
+        Check order and reason strings are identical to the historical
+        per-window helpers — only the query count changed (one conditional
+        aggregate instead of up to six COUNT/SUMs).  The parallel cap is
+        deliberately not handled here; it needs the live ACTIVE census.
+        """
+        windows = (
+            ("limit_request_per_minute", stats["rpm"], "rpm"),
+            ("limit_request_per_hour", stats["rph"], "rph"),
+            ("limit_request_per_day", stats["rpd"], "rpd"),
+            ("limit_tokens_per_minute", stats["tpm"], "tpm"),
+            ("limit_tokens_per_hour", stats["tph"], "tph"),
+            ("limit_tokens_per_day", stats["tpd"], "tpd"),
+        )
+        for field, value, label in windows:
+            limit = getattr(self, field)
+            if limit > 0 and value >= limit:
+                return True, f"{label}:{value}/{limit}"
+        return False, ""
+
     def _key_is_rate_limited(self, key) -> tuple[bool, str]:
         """Provider free-tier caps scoped to ONE key.
 
@@ -258,37 +277,10 @@ class ApiProvider(HealthTrackedModel, BaseModel):
             if active >= self.limit_parallel_calls:
                 return True, f"parallel_calls:{active}/{self.limit_parallel_calls}"
 
-        if self.limit_request_per_minute > 0:
-            rpm = self.requests_last_minute(apikey=key)
-            if rpm >= self.limit_request_per_minute:
-                return True, f"rpm:{rpm}/{self.limit_request_per_minute}"
-
-        if self.limit_request_per_hour > 0:
-            rph = self.requests_last_hour(apikey=key)
-            if rph >= self.limit_request_per_hour:
-                return True, f"rph:{rph}/{self.limit_request_per_hour}"
-
-        if self.limit_request_per_day > 0:
-            rpd = self.requests_today(apikey=key)
-            if rpd >= self.limit_request_per_day:
-                return True, f"rpd:{rpd}/{self.limit_request_per_day}"
-
-        if self.limit_tokens_per_minute > 0:
-            tpm = self.tokens_last_minute(apikey=key)
-            if tpm >= self.limit_tokens_per_minute:
-                return True, f"tpm:{tpm}/{self.limit_tokens_per_minute}"
-
-        if self.limit_tokens_per_hour > 0:
-            tph = self.tokens_last_hour(apikey=key)
-            if tph >= self.limit_tokens_per_hour:
-                return True, f"tph:{tph}/{self.limit_tokens_per_hour}"
-
-        if self.limit_tokens_per_day > 0:
-            tpd = self.tokens_today(apikey=key)
-            if tpd >= self.limit_tokens_per_day:
-                return True, f"tpd:{tpd}/{self.limit_tokens_per_day}"
-
-        return False, ""
+        stats = window_stats(
+            Response.objects.filter(aimodel__api_provider=self, query__apikey=key)
+        )
+        return self._check_windows(stats)
 
     def _provider_wide_is_rate_limited(self, exclude_taskrun_id: int | None) -> tuple[bool, str]:
         """Provider-wide counting used only for keyless configs.
@@ -307,37 +299,8 @@ class ApiProvider(HealthTrackedModel, BaseModel):
             if active >= self.limit_parallel_calls:
                 return True, f"parallel_calls:{active}/{self.limit_parallel_calls}"
 
-        if self.limit_request_per_minute > 0:
-            rpm = self.requests_last_minute()
-            if rpm >= self.limit_request_per_minute:
-                return True, f"rpm:{rpm}/{self.limit_request_per_minute}"
-
-        if self.limit_request_per_hour > 0:
-            rph = self.requests_last_hour()
-            if rph >= self.limit_request_per_hour:
-                return True, f"rph:{rph}/{self.limit_request_per_hour}"
-
-        if self.limit_request_per_day > 0:
-            rpd = self.requests_today()
-            if rpd >= self.limit_request_per_day:
-                return True, f"rpd:{rpd}/{self.limit_request_per_day}"
-
-        if self.limit_tokens_per_minute > 0:
-            tpm = self.tokens_last_minute()
-            if tpm >= self.limit_tokens_per_minute:
-                return True, f"tpm:{tpm}/{self.limit_tokens_per_minute}"
-
-        if self.limit_tokens_per_hour > 0:
-            tph = self.tokens_last_hour()
-            if tph >= self.limit_tokens_per_hour:
-                return True, f"tph:{tph}/{self.limit_tokens_per_hour}"
-
-        if self.limit_tokens_per_day > 0:
-            tpd = self.tokens_today()
-            if tpd >= self.limit_tokens_per_day:
-                return True, f"tpd:{tpd}/{self.limit_tokens_per_day}"
-
-        return False, ""
+        stats = window_stats(Response.objects.filter(aimodel__api_provider=self))
+        return self._check_windows(stats)
 
     def is_rate_limited(self, apikey=None, exclude_taskrun_id: int | None = None) -> tuple[bool, str]:
         """Check provider rate caps, which apply PER API KEY.
@@ -365,15 +328,36 @@ class ApiProvider(HealthTrackedModel, BaseModel):
 
         keys = list(self.api_keys.filter(enabled=True))
         if keys:
+            # Batch both per-key censuses — windows and ACTIVE queries — into
+            # one grouped query each, instead of ~7 queries per key.
+            stats_by_key = grouped_window_stats(
+                Response.objects.filter(
+                    aimodel__api_provider=self, query__apikey__in=keys
+                ),
+                "query__apikey_id",
+            )
+            active_by_key = dict(
+                Query.objects.filter(apikey__in=keys, status="ACTIVE")
+                .values_list("apikey_id")
+                .annotate(n=models.Count("pk"))
+                .values_list("apikey_id", "n")
+            )
             reasons = []
             for key in keys:
                 # Cheap non-counting gate first (disabled/health/cooldown),
                 # then the provider's per-key usage windows.
                 reason = key.blocking_reason()
                 if not reason:
-                    limited, reason = self._key_is_rate_limited(key)
-                    if not limited:
-                        return False, ""
+                    if self.limit_parallel_calls > 0:
+                        active = active_by_key.get(key.pk, 0)
+                        if active >= self.limit_parallel_calls:
+                            reason = f"parallel_calls:{active}/{self.limit_parallel_calls}"
+                    if not reason:
+                        limited, reason = self._check_windows(
+                            stats_by_key.get(key.pk, EMPTY_WINDOW_STATS)
+                        )
+                        if not limited:
+                            return False, ""
                 reasons.append(reason)
             return True, ";".join(reasons) or "all_keys_capped"
 

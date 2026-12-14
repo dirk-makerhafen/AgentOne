@@ -73,6 +73,74 @@ class AgentTaskRun(BaseModel):
     status = models.CharField(choices=TaskRunStatus.choices, default=TaskRunStatus.NEW, max_length=61,db_index=True)
     result_json = models.JSONField(default=None, null=True)
 
+    # Census stamp for parallel-call accounting: the offering/provider this
+    # run's session resolved to at creation (``unresolved_aimodel``).
+    # ``active_call_count`` used to re-resolve this for *every* ACTIVE run on
+    # every admission check (~4 queries × all ACTIVE runs); the stamp turns
+    # it into one indexed COUNT.  Null on runs created before the stamp
+    # existed or via bulk_create — ``census_active_count`` resolves and
+    # stamps those lazily.
+    census_aimodel = models.ForeignKey(
+        "server.AiModelOffering", null=True, blank=True, default=None,
+        on_delete=models.SET_NULL, related_name="census_runs",
+    )
+    census_api_provider = models.ForeignKey(
+        "server.ApiProvider", null=True, blank=True, default=None,
+        on_delete=models.SET_NULL, related_name="census_runs",
+    )
+
+    class Meta:
+        indexes = [
+            models.Index(fields=["status", "census_aimodel"], name="run_census_aimodel_idx"),
+            models.Index(fields=["status", "census_api_provider"], name="run_census_provider_idx"),
+        ]
+
+    def _stamp_census(self) -> None:
+        """Fill the census stamp from this run's session version (best effort)."""
+        if self.census_aimodel_id is not None or self.session_version_id is None:
+            return
+        try:
+            aimodel = self.session_version.unresolved_aimodel()
+        except Exception:  # pylint: disable=broad-exception-caught
+            aimodel = None
+        if aimodel is not None:
+            self.census_aimodel_id = aimodel.pk
+            self.census_api_provider_id = aimodel.api_provider_id
+
+    @classmethod
+    def census_active_count(cls, *, aimodel=None, api_provider=None, exclude_taskrun_id=None) -> int:
+        """ACTIVE runs stamped for *aimodel* or *api_provider* (one indexed COUNT).
+
+        Unstamped ACTIVE runs (pre-stamp legacy rows, bulk_create) are
+        resolved the old way and stamped in place, so the fallback drains
+        to zero instead of scanning on every call forever.
+        """
+        stamped_filter = (
+            {"census_aimodel": aimodel} if aimodel is not None
+            else {"census_api_provider": api_provider}
+        )
+        qs = cls.objects.filter(status=TaskRunStatus.ACTIVE, **stamped_filter)
+        if exclude_taskrun_id is not None:
+            qs = qs.exclude(pk=exclude_taskrun_id)
+        count = qs.count()
+
+        legacy = cls.objects.filter(status=TaskRunStatus.ACTIVE, census_api_provider__isnull=True)
+        if exclude_taskrun_id is not None:
+            legacy = legacy.exclude(pk=exclude_taskrun_id)
+        for run in legacy.select_related("session_version"):
+            resolved = run.session_version.unresolved_aimodel()
+            if resolved is None:
+                continue
+            cls.objects.filter(pk=run.pk).update(
+                census_aimodel_id=resolved.pk,
+                census_api_provider_id=resolved.api_provider_id,
+            )
+            if aimodel is not None and resolved.pk == aimodel.pk:
+                count += 1
+            elif api_provider is not None and resolved.api_provider_id == api_provider.pk:
+                count += 1
+        return count
+
     def observable_keys(self, previous=None):
         keys = [row_key(self, self.pk)]
         for field in ("agent_task_call", "task_instance", "session", "session_version"):
@@ -689,6 +757,8 @@ class AgentTaskRun(BaseModel):
         """
         if not allow and self.pk:
             raise ValidationError(f"You may not edit an existing {self._meta.model_name}")
+        if not self.pk:
+            self._stamp_census()
         super().save(*args, **kwargs)
 
     def __str__(self) -> str:

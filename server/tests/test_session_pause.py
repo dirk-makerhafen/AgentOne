@@ -21,11 +21,19 @@ from server.models.sessions.session import SessionModel
 from server.models.sessions.session_version import SessionVersionModel
 from server.models.settings import SettingsModel
 from server.models.tasks.agent_task_call import AgentTaskCall
-from server.tasks.tick_scheduler import _compact_idle_sessions, _release_queued_calls
+from server.tasks.tick_scheduler import (
+    _IDLE_COMPACT_THROTTLE_KEY,
+    _compact_idle_sessions,
+    _release_queued_calls,
+)
 
 
 class SessionPauseTest(TestCase):
     def setUp(self):
+        # The idle-compaction scan is cache-throttled to 60s; reset it.
+        from django.core.cache import cache
+
+        cache.delete(_IDLE_COMPACT_THROTTLE_KEY)
         self.agent = AgentModel.objects.create(name="pause-agent")
         self.av = AgentVersionModel.objects.create(
             agent=self.agent,
@@ -137,7 +145,8 @@ class SessionPauseTest(TestCase):
         SessionModel.objects.filter(pk=self.session.pk).update(is_paused=False)
         with patch.object(CallScheduler, "start_new_taskrun") as start:
             _release_queued_calls()
-            start.assert_called_with(call.pk)
+            start.assert_called_once()
+            self.assertEqual(start.call_args.args[0], call.pk)
 
     def test_resume_triggers_immediate_release(self):
         self._call()

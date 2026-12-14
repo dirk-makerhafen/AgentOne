@@ -95,6 +95,13 @@ class Query(BaseModel):
     status = EnumField(QueryStatus, default=QueryStatus.WAITING, db_index=True)
     tokens = models.IntegerField(default=None, blank=True, null=True)
 
+    class Meta:
+        indexes = [
+            # Per-key ACTIVE census (parallel caps / key load) filters
+            # (apikey, status) on every admission check.
+            models.Index(fields=["apikey", "status"], name="query_apikey_status_idx"),
+        ]
+
     def observable_keys(self, previous=None):
         keys = [row_key(self, self.pk)]
         for field in ("session", "session_version", "trigger_message"):
