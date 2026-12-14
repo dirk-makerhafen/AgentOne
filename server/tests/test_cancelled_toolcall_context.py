@@ -211,6 +211,111 @@ def test_query_message_returns_none_for_not_ready_tool_call():
 
 
 @pytest.mark.django_db
+def test_exception_tool_call_is_kept_with_framework_bug_hint(monkeypatch):
+    """An unhandled exception is prompt-visible as an error tool response."""
+    import json
+
+    session, sv = _session_and_version()
+    call = _task_call(
+        session,
+        sv,
+        TaskCallStatusDetail.ENDED_FAILURE_EXCEPTION,
+        result_json=json.dumps(
+            {"exception": "RuntimeError: boom", "traceback": "Traceback (most recent call last): ..."}
+        ),
+    )
+    message = _assistant_message(session, sv, call)
+
+    query = _build_context(_runtime(session, sv), message, monkeypatch)
+
+    payloads = [qm.to_openai_message() for qm in query.related_query_messages.order_by("pk")]
+    tool = next(p for p in payloads if p.get("role") == "tool")
+    assert tool["tool_call_id"] == f"tc-{call.pk}"
+    assert "boom" in tool["content"]
+    assert "framework bug" in tool["content"]
+    assert "report the failure to the user" in tool["content"]
+    assistant = next(p for p in payloads if p.get("role") == MessageRole.ASSISTANT)
+    assert [t["id"] for t in assistant["tool_calls"]] == [f"tc-{call.pk}"]
+
+
+@pytest.mark.django_db
+def test_nested_exception_tool_call_is_kept_with_hint(monkeypatch):
+    """Wrapper call -> workflow call -> recorded exception string (real shape)."""
+    import json
+
+    session, sv = _session_and_version()
+    inner = _task_call(
+        session,
+        sv,
+        TaskCallStatusDetail.ENDED_FAILURE_EXCEPTION,
+        result_json=json.dumps(
+            {"exception": "TaskDefinitionVersion 1 has no resolvable source folder", "traceback": "tb"}
+        ),
+    )
+    outer = _task_call(
+        session,
+        sv,
+        TaskCallStatusDetail.ENDED_FAILURE_EXCEPTION,
+        result_json={"_type": "AgentTaskCall", "pk": inner.pk},
+    )
+    message = _assistant_message(session, sv, outer)
+
+    query = _build_context(_runtime(session, sv), message, monkeypatch)
+
+    payloads = [qm.to_openai_message() for qm in query.related_query_messages.order_by("pk")]
+    tool = next(p for p in payloads if p.get("role") == "tool")
+    assert tool["tool_call_id"] == f"tc-{outer.pk}"
+    assert "no resolvable source folder" in tool["content"]
+    assert "framework bug" in tool["content"]
+
+
+@pytest.mark.django_db
+def test_exception_with_live_nested_result_is_dropped(monkeypatch):
+    """Exception call whose result chain is still live stays out (no partial)."""
+    from server.models.tasks.agent_task_call import AgentTaskCall
+
+    session, sv = _session_and_version()
+    child = _task_call(session, sv, TaskCallStatusDetail.ACTIVE_RUNNING, result_run=False)
+    AgentTaskCall.objects.filter(pk=child.pk).update(
+        status=TaskCallStatus.ACTIVE, status_detail=TaskCallStatusDetail.ACTIVE_RUNNING
+    )
+    child.refresh_from_db()
+    parent = _task_call(
+        session,
+        sv,
+        TaskCallStatusDetail.ENDED_FAILURE_EXCEPTION,
+        result_json={"_type": "AgentTaskCall", "pk": child.pk},
+    )
+    message = _assistant_message(session, sv, parent)
+
+    query = _build_context(_runtime(session, sv), message, monkeypatch)
+
+    payloads = [qm.to_openai_message() for qm in query.related_query_messages.order_by("pk")]
+    assert all(p.get("role") != "tool" for p in payloads)
+    assistant = next(p for p in payloads if p.get("role") == MessageRole.ASSISTANT)
+    assert "tool_calls" not in assistant
+
+
+@pytest.mark.django_db
+def test_logic_failure_tool_call_is_still_dropped(monkeypatch):
+    session, sv = _session_and_version()
+    call = _task_call(
+        session,
+        sv,
+        TaskCallStatusDetail.ENDED_FAILURE_LOGIC,
+        result_json={"ok": False, "error": "bad input"},
+    )
+    message = _assistant_message(session, sv, call)
+
+    query = _build_context(_runtime(session, sv), message, monkeypatch)
+
+    payloads = [qm.to_openai_message() for qm in query.related_query_messages.order_by("pk")]
+    assert all(p.get("role") != "tool" for p in payloads)
+    assistant = next(p for p in payloads if p.get("role") == MessageRole.ASSISTANT)
+    assert "tool_calls" not in assistant
+
+
+@pytest.mark.django_db
 def test_successful_tool_call_is_kept(monkeypatch):
     session, sv = _session_and_version()
     call = _task_call(

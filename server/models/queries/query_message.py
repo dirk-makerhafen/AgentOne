@@ -169,8 +169,11 @@ class QueryMessage(BaseModel):
         # exist.  Filter the assistant `tool_calls` entries and their tool
         # responses together so the pair stays valid.  Never fall back to a
         # partial result — the model must not act on a call that never finished.
+        # Exception failures are the one visible failure: their tool response
+        # carries the recorded exception plus a framework-bug hint instead of
+        # a result (see AgentTaskCall.exception_prompt_payload).
         ready_tool_ids = {
-            f"tc-{tc.pk}" for tc in tool_call_objects if tc.is_prompt_ready()
+            f"tc-{tc.pk}" for tc in tool_call_objects if tc.is_prompt_visible()
         }
 
         if self.role == "tool" and tool_call_objects:
@@ -179,10 +182,14 @@ class QueryMessage(BaseModel):
                 tool_id = f"tc-{tc.pk}"
                 if tool_id not in ready_tool_ids:
                     continue
+                if tc.is_prompt_ready():
+                    result: Any = tc.get_result()
+                else:
+                    result = tc.exception_prompt_payload()
                 # Layer 2: persist a single oversized result. The whole-turn
                 # budget is enforced later in Query.to_openai_message().
                 tool_content = _persist_tool_content(
-                    self._build_tool_message_content(tc.get_result()), tc, self.query
+                    self._build_tool_message_content(result), tc, self.query
                 )
                 tool_messages.append({
                     "role": "tool",

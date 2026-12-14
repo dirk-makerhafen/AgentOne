@@ -1,6 +1,7 @@
 """AgentTaskCall model — represents a single invocation of a task definition."""
 from __future__ import annotations
 
+import json
 import logging
 import time
 import traceback
@@ -470,8 +471,10 @@ class AgentTaskCall(BaseModel):
         """Whether this call may be sent to the LLM as a tool call/response pair.
 
         Only successfully ended calls whose *entire* result chain has resolved
-        qualify.  Cancelled, stopped, failed and still-running calls must be
-        omitted from the prompt: :meth:`get_result` defaults to ``timeout=0``
+        qualify (exception failures are prompt-visible separately, see
+        :meth:`exception_prompt_payload`).  Cancelled, stopped, logic-failed
+        and still-running calls must be omitted from the prompt:
+        :meth:`get_result` defaults to ``timeout=0``
         and no partial results, so a live cross-session result reference (e.g.
         a blocking ``delegate_task`` whose child outlives a cancelled parent
         turn) would raise ``TimeoutError`` during prompt serialisation.
@@ -487,6 +490,101 @@ class AgentTaskCall(BaseModel):
         except TimeoutError:
             return False
         return True
+
+    def exception_prompt_payload(self) -> dict[str, Any] | None:
+        """Prompt-visible payload for a call that died with an exception.
+
+        A tool that raised an unhandled exception is the one failure the
+        model *should* see: unlike a cancelled/stopped/live call (which
+        never produced an outcome and stays out of the prompt), an ended
+        ``ENDED_FAILURE_EXCEPTION`` call has a recorded exception.  It is
+        sent as the tool response, labelled with a framework-bug hint so
+        the model reports it to the user instead of retrying blindly or
+        setting off to fix framework code unasked.
+
+        Returns ``None`` when the call did not end in an exception, or
+        when its result chain has not fully resolved (same
+        ``timeout=0`` rule as :meth:`is_prompt_ready` -- never a partial
+        result).
+        """
+        if self.status != TaskCallStatus.ENDED:
+            return None
+        if self.status_detail != TaskCallStatusDetail.ENDED_FAILURE_EXCEPTION:
+            return None
+        try:
+            result = self.get_result(timeout=0, recursive=True, allow_partial_results=False)
+        except Exception:  # pylint: disable=broad-exception-caught
+            return None
+        exception, tb = self._extract_exception(result)
+        payload: dict[str, Any] = {
+            "error": True,
+            "error_kind": "tool_exception",
+            "exception": exception,
+            "framework_bug_hint": (
+                "This tool call raised an unhandled exception inside the "
+                "tool/framework runtime. Treat this as a likely framework "
+                "bug, not as a normal result or a problem with your "
+                "arguments: report the failure to the user promptly "
+                "(naming the tool and the exception above), and do not "
+                "retry the same call repeatedly, silently work around it, "
+                "or start fixing framework code on your own unless the "
+                "user explicitly asks you to investigate or fix it."
+            ),
+        }
+        if tb:
+            payload["traceback"] = tb
+        return payload
+
+    def is_prompt_visible(self) -> bool:
+        """Whether this call may appear in the prompt at all.
+
+        Successful calls qualify via :meth:`is_prompt_ready`; exception
+        failures qualify via :meth:`exception_prompt_payload` (rendered
+        as an error tool response).  Everything else -- cancelled,
+        stopped, logic failures, still running, unresolved chains --
+        stays omitted.
+        """
+        return self.is_prompt_ready() or self.exception_prompt_payload() is not None
+
+    @staticmethod
+    def _extract_exception(result: Any) -> tuple[str, str | None]:
+        """Pull ``(exception, traceback)`` out of a failed call's result.
+
+        ``AgentTaskRun.apply`` stores exceptions as a JSON string
+        ``{"exception": ..., "traceback": ...}``; wrapper/tool calls
+        resolve (recursively) to that string, or carry the dict directly.
+        """
+        found = AgentTaskCall._find_exception(result)
+        if found is not None:
+            return found
+        if result is None:
+            return "Tool call ended in ENDED_FAILURE_EXCEPTION with no recorded exception detail.", None
+        if isinstance(result, str):
+            return result, None
+        return repr(result)[:2000], None
+
+    @staticmethod
+    def _find_exception(obj: Any) -> tuple[str, str | None] | None:
+        if isinstance(obj, str):
+            try:
+                parsed = json.loads(obj)
+            except (TypeError, ValueError):
+                return None
+            return AgentTaskCall._find_exception(parsed) if isinstance(parsed, dict) else None
+        if isinstance(obj, dict):
+            if "exception" in obj:
+                tb = obj.get("traceback")
+                return str(obj["exception"]), str(tb) if tb else None
+            for value in obj.values():
+                hit = AgentTaskCall._find_exception(value)
+                if hit is not None:
+                    return hit
+        elif isinstance(obj, (list, tuple)):
+            for value in obj:
+                hit = AgentTaskCall._find_exception(value)
+                if hit is not None:
+                    return hit
+        return None
 
     def get_direct_subcalls(self) -> models.QuerySet:
         """Return the task calls directly launched by this call's runs.

@@ -217,10 +217,15 @@ def build_llm_context(_session: Session, message: Message, **kwargs: Any) -> Que
                 if message.role != MessageRole.USER and tool_call is not None:
                     # Drop the whole pair — both the assistant `tool_calls`
                     # entry and the `role="tool"` response — when the call was
-                    # cancelled/stopped/failed or its result chain is still
-                    # live.  Keeping either half produces an invalid prompt;
-                    # faking a result would feed the model a partial outcome.
-                    if not tool_call.is_prompt_ready():
+                    # cancelled/stopped/logic-failed or its result chain is
+                    # still live.  Keeping either half produces an invalid
+                    # prompt; faking a result would feed the model a partial
+                    # outcome.  The one exception: a call that died with an
+                    # unhandled exception stays in, rendered as an error tool
+                    # response carrying the exception and a framework-bug
+                    # hint (AgentTaskCall.exception_prompt_payload), so the
+                    # model reports it instead of silently losing the turn.
+                    if not tool_call.is_prompt_visible():
                         skipped_tool_calls.append(tool_call.pk)
                         continue
                     tool_call_parts.append(part)
