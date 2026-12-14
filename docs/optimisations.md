@@ -12,7 +12,9 @@ come from the live database and cannot be re-checked from the code — treat
 them as a dated snapshot, not a current measurement.
 
 This file contains only open items (completed fixes are removed as they
-land). Items are ranked roughly by (impact × frequency) / effort.
+land). Items are ranked roughly by (impact × frequency) / effort. Item
+numbers are stable identifiers — landed items are removed, leaving gaps
+(there is currently no item 3).
 
 ## How to read this file
 
@@ -32,8 +34,6 @@ Corrections found during verification, up front:
   relying on it — the parked-worker argument stands on the blocking loop
   itself.
 - **Item 9c:** the dashboard issues **5** uncached `count()`s, not 6.
-- Several paths/line ranges in the original were stale (routing, composer,
-  header aggregates). Updated references are inline below.
 
 ---
 
@@ -85,187 +85,27 @@ directly from the models and `tick_scheduler.py` cited above.
 
 **Problem**
 
-A family of models cannot change once created: their `save()` raises
-`ValidationError` if a pk already exists. That includes the version records
-— `AgentVersionModel`, `TaskDefinitionVersion`, `SkillModelVersion`,
-`SessionVersionModel` — and `SettingsModel` snapshots
-(`server/models/settings.py:55-58`).
-
-`GenericContent` is in the same spirit but not identical: rows are
-addressed by sha256 (`server/models/content.py:80`), so `content` and
-`content_type` never change for a given pk — but `expires_at` *does* move,
-via `extend_expired_at()` (`content.py:203-209`). A cache must therefore
-exclude `expires_at` (or update it), not treat the whole row as frozen.
-
-Today every lookup is a DB round-trip:
-
-- One round-trip **per `GenericContent` ref per render**:
-  `resolve_generic_content_refs` (`server/models/content.py:237-254`,
-  the `.get()` is at `:247`) recurses through stored JSON and hits the
-  database for each ref it unwraps. Callers include LLM-context building
-  and chat rendering, so this runs on hot paths repeatedly.
-- Agent/task versions are likewise re-resolved from the DB per turn.
-
 Terminal `AgentTaskCall` / `AgentTaskRun` payloads (status `ENDED` /
-terminal run status) are also immutable once ended, and equally cacheable.
+terminal run status) are immutable once ended, yet every lookup is a DB
+round-trip — the same hot-path pattern the landed parts of this item
+removed for the other immutable families (`GenericContent` in
+`server/models/content.py`; the version models and `SettingsModel`
+snapshots in `server/models/immutable_cache.py`, both landed 2026-12-15).
 
 **Proposed fix**
 
 - Add a per-PK `lru_cache` (per worker process) or a Redis cache with no
-  expiry for: the version models, `SettingsModel` snapshots,
-  `GenericContent` (by sha256, excluding `expires_at`), and terminal
-  call/run payloads.
-- Evict only on delete. No other invalidation is needed — immutability is
-  enforced by the models themselves, so a cached value can never go stale.
-- For `GenericContent`, cache the resolved content value (`get()` result),
-  not the row, so `expires_at` updates are unaffected.
+  expiry for terminal call/run payloads, following the
+  `immutable_cache.py` pattern (populate when a call/run reaches
+  terminal status, evict only on delete).
+- No other invalidation is needed — terminal rows never change, so a
+  cached value can never go stale.
 
-**Status:** `GenericContent` caching landed 2026-12-15 (two-layer:
-in-process `TTLCache`, 256 entries / 3600s TTL, in front of the shared
-Django/Redis cache at the same TTL; prefill on create only; bulk fetch in
-`resolve_generic_content_refs` — one DB query per cold payload regardless
-of ref count; all layers fail open to the DB). The version models +
-`SettingsModel` landed the same day (per-process only, no Redis:
-`server/models/immutable_cache.py` — deep-copied field snapshots in a
-per-model `LRUCache(1024)`, fresh instance materialised per hit so
-copy-on-write mutation can't poison the cache; populate on
-save/`bulk_create`, evict on queryset `update`/`delete`/`bulk_update` and
-instance `delete()`; rerouted `Session`/`Agent.get_version_model()`,
-session/agent settings resolution, and the workflow TDV lookups through
-it). Still open here: terminal call/run payloads.
-
-**Verification:** ✅ Confirmed, with the `expires_at` caveat above
-(the original text already noted it; the cache-value framing is new).
+**Verification:** ✅ Confirmed (original audit, 2026-12-14).
 
 ---
 
-### 3. Catalog snapshot for routing and the composer (Redis, 30–60s TTL)
-
-**Problem**
-
-Two hot paths rebuild the full provider/model catalog from the database on
-every invocation:
-
-- **Routing.** `build_chain` (`runtime/routing/candidates.py:346-428`)
-  starts from `_base_queryset` (`:232-283`): all enabled offerings joined
-  to providers and models, with API keys prefetched. It then Python-scores
-  every row (`score`, `:211`; `matches`, `:140`) on **every routing
-  decision** — i.e. per LLM attempt, under exactly the parallel load this
-  backlog is about.
-- **Composer / model picker.** `composer_config`
-  (`webui/features/chats/session_ui.py:338-341`) calls `model_groups()`
-  and then `selectable_aimodels()` — and `model_groups()` itself calls
-  `selectable_aimodels()` again (`runtime/session/aimodel_picker.py:118`).
-  So one composer render scans the selectable catalog twice, including a
-  per-model `health_blocks_calls()` check
-  (`server/models/providers/health.py:67`) each time.
-
-**Proposed fix**
-
-- Build **one cached catalog payload** in Redis (30–60s TTL):
-  enabled offerings + providers + enabled keys, with health/budget flags
-  precomputed. Bump its version on `AiModel` / `AiModelOffering` /
-  `ApiProvider` / `ApiKey` observable writes — publish events already fire
-  on those models, so invalidation hooks exist.
-- Serve both `build_chain` and the composer picker from the payload.
-- Keep genuinely volatile data live (cooldowns, ACTIVE census, usage
-  windows) — those are now single indexed queries and would go stale in a
-  60s snapshot.
-- Independently, dedupe the double `selectable_aimodels()` scan in
-  `composer_config`: compute the usable set once and pass it to both
-  consumers. This is worth doing even before the Redis snapshot lands.
-
-**Status:** Landed 2026-12-15 (`runtime/routing/catalog_snapshot.py`).
-One plain-dict payload (enabled offerings + providers + models + keys,
-health status/`status_retry_at` included, `ApiKey.key` secrets and the
-large display texts excluded) is cached in the shared Redis Django cache
-for 45s under a versioned key, with a 5s in-process copy validated
-against the shared version counter. `build_chain` (auto/profile, model
-pin and model fallback) and the picker (`available_aimodels`,
-`selectable_aimodels`, `model_groups`) both serve reconstructed real
-model instances from it, so volatile checks — live ACTIVE census,
-request windows, `is_rate_limited()`, key cooldowns — still hit the
-database exactly as before. The version is bumped immediately on
-observable writes to `AiModelOffering` / `AiModel` / `ApiProvider` /
-`ApiKey` that touch snapshot-relevant fields (hooked in
-`ObservableMixin.notify_observers`; volatile-only writes such as
-`last_usage` and key cooldowns deliberately do not bump), and again on
-commit inside explicit transactions; the TTL covers writes that bypass
-the mixin (`QuerySet.update()`, `bulk_create`). All cache failures fail
-open to a direct catalog build. `composer_config` now computes the
-selectable set once and passes it to `model_groups(selectable=...)`.
-Single-row lookups (strict offering/key pins, `set_aimodel_by_provider`)
-remain live queries. Also fixed en route: a health-blocked pinned
-offering no longer jumps ahead of healthy same-model siblings in the
-`PIN_MODEL` chain (the score demotion now stands) — note
-`FallbackDemotionTest` still fails for a pre-existing reason unrelated
-to this change (its sibling key's default `budget=-1` fails the
-payability check before health scoring; verified failing on the clean
-tree as well).
-
-**Verification:** ✅ Confirmed. Note the original cited
-`aimodel_picker.py` without its `runtime/session/` prefix and the old
-`candidates.py:232-428` range spans the helpers plus `build_chain`
-(now `:346-428`).
-
----
-
-### 4. ETag-before-render, plus three query-elimination fixes in the chat UI
-
-These four are related: all are about work done on every SSE-triggered
-refetch that turns out to be unnecessary. The first is a caching-shape
-problem; the other three are plain redundant queries, fixable directly.
-
-#### 4a. ETag is computed from fully rendered HTML (the 204 path saves no CPU)
-
-**Problem**
-
-`webui/core/components.py` renders first, asks questions later: `build()`
-runs, `render_to_string()` produces the HTML (`:375`), *then* the ETag is
-computed from that HTML (`:386`), and only then is a `204` returned if the
-client's tag matches (`:388-390`).
-
-So on every SSE-triggered refetch, the server pays the full build + render
-cost even when nothing changed. The 204 saves bytes on the wire and a DOM
-swap in the browser — it saves **zero CPU**.
-
-**Proposed fix**
-
-Check a cheap version token *before* rendering, and return 204 on a token
-match:
-
-- the observable publish sequence (already tracked in Redis), or
-- `max(updated_at, id)` over the component's scope.
-
-Alternatively (or additionally), cache the rendered HTML server-side keyed
-by `(component, pk, params, token)`.
-
-One constraint: keep CSRF masking out of any cached body — a body rendered
-for one request must not be served to another if it embeds per-request
-tokens.
-
-**Status:** Landed 2026-12-15 (metadata-only ETag cache, no body cached, so
-the CSRF constraint holds by construction). `_fan_out` now also advances a
-per-key publish sequence in Redis (`agentone:sse:keyseq:<key>`, 1h TTL
-refreshed per publish). Each component/fragment render records an entry —
-HTML ETag, the union of `ComponentData.keys` and every key subscribed
-during the render, those keys' sequences, and for *scoped* keys
-(`Model:<pk>`, `Model.<fk>:<id>`, filter variants) a digest of
-`(count, max pk, max updated_at)` — but only when no publish landed while
-the component was building/rendering. A conditional revalidation whose
-entry is still fresh (no unscoped key advanced, scoped digest unchanged)
-answers `204` **before** `build()` runs; an unrelated row publishing on a
-watched relation key no longer costs a rebuild. Entries live 120s and are
-partitioned by user and render timezone. Any Redis/digest failure fails
-open to the old render-then-compare path, which is retained. Known
-contract inherited from SSE itself: the token only sees writes through the
-publish path (`save()`/`atomic_update*()`) that bump `updated_at` — a raw
-`QuerySet.update()` was already invisible to live tabs.
-
-**Verification:** ✅ Confirmed — render at `components.py:375`, ETag at
-`:386`, conditional 204 at `:388-390`.
-
-#### 4b. Sidebar rows: ~400–480 queries per render
+### 4. Sidebar rows: ~400–480 queries per render
 
 **Problem**
 
@@ -302,112 +142,6 @@ does `[:limit]` there.
 **Verification:** ✅ Confirmed — per-row builder, project re-listing, and
 the unbounded `root()` + Python slice all read directly from the cited
 lines.
-
-#### 4c. Thread renders its rows twice, and loads every message pk to show 120
-
-**Problem**
-
-Three separate inefficiencies in thread rendering
-(`webui/features/chats/parts/thread.py`):
-
-1. **Double build.** `_build_rows` (`:717-731`) carefully prefetches
-   messages, parts, and tool calls, then builds full `Row` objects
-   (including per-row `_fork_anchor_fields`, `_report_session_fields`, and
-   `_final_result_delivery`). But the template
-   (`webui/templates/chats/parts/thread_rows.html:2-10`) emits a
-   `chat-message` / `chat-query` / `chat-response` component per row
-   passing only `row.obj.pk`. When inlined, each child component re-runs
-   its own builder and re-queries from scratch
-   (`_build_chat_message`, `webui/features/chats/components.py:161-193`).
-   The prefetched `Row`s are built and then thrown away except for their
-   pks and ordering.
-2. **Load-everything ordering.** `_chain_ordered_pks` (`:644-685`) loads
-   the pk + `prev_message_id` of **every** message in the session, sorts
-   them topologically in Python, and `build_thread` then keeps only the
-   last `limit` (`:812`; `DEFAULT_LIMIT = 120`, `thread.py:54`).
-   A 10k-message session pays a 10k-row load to display the tail.
-3. **Per-node subcall counting.** `_tool_entry_for_call` (`:371-416`)
-   calls `_subcall_counts` → `call.count_subcalls(max_nodes=500)`
-   (`webui/features/chats/parts/calls.py:1054-1069`), which is a BFS doing
-   one query per tree node (`agent_task_call.py:683-731`). It runs again
-   inside `build_subcall_flow` when the card expands — although
-   `build_subcall_flow` already has a batched alternative, `_fetch_graph`
-   (`calls.py:1130-1172`), which fetches a whole subtree in a few level-wise
-   queries.
-
-**Proposed fix**
-
-- Pass the already-built `Row`s through when inlining child components,
-  instead of re-querying per row. Keep the placeholder (non-inline) path
-  as the re-querying one — it is a single row, not a full thread.
-- Stop loading every pk: walk `prev_message` backwards from the latest
-  message and stop once `limit` rows are collected — or, more robustly,
-  store a per-session sequence number at insert time and page on that.
-- Reuse the batched `_fetch_graph` for subcall counts, so a tool card's
-  counts and its expanded flow come from one batched fetch.
-
-**Status:** Landed 2026-12-15, all three parts (with one deviation):
-1. *Rows passed through.* `thread_rows.html` now emits
-   `{% component ... _row=row _session=session %}`; `_row`/`_session` are
-   internal params (filtered from URLs/ids in `_clean_params`) that the
-   `chat-message`/`chat-query`/`chat-response` builders consume when
-   inlined — no per-row re-query, same keys/immutable/live derivation.
-   Placeholder (standalone component URL) renders ignore them and load by
-   pk as before.
-2. *Bounded ordering* (`webui/features/chats/parts/thread_ordering.py`).
-   For sessions over 256 messages (and over 2× the requested limit),
-   `build_thread`/`build_thread_older` walk `prev_message` backwards from
-   the unique chain tail (iterative pk lookups, bounded by the window)
-   instead of loading every pk. The walk is verified before use — exactly
-   one tail, no branching inside the window, no cycles, root-reached
-   totals — and anything irregular (multi-tail/forked sessions, splices
-   crossing the window, missing anchor on a disconnected chain) falls
-   back to the existing full topological ordering. `around_pk` windows
-   (merged or disjoint tail+anchor) follow the old index arithmetic via
-   distance-from-tail. A recursive-CTE version was tried first and
-   dropped: MariaDB rejects recursive CTEs over `server_message` here
-   (error 1932), even in trivial forms.
-3. *Batched subcall counting — deviation:* counts are **not** derived from
-   `_fetch_graph` (it stops at session boundaries and caps at 400 nodes,
-   which would change counts for delegated/cross-session subtrees).
-   Instead `AgentTaskCall.count_subcalls` itself is now level-wise: one
-   `values_list(pk, status)` query per depth level for the whole frontier,
-   same depth/node/executing caps and `truncated` meaning. Both the
-   collapsed chip (`_tool_entry_for_call`) and `build_subcall_flow`'s
-   counts now cost O(depth) queries instead of O(nodes).
-
-**Verification:** ✅ Confirmed — template component refs, the re-querying
-child builders, `_chain_ordered_pks` loading all pairs at `:654`, the
-`[-limit:]` slice at `:812`, and the BFS-vs-`_fetch_graph` split all read
-directly from the cited code.
-
-#### 4d. Header token aggregates: full-history `Sum()` per render
-
-**Problem**
-
-`Session.context_usage()` (`runtime/session/session.py:2027-2065`) computes
-session token totals with a `Sum()` over **all** `SUCCESS` responses in the
-session (`:2053-2065`, four token columns in one aggregate). That is one
-aggregate over the session's entire response history, recomputed on every
-call — and it is called from multiple places that render together on a
-chat page: the header (`webui/features/chats/views.py:317-322` →
-`usage_summary`, `session_ui.py:64-66`) and the right-bar panel
-(`views.py:492`), plus the idle-compaction tick
-(`server/tasks/tick_scheduler.py:1661`). The original audit counted three
-computations per page render; at minimum the header and panel each compute
-it independently.
-
-**Proposed fix**
-
-Cache the totals keyed by `(session_pk, max Response id)`: the sums can
-only change when a new response lands, so the max response id is a correct
-invalidation key. Compute once per page render and share between header
-and panel.
-
-**Verification:** ⚠️ Aggregate and call sites confirmed. The exact
-"3× per page" count from the original audit was not independently
-re-derived — header + panel are two separate computations today, which is
-enough to justify the fix.
 
 ---
 
@@ -656,7 +390,7 @@ Reuse the insights dashboard's 30s cache pattern for these counts.
 
 None, currently — included so nobody "fixes" it. With `DEBUG=False`
 Django uses the cached template loader, so template *compilation* is not
-a hotspot; template *execution* and context-building are (items 4b–4d).
+a hotspot; template *execution* and context-building are (item 4).
 
 **Proposed fix**
 

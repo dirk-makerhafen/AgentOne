@@ -4,6 +4,7 @@ import json
 from datetime import datetime
 from typing import TYPE_CHECKING, Any, Dict, List
 
+from django.core.cache import cache
 from django.db import transaction
 from django.db.models import Sum
 
@@ -24,6 +25,13 @@ from server.models.workspace import WorkspaceModel
 
 if TYPE_CHECKING:
     from server.models.agents.agent_version import AgentVersionModel
+
+#: TTL for the cached SUCCESS-response token totals in ``context_usage``.
+#: The cache key already changes whenever a new SUCCESS response lands
+#: (it carries the max response id), so this only bounds staleness for
+#: exotic mutations — a token field edited after success, or an older
+#: SUCCESS row deleted — none of which production code paths perform.
+_CONTEXT_USAGE_CACHE_TTL_SECONDS = 300
 
 
 def _reject_nested_settings_overrides(overrides: dict[str, Any]) -> None:
@@ -2038,19 +2046,65 @@ class Session:
             .last()
         )
 
+    def _success_token_totals(self, successful: Any, latest_id: int) -> Dict[str, int]:
+        """Lifetime SUCCESS token sums for this session, cached.
+
+        Keyed by ``(session_pk, session_created_at, latest_id)``: SUCCESS
+        rows have their token fields set once at completion and are never
+        mutated afterwards, so the sums can only change when a new SUCCESS
+        response lands — which raises ``latest_id`` and misses the cache.
+        ``created_at`` distinguishes a session row incarnation if a pk is
+        ever reused (DB reset, test rollback).  ``used_context_tokens``
+        (the latest prompt count) is *not* cached here; the caller reads
+        it fresh each time.  Fail-open: any cache error computes directly.
+        """
+        result_keys = ("tokens_send", "tokens_received", "tokens_cached", "tokens_reasoning")
+        cache_key = None
+        session_pk = getattr(self.model, "pk", None)
+        if session_pk is not None:
+            created_at = getattr(self.model, "created_at", None)
+            created_stamp = created_at.isoformat() if hasattr(created_at, "isoformat") else ""
+            cache_key = f"agentone:context-usage:{session_pk}:{created_stamp}:{latest_id}"
+            try:
+                cached = cache.get(cache_key)
+                if isinstance(cached, dict) and all(k in cached for k in result_keys):
+                    return {k: int(cached[k] or 0) for k in result_keys}
+            except Exception:  # pylint: disable=broad-exception-caught
+                cache_key = None
+
+        # Single DB-side aggregation instead of fetching every row and
+        # summing in Python: one query, constant memory, no N+1.
+        totals = successful.aggregate(
+            tokens_send=Sum("prompt_tokens"),
+            tokens_received=Sum("completion_tokens"),
+            tokens_cached=Sum("cached_tokens"),
+            tokens_reasoning=Sum("reasoning_tokens"),
+        )
+        result = {k: int(totals[k] or 0) for k in result_keys}
+
+        if cache_key is not None:
+            try:
+                cache.set(cache_key, result, timeout=_CONTEXT_USAGE_CACHE_TTL_SECONDS)
+            except Exception:  # pylint: disable=broad-exception-caught
+                pass
+        return result
+
     def context_usage(self) -> Dict[str, Any]:
         """Return the session's current context-window usage.
 
-        Source of truth is the latest ``SUCCESS`` query: ``Query.tokens`` is
-        recalibrated to the backend-reported ``prompt_tokens`` on
-        ``Response.save()``, so it is an accurate count, not an estimate.
-        Falls back to the newest query of any status (estimates) when no
-        successful query exists yet, and to ``has_data=False`` when the
-        session has never queried.
+        The lifetime token totals are summed over all ``SUCCESS``
+        responses (cached per latest response — see
+        :meth:`_success_token_totals`); ``used_context_tokens`` is the
+        latest SUCCESS response's ``prompt_tokens`` (``Query.tokens`` is
+        recalibrated to that backend-reported value on ``Response.save()``,
+        so it is accurate, not an estimate).  Returns all-zero usage when
+        the session has no SUCCESS response yet.
 
-        Returns a dict with ``used_tokens`` (prompt), ``completion_tokens``
-        (latest response output), ``context_length`` (model window, 0 when
-        unknown), ``percent`` (0-100+, >100 means over window).
+        Returns a dict with the lifetime ``tokens_send`` / ``tokens_received``
+        / ``tokens_cached`` / ``tokens_reasoning`` sums (plus derived cache
+        and reasoning rates), ``used_context_tokens`` and
+        ``max_context_tokens`` (model window, 0 when unknown), and
+        ``used_context_percent`` (0-100+, >100 means over window).
         """
         empty: Dict[str, Any] = {
             "tokens_send": 0,
@@ -2065,22 +2119,18 @@ class Session:
         }
         try:
             successful = Response.objects.filter(session=self.model, status=ResponseStatus.SUCCESS)
-            latest_response = successful.order_by("-id").first()
-            if latest_response is None:
+            # Latest SUCCESS row's id (cache marker) and prompt count,
+            # without loading the row's content/reasoning/tool_calls.
+            latest = successful.order_by("-id").values_list("id", "prompt_tokens").first()
+            if latest is None:
                 return empty
+            latest_id, latest_prompt_tokens = latest
 
-            # Single DB-side aggregation instead of fetching every row and
-            # summing in Python: one query, constant memory, no N+1.
-            totals = successful.aggregate(
-                tokens_send=Sum("prompt_tokens"),
-                tokens_received=Sum("completion_tokens"),
-                tokens_cached=Sum("cached_tokens"),
-                tokens_reasoning=Sum("reasoning_tokens"),
-            )
-            tokens_send = int(totals["tokens_send"] or 0)
-            tokens_received = int(totals["tokens_received"] or 0)
-            tokens_cached = int(totals["tokens_cached"] or 0)
-            tokens_reasoning = int(totals["tokens_reasoning"] or 0)
+            totals = self._success_token_totals(successful, latest_id)
+            tokens_send = totals["tokens_send"]
+            tokens_received = totals["tokens_received"]
+            tokens_cached = totals["tokens_cached"]
+            tokens_reasoning = totals["tokens_reasoning"]
 
             aimodel = self.aimodel
             max_context_tokens = int(getattr(aimodel, "context_length", 0) or 0) if aimodel else 0
@@ -2097,8 +2147,8 @@ class Session:
                 "tokens_reasoning": tokens_reasoning,
                 "tokens_reasoning_percent": (100 / tokens_received * tokens_reasoning) if tokens_received > 0 else 0,
                 "max_context_tokens": max_context_tokens,
-                "used_context_tokens": latest_response.prompt_tokens,
-                "used_context_percent": (latest_response.prompt_tokens / max_context_tokens * 100.0) if max_context_tokens > 0 else 0.0,
+                "used_context_tokens": latest_prompt_tokens,
+                "used_context_percent": (latest_prompt_tokens / max_context_tokens * 100.0) if max_context_tokens > 0 else 0.0,
             }
         except Exception:  # pylint: disable=broad-exception-caught
             return empty
