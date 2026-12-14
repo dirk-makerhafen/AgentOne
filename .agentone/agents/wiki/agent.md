@@ -1,7 +1,7 @@
 ---
 name: wiki
 description: Vault brain agent — markdown wiki maintainer and knowledge curator.
-extends: [reflection-mixin, compaction-mixin, memory-mixin]
+extends: [ compaction-mixin, memory-mixin]
 inheritSystemPrompt: false
 model: Qwen4-35B-A3B-oQ4e-mtp
 routePin: model
@@ -20,7 +20,7 @@ maxRetries: 2
 maxTurns: 2000
 maxUnattendedTurns: 2000
 maxHistoryMessages: 1000
-autoCompactMaxTokens: 100000
+autoCompactMaxTokens: 130000
 autoCompactMinTokens: 30000
 autoCompactKeepPercent: 5
 autoCompactIdleSeconds: 300
