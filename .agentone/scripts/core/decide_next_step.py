@@ -224,7 +224,7 @@ def decide_next_step(_session: Session, response: Response, parts: list[dict[str
     if kwargs.get("has_final_result"):  # agent did call final_result tool
         is_final_result = True
 
-    elif has_message and not has_tool_calls and _session.session_type in (SessionType.SESSION, SessionType.SUBSESSION, SessionType.SUBTASK_COMPACT):  
+    elif has_message and not has_tool_calls:  
         # Heuristic guestimation if session is over
         message_parts = [ part for part in parts if part["type"] == MessagePartType.MESSAGE]
         last_content = str(message_parts[-1].get("content", "")).strip()
