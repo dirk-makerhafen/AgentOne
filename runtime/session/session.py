@@ -544,10 +544,23 @@ class Session:
         provider for a canonical model *name*.  Prefers an enabled row whose
         provider has a usable key; falls back to the first enabled row so a
         keyless provider can still be pinned explicitly.
+
+        The composer groups rows by ``AiModelOffering.name``, which catalog
+        syncs may set differently from the canonical ``AiModel.name`` (e.g.
+        ``glm-5`` vs ``GLM-5-Turbo``).  Match both, preferring the exact
+        offering label the user clicked; a canonical-only lookup silently
+        left the previous model selected.
         """
+        from django.db.models import Q
+
         rows = list(
-            AiModel.objects.filter(model__name=name, api_provider_id=provider_id, enabled=True)
+            AiModel.objects.filter(
+                Q(name=name) | Q(model__name=name),
+                api_provider_id=provider_id,
+                enabled=True,
+            )
         )
+        rows.sort(key=lambda row: 0 if row.name == name else 1)
         if self.local_only:
             rows = [row for row in rows if not getattr(row, "is_cloud", True)]
         if not rows:

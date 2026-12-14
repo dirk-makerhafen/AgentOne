@@ -16,6 +16,7 @@ from runtime.session.session import Session
 from server.models.agents.agent import AgentModel
 from server.models.agents.agent_version import AgentVersionModel
 from server.models.providers.api_key import ApiKey
+from server.models.providers.ai_model import AiModel as RawModel
 from server.models.providers.api_provider import ApiProvider
 from server.models.providers.ai_model_offering import AiModelOffering as AiModel
 from server.models.queries.query import Query, QueryStatus
@@ -155,6 +156,37 @@ class AimodelPickerTest(TestCase):
         self.assertIn(picked, {self.alpha_sql, self.alpha_apisql})
         self.assertEqual(runtime.aimodel, picked)
         self.assertEqual(runtime.aimodel.name, "Alpha")
+
+    def test_set_aimodel_by_provider_matches_offering_label(self):
+        """The provider chip passes the label the picker grouped by.
+
+        Catalog syncs may set ``AiModelOffering.name`` ("glm-5") differently
+        from the canonical ``AiModel.name`` ("GLM-5-Turbo").  A canonical-only
+        lookup found no row, so clicking the provider chip silently kept the
+        previous model (usually the first provider in the list).
+        """
+        raw = RawModel.objects.create(name="Canonical GLM")
+        offering = AiModel.objects.create(
+            api_provider=self.p2,
+            name="Canonical GLM",
+            model=raw,
+            provider_model_id="glm-5",
+        )
+        # ``save()`` keeps the canonical name in sync; catalog syncs may later
+        # diverge the offering label.  Queryset update mirrors that state.
+        AiModel.objects.filter(pk=offering.pk).update(name="glm-5")
+        offering.refresh_from_db()
+        self.assertEqual(offering.model.name, "Canonical GLM")
+
+        runtime = Session(session_model=self.session)
+
+        picked = runtime.set_aimodel_by_provider("glm-5", self.p2.pk)
+        self.assertEqual(picked, offering)
+        self.assertEqual(runtime.aimodel, offering)
+
+        # A canonical name is still accepted for older callers.
+        picked = runtime.set_aimodel_by_provider("Canonical GLM", self.p2.pk)
+        self.assertEqual(picked, offering)
 
     def test_default_aimodel_uses_picker(self):
         with mock.patch(

@@ -60,12 +60,22 @@ def _provider_ready(provider: Any) -> bool:
     return any(key.enabled for key in _keys(provider))
 
 
-def _provider_can_pay(provider: Any, offering: Any | None = None) -> bool:
+def _provider_can_pay(
+    provider: Any,
+    offering: Any | None = None,
+    *,
+    allow_unconfigured: bool = False,
+) -> bool:
     """Whether the provider has a key that may call paid endpoints.
 
     Local offerings never consume a metered provider budget, so a zero-budget
     local key is still valid for them.  Cloud offerings require either a
     default credential or a key with a positive budget.
+
+    ``allow_unconfigured`` also accepts ``budget == -1`` ("no budget
+    configured", the column default) but still rejects ``budget == 0``, which
+    explicitly marks a free-only key.  It is used for the offering the user
+    pinned themselves.
     """
     if provider is None:
         return False
@@ -75,6 +85,10 @@ def _provider_can_pay(provider: Any, offering: Any | None = None) -> bool:
         return True
     if getattr(provider, "default_api_key", ""):
         return True
+    if allow_unconfigured:
+        return any(
+            key.enabled and getattr(key, "budget", -1) != 0 for key in _keys(provider)
+        )
     return any(key.enabled and (key.budget or 0) > 0 for key in _keys(provider))
 
 
@@ -123,8 +137,22 @@ def _cloud_allowed(offering: Any, constraints: dict[str, Any]) -> bool:
     return not constraints.get("local_only") or not getattr(offering, "is_cloud", True)
 
 
-def matches(offering: Any, constraints: dict[str, Any]) -> bool:
-    """Whether *offering* satisfies the hard constraints."""
+def matches(
+    offering: Any,
+    constraints: dict[str, Any],
+    *,
+    require_payable: bool = True,
+) -> bool:
+    """Whether *offering* satisfies the hard constraints.
+
+    ``require_payable=False`` also accepts keys with the default
+    ``budget == -1`` ("not configured"), while still rejecting explicitly
+    free-only (``budget == 0``) keys.  It is used for the offering the user
+    explicitly pinned: ``-1`` is the column default, so the payability
+    heuristic otherwise reads a perfectly usable paid key as free-only and
+    dropping the user's own choice would silently route the session to
+    unrelated providers.
+    """
     if not getattr(offering, "enabled", True):
         return False
     provider = getattr(offering, "api_provider", None)
@@ -155,7 +183,11 @@ def matches(offering: Any, constraints: dict[str, Any]) -> bool:
         if not rank_satisfies(rank, min_tier):
             return False
     # A free-only key cannot call a paid offering.
-    if not getattr(offering, "is_free", False) and not _provider_can_pay(provider, offering):
+    if not getattr(offering, "is_free", False) and not _provider_can_pay(
+        provider,
+        offering,
+        allow_unconfigured=not require_payable,
+    ):
         return False
     return True
 
@@ -343,6 +375,19 @@ def build_chain(session: Any, intent: RouteIntent) -> list[Candidate]:
     # Model pin --------------------------------------------------------
     if intent.pin == PIN_MODEL and intent.target:
         rows = [row for row in _offerings_for_name(intent.target, constraints) if matches(row, constraints)]
+        pinned = _pinned_offering(intent)
+        if pinned is not None and pinned.pk not in {row.pk for row in rows}:
+            # The user explicitly picked this offering (session ``aimodel``).
+            # Keep it in its own chain even when the spend-budget heuristic
+            # rejects it — a key with the default ``budget == -1`` reads as
+            # free-only, so dropping the pick would silently route to an
+            # unrelated provider and surface that provider's stale auth error.
+            serves_target = intent.target in {
+                getattr(pinned, "name", "") or "",
+                getattr(getattr(pinned, "model", None), "name", "") or "",
+            }
+            if serves_target and matches(pinned, constraints, require_payable=False):
+                rows.append(pinned)
         if not rows:
             # The pinned name may be disabled/health-blocked — still offer the
             # exact row so the real error is visible instead of "no candidate",
@@ -351,9 +396,14 @@ def build_chain(session: Any, intent: RouteIntent) -> list[Candidate]:
                 row for row in _offerings_for_name(intent.target, constraints)
                 if getattr(row, "enabled", True) and _cloud_allowed(row, constraints)
             ]
+        ordered = _ordered(rows, constraints, current)
+        if pinned is not None and pinned.pk in {row.pk for row in ordered}:
+            # An explicit pick starts the chain even if the last route points
+            # at a sibling.
+            ordered.sort(key=lambda row: 0 if row.pk == pinned.pk else 1)
         chain = [
             Candidate(row, None, "pinned model")
-            for row in _ordered(rows, constraints, current)
+            for row in ordered
         ]
         if intent.allows_models:
             chain.extend(_model_fallback(constraints, current, exclude=intent.target))

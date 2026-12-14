@@ -307,7 +307,7 @@ class CallScheduler:
         from server.models.tasks.agent_task_call import AgentTaskCall
         from server.models.enums.task_enums import TaskCallStatusDetail, TaskCallStatus
 
-        print("all_required_task_calls_ended", task_call_id)
+        #print("all_required_task_calls_ended", task_call_id)
 
         tc = AgentTaskCall.objects.get(pk=task_call_id)
         policy = CallScheduler._ref_failure_policy(task_call_id)
@@ -368,12 +368,12 @@ class CallScheduler:
         CallScheduler._question_gate_check(task_call_id)
 
         if TaskCallStateMachine.request_approval(task_call_id):
-            print(" # WAIT FOR APPROVAL")
+            #print(" # WAIT FOR APPROVAL")
             CallScheduler._dispatch_auto_review(task_call_id)
             return  # WAIT FOR APPROVAL
 
         if not TaskCallStateMachine.enqueue_after_dependencies(task_call_id):
-            print("# was not queued, maybe some race condition")
+            #print("# was not queued, maybe some race condition")
             return  # was not queued, maybe some race condition
 
         CallScheduler.start_new_taskrun(task_call_id)
@@ -1658,7 +1658,7 @@ class CallScheduler:
         if not run:
             return
         call = run.agent_task_call
-        print("on_taskrun_ended", taskrun_status, run, call)
+        #print("on_taskrun_ended", taskrun_status, run, call)
 
         if taskrun_status == TaskRunStatus.FAILURE:  # Handle retries
             refs_pending = AgentTaskCall.objects.filter(
@@ -1706,10 +1706,10 @@ class CallScheduler:
 
             # --- AFTER_RUN Hooks Dispatch ---
             after_hook_calls = []
-            print(
-                f"DEBUG: Dispatching AFTER_RUN hooks for "
-                f"{run.task_definition_version.name}. {len(after_hooks)} hooks found."
-            )
+            #print(
+            #    f"DEBUG: Dispatching AFTER_RUN hooks for "
+            #    f"{run.task_definition_version.name}. {len(after_hooks)} hooks found."
+            #)
             updated = TaskCallStateMachine.wait_for_hooks(call.pk, taskrun_id)
             if updated:
                 hook_arguments = run
@@ -1787,7 +1787,7 @@ class CallScheduler:
 
         tc = AgentTaskCall.objects.get(pk=task_call_id)
         if tc.taskcall_after_run_hooks.exclude(status=TaskCallStatus.ENDED).exists():
-            print("Not all ended")
+            #print("Not all ended")
             return  # Still waiting for other arguments
         CallScheduler.on_all_on_posthook_ended(task_call_id, last_taskrun_id)
 
@@ -1797,7 +1797,7 @@ class CallScheduler:
         All after-run hooks have finished.  Transition the call to
         ``ENDED_SUCCESS``.
         """
-        print("on_all_on_posthook_ended", task_call_id, last_taskrun_id)
+        #print("on_all_on_posthook_ended", task_call_id, last_taskrun_id)
         if TaskCallStateMachine.succeed(task_call_id, last_taskrun_id):
             CallScheduler._on_taskcall_ended(
                 task_call_id, last_taskrun_id, TaskCallStatusDetail.ENDED_SUCCESS
@@ -1864,7 +1864,7 @@ class CallScheduler:
             taskrun_result_references__pk=task_call_id,
             status=TaskRunStatus.WAITING_RESULTTASKS,
         ).values_list('pk', flat=True)
-        print("parent_run_ids", parent_run_ids)
+        #print("parent_run_ids", parent_run_ids)
         for parent_run_id in parent_run_ids:
             RunScheduler.taskrun_result_reference_ended(
                 parent_run_id, task_call_id, taskcall_status_detail
@@ -1905,11 +1905,11 @@ class CallScheduler:
         if not run:
             pass  # no run to dispatch callbacks from
         elif taskcall_status_detail == TaskCallStatusDetail.ENDED_SUCCESS:
-            print("taskcall_on_success_callbacks")
+            #print("taskcall_on_success_callbacks")
             callback_instances = list(
                 run.task_instance.taskinstances_on_success_callbacks.all().order_by('pk')
             )
-            print("callback_instances", callback_instances)
+            #print("callback_instances", callback_instances)
             if callback_instances:
                 callbacks = []
                 print(

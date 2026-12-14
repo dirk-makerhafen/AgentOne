@@ -284,6 +284,34 @@ class RoutingFixtureTest(TestCase):
         self.assertEqual(names, {self.alpha1.pk, self.alpha2.pk})
         self.assertNotIn(self.beta.pk, names)
 
+    def test_model_pin_keeps_explicit_offering_with_unconfigured_budget(self):
+        """The explicitly picked offering must stay in its own chain.
+
+        ``matches`` treats a paid cloud offering on a key with the default
+        ``budget == -1`` as unpayable.  That is fine for auto routing, but a
+        session that picked this exact offering must still try it: dropping it
+        made the call fall through to unrelated providers and surface their
+        stale ``provider:auth_error``.
+        """
+        provider = ApiProvider.objects.create(name="default-budget", slug="default-budget")
+        key = ApiKey.objects.create(api_provider=provider, key="k-default", enabled=True)
+        paid = self._offering(provider, "Default Budget", "default-budget", rank=40, free=False)
+        self.assertEqual(key.budget, -1)
+        self.assertFalse(matches(paid, {}))
+        self.assertTrue(matches(paid, {}, require_payable=False))
+
+        self._settings(aimodel=paid)
+        runtime = self._runtime()
+        chain = build_chain(runtime, resolve_intent(runtime))
+        self.assertEqual(chain[0].offering.pk, paid.pk)
+
+    def test_free_only_budget_key_does_not_route_paid_offering(self):
+        provider = ApiProvider.objects.create(name="free-only", slug="free-only")
+        ApiKey.objects.create(api_provider=provider, key="k-free", enabled=True, budget=0)
+        paid = self._offering(provider, "Free Only", "free-only", rank=40, free=False)
+        self.assertFalse(matches(paid, {}))
+        self.assertFalse(matches(paid, {}, require_payable=False))
+
     def test_offering_pin_with_provider_failover_includes_siblings(self):
         self._settings(
             aimodel=self.alpha1,
