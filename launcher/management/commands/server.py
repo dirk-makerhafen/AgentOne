@@ -526,6 +526,12 @@ class Command(BaseCommand):
             os.environ["PATH"] = os.pathsep.join(additions + current)
 
     @staticmethod
+    def _celery_log_level(settings):
+        """Configured Celery log level, falling back to WARNING if invalid."""
+        level = str(getattr(settings, 'AGENTONE_CELERY_LOG_LEVEL', 'WARNING') or 'WARNING').upper()
+        return level if level in ('DEBUG', 'INFO', 'WARNING', 'ERROR', 'CRITICAL', 'FATAL') else 'WARNING'
+
+    @staticmethod
     def _celery_worker_command(log_level, settings):
         """Build the worker command with an explicit, platform-safe pool."""
         return [
@@ -555,7 +561,9 @@ class Command(BaseCommand):
         from server.tasks.startup_cleanup import startup_cleanup
         startup_cleanup()
         self.stdout.write(" - Startup cleanup queued...")
-        log_level = "DEBUG"
+        # WARNING by default (AGENTONE_CELERY_LOG_LEVEL): DEBUG also enables
+        # stdlib DEBUG loggers in pool workers (asyncio "Using selector: ...").
+        log_level = self._celery_log_level(settings)
         # Daphne >= 4.2.2 caps WebSocket messages/frames at 1 MiB by default
         # (CVE-2026-44545).  The UI sends whole-view HTML in single frames, so
         # a chat re-render can exceed 1 MiB and kill the socket.

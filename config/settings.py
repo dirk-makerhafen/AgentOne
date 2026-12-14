@@ -227,6 +227,12 @@ AGENTONE_CELERY_POOL = os.environ.get(
     "AGENTONE_CELERY_POOL", "threads" if os.name == "nt" else "prefork"
 )
 AGENTONE_CELERY_CONCURRENCY = int(os.environ.get("AGENTONE_CELERY_CONCURRENCY", "32"))
+# Log level passed to `celery worker|beat -l` by `server run`. WARNING by
+# default: DEBUG flooded the console with per-task/per-pool-worker lines
+# (e.g. asyncio's "Using selector: KqueueSelector" from every spawned pool
+# worker), and even INFO logs task received/succeeded for the 10s tick.
+# Set to INFO or DEBUG (env var or settings_local.py) when tracing dispatch.
+AGENTONE_CELERY_LOG_LEVEL = os.environ.get("AGENTONE_CELERY_LOG_LEVEL", "WARNING").upper()
 
 LANGUAGE_CODE = 'en-us'
 TIME_ZONE = 'UTC'

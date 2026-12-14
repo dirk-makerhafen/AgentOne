@@ -162,7 +162,10 @@ account needs permission to do so). `server run` itself is platform-safe: it
 chdirs to the checkout and prepends the venv's `Scripts` folder to `PATH`, so
 TLS certs and console scripts work under `sc.exe`, and Celery starts with
 `--pool threads` (override via `AGENTONE_CELERY_POOL` /
-`AGENTONE_CELERY_CONCURRENCY`). Pass `--no-restart` to skip the restart
+`AGENTONE_CELERY_CONCURRENCY`). Celery worker/beat run at `WARNING`
+by default (`AGENTONE_CELERY_LOG_LEVEL` in `settings_local.py` or the
+environment; set `INFO`/`DEBUG` for verbose task logs — `DEBUG` also surfaces
+stdlib pool-worker noise such as asyncio's "Using selector: …"). Pass `--no-restart` to skip the restart
 entirely (for example when doing a rolling deploy yourself). Set
 `AGENTONE_UPDATE_CHECK_ENABLED = False` to disable the remote "Check for
 updates" lookup entirely (useful on air-gapped installs). `collectstatic` is

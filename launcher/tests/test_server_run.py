@@ -58,5 +58,23 @@ def test_prepare_runtime_env_fixes_service_cwd_and_path(monkeypatch, tmp_path):
         os.chdir(original)
 
 
+def test_celery_log_level_defaults_to_warning(settings):
+    if hasattr(settings, "AGENTONE_CELERY_LOG_LEVEL"):
+        del settings.AGENTONE_CELERY_LOG_LEVEL
+
+    assert Command._celery_log_level(settings) == "WARNING"
+
+
+def test_celery_log_level_normalizes_and_rejects_garbage(settings):
+    settings.AGENTONE_CELERY_LOG_LEVEL = "info"
+    assert Command._celery_log_level(settings) == "INFO"
+
+    settings.AGENTONE_CELERY_LOG_LEVEL = "chatty"
+    assert Command._celery_log_level(settings) == "WARNING"
+
+    settings.AGENTONE_CELERY_LOG_LEVEL = ""
+    assert Command._celery_log_level(settings) == "WARNING"
+
+
 def test_default_pool_setting_is_valid():
     assert settings.AGENTONE_CELERY_POOL in ("threads", "prefork", "solo", "gevent", "eventlet")

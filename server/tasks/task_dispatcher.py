@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import logging
 from typing import Any, Callable
 
 from celery import shared_task
 from django.db import OperationalError, close_old_connections
+
+logger = logging.getLogger(__name__)
 
 
 def _is_db_gone_away(exc: BaseException) -> bool:
@@ -41,7 +44,7 @@ def _celery_run(
 
     parent_ctx = None
 
-    print("_celery_run", classname, fname, parent_ctx_id)
+    logger.debug("_celery_run %s %s %s", classname, fname, parent_ctx_id)
     try:
         if parent_ctx_id:
             parent_ctx = AgentTaskRun.objects.get(pk=parent_ctx_id)
@@ -72,5 +75,5 @@ def celery_delay(func: Callable[..., Any], *args: Any, **kwargs: Any) -> None:
 
     parent_id = ContextTracker.current.pk if ContextTracker.current else None
     class_name, function_name = func.__qualname__.split(".", 1)
-    print("celery_delay", class_name, parent_id)
+    logger.debug("celery_delay %s %s", class_name, parent_id)
     _celery_run.delay(class_name, function_name, parent_id, *args, **kwargs)

@@ -91,3 +91,4 @@ Uncomment and change only what you need.
 # ---------------------------------------------------------------------------
 # AGENTONE_CELERY_POOL = 'threads'
 # AGENTONE_CELERY_CONCURRENCY = 32
+# AGENTONE_CELERY_LOG_LEVEL = 'WARNING'  # INFO/DEBUG for verbose Celery logs
