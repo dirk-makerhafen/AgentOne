@@ -7,9 +7,11 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 import traceback
 from typing import Any
+from urllib.parse import urlparse
 
 from django.utils import timezone
 from runtime.session.session import Session
@@ -25,7 +27,6 @@ from runtime.llm_errors import (
 )
 from runtime.power import battery_gate_blocked
 from runtime.query_failures import record_query_failure
-import re
 import logging
 logger = logging.getLogger(__name__)
 
@@ -126,6 +127,51 @@ def _get_litellm_model_name(provider: Any, api_model_id: str) -> str:
     if prefix:
         return f"{prefix}/{api_model_id}"
     return f"openai/{api_model_id}"
+
+
+# OpenCode's "Go" lane rejects chat requests that do not carry a stable
+# conversation id in ``x-opencode-session`` ("Request is missing
+# x-opencode-session and cannot be routed efficiently").  LiteLLM contains a
+# matching affinity helper, but it only fires when it both recognises the
+# ``api_base`` and can resolve a session id from its own params — a custom
+# OpenAI-compatible provider row gives no such guarantee.  Sending the header
+# explicitly keeps every OpenCode-shaped endpoint (Zen, Go, inference/go/...)
+# working, whatever URL the catalog row happens to use.
+_AGENTONE_USER_AGENT = "AgentOne/1.0"
+_OPENCODE_HOSTS = ("opencode.ai",)
+
+
+def _conversation_session_id(session: Any, query: Any) -> str | None:
+    """Return a stable id for this conversation (same value on every query).
+
+    Routing and prompt cache affinity are per conversation, so this must be
+    the session's id, not the per-call ``Query`` id.
+    """
+    pk = getattr(getattr(session, "model", None), "pk", None)
+    if pk is None:
+        session_version = getattr(query, "session_version", None)
+        pk = getattr(getattr(session_version, "session", None), "pk", None)
+    return f"agentone-{pk}" if pk is not None else None
+
+
+def _is_opencode_provider(provider: Any) -> bool:
+    """True for the native OpenCode prefix or any opencode.ai endpoint."""
+    prefix = (getattr(provider, "litellm_prefix", "") or "").strip().lower()
+    if prefix in ("opencode", "opencode_go"):
+        return True
+    host = (urlparse((getattr(provider, "url", "") or "").strip()).hostname or "").lower()
+    return any(host == domain or host.endswith(f".{domain}") for domain in _OPENCODE_HOSTS)
+
+
+def _opencode_affinity_headers(provider: Any, session_id: str | None) -> dict[str, str]:
+    """Return the per-conversation headers OpenCode requires, if applicable."""
+    if provider is None or not session_id or not _is_opencode_provider(provider):
+        return {}
+    return {
+        "x-opencode-session": session_id,
+        # Identify the client instead of looking like a generic SDK/HTTP call.
+        "User-Agent": _AGENTONE_USER_AGENT,
+    }
 
 
 def _close_stream(stream: Any | None) -> None:
@@ -331,6 +377,11 @@ def run_streaming_query(
     if tools:
         args["tools"] = tools
         args["tool_choice"] = "auto"
+    affinity_headers = _opencode_affinity_headers(
+        api_provider, _conversation_session_id(session, query)
+    )
+    if affinity_headers:
+        args["extra_headers"] = {**(args.get("extra_headers") or {}), **affinity_headers}
     stream = None
     loop_detected = False
     output_type = None
