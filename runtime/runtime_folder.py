@@ -147,6 +147,10 @@ class RuntimeFolder:
         from pathlib import Path
 
         td = getattr(self.tdv, "task_definition", None)
+        candidates: list[Path] = []
+
+        def _folder_of(candidate: Path) -> Path:
+            return candidate.parent if candidate.suffix or candidate.is_file() else candidate
 
         # Prefer the stored source file path: it points at the exact manifest
         # folder the version was loaded from, regardless of how the (possibly
@@ -156,30 +160,80 @@ class RuntimeFolder:
             path = getattr(td, "path", None)
         if path:
             candidate = Path(str(path)).expanduser()
-            source = candidate.parent if candidate.suffix or candidate.is_file() else candidate
-            if source.is_dir():
-                return source
-            # Fall through to the group-based heuristics below when the
+            source = _folder_of(candidate)
+            if source.is_absolute():
+                candidates.append(source)
+            else:
+                # A relative stored path is anchored at the owning scope,
+                # not at the worker's cwd: workflow registrations made via
+                # an explicit path (``workflows/<domain>/<name>/...``) store
+                # the path relative to the workspace/project root.
+                bases: list[Path] = [Path.cwd()]
+                for owner in (
+                    getattr(td, "parent_workspace", None),
+                    getattr(td, "parent_project", None),
+                ):
+                    root = getattr(owner, "path", "") if owner is not None else ""
+                    if root:
+                        bases.append(Path(str(root)).expanduser())
+                try:
+                    bases.append(Path(self.scope.workflows_dir()).parent)
+                    bases.append(Path(self.scope.workflows_dir()))
+                except Exception:  # pylint: disable=broad-exception-caught
+                    pass
+                bases.append(Path(self.scope.manifest_dir))
+                # "workflows/<id>/workflow.md" against the workflows root.
+                rel = Path(source)
+                if rel.parts and rel.parts[0] == "workflows":
+                    rel = Path(*rel.parts[1:])
+                for base in bases:
+                    candidates.append(base / source)
+                try:
+                    candidates.append(Path(self.scope.workflows_dir()) / rel)
+                except Exception:  # pylint: disable=broad-exception-caught
+                    pass
+            for hit in candidates:
+                if hit.is_dir():
+                    return hit
+            candidates.clear()
+            # Fall through to the scope-based heuristics below when the
             # stored path no longer exists on disk.
 
         if td is None:
             return None
         group = (getattr(td, "group_name", "") or "").strip()
+        name = (getattr(td, "name", "") or "").strip()
         parent_agent = getattr(td, "parent_agent", None)
         parent_project = getattr(td, "parent_project", None)
         parent_workspace = getattr(td, "parent_workspace", None)
         parent_skill = getattr(td, "parent_skill", None)
+
+        # Workflow definitions live under the scope's workflows folder --
+        # ``ScopeRef.workflows_dir()``, which honours a project/workspace
+        # ``workflow_dir`` override -- keyed by the full definition id
+        # (``<domain>/<name>``), not by ``group_name`` (the domain alone).
+        # The install-repo fallback copy is only reachable through here
+        # when the definition folder sits outside the scope's manifest
+        # tree (custom ``workflow_dir``), where no tree SHA exists.
+        scopes: list[ScopeRef] = [self.scope]
         if parent_workspace is not None:
-            try:
-                manifest_dir = parent_workspace.get_agentone_dir().as_posix()
-            except Exception:  # pylint: disable=broad-exception-caught
-                manifest_dir = getattr(parent_workspace, "agentone_dir", "") or ""
-            if manifest_dir:
-                base = Path(manifest_dir).expanduser() / "workflows"
-                candidate = base / group if group else base
-                if candidate.is_dir():
-                    return candidate
-                return base / group if group else base
+            scopes.append(ScopeRef.for_workspace(parent_workspace))
+        if parent_project is not None:
+            scopes.append(ScopeRef.for_project(parent_project))
+        seen_scopes: set[tuple[str, str]] = set()
+        for scope in scopes:
+            key = (str(scope.manifest_dir), str(scope.workflows_dir()))
+            if key in seen_scopes:
+                continue
+            seen_scopes.add(key)
+            for sub in (name, group):
+                if sub:
+                    candidates.append(Path(scope.workflows_dir()) / sub)
+            candidates.append(Path(scope.workflows_dir()))
+        for hit in candidates:
+            if hit.is_dir() and ((hit / "workflow.md").is_file() or (hit / "task.md").is_file()):
+                return hit
+        candidates.clear()
         if parent_agent is not None:
             manifest_dir = getattr(parent_agent, "manifest_dir", "") or ""
             if not manifest_dir:

@@ -5,10 +5,9 @@ from typing import Any
 
 from django.db import models
 from django_enum import EnumField
-from jinja2 import BaseLoader, Environment
 
 from server.models.base_model import BaseModel
-from server.models.content import GenericContent
+from server.models.content import GenericContent, render_template_string
 from server.models.enums.message_enums import (
     MessageContentType,
     MessagePartType,
@@ -17,7 +16,6 @@ from server.models.enums.message_enums import (
 )
 from server.models.queries.response import Response
 from runtime.observable_keys import id_values, relation_key, row_key
-_JINJA_ENV = Environment(loader=BaseLoader())
 
 
 class Message(BaseModel):
@@ -79,7 +77,7 @@ class Message(BaseModel):
             else:
                 raise Exception(f"unknown content type {content_type}")
 
-        if template_data and not isinstance(template_data, GenericContent):
+        if template_data is not None and not isinstance(template_data, GenericContent):
             template_data = GenericContent.from_data(template_data)
 
         return MessagePart.objects.create(
@@ -151,7 +149,7 @@ class MessagePart(BaseModel):
         if self.content_type == MessageContentType.TEMPLATE:
             try:
                 context = self.template_data.get() if self.template_data else {}
-                return _JINJA_ENV.from_string(self.content.get() if self.content else "").render(**context)
+                return render_template_string(self.content.get() if self.content else "", context)
             except Exception as e:
                   return [{"type": "text", "text": f"Error in Template String:{e}\n{self.content.get()}"}]
 

@@ -161,8 +161,10 @@ Registration is lazy and happens on `invoke_task`:
 6. Dispatch on that pinned version.
 
 The TDV `path` points at the definition file inside the folder. Every referenced
-`task.md`/`workflow.md` step is pinned the same way; the root call stores the
-step versions in `__step_tdvs__`.
+`task.md`/`workflow.md` step is pinned the same way, recursively through
+nested workflows; the root call stores the step versions in `__step_tdvs__`,
+keyed by absolute definition id, and step wrappers forward the map into
+nested workflow calls so their steps resolve at run time too.
 
 At run time the folder is extracted on demand into
 
@@ -198,14 +200,16 @@ call = invoke_task(
 The engine adds two reserved arguments itself (`workspace_root`,
 `__step_tdvs__`); they are stripped from the user-facing input list in the UI.
 
-Re-invocation reuses work:
+Re-invocation semantics:
 
 - The root call is looked up on the framework `TaskInstance` (definition
   version, session, session version, arguments).
-- An active or successfully ended call is returned unchanged.
-- A failed, cancelled, stopped or skipped call gets a fresh attempt.
-- Step calls compile deterministically from step ids and resolved inputs, so an
-  interrupted run continues with the calls that already exist.
+- A still-active call is returned unchanged (double-dispatch protection).
+- An ended call — successful or not — is never handed back by an explicit
+  invocation; the next invocation is a fresh run, step tree included.
+- Within one run, step calls are scoped to the root call (`__run__`), so
+  retrying/resuming the same execution continues with its existing calls
+  while a fresh run re-executes every step.
 
 The facade never blocks. If you need the value inside another task, return the
 call (auto-await) or use `call.get_result()`.

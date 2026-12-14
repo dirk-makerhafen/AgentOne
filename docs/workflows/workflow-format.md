@@ -580,6 +580,18 @@ The price is an extra file and a nested result
 (`steps.days.outputs.summaries` is `list[list[path]]`). There is no `flatten`
 yet.
 
+### Relative step targets
+
+A step target may also be given **relative to the containing workflow**:
+a workflow at `timeline/ingest/process_file` can reference a sibling
+definition folder in the same directory with just its name —
+`task: create_summary` resolves to
+`timeline/ingest/process_file/create_summary`. Resolution tries the raw
+target as a full id first, then the target joined onto the containing
+workflow's id, and validation canonicalises the step to the absolute id.
+Nested definitions are pinned recursively at dispatch time, so a
+subworkflow's own steps run from their pinned versions at any depth.
+
 ---
 
 ## 12. Execution and errors

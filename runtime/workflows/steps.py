@@ -150,6 +150,8 @@ def build_wrapper_kwargs(
     workflow_inputs: dict[str, Any],
     workspace_root: str,
     workflow_dir: str,
+    step_tdvs: dict[str, Any] | None = None,
+    run_owner: int | None = None,
 ) -> dict[str, Any]:
     """Build the ``workflow_step`` call arguments for *step*.
 
@@ -184,16 +186,28 @@ def build_wrapper_kwargs(
 
     needs = [_ref_entry(calls[need], []) for need in step.needs]
 
+    scope: dict[str, Any] = {
+        "inputs": workflow_inputs,
+        "workspace_root": workspace_root,
+        "workflow_dir": workflow_dir,
+        "workflow_id": definition.id,
+    }
+    if run_owner is not None:
+        # Scopes this wrapper (and the body it dispatches) to one root
+        # execution: re-compiling the same run resumes these calls, a
+        # new run creates fresh ones.
+        scope[dispatch.RUN_KEY] = int(run_owner)
+    if step_tdvs:
+        # Forward the whole pin map (absolute id -> tdv pk) so a nested
+        # workflow call can pin *its* steps when it compiles.  Without
+        # this only the top workflow's steps resolve at run time.
+        scope["step_tdvs"] = {str(k): int(v) for k, v in step_tdvs.items()}
+
     return {
         "step": step_spec(step),
         "inputs": step.inputs,
         "refs": refs,
-        "scope": {
-            "inputs": workflow_inputs,
-            "workspace_root": workspace_root,
-            "workflow_dir": workflow_dir,
-            "workflow_id": definition.id,
-        },
+        "scope": scope,
         "target_tdv_pk": tdv_pk,
         "__needs__": needs,
     }
@@ -263,18 +277,28 @@ def compile_workflow(
     workflow_inputs: dict[str, Any],
     workspace_root: str,
     workflow_dir: str,
+    run_owner: int | None = None,
 ):
-    """Create every wrapper call plus the collect call; return the collect."""
+    """Create every wrapper call plus the collect call; return the collect.
+
+    ``run_owner`` is the pk of the call executing this workflow; it scopes
+    wrapper reuse to that single execution (see ``dispatch.RUN_KEY``).
+    """
     calls: dict[str, Any] = {}
     for step in topological_order(definition):
         kwargs = build_wrapper_kwargs(
             definition,
             step,
             calls,
-            tdv_pk=step_tdvs.get(step.id),
+            # Pins are keyed by absolute definition id (canonicalised by
+            # validation); fall back to the step id for pins minted
+            # before that scheme (in-flight calls).
+            tdv_pk=step_tdvs.get(step.target or "") or step_tdvs.get(step.id),
             workflow_inputs=workflow_inputs,
             workspace_root=workspace_root,
             workflow_dir=workflow_dir,
+            step_tdvs=step_tdvs,
+            run_owner=run_owner,
         )
         calls[step.id] = dispatch_helper(
             WRAPPER_TASK,
@@ -289,6 +313,8 @@ def compile_workflow(
     collect_kwargs = build_collect_kwargs(
         definition, calls, workflow_inputs=workflow_inputs, workspace_root=workspace_root
     )
+    if run_owner is not None:
+        collect_kwargs[dispatch.RUN_KEY] = int(run_owner)
     return dispatch_helper(
         COLLECT_TASK,
         session=session,

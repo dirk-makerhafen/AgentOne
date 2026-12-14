@@ -60,6 +60,9 @@ def run_task(run: Any, tdv: Any, folder: Path, kwargs: dict[str, Any]) -> Any:
         "outputs": definition.output_types,
         "stdout": "",
         "stderr": "",
+        # Scope parse-call reuse to this body execution (script stdout
+        # alone would otherwise collide across fresh runs).
+        dispatch.RUN_KEY: run.agent_task_call_id,
     }
 
     if definition.type == "script":
@@ -79,8 +82,9 @@ def run_task(run: Any, tdv: Any, folder: Path, kwargs: dict[str, Any]) -> Any:
             duration_s=outcome["duration_s"],
         )
     elif definition.type == "prompt":
-        text = adapters.render_body(definition, values)
-        body_call = adapters.dispatch_prompt(session, text, task=definition)
+        body_call = adapters.dispatch_prompt(
+            session, definition, values, run_owner=run.agent_task_call_id
+        )
         parse_kwargs.update(source=body_call, ok=True, error=None)
     elif definition.type == "agent":
         info = adapters.dispatch_agent(
@@ -137,7 +141,13 @@ def run_workflow(run: Any, tdv: Any, folder: Path, kwargs: dict[str, Any]) -> An
     def resolve_target(target_id: str) -> Definition | None:
         if target_id in pinned:
             return pinned[target_id]
-        loaded = _load_pinned_target(step_tdvs, target_id)
+        loaded = None
+        for candidate in validate.target_candidates(definition, target_id):
+            loaded = _load_pinned_target(step_tdvs, candidate)
+            if loaded is None:
+                loaded = _load_from_snapshot(folder, definition, candidate)
+            if loaded is not None:
+                break
         if loaded is not None:
             pinned[target_id] = loaded
         return loaded
@@ -159,6 +169,10 @@ def run_workflow(run: Any, tdv: Any, folder: Path, kwargs: dict[str, Any]) -> An
         workflow_inputs=workflow_inputs,
         workspace_root=workspace_root.as_posix(),
         workflow_dir=folder.as_posix(),
+        # This call is the owner of the execution being compiled: its fresh
+        # pk scopes step reuse to this run, a retry of this same run
+        # (same call) resumes the wrappers it already created.
+        run_owner=run.agent_task_call_id,
     )
 
 
@@ -166,7 +180,10 @@ def _load_pinned_target(step_tdvs: dict[str, Any], target_id: str) -> Definition
     """Load the definition a step pinned, from its runtime snapshot."""
     from server.models.tasks.task_definition_version import TaskDefinitionVersion
 
-    for tdv_pk in step_tdvs.values():
+    # Fast path: pins minted by dispatch are keyed by absolute definition id.
+    ordered = [step_tdvs[target_id]] if target_id in step_tdvs else []
+    ordered += [pk for key, pk in step_tdvs.items() if key != target_id]
+    for tdv_pk in ordered:
         try:
             tdv = TaskDefinitionVersion.objects.get(pk=int(tdv_pk))
         except (TaskDefinitionVersion.DoesNotExist, TypeError, ValueError):
@@ -176,6 +193,36 @@ def _load_pinned_target(step_tdvs: dict[str, Any], target_id: str) -> Definition
         folder = Path(RuntimeFolder(tdv).ensure_folder())
         definition = _load(folder, tdv)
         return definition
+    return None
+
+
+def _load_from_snapshot(folder: Path, definition: Definition, target_id: str) -> Definition | None:
+    """Load a step target from inside this workflow's runtime snapshot.
+
+    Definition folders nest: a workflow's snapshot tree contains its
+    sub-workflow/task folders, so relative targets (and targets below
+    this workflow's own id) resolve without any pin.  This covers calls
+    dispatched before recursive pinning existed; pinned versions above
+    always win when present.
+    """
+    rels: list[str] = []
+    if definition.id and (target_id == definition.id or target_id.startswith(definition.id + "/")):
+        rel = target_id[len(definition.id):].lstrip("/")
+        if rel:
+            rels.append(rel)
+    rel = target_id[2:] if target_id.startswith("./") else target_id
+    if rel and rel != target_id:
+        rels.append(rel)
+    elif "/" not in target_id:
+        rels.append(target_id)
+    for rel in rels:
+        candidate = Path(folder) / rel
+        if (candidate / "task.md").is_file() or (candidate / "workflow.md").is_file():
+            loaded = load_definition(candidate)
+            loaded.id = target_id if target_id.startswith(f"{definition.id}/") else (
+                f"{definition.id}/{rel}" if definition.id else rel
+            )
+            return loaded
     return None
 
 

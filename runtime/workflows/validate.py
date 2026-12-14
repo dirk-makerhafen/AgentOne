@@ -17,7 +17,7 @@ from runtime.workflows.definitions import (
     TaskDef,
     WorkflowDef,
 )
-from runtime.workflows.errors import WorkflowValidationError
+from runtime.workflows.errors import DefinitionError, WorkflowValidationError
 from runtime.workflows.types import OUTPUT_TYPES, coerce_input, is_known
 
 _ID_SEGMENT_RE = re.compile(r"^[a-z][a-z0-9_]*$")
@@ -173,6 +173,41 @@ def _validate_task_placeholders(definition: TaskDef) -> None:
 # workflow.md
 # ---------------------------------------------------------------------------
 
+def target_candidates(definition: WorkflowDef, target: str) -> list[str]:
+    """Absolute-id candidates for a step target, most specific first.
+
+    A target may be given relative to the containing workflow: a step in
+    ``<domain>/<workflow>`` can reference a sibling definition folder with
+    just ``<name>`` (or ``sub/<name>``) instead of the full id.  The raw
+    target is tried first (backwards compatibility), then the target
+    joined onto the containing workflow's id.
+    """
+    raw = (target or "").strip()
+    candidates = [raw] if raw else []
+    rel = raw[2:] if raw.startswith("./") else raw
+    if definition.id and rel:
+        joined = f"{definition.id}/{rel}"
+        if joined not in candidates:
+            candidates.append(joined)
+    return candidates
+
+
+def _resolve_step_target(
+    definition: WorkflowDef, step: StepDef, resolve: Resolver
+) -> Definition | None:
+    """Resolve a step target, canonicalising ``step.target`` to its id."""
+    for candidate in target_candidates(definition, step.target or ""):
+        try:
+            target = resolve(candidate)
+        except (DefinitionError, WorkflowValidationError):
+            continue
+        if target is not None:
+            if target.id:
+                step.target = target.id
+            return target
+    return None
+
+
 def validate_workflow(definition: WorkflowDef, resolve: Resolver) -> None:
     """Validate a parsed ``workflow.md``.
 
@@ -202,7 +237,7 @@ def validate_workflow(definition: WorkflowDef, resolve: Resolver) -> None:
         if step.kind == "gate":
             _validate_gate_shape(definition, step)
             continue
-        target = resolve(step.target or "")
+        target = _resolve_step_target(definition, step, resolve)
         if target is None:
             raise WorkflowValidationError(
                 f"{definition.file}: step {step.id!r} cannot resolve {step.target!r}"

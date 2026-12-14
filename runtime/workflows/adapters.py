@@ -8,9 +8,17 @@
 
 Nothing here blocks: prompt and agent dispatch a child call and return it so
 the run enters ``WAITING_RESULTTASKS``.
+
+Prompt/agent bodies are *not* rendered here.  They are stored as
+``TEMPLATE`` message parts (raw body + values as ``template_data``) and
+rendered downstream when the LLM payload is built, so the body and each
+distinct values dict are content-addressed ``GenericContent`` rows that
+deduplicate across steps/runs instead of one freshly rendered string per
+execution.
 """
 from __future__ import annotations
 
+import json
 import os
 import secrets
 import string
@@ -24,7 +32,7 @@ from typing import Any
 
 from runtime.workflows import dispatch, registry, templating
 from runtime.workflows.definitions import TaskDef
-from runtime.workflows.errors import DefinitionError
+from runtime.workflows.errors import DefinitionError, WorkflowValidationError
 from runtime.workflows.types import render_env_value
 
 _SHEBANG = {
@@ -44,9 +52,38 @@ def base_values(task: TaskDef, values: dict[str, Any], folder: Path) -> dict[str
     return merged
 
 
-def render_body(task: TaskDef, values: dict[str, Any]) -> str:
-    """Render the Jinja2 body of a ``prompt``/``agent`` task."""
-    return templating.render_body(task.body, values, name=str(task.file))
+def _template_data(values: dict[str, Any]) -> dict[str, Any]:
+    """Return *values* as a JSON-safe dict for ``template_data`` storage.
+
+    ``GenericContent.from_data`` serialises with ``json.dumps`` (no
+    ``default=``), so non-JSON values (``Path``, tuples, …) are normalised
+    here first.  Structured values (lists/dicts) stay structured so body
+    loops/conditionals still work at render time.
+    """
+    return json.loads(json.dumps(values, default=str, sort_keys=True))
+
+
+def template_part(task: TaskDef, values: dict[str, Any]) -> dict[str, Any]:
+    """Build the ``TEMPLATE`` message part for a ``prompt``/``agent`` body.
+
+    The body stays raw and *values* ride along as ``template_data``; both
+    are deduplicated by content hash downstream.  Rendering is deferred,
+    so the strict-undefined check that ``templating.render_body`` used to
+    perform at dispatch is replaced by a used-names check: every variable
+    the body references must be present in *values*.
+    """
+    used = templating.used_names(task.body)
+    if used is not None:
+        missing = sorted(used - set(values))
+        if missing:
+            raise WorkflowValidationError(
+                f"{task.file}: undefined variable(s) in body: {', '.join(missing)}"
+            )
+    return {
+        "content": task.body,
+        "content_type": "template",
+        "template_data": _template_data(values),
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -142,19 +179,31 @@ def _as_text(value: Any) -> str:
 # prompt
 # ---------------------------------------------------------------------------
 
-def dispatch_prompt(session: Any, text: str, *, task: TaskDef):
-    """Dispatch one ``call_llm_direct`` call and return it."""
+def dispatch_prompt(session: Any, task: TaskDef, values: dict[str, Any], *, run_owner: int | None = None):
+    """Dispatch one ``call_llm_direct`` call and return it.
+
+    ``run_owner`` (the body call executing this prompt) is carried as the
+    instance key, not as a call input — ``call_llm_direct`` accepts no
+    extra arguments.  It scopes reuse to one execution of the body call:
+    a fresh run gets a fresh LLM call, a retry of the same body run
+    resumes the existing one.
+    """
     tdv = registry.internal_task_version("call_llm_direct")
     if tdv is None:
         raise DefinitionError(
             "task 'call_llm_direct' is not registered; cannot run prompt task "
             f"{task.id!r}"
         )
+    part = template_part(task, values)
     return dispatch.dispatch_pinned(
         tdv,
         session=session,
         task_id=f"prompt:{task.id}",
-        inputs={"messages": [{"role": "user", "content": text}], "model_name": None},
+        inputs={
+            "messages": [{"role": "user", "content": part["content"], "template_data": part["template_data"]}],
+            "model_name": None,
+        },
+        instance_key={dispatch.RUN_KEY: run_owner} if run_owner is not None else None,
     )
 
 
@@ -212,11 +261,10 @@ def dispatch_agent(
         )
     working_dir = Path(workspace_root).as_posix()
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
-    instruction = render_body(task, {**values, "task_dir": Path(folder).as_posix()})
     parts = [
         f"It is now {now}, your working dir is '{working_dir}'.\n",
         _AGENT_CONTRACT + "\n\n",
-        instruction,
+        template_part(task, {**values, "task_dir": Path(folder).as_posix()}),
     ]
     call = child.add_user_message(parts)
     return {"call": call, "child_session_pk": child.model.pk}

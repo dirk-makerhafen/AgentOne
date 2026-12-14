@@ -20,6 +20,13 @@ from runtime.workflows.types import TypeMismatch, coerce_input
 STEP_TDV_KEY = "__step_tdvs__"
 WORKSPACE_ROOT_KEY = "workspace_root"
 
+#: Discriminator forwarded into step/body calls: the pk of the owning
+#: (root) call.  It scopes call reuse to one execution of a workflow —
+#: re-compiling the *same* run (retry/resume) reuses its step calls,
+#: while a fresh root run gets fresh step calls even when every other
+#: argument is identical.
+RUN_KEY = "__run__"
+
 #: Call statuses that block reuse of an existing root/step call.
 _FAILED_DETAILS = (
     "ENDED_FAILURE_EXCEPTION",
@@ -74,6 +81,11 @@ def invoke_task(
         task_id=definition.id,
         inputs=call_kwargs,
         timeout=getattr(definition, "timeout", None) if isinstance(definition, TaskDef) else None,
+        # An explicit invocation is a request to run the definition
+        # again: once a previous call has ended it must not be handed
+        # back as a fresh result.  A still-active call is reused, so a
+        # double dispatch of the same request stays idempotent.
+        reuse_ended=False,
     )
 
 
@@ -107,18 +119,34 @@ def _prepare_workflow(
 
     validate.validate_workflow(definition, resolve_target)
 
+    # Pin the whole definition tree, not just the top workflow's steps:
+    # a nested workflow runs in its own call and needs its steps' versions
+    # too.  Pins are keyed by absolute definition id and forwarded through
+    # the step wrappers (see steps.build_wrapper_kwargs), so every nested
+    # ``run_workflow`` finds its targets by name regardless of nesting.
     pinned: dict[str, int] = {}
-    for step in definition.steps:
-        if step.kind == "gate":
-            continue
-        target_id = step.target or ""
-        if target_id not in cache:
-            raise WorkflowValidationError(
-                f"{definition.file}: step {step.id!r} cannot resolve {target_id!r}"
-            )
-        target_definition, scope = cache[target_id]
-        tdv = register(target_definition, scope)
-        pinned[step.id] = tdv.pk
+    visiting: set[str] = set()
+
+    def pin_tree(workflow: WorkflowDef) -> None:
+        for step in workflow.steps:
+            if step.kind == "gate":
+                continue
+            target_id = step.target or ""
+            if target_id not in cache:
+                raise WorkflowValidationError(
+                    f"{workflow.file}: step {step.id!r} cannot resolve {target_id!r}"
+                )
+            target_definition, scope = cache[target_id]
+            tdv = register(target_definition, scope)
+            pinned[target_definition.id or target_id] = tdv.pk
+            if isinstance(target_definition, WorkflowDef):
+                nested_id = target_definition.id or target_id
+                if nested_id not in visiting:
+                    visiting.add(nested_id)
+                    validate.validate_workflow(target_definition, resolve_target)
+                    pin_tree(target_definition)
+
+    pin_tree(definition)
     return pinned
 
 
@@ -177,8 +205,22 @@ def dispatch_pinned(
     max_subtask_error_rate: int | None = None,
     timeout: int | None = None,
     instance_options: dict[str, Any] | None = None,
+    instance_key: dict[str, Any] | None = None,
+    reuse_ended: bool = True,
 ):
-    """Create (or reuse) and dispatch a call on an already pinned version."""
+    """Create (or reuse) and dispatch a call on an already pinned version.
+
+    ``instance_key`` overrides the args that identify the ``TaskInstance``.
+    ``map`` steps use one stable key for every item, so all item calls share a
+    single instance and ``limit_per_instance_parallel_runs`` governs the whole
+    batch.  Without it (the normal case) the call inputs identify the instance,
+    which is what gives distinct steps their own instances.
+
+    ``reuse_ended=False`` (top-level ``invoke_task``) never hands back an
+    already-ended call — an explicit invocation after completion is a new
+    run.  Internal step dispatch keeps the default so re-compiling or
+    retrying the *same* run resumes its existing calls.
+    """
     from server.models.enums.task_enums import TaskCallStatus
     from server.models.tasks.task_instance import TaskInstance
 
@@ -186,14 +228,15 @@ def dispatch_pinned(
     if timeout is not None:
         options.setdefault("time_limit", int(timeout))
 
+    shared = instance_key is not None
     session_version = session.get_version_model()
     instance = TaskInstance.get_or_create(
         task_definition=tdv,
         session_version=session_version,
-        kwargs=dict(inputs),
+        kwargs=dict(instance_key if shared else inputs),
         **options,
     )
-    call = find_existing_call(instance, inputs)
+    call = find_existing_call(instance, inputs, scan_all=shared, reuse_ended=reuse_ended)
     if call is None:
         call = instance.create_call(
             kwargs=dict(inputs),
@@ -205,25 +248,37 @@ def dispatch_pinned(
     return call
 
 
-def find_existing_call(instance: Any, kwargs: dict[str, Any]):
+def find_existing_call(
+    instance: Any, kwargs: dict[str, Any], *, scan_all: bool = False, reuse_ended: bool = True
+):
     """Return the newest reusable call for *instance* and *kwargs*, or ``None``.
 
     Re-invocation reuses an active or successfully ended call so a retried or
     double-clicked dispatch resumes instead of repeating side effects.  A
-    failed/skipped call is never reused — it gets a fresh attempt.
+    failed/skipped call is never reused — it gets a fresh attempt.  With
+    ``reuse_ended=False`` only a still-active call is reused; an ended call
+    (successful or not) is skipped so the caller starts a fresh attempt.
+
+    A shared ``map`` instance holds one call per item, so ``scan_all`` widens
+    the lookup past the small window used for single-call instances.
     """
+    from server.models.enums.task_enums import TaskCallStatus
     from server.models.tasks.agent_task_call import AgentTaskCall
 
     arguments_json, _ = AgentTaskCall.create_call_arguments_json(dict(kwargs))
     candidates = (
         AgentTaskCall.objects.filter(task_instance=instance)
         .order_by("-pk")
-        .only("pk", "carguments_json", "status_detail")
+        .only("pk", "carguments_json", "status", "status_detail")
     )
-    for candidate in candidates[:20]:
+    if not scan_all:
+        candidates = candidates[:20]
+    for candidate in candidates:
         if candidate.carguments_json != arguments_json:
             continue
         if candidate.status_detail in _FAILED_DETAILS:
+            continue
+        if not reuse_ended and candidate.status == TaskCallStatus.ENDED:
             continue
         return AgentTaskCall.objects.get(pk=candidate.pk)
     return None

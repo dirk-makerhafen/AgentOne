@@ -63,7 +63,7 @@ def workflow_step(
         tdv,
         session=_session,
         task_id=f"workflow:{step['target']}:{step['id']}",
-        inputs={**rendered, dispatch.WORKSPACE_ROOT_KEY: scope["workspace_root"]},
+        inputs=_dispatch_inputs(rendered, scope),
         instance_options=options,
         timeout=step.get("timeout"),
     )
@@ -99,6 +99,17 @@ def _dispatch_map(
 
     tdv = _task_version(target_tdv_pk)
     element_name = step.get("as") or ""
+    # Every item is a call on ONE shared instance, keyed by this map step.
+    # ``limit_per_instance_parallel_runs`` then governs the whole batch: the
+    # scheduler admits at most ``concurrency`` runs per instance.  Without a
+    # shared instance each item gets its own instance and the limit never
+    # applies (there is only ever one run per item instance).
+    instance_key = {
+        "__workflow_map__": (
+            f"{scope.get('workflow_id') or ''}:{step['id']}"
+            f":{scope.get(dispatch.RUN_KEY) or ''}"
+        )
+    }
     calls = []
     for index, element in enumerate(value):
         item_lookup = _make_lookup({}, scope, element_name=element_name, element=element)
@@ -109,8 +120,9 @@ def _dispatch_map(
                 tdv,
                 session=_session,
                 task_id=f"workflow:{step['target']}:{step['id']}[{index}]",
-                inputs={**item_inputs, dispatch.WORKSPACE_ROOT_KEY: scope["workspace_root"]},
+                inputs=_dispatch_inputs(item_inputs, scope),
                 instance_options=_instance_options(step),
+                instance_key=instance_key,
                 timeout=step.get("timeout"),
             )
         )
@@ -158,6 +170,9 @@ def _dispatch_gate(
     kwargs = gates.gate_call_kwargs(definition, title, instructions, step_id=step["id"])
     kwargs["workflow_id"] = scope.get("workflow_id") or ""
     kwargs["workspace_root"] = scope.get("workspace_root") or ""
+    if scope.get(dispatch.RUN_KEY) is not None:
+        # A gate must be asked again on every fresh run.
+        kwargs[dispatch.RUN_KEY] = scope[dispatch.RUN_KEY]
 
     return steps.dispatch_helper(
         steps.GATE_TASK,
@@ -170,6 +185,19 @@ def _dispatch_gate(
 # ---------------------------------------------------------------------------
 # helpers
 # ---------------------------------------------------------------------------
+
+def _dispatch_inputs(rendered: dict[str, Any], scope: dict[str, Any]) -> dict[str, Any]:
+    """Call inputs for a step body, forwarding the pin map for nested workflows."""
+    inputs = {**rendered, dispatch.WORKSPACE_ROOT_KEY: scope["workspace_root"]}
+    if scope.get("step_tdvs"):
+        inputs[dispatch.STEP_TDV_KEY] = scope["step_tdvs"]
+    if scope.get(dispatch.RUN_KEY) is not None:
+        # Scope the body call to this root execution so a fresh run does
+        # not reuse the previous run's body calls.  A nested workflow
+        # re-scopes its own steps to its own call pk when it compiles.
+        inputs[dispatch.RUN_KEY] = scope[dispatch.RUN_KEY]
+    return inputs
+
 
 def _task_version(tdv_pk: Any) -> Any:
     from server.models.tasks.task_definition_version import TaskDefinitionVersion

@@ -7,14 +7,12 @@ from typing import Any
 from cachetools import LRUCache
 from django.db import models
 from django_enum import EnumField
-from jinja2 import BaseLoader, Environment
 
 from server.models.base_model import BaseModel
-from server.models.content import GenericContent, IMAGE_TOKEN_ESTIMATE, resolve_generic_content_refs
+from server.models.content import GenericContent, IMAGE_TOKEN_ESTIMATE, render_template_string, resolve_generic_content_refs
 from server.models.enums.message_enums import MessageContentType, MessagePartType, MessageRole
 from runtime.observable_keys import id_values, relation_key, row_key
 
-_JINJA_ENV = Environment(loader=BaseLoader())
 cache = LRUCache(maxsize=100000)
 
 
@@ -188,7 +186,7 @@ class QueryMessagePart(BaseModel):
         if content_type == MessageContentType.TEMPLATE:
             try:
                 context = template_data.get() if template_data else {}
-                text = _JINJA_ENV.from_string(content.get()).render(**context)
+                text = render_template_string(content.get(), context)
                 return [{"type": "text", "text": text}]
             except Exception as e:
                 if fail_on_error:

@@ -392,7 +392,7 @@ def call_llm_direct(
         for msg in messages:
             query.add_message(
                 role=msg["role"],
-                content_type=MessageContentType.TEMPLATE if msg.get("template_data", None) else MessageContentType.TEXT,
+                content_type=MessageContentType.TEMPLATE if msg.get("template_data", None) is not None else MessageContentType.TEXT,
                 content=msg["content"],
                 template_data=msg.get("template_data", None)
             )
@@ -573,7 +573,7 @@ def _normalize_input(messages: str | list[str] | list[dict]) -> list[dict]:
                 normalized_data = {"role": role, "content": content}
                 
                 template_data = msg.get("template_data", None)
-                if template_data:
+                if template_data is not None:
                     normalized_data["template_data"] = template_data
 
                 normalized.append(normalized_data)

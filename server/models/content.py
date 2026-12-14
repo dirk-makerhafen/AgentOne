@@ -9,8 +9,40 @@ from typing import Any
 
 from django.db import models
 from django_enum import EnumField
+from jinja2 import BaseLoader
+from jinja2.sandbox import SandboxedEnvironment
 
 from server.models.observables import ObservableMixin
+
+
+def _template_finalize(value: Any) -> str:
+    """Render a ``{{ ... }}`` interpolation the workflow way.
+
+    Mirrors ``runtime.workflows.types.stringify`` (the finalize used for
+    ``task.md`` prompt/agent bodies): ``None`` → ``""``, bools lowercase,
+    lists/dicts → JSON.  Kept here so every ``TEMPLATE`` message part renders
+    its interpolations identically wherever it is rendered (LLM payload,
+    chat/history rendering).
+    """
+    if value is None:
+        return ""
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, (list, tuple, dict)):
+        return json.dumps(value, ensure_ascii=False, default=str)
+    return str(value)
+
+
+# Shared environment for ``TEMPLATE`` message parts.  Sandboxed like the
+# workflow body environment, but deliberately *not* ``StrictUndefined``:
+# system prompts are stored as ``TEMPLATE`` parts with empty data, and a
+# leftover ``{{ ... }}`` in prose must render empty, not fail the turn.
+_TEMPLATE_ENV = SandboxedEnvironment(loader=BaseLoader(), finalize=_template_finalize)
+
+
+def render_template_string(template: str, context: Any) -> str:
+    """Render a ``TEMPLATE`` part's content with its template data."""
+    return _TEMPLATE_ENV.from_string(template).render(**(context or {}))
 
 
 # Context-budget estimate for a single image part.  Providers bill per image

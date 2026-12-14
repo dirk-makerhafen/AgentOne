@@ -213,17 +213,22 @@ call = invoke_task(
 - Unknown inputs, missing required inputs and type mismatches are authoring
   errors and are raised before any call exists.
 
-### Re-invocation reuses work
+### Re-invocation and reuse
 
-The root call is looked up on the framework `TaskInstance` (definition version,
-session, session version, arguments). If a matching call is **active** or
-**ended successfully**, it is returned unchanged. A failed, cancelled, stopped
-or skipped call gets a fresh attempt.
+An explicit `invoke_task` is a request to run the definition, so it never
+hands back an already-ended call: once a previous run has ended (successfully
+or not), the next invocation creates and dispatches a fresh run — including
+its whole step tree. This is what makes "run it again" from a chat session
+(or cron) actually re-execute instead of returning the last result.
 
-The same applies to step calls: they are compiled deterministically from step
-ids and resolved inputs, so re-dispatching an interrupted run continues with
-the calls that already exist. Explicit replay/force options belong to the UI,
-not to the definition.
+While a call is still **active**, a repeated dispatch of the same request
+returns the same call, so a double-click or retried dispatch stays idempotent.
+
+Inside one run, step calls are scoped to that run's root call: retrying or
+resuming the *same* execution reuses its existing wrapper/body calls instead
+of repeating side effects, while a fresh run gets fresh calls throughout.
+
+Explicit replay/force options belong to the UI, not to the definition.
 
 ---
 

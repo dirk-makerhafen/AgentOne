@@ -201,7 +201,7 @@ def register(definition: Definition, scope: ScopeRef) -> TaskDefinitionVersion:
         task_type=TaskType.TASK,
         task_execution_mode=execution_mode(definition),
         bound=False,
-        path=definition.file.as_posix(),
+        path=Path(definition.file).resolve().as_posix(),
         commit=commit,
         time_limit=getattr(definition, "timeout", None) if definition.kind == "task" else None,
         max_retries=0,

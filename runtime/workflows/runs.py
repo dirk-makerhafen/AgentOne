@@ -20,7 +20,7 @@ from runtime.workflows import dispatch
 from runtime.workflows.errors import DefinitionError
 
 #: Argument keys the engine adds itself; they are not user inputs.
-RESERVED_ARGUMENTS = (dispatch.WORKSPACE_ROOT_KEY, dispatch.STEP_TDV_KEY)
+RESERVED_ARGUMENTS = (dispatch.WORKSPACE_ROOT_KEY, dispatch.STEP_TDV_KEY, dispatch.RUN_KEY)
 
 
 class RunError(Exception):

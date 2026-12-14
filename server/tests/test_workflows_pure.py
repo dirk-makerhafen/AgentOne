@@ -308,6 +308,30 @@ steps:
         validate.validate_workflow(definition, fake_resolver(tasks))
 
 
+def test_relative_step_target_resolves_against_containing_workflow(tmp_path):
+    """A sibling folder can be referenced by bare name; validation canonicalises it."""
+    find = make_task(
+        tmp_path,
+        "demo/run/find",
+        """
+type: script
+output:
+  type: str
+""",
+        "echo x",
+    )
+    definition = build_workflow(
+        tmp_path,
+        """
+steps:
+  - id: find
+    task: find
+""",
+    )
+    validate.validate_workflow(definition, fake_resolver({"demo/run/find": find}))
+    assert definition.step_by_id("find").target == "demo/run/find"
+
+
 def test_map_without_as_is_rejected(tmp_path):
     tasks = base_tasks(tmp_path)
     definition = build_workflow(

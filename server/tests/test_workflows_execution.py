@@ -15,8 +15,13 @@ from django.test import TestCase
 
 from registry.install_repo import InstallRepo
 from registry.loader.load_scripts_manifest import load_scripts_manifest
+from runtime.session.messages import normalize_messages
 from runtime.tasks.call_scheduler import CallScheduler
-from runtime.workflows import dispatch, registry
+from runtime.workflows import adapters, dispatch, registry
+from runtime.workflows.errors import WorkflowValidationError
+from runtime.workflows.parser import load_definition
+from runtime.workflows.templating import render_body as workflow_render_body
+from server.models.content import render_template_string
 from server.models.agents.agent import AgentModel
 from server.models.agents.agent_version import AgentVersionModel
 from server.models.enums.task_enums import TaskCallStatus, TaskCallStatusDetail
@@ -217,6 +222,52 @@ steps:
         self.assertEqual(
             result["step_counts"],
             {"succeeded": 3, "failed": 0, "skipped": 0, "cancelled": 0},
+        )
+
+    def test_map_items_share_one_instance_so_concurrency_applies(self):
+        self.write_find()
+        self.write_create()
+        self.write_definition(
+            "demo/sequential",
+            "workflow",
+            """
+type: workflow
+outputs:
+  files:
+    type: list[path]
+    description: created files
+    from: "{{ steps.create.output }}"
+""",
+            """
+```yaml
+steps:
+  - id: find
+    task: demo/find
+  - id: create
+    task: demo/create
+    map: "{{ steps.find.output }}"
+    as: raw_file
+    concurrency: 1
+    inputs:
+      raw_file: "{{ raw_file }}"
+```
+""",
+        )
+
+        call = self.run_definition("demo/sequential")
+        call.refresh_from_db()
+        self.assertEqual(call.status_detail, TaskCallStatusDetail.ENDED_SUCCESS)
+
+        item_calls = AgentTaskCall.objects.filter(task_definition__name="demo/create")
+        self.assertEqual(item_calls.count(), 2)
+        # A map step's items must be calls on one shared TaskInstance; that is
+        # what makes ``limit_per_instance_parallel_runs`` (= concurrency) bind.
+        self.assertEqual(
+            item_calls.values("task_instance_id").distinct().count(), 1
+        )
+        self.assertEqual(
+            set(item_calls.values_list("limit_per_instance_parallel_runs", flat=True)),
+            {1},
         )
 
     def test_when_false_skips_step_and_dependents(self):
@@ -500,10 +551,9 @@ steps:
         with self.assertRaises(Exception):
             self.run_definition("demo/create", raw_file="a.md", nope=1)
 
-    def test_reinvocation_reuses_the_existing_call(self):
-        self.write_find()
+    def _write_simple_workflow(self, find_id="demo/find", workflow_id="demo/simple"):
         self.write_definition(
-            "demo/simple",
+            workflow_id,
             "workflow",
             """
 type: workflow
@@ -513,25 +563,73 @@ outputs:
     description: files
     from: "{{ steps.find.output }}"
 """,
-            """
+            f"""
 ```yaml
 steps:
   - id: find
-    task: demo/find
+    task: {find_id}
 ```
 """,
         )
-        first = self.run_definition("demo/simple")
-        second = self.run_definition("demo/simple")
-        self.assertEqual(first.pk, second.pk)
 
-        # The whole tree is reused, not recompiled.
+    def test_reinvocation_after_success_runs_fresh(self):
+        """A second explicit invocation in the same session re-executes.
+
+        Regression: ``invoke_task`` used to hand back the ended-success
+        call for identical arguments, so "run it again" in a chat
+        returned the previous run's result without running anything.
+        """
+        self.write_definition(
+            "demo/count",
+            "task",
+            """
+type: script
+output:
+  type: list[path]
+  description: files
+""",
+            'printf \'x\\n\' >> "$WORKSPACE_ROOT/count.txt"\n'
+            'printf \'["a.md", "b.md"]\\n\'',
+        )
+        self._write_simple_workflow(find_id="demo/count", workflow_id="demo/counted")
+        first = self.run_definition("demo/counted")
+        second = self.run_definition("demo/counted")
+        self.assertNotEqual(first.pk, second.pk)
+        for call in (first, second):
+            result = self.result_of(call)
+            self.assertTrue(result["ok"], result)
+            self.assertEqual(result["outputs"]["files"], ["a.md", "b.md"])
+
+        # The script body really ran twice, with a fresh step tree.
+        count_file = Path(self._tmp / "vault" / "count.txt")
+        self.assertEqual(count_file.read_text(encoding="utf-8").splitlines(), ["x", "x"])
         self.assertEqual(
             AgentTaskCall.objects.filter(
                 session=self.session_model, task_definition__name="workflow_step"
             ).count(),
-            1,
+            2,
         )
+
+    def test_active_call_is_reused_on_double_dispatch(self):
+        """Re-invoking while the previous call is still active is idempotent."""
+        self.write_find()
+        self._write_simple_workflow()
+
+        def _noop(func, *args, **kwargs):
+            return None
+
+        with mock.patch("server.tasks.task_dispatcher.celery_delay", _noop), mock.patch(
+            "server.models.tasks.agent_task_run.celery_delay", _noop
+        ):
+            first = dispatch.invoke_task(
+                "demo/simple", session=self.session, workspace_root=self._tmp / "vault"
+            )
+            second = dispatch.invoke_task(
+                "demo/simple", session=self.session, workspace_root=self._tmp / "vault"
+            )
+        self.assertEqual(first.pk, second.pk)
+        first.refresh_from_db()
+        self.assertNotEqual(first.status, TaskCallStatus.ENDED)
 
     def test_editing_a_definition_mints_a_new_version(self):
         self.write_find()
@@ -594,6 +692,93 @@ steps:
             name="demo/ids", parent_workspace=self.workspace
         )
         self.assertEqual(definition.group_name, "demo")
+
+    def test_custom_workflow_dir_definition_runs(self):
+        # A workspace ``workflow_dir`` override puts definitions outside the
+        # manifest tree (``<workspace>/workflows`` instead of
+        # ``<workspace>/.agentone/workflows``), so no install-repo tree SHA
+        # exists and RuntimeFolder must fall back to the on-disk source
+        # folder under ``workflows_dir() / <full definition id>``.
+        WorkspaceModel.objects.filter(pk=self.workspace.pk).update(workflow_dir="workflows")
+        self.workspace.refresh_from_db()
+        folder = Path(self.workspace.path) / "workflows" / "demo" / "custom"
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "task.md").write_text(
+            "---\n"
+            "type: script\n"
+            "output:\n"
+            "  type: str\n"
+            "  description: text\n"
+            "---\n"
+            "printf 'custom-ok\\n'\n"
+        )
+        call = self.run_definition("demo/custom")
+        call.refresh_from_db()
+        self.assertEqual(call.status_detail, TaskCallStatusDetail.ENDED_SUCCESS)
+        result = self.result_of(call)
+        self.assertTrue(result["ok"], result)
+        self.assertEqual(result["outputs"]["result"], "custom-ok")
+
+    def test_nested_workflow_with_relative_step_target_runs(self):
+        # demo/outer -> demo/inner (nested workflow step) -> sibling task
+        # referenced by bare name.  Regression: pinning used to cover only
+        # the top workflow's steps, so the nested run failed validation
+        # with "step ... cannot resolve ...".
+        self.write_definition(
+            "demo/inner/find",
+            "task",
+            """
+type: script
+output:
+  type: str
+  description: text
+""",
+            "printf 'hello\\n'",
+        )
+        self.write_definition(
+            "demo/inner",
+            "workflow",
+            """
+type: workflow
+outputs:
+  text:
+    type: str
+    description: text
+    from: "{{ steps.findstage.output }}"
+""",
+            """
+```yaml
+steps:
+  - id: findstage
+    task: find
+```
+""",
+        )
+        self.write_definition(
+            "demo/outer",
+            "workflow",
+            """
+type: workflow
+outputs:
+  text:
+    type: str
+    description: text
+    from: "{{ steps.inner.output }}"
+""",
+            """
+```yaml
+steps:
+  - id: inner
+    workflow: demo/inner
+```
+""",
+        )
+        call = self.run_definition("demo/outer")
+        call.refresh_from_db()
+        self.assertEqual(call.status_detail, TaskCallStatusDetail.ENDED_SUCCESS)
+        result = self.result_of(call)
+        self.assertTrue(result["ok"], result)
+        self.assertEqual(result["outputs"]["text"], "hello")
 
 
 class GateWorkflowTests(WorkflowExecutionFixture):
@@ -671,3 +856,129 @@ steps:
         result = self.result_of(root)
         self.assertTrue(result["ok"], result)
         self.assertEqual(result["outputs"]["decision"], "approve")
+
+
+class TemplateBodyDispatchTests(WorkflowExecutionFixture):
+    """Prompt/agent bodies dispatch as TEMPLATE parts, not rendered text."""
+
+    BODY = "Hi {{ name }} flag={{ flag }} files={{ files }} none={{ nothing }}{% for f in files %} {{ f }}{% endfor %}"
+    VALUES = {"name": "Ada", "flag": True, "files": ["a.md"], "nothing": None}
+    RENDERED = 'Hi Ada flag=true files=["a.md"] none= a.md'
+
+    def _load_task(self, definition_id, kind_frontmatter, body):
+        folder = self.write_definition(definition_id, "task", kind_frontmatter, body)
+        definition = load_definition(folder)
+        definition.id = definition_id
+        return definition
+
+    def test_prompt_dispatch_passes_raw_body_and_template_data(self):
+        task = self._load_task("demo/greet", "type: prompt", self.BODY)
+        with mock.patch.object(adapters.registry, "internal_task_version", return_value=object()), \
+                mock.patch.object(adapters.dispatch, "dispatch_pinned", return_value="body-call") as pinned:
+            result = adapters.dispatch_prompt(
+                self.session, task, dict(self.VALUES), run_owner=42
+            )
+        self.assertEqual(result, "body-call")
+        inputs = pinned.call_args.kwargs["inputs"]
+        message = inputs["messages"][0]
+        # Raw body + data, not a rendered string: downstream GenericContent
+        # storage dedups both across executions.
+        self.assertEqual(message["content"], self.BODY)
+        self.assertEqual(message["template_data"], self.VALUES)
+        self.assertEqual(
+            render_template_string(message["content"], message["template_data"]),
+            self.RENDERED,
+        )
+        self.assertEqual(
+            workflow_render_body(self.BODY, self.VALUES), self.RENDERED
+        )
+
+    def test_prompt_dispatch_missing_variable_fails_before_dispatch(self):
+        task = self._load_task("demo/greet", "type: prompt", self.BODY)
+        with mock.patch.object(adapters.registry, "internal_task_version", return_value=object()), \
+                mock.patch.object(adapters.dispatch, "dispatch_pinned") as pinned:
+            with self.assertRaises(WorkflowValidationError):
+                adapters.dispatch_prompt(self.session, task, {"name": "Ada"})
+        pinned.assert_not_called()
+
+    def test_agent_dispatch_sends_template_part(self):
+        from types import SimpleNamespace
+
+        task = self._load_task("demo/doer", "type: agent", self.BODY)
+        sent = {}
+
+        class FakeChild:
+            model = SimpleNamespace(pk=999)
+
+            def add_user_message(self, spec):
+                sent["spec"] = spec
+                return "child-call"
+
+        fake_session = SimpleNamespace(
+            agent=SimpleNamespace(name="wf-agent"),
+            workspace=self.workspace,
+            spawn_subagent=lambda *args, **kwargs: FakeChild(),
+        )
+        info = adapters.dispatch_agent(
+            fake_session,
+            task,
+            {**self.VALUES, "raw_path": Path("/tmp/a.md")},
+            folder=Path("/tmp/taskdir"),
+            workspace_root=Path("/tmp/ws"),
+            workflow_id="demo/wf",
+        )
+        self.assertEqual(info, {"call": "child-call", "child_session_pk": 999})
+        part = sent["spec"][2]
+        self.assertEqual(part["content"], self.BODY)
+        self.assertEqual(part["content_type"], "template")
+        self.assertEqual(part["template_data"]["name"], "Ada")
+        self.assertEqual(part["template_data"]["task_dir"], "/tmp/taskdir")
+        # Non-JSON-safe values are normalised for GenericContent storage.
+        self.assertEqual(part["template_data"]["raw_path"], "/tmp/a.md")
+        messages = normalize_messages(sent["spec"])
+        normalized = messages[0]["parts"][2]
+        self.assertEqual(normalized["content_type"], "template")
+        self.assertEqual(
+            render_template_string(normalized["content"], normalized["template_data"]),
+            self.RENDERED,
+        )
+
+
+class TemplatePartRenderTests(WorkflowExecutionFixture):
+    """TEMPLATE parts render with workflow semantics in both render paths."""
+
+    def test_message_and_query_parts_render_workflow_style(self):
+        from server.models.enums.message_enums import MessageContentType
+        from server.models.queries.query import QueryStatus
+
+        body = "flag={{ flag }} files={{ files }} none={{ nothing }}"
+        data = {"flag": True, "files": ["a.md"], "nothing": None}
+        expected = 'flag=true files=["a.md"] none='
+
+        message = self.session._persist_message(  # pylint: disable=protected-access
+            role="user",
+            parts=[{
+                "type": "message",
+                "content_type": MessageContentType.TEMPLATE,
+                "content": body,
+                "template_data": data,
+            }],
+        )
+        part = message.parts.first()
+        self.assertEqual(part.to_string(), expected)
+
+        from server.models.queries.query import Query
+
+        query = Query.objects.create(
+            session=self.session_model,
+            session_version=self.session_model.latest_session_version,
+            status=QueryStatus.WAITING,
+        )
+        query_message = query.add_message(
+            role="user",
+            content_type=MessageContentType.TEMPLATE,
+            content=body,
+            template_data=data,
+        )
+        query_part = query_message.query_message_parts.first()
+        self.assertEqual(query_part.to_content_blocks()[0]["text"], expected)

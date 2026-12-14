@@ -43,13 +43,13 @@ memoryPlaybook: true
 commands: [+, ping, auto_title, todo.* ]
 disallowedCommands: []
 
-tools: [+, core.*, subagents.*, history.*, todo.*, workitems.*, admin_tool, interaction.*]
+tools: [+, core.*, subagents.*, history.*, todo.*, workitems.*, admin_tool, interaction.*, workflows.*]
 disallowedTools: []
 
 skills: []
 disallowedSkills: []
 
-tasks: [ +, core.*, compact.*,  ]
+tasks: [ +, core.*, compact.*, workflows.* ]
 disallowedTasks: []
 
 subagents:
