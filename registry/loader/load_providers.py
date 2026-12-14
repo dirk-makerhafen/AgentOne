@@ -492,7 +492,11 @@ def load_providers_manifest(
                 "is_cloud": model_data.get("is_cloud", True),
                 "open_weights": model_data.get("open_weights", False),
                 "supports_reasoning": model_data.get("supports_reasoning", False),
-                "requires_reasoning_echo": model_data.get("requires_reasoning_echo", False),
+                "interleaved_field": (
+                    (model_data.get("interleaved") or {}).get("field", "")
+                    if isinstance(model_data.get("interleaved"), dict)
+                    else model_data.get("interleaved_field", "")
+                ),
                 "supports_tool_call": model_data.get("supports_tool_call", False),
                 "vision": model_data.get("vision", False),
                 "audio": model_data.get("audio", False),

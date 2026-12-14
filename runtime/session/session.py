@@ -1618,6 +1618,7 @@ class Session:
                 content=part["content"],
                 template_data=part.get("template_data", None),
                 tool_call=part.get("tool_call", None),
+                native=part.get("native", None),
             )
 
         # Two-phase write (see Message.save): publish only now parts exist.
@@ -1811,6 +1812,7 @@ class Session:
                     content=part["content"],
                     template_data=part.get("template_data", None),
                     tool_call=part.get("tool_call", None),
+                    native=part.get("native", None),
                 )
             # Two-phase write (see Message.save): publish only now parts exist.
             created.publish("create")

@@ -47,6 +47,10 @@ class Response(BaseModel):
     tool_calls = models.JSONField(default=list, null=False, blank=True)
     content = models.TextField(default="", null=True, blank=True, max_length=500000)
     reasoning = models.TextField(default="", null=True, blank=True, max_length=500000)
+    # Provider-native reasoning metadata harvested from streamed deltas
+    # (thinking_blocks with signatures, reasoning_details, observed field).
+    # Copied onto the REASONING MessagePart by parse_llm_response.
+    native_reasoning: Any = models.JSONField(default=dict, blank=True)
 
     finish_reason = models.CharField( default="", null=True, blank=True, max_length=5000)
 

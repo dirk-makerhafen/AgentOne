@@ -154,8 +154,10 @@ class Query(BaseModel):
 
         runtime_session = self.session_version.get_runtime()
         aimodel = runtime_session.aimodel
-        requires_reasoning_echo = aimodel and aimodel.requires_reasoning_echo
-        cache_key = f"{self.pk}{requires_reasoning_echo}"
+        from runtime.reasoning_replay import reasoning_replay
+
+        replay = reasoning_replay(aimodel)
+        cache_key = f"{self.pk}{replay!r}"
         if item := cache.get(cache_key):
             return item
 
@@ -166,7 +168,7 @@ class Query(BaseModel):
         for message in related_query_messages.order_by("pk"):
             message: QueryMessage
             try:
-                qm = message.to_openai_message(requires_reasoning_echo)
+                qm = message.to_openai_message(replay=replay)
                 if qm is None:
                     continue
                 if isinstance(qm, list):

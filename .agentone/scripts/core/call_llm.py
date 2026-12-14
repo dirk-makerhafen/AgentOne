@@ -26,6 +26,7 @@ from runtime.llm_errors import (
     extract_retry_after_seconds,
 )
 from runtime.power import battery_gate_blocked
+from runtime.reasoning_replay import merge_native_reasoning
 from runtime.query_failures import record_query_failure
 import logging
 logger = logging.getLogger(__name__)
@@ -334,6 +335,7 @@ def run_streaming_query(
     aimodel: Any | None = None,
 ) -> Response:
     SAVE_INTERVAL = 1.000
+    native_reasoning: dict[Any, Any] = {}
     last_save_time = time.time()
     first_token_timestamp: float | None = None
     first_reasoning_token_timestamp: float | None = None
@@ -411,6 +413,13 @@ def run_streaming_query(
                 unknown_chunk = False
                 response.finish_reason = finish_reason
             reasoning_chunk = message_chunk.get("reasoning", None) or message_chunk.get("thinking", None) or message_chunk.get("reasoning_content", None)
+            merge_native_reasoning(native_reasoning, message_chunk)
+            if reasoning_chunk and not native_reasoning.get("reasoning_field"):
+                for _field in ("reasoning", "thinking", "reasoning_content"):
+                    if message_chunk.get(_field):
+                        native_reasoning["reasoning_field"] = _field
+                        break
+            response.native_reasoning = native_reasoning
 
             if reasoning_chunk:
                 if output_type != "reasoning":

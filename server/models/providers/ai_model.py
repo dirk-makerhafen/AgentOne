@@ -44,7 +44,12 @@ class AiModel(BaseModel):
     max_output_tokens = models.IntegerField(default=1000000)
     open_weights = models.BooleanField(default=False)
     supports_reasoning = models.BooleanField(default=False)
-    requires_reasoning_echo = models.BooleanField(default=False)
+    # Catalog ``interleaved.field`` (models.dev): the assistant-message field
+    # this model's reasoning streams in (``reasoning_content``,
+    # ``reasoning_details``, ...).  ``""`` = none declared.  Whether reasoning
+    # is echoed back on replay is *derived* per offering from this plus the
+    # provider shape — see ``runtime/reasoning_replay.py``.
+    interleaved_field = models.CharField(max_length=64, default="", blank=True)
     supports_tool_call = models.BooleanField(default=False)
     structured_output = models.BooleanField(default=False)
     temperature = models.BooleanField(default=False)

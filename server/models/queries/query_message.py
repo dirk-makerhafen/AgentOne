@@ -132,16 +132,32 @@ class QueryMessage(BaseModel):
             source_message_part=source_message_part,
         )
 
-    def to_openai_message(self, requires_reasoning_echo: bool = False, fail_on_error: bool = True) -> dict[str, Any] | list[dict[str, Any]]:
-        """Convert this query message to the OpenAI message format."""
+    def to_openai_message(self, requires_reasoning_echo: bool | Any = False, fail_on_error: bool = True, replay: Any = None) -> dict[str, Any] | list[dict[str, Any]]:
+        """Convert this query message to the OpenAI message format.
+
+        ``replay`` is a :class:`runtime.reasoning_replay.ReasoningReplay`
+        derived (by ``Query.to_openai_message``) for the target offering.
+        The legacy boolean positional form still works: ``True`` echoes
+        reasoning text as ``reasoning_content``, ``False`` drops it.
+        """
+        from runtime.reasoning_replay import NO_REPLAY, SCALAR_FIELDS, ReasoningReplay
+
+        explicit_replay = replay is not None or isinstance(requires_reasoning_echo, ReasoningReplay)
+        if replay is None:
+            replay = requires_reasoning_echo if isinstance(requires_reasoning_echo, ReasoningReplay) else (
+                ReasoningReplay(field="reasoning_content") if requires_reasoning_echo else NO_REPLAY
+            )
         if self.role == MessageRole.INFO:
             raise ValueError("INFO messages are UI-only and must never reach the LLM context")
-        cache_key = f"{self.pk}{requires_reasoning_echo}"
+        cache_key = f"{self.pk}{replay!r}:{explicit_replay}"
         if item := cache.get(cache_key):
             return item
 
         content_parts: list[dict[str, Any]] = []
         reasoning_parts: list[str] = []
+        native_thinking_blocks: list[Any] = []
+        native_reasoning_details: list[Any] = []
+        observed_field: str | None = None
         tool_call_dicts: list[dict[str, Any]] = []
         tool_call_objects: list[AgentTaskCall] = []
         has_user_toolcall = False
@@ -159,8 +175,17 @@ class QueryMessage(BaseModel):
                     has_user_toolcall = True
                     content_parts.extend(part_contents)
             elif part.source_message_part and part.source_message_part.type == MessagePartType.REASONING:
-                if requires_reasoning_echo and part.source_message_part.content:
+                if part.source_message_part.content:
                     reasoning_parts.extend([pc.get("text", "") for pc in part_contents if pc.get("type", "") == "reasoning"])
+                native = part.source_message_part.native or {}
+                if isinstance(native, dict):
+                    if isinstance(native.get("thinking_blocks"), list):
+                        native_thinking_blocks.extend(native["thinking_blocks"])
+                    if isinstance(native.get("reasoning_details"), list):
+                        native_reasoning_details.extend(native["reasoning_details"])
+                    seen_field = native.get("reasoning_field")
+                    if observed_field is None and isinstance(seen_field, str) and seen_field in SCALAR_FIELDS:
+                        observed_field = seen_field
             else:
                 content_parts.extend(part_contents)
 
@@ -225,12 +250,23 @@ class QueryMessage(BaseModel):
                 ]
                 if ready_tool_calls:
                     message["tool_calls"] = ready_tool_calls
-        # DeepSeek requires reasoning_content to be echoed back in subsequent
-        # assistant messages when thinking mode is active.
-        # Only include when the model requires this (requires_reasoning_echo
-        # in provider YAML manifests).
-        if self.role == MessageRole.ASSISTANT and requires_reasoning_echo and reasoning_parts:
-            message["reasoning_content"] = "".join(reasoning_parts)
+        # Reasoning replay (runtime/reasoning_replay): scalar text echo under
+        # the derived field, a placeholder on every assistant message when the
+        # target requires it (DeepSeek thinking + tools), and verbatim opaque
+        # blobs (signed thinking_blocks / reasoning_details) when allowed.
+        if self.role == MessageRole.ASSISTANT and isinstance(message, dict):
+            field = replay.field
+            if (
+                field is None and explicit_replay and observed_field
+                and not replay.include_thinking_blocks and not replay.include_reasoning_details
+            ):
+                field = observed_field
+            if field and (reasoning_parts or replay.require):
+                message[field] = "".join(reasoning_parts) if reasoning_parts else " "
+            if replay.include_thinking_blocks and native_thinking_blocks:
+                message["thinking_blocks"] = native_thinking_blocks
+            if replay.include_reasoning_details and native_reasoning_details:
+                message["reasoning_details"] = native_reasoning_details
 
         if not self.tokens:
             """Rough token estimate token counts"""

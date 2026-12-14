@@ -84,7 +84,7 @@ class AiModelOffering(HealthTrackedModel, BaseModel):
         "developer", "canonical_id", "family", "description", "leaderboard_id",
         "leaderboard_rank", "leaderboard_rank_is_estimate", "context_length",
         "max_prompt_tokens", "max_response_tokens", "max_output_tokens",
-        "open_weights", "supports_reasoning", "requires_reasoning_echo",
+        "open_weights", "supports_reasoning", "interleaved_field",
         "supports_tool_call", "structured_output", "temperature", "vision",
         "audio", "video", "knowledge_cutoff", "filesize", "total_parameters",
         "active_parameters", "quantization",
@@ -127,7 +127,7 @@ class AiModelOffering(HealthTrackedModel, BaseModel):
                 ),
                 open_weights=self._legacy.pop("open_weights", False),
                 supports_reasoning=self._legacy.pop("supports_reasoning", False),
-                requires_reasoning_echo=self._legacy.pop("requires_reasoning_echo", False),
+                interleaved_field=self._legacy.pop("interleaved_field", "") or "",
                 supports_tool_call=self._legacy.pop("supports_tool_call", False),
                 structured_output=self._legacy.pop("structured_output", False),
                 temperature=self._legacy.pop("temperature", False),
@@ -153,7 +153,7 @@ class AiModelOffering(HealthTrackedModel, BaseModel):
                     or self._legacy.pop("max_output_tokens", None)
                 )
             for f in (
-                "open_weights", "supports_reasoning", "requires_reasoning_echo",
+                "open_weights", "supports_reasoning", "interleaved_field",
                 "supports_tool_call", "structured_output", "temperature",
                 "vision", "audio", "video",
             ):
@@ -205,8 +205,20 @@ class AiModelOffering(HealthTrackedModel, BaseModel):
         return self.model.supports_reasoning
 
     @property
+    def interleaved_field(self) -> str:
+        return self.model.interleaved_field
+
+    @property
+    def reasoning_replay(self):
+        """Derived replay policy for this offering (see ``runtime/reasoning_replay``)."""
+        from runtime.reasoning_replay import reasoning_replay
+
+        return reasoning_replay(self)
+
+    @property
     def requires_reasoning_echo(self) -> bool:
-        return self.model.requires_reasoning_echo
+        """Derived compatibility alias: whether prior reasoning is replayed at all."""
+        return self.reasoning_replay.echo
 
     @property
     def supports_tool_call(self) -> bool:

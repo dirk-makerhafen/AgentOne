@@ -157,6 +157,8 @@ def _part_from_dict(item: Dict[str, Any]) -> Dict[str, Any]:
         part["template_data"] = template_data
     if "tool_call" in item:
         part["tool_call"] = item["tool_call"]
+    if isinstance(item.get("native"), dict) and item["native"]:
+        part["native"] = item["native"]
     return part
 
 

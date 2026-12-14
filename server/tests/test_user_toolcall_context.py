@@ -108,7 +108,7 @@ def test_build_llm_context_does_not_add_a_tool_response_for_user_commands(monkey
     runtime.system_prompt_chain = []
     runtime.tool_call_syntax = "openai"
     runtime.max_history_messages = 5
-    runtime.aimodel.requires_reasoning_echo = False
+    runtime.aimodel.model.interleaved_field = ""
 
     query = build_llm_context(runtime, message)
 

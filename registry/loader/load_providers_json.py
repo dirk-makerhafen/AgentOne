@@ -236,7 +236,6 @@ def _model_defaults(records: list[dict[str, Any]]) -> dict[str, Any]:
                 break
         for key, source in (("open_weights", "open_weights"),
                             ("supports_reasoning", "reasoning"),
-                            ("requires_reasoning_echo", "requires_reasoning_echo"),
                             ("supports_tool_call", "tool_call"),
                             ("structured_output", "structured_output"),
                             ("temperature", "temperature")):
@@ -252,6 +251,14 @@ def _model_defaults(records: list[dict[str, Any]]) -> dict[str, Any]:
                     pass
         if not merged.get("quantization") and record.get("quantization"):
             merged["quantization"] = str(record["quantization"])
+        if not merged.get("interleaved_field"):
+            interleaved = record.get("interleaved")
+            field = ""
+            if isinstance(interleaved, dict):
+                field = str(interleaved.get("field") or "")
+            field = field or str(record.get("interleaved_field") or record.get("reasoning_field") or "")
+            if field:
+                merged["interleaved_field"] = field
         current_rank, current_estimate = _parse_rank(record)
         if current_rank is not None and (rank is None or current_rank < rank):
             rank, is_estimate = current_rank, current_estimate
@@ -269,7 +276,7 @@ def _model_defaults(records: list[dict[str, Any]]) -> dict[str, Any]:
         "max_output_tokens": merged.get("max_output_tokens", 1000000),
         "open_weights": merged.get("open_weights", False),
         "supports_reasoning": merged.get("supports_reasoning", False),
-        "requires_reasoning_echo": merged.get("requires_reasoning_echo", False),
+        "interleaved_field": merged.get("interleaved_field", ""),
         "supports_tool_call": merged.get("supports_tool_call", False),
         "structured_output": merged.get("structured_output", False),
         "temperature": merged.get("temperature", False),

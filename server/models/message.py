@@ -44,7 +44,7 @@ class Message(BaseModel):
                 keys.append(relation_key(self, field, value))
         return keys
 
-    def add_part( self, type: str, content_type: MessageContentType, content: Any, template_data: Any = None, tool_call: Any = None) -> MessagePart:
+    def add_part( self, type: str, content_type: MessageContentType, content: Any, template_data: Any = None, tool_call: Any = None, native: Any = None) -> MessagePart:
         """Create and return a new :class:`MessagePart` attached to this message.
 
         Parameters
@@ -87,6 +87,7 @@ class Message(BaseModel):
             content_type=MessageContentType[content_type.upper()],
             template_data=template_data,
             tool_call=tool_call,
+            native=native or {},
         )
 
     def save(self, *args: Any, **kwargs: Any) -> Any:
@@ -137,6 +138,12 @@ class MessagePart(BaseModel):
     template_data: GenericContent | None = models.ForeignKey( GenericContent, default=None, null=True, blank=True, on_delete=models.SET_DEFAULT, related_name="conversation_message_parts_template")
 
     tool_call: models.OneToOneField | None = models.OneToOneField( "server.AgentTaskCall", on_delete=models.CASCADE, default=None, blank=True, null=True)
+
+    # Provider-native reasoning metadata captured from the stream (signed
+    # ``thinking_blocks``, ``reasoning_details``, observed reasoning field,
+    # signatures).  Only meaningful on REASONING parts; replayed verbatim
+    # when the target offering's policy allows it (runtime/reasoning_replay).
+    native: Any = models.JSONField(default=dict, blank=True)
 
     def observable_keys(self, previous=None):
         keys = [row_key(self, self.pk)]

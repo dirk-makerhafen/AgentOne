@@ -11,7 +11,7 @@ from server.models.message import Message
 from server.models.queries.query_message_part import estimate_openai_tokens
 
 
-def estimate_message_tokens(message: Message) -> int:
+def estimate_message_tokens(message: Message, replay: Any = None) -> int:
     """Estimate the token count of a single :class:`Message`.
 
     Mirrors the heuristic used by ``QueryMessage.to_openai_message``:
@@ -21,9 +21,16 @@ def estimate_message_tokens(message: Message) -> int:
     """
     if message is None:
         return 0
+    if replay is None:
+        from runtime.reasoning_replay import NO_REPLAY
+
+        replay = NO_REPLAY
     content_parts: list[dict[str, Any]] = []
     tool_calls: list[dict[str, Any]] = []
     reasoning_parts: list[str] = []
+    native_thinking_blocks: list[Any] = []
+    native_reasoning_details: list[Any] = []
+    observed_field: str | None = None
     # Same iteration order as build_llm_context so estimates match payload.
     for part in message.parts.order_by("pk"):
         if part.type == MessagePartType.TOOLCALL:
@@ -44,6 +51,14 @@ def estimate_message_tokens(message: Message) -> int:
         if part.type == MessagePartType.REASONING:
             if part.content:
                 reasoning_parts.append(str(part.content.get()))
+            native = part.native or {}
+            if isinstance(native, dict):
+                if isinstance(native.get("thinking_blocks"), list):
+                    native_thinking_blocks.extend(native["thinking_blocks"])
+                if isinstance(native.get("reasoning_details"), list):
+                    native_reasoning_details.extend(native["reasoning_details"])
+                if observed_field is None and isinstance(native.get("reasoning_field"), str):
+                    observed_field = native["reasoning_field"]
             continue
         if part.content_type == MessageContentType.TEXT:
             content_parts.append({"type": "text", "text": str(part.content.get() if part.content else "")})
@@ -59,8 +74,14 @@ def estimate_message_tokens(message: Message) -> int:
     message_dict: dict[str, Any] = {"role": message.role, "content": merged}
     if tool_calls:
         message_dict["tool_calls"] = tool_calls
-    if message.role == MessageRole.ASSISTANT and reasoning_parts:
-        message_dict["reasoning_content"] = "".join(reasoning_parts)
+    if message.role == MessageRole.ASSISTANT:
+        field = replay.field or observed_field
+        if field and (reasoning_parts or replay.require):
+            message_dict[field] = "".join(reasoning_parts) if reasoning_parts else " "
+        if replay.include_thinking_blocks and native_thinking_blocks:
+            message_dict["thinking_blocks"] = native_thinking_blocks
+        if replay.include_reasoning_details and native_reasoning_details:
+            message_dict["reasoning_details"] = native_reasoning_details
 
     return estimate_openai_tokens(message_dict)
 
@@ -106,9 +127,9 @@ def walk_compaction_entries(session: Session, last_message: Message | None) -> l
     return entries
 
 
-def estimate_entries_tokens(entries: list[Message]) -> int:
+def estimate_entries_tokens(entries: list[Message], replay: Any = None) -> int:
     """Sum :func:`estimate_message_tokens` over walked entries."""
-    return sum(estimate_message_tokens(m) for m in entries)
+    return sum(estimate_message_tokens(m, replay) for m in entries)
 
 
 def last_activity_at(session: Session) -> Any | None:
@@ -166,7 +187,13 @@ def find_compaction_boundary(session: Session, last_message: Message | None) -> 
     if not entries:
         return None
 
-    total_tokens = estimate_entries_tokens(entries)
+    try:
+        from runtime.reasoning_replay import reasoning_replay
+
+        replay = reasoning_replay(session.aimodel)
+    except Exception:  # pylint: disable=broad-exception-caught
+        replay = None
+    total_tokens = estimate_entries_tokens(entries, replay)
     if pct <= 0:
         # Explicit zero: keep nothing, compact the whole walked range.
         compacted = list(entries)
@@ -176,7 +203,7 @@ def find_compaction_boundary(session: Session, last_message: Message | None) -> 
         kept_token_count = 0
         kept_messages: list[Message] = []
         for msg in entries:
-            kept_token_count += estimate_message_tokens(msg)
+            kept_token_count += estimate_message_tokens(msg, replay)
             kept_messages.append(msg)
             if kept_token_count >= keep_tokens:
                 break

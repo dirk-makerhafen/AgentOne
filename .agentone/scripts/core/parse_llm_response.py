@@ -27,6 +27,7 @@ class Part(TypedDict):
     content_type: str
     content: str | dict[str, Any]
     template_data: NotRequired[dict[str, Any]]
+    native: NotRequired[dict[str, Any]]
 
 
 # NOTE: large strings in returned parts are deduplicated transparently by the
@@ -143,7 +144,11 @@ def parse_llm_response(_session: Session, response: Response) -> dict[str, Any]:
     reasoning: str = (getattr(response, "reasoning", "") or "").strip()
 
     if reasoning:
-        result_parts.append(Part(type=MessagePartType.REASONING, content_type=MessageContentType.TEXT, content=reasoning))
+        part = Part(type=MessagePartType.REASONING, content_type=MessageContentType.TEXT, content=reasoning)
+        native = getattr(response, "native_reasoning", None)
+        if isinstance(native, dict) and native:
+            part["native"] = native
+        result_parts.append(part)
 
     try:
         if _session.tool_call_syntax == AgentToolCallSyntax.CUSTOM and content:

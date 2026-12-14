@@ -134,7 +134,7 @@ def _runtime(session, sv):
     runtime.system_prompt_chain = []
     runtime.tool_call_syntax = "openai"
     runtime.max_history_messages = 5
-    runtime.aimodel.requires_reasoning_echo = False
+    runtime.aimodel.model.interleaved_field = ""
     return runtime
 
 

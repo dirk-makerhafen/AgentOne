@@ -16,6 +16,7 @@ from server.models.message import Message, MessagePart
 from server.models.queries.query import Query, QueryStatus
 from server.models.queries.query_message import QueryMessage
 from server.models.queries.query_message_part import QueryMessagePart
+from runtime.reasoning_replay import reasoning_replay
 
 
 def build_llm_context(_session: Session, message: Message, **kwargs: Any) -> Query:
@@ -202,6 +203,7 @@ def build_llm_context(_session: Session, message: Message, **kwargs: Any) -> Que
         cmessages: list[Any] = []
         fmessages = []
         skipped_tool_calls: list[int] = []
+        _replay = reasoning_replay(_session.aimodel) if _session.aimodel else None
         for message in messages:
             query_message_parts: list[QueryMessagePart] = []
             tool_call_parts = []
@@ -209,8 +211,13 @@ def build_llm_context(_session: Session, message: Message, **kwargs: Any) -> Que
             # bytes are deterministic (undefined order per SQL, esp. MySQL).
             for part in message.parts.order_by("pk"):
                 part: MessagePart
-                if (_session.aimodel and not _session.aimodel.requires_reasoning_echo) and part.type == MessagePartType.REASONING:
-                    continue
+                if part.type == MessagePartType.REASONING:
+                    # Keep reasoning only when the target offering replays it
+                    # (derived policy), or this part carries native metadata
+                    # (observed field / signed blocks / details) worth replaying.
+                    _native = part.native or {}
+                    if not ((_replay and _replay.echo) or _native):
+                        continue
                 tool_call = part.tool_call if part.type == MessagePartType.TOOLCALL else None
                 # A user slash command's call backs the chat card only; it is
                 # serialised as command text, not as a tool/response pair.
