@@ -1052,6 +1052,10 @@ def test_composer_footer_swap_targets_itself_not_thread(client):
     assert 'class="composer-box webui-composer"' in page_content
     assert 'hx-target="#thread"' in page_content
     assert 'hx-target="this"' in page_content
+    # The clear-on-success check must key off this send's own error marker, not
+    # any historical error card in the conversation.
+    assert "#thread [data-send-error]" in page_content
+    assert "#thread .webui-error" not in page_content
 
 
 @pytest.mark.django_db
@@ -2307,9 +2311,11 @@ def test_chat_page_renders_composer_config(client):
     assert b"data-model-search" in content
     assert b'data-model-filter="favorites"' in content
     assert b"composer-reasoning-chip" in content
-    # A brand-new chat can still pick its agent and workspace before the first turn.
-    assert b'name="agent"' in content
-    assert b'name="workspace"' in content
+    # Agent/workspace are session setup, not model settings: they live in their
+    # own strip below the composer, never inside the model picker.
+    assert b"Session setup" not in content
+    assert b'id="composer-setup"' in content
+    assert b"composer-setup-chip" in content
 
     # Once a message exists, both are pinned for the rest of the session.
     Message.objects.create(session=session, session_version=version, role="user")
@@ -2317,8 +2323,7 @@ def test_chat_page_renders_composer_config(client):
     content = response.content
     assert b"data-composer-picker" in content
     assert b"composer-reasoning-chip" in content
-    assert b'name="agent"' not in content
-    assert b'name="workspace"' not in content
+    assert b'id="composer-setup"' not in content
 
     # Live chat state must be refetched on back/forward, not restored stale.
     assert b'hx-history="false"' in response.content
@@ -2353,6 +2358,76 @@ def test_chat_config_persists_overrides(client, monkeypatch):
     )
     assert response.status_code == 302
     assert calls == {"model": "gpt-test", "reasoning": "high", "workspace": None}
+
+
+@pytest.mark.django_db
+def test_composer_setup_strip_hides_after_first_message(client):
+    from server.models.message import Message
+
+    session, version = _session_with_version("setup-strip")
+    response = client.get(reverse("webui:chat_composer_setup", args=[session.pk]))
+    assert response.status_code == 200
+    content = response.content
+    assert b'id="composer-setup"' in content
+    assert b"composer-setup-menu--wide" in content
+    # A boosted link inside the strip must not inherit its swap target, or
+    # "Manage workspaces" renders the workspaces page into the chat.
+    assert b'hx-disinherit="hx-target hx-swap"' in content
+
+    # The strip listens for message events and answers empty once the session
+    # started; an outerHTML swap then removes it from the chat.
+    Message.objects.create(session=session, session_version=version, role="user")
+    response = client.get(reverse("webui:chat_composer_setup", args=[session.pk]))
+    assert response.status_code == 200
+    assert response.content == b""
+
+
+@pytest.mark.django_db
+def test_composer_setup_lists_only_user_visible_agents(client):
+    from server.models.agents.agent import AgentModel
+    from server.models.agents.agent_version import AgentVersionModel
+
+    def add_agent(name, visibility):
+        agent = AgentModel.objects.create(name=name)
+        version = AgentVersionModel.objects.create(
+            agent=agent, version_number=1, visibility=visibility
+        )
+        AgentModel.objects.filter(pk=agent.pk).update(latest_agent_version=version)
+
+    add_agent("Chatty", "user")
+    add_agent("Hidden", "internal")
+    add_agent("Bundle", "mixin")
+
+    session, _version = _session_with_version("setup-agents")
+    content = client.get(
+        reverse("webui:chat_composer_setup", args=[session.pk])
+    ).content
+    assert b"Chatty" in content
+    assert b"Hidden" not in content
+    assert b"Bundle" not in content
+
+
+@pytest.mark.django_db
+def test_chat_config_workspace_from_setup_strip(client, monkeypatch):
+    from server.models.sessions.session import SessionModel
+    from server.models.workspace import WorkspaceModel
+
+    workspace = WorkspaceModel.objects.create(name="Setup Space", path="/tmp/setup-space")
+    session, _version = _session_with_version("setup-post")
+    calls = {}
+
+    class FakeRuntime:
+        def set_workspace(self, value):
+            calls["workspace"] = value
+
+    monkeypatch.setattr(SessionModel, "get_runtime", lambda self: FakeRuntime())
+    response = client.post(
+        reverse("webui:chat_config", args=[session.pk]),
+        {"composer": "1", "setup": "1", "workspace": workspace.pk},
+    )
+    assert response.status_code == 200
+    assert calls["workspace"].pk == workspace.pk
+    assert b'id="composer-setup"' in response.content
 
 
 @pytest.mark.django_db
@@ -2582,6 +2657,40 @@ def test_image_parts_accepts_only_image_data_uris():
     ]
     assert all(part["content_type"] == "IMAGE" for part in parts)
     assert _image_parts("not json") == []
+
+
+@pytest.mark.django_db
+def test_send_error_is_marked_for_composer(client, monkeypatch):
+    """Only a failed send may keep the composer text.
+
+    The composer clears on ``htmx:after-request``, which fires after the thread
+    swap.  A generic ``#thread .webui-error`` check therefore matched unrelated
+    failures already in the conversation (e.g. rate-limit cards) and the
+    textarea was never cleared again.  The send error alone carries
+    ``data-send-error``.
+    """
+    from server.models.sessions.session import SessionModel
+
+    session, _version = _session_with_version("send-error-marker")
+    failures = {"raise": True}
+
+    class FakeRuntime:
+        def add_user_message(self, spec):
+            if failures["raise"]:
+                raise RuntimeError("boom")
+
+    monkeypatch.setattr(SessionModel, "get_runtime", lambda self: FakeRuntime())
+
+    failed = client.post(reverse("webui:send", args=[session.pk]), {"text": "hi"})
+    assert failed.status_code == 200
+    failed_content = failed.content.decode()
+    assert "data-send-error" in failed_content
+    assert "Could not send: boom" in failed_content
+
+    failures["raise"] = False
+    sent = client.post(reverse("webui:send", args=[session.pk]), {"text": "hi"})
+    assert sent.status_code == 200
+    assert "data-send-error" not in sent.content.decode()
 
 
 @pytest.mark.django_db

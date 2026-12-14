@@ -168,6 +168,70 @@ def compaction_segments(session_model: SessionModel) -> list[dict]:
     ]
 
 
+def composer_setup(session_model: SessionModel, runtime=None) -> dict:
+    """Agent/workspace choices for a chat that has not started yet.
+
+    These are *session* settings, not model settings, so the composer renders
+    them below the input instead of inside the model picker.  Once the first
+    message exists both are pinned: changing either re-pins the session version
+    and throws away the prompt cache, so the controls simply disappear.
+    """
+    from server.models.agents.agent import AgentModel
+    from server.models.workspace import WorkspaceModel
+
+    context: dict = {
+        "composer_setup_editable": False,
+        "composer_agent_id": None,
+        "composer_agent_name": "",
+        "composer_agents": [],
+        "composer_workspace_id": None,
+        "composer_workspace_name": "",
+        "composer_workspace_path": "",
+        "composer_workspaces": [],
+    }
+    try:
+        context["composer_setup_editable"] = not session_model.related_messages.exists()
+    except Exception:  # pylint: disable=broad-exception-caught
+        pass
+    if runtime is None:
+        try:
+            runtime = session_model.get_runtime()
+        except Exception:  # pylint: disable=broad-exception-caught
+            return context
+    try:
+        agent = runtime.agent.model
+        context["composer_agent_id"] = agent.pk
+        context["composer_agent_name"] = agent.name
+    except Exception:  # pylint: disable=broad-exception-caught
+        pass
+    try:
+        # Only agents a human may actually pick: ``internal`` agents and
+        # ``mixin`` bundles are framework plumbing, never chat targets.
+        context["composer_agents"] = [
+            agent
+            for agent in AgentModel.objects.filter(
+                is_archived=False, parent_agent__isnull=True
+            )
+            .select_related("latest_agent_version")
+            .order_by("name")
+            if agent.is_user_visible
+        ]
+    except Exception:  # pylint: disable=broad-exception-caught
+        pass
+    try:
+        workspace = runtime.workspace
+        if workspace is not None:
+            context["composer_workspace_id"] = workspace.pk
+            context["composer_workspace_name"] = workspace.name
+            context["composer_workspace_path"] = workspace.path
+        context["composer_workspaces"] = list(
+            WorkspaceModel.objects.order_by("name").only("pk", "name", "path")
+        )
+    except Exception:  # pylint: disable=broad-exception-caught
+        pass
+    return context
+
+
 def composer_config(
     session_model: SessionModel,
     model_filter: str | None = None,
@@ -176,9 +240,7 @@ def composer_config(
     from runtime.routing.intent import FAILOVER_CHOICES
     from runtime.routing.scope_policy import effective_local_only, local_only_sources
     from runtime.session.aimodel_picker import model_groups, selectable_aimodels
-    from server.models.agents.agent import AgentModel
     from server.models.providers.ai_model_offering import AiModelOffering
-    from server.models.workspace import WorkspaceModel
 
     if model_filter not in ("favorites", "free", "local", "all"):
         model_filter = None
@@ -204,31 +266,29 @@ def composer_config(
         "composer_route_failover": "",
         "composer_route_failover_choices": FAILOVER_CHOICES,
         "composer_route_wait": 0,
-        "composer_agent_id": None,
-        "composer_agents": [],
         "composer_reasoning": ReasoningEffort.NONE,
+        "composer_setup_editable": False,
+        "composer_agent_id": None,
+        "composer_agent_name": "",
+        "composer_agents": [],
+        "composer_workspace_id": None,
+        "composer_workspace_name": "",
+        "composer_workspace_path": "",
+        "composer_workspaces": [],
         "composer_reasoning_label": "Default",
         "composer_reasoning_choices": [
             (value, "Default" if value == ReasoningEffort.NONE else label)
             for value, label in ReasoningEffort.choices
         ],
-        "composer_workspace_id": None,
-        "composer_workspaces": [],
-        # Agent/workspace are only chosen while the session is still pristine.
-        # Once the first turn runs, switching either would re-pin the version
-        # and throw away the context cache.
-        "composer_setup_editable": False,
         "composer_local_only": False,
         "composer_local_only_sources": [],
     }
     try:
-        context["composer_setup_editable"] = not session_model.related_messages.exists()
-    except Exception:  # pylint: disable=broad-exception-caught
-        pass
-    try:
         runtime = session_model.get_runtime()
     except Exception:  # pylint: disable=broad-exception-caught
         return context
+    # Agent/workspace live below the composer, not in the model picker.
+    context.update(composer_setup(session_model, runtime))
     try:
         context["composer_local_only"] = bool(effective_local_only(runtime))
         context["composer_local_only_sources"] = local_only_sources(runtime)
@@ -263,16 +323,6 @@ def composer_config(
         context["composer_route_pin"] = intent.pin
         context["composer_route_failover"] = intent.failover
         context["composer_route_wait"] = intent.wait_seconds
-    except Exception:  # pylint: disable=broad-exception-caught
-        pass
-    try:
-        context["composer_agent_id"] = runtime.agent.model.pk
-    except Exception:  # pylint: disable=broad-exception-caught
-        pass
-    try:
-        context["composer_agents"] = list(
-            AgentModel.objects.filter(is_archived=False, parent_agent__isnull=True).order_by("name")
-        )
     except Exception:  # pylint: disable=broad-exception-caught
         pass
     try:
@@ -346,12 +396,6 @@ def composer_config(
                 context["composer_reasoning"], context["composer_reasoning"]
             )
         )
-    except Exception:  # pylint: disable=broad-exception-caught
-        pass
-    try:
-        workspace = runtime.workspace
-        context["composer_workspace_id"] = workspace.pk if workspace is not None else None
-        context["composer_workspaces"] = list(WorkspaceModel.objects.order_by("name").only("pk", "name", "path"))
     except Exception:  # pylint: disable=broad-exception-caught
         pass
     return context

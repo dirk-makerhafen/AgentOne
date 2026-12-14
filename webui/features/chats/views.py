@@ -46,6 +46,7 @@ from webui.features.chats.session_ui import (
     command_options,
     compaction_segments,
     composer_config,
+    composer_setup,
     composer_state,
     is_busy,
     session_context,
@@ -398,6 +399,32 @@ def chat_composer_actions(request, session_id: int):
     """Busy/paused state for the composer buttons (refreshed by SSE)."""
     session_model = get_object_or_404(SessionModel, pk=session_id)
     return _composer_actions_response(request, session_model)
+
+
+def _composer_setup_context(session_model: SessionModel) -> dict:
+    context = {"session": session_model, "composer_config_visible": True}
+    context.update(composer_setup(session_model))
+    return context
+
+
+def chat_composer_setup(request, session_id: int):
+    """Agent/workspace strip below the composer, for a not-yet-started chat.
+
+    The strip listens for ``Message.session`` events and refetches itself; once
+    the first message lands the response is empty, so htmx removes the controls
+    and the session binding can no longer be changed from the chat.
+    """
+    from runtime.observable_queries import subscribe
+
+    session_model = get_object_or_404(SessionModel, pk=session_id)
+    key = f"Message.session:{session_id}"
+    subscribe((key,))
+    context = _composer_setup_context(session_model)
+    if not context.get("composer_setup_editable"):
+        return HttpResponse()
+    return render_fragment(
+        request, "chats/parts/composer_setup.html", context, keys=(key,)
+    )
 
 
 @require_POST
@@ -1557,6 +1584,17 @@ def chat_config(request, session_id: int):
                 runtime.set_route_policy(wait_seconds=max(0, int(raw_wait)))
     except Exception:  # pylint: disable=broad-exception-caught
         log.exception("composer config failed for session %s", session_id)
+    if (request.POST.get("setup") or "").strip() == "1":
+        session_model.refresh_from_db()
+        context = _composer_setup_context(session_model)
+        if not context.get("composer_setup_editable"):
+            return HttpResponse()
+        return render_fragment(
+            request,
+            "chats/parts/composer_setup.html",
+            context,
+            keys=(f"Message.session:{session_id}",),
+        )
     panel = (request.POST.get("panel") or "").strip()
     if (request.POST.get("composer") or "").strip() == "1":
         session_model.refresh_from_db()

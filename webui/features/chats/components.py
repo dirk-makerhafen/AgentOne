@@ -264,6 +264,12 @@ def _build_chat_composer(request, pk, params):
     if context["composer_config_visible"]:
         from webui.features.chats.session_ui import composer_config
         context.update(composer_config(session))
+        if context.get("composer_setup_editable"):
+            # The agent/workspace strip below the composer listens for message
+            # events so it can remove itself after the first turn.  Register the
+            # key without returning it: returning it would make the whole
+            # composer wrapper refetch on every message and replace the draft.
+            subscribe((f"Message.session:{pk}",))
     context.update(composer_state(session))
     return ComponentData(context)
 
