@@ -241,8 +241,19 @@ class LintShellCommandTest(SimpleTestCase):
     """pureshellcheck lint findings."""
 
     def test_clean_code_returns_empty(self):
-        findings = lint_shell_command("ls -la")
-        self.assertIsInstance(findings, list)
+        self.assertEqual(lint_shell_command("ls -la"), [])
+
+    def test_no_shebang_tip_for_shebangless_snippet(self):
+        # SC2148 ("Tips depend on target shell...") must never surface:
+        # snippets carry no shebang because shell.py pins the interpreter.
+        for source in ("ls -la", "echo $HOME", "git status"):
+            findings = lint_shell_command(source)
+            self.assertEqual(findings, [], source)
+            self.assertNotIn(2148, [f["code"] for f in findings])
+
+    def test_unsupported_shell_not_linted(self):
+        self.assertEqual(lint_shell_command("echo hi", shell="powershell"), [])
+        self.assertEqual(lint_shell_command("echo hi", shell="cmd"), [])
 
     def test_unterminated_string_detected(self):
         findings = lint_shell_command('echo "unterminated')

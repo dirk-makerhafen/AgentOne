@@ -54,9 +54,6 @@ def shell(source: str, interpreter: str = "auto") -> tuple[bool, dict]:
             'return_code': -1,
         })
 
-    # --- Lint check (non-blocking) ---
-    lint_warnings = _lint_check(source)
-
     cwd = os.getcwd()
 
     is_windows = sys.platform == "win32"
@@ -70,6 +67,9 @@ def shell(source: str, interpreter: str = "auto") -> tuple[bool, dict]:
                 interpreter = "powershell"
         else:
             interpreter = "bash"
+
+    # --- Lint check (non-blocking, POSIX shells only) ---
+    lint_warnings = _lint_check(source, interpreter)
 
     file_extension = ".ps1" if interpreter == "powershell" else ".bat" if interpreter == "cmd" else ".sh"
 
@@ -150,12 +150,20 @@ def _guardrail_check(source: str) -> str | None:
     return None
 
 
-def _lint_check(source: str) -> list[dict]:
-    """Run pureshellcheck on the command.  Returns a list of lint findings."""
+def _lint_check(source: str, interpreter: str = "bash") -> list[dict]:
+    """Run pureshellcheck on the command.  Returns a list of lint findings.
+
+    Only POSIX interpreters are linted (pureshellcheck knows no
+    powershell/cmd); the resolved interpreter is passed through so no
+    spurious "unknown target shell" (SC2148) finding is produced for
+    shebang-less snippets.
+    """
+    if interpreter not in ("bash", "sh"):
+        return []
     try:
         from runtime.guardrails import lint_shell_command
 
-        return lint_shell_command(source)
+        return lint_shell_command(source, shell=interpreter)
     except Exception:
         return []
 

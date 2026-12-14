@@ -29,6 +29,12 @@ class TestShell(unittest.TestCase):
         self.assertEqual(result['status'], 'error')
         self.assertEqual(result['return_code'], 42)
 
+    def test_no_lint_warnings_for_clean_command(self) -> None:
+        """Clean commands carry no lint_warnings (no spurious SC2148 shebang tip)."""
+        success, result = shell(source="echo hello")
+        self.assertTrue(success)
+        self.assertNotIn('lint_warnings', result)
+
     def test_shell_env(self) -> None:
         """Run echo on an environment variable and verify non-empty output."""
         success, result = shell(source="echo $HOME")

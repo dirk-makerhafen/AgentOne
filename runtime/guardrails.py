@@ -47,11 +47,31 @@ def check_shell_command(source: str, ask_threshold: int = 80) -> GuardrailVerdic
         )
 
 
-def lint_shell_command(source: str) -> list[dict]:
+_LINT_SHELLS = ("bash", "sh", "dash", "ksh")
+
+# SC2148: "Tips depend on target shell and yours is unknown. Add a shebang..."
+# Emitted for every snippet without a shebang when no shell is given. AgentOne
+# snippets never carry a shebang (shell.py pins the interpreter), so this is
+# pure noise on every call — never surface it.
+_SHEBANG_TIP_CODE = 2148
+
+
+def lint_shell_command(source: str, shell: str = "bash") -> list[dict]:
+    """Lint *source* for *shell* (default ``bash``, what shell.py runs).
+
+    Passing the shell explicitly suppresses the SC2148 shebang tip that
+    otherwise fires on every shebang-less snippet. Shells pureshellcheck
+    does not understand (powershell/cmd) are not linted at all.
+    """
+    if shell not in _LINT_SHELLS:
+        return []
     try:
         from pureshellcheck import check as sc_check
 
-        findings = sc_check(source)
+        try:
+            findings = sc_check(source, shell=shell)
+        except TypeError:  # older pureshellcheck without the shell kwarg
+            findings = sc_check(source)
         return [
             {
                 "line": f.line,
@@ -61,7 +81,7 @@ def lint_shell_command(source: str) -> list[dict]:
                 "message": f.message,
             }
             for f in findings
-            if f.severity in ("error", "warning")
+            if f.severity in ("error", "warning") and f.code != _SHEBANG_TIP_CODE
         ]
     except ImportError:
         return []
