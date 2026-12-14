@@ -143,6 +143,14 @@ other steps. The engine prepends a short contract and the current time and
 working directory; the rendered instruction must be self-contained. Child
 sessions carry a `workflow:` group key for the UI.
 
+The child session inherits the run session's **model and routing policy**
+(`aimodel`, route pin/target/failover/wait/constraints, local-only, key and
+rate-limit policy, reasoning effort/precision/thinking); its own agent still
+supplies tools, access, limits and prompts. This holds even when the step names
+a different `agent:`, so every step of a run uses the model the run started
+with. A `prompt` step gets the same model because `call_llm_direct` resolves
+through the caller session.
+
 ---
 
 ## 4. Versioning and snapshots

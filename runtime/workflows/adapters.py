@@ -4,7 +4,9 @@
   stdout is the result.
 * ``prompt`` — exactly one ``call_llm_direct`` call, no tools.
 * ``agent`` — a fresh child session per step, instructed via
-  ``add_user_message`` (never a fork of the caller's chat).
+  ``add_user_message`` (never a fork of the caller's chat).  The child inherits
+  the run session's model and routing policy (but not its tools/access/limits),
+  so every step of one run uses the same model the user selected for the run.
 
 Nothing here blocks: prompt and agent dispatch a child call and return it so
 the run enters ``WAITING_RESULTTASKS``.
@@ -31,7 +33,7 @@ from pathlib import Path
 from typing import Any
 
 from runtime.workflows import dispatch, registry, templating
-from runtime.workflows.definitions import TaskDef
+from runtime.workflows.definitions import UNSET, TaskDef
 from runtime.workflows.errors import DefinitionError, WorkflowValidationError
 from runtime.workflows.types import render_env_value
 
@@ -118,6 +120,10 @@ def run_script(
         env = os.environ.copy()
         for name, spec in task.inputs.items():
             value = values.get(name, spec.default)
+            # An optional input without a default is "not provided", not the
+            # sentinel's repr.  Render it as an empty environment value.
+            if value is UNSET:
+                value = None
             env[f"TASK_INPUT_{name.upper()}"] = render_env_value(value, spec.type)
         env["WORKSPACE_ROOT"] = Path(workspace_root).as_posix()
         env["TASK_DIR"] = Path(folder).as_posix()
@@ -217,6 +223,49 @@ _AGENT_CONTRACT = (
     "The instruction below is self-contained; do not ask for clarification."
 )
 
+#: Settings a workflow agent step inherits from the run's session: the model
+#: and its routing policy.  Everything else (tools, access, limits, prompts)
+#: still comes from the step's own agent — ``spawn_subagent`` deliberately does
+#: not clone the caller's settings.
+#:
+#: ``_get_session_setting`` resolves through the run session's own settings to
+#: its agent, so this copies the *effective* model choice.  That is what makes
+#: ``model: default`` (the only v1 value) mean "the run's session model" even
+#: when a step names a different ``agent:``.
+_INHERITED_MODEL_FIELDS = (
+    "aimodel",
+    "route_pin",
+    "route_failover",
+    "route_target",
+    "route_wait_seconds",
+    "route_constraints",
+    "local_only",
+    "preferred_api_key",
+    "auto_failover_keys",
+    "max_rate_limit_wait_seconds",
+    "thinking",
+    "reasoning_effort",
+    "precision",
+)
+
+
+def inherited_model_settings(session: Any) -> dict[str, Any]:
+    """Return the run session's model/routing settings for a child step.
+
+    Only non-``None`` fields are returned so an unset value keeps falling back
+    to the step agent's own setting.  An unknown or unsupported setting type is
+    skipped rather than failing the run.
+    """
+    fields: dict[str, Any] = {}
+    for name in _INHERITED_MODEL_FIELDS:
+        try:
+            value = session._get_session_setting(name)  # pylint: disable=protected-access
+        except Exception:  # pylint: disable=broad-exception-caught
+            continue
+        if value is not None:
+            fields[name] = value
+    return fields
+
 
 def dispatch_agent(
     session: Any,
@@ -232,7 +281,9 @@ def dispatch_agent(
     from server.models.settings import SettingsModel
 
     agent_name = str(task.frontmatter.get("agent") or "").strip() or session.agent.name
-    settings_fields: dict[str, Any] = {}
+    # Model/routing policy comes from the run's session; task-specific limits
+    # and tools are applied on top.
+    settings_fields: dict[str, Any] = inherited_model_settings(session)
     if task.max_steps:
         settings_fields["max_turns"] = int(task.max_steps)
     if task.tools is not None:

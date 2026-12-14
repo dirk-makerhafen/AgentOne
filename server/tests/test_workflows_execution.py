@@ -943,6 +943,87 @@ class TemplateBodyDispatchTests(WorkflowExecutionFixture):
             self.RENDERED,
         )
 
+    def _capture_agent_spawn(self, definition_id, frontmatter, settings_values):
+        from types import SimpleNamespace
+
+        task = self._load_task(definition_id, frontmatter, self.BODY)
+        captured = {}
+
+        class FakeChild:
+            model = SimpleNamespace(pk=999)
+
+            def add_user_message(self, spec):
+                return "child-call"
+
+        def spawn(*args, **kwargs):
+            captured.update(kwargs)
+            return FakeChild()
+
+        fake_session = SimpleNamespace(
+            agent=SimpleNamespace(name="wf-agent"),
+            workspace=self.workspace,
+            _get_session_setting=lambda name: settings_values.get(name),
+            spawn_subagent=spawn,
+        )
+        adapters.dispatch_agent(
+            fake_session,
+            task,
+            dict(self.VALUES),
+            folder=Path("/tmp/taskdir"),
+            workspace_root=Path("/tmp/ws"),
+            workflow_id="demo/wf",
+        )
+        return captured["settings"]
+
+    def test_agent_dispatch_inherits_session_model_and_routing(self):
+        from server.models.providers.ai_model import AiModel
+        from server.models.providers.ai_model_offering import AiModelOffering
+        from server.models.providers.api_provider import ApiProvider
+
+        provider = ApiProvider.objects.create(name="wf-provider", slug="wf-provider")
+        model = AiModel.objects.create(name="wf-model")
+        offering = AiModelOffering.objects.create(
+            api_provider=provider, model=model, name="wf-model", provider_model_id="wf-model"
+        )
+        settings = self._capture_agent_spawn(
+            "demo/doer",
+            """
+type: agent
+max_steps: 3
+tools: []
+""",
+            {
+                "aimodel": offering,
+                "route_pin": "model",
+                "route_failover": "providers",
+                "route_target": "auto:balanced",
+                "route_wait_seconds": 7,
+                "route_constraints": {"min_tier": 2},
+                "local_only": False,
+                "reasoning_effort": "high",
+                "precision": 0.2,
+            },
+        )
+        # The step's agent runs on the run session's model and routing policy.
+        self.assertEqual(settings.aimodel_id, offering.pk)
+        self.assertEqual(settings.route_pin, "model")
+        self.assertEqual(settings.route_failover, "providers")
+        self.assertEqual(settings.route_target, "auto:balanced")
+        self.assertEqual(settings.route_wait_seconds, 7)
+        self.assertEqual(settings.route_constraints, {"min_tier": 2})
+        self.assertIs(settings.local_only, False)
+        self.assertEqual(settings.reasoning_effort, "high")
+        self.assertEqual(settings.precision, 0.2)
+        # Task-level limits/tools apply on top of the inherited model settings.
+        self.assertEqual(settings.max_turns, 3)
+        self.assertEqual(settings.toolNames, [])
+
+    def test_agent_dispatch_without_inheritable_settings_stays_blank(self):
+        settings = self._capture_agent_spawn(
+            "demo/plain-doer", "type: agent", {}
+        )
+        self.assertIsNone(settings)
+
 
 class TemplatePartRenderTests(WorkflowExecutionFixture):
     """TEMPLATE parts render with workflow semantics in both render paths."""

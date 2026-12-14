@@ -22,7 +22,7 @@ Obsidian metadata is safe. Unknown **step** fields are a validation error.
 | `timeout` | int ≥ 1 | 300 (agent 1800) | all | seconds |
 | `cwd` | string | `workspace` | `script` | `workspace` \| `task` |
 | `shell` | string | `bash` | `script` | `bash` \| `zsh` \| `sh` \| `python3` |
-| `model` | string | `default` | `prompt`, `agent` | v1 accepts only `default` |
+| `model` | string | `default` | `prompt`, `agent` | v1 accepts only `default` (= run session's model + routing) |
 | `tools` | list or CSV string | inherited | `agent` | absent = inherit; `[]` = none |
 | `max_steps` | int ≥ 1 | unset | `agent` | child session turn limit |
 | `agent` | string | caller's agent | `agent` | subagent name to spawn |

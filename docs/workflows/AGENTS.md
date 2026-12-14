@@ -127,7 +127,7 @@ shapes the text; to skip a step entirely use `when` in the workflow.
 | `outputs` | no | several named outputs: `{name: {type, description}}` |
 | `timeout` | no | seconds; default 300 (1800 for `agent`) |
 | `shell`, `cwd` | script only | `bash`/`zsh`/`sh`/`python3`; `workspace`/`task` |
-| `model` | prompt/agent | only `default` |
+| `model` | prompt/agent | only `default` (run session's model) |
 | `tools` | agent | omit = inherit tools; `[]` = no tools |
 | `agent` | agent | subagent name to spawn |
 

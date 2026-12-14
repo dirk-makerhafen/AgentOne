@@ -107,7 +107,7 @@ Body: prompt, instruction or script.
 | `timeout` | no | all | seconds; default 300, 1800 for `agent` |
 | `cwd` | no | `script` | `workspace` (default) or `task` |
 | `shell` | no | `script` | `bash` (default), `zsh`, `sh`, `python3` |
-| `model` | no | `prompt`/`agent` | v1 accepts only `default` (= session model) |
+| `model` | no | `prompt`/`agent` | v1 accepts only `default` (= the run session's model and routing policy) |
 | `tools` | no | `agent` | allowlist; absent = inherited, `[]` = no tools |
 | `max_steps` | no | `agent` | upper bound for agent steps |
 | `agent` | no | `agent` | name of the subagent to spawn; default = caller's agent |
@@ -473,6 +473,12 @@ Finish by calling final_result with the path of the new file.
   the instruction. It must be **self-contained**, because the child sees
   nothing of the caller's chat and steps share no context with each other.
 - Optional: `model`, `tools`, `max_steps`, `agent`.
+- The child inherits the run session's **model and routing policy** (`aimodel`,
+  route pin/target/failover/wait/constraints, local-only, key/rate-limit
+  policy, reasoning effort/precision/thinking). Everything else — tools,
+  access, limits, prompts — still comes from the step's own agent. This applies
+  even when the step names a different `agent:`, so `model: default` always
+  means "the model the run was started with".
 - The engine prepends a short contract telling the agent that nobody reads chat
   output and that it must finish with the `final_result` tool.
 - The parser reads the child's authoritative `final_result`; plain assistant
@@ -484,7 +490,7 @@ Finish by calling final_result with the path of the new file.
 |---|---|
 | `agent` | name of the subagent to spawn. Default: the calling session's agent. |
 | `tools` | `agent` only. Absent = inherit the agent's tool set; `[]` = no tools. Uses the same allowlist syntax as agent manifests, including wildcards (e.g. `filesystem-read.*`). |
-| `model` | v1 accepts only `default` (= the session model). |
+| `model` | v1 accepts only `default` (= the run session's model and routing policy, inherited by every step). |
 | `max_steps` | maps to the child session's turn limit. |
 
 `tools` is the only restriction for now. Explicit write boundaries may come
