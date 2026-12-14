@@ -64,12 +64,12 @@ class CallScheduler:
         """
         tc = AgentTaskCall.objects.get(pk=task_call_id)
         if not TaskCallStateMachine.enter_dependency_wait(task_call_id):
-            print("not updated, skip")
+            #print("not updated, skip")
             return
 
         tc = AgentTaskCall.objects.get(pk=task_call_id)
         if tc.taskcall_arg_references.exclude(status=TaskCallStatus.ENDED).exists():
-            print("required_calls unfinished")
+            #print("required_calls unfinished")
             return
         CallScheduler.on_all_arg_reference_tasks_ended(task_call_id)
 
@@ -243,7 +243,7 @@ class CallScheduler:
         references have ended, :meth:`on_all_arg_reference_tasks_ended` is
         invoked.
         """
-        print("required_task_call_ended", task_call_id)
+        #print("required_task_call_ended", task_call_id)
         policy = CallScheduler._ref_failure_policy(task_call_id)
 
         if related_call_status == TaskCallStatusDetail.ENDED_SKIPPED:
