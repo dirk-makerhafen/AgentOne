@@ -4,7 +4,11 @@
           hx-target="#thread"
           hx-swap="innerHTML"
           hx-disabled-elt="find button[type='submit']"
-          hx-on::after-request="if (event.detail.successful && !document.querySelector('#thread [data-send-error]')) { this.reset(); var t = this.querySelector('textarea'); if (t) { t.style.height = ''; t.focus(); } }">
+          {# elt guard: htmx:afterRequest bubbles from descendants (the SSE
+             composer-actions refresh, config picker posts), and this handler
+             is on the form — without the guard every busy-state refresh
+             reset the form and wiped the unsent draft. #}
+          hx-on::after-request="if (event.detail.elt === this && event.detail.successful && !document.querySelector('#thread [data-send-error]')) { this.reset(); var t = this.querySelector('textarea'); if (t) { t.style.height = ''; t.focus(); } }">
         {% csrf_token %}
         <div class="webui-attach-tray" data-attach-tray hidden></div>
         <input type="hidden" name="images" value="">

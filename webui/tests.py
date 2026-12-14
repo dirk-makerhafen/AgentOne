@@ -1056,6 +1056,12 @@ def test_composer_footer_swap_targets_itself_not_thread(client):
     # any historical error card in the conversation.
     assert "#thread [data-send-error]" in page_content
     assert "#thread .webui-error" not in page_content
+    # The clear-on-send handler must only fire for the form's own request:
+    # htmx:afterRequest bubbles from descendants inside the form (the SSE
+    # composer-actions refresh on every task-call event, config picker
+    # posts), and an unguarded ``this.reset()`` wiped the unsent draft on
+    # every busy-state refresh while a chat was active.
+    assert "event.detail.elt === this" in page_content
 
 
 @pytest.mark.django_db
