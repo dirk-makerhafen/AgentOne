@@ -54,7 +54,7 @@ def workflow_step(
 
     if step.get("map"):
         return _dispatch_map(
-            _session, step, inputs, lookup, scope, target_tdv_pk
+            _session, step, inputs, lookup, refs, scope, target_tdv_pk
         )
 
     tdv = _task_version(target_tdv_pk)
@@ -78,6 +78,7 @@ def _dispatch_map(
     step: dict[str, Any],
     inputs: dict[str, Any],
     lookup: Any,
+    refs: dict[str, Any],
     scope: dict[str, Any],
     target_tdv_pk: Any,
 ) -> Any:
@@ -112,7 +113,12 @@ def _dispatch_map(
     }
     calls = []
     for index, element in enumerate(value):
-        item_lookup = _make_lookup({}, scope, element_name=element_name, element=element)
+        # Per-item inputs must resolve the full reference set, not just the
+        # map element: ``{{ steps.build.outputs.since }}`` and friends live
+        # in ``refs`` (see _make_lookup), while ``inputs.*`` comes from
+        # scope.  Rendering with empty refs silently nulls every step
+        # reference that is not the map source itself.
+        item_lookup = _make_lookup(refs, scope, element_name=element_name, element=element)
         item_inputs = references.render(inputs, item_lookup)
         item_inputs = item_inputs if isinstance(item_inputs, dict) else {}
         calls.append(

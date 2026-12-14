@@ -176,6 +176,61 @@ def _persisted_parts_dicts(message: Message) -> list[dict[str, Any]]:
     return out
 
 
+#: Session types that are single-use workers for a parent (workflow steps,
+#: forks): they get the max-turns grace below.  Interactive sessions do not.
+_SUBTASK_TYPES = (
+    SessionType.SUBTASK_FORK,
+    SessionType.SUBTASK_DELEGATE,
+    SessionType.SUBTASK_COMPACT,
+    SessionType.SUBTASK_HOOK,
+)
+
+#: Extra responses a subtask session may still make after hitting
+#: ``max_turns`` — exclusively to call ``final_result`` with the result of
+#: the work already done (enforced by the notice text, not by tool
+#: filtering: a grace turn that calls another tool simply burns grace).
+_MAX_TURNS_GRACE = 2
+
+
+def _max_turns_grace_notice(_session: Session, message: Message) -> Message | None:
+    """User SYSTEM_NOTICE chained after the tail, ordering final_result now.
+
+    Returns ``None`` when the session version cannot be resolved (stub
+    sessions in tests), in which case the caller ends the session as
+    before.  Never raises.
+    """
+    try:
+        sv = _session.get_version_model()
+        get_last = getattr(_session, "get_last_message", None)
+        prev_message = (get_last() if get_last else None) or message
+        grace_used = _session.current_turn_count - _session.max_turns
+        remaining = _MAX_TURNS_GRACE - grace_used
+        turns_word = "turn" if remaining == 1 else "turns"
+        notice = Message.objects.create(
+            role=MessageRole.USER,
+            message_type=MessageType.SYSTEM_NOTICE,
+            session=sv.session,
+            session_version=sv,
+            prev_message=prev_message,
+        )
+        notice.add_part(
+            type=MessagePartType.MESSAGE,
+            content_type=MessageContentType.TEXT,
+            content=(
+                "<SYSTEM NOTICE>You have reached the maximum number of turns "
+                f"for this session. Do not call any more tools. Call "
+                f"final_result(content='your answer') now, based on the work "
+                f"you have already done — you have {remaining} {turns_word} "
+                "left to finish, then this session ends without a result."
+                "</SYSTEM NOTICE>"
+            ),
+        )
+        notice.publish("create")
+        return notice
+    except Exception:  # pylint: disable=broad-exception-caught
+        return None
+
+
 def decide_next_step(_session: Session, response: Response, parts: list[dict[str, Any]], message: Message, **kwargs: Any) -> Message:
     violated = kwargs.get("tool_allowlist_violated")
     if violated:
@@ -193,13 +248,10 @@ def decide_next_step(_session: Session, response: Response, parts: list[dict[str
     _session.count_unattended_turn()
     is_final_result = False
 
-    if _session.max_turns and _session.current_turn_count >= _session.max_turns:
-        _session.request_end(reason="max_turns_reached")
-        return message
-
-    if _session.max_unattended_turns and _session.current_unattended_turn_count >= _session.max_unattended_turns:
-        return message
-
+    # Final-result detection runs BEFORE the max-turns check below: an
+    # agent that spends its last allowed turn calling final_result has
+    # finished properly and must not be ended as ``max_turns_reached``
+    # (which downstream workflow parsing reads as "returned nothing").
     parent_message = kwargs.get("parent_message")
     walk_message = message
     if not parts and parent_message is not None:
@@ -254,6 +306,25 @@ def decide_next_step(_session: Session, response: Response, parts: list[dict[str
             _session.request_end(reason="final_result")
         return message
 
+    # Max turns reached without a final_result.  Subtask sessions (the
+    # workflow-step agents) get a short grace of extra turns whose only
+    # job is to emit that final_result: the notice forbids further tool
+    # work, so the agent summarises what it already did instead of the
+    # session dying mid-work with no usable result.  The turn counter
+    # itself bounds the grace — each grace response increments it, so
+    # after ``_MAX_TURNS_GRACE`` extra responses the session ends for
+    # real.  Interactive sessions keep the immediate end.
+    if _session.max_turns and _session.current_turn_count >= _session.max_turns:
+        grace_used = _session.current_turn_count - _session.max_turns
+        if _session.session_type in _SUBTASK_TYPES and grace_used < _MAX_TURNS_GRACE:
+            notice = _max_turns_grace_notice(_session, message)
+            if notice is not None:
+                return _session.get_task("process_turn").delay(message=notice)
+        _session.request_end(reason="max_turns_reached")
+        return message
+
+    if _session.max_unattended_turns and _session.current_unattended_turn_count >= _session.max_unattended_turns:
+        return message
 
     # Check empty/dumm assistant responses, insert hint if needed
     MAX_NO_TOOL_ASSISTANT_TURNS = 3

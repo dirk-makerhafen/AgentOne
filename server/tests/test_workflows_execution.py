@@ -270,6 +270,83 @@ steps:
             {1},
         )
 
+    def test_map_items_resolve_non_source_step_references(self):
+        """Map inputs may reference ``steps.*`` outputs other than the map
+        source itself (e.g. a ``since`` stamp from the build step).  Those
+        resolve from the wrapper's refs, not from the per-item element —
+        regression: items were rendered with empty refs, so every such
+        reference arrived as None."""
+        self.write_definition(
+            "demo/build_files",
+            "task",
+            """
+type: script
+outputs:
+  files:
+    type: list[path]
+    description: files to process
+  since:
+    type: str
+    description: provenance stamp
+""",
+            'printf \'{"files": ["a.md", "b.md"], "since": "abc123"}\\n\'',
+        )
+        self.write_definition(
+            "demo/use_file",
+            "task",
+            """
+type: script
+inputs:
+  f:
+    type: path
+    description: the file
+  since:
+    type: str
+    description: provenance stamp
+output:
+  type: str
+  description: report
+""",
+            'printf \'used-%s-%s\\n\' "$TASK_INPUT_F" "$TASK_INPUT_SINCE"',
+        )
+        self.write_definition(
+            "demo/map_refs",
+            "workflow",
+            """
+type: workflow
+outputs:
+  results:
+    type: list[str]
+    description: per-file reports
+    from: "{{ steps.use.output }}"
+""",
+            """
+```yaml
+steps:
+  - id: build
+    task: demo/build_files
+  - id: use
+    task: demo/use_file
+    map: "{{ steps.build.outputs.files }}"
+    as: f
+    inputs:
+      f: "{{ f }}"
+      since: "{{ steps.build.outputs.since }}"
+```
+""",
+        )
+
+        call = self.run_definition("demo/map_refs")
+        call.refresh_from_db()
+        self.assertEqual(call.status_detail, TaskCallStatusDetail.ENDED_SUCCESS)
+
+        result = self.result_of(call)
+        self.assertTrue(result["ok"], result)
+        self.assertEqual(
+            result["outputs"]["results"],
+            ["used-a.md-abc123", "used-b.md-abc123"],
+        )
+
     def test_when_false_skips_step_and_dependents(self):
         self.write_find()
         self.write_create()

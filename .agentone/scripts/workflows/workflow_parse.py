@@ -20,6 +20,7 @@ from runtime.workflows.results import (
     latest_session_message,
     raw_error,
     raw_text,
+    session_end_reason,
 )
 from runtime.workflows.types import TypeMismatch, parse_named, parse_single
 
@@ -68,10 +69,30 @@ def workflow_parse(
         return fail_payload(result, result.error or "body failed")
 
     if not text.strip():
+        # An agent child that hit its turn limit without a final_result
+        # did not "return nothing" — it ran out of turns.  Name that
+        # (and the child session) so the failure is diagnosable and a
+        # step ``retry`` can be targeted at it, instead of surfacing as
+        # a generic empty result.  It still fails: inventing an output
+        # for a step whose agent never reported one would corrupt the
+        # downstream values that consume it.
+        end_reason = session_end_reason(int(child_session_pk)) if child_session_pk else ""
+        if end_reason == "max_turns_reached":
+            error = (
+                "agent exhausted its turn limit without calling final_result "
+                f"(child session {child_session_pk} ended: max_turns_reached)"
+            )
+        elif end_reason:
+            error = (
+                "the body returned nothing "
+                f"(child session {child_session_pk} ended: {end_reason})"
+            )
+        else:
+            error = "the body returned nothing"
         result = TaskResult.failed(
             task=task,
             type=type,
-            error="the body returned nothing",
+            error=error,
             stdout=stdout,
             stderr=stderr,
             duration_s=duration_s,

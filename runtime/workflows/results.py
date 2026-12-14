@@ -266,6 +266,31 @@ def raw_error(value: Any) -> str | None:
     return None
 
 
+def session_end_reason(session_pk: int) -> str:
+    """The ``reason`` of a session's most recent ``session_end``, or ``""``.
+
+    ``session_end`` calls carry their reason (``final_result``,
+    ``max_turns_reached``, ``allowlist_violation``, …) as the ``reason``
+    argument, so a workflow parse can tell *why* an agent child produced
+    no final text instead of lumping every empty result together.
+    """
+    from server.models.tasks.agent_task_call import AgentTaskCall
+
+    call = (
+        AgentTaskCall.objects.filter(
+            session_id=session_pk, task_definition__name="session_end"
+        )
+        .order_by("-pk")
+        .first()
+    )
+    if call is None:
+        return ""
+    args = call.carguments_json
+    if isinstance(args, dict):
+        return str(args.get("reason") or "")
+    return ""
+
+
 def latest_session_message(session_pk: int, *, assistant_only: bool = True) -> Any:
     """Return the newest message of a session, or ``None``.
 

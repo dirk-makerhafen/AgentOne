@@ -633,6 +633,160 @@ class ForkSessionSettingsTest(TestCase):
         next_turn = decide.decide_next_step(session, None, [], marker)
         self.assertIsNotNone(next_turn)
 
+    def _decide_stub(self, *, turns, max_turns):
+        from unittest.mock import MagicMock
+
+        from server.models.enums.session_enums import SessionType
+
+        sv = self.sv
+        sentinel = object()
+
+        class _Stub:
+            def __init__(self):
+                self.turns = turns
+                self.unattended = turns
+                self.max_turns = max_turns
+                self.max_unattended_turns = None
+                self.session_type = SessionType.SUBTASK_DELEGATE
+                self.ended_reasons = []
+                self._sentinel = sentinel
+
+            @property
+            def current_turn_count(self):
+                return self.turns
+
+            @property
+            def current_unattended_turn_count(self):
+                return self.unattended
+
+            def count_turn(self):
+                self.turns += 1
+
+            def count_unattended_turn(self):
+                self.unattended += 1
+
+            def request_end(self, reason=None):
+                self.ended_reasons.append(reason)
+
+            def get_version_model(self):
+                return sv
+
+            def get_last_message(self):
+                return None
+
+            def get_task(self, name):
+                return MagicMock(delay=lambda **kw: sentinel)
+
+            def _get_session_setting(self, name):
+                return False
+
+        return _Stub()
+
+    def test_decide_honours_final_result_on_max_turn(self):
+        """A final_result spent on the very last allowed turn finishes the
+        session as ``final_result``, not ``max_turns_reached`` — the latter
+        is what workflow parsing reads as "returned nothing"."""
+        from server.models.enums.message_enums import MessageRole as Role
+
+        decide = _load_decide()
+        marker = _msg(self.sv, Role.ASSISTANT, "calling final_result", None)
+        session = self._decide_stub(turns=1, max_turns=2)
+        out = decide.decide_next_step(
+            session, None, [], marker,
+            has_final_result=True, has_tool_calls=False, has_message=True,
+        )
+        self.assertIs(out, marker)
+        self.assertEqual(session.ended_reasons, ["final_result"])
+
+    def test_decide_grants_grace_turns_at_max_turns(self):
+        """A subtask session at max_turns without final_result gets grace
+        turns (notice forbidding more tools) instead of dying resultless;
+        the session is not ended yet."""
+        from server.models.enums.message_enums import MessageRole as Role
+
+        decide = _load_decide()
+        marker = _msg(self.sv, Role.ASSISTANT, "still working", None)
+        session = self._decide_stub(turns=1, max_turns=2)
+        parts = [{
+            "type": MessagePartType.TOOLCALL,
+            "content": {"name": "shell", "arguments": {}},
+            "tool_call": object(),
+        }]
+        out = decide.decide_next_step(
+            session, None, parts, marker,
+            has_tool_calls=True, has_message=False,
+        )
+        self.assertIs(out, session._sentinel)
+        self.assertEqual(session.ended_reasons, [])
+        notices = Message.objects.filter(
+            session=self.session, message_type="system_notice"
+        )
+        self.assertTrue(
+            notices.exists(), "expected a grace SYSTEM_NOTICE message"
+        )
+
+    def test_workflow_parse_names_max_turns_instead_of_empty_result(self):
+        """An agent child that ended via ``max_turns_reached`` with no
+        final text fails parse with that reason named — not the generic
+        "the body returned nothing" used for genuinely empty results."""
+        import importlib.util as _ilu
+        from pathlib import Path as _P
+
+        from server.models.tasks.agent_task_call import AgentTaskCall
+        from server.models.tasks.task_definition import TaskDefinition
+
+        parse_path = (
+            _P(__file__).resolve().parent.parent.parent
+            / ".agentone" / "scripts" / "workflows" / "workflow_parse.py"
+        )
+        spec = _ilu.spec_from_file_location("_manifest_workflow_parse", parse_path)
+        parse_mod = _ilu.module_from_spec(spec)
+        spec.loader.exec_module(parse_mod)
+
+        td = TaskDefinition.objects.create(name="session_end", group_name="")
+        AgentTaskCall.objects.create(
+            task_definition=td,
+            session=self.session,
+            session_version=self.sv,
+            carguments_json={"reason": "max_turns_reached"},
+            requires_approval=False,
+            max_subtask_errors=0,
+            max_subtask_error_rate=0,
+            limit_subtask_parallel_runs=0,
+            limit_per_instance_parallel_runs=0,
+            max_retries=0,
+            retry_delay=0,
+            retry_requires_approval=False,
+        )
+        payload = parse_mod.workflow_parse(
+            None, task="demo/x", type="agent", output="list[path]",
+            source={}, child_session_pk=self.session.pk,
+        )
+        self.assertFalse(payload["ok"])
+        self.assertIn("max_turns", payload["error"])
+        self.assertIn(str(self.session.pk), payload["error"])
+        self.assertNotEqual(payload["error"], "the body returned nothing")
+
+    def test_decide_ends_when_grace_is_exhausted(self):
+        """Once the grace turns are spent without final_result, the session
+        ends with ``max_turns_reached`` as before."""
+        from server.models.enums.message_enums import MessageRole as Role
+
+        decide = _load_decide()
+        marker = _msg(self.sv, Role.ASSISTANT, "still working", None)
+        session = self._decide_stub(turns=3, max_turns=2)
+        parts = [{
+            "type": MessagePartType.TOOLCALL,
+            "content": {"name": "shell", "arguments": {}},
+            "tool_call": object(),
+        }]
+        out = decide.decide_next_step(
+            session, None, parts, marker,
+            has_tool_calls=True, has_message=False,
+        )
+        self.assertIs(out, marker)
+        self.assertEqual(session.ended_reasons, ["max_turns_reached"])
+
 
 class SessionForkSpawnTest(TestCase):
     """``Session.fork`` inherits; ``Session.spawn_subagent`` does not."""
