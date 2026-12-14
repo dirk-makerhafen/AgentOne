@@ -111,6 +111,113 @@ class CallScheduler:
         CallScheduler._cancel_safe(task_call_id, last_taskrun_id, status_detail)
 
     @staticmethod
+    def _transitive_refs_pending(tc: AgentTaskCall) -> bool:
+        """True when a *transitive* argument reference is still running.
+
+        Argument resolution at run time is recursive: resolving a direct
+        reference's result dives into that result's own ``AgentTaskCall`` /
+        ``AgentTaskRun`` references (e.g. a ``workflow_collect`` gathering a
+        nested workflow run whose result lists its step calls).  The
+        direct-only gate (``taskcall_arg_references``) can therefore pass
+        while grandchildren are still running, and ``get_result(timeout=0)``
+        then raises ``TimeoutError`` and fails the run.  This walk mirrors
+        the resolver: from every direct reference's result run, follow refs
+        in result_json layer by layer (one IN query per layer) and report
+        pending if any referenced call is not ENDED or any referenced run
+        is not terminal.  Bounded; exceeding the bounds falls back to
+        "not pending" (the historical behaviour) rather than deadlocking.
+        """
+        from server.models.enums.task_enums import TaskRunStatus
+        from server.models.tasks.agent_task_run import AgentTaskRun
+
+        direct_pks = list(
+            tc.taskcall_arg_references.values_list("pk", flat=True)
+        )
+        if not direct_pks:
+            return False
+
+        seen_calls: set[int] = set(direct_pks)
+        seen_runs: set[int] = set()
+        pending_call_pks = list(direct_pks)
+        layers = 0
+        while pending_call_pks and layers < 12:
+            layers += 1
+            # Result runs of the newly discovered calls.
+            result_run_ids = {
+                rid
+                for rid in AgentTaskCall.objects.filter(
+                    pk__in=pending_call_pks
+                ).values_list("taskcall_result_run_id", flat=True)
+                if rid and rid not in seen_runs
+            }
+            pending_call_pks = []
+            payloads: list[Any] = []
+            if result_run_ids:
+                seen_runs.update(result_run_ids)
+                payloads.extend(
+                    AgentTaskRun.objects.filter(pk__in=result_run_ids).values_list(
+                        "result_json", flat=True
+                    )
+                )
+            # Walk payloads for nested refs.
+            new_runs: set[int] = set()
+            new_calls: set[int] = set()
+
+            def _walk(data: Any) -> None:
+                if isinstance(data, dict):
+                    ref_type = data.get("_type")
+                    ref_pk = data.get("pk")
+                    if ref_type == "AgentTaskCall" and isinstance(ref_pk, int):
+                        if ref_pk not in seen_calls:
+                            seen_calls.add(ref_pk)
+                            new_calls.add(ref_pk)
+                        return
+                    if ref_type == "AgentTaskRun" and isinstance(ref_pk, int):
+                        if ref_pk not in seen_runs:
+                            seen_runs.add(ref_pk)
+                            new_runs.add(ref_pk)
+                        return
+                    for value in data.values():
+                        _walk(value)
+                elif isinstance(data, (list, tuple)):
+                    for value in data:
+                        _walk(value)
+
+            for payload in payloads:
+                _walk(payload)
+            if len(seen_calls) + len(seen_runs) > 10000:
+                return False  # bound exceeded: fall back to shallow gate
+            # Referenced runs contribute their own result payloads next layer.
+            if new_runs:
+                payloads = list(
+                    AgentTaskRun.objects.filter(pk__in=new_runs).values_list(
+                        "result_json", flat=True
+                    )
+                )
+                for payload in payloads:
+                    _walk(payload)
+            pending_call_pks = list(new_calls)
+
+        if (
+            AgentTaskCall.objects.filter(pk__in=seen_calls)
+            .exclude(status=TaskCallStatus.ENDED)
+            .exists()
+        ):
+            return True
+        return bool(
+            seen_runs
+            and AgentTaskRun.objects.filter(pk__in=seen_runs)
+            .exclude(
+                status__in=[
+                    TaskRunStatus.SUCCESS,
+                    TaskRunStatus.FAILURE,
+                    TaskRunStatus.RATE_LIMITED,
+                ]
+            )
+            .exists()
+        )
+
+    @staticmethod
     def _wait_if_refs_pending(task_call_id: int) -> None:
         """Continue only when every argument reference has ended."""
         from server.models.tasks.agent_task_call import AgentTaskCall
@@ -204,6 +311,15 @@ class CallScheduler:
 
         tc = AgentTaskCall.objects.get(pk=task_call_id)
         policy = CallScheduler._ref_failure_policy(task_call_id)
+
+        # Deep gate: direct references may all have ended while refs nested
+        # inside their results (e.g. a nested workflow's step calls) are
+        # still running.  Resolution recurses into those, so dispatching now
+        # would hit get_result(timeout=0) on a live call and fail the run.
+        # Stay in WAITING_DEPENDENCY; the tick's dependency recheck resumes
+        # this call once the transitive closure has ended.
+        if CallScheduler._transitive_refs_pending(tc):
+            return
 
         # A skipped dependency skips this call too (unless it is a gatherer).
         if policy != "wait" and tc.taskcall_arg_references.filter(

@@ -98,6 +98,7 @@ def _tick_scheduler_body() -> None:
         _release_scheduled_calls,
         _release_rate_limited_calls,
         _release_retry_calls,
+        _release_dependency_wait_calls,
         _release_queued_calls,
         _dispatch_work_items,
         _report_work_item_outcomes,
@@ -465,6 +466,37 @@ def _release_retry_calls() -> None:
                 CallScheduler.on_all_arg_reference_tasks_ended(call.pk)
         except Exception as e:
             print(f"[scheduler] error releasing retry call {call.pk}: {e}")
+
+
+def _release_dependency_wait_calls() -> None:
+    """Recheck WAITING_DEPENDENCY calls whose references may have ended.
+
+    Dependency resumption is event-driven (a reference ending notifies its
+    direct dependents), but a dependent whose *transitive* references are
+    still running — e.g. workflow_collect gated on a nested workflow's
+    step calls — is not a direct dependent of those steps, so nothing
+    re-triggers it when they finally end.  The deep gate in
+    ``on_all_arg_reference_tasks_ended`` parks it in WAITING_DEPENDENCY;
+    this bounded periodic recheck (oldest first; resumed calls leave the
+    state) is what eventually dispatches it.  It also covers events missed
+    by races between reference registration and reference completion.
+    """
+    from server.models.tasks.agent_task_call import AgentTaskCall
+    from server.models.enums.task_enums import TaskCallStatusDetail
+    from runtime.tasks.call_scheduler import CallScheduler
+
+    waiting = list(
+        AgentTaskCall.objects.filter(
+            status_detail=TaskCallStatusDetail.WAITING_DEPENDENCY
+        )
+        .only("pk")
+        .order_by("pk")[:100]
+    )
+    for call in waiting:
+        try:
+            CallScheduler._wait_if_refs_pending(call.pk)
+        except Exception as e:  # pylint: disable=broad-exception-caught
+            print(f"[scheduler] error rechecking dependencies for call {call.pk}: {e}")
 
 
 def _release_scheduled_calls() -> None:
