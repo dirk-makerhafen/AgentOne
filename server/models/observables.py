@@ -12,6 +12,7 @@ Structures
 ``agentone:sse:keys:<key>``      SET     client ids         (reverse index)
 ``agentone:sse:gen:<client>``    STRING  current page generation
 ``agentone:sse:seq``             STRING  global publish sequence
+``agentone:sse:keyseq:<key>``    STRING  per-key publish sequence (TTL)
 ``agentone:sse:seq:<client>``    STRING  sequence a page was rendered at
 ``agentone:sse:<client>``        CHANNEL one per connected tab
 
@@ -43,6 +44,11 @@ CLIENT_PREFIX = "agentone:sse:"
 GEN_PREFIX = "agentone:sse:gen:"
 SEQ_KEY = "agentone:sse:seq"
 SEQ_PREFIX = "agentone:sse:seq:"
+KEYSEQ_PREFIX = "agentone:sse:keyseq:"
+#: Per-key sequences only need to outlive a component ETag cache entry
+#: (``webui.core.components`` keeps entries for two minutes); an hour-long
+#: TTL refreshed on every publish bounds the cardinality of row keys.
+KEYSEQ_TTL = 3600
 
 #: Seconds a watch registration survives without a heartbeat.
 WATCH_TTL = 60
@@ -214,6 +220,32 @@ def take_missed(client_id: str) -> bool:
         return True
 
 
+def publish_sequence() -> int | None:
+    """Current global publish sequence, or ``None`` when Redis is unavailable."""
+    try:
+        return int(get_redis().get(SEQ_KEY) or 0)
+    except Exception:  # pylint: disable=broad-exception-caught
+        log.exception("Could not read publish sequence")
+        return None
+
+
+def key_seqs(keys) -> dict[str, int] | None:
+    """Current per-key publish sequences (missing keys read as 0).
+
+    Returns ``None`` when Redis is unavailable so callers can fail open to a
+    full render instead of trusting a stale snapshot.
+    """
+    keys = list(dict.fromkeys(key for key in keys if key))
+    if not keys:
+        return {}
+    try:
+        values = get_redis().mget([KEYSEQ_PREFIX + key for key in keys])
+    except Exception:  # pylint: disable=broad-exception-caught
+        log.exception("Could not read per-key publish sequences")
+        return None
+    return {key: int(value or 0) for key, value in zip(keys, values)}
+
+
 # ---------------------------------------------------------------------------
 # publishing
 # ---------------------------------------------------------------------------
@@ -245,7 +277,15 @@ def publish_model_event(
 def _fan_out(keys: list[str], envelope: dict[str, Any]) -> None:
     try:
         r = get_redis()
-        r.incr(SEQ_KEY)
+        # Bump the global and per-key sequences first: a tab that refetches on
+        # this event (or a component ETag check racing it) must always observe
+        # a sequence newer than the render it is revalidating.
+        with r.pipeline() as pipe:
+            pipe.incr(SEQ_KEY)
+            for key in keys:
+                pipe.incr(KEYSEQ_PREFIX + key)
+                pipe.expire(KEYSEQ_PREFIX + key, KEYSEQ_TTL)
+            pipe.execute()
 
         # Fast path: one pipelined EXISTS sweep.  The common headless case
         # (tasks running with no tab open) publishes constantly and listens

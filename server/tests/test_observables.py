@@ -394,6 +394,22 @@ def test_fan_out_without_subscribers_only_bumps_sequence(fake_redis):
     assert int(fake_redis.get(observables.SEQ_KEY)) == 1
 
 
+def test_fan_out_advances_per_key_sequences(fake_redis):
+    """Each published key's sequence advances (for ETag-before-render checks),
+    even when nobody is watching; unwatched keys stay at 0."""
+    envelope = {"model": "Message", "pk": 5, "action": "create", "data": None}
+    observables._fan_out(["Message.session:99"], envelope)
+    observables._fan_out(["Message.session:99", "Message:5"], envelope)
+
+    assert observables.key_seqs(["Message.session:99", "Message:5", "Message:6"]) == {
+        "Message.session:99": 2,
+        "Message:5": 1,
+        "Message:6": 0,
+    }
+    assert observables.key_seqs([]) == {}
+    assert observables.publish_sequence() == 2
+
+
 def test_fan_out_payload_splicing_matches_full_dump(fake_redis):
     """Per-key payloads are spliced from one envelope dump; the bytes must
     decode to exactly the old per-client ``{"key": key, **envelope}`` dict."""

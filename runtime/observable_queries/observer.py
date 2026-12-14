@@ -19,7 +19,7 @@ from typing import Any, Iterable
 
 log = logging.getLogger(__name__)
 
-__all__ = ["Observer", "activate", "current", "subscribe"]
+__all__ = ["Observer", "activate", "current", "registered_keys", "subscribe"]
 
 
 @dataclass(frozen=True)
@@ -36,6 +36,17 @@ _registered: ContextVar[set[str] | None] = ContextVar(
 
 def current() -> Observer | None:
     return _current.get()
+
+
+def registered_keys() -> set[str]:
+    """Keys subscribed so far in this render (empty outside a render).
+
+    Component rendering snapshots this set so its ETag cache entry covers
+    every key the builders read, including keys only registered for a
+    nested trigger and not returned in ``ComponentData.keys``.
+    """
+    memo = _registered.get()
+    return set(memo) if memo else set()
 
 
 class _Activation:

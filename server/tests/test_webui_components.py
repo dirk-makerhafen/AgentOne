@@ -115,9 +115,12 @@ def test_changed_component_returns_a_new_etag(client):
     _agent, _version, session, _sv, _message = _chat_session("etag-change")
     first = _get(client, "chat-header", session.pk, render="htmx")
 
-    from server.models.sessions.session import SessionModel
-
-    SessionModel.objects.filter(pk=session.pk).update(name="renamed header")
+    # A publishing write: ``save()`` bumps ``updated_at`` (the pre-render
+    # digest) and publishes its observable keys.  A raw ``QuerySet.update()``
+    # bypasses both and is invisible to live tabs by design — no SSE event
+    # would ever refetch this component either.
+    session.name = "renamed header"
+    session.save()
 
     second = client.get(
         reverse("webui:component", args=["chat-header", session.pk]),
@@ -128,6 +131,96 @@ def test_changed_component_returns_a_new_etag(client):
     assert second.status_code == 200
     assert second["ETag"] != first["ETag"]
     assert b"renamed header" in second.content
+
+
+def _counting_header_build(monkeypatch):
+    """Wrap the chat-header builder with a call counter (restored after)."""
+    from webui.core.components import get_spec
+
+    spec = get_spec("chat-header")
+    original = spec.build
+    calls = []
+
+    def counting(request, pk, params):
+        calls.append(pk)
+        return original(request, pk, params)
+
+    monkeypatch.setattr(spec, "build", counting)
+    return calls
+
+
+def _conditional_header(client, session_pk, etag):
+    return client.get(
+        reverse("webui:component", args=["chat-header", session_pk]),
+        {"render": "htmx"},
+        HTTP_IF_NONE_MATCH=etag,
+        HTTP_X_AGENTONE_ETAG="1",
+    )
+
+
+def test_conditional_revalidation_skips_build_when_keys_unmoved(client, fake_redis, monkeypatch):
+    """ETag-before-render: an unmoved key set answers 204 without ``build()``."""
+    _agent, _version, session, _sv, _message = _chat_session("etag-prerender")
+    calls = _counting_header_build(monkeypatch)
+
+    first = _get(client, "chat-header", session.pk, render="htmx")
+    assert first.status_code == 200
+    assert calls == [session.pk]
+
+    unchanged = _conditional_header(client, session.pk, first["ETag"])
+    assert unchanged.status_code == 204
+    assert unchanged["ETag"] == first["ETag"]
+    # The whole point of 4a: no build (and therefore no render) on this path.
+    assert calls == [session.pk]
+
+
+def test_unrelated_publish_on_watched_key_still_skips_build(client, fake_redis, monkeypatch):
+    """A publish advances the key sequence, but an unchanged scoped digest
+    (no row of ``Response.session:<pk>`` actually changed) still answers 204
+    without running ``build()``."""
+    from server.models import observables
+
+    _agent, _version, session, _sv, _message = _chat_session("etag-prerender-unrelated")
+    calls = _counting_header_build(monkeypatch)
+
+    first = _get(client, "chat-header", session.pk, render="htmx")
+    assert calls == [session.pk]
+
+    observables._fan_out(
+        [f"Response.session:{session.pk}"],
+        {"model": "Response", "pk": 999, "action": "update", "data": None},
+    )
+    unchanged = _conditional_header(client, session.pk, first["ETag"])
+    assert unchanged.status_code == 204
+    assert calls == [session.pk]
+
+
+def test_publish_after_a_real_write_rebuilds(client, fake_redis, monkeypatch):
+    """When the digest moves, the pre-render check rebuilds exactly once."""
+    from server.models import observables
+
+    _agent, _version, session, _sv, _message = _chat_session("etag-prerender-change")
+    calls = _counting_header_build(monkeypatch)
+
+    first = _get(client, "chat-header", session.pk, render="htmx")
+    assert calls == [session.pk]
+
+    session.name = "renamed after publish"
+    session.save()
+    observables._fan_out(
+        [f"SessionModel:{session.pk}"],
+        {"model": "SessionModel", "pk": session.pk, "action": "update", "data": None},
+    )
+    changed = _conditional_header(client, session.pk, first["ETag"])
+    assert changed.status_code == 200
+    assert changed["ETag"] != first["ETag"]
+    assert b"renamed after publish" in changed.content
+    assert calls == [session.pk, session.pk]
+
+    # And the fresh render is itself cached: the next revalidation is free.
+    unchanged = _conditional_header(client, session.pk, changed["ETag"])
+    assert unchanged.status_code == 204
+    assert calls == [session.pk, session.pk]
 
 
 def test_live_component_carries_sse_triggers_on_the_wrapper(client):
@@ -331,9 +424,8 @@ def test_live_fragment_etag_changes_with_state(client):
     first = client.get(reverse("webui:chat_composer_footer", args=[session.pk]))
     etag = first["ETag"]
 
-    from server.models.sessions.session import SessionModel
-
-    SessionModel.objects.filter(pk=session.pk).update(is_paused=True)
+    session.is_paused = True
+    session.save()
     changed = client.get(
         reverse("webui:chat_composer_footer", args=[session.pk]),
         HTTP_IF_NONE_MATCH=etag,
