@@ -5,12 +5,19 @@ from typing import Any
 from django.core.exceptions import ValidationError
 from django.db import models
 
+from server.models.immutable_cache import (
+    ImmutableManager,
+    ImmutableModelMixin,
+    cache_immutable_instance,
+)
 from server.models.observables import ObservableMixin
 from runtime.observable_keys import id_values, relation_key, row_key
 
 
-class SkillModelVersion(ObservableMixin, models.Model):
+class SkillModelVersion(ImmutableModelMixin, ObservableMixin, models.Model):
     """A specific versioned snapshot of a skill's configuration."""
+
+    objects = ImmutableManager()
 
 
     created_at = models.DateTimeField(auto_now_add=True)
@@ -34,4 +41,5 @@ class SkillModelVersion(ObservableMixin, models.Model):
         if self.pk:
             raise ValidationError(f"You may not edit an existing {self._meta.model_name}")
         super().save(*args, **kwargs)
+        cache_immutable_instance(self)
 

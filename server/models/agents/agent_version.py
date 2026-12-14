@@ -19,6 +19,11 @@ from server.models.enums.task_enums import TaskType
 from server.models.settings import SettingsModel
 from server.models.skills.skill_version import SkillModelVersion
 from server.models.tasks.task_definition_version import TaskDefinitionVersion
+from server.models.immutable_cache import (
+    ImmutableManager,
+    ImmutableModelMixin,
+    cache_immutable_instance,
+)
 from server.models.workspace import WorkspaceModel
 from runtime.observable_keys import id_values, relation_key, row_key
 
@@ -50,8 +55,10 @@ DEFAULT_AGENT_VISIBILITY = AgentVisibility.USER.value
 
 
 
-class AgentVersionModel(BaseModel):
+class AgentVersionModel(ImmutableModelMixin, BaseModel):
     """A versioned snapshot of an agent's configuration."""
+
+    objects = ImmutableManager()
 
 
     agent = models.ForeignKey("server.AgentModel",on_delete=models.CASCADE,related_name="related_agent_versions")
@@ -282,6 +289,24 @@ class AgentVersionModel(BaseModel):
             ]
         return parents
 
+    def _cached_agent_settings(self) -> Optional["SettingsModel"]:
+        """This version's settings snapshot, from the immutable cache.
+
+        Falls back to the already-loaded FK instance when the caller
+        fetched this version with ``select_related("agent_settings")``
+        (zero queries either way for scalar settings).  *None* when the
+        version has no settings row — callers treat that as "inherit".
+        """
+        loaded = self._state.fields_cache.get("agent_settings")
+        if loaded is not None:
+            return loaded
+        if self.agent_settings_id is None:
+            return None
+        try:
+            return SettingsModel.objects.cached_get(self.agent_settings_id)
+        except SettingsModel.DoesNotExist:
+            return None
+
     def resolve_setting(self, name: str) -> Any:
         """Resolve a setting value, walking the agent inheritance chain.
 
@@ -293,7 +318,7 @@ class AgentVersionModel(BaseModel):
         # ``agent_settings`` is nullable (SET_NULL when a settings row is
         # deleted), so resolve from a missing snapshot as "inherit from the
         # parent", not as an AttributeError.
-        value = getattr(self.agent_settings, name, None)
+        value = getattr(self._cached_agent_settings(), name, None)
         if value is None:
             # No own value: inherit the first parent's resolved value.
             visited = {self.pk}
@@ -382,9 +407,10 @@ class AgentVersionModel(BaseModel):
         prompts are included. If false, only this agent's own prompt is returned.
         """
         prompts: list[str] = []
+        settings = self._cached_agent_settings()
 
         # Check if THIS agent inherits parent system prompts
-        if getattr(self.agent_settings, "inherit_system_prompt", False):
+        if getattr(settings, "inherit_system_prompt", False):
             # Walk the extends chain recursively (parent first). Mixins are
             # partial bundles — their bodies are placeholders, not prompts —
             # and must never become SYSTEM messages via inheritance.
@@ -394,7 +420,7 @@ class AgentVersionModel(BaseModel):
                 prompts.extend(extends_agent_version.collect_system_prompts())
 
         # Add this agent's own system prompt (if non-empty)
-        sp = getattr(self.agent_settings, "system_prompt", None)
+        sp = getattr(settings, "system_prompt", None)
         if sp:
             if isinstance(sp, GenericContent):
                 text = sp.get()
@@ -417,7 +443,7 @@ class AgentVersionModel(BaseModel):
             seen.add(version.pk)
             for parent in version.extends_agent_versions.all():
                 walk(parent)
-            content = getattr(version.agent_settings, "session_bootstrap", None)
+            content = getattr(version._cached_agent_settings(), "session_bootstrap", None)
             if content is not None:
                 text = content.get() if isinstance(content, GenericContent) else str(content)
                 if text.strip():
@@ -488,6 +514,7 @@ class AgentVersionModel(BaseModel):
         if self.pk:
             raise ValidationError(f"You may not edit an existing {self._meta.model_name}")
         super().save(*args, **kwargs)
+        cache_immutable_instance(self)
 
     def __str__(self) -> str:
         return f"{self.agent.name} v{self.version_number}"

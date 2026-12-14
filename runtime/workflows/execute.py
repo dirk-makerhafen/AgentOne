@@ -185,7 +185,7 @@ def _load_pinned_target(step_tdvs: dict[str, Any], target_id: str) -> Definition
     ordered += [pk for key, pk in step_tdvs.items() if key != target_id]
     for tdv_pk in ordered:
         try:
-            tdv = TaskDefinitionVersion.objects.get(pk=int(tdv_pk))
+            tdv = TaskDefinitionVersion.objects.cached_get(pk=int(tdv_pk))
         except (TaskDefinitionVersion.DoesNotExist, TypeError, ValueError):
             continue
         if tdv.task_definition.name != target_id:

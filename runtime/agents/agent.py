@@ -525,7 +525,15 @@ class Agent(AssistantScopeMixin):
         """Return the pinned version, or the agent's latest version."""
         if self._pinned_agent_version:
             return self._pinned_agent_version
-        return self.model.latest_agent_version
+        version_id = self.model.latest_agent_version_id
+        if version_id is None:
+            return None
+        # Local import: AgentVersionModel imports this module at top level.
+        from server.models.agents.agent_version import AgentVersionModel as _AgentVersionModel
+
+        # Immutable rows: serve from the per-process cache by pk instead of
+        # traversing the FK (one query per wrapper per turn otherwise).
+        return _AgentVersionModel.objects.cached_get(version_id)
 
     # ------------------------------------------------------------------
     # Assistant wiring + navigation

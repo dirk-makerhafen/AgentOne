@@ -3,9 +3,12 @@ from __future__ import annotations
 
 import base64
 import json
+import threading
 from datetime import datetime, timedelta
 from hashlib import sha256
 from typing import Any
+
+from cachetools import TTLCache
 
 from django.db import models
 from django_enum import EnumField
@@ -104,10 +107,12 @@ class GenericContent(ObservableMixin, models.Model):
             Optional maximum age in days before the content expires.
         """
         h = sha256(text.encode()).hexdigest()
-        item = cls.objects.get_or_create(
+        item, created = cls.objects.get_or_create(
             sha256=h,
             defaults={"content": text, "content_type": ContentType.TEXT},
-        )[0]
+        )
+        if created:
+            _prefill_generic_content_cache(item)
         item.extend_expired_at(max_age=max_age)
         return item
 
@@ -123,10 +128,12 @@ class GenericContent(ObservableMixin, models.Model):
             Optional maximum age in days before the content expires.
         """
         h = sha256(image_data.encode()).hexdigest()
-        item = cls.objects.get_or_create(
+        item, created = cls.objects.get_or_create(
             sha256=h,
             defaults={"content": image_data, "content_type": ContentType.IMAGE},
-        )[0]
+        )
+        if created:
+            _prefill_generic_content_cache(item)
         item.extend_expired_at(max_age=max_age)
         return item
 
@@ -146,10 +153,12 @@ class GenericContent(ObservableMixin, models.Model):
         """
         data_str = json.dumps(data, sort_keys=True)
         h = sha256(data_str.encode()).hexdigest()
-        item = cls.objects.get_or_create(
+        item, created = cls.objects.get_or_create(
             sha256=h,
             defaults={"content": data_str, "content_type": ContentType.JSON},
-        )[0]
+        )
+        if created:
+            _prefill_generic_content_cache(item)
         item.extend_expired_at(max_age=max_age)
         return item
 
@@ -193,10 +202,12 @@ class GenericContent(ObservableMixin, models.Model):
                 content = fh.read()
             content_type = ContentType.TEXT
         h = sha256(content.encode()).hexdigest()
-        item = cls.objects.get_or_create(
+        item, created = cls.objects.get_or_create(
             sha256=h,
             defaults={"content": content, "content_type": content_type},
-        )[0]
+        )
+        if created:
+            _prefill_generic_content_cache(item)
         item.extend_expired_at(max_age=max_age)
         return item
 
@@ -207,6 +218,124 @@ class GenericContent(ObservableMixin, models.Model):
             return
         new_expiry = datetime.now() + timedelta(days=max_age)
         self.atomic_update(expect={"expires_at__lt": new_expiry}, expires_at=new_expiry)
+
+
+# ---------------------------------------------------------------------------
+# Content cache: in-process TTLCache in front of the shared Django cache
+# (Redis in production).  ``GenericContent`` rows are content-addressed by
+# SHA-256, so ``(content_type, content)`` for a given pk can never change;
+# ``expires_at`` is deliberately not cached (it moves via
+# ``extend_expired_at`` and is irrelevant to reads).  Both layers fail open
+# to the DB.  The in-process layer only serves the worker that populated it
+# (each of the ~32 Celery prefork workers has its own); the shared layer is
+# what makes prefill-on-create and populate-on-read pay off across workers.
+# Raw ``(content_type, content)`` pairs are cached, not deserialised values,
+# so JSON callers always get a fresh object they may mutate.
+# ---------------------------------------------------------------------------
+
+GENERIC_CONTENT_CACHE_TTL_SECONDS = 3600
+_GENERIC_CONTENT_MEMORY_MAXSIZE = 256
+#: Entries larger than this only go to the shared cache, not the in-process
+#: one (a 256-entry cache of multi-MB image payloads would dwarf the DB).
+_GENERIC_CONTENT_MEMORY_MAX_VALUE_CHARS = 64 * 1024
+
+_generic_content_memory_cache: TTLCache = TTLCache(
+    maxsize=_GENERIC_CONTENT_MEMORY_MAXSIZE, ttl=GENERIC_CONTENT_CACHE_TTL_SECONDS
+)
+_generic_content_memory_lock = threading.Lock()
+_GENERIC_CONTENT_CACHE_MISS = object()
+
+
+def _generic_content_cache_key(pk: str) -> str:
+    return f"agentone:genericcontent:{pk}"
+
+
+def _content_type_value(content_type: Any) -> str:
+    return str(getattr(content_type, "value", content_type))
+
+
+def _deserialize_generic_content(content_type: Any, raw: str) -> Any:
+    if _content_type_value(content_type) == ContentType.JSON.value:
+        return json.loads(raw)
+    return raw
+
+
+def _generic_content_memory_put(pk: str, value: tuple[str, str]) -> None:
+    if len(value[1]) > _GENERIC_CONTENT_MEMORY_MAX_VALUE_CHARS:
+        return
+    with _generic_content_memory_lock:
+        _generic_content_memory_cache[pk] = value
+
+
+def _cache_generic_content(pk: str, content_type: Any, raw: str) -> None:
+    """Populate both cache layers for *pk*.  Fail-open: never raises."""
+    value = (_content_type_value(content_type), raw)
+    _generic_content_memory_put(pk, value)
+    try:
+        from django.core.cache import cache
+
+        cache.set(
+            _generic_content_cache_key(pk), value, timeout=GENERIC_CONTENT_CACHE_TTL_SECONDS
+        )
+    except Exception:  # pylint: disable=broad-exception-caught
+        pass
+
+
+def _prefill_generic_content_cache(item: "GenericContent") -> None:
+    """Cache a newly created row — created content is usually read soon."""
+    _cache_generic_content(item.pk, item.content_type, item.content)
+
+
+def _fetch_generic_content_raw(pks: Any) -> dict[str, tuple[str, str]]:
+    """Return ``{pk: (content_type, raw_content)}`` for the pks that exist.
+
+    Lookup order: in-process cache, shared cache (one ``get_many``), then a
+    single bulk DB query for whatever remains; DB hits populate both cache
+    layers.  Fail-open: cache errors are swallowed, and a DB error returns
+    whatever was already found (missing pks stay missing).
+    """
+    wanted = list(dict.fromkeys(pks))
+    found: dict[str, tuple[str, str]] = {}
+    missing: list[str] = []
+
+    with _generic_content_memory_lock:
+        for pk in wanted:
+            hit = _generic_content_memory_cache.get(pk, _GENERIC_CONTENT_CACHE_MISS)
+            if hit is _GENERIC_CONTENT_CACHE_MISS:
+                missing.append(pk)
+            else:
+                found[pk] = hit
+
+    if missing:
+        try:
+            from django.core.cache import cache
+
+            shared = cache.get_many([_generic_content_cache_key(pk) for pk in missing])
+        except Exception:  # pylint: disable=broad-exception-caught
+            shared = {}
+        still_missing = []
+        for pk in missing:
+            value = shared.get(_generic_content_cache_key(pk))
+            if isinstance(value, (tuple, list)) and len(value) == 2:
+                pair = (str(value[0]), str(value[1]))
+                found[pk] = pair
+                _generic_content_memory_put(pk, pair)
+            else:
+                still_missing.append(pk)
+        missing = still_missing
+
+    if missing:
+        try:
+            rows = GenericContent.objects.filter(pk__in=missing).values_list(
+                "pk", "content_type", "content"
+            )
+            for pk, content_type, raw in rows:
+                pair = (_content_type_value(content_type), raw)
+                found[pk] = pair
+                _cache_generic_content(pk, content_type, raw)
+        except Exception:  # pylint: disable=broad-exception-caught
+            pass
+    return found
 
 
 def pack_large_string(text: str) -> Any:
@@ -234,21 +363,58 @@ def unpack_generic_content(instance: Any) -> Any:
     return instance
 
 
+def _is_generic_content_ref(obj: Any) -> bool:
+    return (
+        isinstance(obj, dict)
+        and set(obj.keys()) == {"_type", "pk"}
+        and obj.get("_type") == "GenericContent"
+    )
+
+
 def resolve_generic_content_refs(obj: Any) -> Any:
     """Recursively unwrap ``{"_type": "GenericContent", "pk": ...}`` refs.
 
     Used when rendering stored JSON (e.g. ``AgentTaskCall.carguments_json``)
-    back to plain values for the LLM.  Fail-open: on any DB error the
-    original ref dict is returned so rendering never breaks.
+    back to plain values for the LLM.  All refs are collected first and
+    fetched in bulk (in-process cache → shared cache → one DB query), so a
+    cold payload costs one query regardless of ref count.  Fail-open: refs
+    that cannot be loaded (missing row, DB/cache error, corrupt JSON) keep
+    their original ref dict so rendering never breaks.
     """
-    if isinstance(obj, dict):
-        if set(obj.keys()) == {"_type", "pk"} and obj.get("_type") == "GenericContent":
+    pks: list[Any] = []
+
+    def collect(node: Any) -> None:
+        if _is_generic_content_ref(node):
+            pks.append(node["pk"])
+        elif isinstance(node, dict):
+            for value in node.values():
+                collect(value)
+        elif isinstance(node, (list, tuple)):
+            for value in node:
+                collect(value)
+
+    collect(obj)
+    raw_by_pk: dict[Any, tuple[str, str]] = {}
+    if pks:
+        try:
+            raw_by_pk = _fetch_generic_content_raw(pks)
+        except Exception:  # pylint: disable=broad-exception-caught
+            raw_by_pk = {}
+
+    def rebuild(node: Any) -> Any:
+        if _is_generic_content_ref(node):
+            pair = raw_by_pk.get(node["pk"])
+            if pair is None:
+                return node
             try:
-                return GenericContent.objects.get(pk=obj["pk"]).get()
-            except Exception:
-                return obj
-        return {k: resolve_generic_content_refs(v) for k, v in obj.items()}
-    if isinstance(obj, (list, tuple)):
-        resolved = [resolve_generic_content_refs(v) for v in obj]
-        return type(obj)(resolved) if isinstance(obj, tuple) else resolved
-    return obj
+                return _deserialize_generic_content(pair[0], pair[1])
+            except Exception:  # pylint: disable=broad-exception-caught
+                return node
+        if isinstance(node, dict):
+            return {k: rebuild(v) for k, v in node.items()}
+        if isinstance(node, (list, tuple)):
+            resolved = [rebuild(v) for v in node]
+            return type(node)(resolved) if isinstance(node, tuple) else resolved
+        return node
+
+    return rebuild(obj)

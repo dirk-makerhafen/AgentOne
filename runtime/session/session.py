@@ -18,11 +18,11 @@ from server.models.queries.response import Response, ResponseStatus
 from server.models.settings import ReasoningEffort, SettingsModel
 from server.models.skills.skill_version import SkillModelVersion
 from server.models.sessions.session import SessionModel
+from server.models.sessions.session_version import SessionVersionModel
 from server.models.tasks.task_definition_version import TaskDefinitionVersion
 from server.models.workspace import WorkspaceModel
 
 if TYPE_CHECKING:
-    from server.models.sessions.session_version import SessionVersionModel
     from server.models.agents.agent_version import AgentVersionModel
 
 
@@ -586,7 +586,7 @@ class Session:
         Re-fetched from the DB so a cooldown written since the FK was cached
         is always visible.
         """
-        session_settings = self.get_version_model().session_settings
+        session_settings = self._session_settings()
         if not session_settings or not session_settings.preferred_api_key_id:
             return None
         from server.models.providers.api_key import ApiKey
@@ -602,7 +602,7 @@ class Session:
 
     def clear_preferred_api_key(self) -> None:
         """Drop the session's stick-to key."""
-        settings = self.get_version_model().session_settings
+        settings = self._session_settings()
         if settings and settings.preferred_api_key_id:
             self._set_session_setting("preferred_api_key", None)
 
@@ -631,7 +631,7 @@ class Session:
 
     def auto_failover_keys_enabled(self) -> bool:
         """Return whether this session auto-switches API keys when one cools."""
-        settings = self.get_version_model().session_settings
+        settings = self._session_settings()
         if settings and settings.auto_failover_keys is not None:
             return bool(settings.auto_failover_keys)
         return False
@@ -642,7 +642,7 @@ class Session:
 
     def key_max_wait_seconds(self) -> int:
         """Maximum acceptable key-cooldown wait; 0 = no limit (always wait)."""
-        settings = self.get_version_model().session_settings
+        settings = self._session_settings()
         if settings and settings.max_rate_limit_wait_seconds is not None:
             return int(settings.max_rate_limit_wait_seconds)
         return 0
@@ -667,7 +667,7 @@ class Session:
         except Exception:  # pylint: disable=broad-exception-caught
             intent = None
 
-        settings = self.get_version_model().session_settings
+        settings = self._session_settings()
         explicit_auto = (
             bool(settings.auto_failover_keys)
             if settings is not None and settings.auto_failover_keys is not None
@@ -1427,7 +1427,7 @@ class Session:
         List-typed settings support a wildcard ``"+"`` that marks the
         insertion point where the agent-level list is spliced in.
         """
-        session_settings = self.get_version_model().session_settings
+        session_settings = self._session_settings()
         if not session_settings:  # we overwrite nothing, use agents profile
             return self.agent.get_agent_setting(name)
 
@@ -1544,13 +1544,27 @@ class Session:
         """
         if self._pinned_session_version:
             return self._pinned_session_version
-        version = self.model.latest_session_version
-        if version is None:
+        version_id = self.model.latest_session_version_id
+        if version_id is None:
             raise RuntimeError(
                 f"session {self.model.pk} has no session version "
                 "(latest_session_version is NULL)"
             )
-        return version
+        # Immutable rows: serve from the per-process cache by pk instead of
+        # traversing the FK (one query per wrapper per turn otherwise).
+        # A dangling id raises SessionVersionModel.DoesNotExist, matching
+        # the old FK-traversal behaviour.
+        return SessionVersionModel.objects.cached_get(version_id)
+
+    def _session_settings(self) -> SettingsModel | None:
+        """This session's settings snapshot, from the immutable cache."""
+        settings_id = self.get_version_model().session_settings_id
+        if settings_id is None:
+            return None
+        try:
+            return SettingsModel.objects.cached_get(settings_id)
+        except SettingsModel.DoesNotExist:
+            return None
 
     def is_newest_version(self):
         if self._pinned_session_version:

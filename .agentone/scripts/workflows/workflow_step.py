@@ -210,7 +210,7 @@ def _task_version(tdv_pk: Any) -> Any:
 
     if not tdv_pk:
         raise ValueError("workflow step has no pinned task version")
-    return TaskDefinitionVersion.objects.get(pk=int(tdv_pk))
+    return TaskDefinitionVersion.objects.cached_get(pk=int(tdv_pk))
 
 
 def _instance_options(step: dict[str, Any]) -> dict[str, Any]:

@@ -8,11 +8,18 @@ from sortedm2m.fields import SortedManyToManyField
 
 from server.models.base_model import BaseModel
 from server.models.enums.task_enums import TaskExecutionMode, TaskType
+from server.models.immutable_cache import (
+    ImmutableManager,
+    ImmutableModelMixin,
+    cache_immutable_instance,
+)
 from runtime.observable_keys import id_values, relation_key, row_key
 
 
-class TaskDefinitionVersion(BaseModel):
+class TaskDefinitionVersion(ImmutableModelMixin, BaseModel):
     """A versioned snapshot of a task definition's configuration."""
+
+    objects = ImmutableManager()
 
 
     task_definition = models.ForeignKey("server.TaskDefinition", default=None, null=True, on_delete=models.CASCADE, related_name="versions")
@@ -66,6 +73,7 @@ class TaskDefinitionVersion(BaseModel):
         if self.pk:
             raise ValidationError(f"You may not edit an existing {self._meta.model_name}")
         super().save(*args, **kwargs)
+        cache_immutable_instance(self)
 
     def __str__(self) -> str:
         name = self.task_definition.name if self.task_definition else ""

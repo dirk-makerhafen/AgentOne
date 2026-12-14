@@ -10,6 +10,11 @@ from django.core.exceptions import ValidationError
 from server.models.base_model import BaseModel
 from server.models.content import GenericContent
 from server.models.enums.task_enums import TaskSchedulerStrategy
+from server.models.immutable_cache import (
+    ImmutableManager,
+    ImmutableModelMixin,
+    cache_immutable_instance,
+)
 from runtime.observable_keys import id_values, relation_key, row_key
 
 
@@ -52,7 +57,7 @@ class ResponseTemperature(Enum):
 
 
 
-class SettingsModel(BaseModel):
+class SettingsModel(ImmutableModelMixin, BaseModel):
     """Immutable snapshot of settings for an agent version.
 
     Once saved, existing instances cannot be edited (the ``save`` method raises
@@ -202,8 +207,12 @@ class SettingsModel(BaseModel):
                 keys.append(relation_key(self, field, value))
         return keys
 
+    objects = ImmutableManager()
+
     def save(self, *args: Any, **kwargs: Any) -> Any:
         """Raise :class:`ValidationError` on update; delegate to super on create."""
         if self.pk:
             raise ValidationError(f"You may not edit an existing {self._meta.model_name}")
-        return super().save(*args, **kwargs)
+        result = super().save(*args, **kwargs)
+        cache_immutable_instance(self)
+        return result

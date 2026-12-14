@@ -2,21 +2,25 @@ from __future__ import annotations
 
 from typing import Any
 
-from cachetools import LRUCache
 from django.core.exceptions import ValidationError
 from django.db import models
 
 from server.models.agents.agent import AgentModel
 from server.models.agents.agent_version import AgentVersionModel
 from server.models.base_model import BaseModel
+from server.models.immutable_cache import (
+    ImmutableManager,
+    ImmutableModelMixin,
+    cache_immutable_instance,
+)
 from server.models.sessions.session import SessionModel
 from runtime.observable_keys import id_values, relation_key, row_key
 
-AGENT_INSTANCE_VERSION_RUNTIME_CLASS_INSTANCE_CACHE = LRUCache(maxsize=1024)
 
-
-class SessionVersionModel(BaseModel):
+class SessionVersionModel(ImmutableModelMixin, BaseModel):
     """A versioned snapshot of a session's configuration and agent binding."""
+
+    objects = ImmutableManager()
 
 
     session = models.ForeignKey(SessionModel, on_delete=models.CASCADE, related_name="related_session_versions")
@@ -65,6 +69,7 @@ class SessionVersionModel(BaseModel):
         if self.pk:
             raise ValidationError(f"You may not edit an existing {self._meta.model_name}")
         super().save(*args, **kwargs)
+        cache_immutable_instance(self)
 
     def __str__(self) -> str:
         return (
