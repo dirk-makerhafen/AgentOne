@@ -175,6 +175,34 @@ every invocation:
   `composer_config`: compute the usable set once and pass it to both
   consumers. This is worth doing even before the Redis snapshot lands.
 
+**Status:** Landed 2026-12-15 (`runtime/routing/catalog_snapshot.py`).
+One plain-dict payload (enabled offerings + providers + models + keys,
+health status/`status_retry_at` included, `ApiKey.key` secrets and the
+large display texts excluded) is cached in the shared Redis Django cache
+for 45s under a versioned key, with a 5s in-process copy validated
+against the shared version counter. `build_chain` (auto/profile, model
+pin and model fallback) and the picker (`available_aimodels`,
+`selectable_aimodels`, `model_groups`) both serve reconstructed real
+model instances from it, so volatile checks — live ACTIVE census,
+request windows, `is_rate_limited()`, key cooldowns — still hit the
+database exactly as before. The version is bumped immediately on
+observable writes to `AiModelOffering` / `AiModel` / `ApiProvider` /
+`ApiKey` that touch snapshot-relevant fields (hooked in
+`ObservableMixin.notify_observers`; volatile-only writes such as
+`last_usage` and key cooldowns deliberately do not bump), and again on
+commit inside explicit transactions; the TTL covers writes that bypass
+the mixin (`QuerySet.update()`, `bulk_create`). All cache failures fail
+open to a direct catalog build. `composer_config` now computes the
+selectable set once and passes it to `model_groups(selectable=...)`.
+Single-row lookups (strict offering/key pins, `set_aimodel_by_provider`)
+remain live queries. Also fixed en route: a health-blocked pinned
+offering no longer jumps ahead of healthy same-model siblings in the
+`PIN_MODEL` chain (the score demotion now stands) — note
+`FallbackDemotionTest` still fails for a pre-existing reason unrelated
+to this change (its sibling key's default `budget=-1` fails the
+payability check before health scoring; verified failing on the clean
+tree as well).
+
 **Verification:** ✅ Confirmed. Note the original cited
 `aimodel_picker.py` without its `runtime/session/` prefix and the old
 `candidates.py:232-428` range spans the helpers plus `build_chain`

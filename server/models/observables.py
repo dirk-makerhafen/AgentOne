@@ -395,6 +395,15 @@ class ObservableMixin:
     ) -> None:
         from runtime.observable_keys import observable_keys  # keep imports flat
 
+        # Catalog writes also bust the routing/composer snapshot version
+        # (see runtime.routing.catalog_snapshot).  Best-effort: the
+        # snapshot TTL is the backstop, so a failure here is not fatal.
+        try:
+            from runtime.routing.catalog_snapshot import catalog_change
+
+            catalog_change(self, action, previous)
+        except Exception:  # pylint: disable=broad-exception-caught
+            pass
         publish_model_event(observable_keys(self, previous), self, action, data=data)
 
     def publish(self, action: str = "update", data: dict[str, Any] | None = None) -> None:

@@ -283,8 +283,78 @@ def _base_queryset(constraints: dict[str, Any] | None = None):
     return qs
 
 
+def _catalog_offerings(constraints: dict[str, Any] | None = None) -> list[Any]:  # pylint: disable=too-many-branches
+    """Enabled offerings from the cached catalog snapshot.
+
+    Applies the same hard filters :func:`_base_queryset` pushes into SQL,
+    in Python, so routing no longer rebuilds the catalog per decision.
+    Volatile checks (live load in :func:`score`, admission in the rate
+    limiter) still run against the database on the returned instances.
+    """
+    # Imported here to keep module load (and any import cycle through the
+    # observable-write hook) out of this module's import path.
+    from runtime.routing.catalog_snapshot import catalog_offerings
+
+    constraints = constraints or {}
+    # Hoisted out of the loop: the SQL side evaluated these once per query.
+    max_rank = tier_max_rank(constraints.get("min_tier") or "")
+    min_context: int | None = None
+    if constraints.get("min_context"):
+        try:
+            min_context = int(constraints["min_context"])
+        except (TypeError, ValueError):
+            min_context = None
+    allow = {str(value) for value in (constraints.get("providers_allow") or [])}
+    deny = {str(value) for value in (constraints.get("providers_deny") or [])}
+    excluded = {str(value) for value in (constraints.get("exclude_models") or [])}
+
+    rows: list[Any] = []
+    for offering in catalog_offerings():
+        provider = getattr(offering, "api_provider", None)
+        if provider is None or not getattr(provider, "enabled", True):
+            continue
+        if constraints.get("free_only") and not getattr(offering, "is_free", False):
+            continue
+        if constraints.get("local_only") and getattr(offering, "is_cloud", True):
+            continue
+        model = getattr(offering, "model", None)
+        if constraints.get("require_tools") and not getattr(
+            model, "supports_tool_call", False
+        ):
+            continue
+        if max_rank is not None:
+            # ``model__leaderboard_rank__lte`` in SQL excludes unranked rows.
+            rank = getattr(model, "leaderboard_rank", None)
+            if rank is None or rank > max_rank:
+                continue
+        if min_context is not None:
+            override = getattr(offering, "context_window_override", None)
+            effective = (
+                int(override)
+                if override is not None
+                else int(getattr(model, "context_length", 0) or 0)
+            )
+            if effective < min_context:
+                continue
+        if allow or deny:
+            identity = {str(provider.pk), provider.slug, provider.name}
+            if allow and not identity.intersection(allow):
+                continue
+            if deny and identity.intersection(deny):
+                continue
+        if excluded and _excluded_model(offering, constraints):
+            continue
+        rows.append(offering)
+    return rows
+
+
 def _offerings_for_name(name: str, constraints: dict[str, Any] | None = None) -> list[Any]:
-    return list(_base_queryset(constraints).filter(Q(model__name=name) | Q(name=name)))
+    return [
+        row
+        for row in _catalog_offerings(constraints)
+        if getattr(row, "name", "") == name
+        or getattr(getattr(row, "model", None), "name", "") == name
+    ]
 
 
 def _dedupe(candidates: Iterable[Candidate]) -> list[Candidate]:
@@ -397,9 +467,15 @@ def build_chain(session: Any, intent: RouteIntent) -> list[Candidate]:
                 if getattr(row, "enabled", True) and _cloud_allowed(row, constraints)
             ]
         ordered = _ordered(rows, constraints, current)
-        if pinned is not None and pinned.pk in {row.pk for row in ordered}:
+        if (
+            pinned is not None
+            and pinned.pk in {row.pk for row in ordered}
+            and not pinned.health_blocks_calls()
+        ):
             # An explicit pick starts the chain even if the last route points
-            # at a sibling.
+            # at a sibling — unless observed health blocks it, in which case
+            # the score demotion in ``_ordered`` stands and a healthy sibling
+            # serving the same model is tried first.
             ordered.sort(key=lambda row: 0 if row.pk == pinned.pk else 1)
         chain = [
             Candidate(row, None, "pinned model")
@@ -415,12 +491,12 @@ def build_chain(session: Any, intent: RouteIntent) -> list[Candidate]:
         return _dedupe(chain)
 
     # Auto / profile ---------------------------------------------------
-    rows = [row for row in _base_queryset(constraints) if matches(row, constraints)]
+    rows = [row for row in _catalog_offerings(constraints) if matches(row, constraints)]
     if not rows:
         # Relax only the soft-ish tier filter so an empty catalog still
         # produces a concrete, explainable failure instead of a blank chain.
         relaxed = {**constraints, "min_tier": "", "require_tools": False}
-        rows = [row for row in _base_queryset(relaxed) if matches(row, relaxed)]
+        rows = [row for row in _catalog_offerings(relaxed) if matches(row, relaxed)]
     chain = [
         Candidate(row, None, f"profile:{intent.profile or 'auto'}")
         for row in _ordered(rows, constraints, current)
@@ -436,7 +512,7 @@ def _model_fallback(
 ) -> list[Candidate]:
     """Other models that satisfy the same constraints (model→model ladder)."""
     rows = []
-    for offering in _base_queryset(constraints):
+    for offering in _catalog_offerings(constraints):
         if not matches(offering, constraints):
             continue
         name = getattr(getattr(offering, "model", None), "name", "") or offering.name

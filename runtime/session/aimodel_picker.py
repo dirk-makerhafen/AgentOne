@@ -13,8 +13,6 @@ from __future__ import annotations
 import random
 from typing import Dict, List
 
-from django.db.models import Q
-
 from server.models.providers.ai_model_offering import AiModelOffering as AiModel
 
 
@@ -62,18 +60,23 @@ class ModelGroupList(list):
 def available_aimodels() -> List[AiModel]:
     """Return usable model rows — enabled, served by a provider that either
     has an enabled API key or a ``default_api_key`` — deduplicated to one row
-    per (provider, name)."""
-    rows = list(
-        AiModel.objects.filter(enabled=True)
-        .filter(
-            Q(api_provider__api_keys__enabled=True)
-            | Q(api_provider__default_api_key__gt="")
-        )
-        .distinct()
-    )
+    per (provider, name).
+
+    Served from the cached catalog snapshot shared with routing (see
+    ``runtime.routing.catalog_snapshot``); key enablement and the
+    ``default_api_key`` flag are configuration facts, so the snapshot's
+    short TTL / version bumps keep this current without a catalog scan.
+    """
+    from runtime.routing.catalog_snapshot import catalog_offerings
+
     seen = set()
     result: List[AiModel] = []
-    for model in rows:
+    for model in catalog_offerings():
+        provider = model.api_provider
+        if not getattr(provider, "default_api_key", "") and not any(
+            key.enabled for key in provider.api_keys.all()
+        ):
+            continue
         key = (model.api_provider_id, model.name)
         if key in seen:
             continue
@@ -82,15 +85,20 @@ def available_aimodels() -> List[AiModel]:
     return result
 
 
-def selectable_aimodels() -> List[AiModel]:
+def selectable_aimodels(aimodels: List[AiModel] | None = None) -> List[AiModel]:
     """Return usable rows that are not currently health-blocked.
 
     ``available_aimodels`` answers "is this row configured?"; this adds the
     observed-health filter used by the picker and fallback path.  Sticky
     failures (``UNAVAILABLE`` / ``AUTH_ERROR``) stay out until a probe or a
     successful call clears them; ``DEGRADED`` rows return after their backoff.
+
+    Callers that also need the usable set elsewhere (the composer) should
+    compute it once and pass their available rows in via ``aimodels``
+    instead of rescanning.
     """
-    return [model for model in available_aimodels() if not model.health_blocks_calls()]
+    rows = available_aimodels() if aimodels is None else aimodels
+    return [model for model in rows if not model.health_blocks_calls()]
 
 
 def model_groups(
@@ -100,6 +108,7 @@ def model_groups(
     local_only: bool = False,
     min_tier: str = "",
     search: str = "",
+    selectable: List[AiModel] | None = None,  # pylint: disable=too-many-arguments
 ) -> ModelGroupList:
     """Return model groups ordered by name, optionally filtered.
 
@@ -113,12 +122,20 @@ def model_groups(
     one of its provider rows satisfies the filter, so "free" does not hide a
     name that also has a paid route.
     """
+    from runtime.routing.catalog_snapshot import catalog_offerings
     from runtime.routing.quality import rank_satisfies
 
-    usable_names = {m.name for m in selectable_aimodels()}
+    # ``selectable`` lets callers that need the usable set themselves (the
+    # composer) compute it once and share it, instead of rescanning here.
+    if selectable is None:
+        selectable = selectable_aimodels()
+    usable_names = {m.name for m in selectable}
     needle = (search or "").strip().lower()
     by_name: Dict[str, List[AiModel]] = {}
-    for model in AiModel.objects.filter(enabled=True).select_related("model", "api_provider"):
+    # The snapshot holds every enabled offering (keyless providers and
+    # health-blocked rows included), which is exactly the member set the
+    # dropdown renders dimmed; ``usable_names`` above gates on selectable.
+    for model in catalog_offerings():
         members = by_name.setdefault(model.name, [])
         if model.api_provider_id not in {m.api_provider_id for m in members}:
             members.append(model)

@@ -335,9 +335,14 @@ def composer_config(
         local_only = context["composer_local_only"]
         # The picker filters client-side, so render every selectable group once
         # and let the filter pills / search narrow the list without a roundtrip.
-        groups = model_groups(search=search, local_only=local_only)
+        # Compute the usable set once and share it with both consumers
+        # (``model_groups`` used to rescan it internally).
+        selectable = selectable_aimodels()
+        groups = model_groups(
+            search=search, local_only=local_only, selectable=selectable
+        )
         usable_pairs = {
-            (model.api_provider_id, model.name) for model in selectable_aimodels()
+            (model.api_provider_id, model.name) for model in selectable
         }
         rows = []
         for group in groups:
