@@ -178,36 +178,131 @@ def run_dict(view: RunView) -> dict[str, Any]:
     }
 
 
-def definition_layers(definition) -> tuple[list[list[dict[str, Any]]], list[dict[str, Any]]]:
-    """Static graph of a workflow definition (no run status)."""
+def _referenced_steps(values) -> set[str]:
+    """Step ids referenced by ``{{ steps.… }}`` templates in *values*."""
+    from runtime.workflows import references
+
+    found: set[str] = set()
+    for expression in references.template_references(values):
+        try:
+            ref = references.parse_reference(expression)
+        except references.ReferenceError:
+            continue
+        if ref.kind == "step":
+            found.add(ref.step_id)
+    return found
+
+
+def _edge_kinds(definition, step, dep: str) -> list[str]:
+    """Why *step* depends on *dep*: needs / map / when / data, in that order."""
+    from runtime.workflows import expressions, references
+
+    kinds: list[str] = []
+    if dep in step.needs:
+        kinds.append("needs")
+    if step.map_template and dep in _referenced_steps(step.map_template):
+        kinds.append("map")
+    if step.when:
+        try:
+            inner = references.single_expression(step.when, "when")
+            whens = {path.split(".")[1] for path in expressions.references(inner) if path.startswith("steps.")}
+        except Exception:  # pylint: disable=broad-exception-caught
+            whens = set()
+        if dep in whens:
+            kinds.append("when")
+    if dep in _referenced_steps(list(step.inputs.values())):
+        kinds.append("data")
+    return kinds
+
+
+_EDGE_PRIORITY = ("data", "map", "when", "needs")
+
+
+def definition_graph(definition, roots=None, step_rows: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    """Static graph model for the definition Graph pane (no run status).
+
+    Nodes reuse the resolved step rows from :func:`definition_steps` (canonical
+    targets, cards, errors); edges are every dependency — explicit ``needs``
+    plus the implicit ones from input/map/when references — labelled with why
+    the consumer waits.  ``outputs`` names the step (or input) each workflow
+    output is collected from, for the debugging list under the graph.
+    """
     from runtime.workflows.catalog import graph_layers
     from runtime.workflows.definitions import WorkflowDef
+    from runtime.workflows.steps import dependencies
 
+    empty: dict[str, Any] = {"layers": [], "edges": [], "outputs": [], "nodes": []}
     if not isinstance(definition, WorkflowDef):
-        return [], []
-    by_id = {
-        step.id: {
-            "kind": step.kind,
-            "target": step.target or "",
-            "needs": list(step.needs),
-            "when": step.when,
-            "map": step.is_map,
+        return empty
+    rows_by_id = {row["id"]: row for row in (step_rows if step_rows is not None else definition_steps(definition, roots=roots))}
+    known = set(rows_by_id)
+    deps_by_id = dependencies(definition)
+
+    nodes: dict[str, dict[str, Any]] = {}
+    for step in definition.steps:
+        row = rows_by_id.get(step.id, {})
+        card = row.get("card") or {}
+        deps = sorted(deps_by_id.get(step.id, set()) & known)
+        nodes[step.id] = {
+            **row,
+            "title": (row.get("gate") or {}).get("title") or card.get("title") or row.get("target") or step.id,
+            "status": card.get("status"),
+            "scope_key": card.get("scope_key", ""),
+            "dep_kinds": {dep: _edge_kinds(definition, step, dep) for dep in deps},
+            "deps": deps,
         }
-        for step in definition.steps
+
+    edges: list[dict[str, Any]] = []
+    for step in definition.steps:
+        for dep in nodes[step.id]["dep_kinds"]:
+            kinds = nodes[step.id]["dep_kinds"][dep]
+            edges.append(
+                {
+                    "from": dep,
+                    "to": step.id,
+                    "kinds": kinds,
+                    "kind": next((kind for kind in _EDGE_PRIORITY if kind in kinds), "needs"),
+                }
+            )
+
+    from runtime.workflows import references
+
+    outputs: list[dict[str, Any]] = []
+    for name, binding in definition.outputs.items():
+        entry: dict[str, Any] = {"name": name, "type": binding.type, "from_step": "", "from_input": ""}
+        try:
+            ref = references.parse_reference(references.single_expression(binding.from_expr, "output"))
+        except Exception:  # pylint: disable=broad-exception-caught
+            ref = None
+        if ref is not None and ref.kind == "step":
+            entry["from_step"] = ref.step_id
+        elif ref is not None and ref.kind == "input":
+            entry["from_input"] = ref.name
+        outputs.append(entry)
+
+    return {
+        "layers": [[nodes[sid] for sid in layer] for layer in graph_layers(definition)],
+        "edges": edges,
+        "outputs": outputs,
+        "nodes": [nodes[step.id] for step in definition.steps],
     }
-    layers = [[node(sid, None, by_id) for sid in layer] for layer in graph_layers(definition)]
+
+
+def definition_layers(definition, roots=None) -> tuple[list[list[dict[str, Any]]], list[dict[str, Any]]]:
+    """Static graph of a workflow definition (no run status), layers + step specs."""
+    graph = definition_graph(definition, roots=roots)
     steps = [
         {
-            "id": sid,
-            "kind": spec["kind"],
-            "target": spec["target"],
-            "needs": spec["needs"],
-            "when": spec["when"],
-            "map": spec["map"],
+            "id": item["id"],
+            "kind": item["kind"],
+            "target": item["target"],
+            "needs": item["needs"],
+            "when": item["when"],
+            "map": item["is_map"],
         }
-        for sid, spec in by_id.items()
+        for item in graph["nodes"]
     ]
-    return layers, steps
+    return graph["layers"], steps
 
 
 def _definition_file(info) -> str:
@@ -237,6 +332,7 @@ def definition_steps(definition, roots=None) -> list[dict[str, Any]]:
             "kind_label": {"gate": "Decision", "workflow": "Workflow"}.get(step.kind, "Task"),
             "kind_class": step.kind if step.kind in ("gate", "workflow") else "task",
             "target": step.target or "",
+            "inputs": list(step.inputs),
             "needs": list(step.needs),
             "when": step.when or "",
             "is_map": step.is_map,

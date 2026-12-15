@@ -14,6 +14,7 @@
         <div class="main-view-actions">
             <div class="flow-mode-switch" role="tablist" aria-label="Definition mode">
                 <button type="button" class="flow-mode-btn" data-flow-mode-btn="view" role="tab" aria-selected="true">View</button>
+                {% if graph.layers %}<button type="button" class="flow-mode-btn" data-flow-mode-btn="graph" role="tab" aria-selected="false">Graph</button>{% endif %}
                 <button type="button" class="flow-mode-btn" data-flow-mode-btn="source" role="tab" aria-selected="false">Source</button>
             </div>
             <a class="webui-action-btn" href="{% url 'webui:flow_definitions' %}">Definitions</a>
@@ -90,7 +91,7 @@
                     <div class="flow-cards">
                         {% for step in steps %}
                         {% if step.kind == 'gate' %}
-                        <div class="flow-card flow-step-card">
+                        <div class="flow-card flow-step-card" id="step-{{ step.id }}">
                             <div class="flow-card-head">
                                 <span class="flow-step-badge">{{ step.id }}</span>
                                 <span class="flow-card-kind flow-card-kind-gate">{{ step.kind_label }}</span>
@@ -106,7 +107,7 @@
                             {% include "flows/parts/step_flags.html" with step=step %}
                         </div>
                         {% else %}
-                        <a class="flow-card flow-step-card{% if not step.card %} flow-step-card-missing{% endif %}"{% if step.card %} href="{% url 'webui:flow_definition' step.target %}{% if step.card.scope_key %}?scope={{ step.card.scope_key|urlencode }}{% endif %}"{% endif %}>
+                        <a class="flow-card flow-step-card{% if not step.card %} flow-step-card-missing{% endif %}" id="step-{{ step.id }}"{% if step.card %} href="{% url 'webui:flow_definition' step.target %}{% if step.card.scope_key %}?scope={{ step.card.scope_key|urlencode }}{% endif %}"{% endif %}>
                             <div class="flow-card-head">
                                 <span class="flow-step-badge">{{ step.id }}</span>
                                 {% if step.card %}
@@ -196,6 +197,18 @@
                 </section>
             </div>
 
+            {% if graph.layers %}
+            <div class="flow-def" data-flow-pane="graph" hidden>
+                <section class="flow-panel">
+                    <div class="flow-panel-head">
+                        <span class="flow-panel-title">Step graph</span>
+                        <span class="flow-muted">{{ graph.nodes|length }} step{{ graph.nodes|length|pluralize }} · {{ graph.edges|length }} connection{{ graph.edges|length|pluralize }}</span>
+                    </div>
+                    {% include "flows/parts/definition_graph.html" with graph=graph %}
+                </section>
+            </div>
+            {% endif %}
+
             <div class="flow-def" data-flow-pane="source" hidden>
                 <form class="flow-panel flow-editor-form" id="flow-source" method="post" action="{% url 'webui:flow_definition_save' info.id %}">
                     {% csrf_token %}
@@ -225,15 +238,89 @@
     var buttons = root.querySelectorAll('[data-flow-mode-btn]');
     var panes = root.querySelectorAll('[data-flow-pane]');
     var textarea = document.getElementById('flow-source-text');
-    function show(mode) {
-        panes.forEach(function (pane) {
-            pane.hidden = pane.getAttribute('data-flow-pane') !== mode;
+
+    // Draw the definition graph's dependency edges over the layered nodes.
+    // Runs when the graph pane becomes visible (rects are 0 while hidden)
+    // and again on resize; edges come from the server-rendered JSON block.
+    function drawGraph() {
+        var container = root.querySelector('[data-flow-graph]');
+        var edgeData = document.getElementById('flow-definition-graph-edges');
+        if (!container || !edgeData || !container.offsetParent) return;
+        var svg = container.querySelector('[data-flow-graph-edges]');
+        var edges;
+        try { edges = JSON.parse(edgeData.textContent); } catch (e) { return; }
+        var cr = container.getBoundingClientRect();
+        if (!cr.width) return;
+        function rectOf(el) {
+            var r = el.getBoundingClientRect();
+            return {
+                left: r.left - cr.left + container.scrollLeft,
+                right: r.right - cr.left + container.scrollLeft,
+                top: r.top - cr.top + container.scrollTop,
+                bottom: r.bottom - cr.top + container.scrollTop,
+                cx: (r.left + r.right) / 2 - cr.left + container.scrollLeft,
+                cy: (r.top + r.bottom) / 2 - cr.top + container.scrollTop,
+                layer: parseInt(el.getAttribute('data-layer-index') || '0', 10)
+            };
+        }
+        // Edges spanning more than one layer step (or going backwards) would
+        // cross the nodes in between if drawn straight; route those below
+        // the canvas in their own lane instead.
+        var resolved = [];
+        var maxBottom = 0;
+        container.querySelectorAll('[data-node-id]').forEach(function (el) {
+            maxBottom = Math.max(maxBottom, rectOf(el).bottom);
         });
+        edges.forEach(function (edge) {
+            var fromEl = container.querySelector('[data-node-id="' + CSS.escape(edge.from) + '"]');
+            var toEl = container.querySelector('[data-node-id="' + CSS.escape(edge.to) + '"]');
+            if (!fromEl || !toEl) return;
+            var entry = {edge: edge, from: rectOf(fromEl), to: rectOf(toEl), lane: -1};
+            if (entry.to.layer - entry.from.layer !== 1) {
+                entry.lane = resolved.filter(function (r) { return r.lane >= 0; }).length;
+            }
+            resolved.push(entry);
+        });
+        var laneCount = resolved.filter(function (r) { return r.lane >= 0; }).length;
+        container.style.paddingBottom = laneCount ? (24 + laneCount * 16) + 'px' : '';
+        var NS = 'http://www.w3.org/2000/svg';
+        svg.querySelectorAll('path[data-flow-edge]').forEach(function (p) { p.remove(); });
+        svg.setAttribute('viewBox', '0 0 ' + container.scrollWidth + ' ' + container.scrollHeight);
+        svg.setAttribute('width', container.scrollWidth);
+        svg.setAttribute('height', container.scrollHeight);
+        resolved.forEach(function (entry) {
+            var a = entry.from, b = entry.to;
+            var d;
+            if (entry.lane >= 0) {
+                var laneY = maxBottom + 20 + entry.lane * 16;
+                d = 'M' + a.cx + ',' + a.bottom + ' L' + a.cx + ',' + laneY + ' L' + b.cx + ',' + laneY + ' L' + b.cx + ',' + (b.bottom + 4);
+            } else {
+                var dx = Math.max(28, Math.abs(b.left - a.right) / 3);
+                d = 'M' + a.right + ',' + a.cy + ' C' + (a.right + dx) + ',' + a.cy + ' ' + (b.left - dx) + ',' + b.cy + ' ' + (b.left - 3) + ',' + b.cy;
+            }
+            var path = document.createElementNS(NS, 'path');
+            path.setAttribute('d', d);
+            path.setAttribute('class', 'flow-edge flow-edge-' + entry.edge.kind);
+            path.setAttribute('data-flow-edge', '');
+            path.setAttribute('marker-end', 'url(#fdg-arrow-' + entry.edge.kind + ')');
+            svg.appendChild(path);
+        });
+    }
+
+    function show(mode) {
+        var known = false;
+        panes.forEach(function (pane) {
+            var isMode = pane.getAttribute('data-flow-pane') === mode;
+            pane.hidden = !isMode;
+            if (isMode) known = true;
+        });
+        if (!known) mode = 'view';
         buttons.forEach(function (button) {
             var active = button.getAttribute('data-flow-mode-btn') === mode;
             button.classList.toggle('active', active);
             button.setAttribute('aria-selected', active ? 'true' : 'false');
         });
+        if (mode === 'graph') requestAnimationFrame(drawGraph);
     }
     buttons.forEach(function (button) {
         button.addEventListener('click', function () {
@@ -245,8 +332,15 @@
             }
         });
     });
+    var resizeTimer = null;
+    window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(drawGraph, 120);
+    });
+    window.addEventListener('load', drawGraph);
     show(root.getAttribute('data-flow-mode') || 'view');
     if (window.location.hash === '#source') show('source');
+    if (window.location.hash === '#graph') show('graph');
 })();
 </script>
 {% endblock %}

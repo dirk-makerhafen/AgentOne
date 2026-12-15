@@ -424,6 +424,70 @@ steps:
             body,
         )
 
+    def test_definition_detail_graph_mode_shows_step_graph_with_edges(self):
+        self.write_definition(
+            "demo/parent/child",
+            "task",
+            "type: script\ntitle: Child task\ninputs:\n  word:\n    type: str\n    description: word\n    required: false\noutput:\n  type: str\n  description: text",
+            "printf 'child\\n'",
+        )
+        self.write_definition(
+            "demo/parent",
+            "workflow",
+            """type: workflow
+outputs:
+  text:
+    type: str
+    description: text
+    from: "{{ steps.second.output }}"
+""",
+            """```yaml
+steps:
+  - id: first
+    task: child
+  - id: second
+    task: child
+    needs: [first]
+    inputs:
+      word: "{{ steps.first.output }}"
+```
+""",
+        )
+
+        body = self.client.get(
+            reverse("webui:flow_definition", args=["demo/parent"]), {"mode": "graph"}
+        ).content.decode()
+
+        self.assertIn('data-flow-mode="graph"', body)
+        self.assertIn('data-flow-mode-btn="graph"', body)
+        self.assertIn('data-flow-pane="graph"', body)
+        self.assertIn("data-flow-graph", body)
+        self.assertIn("Step graph", body)
+        # Canonical (relative-resolved) target and edge data for the JS drawing.
+        self.assertIn("demo/parent/child", body)
+        self.assertIn('"from": "first"', body)
+        self.assertIn('"to": "second"', body)
+        self.assertIn("needs", body)
+        self.assertIn("data", body)
+        self.assertIn("Connections", body)
+        self.assertNotIn("was not found", body)
+        # Layer indices drive skip-edge routing in the page script.
+        self.assertIn('data-layer-index="0"', body)
+        self.assertIn('data-layer-index="1"', body)
+        # The partial's explanatory comment must not leak into the page.
+        self.assertNotIn("{# Static workflow graph", body)
+        self.assertNotIn("{% comment %}", body)
+
+    def test_task_definition_has_no_graph_mode(self):
+        self.define_record()
+
+        body = self.client.get(
+            reverse("webui:flow_definition", args=["demo/record"])
+        ).content.decode()
+
+        self.assertNotIn('data-flow-mode-btn="graph"', body)
+        self.assertNotIn('data-flow-pane="graph"', body)
+
     def test_task_view_renders_the_script_body(self):
         self.define_record()
 

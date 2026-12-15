@@ -148,6 +148,7 @@ def _inputs_from_post(fields: list[dict], post) -> dict:
 
 def _render_definition(request, info, *, source: str, error: str = ""):
     steps: list = []
+    graph: dict = {"layers": [], "edges": [], "outputs": [], "nodes": []}
     body: dict | None = None
     definition_error = info.error or ""
     try:
@@ -158,10 +159,16 @@ def _render_definition(request, info, *, source: str, error: str = ""):
     except Exception:  # pylint: disable=broad-exception-caught
         definition = None
     if definition is not None:
-        steps = presenters.definition_steps(
-            definition, catalog.search_roots(database=True)
-        )
+        roots = catalog.search_roots(database=True)
+        steps = presenters.definition_steps(definition, roots)
+        graph = presenters.definition_graph(definition, roots, step_rows=steps)
         body = presenters.definition_body(definition)
+    mode = request.GET.get("mode", "")
+    start_mode = "view"
+    if error or definition is None or mode == "source":
+        start_mode = "source"
+    elif mode == "graph" and graph["layers"]:
+        start_mode = "graph"
     observed = FlowObservables()
     recent = observed.runs_of(info.id, limit=10).rows
     summaries = observed.run_summaries([row.pk for row in recent]).value
@@ -171,10 +178,11 @@ def _render_definition(request, info, *, source: str, error: str = ""):
         "source": source,
         "error": error,
         "definition_error": definition_error,
-        "start_mode": "source" if error or definition is None else "view",
+        "start_mode": start_mode,
         "inputs": info.inputs,
         "body": body,
         "steps": steps,
+        "graph": graph,
         "recent_runs": [
             presenters.run_summary(row, summaries.get(row.pk, {}), False) for row in recent
         ],

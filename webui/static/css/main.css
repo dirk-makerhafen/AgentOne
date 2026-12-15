@@ -4727,6 +4727,43 @@ textarea.ws-current-input{resize:vertical;line-height:1.5;}
 .flow-node-waiting{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-bg-strong);}
 .flow-node-paused,.flow-node-running,.flow-node-queued{border-color:var(--info);}
 .flow-node-stopped,.flow-node-skipped{border-style:dashed;color:var(--muted);}
+.flow-def[data-flow-pane="graph"]{max-width:none;}
+.flow-definition-graph{position:relative;overflow-x:auto;padding:4px 0 8px;}
+.flow-graph-edges{position:absolute;top:0;left:0;pointer-events:none;overflow:visible;}
+.flow-edge{fill:none;stroke-width:1.6;stroke-linejoin:round;}
+.flow-edge-needs{stroke:var(--muted);stroke-dasharray:5 3;}
+.flow-edge-data{stroke:var(--accent);}
+.flow-edge-map{stroke:var(--info);}
+.flow-edge-when{stroke:var(--warning);stroke-dasharray:2 3;}
+.flow-edge-marker-data{fill:var(--accent);}
+.flow-edge-marker-map{fill:var(--info);}
+.flow-edge-marker-when{fill:var(--warning);}
+.flow-edge-marker-needs{fill:var(--muted);}
+.flow-definition-graph-layers{overflow:visible;}
+.flow-definition-graph-layer{flex:1 1 0;min-width:148px;justify-content:center;}
+.flow-definition-graph .flow-arrow{flex:0 0 18px;text-align:center;}
+.flow-graph-node{min-width:0;width:100%;}
+.flow-graph-node>*{min-width:0;}
+.flow-graph-node-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.flow-graph-node-gate{border-style:dashed;}
+.flow-graph-node-missing{border-color:var(--error);}
+.flow-graph-node-title{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;}
+.flow-graph-node-state{font-weight:650;}
+.flow-graph-node-state-ok{color:var(--success);}
+.flow-graph-node-state-error{color:var(--error);}
+.flow-graph-node-state-warning{color:var(--warning);}
+.flow-graph-node-flags,.flow-graph-node-deps{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;}
+.flow-graph-flag,.flow-graph-dep{font-size:10px;font-weight:600;line-height:1.5;padding:1px 6px;border-radius:999px;background:var(--surface);border:1px solid var(--border-subtle);color:var(--muted);white-space:nowrap;}
+.flow-graph-flag-when{border-color:var(--warning);color:var(--warning);}
+.flow-graph-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;color:var(--muted);padding:2px 0 8px;}
+.flow-graph-legend-line{display:inline-block;width:22px;border-top:2px solid var(--accent);vertical-align:middle;margin-right:5px;}
+.flow-graph-legend-line.flow-edge-needs{border-top-style:dashed;}
+.flow-graph-legend-line.flow-edge-data{border-top-color:var(--accent);}
+.flow-graph-legend-line.flow-edge-map{border-top-color:var(--info);}
+.flow-graph-legend-line.flow-edge-when{border-top-color:var(--warning);border-top-style:dotted;}
+.flow-graph-connections{margin-top:4px;}
+.flow-graph-connection-list{margin:0;padding-left:18px;font-size:12.5px;color:var(--text);}
+.flow-graph-connection-list code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;}
 .flow-steps{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
 .flow-step{border:1px solid var(--border);border-left:3px solid var(--muted);border-radius:var(--radius-md);background:var(--bg);padding:0;}
 .flow-step-done{border-left-color:var(--success);}
