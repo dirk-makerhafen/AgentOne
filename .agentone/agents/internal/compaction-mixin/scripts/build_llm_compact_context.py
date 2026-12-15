@@ -167,12 +167,25 @@ def build_llm_compact_context(
         prompt_tokens_hint=prompt_tokens,
         auto_limit_hint=auto_limit,
     )
-    _session.add_user_message(
-        {"role": MessageRole.INFO, "message_type": MessageType.INFO, "content": "Compaction started — summarizing older messages to save context. " + reason + extra},
-        execute_turn=False,
-    )
+
+    def _add_info(content: str) -> None:
+        _session.add_user_message(
+            {"role": MessageRole.INFO, "message_type": MessageType.INFO, "content": content},
+            execute_turn=False,
+        )
+
+    def _add_failure_info(exc: BaseException) -> None:
+        # Best-effort: the failure notice must never mask the real error.
+        try:
+            detail = f"{type(exc).__name__}: {exc}"
+            if len(detail) > 500:
+                detail = detail[:497] + "..."
+            _add_info(f"Compaction attempt failed — {detail}. {reason}{extra}")
+        except Exception:  # pylint: disable=broad-exception-caught
+            pass
 
     if not _session.agent.get_version_model():
+        _add_failure_info(RuntimeError("Current agent version not found"))
         return {"error": "Current agent version not found"}
 
     # Attempt suffix: SessionModel is get_or_create'd by name, so a retry
@@ -192,41 +205,51 @@ def build_llm_compact_context(
     # stay identical (KV/prompt cache preserved), but any other attempted
     # call aborts the fork instead of letting it wander the old task — the
     # parent then reforks cache-hot.
+    #
+    # The fork runs *before* the "started" INFO is posted: it is synchronous
+    # here, while the summarization itself is the child's async turn (the
+    # child's prompt is dispatched right after the INFO).  A fork failure
+    # therefore leaves a "failed" notice instead of a phantom "started" one.
     rnd = ''.join(secrets.choice(string.ascii_letters + string.digits) for _ in range(4))
-    child_session = _session.fork(
-        name=session_name,
-        description=f"Session compaction for {_session.name} at {datetime.now().strftime('%Y.%m.%d-%H:%M:%S.%f')[:-3]}-{rnd}",
-        session_type=SessionType.SUBTASK_COMPACT,
-        group_key="internal:compaction",
-        anchor=boundary,
-        auto_compact_max_tokens=0,
-        auto_compact_idle_seconds=0,
-        tool_call_allowlist=["final_result"],
-        max_turns=2, 
-    )
-    compact_result = child_session.add_user_message(
-        [
-            {
-                "role": MessageRole.USER,
-                "message_type": MessageType.SYSTEM_NOTICE,
-                "content": "<SYSTEM NOTICE> You are in a forked copy of this session created for context compaction.\n"
-                " - DO NOT continue the original task.\n"
-                " - DO NOT modify any files or call any tools except final_result.\n"
-                " - Your only job is to create a compacted summary of the session, so another agent can continue without seeing the full conversation.\n"
-                "</SYSTEM NOTICE>",
-            },
-            {
-                "role": MessageRole.ASSISTANT,
-                "message_type": MessageType.ASSISTANT_MESSAGE,
-                "content": "Confirmed, session stopped, compaction mode enabled, awaiting compaction instructions.",
-            },
-            {
-                "role": MessageRole.USER,
-                "message_type": MessageType.SYSTEM_NOTICE,
-                "message": _COMPACTION_SYSTEM_PROMPT,
-            },
-        ]
-    )
+    try:
+        child_session = _session.fork(
+            name=session_name,
+            description=f"Session compaction for {_session.name} at {datetime.now().strftime('%Y.%m.%d-%H:%M:%S.%f')[:-3]}-{rnd}",
+            session_type=SessionType.SUBTASK_COMPACT,
+            group_key="internal:compaction",
+            anchor=boundary,
+            auto_compact_max_tokens=0,
+            auto_compact_idle_seconds=0,
+            tool_call_allowlist=["final_result"],
+            max_turns=2,
+        )
+        _add_info("Compaction started — summarizing older messages to save context. " + reason + extra)
+        compact_result = child_session.add_user_message(
+            [
+                {
+                    "role": MessageRole.USER,
+                    "message_type": MessageType.SYSTEM_NOTICE,
+                    "content": "<SYSTEM NOTICE> You are in a forked copy of this session created for context compaction.\n"
+                    " - DO NOT continue the original task.\n"
+                    " - DO NOT modify any files or call any tools except final_result.\n"
+                    " - Your only job is to create a compacted summary of the session, so another agent can continue without seeing the full conversation.\n"
+                    "</SYSTEM NOTICE>",
+                },
+                {
+                    "role": MessageRole.ASSISTANT,
+                    "message_type": MessageType.ASSISTANT_MESSAGE,
+                    "content": "Confirmed, session stopped, compaction mode enabled, awaiting compaction instructions.",
+                },
+                {
+                    "role": MessageRole.USER,
+                    "message_type": MessageType.SYSTEM_NOTICE,
+                    "message": _COMPACTION_SYSTEM_PROMPT,
+                },
+            ]
+        )
+    except Exception as exc:  # pylint: disable=broad-exception-caught
+        _add_failure_info(exc)
+        raise
     return dict(
         child_session_pk=child_session.model.pk,
         boundary_pk=boundary.pk,

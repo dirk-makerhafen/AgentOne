@@ -17,6 +17,7 @@ from server.models.enums.message_enums import (
     MessageContentType,
     MessagePartType,
     MessageRole,
+    MessageType,
 )
 from server.models.enums.task_enums import TaskCallStatus, TaskCallStatusDetail
 from server.models.message import Message, MessagePart
@@ -88,11 +89,18 @@ class IdleCompactionTest(TestCase):
         self.mock_get_task = patcher.start()
         self.addCleanup(patcher.stop)
 
-    def _msg(self, text: str) -> Message:
+    def _msg(
+        self,
+        text: str,
+        *,
+        role: str = MessageRole.USER,
+        message_type: str = MessageType.DEFAULT,
+    ) -> Message:
         msg = Message.objects.create(
             session=self.session,
             session_version=self.sv,
-            role=MessageRole.USER,
+            role=role,
+            message_type=message_type,
         )
         MessagePart.objects.create(
             message=msg,
@@ -291,3 +299,100 @@ class IdleCompactionTest(TestCase):
             info_before,
         )
         self.assertEqual(SessionModel.objects.count(), sessions_before)
+
+    def test_idle_seconds_ignores_framework_messages(self):
+        # Framework messages (INFO notices etc.) are not activity: a fresh
+        # INFO must not reset the idle clock.  Regression: failed idle
+        # compactions posted a "started" INFO that re-armed the trigger.
+        from runtime.history_limiter import idle_seconds, last_activity_at
+
+        self._big_session()
+        self._backdate(minutes=10)
+        conversational_at = last_activity_at(Session(session_model=self.session))
+        self.assertIsNotNone(conversational_at)
+        for role, mtype in (
+            (MessageRole.INFO, MessageType.INFO),
+            (MessageRole.USER, MessageType.SYSTEM_NOTICE),
+            (MessageRole.USER, MessageType.BOOTSTRAP),
+            (MessageRole.USER, MessageType.COMPACTION),
+            (MessageRole.INFO, MessageType.REFLECTION),
+        ):
+            self._msg("framework", role=role, message_type=mtype)
+        runtime = Session(session_model=self.session)
+        self.assertEqual(last_activity_at(runtime), conversational_at)
+        self.assertGreaterEqual(idle_seconds(runtime), 9 * 60)
+
+    def test_fresh_info_does_not_block_idle_dispatch(self):
+        # The tick candidate scan must use the same activity definition as
+        # idle_seconds, or a fresh INFO would hold the session out of (and
+        # keep re-admitting it to) the candidate window.
+        msgs = self._big_session()
+        self._backdate(minutes=10)
+        info = self._msg(
+            "Compaction started — summarizing older messages to save context.",
+            role=MessageRole.INFO,
+            message_type=MessageType.INFO,
+        )
+        Message.objects.filter(pk=info.pk).update(prev_message=msgs[-1].pk)
+        _compact_idle_sessions()
+        self.assertIsNotNone(self.fake_task.delay_kwargs)
+        self.assertTrue(self.fake_task.delay_kwargs["idle_trigger"])
+
+    def test_failed_fork_posts_failure_info_not_started(self):
+        # Regression (session 92642): the fork died with ModuleNotFoundError
+        # *after* the "Compaction started" INFO was posted, leaving phantom
+        # started-notices and no trace in the chat.  A fork failure must
+        # post a "failed" notice carrying the error instead.
+        mod = _load_build_module()
+        msgs = self._big_session()
+        runtime = Session(session_model=self.session)
+        posted: list[str] = []
+
+        def fake_add_user_message(self, message=None, **kwargs):
+            posted.append(message["content"])
+            return None
+
+        def exploding_fork(self, **kwargs):
+            raise ModuleNotFoundError("No module named 'runtime.query_templates'")
+
+        with patch.object(Session, "add_user_message", fake_add_user_message), \
+                patch.object(Session, "fork", exploding_fork):
+            with self.assertRaises(ModuleNotFoundError):
+                mod.build_llm_compact_context(runtime, msgs[-1])
+
+        self.assertEqual(len(posted), 1)
+        self.assertIn("Compaction attempt failed", posted[0])
+        self.assertIn("No module named 'runtime.query_templates'", posted[0])
+        self.assertNotIn("Compaction started", posted[0])
+
+    def test_started_info_posted_after_fork_succeeds(self):
+        # Happy path ordering: fork first, then the "started" INFO, then the
+        # child's summarization prompt.
+        mod = _load_build_module()
+        msgs = self._big_session()
+        runtime = Session(session_model=self.session)
+        events: list[str] = []
+
+        class FakeChild:
+            model = type("M", (), {"pk": 999})()
+
+            def add_user_message(self, message=None, **kwargs):
+                events.append("child_prompt")
+                return "child-result"
+
+        def fake_add_user_message(self, message=None, **kwargs):
+            events.append(f"info:{message['content'][:20]}")
+            return None
+
+        def fake_fork(self, **kwargs):
+            events.append("fork")
+            return FakeChild()
+
+        with patch.object(Session, "add_user_message", fake_add_user_message), \
+                patch.object(Session, "fork", fake_fork):
+            out = mod.build_llm_compact_context(runtime, msgs[-1])
+
+        self.assertEqual(out["child_session_pk"], 999)
+        self.assertEqual(events[0], "fork")
+        self.assertTrue(events[1].startswith("info:Compaction started"))
+        self.assertEqual(events[2], "child_prompt")

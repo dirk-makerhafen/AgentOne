@@ -1581,6 +1581,7 @@ def _compact_idle_sessions() -> None:
 
     from runtime.session.session import Session
     from runtime.history_limiter import (
+        activity_message_q,
         find_compaction_boundary,
         idle_seconds,
     )
@@ -1609,7 +1610,14 @@ def _compact_idle_sessions() -> None:
             # so those sessions are simply not candidates.
             latest_session_version__isnull=False,
         )
-        .annotate(last_msg_at=Max("related_messages__created_at"))
+        # Pre-filter on conversational activity only (same definition as
+        # ``idle_seconds``): a framework INFO/marker newer than the last real
+        # message must not hold the session in — or push it out of — the
+        # candidate window.
+        .annotate(last_msg_at=Max(
+            "related_messages__created_at",
+            filter=activity_message_q("related_messages"),
+        ))
         .filter(last_msg_at__lt=floor)
         .filter(last_msg_at__gt=floor_1)
         .order_by("last_msg_at")[:_IDLE_COMPACT_CANDIDATE_LIMIT]
