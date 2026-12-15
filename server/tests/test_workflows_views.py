@@ -386,6 +386,44 @@ class FlowsViewTests(HomeDefinitionFixture):
         self.assertIn('data-flow-pane="view"', body)
         self.assertIn('data-flow-pane="source"', body)
 
+    def test_definition_detail_resolves_relative_step_targets(self):
+        self.write_definition(
+            "demo/parent/child",
+            "task",
+            "type: script\ntitle: Child task\noutput:\n  type: str\n  description: text",
+            "printf 'child\\n'",
+        )
+        self.write_definition(
+            "demo/parent",
+            "workflow",
+            """type: workflow
+outputs:
+  text:
+    type: str
+    description: text
+    from: "{{ steps.child.output }}"
+""",
+            """```yaml
+steps:
+  - id: child
+    task: child
+```
+""",
+        )
+
+        body = self.client.get(
+            reverse("webui:flow_definition", args=["demo/parent"])
+        ).content.decode()
+
+        self.assertNotIn("was not found", body)
+        self.assertNotIn("This definition cannot run", body)
+        self.assertIn("Child task", body)
+        self.assertIn("demo/parent/child", body)
+        self.assertIn(
+            f'href="{reverse("webui:flow_definition", args=["demo/parent/child"])}?scope=user"',
+            body,
+        )
+
     def test_task_view_renders_the_script_body(self):
         self.define_record()
 

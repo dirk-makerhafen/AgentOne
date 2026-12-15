@@ -36,7 +36,7 @@ KIND_TASK = "task"
 KIND_WORKFLOW = "workflow"
 TASK_TYPES = ("script", "prompt", "agent")
 
-_DOMAIN_RE = re.compile(r"^[a-z][a-z0-9_]*$")
+_DOMAIN_RE = re.compile(r"^[a-z0-9][a-z0-9_]*$")
 
 
 @dataclass(frozen=True)
@@ -314,6 +314,11 @@ def describe(
     except Exception as exc:  # pylint: disable=broad-exception-caught
         info.error = str(exc)
         return info
+    # The root-relative id is authoritative (as in ``manage.py workflow
+    # validate``): the parser's path fallback loses segments for nested
+    # definitions under a custom ``workflow_dir``, which would break
+    # relative step targets in ``validate_workflow``.
+    definition.id = definition_id
     info.title = definition.title or definition_id
     info.description = definition.description
     if isinstance(definition, TaskDef):
@@ -481,7 +486,7 @@ def create_definition(
     if not _DOMAIN_RE.match(domain) or not _DOMAIN_RE.match(name):
         raise WorkflowValidationError(
             "domain and name must be lowercase letters, digits and underscores, "
-            "starting with a letter"
+            "starting with a letter or digit"
         )
     definition_id = f"{domain}/{name}"
     target = root or editable_root()

@@ -74,11 +74,10 @@ class Command(BaseCommand):
         for folder in folders:
             try:
                 definition = load_definition(folder)
-                if not target:
-                    try:
-                        definition.id = folder.relative_to(workflows_dir).as_posix()
-                    except ValueError:
-                        pass
+                try:
+                    definition.id = folder.relative_to(workflows_dir).as_posix()
+                except ValueError:
+                    pass
                 if isinstance(definition, TaskDef):
                     validate.validate_task(definition)
                 else:

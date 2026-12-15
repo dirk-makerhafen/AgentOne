@@ -20,7 +20,7 @@ from runtime.workflows.definitions import (
 from runtime.workflows.errors import DefinitionError, WorkflowValidationError
 from runtime.workflows.types import OUTPUT_TYPES, coerce_input, is_known
 
-_ID_SEGMENT_RE = re.compile(r"^[a-z][a-z0-9_]*$")
+_ID_SEGMENT_RE = re.compile(r"^[a-z0-9][a-z0-9_]*$")
 _NAME_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 
 TASK_RESERVED = ("workspace_root", "task_dir", "task_id")
@@ -66,7 +66,7 @@ def validate_definition_id(definition_id: str) -> None:
         if not _ID_SEGMENT_RE.match(segment):
             raise WorkflowValidationError(
                 f"invalid definition id {definition_id!r}: segment {segment!r} "
-                "must match [a-z][a-z0-9_]*"
+                "must match [a-z0-9][a-z0-9_]*"
             )
 
 

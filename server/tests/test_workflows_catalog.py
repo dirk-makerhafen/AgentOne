@@ -69,10 +69,15 @@ def test_existing_definition_is_not_overwritten_by_create(home):
         catalog.create_definition("demo", "approve", catalog.KIND_WORKFLOW, GATE_WORKFLOW)
 
 
-@pytest.mark.parametrize("domain,name", [("Demo", "x"), ("demo", "1bad"), ("de mo", "x"), ("", "x")])
+@pytest.mark.parametrize("domain,name", [("Demo", "x"), ("demo", "_bad"), ("de mo", "x"), ("", "x")])
 def test_ids_must_be_lowercase_segments(home, domain, name):
     with pytest.raises(WorkflowValidationError):
         catalog.create_definition(domain, name, catalog.KIND_TASK, catalog.template_source("script"))
+
+
+def test_ids_may_start_with_a_digit(home):
+    catalog.create_definition("demo", "01_thing", catalog.KIND_TASK, catalog.template_source("script"))
+    assert (home / "workflows" / "demo" / "01_thing" / "task.md").is_file()
 
 
 def test_save_replaces_source_and_drops_the_other_kind_file(home):
@@ -161,6 +166,63 @@ steps:
     info = infos["demo/broken_flow"]
     assert info.error
     assert "cannot resolve" in info.error
+
+
+def _write_relative_tree(root_path):
+    folder = root_path / "buchhaltung" / "00_eingang"
+    child = folder / "neue_dateien_verarbeiten"
+    folder.mkdir(parents=True)
+    child.mkdir(parents=True)
+    (child / "task.md").write_text(
+        "---\ntype: script\ntitle: Neue Dateien\noutput:\n  type: str\n  description: text\n---\nprintf 'new\\n'\n",
+        encoding="utf-8",
+    )
+    (folder / "workflow.md").write_text(
+        """---
+type: workflow
+title: Eingang
+outputs:
+  text:
+    type: str
+    description: text
+    from: "{{ steps.verarbeiten.output }}"
+---
+```yaml
+steps:
+  - id: verarbeiten
+    task: neue_dateien_verarbeiten
+```
+""",
+        encoding="utf-8",
+    )
+    return folder
+
+
+def test_listing_validates_relative_step_targets(home):
+    _write_relative_tree(home / "workflows")
+
+    info = {item.id: item for item in catalog.list_definitions()}["buchhaltung/00_eingang"]
+
+    assert info.error is None
+
+
+def test_describe_validates_relative_targets_under_a_custom_root(home, tmp_path):
+    # A workflow_dir need not be named ``workflows``; the root-relative id
+    # must still drive relative-target resolution, as the CLI does.
+    from runtime.workflows import registry
+
+    root_path = tmp_path / "flows"
+    folder = _write_relative_tree(root_path)
+    root = catalog.DefinitionRoot("workspace:1", "workspace", "Workspace", root_path, editable=True)
+
+    info = catalog.describe(
+        folder,
+        "buchhaltung/00_eingang",
+        root,
+        resolver=registry.local_resolver(root_path),
+    )
+
+    assert info.error is None
 
 
 def test_listing_warns_about_unknown_keys_and_unused_inputs(home):

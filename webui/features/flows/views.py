@@ -152,6 +152,9 @@ def _render_definition(request, info, *, source: str, error: str = ""):
     definition_error = info.error or ""
     try:
         definition = load_definition(info.folder)
+        # Root-relative id is authoritative (see catalog.describe); step
+        # targets are resolved relative to it by the validator/presenter.
+        definition.id = info.id
     except Exception:  # pylint: disable=broad-exception-caught
         definition = None
     if definition is not None:

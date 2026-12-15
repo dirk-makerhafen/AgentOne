@@ -225,6 +225,7 @@ def definition_steps(definition, roots=None) -> list[dict[str, Any]]:
     """
     from runtime.workflows import catalog
     from runtime.workflows.definitions import WorkflowDef
+    from runtime.workflows.validate import target_candidates
 
     if not isinstance(definition, WorkflowDef):
         return []
@@ -248,11 +249,21 @@ def definition_steps(definition, roots=None) -> list[dict[str, Any]]:
             "error": "",
         }
         if step.kind != "gate":
-            try:
-                info = catalog.find(step.target or "", roots=roots)
-            except Exception:  # pylint: disable=broad-exception-caught
+            # Resolve exactly like the validator (and ``manage.py workflow
+            # validate``): a bare name is tried as-is first, then relative
+            # to the containing workflow (``<workflow id>/<name>``).
+            info = None
+            for candidate in target_candidates(definition, step.target or ""):
+                try:
+                    info = catalog.find(candidate, roots=roots)
+                except Exception:  # pylint: disable=broad-exception-caught
+                    continue
+                break
+            if info is None:
                 row["error"] = f"Definition {step.target!r} was not found."
             else:
+                # Canonical absolute id, as validation rewrites step.target.
+                row["target"] = info.id
                 row["card"] = definition_card(info)
         rows.append(row)
     return rows
