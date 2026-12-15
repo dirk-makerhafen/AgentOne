@@ -428,6 +428,15 @@ a.session-item:hover { color: var(--text); }
     color: var(--accent-text, var(--accent));
     background: var(--accent-bg);
 }
+.webui-tool-flowchip.is-retrying {
+    color: var(--error, #C62828);
+    background: var(--error-bg, var(--surface-subtle-hover, var(--surface-subtle)));
+}
+.webui-tool-flowchip.is-failed {
+    color: var(--error, #C62828);
+}
+.webui-flow-count.is-retrying { color: var(--error, #C62828); }
+.webui-flow-count.is-failure { color: var(--error, #C62828); }
 .webui-tool-duration { font-variant-numeric: tabular-nums; }
 .webui-flow-pulse {
     display: inline-block;

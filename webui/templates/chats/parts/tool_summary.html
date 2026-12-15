@@ -9,6 +9,15 @@
 {% elif part.status_text %}
     <span class="card-status {{ part.status_class }}">{{ part.status_text }}</span>
 {% endif %}
+{% if part.subcalls.retrying %}
+    <span class="webui-tool-flowchip is-retrying"
+          title="Sub-task call{% if part.subcalls.retrying_pk %} #{{ part.subcalls.retrying_pk }}{% endif %} failed and is parked between retry attempts{% if part.subcalls.retrying > 1 %} ({{ part.subcalls.retrying }} retrying in total){% endif %} — expand the card for the full flow">
+        ↻ retrying{% if part.subcalls.retrying_label %}: {{ part.subcalls.retrying_label }}{% elif part.subcalls.retrying > 1 %} ×{{ part.subcalls.retrying }}{% endif %}
+    </span>
+{% endif %}
+{% if part.subcalls.failed %}
+    <span class="webui-tool-flowchip is-failed" title="{{ part.subcalls.failed }} sub-task call(s) ended with a failure">{{ part.subcalls.failed }} failed</span>
+{% endif %}
 {% if part.subcalls.executing %}
     <span class="webui-tool-flowchip is-running"
           title="{{ part.subcalls.executing }} sub-task call(s) currently executing{% if part.subcalls.truncated %} (counts capped — the tree is bigger){% endif %}">
@@ -16,7 +25,9 @@
     </span>
 {% elif part.subcalls.waiting %}
     <span class="webui-tool-flowchip" title="{{ part.subcalls.waiting }} sub-task call(s) queued">{{ part.subcalls.waiting }} queued</span>
-{% elif part.subcalls.finished %}
+{% elif part.subcalls.done %}
+    <span class="webui-tool-flowchip" title="{{ part.subcalls.finished }} finished sub-task call(s)">{{ part.subcalls.done }} done</span>
+{% elif part.subcalls.finished and not part.subcalls.failed %}
     <span class="webui-tool-flowchip" title="{{ part.subcalls.finished }} finished sub-task call(s)">{{ part.subcalls.finished }} done</span>
 {% endif %}
 {% if part.duration %}<span class="card-meta webui-tool-duration" title="Elapsed time so far / in total">{{ part.duration }}</span>{% endif %}

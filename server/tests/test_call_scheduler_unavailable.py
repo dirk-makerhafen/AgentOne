@@ -111,3 +111,43 @@ class UnavailableTaskFailureTest(TestCase):
         self.assertEqual(response.status, ResponseStatus.FAILURE)
         self.assertEqual(response.error_type, "task_unavailable")
         self.assertIn("call_llm", response.error_message)
+
+
+class MergedCallKwargsTest(TestCase):
+    """Instance identity keys must not leak into execution arguments.
+
+    Workflow prompt dispatch scopes ``call_llm_direct`` reuse with an
+    ``instance_key`` of ``{"__run__": owner}``.  That key is stored on the
+    TaskInstance (``iarguments_json``) for dedupe only, but the scheduler
+    merged *all* instance arguments into the run kwargs, so every prompt
+    task died with ``TypeError: unexpected keyword argument '__run__'``.
+    """
+
+    def _stub_call(self, instance_args, call_args):
+        from types import SimpleNamespace
+
+        return SimpleNamespace(
+            task_instance=SimpleNamespace(iarguments_json=instance_args),
+            carguments_json=call_args,
+        )
+
+    def test_reserved_instance_keys_are_not_merged(self):
+        from runtime.tasks.call_scheduler import CallScheduler
+
+        call = self._stub_call(
+            {"__run__": 3059463, "__workflow_map__": "wf:step:1", "model_name": None},
+            {"messages": [{"role": "user", "content": "hi"}], "model_name": "m"},
+        )
+        kwargs = CallScheduler._merged_call_kwargs(call)
+        self.assertNotIn("__run__", kwargs)
+        self.assertNotIn("__workflow_map__", kwargs)
+        self.assertEqual(kwargs["messages"], [{"role": "user", "content": "hi"}])
+        self.assertEqual(kwargs["model_name"], "m")
+
+    def test_call_level_reserved_keys_are_kept_for_wrappers(self):
+        from runtime.tasks.call_scheduler import CallScheduler
+
+        call = self._stub_call({}, {"__run__": 7, "step": {"id": "x"}})
+        kwargs = CallScheduler._merged_call_kwargs(call)
+        self.assertEqual(kwargs["__run__"], 7)
+        self.assertEqual(kwargs["step"], {"id": "x"})

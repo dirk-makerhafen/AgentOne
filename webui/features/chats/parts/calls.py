@@ -216,6 +216,24 @@ def is_framework_call(call: Any) -> bool:
     return False
 
 
+def is_attention_call(call: Any) -> bool:
+    """True when a call must stay visible even if it is framework plumbing.
+
+    ``call_llm_direct`` and friends are hidden by default, but a retrying or
+    failed one is exactly the leaf that explains a stuck-looking tree — the
+    workflow prompt bodies around it only read ``waiting``.  Never raise.
+    """
+    try:
+        detail = str(getattr(call, "status_detail", "") or "").upper()
+        return (
+            detail == "WAITING_RETRY"
+            or "FAILURE" in detail
+            or detail.startswith("HALTED_")
+        )
+    except Exception:  # pylint: disable=broad-exception-caught
+        return False
+
+
 def call_kind(call: Any) -> str:
     if is_framework_call(call):
         return "framework"
@@ -330,6 +348,10 @@ def status_class(call: Any) -> str:
         return "success"
     if "FAILURE" in detail or "CANCELLED" in detail or "STOPPED" in detail:
         return "failure"
+    if detail == "WAITING_RETRY":
+        # Parked between attempts after a failure: colour it like one so a
+        # retry loop stands out instead of reading as plain "waiting".
+        return "failure"
     status = str(getattr(call, "status", "") or "").lower()
     if status in ("success", "failure", "active", "waiting"):
         return status
@@ -340,6 +362,12 @@ def status_class(call: Any) -> str:
 
 def status_text(call: Any) -> str:
     detail = str(getattr(call, "status_detail", "") or "").upper()
+    if detail == "WAITING_RETRY":
+        retry_count = int(getattr(call, "retry_count", 0) or 0)
+        max_retries = int(getattr(call, "max_retries", 0) or 0)
+        if retry_count and max_retries:
+            return f"retry {retry_count}/{max_retries}"
+        return "retrying"
     if detail in _SHORT_STATUS:
         return _SHORT_STATUS[detail]
     status = str(getattr(call, "status", "") or "").lower()
@@ -921,7 +949,7 @@ def build_subcall_flow(
     call: Any,
     *,
     full: bool = False,
-    max_depth: int = 6,
+    max_depth: int = 12,
     max_nodes: int = 400,
     max_rows: int = 300,
 ) -> dict[str, Any]:
@@ -931,7 +959,10 @@ def build_subcall_flow(
     session boundary: a delegated child session becomes one *subsession* row
     that links to the child chat instead of dumping that session's internal
     ``process_turn`` pipeline into the parent card.  Framework plumbing in the
-    same session is counted and hidden unless *full* is set.
+    same session is counted and hidden unless *full* is set (attention states
+    — retrying/failed/halted — always stay visible).  The default depth of 12
+    covers nested workflow trees (workflow → step → workflow → … → prompt
+    leaf is already ~8 calls deep); the node cap still bounds the walk.
     """
     graph, children = _fetch_graph([call], max_depth=max_depth, max_nodes=max_nodes)
     returned = _returned_map(graph.values())
@@ -978,6 +1009,7 @@ def build_subcall_flow(
             if (
                 item.session_id == parent.session_id
                 and is_framework_call(item)
+                and not is_attention_call(item)
                 and not full
             ):
                 hidden_framework += 1
@@ -1036,6 +1068,22 @@ def build_subcall_flow(
         node["prefix"] = ""
         running.append(node)
 
+    # A retrying leaf is ``ACTIVE`` only during the attempt itself; between
+    # attempts it would vanish from a capped tree while the parent still
+    # reads plain "waiting".  Pin those too (status text shows the attempt).
+    try:
+        retry_pins = call.get_retrying_subcalls() or []
+    except Exception:  # pylint: disable=broad-exception-caught
+        retry_pins = []
+    for pin in retry_pins:
+        pinned = pin.get("call")
+        if pinned is None or pinned.pk in included:
+            continue
+        included.add(pinned.pk)
+        node = _flow_row(pinned, 1, [], True)
+        node["prefix"] = ""
+        running.append(node)
+
     counts = subcall_counts(call)
     counts["hidden_framework"] = hidden_framework
     counts["truncated"] = bool(counts.get("truncated") or flow_truncated)
@@ -1052,17 +1100,50 @@ def build_subcall_flow(
 
 
 def subcall_counts(call: Any) -> dict[str, Any]:
-    """Cheap descendant counts for the collapsed tool card."""
+    """Cheap descendant counts for the collapsed tool card.
+
+    ``failed`` (ended with a failure detail) and ``retrying`` (parked in
+    ``WAITING_RETRY``) are broken out because the collapsed card otherwise
+    reads a failing tree as plain "queued"/"done".  ``retrying_label`` names
+    the first retrying descendant (``call_llm_direct 2/3``) so the chip says
+    *which* item is failing; it costs one extra query, only when a retry is
+    actually in flight.
+    """
     try:
-        counts = call.count_subcalls(max_depth=6, max_nodes=500) or {}
+        counts = call.count_subcalls(max_depth=12, max_nodes=500) or {}
     except Exception:  # pylint: disable=broad-exception-caught
         counts = {}
     active = int(counts.get("active", 0) or 0)
     finished = int(counts.get("finished", 0) or 0)
+    failed = int(counts.get("failed", 0) or 0)
     executing = len(counts.get("executing") or [])
+    retrying_calls = list(counts.get("retrying_calls") or [])
+    retrying = int(counts.get("retrying", len(retrying_calls)) or 0)
+    retrying_label = ""
+    retrying_pk = None
+    if retrying_calls:
+        retrying_pk, _depth, retry_count, max_retries = (list(retrying_calls[0]) + [0, 0, 0, 0])[:4]
+        try:
+            pinned = (
+                AgentTaskCall.objects.select_related(
+                    "task_definition", "task_definition_version__task_definition"
+                )
+                .get(pk=retrying_pk)
+            )
+            label = call_name(pinned)
+        except Exception:  # pylint: disable=broad-exception-caught
+            label = f"call #{retrying_pk}"
+        if retry_count and max_retries:
+            label = f"{label} {retry_count}/{max_retries}"
+        retrying_label = label
     return {
         "active": active,
         "finished": finished,
+        "done": max(finished - failed, 0),
+        "failed": failed,
+        "retrying": retrying,
+        "retrying_label": retrying_label,
+        "retrying_pk": retrying_pk,
         "executing": executing,
         "waiting": max(active - executing, 0),
         "truncated": bool(counts.get("truncated", False)),

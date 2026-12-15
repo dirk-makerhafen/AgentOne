@@ -393,7 +393,7 @@ def _tool_entry_for_call(call: Any, body: str = "") -> dict[str, Any]:
         "body": body,
         "duration": "",
         "halted": False,
-        "subcalls": {"active": 0, "finished": 0, "executing": 0, "waiting": 0, "truncated": False},
+        "subcalls": {"active": 0, "finished": 0, "done": 0, "failed": 0, "retrying": 0, "retrying_label": "", "retrying_pk": None, "executing": 0, "waiting": 0, "truncated": False},
     }
     if call is None:
         return entry

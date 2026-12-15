@@ -13,15 +13,17 @@ hidden unless the user asks for the full flow. {% endcomment %}
         <span>Sub-tasks</span>
         <span class="webui-flow-counts">
             {% if running or counts.executing %}<span class="webui-flow-count is-running"><span class="webui-flow-pulse" aria-hidden="true"></span>{{ counts.executing }} running</span>{% endif %}
+            {% if counts.retrying %}<span class="webui-flow-count is-retrying" title="Parked between retry attempts">↻ {{ counts.retrying }} retrying{% if counts.retrying_label %} · {{ counts.retrying_label }}{% endif %}</span>{% endif %}
+            {% if counts.failed %}<span class="webui-flow-count is-failure">{{ counts.failed }} failed</span>{% endif %}
             {% if counts.waiting %}<span class="webui-flow-count">{{ counts.waiting }} queued</span>{% endif %}
-            {% if counts.finished %}<span class="webui-flow-count">{{ counts.finished }} done</span>{% endif %}
+            {% if counts.done %}<span class="webui-flow-count">{{ counts.done }} done</span>{% elif counts.finished and not counts.failed %}<span class="webui-flow-count">{{ counts.finished }} done</span>{% endif %}
             {% if counts.hidden_framework %}<span class="webui-flow-count" title="One-step LLM pipeline calls hidden from this view">{{ counts.hidden_framework }} framework</span>{% endif %}
         </span>
     </div>
 
     {% if running %}
     <div class="webui-flow-now">
-        <div class="webui-flow-now-title">Running now</div>
+        <div class="webui-flow-now-title">{% if counts.retrying %}Running / retrying now{% else %}Running now{% endif %}</div>
         {% for node in running %}
         <div class="webui-flow-step is-{{ node.status_class }} is-executing is-{{ node.call_kind }}"
              title="#{{ node.pk }} · {{ node.status_detail }}{% if node.duration %} · {{ node.duration }}{% endif %}">

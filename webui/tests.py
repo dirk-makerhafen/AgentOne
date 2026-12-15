@@ -310,10 +310,87 @@ def test_collapsed_tool_card_reports_active_subcalls():
     assert entry["subcalls"] == {
         "active": 2,
         "finished": 1,
+        "done": 1,
+        "failed": 0,
+        "retrying": 0,
+        "retrying_label": "",
+        "retrying_pk": None,
         "executing": 1,
         "waiting": 1,
         "truncated": False,
     }
+
+
+def test_collapsed_tool_card_reports_failed_and_retrying_subcalls():
+    """A retry loop must not read as plain "queued" in the collapsed card.
+
+    The chip data breaks failed/retrying descendants out of the generic
+    finished/waiting counts and names the retrying leaf with its attempt.
+    """
+    from webui.features.chats.parts.thread import _tool_entry
+
+    class _Call:
+        pk = 7
+        status = "WAITING"
+        status_detail = "WAITING_SUBTASKS_OR_HOOKS"
+        task_definition = None
+        task_definition_version = None
+        created_at = None
+        ended_at = None
+        updated_at = None
+
+        def count_subcalls(self, **_kwargs):
+            return {
+                "active": 3,
+                "finished": 4,
+                "failed": 2,
+                "retrying": 1,
+                "retrying_calls": [(99, 2, 1, 3)],
+                "executing": [],
+                "truncated": False,
+            }
+
+    class _Part:
+        tool_call = _Call()
+        content_id = None
+
+    entry = _tool_entry(_Part())
+    subcalls = entry["subcalls"]
+    assert subcalls["failed"] == 2
+    assert subcalls["retrying"] == 1
+    assert subcalls["done"] == 2
+    assert subcalls["retrying_pk"] == 99
+    assert subcalls["retrying_label"].endswith("1/3")
+
+
+def test_attention_framework_calls_stay_visible_in_subcall_flow():
+    """call_llm_direct is hidden plumbing — unless it is failing/retrying."""
+    from types import SimpleNamespace
+
+    from webui.features.chats.parts.calls import is_attention_call
+
+    retrying = SimpleNamespace(status_detail="WAITING_RETRY")
+    failed = SimpleNamespace(status_detail="ENDED_FAILURE_EXCEPTION")
+    halted = SimpleNamespace(status_detail="HALTED_APPROVAL")
+    waiting = SimpleNamespace(status_detail="WAITING_SUBTASKS_OR_HOOKS")
+    assert is_attention_call(retrying)
+    assert is_attention_call(failed)
+    assert is_attention_call(halted)
+    assert not is_attention_call(waiting)
+    assert not is_attention_call(None)
+
+
+def test_status_text_shows_retry_attempt():
+    from types import SimpleNamespace
+
+    from webui.features.chats.parts.calls import status_text
+
+    call = SimpleNamespace(
+        status="WAITING", status_detail="WAITING_RETRY", retry_count=2, max_retries=3
+    )
+    assert status_text(call) == "retry 2/3"
+    call.retry_count = 0
+    assert status_text(call) == "retrying"
 
 
 def test_every_nav_section_has_a_sidebar_component():

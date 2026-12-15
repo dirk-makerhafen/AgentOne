@@ -707,17 +707,28 @@ class AgentTaskCall(ImmutableModelMixin, BaseModel):
         """Return cheap descendant stats without loading full objects.
 
         Same BFS as :meth:`get_subcall_tree` but fetching only ``(pk,
-        status)`` pairs, so heavy payload columns (``carguments_json``) are
-        not loaded.         Returns ``{"active": int, "finished":
-        int, "executing": [(pk, depth), ...], "truncated": bool}`` where
-        ``active`` means not ``ENDED`` and ``executing`` lists the
-        currently-executing (``ACTIVE`` status) descendants — capped at 10
-        — so the UI can pin the actually-running calls to the top
-        regardless of display caps. ``truncated`` is True when the walk hit
-        its caps (counts understate the real tree). Never raises — returns
-        zeros when unreachable.
+        status, status_detail, retry_count, max_retries)`` tuples, so heavy
+        payload columns (``carguments_json``) are not loaded.  Returns
+        ``{"active": int, "finished": int, "failed": int, "retrying": int,
+        "executing": [(pk, depth), ...], "retrying_calls": [(pk, depth,
+        retry_count, max_retries), ...], "truncated": bool}`` where
+        ``active`` means not ``ENDED``, ``failed`` counts descendants ended
+        with a failure detail (they are part of ``finished``, not extra),
+        ``executing`` lists the currently-executing (``ACTIVE`` status)
+        descendants and ``retrying_calls`` those parked in ``WAITING_RETRY``
+        — both capped at 10 — so the UI can pin the actually-running and
+        the retrying calls to the top regardless of display caps.
+        ``truncated`` is True when the walk hit its caps (counts understate
+        the real tree). Never raises — returns zeros when unreachable.
         """
-        counts: dict[str, Any] = {"active": 0, "finished": 0, "executing": []}
+        counts: dict[str, Any] = {
+            "active": 0,
+            "finished": 0,
+            "failed": 0,
+            "retrying": 0,
+            "executing": [],
+            "retrying_calls": [],
+        }
         if not getattr(self, "pk", None):
             return counts
         try:
@@ -755,7 +766,9 @@ class AgentTaskCall(ImmutableModelMixin, BaseModel):
                         parent_taskrun__agent_task_call_id__in=frontier
                     )
                     .order_by("parent_taskrun__agent_task_call_id", "pk")
-                    .values_list("pk", "status")[: remaining + 1]
+                    .values_list(
+                        "pk", "status", "status_detail", "retry_count", "max_retries"
+                    )[: remaining + 1]
                 )
             except Exception:
                 return counts
@@ -763,17 +776,26 @@ class AgentTaskCall(ImmutableModelMixin, BaseModel):
                 counts["truncated"] = True
                 rows = rows[:remaining]
             next_frontier: list[int] = []
-            for child_pk, status in rows:
+            for child_pk, status, detail, retry_count, max_retries in rows:
                 if child_pk in visited:
                     continue
                 visited.add(child_pk)
                 seen_total += 1
+                detail = str(detail or "")
                 if status == ended:
                     counts["finished"] += 1
+                    if "FAILURE" in detail:
+                        counts["failed"] += 1
                 else:
                     counts["active"] += 1
                     if status == active_status and len(counts["executing"]) < 10:
                         counts["executing"].append((child_pk, depth))
+                    if detail == "WAITING_RETRY":
+                        counts["retrying"] += 1
+                        if len(counts["retrying_calls"]) < 10:
+                            counts["retrying_calls"].append(
+                                (child_pk, depth, retry_count or 0, max_retries or 0)
+                            )
                 next_frontier.append(child_pk)
             frontier = next_frontier
         return counts
@@ -796,22 +818,52 @@ class AgentTaskCall(ImmutableModelMixin, BaseModel):
 
         Returns ``[{"call": AgentTaskCall, "depth": int}]``. Never raises.
         """
+        return self._descendant_pins(
+            AgentTaskCall.objects.filter(status=TaskCallStatus.ACTIVE),
+            max_scan=max_active_scan,
+            max_depth=max_depth,
+            max_pins=max_pins,
+        )
+
+    def get_retrying_subcalls(
+        self,
+        max_active_scan: int = 100,
+        max_depth: int = 20,
+        max_pins: int = 10,
+    ) -> list[dict[str, Any]]:
+        """Find descendants parked in ``WAITING_RETRY`` by reverse lookup.
+
+        Same pinning rationale as :meth:`get_executing_subcalls`: a retrying
+        leaf spends almost all of its time between attempts (``ACTIVE`` only
+        for the attempt itself), so without this the forward BFS may never
+        surface the one call that explains why the tree looks idle.
+        """
+        return self._descendant_pins(
+            AgentTaskCall.objects.filter(
+                status_detail=TaskCallStatusDetail.WAITING_RETRY
+            ),
+            max_scan=max_active_scan,
+            max_depth=max_depth,
+            max_pins=max_pins,
+        )
+
+    def _descendant_pins(
+        self, pinned, *, max_scan: int, max_depth: int, max_pins: int
+    ) -> list[dict[str, Any]]:
         result: list[dict[str, Any]] = []
         if not getattr(self, "pk", None):
             return result
         try:
-            max_active_scan = max(0, int(max_active_scan))
+            max_scan = max(0, int(max_scan))
             max_depth = max(0, int(max_depth))
             max_pins = max(0, int(max_pins))
         except (TypeError, ValueError):
             return result
-        if max_active_scan == 0 or max_pins == 0:
+        if max_scan == 0 or max_pins == 0:
             return result
         try:
             active_pks = list(
-                AgentTaskCall.objects.filter(status=TaskCallStatus.ACTIVE)
-                .order_by("pk")
-                .values_list("pk", flat=True)[:max_active_scan]
+                pinned.order_by("pk").values_list("pk", flat=True)[:max_scan]
             )
         except Exception:
             return result

@@ -214,7 +214,10 @@ def dispatch_pinned(
     ``map`` steps use one stable key for every item, so all item calls share a
     single instance and ``limit_per_instance_parallel_runs`` governs the whole
     batch.  Without it (the normal case) the call inputs identify the instance,
-    which is what gives distinct steps their own instances.
+    which is what gives distinct steps their own instances.  Instance keys are
+    identity only: the scheduler never forwards ``__``-prefixed instance keys
+    (e.g. ``__run__``, ``__workflow_map__``) into the task's execution
+    arguments.
 
     ``reuse_ended=False`` (top-level ``invoke_task``) never hands back an
     already-ended call — an explicit invocation after completion is a new

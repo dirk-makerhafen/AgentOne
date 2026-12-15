@@ -749,6 +749,59 @@ def test_count_subcalls_batches_by_depth_level():
 
 
 @pytest.mark.django_db
+def test_count_subcalls_reports_failed_and_retrying():
+    """Failed and WAITING_RETRY descendants are counted separately.
+
+    The collapsed chat card used to read a failing tree as plain
+    queued/done; ``failed``/``retrying_calls`` let it say so (and name the
+    retrying leaf with its attempt) instead.
+    """
+    from server.models.enums.task_enums import TaskCallStatus, TaskCallStatusDetail
+    from server.models.tasks.agent_task_run import AgentTaskRun
+
+    agent, version = create_agent("subcall-failed-agent")
+    session, sv = create_session(agent, version)
+
+    def run_for(call):
+        return AgentTaskRun.objects.create(
+            agent_task_call=call,
+            session=session,
+            session_version=sv,
+            requires_approval=False,
+            max_subtask_errors=0,
+            max_subtask_error_rate=0,
+            limit_subtask_parallel_runs=0,
+            limit_per_instance_parallel_runs=1,
+        )
+
+    root = _task_call(session, sv)
+    root_run = run_for(root)
+    _task_call(
+        session, sv, parent_taskrun=root_run, status=TaskCallStatus.ENDED,
+        status_detail=TaskCallStatusDetail.ENDED_FAILURE_EXCEPTION,
+    )
+    _task_call(
+        session, sv, parent_taskrun=root_run, status=TaskCallStatus.ENDED,
+        status_detail=TaskCallStatusDetail.ENDED_SUCCESS,
+    )
+    retrying = _task_call(
+        session, sv, parent_taskrun=root_run, status=TaskCallStatus.WAITING,
+        status_detail=TaskCallStatusDetail.WAITING_RETRY,
+        retry_count=1, max_retries=3,
+    )
+
+    counts = root.count_subcalls(max_depth=6, max_nodes=500)
+
+    assert counts["finished"] == 2
+    assert counts["failed"] == 1
+    assert counts["retrying"] == 1
+    assert counts["retrying_calls"] == [(retrying.pk, 1, 1, 3)]
+
+    pins = root.get_retrying_subcalls()
+    assert [pin["call"].pk for pin in pins] == [retrying.pk]
+
+
+@pytest.mark.django_db
 def test_ancestor_keys_are_memoised_after_first_walk():
     """The parent chain is immutable, so repeat key computation (one per FSM
     transition) must not re-walk it: the second call runs zero queries."""

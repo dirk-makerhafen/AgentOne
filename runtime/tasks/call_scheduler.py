@@ -1304,6 +1304,27 @@ class CallScheduler:
         # the call now, so there is nothing to do.
 
     @staticmethod
+    def _merged_call_kwargs(taskcall: Any) -> dict:
+        """Instance defaults overlaid with call arguments for one run.
+
+        Instance keys starting with ``__`` are identity/reserved scoping
+        keys (workflow ``__run__`` / ``__workflow_map__``), stored on the
+        instance only so dedupe and shared-instance limits can tell calls
+        apart.  They are *not* execution defaults: merging them leaked
+        ``__run__`` into strict-signature tasks such as ``call_llm_direct``
+        (``TypeError: unexpected keyword argument '__run__'``).  Call-level
+        arguments are kept verbatim — workflow wrappers accept and pop
+        their own reserved keys.
+        """
+        kwargs: dict = {}
+        for key, value in (taskcall.task_instance.iarguments_json or {}).items():
+            if isinstance(key, str) and key.startswith("__"):
+                continue
+            kwargs[key] = value
+        kwargs.update(taskcall.carguments_json or {})
+        return kwargs
+
+    @staticmethod
     def _pick_up_and_create_run(task_call_id: int) -> AgentTaskRun | _TaskUnavailable | None:
         """``pick_up()`` the call, merge its args, and create the run.
 
@@ -1328,9 +1349,7 @@ class CallScheduler:
             if x not in iargs:
                 args.append(x)
 
-        kwargs: dict = {}
-        kwargs.update(taskcall.task_instance.iarguments_json)
-        kwargs.update(taskcall.carguments_json)
+        kwargs = CallScheduler._merged_call_kwargs(taskcall)
         if args:
             kwargs["*"] = args
 
