@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+from functools import lru_cache
 
 from django import template
 from django.contrib.staticfiles import finders
@@ -42,6 +43,20 @@ def hx_disinherit() -> str:
     return mark_safe(f'hx-disinherit="{HX_DISINHERIT}"')
 
 
+@lru_cache(maxsize=512)
+def _static_mtime(path: str) -> int | None:
+    """Mtime of *path* (``None`` when it cannot be found/stated), cached per path.
+
+    Asset paths and mtimes do not change at runtime — a deploy restarts the
+    process — so the finder lookup + ``stat`` the tag used to run on every
+    call are pure repeated filesystem work (~11 assets per page render).
+    """
+    try:
+        return int(os.path.getmtime(finders.find(path)))
+    except (TypeError, OSError):
+        return None
+
+
 @register.simple_tag(name="static_v")
 def static_v(path: str) -> str:
     """Static URL with an mtime cache-buster.
@@ -51,9 +66,8 @@ def static_v(path: str) -> str:
     change whenever the asset does.
     """
     url = static_url(path)
-    try:
-        mtime = int(os.path.getmtime(finders.find(path)))
-    except (TypeError, OSError):
+    mtime = _static_mtime(path)
+    if mtime is None:
         return url
     return f"{url}?v={mtime}"
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from django.core.cache import cache
 from django.db.models import Count, Q
 
 from server.models.agents.agent import AgentModel
@@ -16,16 +17,25 @@ from webui.core.assistants import assistant_overview_context
 from webui.core.layout import render_page
 from webui.features.chats.sidebar import sidebar_sessions, with_chat_turn_count
 
+#: Dashboard headline counts, cached briefly like the insights dashboard's
+#: aggregates (``webui/features/insights/views.py``).  Five COUNT queries per
+#: render are wasted when the numbers only move on writes that are visible
+#: again within 30 seconds anyway.
+_DASHBOARD_STATS_CACHE_KEY = "webui:dashboard:stats"
+_DASHBOARD_STATS_TTL_SECONDS = 30
 
-def dashboard(request):
-    """Landing page: overview + recent conversations + quick links."""
-    open_work = WorkItem.objects.exclude(
+
+def _open_work_queryset():
+    return WorkItem.objects.exclude(
         status__in=[WorkItemStatus.DONE, WorkItemStatus.CANCELLED]
     )
-    context = {
-        "error": request.GET.get("error", ""),
-        "sessions": sidebar_sessions(limit=10),
-        "stats": {
+
+
+def _dashboard_stats() -> dict:
+    """The five headline counts, served from the 30s cache when warm."""
+    cached = cache.get(_DASHBOARD_STATS_CACHE_KEY)
+    if cached is None:
+        cached = {
             "chats": SessionModel.objects.filter(
                 parent_session__isnull=True,
                 session_type=SessionType.SESSION,
@@ -33,11 +43,24 @@ def dashboard(request):
             ).count(),
             "agents": AgentModel.objects.filter(is_archived=False).count(),
             "projects": Project.objects.count(),
-            "open_work": open_work.count(),
+            "open_work": _open_work_queryset().count(),
             "cron_active": Cronjob.objects.filter(
                 is_active=True, is_archived=False
             ).count(),
-        },
+        }
+        cache.set(
+            _DASHBOARD_STATS_CACHE_KEY, cached, _DASHBOARD_STATS_TTL_SECONDS
+        )
+    return cached
+
+
+def dashboard(request):
+    """Landing page: overview + recent conversations + quick links."""
+    open_work = _open_work_queryset()
+    context = {
+        "error": request.GET.get("error", ""),
+        "sessions": sidebar_sessions(limit=10),
+        "stats": _dashboard_stats(),
         "recent_work": list(
             open_work.select_related("assigned_agent").order_by("-priority", "-pk")[:8]
         ),

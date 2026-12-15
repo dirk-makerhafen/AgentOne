@@ -196,6 +196,72 @@ def test_static_v_appends_mtime_cache_buster():
     assert "?v=" in static_v("webui/app.js")
 
 
+def test_static_v_caches_finder_and_stat_per_path():
+    """Repeated calls for one asset must not re-run finder lookup + stat."""
+    from unittest.mock import patch
+
+    from webui.templatetags.webui import _static_mtime
+
+    _static_mtime.cache_clear()
+    try:
+        with (
+            patch(
+                "webui.templatetags.webui.finders.find",
+                return_value="/some/app.js",
+            ) as find,
+            patch(
+                "webui.templatetags.webui.os.path.getmtime", return_value=123
+            ) as stat,
+        ):
+            first = static_v("webui/app.js")
+            second = static_v("webui/app.js")
+        assert first == second
+        assert first.endswith("?v=123")
+        assert find.call_count == 1
+        assert stat.call_count == 1
+
+        # A missing asset caches its "no version" result too.
+        with patch("webui.templatetags.webui.finders.find", return_value=None) as find:
+            assert "v=" not in static_v("webui/nope.js")
+            assert "v=" not in static_v("webui/nope.js")
+        assert find.call_count == 1
+    finally:
+        _static_mtime.cache_clear()
+
+
+@pytest.mark.django_db
+def test_dashboard_stats_are_cached_for_30s():
+    """The five headline counts run once, then serve from the 30s cache."""
+    from django.core.cache import cache as django_cache
+    from django.db import connection
+    from django.test.utils import CaptureQueriesContext
+
+    from server.models.project import Project
+    from webui.features.dashboard.views import (
+        _DASHBOARD_STATS_CACHE_KEY,
+        _dashboard_stats,
+    )
+
+    django_cache.delete(_DASHBOARD_STATS_CACHE_KEY)
+    try:
+        Project.objects.create(name="dash-stats-project")
+        with CaptureQueriesContext(connection) as cold:
+            stats = _dashboard_stats()
+        assert stats["projects"] == 1
+        assert len(cold.captured_queries) == 5
+
+        Project.objects.create(name="dash-stats-project-2")
+        with CaptureQueriesContext(connection) as warm:
+            cached = _dashboard_stats()
+        assert cached["projects"] == 1  # stale within the TTL, by design
+        assert len(warm.captured_queries) == 0
+
+        django_cache.delete(_DASHBOARD_STATS_CACHE_KEY)
+        assert _dashboard_stats()["projects"] == 2
+    finally:
+        django_cache.delete(_DASHBOARD_STATS_CACHE_KEY)
+
+
 def test_assets_referenced_by_the_base_layout_exist():
     """The webui shell depends on the legacy design-token stylesheet.
 

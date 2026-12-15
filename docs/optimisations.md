@@ -286,42 +286,6 @@ at the call site, or `get_config()` taught to merge.
 **Verification:** ✅ Confirmed (two parses per instantiation; 30s-TTL
 `get_config()` cache exists and is bypassed).
 
-#### 9b. `{% static_v %}` does a finder lookup + `stat` per asset per page
-
-**Problem**
-
-The `static_v` template tag (`webui/templatetags/webui.py:45-58`) runs
-`finders.find(path)` and `os.path.getmtime()` on every call — the original
-audit counted 11 calls per page. Asset paths and mtimes do not change at
-runtime, so this is pure repeated filesystem work.
-
-**Proposed fix**
-
-`lru_cache` the tag's result per path (invalidated naturally by process
-restart / deploy), or switch to manifest-based static storage
-(`ManifestStaticFilesStorage`), which bakes the versioned name in at
-collectstatic time.
-
-**Verification:** ✅ Finder + stat per call confirmed at the cited lines.
-The "11×/page" figure is from the original audit and was not re-counted.
-
-#### 9c. Dashboard counts are uncached
-
-**Problem**
-
-The dashboard view runs 5 uncached `count()` queries per render
-(chats, agents, projects, open work, active cron —
-`webui/features/dashboard/views.py:29-40`), on top of its other listing
-queries. The insights dashboard already solves this exact problem with a
-30s cache pattern.
-
-**Proposed fix**
-
-Reuse the insights dashboard's 30s cache pattern for these counts.
-
-**Verification:** ⚠️ Confirmed with correction — **5** counts, not the
-6 stated originally.
-
 #### 9d. Template compilation is *not* a problem — don't chase it
 
 **Problem**
