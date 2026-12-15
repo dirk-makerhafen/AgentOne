@@ -83,28 +83,61 @@ def resolve(task: str, *, session: Any = None, workspace_root: Any = None) -> Re
     scopes = scope_candidates(session)
 
     explicit = Path(raw).expanduser()
-    if explicit.exists():
-        folder = _definition_folder(explicit)
-        scope = _scope_for_folder(folder, scopes)
-        definition = load_definition(folder)
-        definition.id = _stable_id(definition, folder, scope)
-        return ResolvedDefinition(definition=definition, scope=scope, workflows_root=workflows_root(scope))
+    # An absolute (or ``~``) path is unambiguous: load it directly, errors and all.
+    if (explicit.is_absolute() or raw.startswith("~")) and explicit.exists():
+        return _load_explicit(explicit, scopes)
 
+    # Scoped search first.  A bare id must not be hijacked by a same-named
+    # relative directory: tools run with the workspace as cwd, so e.g.
+    # ``buchhaltung/00_eingang`` also exists as a wiki folder next to
+    # ``workflows/buchhaltung/00_eingang/workflow.md`` -- resolving it as a
+    # cwd-relative path raised "contains neither task.md nor workflow.md".
     tried: list[str] = []
     for scope in scopes:
         root = workflows_root(scope)
         folder = root / raw
         tried.append(str(folder))
-        if not folder.is_dir():
+        if not _is_definition_folder(folder):
             continue
         definition = load_definition(folder)
         definition.id = definition_id_for(folder, root)
         return ResolvedDefinition(definition=definition, scope=scope, workflows_root=root)
 
-    del workspace_root
+    # Relative explicit paths (``workflows/<id>``, ``./<id>``, a task.md file):
+    # prefer the caller's workspace root over the process cwd.
+    candidates: list[Path] = []
+    if workspace_root:
+        candidates.append(Path(workspace_root).expanduser() / raw)
+    candidates.append(explicit)
+    existing = [candidate for candidate in candidates if candidate.exists()]
+    for candidate in existing:
+        if _is_definition_path(candidate):
+            return _load_explicit(candidate, scopes)
+    if existing:
+        # Exists but holds no definition: surface that instead of "not found".
+        return _load_explicit(existing[0], scopes)
+
     raise DefinitionError(
         f"workflow definition {raw!r} not found; tried: " + ", ".join(tried)
     )
+
+
+def _load_explicit(path: Path, scopes: list[ScopeRef]) -> ResolvedDefinition:
+    folder = _definition_folder(path)
+    scope = _scope_for_folder(folder, scopes)
+    definition = load_definition(folder)
+    definition.id = _stable_id(definition, folder, scope)
+    return ResolvedDefinition(definition=definition, scope=scope, workflows_root=workflows_root(scope))
+
+
+def _is_definition_folder(folder: Path) -> bool:
+    return (folder / TASK_FILE).is_file() or (folder / WORKFLOW_FILE).is_file()
+
+
+def _is_definition_path(path: Path) -> bool:
+    if path.is_dir():
+        return _is_definition_folder(path)
+    return path.name in (TASK_FILE, WORKFLOW_FILE)
 
 
 def _definition_folder(path: Path) -> Path:

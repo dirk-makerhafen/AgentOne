@@ -87,6 +87,30 @@ def test_registry_resolves_from_a_workspace_workflow_dir(tmp_path):
     assert resolved.definition.id == "demo/hello"
 
 
+def test_registry_bare_id_is_not_hijacked_by_a_same_named_relative_dir(tmp_path, monkeypatch):
+    """A bare id that also exists relative to the cwd (workspace root) must
+    still resolve from the workflows folder, not fail as a path."""
+    workspace = _workspace(tmp_path, workflows="workflows")
+    folder = tmp_path / "workspace" / "workflows" / "buchhaltung" / "00_eingang"
+    folder.mkdir(parents=True)
+    (folder / "workflow.md").write_text(
+        "---\ntype: workflow\n---\n\n```yaml\nsteps:\n  - id: gate\n    gate:\n      title: Review\n      actions:\n        - id: approve\n          label: Approve\n```\n",
+        encoding="utf-8",
+    )
+    # Same-named wiki/content folder at the workspace root (the process cwd
+    # when a tool runs): exists, but holds no definition file.
+    impostor = tmp_path / "workspace" / "buchhaltung" / "00_eingang"
+    impostor.mkdir(parents=True)
+    (impostor / "index.md").write_text("# not a definition\n", encoding="utf-8")
+    monkeypatch.chdir(tmp_path / "workspace")
+    session = SimpleNamespace(workspace=workspace, model=SimpleNamespace(parent_project=None))
+
+    resolved = registry.resolve("buchhaltung/00_eingang", session=session)
+
+    assert resolved.definition.id == "buchhaltung/00_eingang"
+    assert resolved.definition.file == folder / "workflow.md"
+
+
 def test_registry_resolves_a_project_definition_from_a_workspace_session(tmp_path):
     project = _project(tmp_path, workflows="public/flows")
     workspace = _workspace(tmp_path, project=project)
