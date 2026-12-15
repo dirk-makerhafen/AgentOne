@@ -1,41 +1,3 @@
-# Optimisations backlog — CPU / DB load under parallel tasks
-
-Recorded 2026-12-14 after investigating saturation under ~10–20 parallel
-agent tasks (MariaDB and Daphne each pegging a core, most of the 32 Celery
-prefork workers at 25–30% CPU, load average ~19).
-
-Live evidence at the time: 12s sampling of MariaDB
-`information_schema.PROCESSLIST`, table row estimates (`querymessagepart`
-~19M, `querymessage` ~10.6M, `agenttaskrun` ~4M, `agenttaskcall` ~2.8M,
-`genericcontent` ~1.1M), and a code-level hot-path audit. Those row counts
-come from the live database and cannot be re-checked from the code — treat
-them as a dated snapshot, not a current measurement.
-
-This file contains only open items (completed fixes are removed as they
-land). Items are ranked roughly by (impact × frequency) / effort. Item
-numbers are stable identifiers — landed items are removed, leaving gaps
-(there is currently no item 3).
-
-## How to read this file
-
-Each item is a **Problem → Proposed fix** block, followed by a short
-*Verification* note recording what was re-checked in the code on
-2026-12-14 (file paths and line ranges below are from that check).
-✅ = confirmed as described. ⚠️ = confirmed with corrections — read the
-note, the original wording was wrong or stale in the stated respect.
-
-Corrections found during verification, up front:
-
-- **Item 6:** neither `get_result()` loop calls `refresh_from_db()` — both
-  sleep on the in-memory `self.status`. The loops are still blocking polls,
-  but not DB polls; see the item for what that means.
-- **Item 6:** `prefetch=1` does not appear anywhere in `config/` or
-  `server/management/`. Check the actual worker launch flags before
-  relying on it — the parked-worker argument stands on the blocking loop
-  itself.
-- **Item 9c:** the dashboard issues **5** uncached `count()`s, not 6.
-
----
 
 ## Backlog
 
@@ -78,30 +40,6 @@ Add three composite indexes (each with a migration, each checked with
 
 **Verification:** ✅ Confirmed — filters and current index sets read
 directly from the models and `tick_scheduler.py` cited above.
-
----
-
-### 2. Immutable/version rows: permanent per-PK cache
-
-**Problem**
-
-Terminal `AgentTaskCall` / `AgentTaskRun` payloads (status `ENDED` /
-terminal run status) are immutable once ended, yet every lookup is a DB
-round-trip — the same hot-path pattern the landed parts of this item
-removed for the other immutable families (`GenericContent` in
-`server/models/content.py`; the version models and `SettingsModel`
-snapshots in `server/models/immutable_cache.py`, both landed 2026-12-15).
-
-**Proposed fix**
-
-- Add a per-PK `lru_cache` (per worker process) or a Redis cache with no
-  expiry for terminal call/run payloads, following the
-  `immutable_cache.py` pattern (populate when a call/run reaches
-  terminal status, evict only on delete).
-- No other invalidation is needed — terminal rows never change, so a
-  cached value can never go stale.
-
-**Verification:** ✅ Confirmed (original audit, 2026-12-14).
 
 ---
 

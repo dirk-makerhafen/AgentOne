@@ -22,6 +22,12 @@ from server.models.enums.task_enums import TaskCallStatus, TaskCallStatusDetail
 from server.models.message import Message
 from server.models.queries.query import Query
 from server.models.queries.response import Response
+from server.models.immutable_cache import (
+    ImmutableModelMixin,
+    TerminalImmutableManager,
+    cache_terminal_instance,
+    fetch_ref,
+)
 
 if TYPE_CHECKING:
     from server.models.tasks.task_instance import TaskInstance
@@ -64,12 +70,18 @@ def pending_rate_limit_call_ids(
     return matching
 
 
-class AgentTaskCall(BaseModel):
+class AgentTaskCall(ImmutableModelMixin, BaseModel):
     """Specific invocation of a task — equivalent to a Celery task message.
 
     Captures the call arguments, scheduling options, retry policy,
     hook references, and lifecycle status.
     """
+
+    objects = TerminalImmutableManager()
+
+    #: Terminal status — an ENDED call never changes afterwards, so its row
+    #: may enter the per-process immutable cache (see immutable_cache.py).
+    TERMINAL_STATUSES = frozenset({TaskCallStatus.ENDED})
 
     task_definition = models.ForeignKey( "server.TaskDefinition", on_delete=models.CASCADE, related_name="related_agent_task_calls", default=None, null=True, blank=True)
     task_definition_version = models.ForeignKey( "TaskDefinitionVersion", on_delete=models.CASCADE, related_name="related_agent_task_calls", default=None, null=True, blank=True)
@@ -406,8 +418,8 @@ class AgentTaskCall(BaseModel):
             if isinstance(data, dict):
                 if "_type" in data and "pk" in data:
                     try:
-                        model_instance = apps.get_model("server", data["_type"]).objects.get(
-                            pk=data["pk"]
+                        model_instance = fetch_ref(
+                            apps.get_model("server", data["_type"]), data["pk"]
                         )
                     except Exception:
                         return None
@@ -478,8 +490,17 @@ class AgentTaskCall(BaseModel):
         subtimeout = timeout
         while True:
             if self.status in [TaskCallStatus.ENDED]:
-                if self.taskcall_result_run:
-                    return self.taskcall_result_run.get_result(
+                result_run = self._state.fields_cache.get("taskcall_result_run")
+                if result_run is None and self.taskcall_result_run_id:
+                    # Terminal runs are immutable: serve from the per-process
+                    # cache instead of a fresh FK fetch per get_result().
+                    from server.models.tasks.agent_task_run import AgentTaskRun
+
+                    result_run = AgentTaskRun.objects.cached_get(
+                        self.taskcall_result_run_id
+                    )
+                if result_run is not None:
+                    return result_run.get_result(
                         timeout=subtimeout,
                         recursive=recursive,
                         allow_partial_results=allow_partial_results,
@@ -899,6 +920,7 @@ class AgentTaskCall(BaseModel):
         if self.pk:
             raise ValidationError(f"You may not edit an existing {self._meta.model_name}")
         super().save(*args, **kwargs)
+        cache_terminal_instance(self)
 
     def __str__(self) -> str:
         try:

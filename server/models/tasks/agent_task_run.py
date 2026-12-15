@@ -28,6 +28,12 @@ from server.models.message import Message
 from server.models.queries.query import Query
 from server.models.queries.response import Response
 from server.models.tasks.agent_task_call import AgentTaskCall
+from server.models.immutable_cache import (
+    ImmutableModelMixin,
+    TerminalImmutableManager,
+    cache_terminal_instance,
+    fetch_ref,
+)
 from server.tasks.task_dispatcher import celery_delay
 from runtime.observable_keys import id_values, relation_key, row_key
 
@@ -36,13 +42,19 @@ if TYPE_CHECKING:
 
 
 
-class AgentTaskRun(BaseModel):
+class AgentTaskRun(ImmutableModelMixin, BaseModel):
     """Single execution attempt of an AgentTaskCall.
 
     Captures resolved arguments, the runtime result, status transitions,
     and references to other runs/calls used in arguments or results.
     """
-        
+
+    objects = TerminalImmutableManager()
+
+    #: Terminal statuses — a SUCCESS/FAILURE run never changes afterwards,
+    #: so its row may enter the per-process immutable cache (see
+    #: immutable_cache.py).
+    TERMINAL_STATUSES = frozenset({TaskRunStatus.SUCCESS, TaskRunStatus.FAILURE})
 
     agent_task_call = models.ForeignKey("AgentTaskCall",on_delete=models.CASCADE,related_name="related_agent_task_runs",)
     task_instance = models.ForeignKey("TaskInstance",on_delete=models.CASCADE,related_name="related_agent_task_runs",default=None,null=True,)
@@ -503,8 +515,8 @@ class AgentTaskRun(BaseModel):
                     if obj["_type"] in ("Message", "Query", "Response", "GenericContent"):
                         return obj
                     if obj["_type"] == "AgentTaskCall":
-                        a = AgentTaskCall.objects.get(pk=obj["pk"])
-                        if not a.taskcall_result_run:
+                        a = AgentTaskCall.objects.cached_get(obj["pk"])
+                        if not a.taskcall_result_run_id:
                             from server.models.enums.task_enums import TaskCallStatus
 
                             if str(a.status) == str(TaskCallStatus.ENDED):
@@ -517,10 +529,10 @@ class AgentTaskRun(BaseModel):
                                 f"AgentTaskCall {a.pk} as an argument, but its result_run is "
                                 f"not set (status: {a.status_detail})."
                             )
-                        ref_pks.append(a.taskcall_result_run.pk)
+                        ref_pks.append(a.taskcall_result_run_id)
                         return {
                             "_type": "AgentTaskRun",
-                            "pk": a.taskcall_result_run.pk,
+                            "pk": a.taskcall_result_run_id,
                         }
                     raise Exception(
                         f"Type {obj['_type']} not allowed in AgentTaskRun.resolve_calls_to_runs"
@@ -564,8 +576,8 @@ class AgentTaskRun(BaseModel):
             if isinstance(data, dict):
                 if "_type" in data and "pk" in data:
                     try:
-                        model_instance = apps.get_model("server", data["_type"]).objects.get(
-                            pk=data["pk"]
+                        model_instance = fetch_ref(
+                            apps.get_model("server", data["_type"]), data["pk"]
                         )
                     except Exception:
                         return None
@@ -683,8 +695,8 @@ class AgentTaskRun(BaseModel):
             if isinstance(data, dict):
                 if "_type" in data and "pk" in data:
                     try:
-                        model_instance = apps.get_model("server", data["_type"]).objects.get(
-                            pk=data["pk"]
+                        model_instance = fetch_ref(
+                            apps.get_model("server", data["_type"]), data["pk"]
                         )
                     except Exception:
                         return None
@@ -760,6 +772,7 @@ class AgentTaskRun(BaseModel):
         if not self.pk:
             self._stamp_census()
         super().save(*args, **kwargs)
+        cache_terminal_instance(self)
 
     def __str__(self) -> str:
         try:
