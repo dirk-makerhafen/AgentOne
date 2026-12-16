@@ -259,23 +259,85 @@ def _get_payload() -> dict[str, Any]:
 # reconstruction
 # ---------------------------------------------------------------------------
 
-def _reconstruct(cls: Any, data: dict[str, Any]) -> Any:
-    from django.db.models import DateField, DateTimeField
+_dirtyfields_connected: set[type] = set()
+_reconstruct_lock = threading.Lock()
 
-    instance = cls()
-    for field in cls._meta.concrete_fields:
-        if field.attname not in data:
-            continue
-        value = data[field.attname]
-        if isinstance(value, str) and isinstance(field, (DateField, DateTimeField)):
-            value = field.to_python(value)
-        elif value is not None and not field.is_relation:
-            try:
-                value = field.to_python(value)
-            except Exception:  # pylint: disable=broad-exception-caught
-                pass
-        setattr(instance, field.attname, value)
+
+def _copy_mutable(value: Any) -> Any:
+    """Deepcopy container values only; scalars/dates/strings are immutable."""
+    if isinstance(value, (dict, list, set)):
+        from copy import deepcopy
+
+        return deepcopy(value)
+    return value
+
+
+def _reconstruct(cls: Any, data: dict[str, Any]) -> Any:
+    """Build a model instance from payload data without ``cls()`` overhead.
+
+    ``cls()`` runs Models.__init__ plus DirtyFieldsMixin.__init__, which
+    deep-copies every field value into ``_original_state`` and re-connects
+    the ``post_save`` sweeper signal — measured ~0.5 s per 10k instances,
+    dominated by deepcopy of immutable scalars and per-instance signal
+    connects. This replicates exactly the state those establish:
+
+    * fields set from payload (``to_python``-converted like before), with
+      ``Model.__init__`` defaults for payload-excluded fields;
+    * ``_original_state`` snapshot with the same values, deep-copying only
+      mutable containers (so in-place edits are dirty-detectable and cannot
+      corrupt the shared cached payload);
+    * ``post_save`` sweeper connected once per class;
+    * ``_legacy`` dict for AiModelOffering's custom ``__init__`` contract.
+
+    ``_state.adding`` is False, matching instances loaded from the DB.
+    """
+    from django.core.files import File
+    from django.db.models import DateField, DateTimeField
+    from django.db.models.base import ModelState
+
+    instance = object.__new__(cls)
+    instance._state = ModelState()
     instance._state.adding = False
+    if hasattr(cls, "_LEGACY_MODEL_FIELDS"):
+        instance._legacy = {}
+
+    original: dict[str, Any] = {}
+    for field in cls._meta.concrete_fields:
+        if field.attname in data:
+            value = data[field.attname]
+            if isinstance(value, str) and isinstance(field, (DateField, DateTimeField)):
+                value = field.to_python(value)
+            elif value is not None and not field.is_relation:
+                try:
+                    value = field.to_python(value)
+                except Exception:  # pylint: disable=broad-exception-caught
+                    pass
+        else:
+            # Mirror Model.__init__: every concrete field is set, falling
+            # back to get_default() ("" for string fields — this is what
+            # keeps payload-excluded fields like ApiKey.key empty instead
+            # of deferred-to-DB).
+            value = field.get_default()
+        setattr(instance, field.attname, _copy_mutable(value))
+        if isinstance(value, File):
+            # Mirrors dirtyfields._as_dict (stores the file name).
+            original[field.name] = value.name
+        else:
+            original[field.name] = _copy_mutable(value)
+    instance._original_state = original
+
+    with _reconstruct_lock:
+        if cls not in _dirtyfields_connected:
+            from dirtyfields.dirtyfields import reset_state
+            from django.db.models.signals import post_save
+
+            post_save.connect(
+                reset_state,
+                sender=cls,
+                weak=False,
+                dispatch_uid=f"{cls.__name__}-DirtyFieldsMixin-sweeper",
+            )
+            _dirtyfields_connected.add(cls)
     return instance
 
 
