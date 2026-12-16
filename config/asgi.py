@@ -10,7 +10,9 @@ os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
 import django
 django.setup()
 
-from asgiref.sync import AsyncToSync, SyncToAsync, sync_to_async
+from concurrent.futures import ThreadPoolExecutor
+
+from asgiref.sync import AsyncToSync, SyncToAsync, ThreadSensitiveContext, sync_to_async
 from channels.auth import AuthMiddlewareStack
 from channels.routing import ProtocolTypeRouter, URLRouter
 from config.database import close_request_connections
@@ -18,6 +20,37 @@ from django.core.asgi import get_asgi_application
 from django.urls import re_path
 
 from webui.core.events import EventsConsumer
+
+# ---------------------------------------------------------------------------
+# Shared bounded sync pool (the structural leak fix)
+#
+# Django's ASGIHandler enters a fresh ThreadSensitiveContext per HTTP
+# request, creating a ThreadPoolExecutor(max_workers=1) whose thread is shut
+# down in __aexit__. When Daphne destroys a cancelled task under load, that
+# __aexit__ never runs and the executor thread (plus its thread-local DB
+# connection) leaks — 885 threads / 374 MariaDB Sleep connections nine
+# minutes after one restart (2026-12-16), despite cancellation cleanup.
+#
+# Instead, install ONE process-wide ThreadSensitiveContext backed by a
+# bounded pool before the server starts: the contextvar is set here while
+# still on the main thread, so every task Daphne/Twisted later creates
+# inherits it, Django's per-request context becomes a no-op (already set),
+# and all thread-sensitive sync work runs on <= _SHARED_SYNC_WORKERS pooled
+# threads. Threads and connections are then capped by pool size no matter
+# how tasks die. Hops of one request may run on different pooled threads;
+# that is safe here because Django DB connections are thread_critical
+# locals (a pooled thread simply holds its own, bounded) and sync_to_async
+# propagates contextvars into the worker.
+# ---------------------------------------------------------------------------
+
+_SHARED_SYNC_WORKERS = 48
+_shared_sync_context = ThreadSensitiveContext()
+_shared_sync_executor = ThreadPoolExecutor(
+    max_workers=_SHARED_SYNC_WORKERS, thread_name_prefix="asgi-sync"
+)
+SyncToAsync.context_to_thread_executor[_shared_sync_context] = _shared_sync_executor
+SyncToAsync.thread_sensitive_context.set(_shared_sync_context)
+_SHARED_EXECUTOR_IDS = {id(_shared_sync_executor)}
 
 log = logging.getLogger(__name__)
 
@@ -80,6 +113,8 @@ def _reap_idle_executors(now: float | None = None) -> int:
         except Exception:  # pylint: disable=broad-except
             continue
         for key, executor in items:
+            if id(executor) in _SHARED_EXECUTOR_IDS:
+                continue  # process-wide shared pool: never reap
             live_ids.add(id(executor))
             if not _executor_is_idle(executor):
                 _idle_since.pop(id(executor), None)
