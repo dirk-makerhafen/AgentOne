@@ -44,13 +44,24 @@ from webui.core.events import EventsConsumer
 # ---------------------------------------------------------------------------
 
 _SHARED_SYNC_WORKERS = 48
-_shared_sync_context = ThreadSensitiveContext()
-_shared_sync_executor = ThreadPoolExecutor(
-    max_workers=_SHARED_SYNC_WORKERS, thread_name_prefix="asgi-sync"
-)
-SyncToAsync.context_to_thread_executor[_shared_sync_context] = _shared_sync_executor
-SyncToAsync.thread_sensitive_context.set(_shared_sync_context)
-_SHARED_EXECUTOR_IDS = {id(_shared_sync_executor)}
+_SHARED_EXECUTOR_IDS: set[int] = set()
+_shared_sync_context = None
+_shared_sync_executor = None
+if os.environ.get("AGENTONE_SHARED_SYNC_POOL") == "1":
+    # NOTE (2026-12-16): enabling this deadlocked the UI under load — all
+    # pool threads parked in async_to_sync bridges waiting for loop tasks
+    # whose sync hops were queued behind them on the same pool. Per-request
+    # executors avoid that cycle (a fresh thread always exists to make
+    # progress), at the cost of the leak the sweep below bounds. Kept
+    # env-gated for experimentation; do not enable without a bridge-safe
+    # fallback (e.g. separate pools per hop depth).
+    _shared_sync_context = ThreadSensitiveContext()
+    _shared_sync_executor = ThreadPoolExecutor(
+        max_workers=_SHARED_SYNC_WORKERS, thread_name_prefix="asgi-sync"
+    )
+    SyncToAsync.context_to_thread_executor[_shared_sync_context] = _shared_sync_executor
+    SyncToAsync.thread_sensitive_context.set(_shared_sync_context)
+    _SHARED_EXECUTOR_IDS.add(id(_shared_sync_executor))
 
 log = logging.getLogger(__name__)
 
