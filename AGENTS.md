@@ -64,7 +64,7 @@ Agent definitions use YAML frontmatter in `.md` files.
 # runs migrations, and optionally creates a superuser
 venv/bin/python manage.py server setup
 
-# Start the server (Daphne + Celery worker + Celery beat)
+# Start the server (Granian web/ws + Celery worker + Celery beat)
 venv/bin/python manage.py server run
 ```
 
@@ -74,7 +74,7 @@ See [docs/development.md](docs/development.md) for detailed setup instructions.
 
 ```bash
 venv/bin/python manage.py server setup                 # initial configuration wizard
-venv/bin/python manage.py server run                    # launch all server processes (Daphne + Celery)
+venv/bin/python manage.py server run                    # launch all server processes (Granian web/ws + Celery)
 venv/bin/python manage.py server update                 # git pull + pip install + migrate + reload
 venv/bin/python manage.py runserver                     # dev server only (no Celery)
 venv/bin/python -m celery -A config worker -l INFO      # worker

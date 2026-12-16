@@ -19,7 +19,16 @@
 
     function wsUrl(url) {
         var parsed = new URL(url, window.location.href);
-        parsed.protocol = parsed.protocol === 'https:' ? 'wss:' : 'ws:';
+        // Pages are served by Granian WSGI (no WebSocket support); the event
+        // stream lives on dedicated ASGI ports — plain ws on 8003 for http
+        // pages, TLS wss on 8004 for https pages (see `server run`).
+        if (parsed.protocol === 'https:') {
+            parsed.protocol = 'wss:';
+            parsed.port = '8004';
+        } else {
+            parsed.protocol = 'ws:';
+            parsed.port = '8003';
+        }
         return parsed.href;
     }
 

@@ -41,6 +41,7 @@ flask
 flask_sock
 zeroconf
 daphne
+granian
 python-frontmatter
 markdown
 nh3

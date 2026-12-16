@@ -554,7 +554,7 @@ class Command(BaseCommand):
         listen_port = getattr(settings, 'LISTEN_PORT', '7999')
 
         self.stdout.write(f"Starting server components...")
-        self.stdout.write(f" - Daphne listening on: {self.style.SUCCESS(listen_address + ':' + listen_port)}")
+        self.stdout.write(f" - Granian (web+ws) listening on: {self.style.SUCCESS(listen_address + ':' + listen_port)}")
         self.stdout.write(f" - Celery Worker & Beat starting...")
         self.stdout.write(f"Type {self.style.ERROR('.exit')} and press Enter to quit.")
 
@@ -564,33 +564,38 @@ class Command(BaseCommand):
         # WARNING by default (AGENTONE_CELERY_LOG_LEVEL): DEBUG also enables
         # stdlib DEBUG loggers in pool workers (asyncio "Using selector: ...").
         log_level = self._celery_log_level(settings)
-        # Daphne >= 4.2.2 caps WebSocket messages/frames at 1 MiB by default
-        # (CVE-2026-44545).  The UI sends whole-view HTML in single frames, so
-        # a chat re-render can exceed 1 MiB and kill the socket.
-        ws_max_message_size = getattr(settings, 'WEBSOCKET_MAX_MESSAGE_SIZE', 16 * 1024 * 1024)
-        ws_max_frame_size = getattr(settings, 'WEBSOCKET_MAX_FRAME_SIZE', 16 * 1024 * 1024)
-        # Keepalive: daphne sends a protocol ping after ping_interval of silence
-        # and aborts the TCP connection (no close frame, browser shows 1006) if
-        # nothing comes back within ping_timeout. Keep the timeout well above the
-        # client's application-level ping interval.
-        ws_ping_interval = getattr(settings, 'WEBSOCKET_PING_INTERVAL', 20)
-        ws_ping_timeout = getattr(settings, 'WEBSOCKET_PING_TIMEOUT', 300)
-        # Verbosity >= 2 routes Twisted/autobahn records into the stdlib `daphne`
-        # logger instead of discarding them, which is the only place autobahn
-        # reports onClose(code, reason) and keepalive drop warnings.
-        daphne_verbosity = getattr(settings, 'DAPHNE_VERBOSITY', 2)
+        # Web serving topology (Granian, split by interface):
+        #  - HTTP/HTTPS pages are sync Django views. Served as WSGI they run on
+        #    plain worker threads — no sync_to_async bridging, whose
+        #    per-request ASGI executors leaked threads/connections and could
+        #    deadlock a shared pool under Daphne (2026-12-16 incidents).
+        #  - The single WebSocket endpoint (webui.core.events) runs on
+        #    dedicated ASGI listeners (plain 8003, TLS 8004); ws-events.js maps
+        #    the page scheme to those ports. It is thin (Redis pub/sub -> send)
+        #    with app-level heartbeats, so no Daphne ping/size flags are needed.
+        # Ports 8002 (HTTP) and LISTEN_PORT (HTTPS) are unchanged for users.
+        tls_key = self._ensure_pkcs8_key()
         # Use -m with the resolved interpreter so no child can accidentally
         # pick up a system daphne/celery when the caller forgot to activate.
         python = runtime_env.current_python(settings.BASE_DIR)
         self.stdout.write(f" - Python: {self.style.SUCCESS(python)}")
+        def _granian(interface, port, app, workers=1, blocking_threads=None, ssl=False):
+            cmd = [python, '-m', 'granian', '--interface', interface,
+                   '--host', str(listen_address), '--port', str(port),
+                   '--workers', str(workers), '--access-log',
+                   '--respawn-failed-workers']
+            if blocking_threads:
+                cmd += ['--blocking-threads', str(blocking_threads)]
+            if ssl:
+                cmd += ['--ssl-certificate', 'cert.pem', '--ssl-keyfile', tls_key]
+            cmd.append(app)
+            return cmd
+
         commands = {
-            "daphne":        [python, '-m', 'daphne', '-b', listen_address, "-e", "tcp:8003", "-b", "0.0.0.0", "-p","8002", "-e", f"ssl:{listen_port}:privateKey=key.pem:certKey=cert.pem",
-                              "--websocket-max-message-size", str(ws_max_message_size),
-                              "--websocket-max-frame-size", str(ws_max_frame_size),
-                              "--ping-interval", str(ws_ping_interval),
-                              "--ping-timeout", str(ws_ping_timeout),
-                              "-v", str(daphne_verbosity),
-                              'config.asgi:application'],
+            "web":      _granian('wsgi', 8002, 'config.wsgi:application', workers=2, blocking_threads=16),
+            "web_tls":  _granian('wsgi', listen_port, 'config.wsgi:application', workers=2, blocking_threads=16, ssl=True),
+            "ws":       _granian('asgi', 8003, 'config.asgi:application'),
+            "ws_tls":   _granian('asgi', 8004, 'config.asgi:application', ssl=True),
 
             "celery_worker": self._celery_worker_command(log_level, settings),
             "celery_beat":   [python, '-m', 'celery', '-A', 'config', 'beat', '-l', log_level],
@@ -761,6 +766,39 @@ class Command(BaseCommand):
         except Exception as e:
             self.stdout.write(self.style.ERROR(f"An error occurred during the '{action}' operation: {e} {traceback.format_exc()}"))
 
+    def _ensure_pkcs8_key(self) -> str:
+        """Return a PKCS#8 TLS key path for Granian (rustls rejects PKCS#1).
+
+        Existing installs generated ``key.pem`` as TraditionalOpenSSL; derive
+        ``key_pkcs8.pem`` from it once (same key, cert.pem unchanged). New
+        installs already write PKCS#8 to key.pem — detect by header and use
+        key.pem directly. Falls back to key.pem if derivation fails.
+        """
+        pkcs8_path = "key_pkcs8.pem"
+        if os.path.exists(pkcs8_path):
+            return pkcs8_path
+        try:
+            with open("key.pem", "rb") as f:
+                header = f.readline()
+            if b"BEGIN PRIVATE KEY" in header:
+                return "key.pem"
+            from cryptography.hazmat.primitives import serialization
+
+            with open("key.pem", "rb") as f:
+                key = serialization.load_pem_private_key(f.read(), password=None)
+            with open(pkcs8_path, "wb") as f:
+                f.write(key.private_bytes(
+                    serialization.Encoding.PEM,
+                    serialization.PrivateFormat.PKCS8,
+                    serialization.NoEncryption(),
+                ))
+            return pkcs8_path
+        except Exception as exc:  # pylint: disable=broad-except
+            self.stdout.write(self.style.WARNING(
+                f"Could not derive PKCS#8 TLS key ({exc}); falling back to key.pem."
+            ))
+            return "key.pem"
+
     def generate_self_signed_cert(self):
         cert_path, key_path = "cert.pem", "key.pem"
         if os.path.exists(cert_path) and os.path.exists(key_path):
@@ -773,7 +811,9 @@ class Command(BaseCommand):
 
         key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
         with open(key_path, "wb") as f:
-            f.write(key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.TraditionalOpenSSL, serialization.NoEncryption()))
+            # PKCS8 (not TraditionalOpenSSL/PKCS#1): Granian's rustls TLS stack
+            # only accepts PKCS#8 private keys.
+            f.write(key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
        
         subject = issuer = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, NAME)])
         cert = x509.CertificateBuilder().subject_name(subject).issuer_name(issuer).public_key(key.public_key()).serial_number(x509.random_serial_number()).not_valid_before(datetime.datetime.utcnow()).not_valid_after(datetime.datetime.utcnow() + datetime.timedelta(days=3650)).add_extension(x509.SubjectAlternativeName([x509.DNSName(NAME), x509.DNSName("localhost")]), critical=False).sign(key, hashes.SHA256())
