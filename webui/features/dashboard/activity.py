@@ -294,6 +294,23 @@ def build_activity() -> ActivityData:
     # flush publishes just ``Response:<pk>`` and must not redraw this overview.
     keys = list(query_list.keys) + list(response_list.keys) + ["AgentTaskCall"]
 
+    # Rows are inlined into this container (``inline_children``), so their
+    # per-row keys must ride on the container itself: the wrapper's
+    # hx-trigger specs are generated from these keys only, and token flushes
+    # publish nothing but ``Response:<pk>`` — without the spec here the shim
+    # has no listener for the event the server-side subscription delivers,
+    # and a streaming row freezes at its first-rendered tokens.
+    for item in items:
+        if item.query is not None:
+            keys.append(f"Query:{item.query.pk}")
+        if item.response is not None:
+            keys.append(f"Response:{item.response.pk}")
+        if item.session is not None:
+            keys.append(f"SessionModel:{item.session.pk}")
+            keys.append(f"AgentTaskCall.session:{item.session.pk}")
+        if item.parent_session is not None:
+            keys.append(f"SessionModel:{item.parent_session.pk}")
+
     return ActivityData(
         items=items,
         keys=tuple(dict.fromkeys(keys)),

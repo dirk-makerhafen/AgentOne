@@ -812,11 +812,13 @@ def test_dashboard_activity_shows_running_query_with_session_details(client):
 
     assert result.status_code == 200
     assert 'data-component="dashboard-activity"' in body
-    # The container only watches model-level keys — per-row streaming keys
-    # belong to the child row component, not the whole overview.
+    # Rows are inlined into the container, so their per-row streaming keys
+    # ride on the container's own wrapper: token flushes publish only
+    # ``Response:<pk>``, and without the trigger spec the row would freeze
+    # at its first-rendered tokens.
     container = body.split("<section", 1)[0]
-    assert f"sse:Query:{query.pk}" not in container
-    assert f"sse:Response:{response.pk}" not in container
+    assert f"sse:Query:{query.pk}" in container
+    assert f"sse:Response:{response.pk}" in container
     assert 'data-component="dashboard-activity-row"' in body
     assert f"sse:Query:{query.pk}" in body
     assert f"sse:Response:{response.pk}" in body
