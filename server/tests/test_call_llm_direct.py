@@ -538,6 +538,36 @@ class CallLlmDirectTaskTest(TestCase):
                                 messages=[{"role": "user", "content": "test"}],
                             )
 
+    def test_wait_seconds_forwarded_to_ephemeral_session(self):
+        """A positive wait budget reaches the strict ephemeral pin.
+
+        That is what makes admission rate limits park (WAITING_RATELIMIT)
+        instead of converting to a hard FAILURE that caller-side retries
+        then race against the provider cooldown.
+        """
+        mod = _load_module()
+
+        mock_query = MagicMock(pk=2)
+        mock_ephemeral = MagicMock()
+        mock_ephemeral.get_task.return_value = MagicMock()
+
+        with patch.object(mod, "_resolve_aimodel", return_value=MagicMock()):
+            with patch.object(
+                mod,
+                "_build_ephemeral_session",
+                return_value=(MagicMock(pk=1), MagicMock(), MagicMock()),
+            ) as mock_build:
+                with patch("server.models.queries.query.Query.objects.create") as mock_qc:
+                    with patch("runtime.session.session.Session") as mock_sc:
+                        mock_qc.return_value = mock_query
+                        mock_sc.return_value = mock_ephemeral
+                        mod.call_llm_direct(
+                            MagicMock(),
+                            messages=[{"role": "user", "content": "test"}],
+                            wait_seconds=120,
+                        )
+        self.assertEqual(mock_build.call_args.kwargs["wait_seconds"], 120)
+
     def test_failure_response_carries_error(self):
         """A returned (not raised) FAILURE response includes an error key."""
         from server.models.queries.response import ResponseStatus

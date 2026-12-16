@@ -189,11 +189,18 @@ def dispatch_prompt(session: Any, task: TaskDef, values: dict[str, Any], *, run_
     """Dispatch one ``call_llm_direct`` call and return it.
 
     ``run_owner`` (the body call executing this prompt) is carried as the
-    instance key, not as a call input — ``call_llm_direct`` accepts no
-    extra arguments.  It scopes reuse to one execution of the body call:
-    a fresh run gets a fresh LLM call, a retry of the same body run
-    resumes the existing one.
+    instance key, not as a call input.  It scopes reuse to one execution
+    of the body call: a fresh run gets a fresh LLM call, a retry of the
+    same body run resumes the existing one.
+
+    Prompt steps are background work, so they pass the background wait
+    budget: a provider cooldown parks the call (``WAITING_RATELIMIT``,
+    auto-resumed by the tick scheduler on the same pinned offering+key)
+    instead of failing it.  Workflow-level ``retry.delay`` then never
+    races a provider cooldown — it only sees real prompt failures.
     """
+    from runtime.routing.intent import WORKLOAD_BACKGROUND, WORKLOAD_WAIT_SECONDS
+
     tdv = registry.internal_task_version("call_llm_direct")
     if tdv is None:
         raise DefinitionError(
@@ -208,6 +215,7 @@ def dispatch_prompt(session: Any, task: TaskDef, values: dict[str, Any], *, run_
         inputs={
             "messages": [{"role": "user", "content": part["content"], "template_data": part["template_data"]}],
             "model_name": None,
+            "wait_seconds": WORKLOAD_WAIT_SECONDS[WORKLOAD_BACKGROUND],
         },
         instance_key={dispatch.RUN_KEY: run_owner} if run_owner is not None else None,
     )

@@ -197,6 +197,7 @@ def _build_ephemeral_session(
     *,
     api_key=None,
     strict: bool = True,
+    wait_seconds: int | None = None,
 ) -> tuple:
     """Create a minimal ephemeral session for the LLM call.
 
@@ -272,6 +273,15 @@ def _build_ephemeral_session(
     # reroute to a sibling.  ``strict`` additionally pins the API key and sets
     # a zero wait budget; callers that only want "prefer this model" can pass
     # strict=False to keep the normal provider ladder.
+    #
+    # ``wait_seconds`` overrides the strict zero budget without unpinning:
+    # with failover=none and a positive budget, admission rate limits park
+    # the call (WAITING_RATELIMIT, auto-resumed by the tick scheduler) on
+    # the *same* offering+key instead of surfacing as a hard FAILURE.
+    # Background callers (workflow prompt steps) pass it so provider
+    # cooldowns are absorbed by parking, never by caller-side retries
+    # racing the cooldown.  ``None`` keeps the fail-fast strict default
+    # (interactive Test-button probes).
     route_fields = {
         "route_target": aimodel.name,
         "preferred_api_key": api_key,
@@ -281,7 +291,7 @@ def _build_ephemeral_session(
             {
                 "route_pin": "offering_key",
                 "route_failover": "none",
-                "route_wait_seconds": 0,
+                "route_wait_seconds": 0 if wait_seconds is None else max(0, int(wait_seconds)),
             }
         )
     settings = SettingsModel.objects.create(
@@ -317,6 +327,7 @@ def call_llm_direct(
     model_id: int | None = None,
     api_key_id: int | None = None,
     strict: bool = True,
+    wait_seconds: int | None = None,
 ) -> dict:
     """Execute a raw LLM query via the existing call_llm pipeline.
 
@@ -332,6 +343,9 @@ def call_llm_direct(
         model_name: Canonical model name (e.g. "gpt-4o").
         reasoning_effort: One of none/minimal/low/medium/high/xhigh.
             None → inherit the caller session's setting.
+        wait_seconds: Optional wait budget for the strict ephemeral pin.
+            ``None`` (default) fails fast on provider cooldown; a positive
+            value parks the call until capacity returns (background callers).
 
     Returns:
         Response dict with content, tokens, timing, and status.
@@ -375,6 +389,7 @@ def call_llm_direct(
             reasoning_effort=reasoning_effort,
             api_key=direct_key,
             strict=strict,
+            wait_seconds=wait_seconds,
         )
     except Exception as exc:
         return {

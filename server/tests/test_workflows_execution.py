@@ -957,6 +957,9 @@ class TemplateBodyDispatchTests(WorkflowExecutionFixture):
             )
         self.assertEqual(result, "body-call")
         inputs = pinned.call_args.kwargs["inputs"]
+        # Background wait budget: provider cooldowns park the prompt call
+        # instead of failing it into the workflow retry delay.
+        self.assertEqual(inputs["wait_seconds"], 120)
         message = inputs["messages"][0]
         # Raw body + data, not a rendered string: downstream GenericContent
         # storage dedups both across executions.
