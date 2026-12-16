@@ -218,6 +218,67 @@ class QueuedRunRedispatchTest(RecoveryFixture):
         delay.assert_not_called()
 
 
+class OrphanedActiveRunStartupTest(RecoveryFixture):
+    """Startup cleanup fails workerless ACTIVE_RUNNING calls at any age.
+
+    Regression: seven call_llm_direct calls started 03:33Z, the worker
+    restarted 03:39Z, and the deprecated pass's 15-minute cutoff left
+    them ACTIVE_RUNNING forever at startup — no executor existed, so
+    the cutoff only ever delays the inevitable.
+    """
+
+    def _active_call_with_run(self, age_min=1, **call_kw):
+        call = self._call(TaskCallStatusDetail.ACTIVE_RUNNING, age_min=age_min, **call_kw)
+        run = self._run(call, status=TaskRunStatus.ACTIVE, age_min=age_min)
+        return call, run
+
+    def test_fails_fresh_workerless_active_run(self):
+        from server.tasks.startup_cleanup import _fail_orphaned_active_runs
+
+        call, run = self._active_call_with_run(age_min=1)
+        _fail_orphaned_active_runs()
+        run.refresh_from_db()
+        call.refresh_from_db()
+        self.assertEqual(run.status, TaskRunStatus.FAILURE)
+        self.assertEqual(call.status, TaskCallStatus.ENDED)
+
+    def test_retries_fresh_workerless_active_run_within_budget(self):
+        from server.tasks.startup_cleanup import _fail_orphaned_active_runs
+
+        call, run = self._active_call_with_run(age_min=1)
+        AgentTaskCall.objects.filter(pk=call.pk).update(max_retries=2)
+        call.refresh_from_db()
+        _fail_orphaned_active_runs()
+        run.refresh_from_db()
+        call.refresh_from_db()
+        self.assertEqual(run.status, TaskRunStatus.FAILURE)
+        self.assertEqual(call.status_detail, TaskCallStatusDetail.WAITING_RETRY)
+
+    def test_no_retry_for_ancient_active_run(self):
+        from server.tasks.startup_cleanup import _fail_orphaned_active_runs
+
+        call, run = self._active_call_with_run(age_min=60 * 25)
+        AgentTaskCall.objects.filter(pk=call.pk).update(max_retries=2)
+        call.refresh_from_db()
+        _fail_orphaned_active_runs()
+        run.refresh_from_db()
+        call.refresh_from_db()
+        self.assertEqual(run.status, TaskRunStatus.FAILURE)
+        self.assertEqual(call.status, TaskCallStatus.ENDED)
+        self.assertEqual(call.status_detail, TaskCallStatusDetail.ENDED_FAILURE_EXCEPTION)
+
+    def test_fails_call_with_no_active_run(self):
+        from server.tasks.startup_cleanup import _fail_orphaned_active_runs
+
+        call = self._call(TaskCallStatusDetail.ACTIVE_RUNNING, age_min=1)
+        run = self._run(call, status=TaskRunStatus.QUEUED, age_min=1)
+        _fail_orphaned_active_runs()
+        run.refresh_from_db()
+        call.refresh_from_db()
+        self.assertEqual(run.status, TaskRunStatus.FAILURE)
+        self.assertEqual(call.status, TaskCallStatus.ENDED)
+
+
 class StaleQueryLivenessTest(RecoveryFixture):
     def test_skips_query_with_live_response(self):
         """Old ACTIVE query + recent ACTIVE response = healthy long stream."""

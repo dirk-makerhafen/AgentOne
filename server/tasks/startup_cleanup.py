@@ -43,6 +43,7 @@ def startup_cleanup() -> None:
         _fail_ancient_parked_calls,
         _recover_stuck_calls,
         _redispatch_queued_runs,
+        _fail_orphaned_active_runs,
         _resolve_stuck_waiting_runs,
         _recover_stale_queries_startup,
         _release_queued_calls,
@@ -97,6 +98,102 @@ def _redispatch_queued_runs() -> None:
             print(f"[startup-cleanup] re-dispatched orphaned QUEUED run {run.pk} of call {run.agent_task_call_id}")
         except Exception as e:  # pylint: disable=broad-exception-caught
             print(f"[startup-cleanup] error re-dispatching QUEUED run {run.pk}: {e}")
+
+
+def _fail_orphaned_active_runs() -> None:
+    """Fail ACTIVE_RUNNING calls whose worker died with the previous process.
+
+    Startup counterpart of step 3 in the deprecated
+    ``recovery_scheduler._recover_stuck_calls``: same two orphan shapes
+    (no ACTIVE run at all / ACTIVE run whose worker is gone), but **no**
+    age or liveness cutoff.  Startup cleanup runs synchronously before
+    any worker starts, so there is no live executor to protect and no
+    response can still be streaming — every ACTIVE_RUNNING call is
+    workerless by definition.  (Regression: seven ``call_llm_direct``
+    calls started 03:33Z, worker restarted 03:39Z, and the 15-minute
+    cutoff left them ACTIVE forever.)
+
+    Retry semantics are unchanged: non-ancient calls fail their runs
+    through the normal FAILURE path so the retry budget bounds
+    re-attempts; ancient calls (see ``TURN_DEATH_AGE``) are failed
+    outright instead of replaying dead context.
+    """
+    from django.utils import timezone
+
+    from runtime.tasks.call_fsm import TaskCallStateMachine
+    from runtime.tasks.call_scheduler import CallScheduler
+    from runtime.tasks.run_fsm import TaskRunStateMachine
+    from server.models.enums.task_enums import (
+        TaskCallStatusDetail,
+        TaskRunStatus,
+    )
+    from server.models.tasks.agent_task_call import AgentTaskCall
+    from server.models.tasks.agent_task_run import AgentTaskRun
+    from server.tasks.recovery_scheduler import _is_ancient
+
+    for call in AgentTaskCall.objects.filter(
+        status_detail=TaskCallStatusDetail.ACTIVE_RUNNING,
+    ).order_by("pk"):
+        try:
+            active_runs = list(
+                AgentTaskRun.objects.filter(
+                    agent_task_call=call, status=TaskRunStatus.ACTIVE
+                )
+            )
+            if not active_runs:
+                # Worker died before/after the run row: fail every
+                # non-terminal run, then retry or fail the call.
+                for _run in AgentTaskRun.objects.filter(
+                    agent_task_call=call,
+                ).exclude(status__in=[TaskRunStatus.SUCCESS, TaskRunStatus.FAILURE]):
+                    _run.atomic_update(
+                        status=TaskRunStatus.FAILURE,
+                        ended_at=timezone.now(),
+                    )
+                if (
+                    not _is_ancient(call.updated_at)
+                    and call.max_retries > 0
+                    and call.retry_count < call.max_retries
+                    and TaskCallStateMachine.schedule_retry(
+                        call.pk, call.retry_delay, call.max_retries
+                    )
+                ):
+                    print(f"[startup-cleanup] retrying orphaned ACTIVE_RUNNING call {call.pk}")
+                    continue
+                if TaskCallStateMachine.fail(call.pk):
+                    CallScheduler._on_taskcall_ended(
+                        call.pk, 0, TaskCallStatusDetail.ENDED_FAILURE_EXCEPTION
+                    )
+                    print(f"[startup-cleanup] failed orphaned ACTIVE_RUNNING call {call.pk}")
+                continue
+
+            ancient = _is_ancient(call.updated_at)
+            failed_pks: list[int] = []
+            for run in active_runs:
+                if not TaskRunStateMachine.fail(run.pk):
+                    continue
+                failed_pks.append(run.pk)
+                if ancient:
+                    print(
+                        f"[startup-cleanup] failed ancient run {run.pk} "
+                        f"of call {call.pk} — no retry, context dead "
+                        f"since {call.updated_at}"
+                    )
+                else:
+                    CallScheduler.on_taskrun_ended(run.pk, TaskRunStatus.FAILURE)
+                    print(
+                        f"[startup-cleanup] failed workerless ACTIVE run {run.pk} "
+                        f"of call {call.pk} — no progress since {call.updated_at}"
+                    )
+            if ancient and failed_pks and TaskCallStateMachine.fail(call.pk):
+                CallScheduler._on_taskcall_ended(
+                    call.pk,
+                    failed_pks[-1],
+                    TaskCallStatusDetail.ENDED_FAILURE_EXCEPTION,
+                )
+                print(f"[startup-cleanup] failed ancient ACTIVE_RUNNING call {call.pk}")
+        except Exception as e:  # pylint: disable=broad-exception-caught
+            print(f"[startup-cleanup] error recovering ACTIVE_RUNNING call {call.pk}: {e}")
 
 
 def _clear_stale_compaction_flags() -> None:
