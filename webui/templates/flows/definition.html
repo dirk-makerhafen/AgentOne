@@ -203,6 +203,9 @@
                     <div class="flow-panel-head">
                         <span class="flow-panel-title">Step graph</span>
                         <span class="flow-muted">{{ graph.nodes|length }} step{{ graph.nodes|length|pluralize }} · {{ graph.edges|length }} connection{{ graph.edges|length|pluralize }}</span>
+                        <span class="flow-graph-depth" aria-label="Sub-workflow expansion depth">Depth
+                            {% for option in graph_depth_options %}<a class="flow-graph-depth-btn{% if option.active %} active{% endif %}" href="?mode=graph&amp;depth={{ option.value }}{% if info.scope_key %}&amp;scope={{ info.scope_key|urlencode }}{% endif %}"{% if option.active %} aria-current="true"{% endif %}>{{ option.label }}</a>{% endfor %}
+                        </span>
                     </div>
                     {% include "flows/parts/definition_graph.html" with graph=graph %}
                 </section>
@@ -247,8 +250,13 @@
         var edgeData = document.getElementById('flow-definition-graph-edges');
         if (!container || !edgeData || !container.offsetParent) return;
         var svg = container.querySelector('[data-flow-graph-edges]');
-        var edges;
+        var edges, groups = [];
         try { edges = JSON.parse(edgeData.textContent); } catch (e) { return; }
+        var groupData = document.getElementById('flow-definition-graph-groups');
+        if (groupData) { try { groups = JSON.parse(groupData.textContent); } catch (e) { groups = []; } }
+        // Extra top padding keeps the outermost group box label inside the
+        // scroll area; set before measuring any rects below.
+        container.style.paddingTop = groups.length ? '24px' : '';
         var cr = container.getBoundingClientRect();
         if (!cr.width) return;
         function rectOf(el) {
@@ -283,6 +291,41 @@
         });
         var laneCount = resolved.filter(function (r) { return r.lane >= 0; }).length;
         container.style.paddingBottom = laneCount ? (24 + laneCount * 16) + 'px' : '';
+        // Boxes around expanded sub-workflows (outermost groups first, so
+        // nested boxes paint over their parents).
+        container.querySelectorAll('.flow-graph-group-box').forEach(function (b) { b.remove(); });
+        var boxColors = ['var(--accent)', 'var(--info)', 'var(--warning)'];
+        groups.forEach(function (group) {
+            var box = null;
+            (group.node_ids || []).forEach(function (qid) {
+                var el = container.querySelector('[data-node-id="' + CSS.escape(qid) + '"]');
+                if (!el) return;
+                var r = rectOf(el);
+                if (!box) {
+                    box = {left: r.left, right: r.right, top: r.top, bottom: r.bottom};
+                } else {
+                    box.left = Math.min(box.left, r.left);
+                    box.right = Math.max(box.right, r.right);
+                    box.top = Math.min(box.top, r.top);
+                    box.bottom = Math.max(box.bottom, r.bottom);
+                }
+            });
+            if (!box) return;
+            var pad = 10;
+            var div = document.createElement('div');
+            div.className = 'flow-graph-group-box';
+            div.style.left = (box.left - pad) + 'px';
+            div.style.top = (box.top - pad - 8) + 'px';
+            div.style.width = (box.right - box.left + pad * 2) + 'px';
+            div.style.height = (box.bottom - box.top + pad * 2 + 8) + 'px';
+            div.style.borderColor = boxColors[(group.depth - 1) % boxColors.length];
+            div.title = group.target || group.id;
+            var label = document.createElement('span');
+            label.className = 'flow-graph-group-label';
+            label.textContent = group.label;
+            div.appendChild(label);
+            container.appendChild(div);
+        });
         var NS = 'http://www.w3.org/2000/svg';
         svg.querySelectorAll('path[data-flow-edge]').forEach(function (p) { p.remove(); });
         svg.setAttribute('viewBox', '0 0 ' + container.scrollWidth + ' ' + container.scrollHeight);

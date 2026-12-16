@@ -16,10 +16,12 @@
             {% if node.target and node.card %}<a class="flow-node flow-graph-node flow-graph-node-{{ node.kind_class }}{% if node.error %} flow-graph-node-missing{% endif %}" data-node-id="{{ node.id }}" data-layer-index="{{ forloop.parentloop.counter0 }}" href="{% url 'webui:flow_definition' node.target %}{% if node.scope_key %}?scope={{ node.scope_key|urlencode }}{% endif %}">
             {% else %}<div class="flow-node flow-graph-node flow-graph-node-{{ node.kind_class }}{% if node.error %} flow-graph-node-missing{% endif %}" data-node-id="{{ node.id }}" data-layer-index="{{ forloop.parentloop.counter0 }}">{% endif %}
                 <span class="flow-node-kind">{{ node.kind_label }}{% if node.is_map %} · map{% endif %}{% if node.status %} · <span class="flow-graph-node-state flow-graph-node-state-{{ node.status.state }}" title="{{ node.status.label }}: {{ node.status.detail }}">{{ node.status.symbol }} {{ node.status.label }}</span>{% endif %}</span>
-                <span class="flow-node-id">{{ node.id }}</span>
+                <span class="flow-node-id">{{ node.label|default:node.id }}</span>
+                {% if node.parent_label %}<span class="flow-graph-node-parent" title="{{ node.id }}">in {{ node.parent_label }}</span>{% endif %}
                 <span class="flow-graph-node-title">{{ node.title }}</span>
                 {% if node.target %}<span class="flow-node-target" title="{{ node.target }}">{{ node.target }}</span>{% endif %}
                 <span class="flow-graph-node-flags">
+                    {% if node.can_expand %}<span class="flow-graph-flag" title="Sub-workflow — raise the graph depth to expand it">sub-workflow</span>{% endif %}
                     {% if node.is_map %}<span class="flow-graph-flag" title="Runs once per element{% if node.as_name %} bound as {{ node.as_name }}{% endif %}{% if node.concurrency != 1 %} · concurrency {{ node.concurrency }}{% endif %}">map{% if node.as_name %}: {{ node.as_name }}{% endif %}</span>{% endif %}
                     {% if node.when %}<span class="flow-graph-flag flow-graph-flag-when" title="{{ node.when }}">when</span>{% endif %}
                     {% if node.retry_attempts != 1 %}<span class="flow-graph-flag" title="Retry attempts">retry ×{{ node.retry_attempts }}</span>{% endif %}
@@ -27,7 +29,11 @@
                     {% for input_name in node.inputs %}<span class="flow-graph-flag flow-graph-flag-input">{{ input_name }}</span>{% endfor %}
                     {% if node.gate %}{% for action in node.gate.actions %}<span class="flow-graph-flag">{{ action.label }}</span>{% endfor %}{% endif %}
                 </span>
-                {% if node.deps %}
+                {% if node.dep_chips %}
+                <span class="flow-graph-node-deps">
+                    {% for chip in node.dep_chips %}<span class="flow-graph-dep" title="Depends on {{ chip.id }} ({{ chip.kinds|join:", " }})">← {{ chip.label }}</span>{% endfor %}
+                </span>
+                {% elif node.deps %}
                 <span class="flow-graph-node-deps">
                     {% for dep in node.deps %}<span class="flow-graph-dep" title="Depends on {{ dep }}">← {{ dep }}</span>{% endfor %}
                 </span>
@@ -41,6 +47,7 @@
     </div>
 </div>
 {{ graph.edges|json_script:"flow-definition-graph-edges" }}
+{{ graph.groups|json_script:"flow-definition-graph-groups" }}
 <div class="flow-graph-legend" aria-label="Edge legend">
     <span><span class="flow-graph-legend-line flow-edge-needs"></span>needs</span>
     <span><span class="flow-graph-legend-line flow-edge-data"></span>data (input reference)</span>
@@ -52,7 +59,7 @@
     <div class="flow-result-label">Connections</div>
     <ul class="flow-graph-connection-list">
         {% for edge in graph.edges %}
-        <li><code>{{ edge.from }}</code> → <code>{{ edge.to }}</code> <span class="flow-muted">({{ edge.kinds|join:", " }})</span></li>
+        <li><code title="{{ edge.from }}">{{ edge.from_label|default:edge.from }}</code> → <code title="{{ edge.to }}">{{ edge.to_label|default:edge.to }}</code> <span class="flow-muted">({{ edge.kinds|join:", " }})</span></li>
         {% endfor %}
     </ul>
 </section>
@@ -62,7 +69,7 @@
     <div class="flow-result-label">Outputs</div>
     <ul class="flow-graph-connection-list">
         {% for output in graph.outputs %}
-        <li><code>{{ output.name }}</code> <span class="flow-muted">{{ output.type }}</span>{% if output.from_step %} ← <code>{{ output.from_step }}</code>{% elif output.from_input %} ← <code>inputs.{{ output.from_input }}</code>{% endif %}</li>
+        <li><code>{{ output.name }}</code> <span class="flow-muted">{{ output.type }}</span>{% if output.from_steps %} ← <code>{{ output.from_steps|join:", " }}</code>{% elif output.from_step %} ← <code>{{ output.from_step }}</code>{% elif output.from_input %} ← <code>inputs.{{ output.from_input }}</code>{% endif %}</li>
         {% endfor %}
     </ul>
 </section>

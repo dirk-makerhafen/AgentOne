@@ -218,79 +218,250 @@ def _edge_kinds(definition, step, dep: str) -> list[str]:
 _EDGE_PRIORITY = ("data", "map", "when", "needs")
 
 
-def definition_graph(definition, roots=None, step_rows: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+def _load_workflow_target(row):
+    """The WorkflowDef a step row targets, or None (task/gate/broken/cycle-safe)."""
+    from pathlib import Path
+
+    from runtime.workflows.definitions import WorkflowDef
+    from runtime.workflows.parser import load_definition
+
+    card = row.get("card") or {}
+    if card.get("kind") != "workflow" or not card.get("folder"):
+        return None
+    try:
+        sub = load_definition(Path(card["folder"]))
+    except Exception:  # pylint: disable=broad-exception-caught
+        return None
+    if not isinstance(sub, WorkflowDef):
+        return None
+    sub.id = row.get("target") or card.get("id") or sub.id
+    return sub
+
+
+def definition_graph(
+    definition, roots=None, step_rows: list[dict[str, Any]] | None = None, depth: int = 1
+) -> dict[str, Any]:
     """Static graph model for the definition Graph pane (no run status).
 
-    Nodes reuse the resolved step rows from :func:`definition_steps` (canonical
-    targets, cards, errors); edges are every dependency — explicit ``needs``
-    plus the implicit ones from input/map/when references — labelled with why
-    the consumer waits.  ``outputs`` names the step (or input) each workflow
-    output is collected from, for the debugging list under the graph.
+    *depth* is how many workflow levels to expand: 1 shows only this
+    workflow's steps (sub-workflows as single nodes), 2 also inlines their
+    steps, and so on.  Expanded steps are flattened into the same graph with
+    qualified ids (``verarbeite/schreibe``): entry steps inherit the parent
+    step's dependencies, and consumers of an expanded step are rewired to
+    its exit steps (the steps feeding the sub-workflow's outputs, else its
+    sinks).  Expansion stops at tasks/gates, at *depth*, and where a
+    sub-workflow would repeat an ancestor definition.
+
+    Nodes reuse the resolved step rows from :func:`definition_steps`
+    (canonical targets, cards, errors); edges are every dependency —
+    explicit ``needs`` plus the implicit ones from input/map/when
+    references — labelled with why the consumer waits.  ``outputs`` names
+    the step (or input) each workflow output is collected from.
     """
-    from runtime.workflows.catalog import graph_layers
     from runtime.workflows.definitions import WorkflowDef
     from runtime.workflows.steps import dependencies
 
-    empty: dict[str, Any] = {"layers": [], "edges": [], "outputs": [], "nodes": []}
+    empty: dict[str, Any] = {"layers": [], "edges": [], "outputs": [], "nodes": [], "groups": [], "depth": depth}
     if not isinstance(definition, WorkflowDef):
         return empty
-    rows_by_id = {row["id"]: row for row in (step_rows if step_rows is not None else definition_steps(definition, roots=roots))}
-    known = set(rows_by_id)
-    deps_by_id = dependencies(definition)
+    max_depth = depth if isinstance(depth, int) and depth > 0 else 1
 
     nodes: dict[str, dict[str, Any]] = {}
-    for step in definition.steps:
-        row = rows_by_id.get(step.id, {})
-        card = row.get("card") or {}
-        deps = sorted(deps_by_id.get(step.id, set()) & known)
-        nodes[step.id] = {
-            **row,
-            "title": (row.get("gate") or {}).get("title") or card.get("title") or row.get("target") or step.id,
-            "status": card.get("status"),
-            "scope_key": card.get("scope_key", ""),
-            "dep_kinds": {dep: _edge_kinds(definition, step, dep) for dep in deps},
-            "deps": deps,
-        }
+    removed: set[str] = set()
+    group_meta: dict[str, dict[str, Any]] = {}
+    edge_kinds: dict[tuple[str, str], list[str]] = {}
 
-    edges: list[dict[str, Any]] = []
-    for step in definition.steps:
-        for dep in nodes[step.id]["dep_kinds"]:
-            kinds = nodes[step.id]["dep_kinds"][dep]
-            edges.append(
-                {
-                    "from": dep,
-                    "to": step.id,
-                    "kinds": kinds,
-                    "kind": next((kind for kind in _EDGE_PRIORITY if kind in kinds), "needs"),
+    def add_edge(frm: str, to: str, kinds) -> None:
+        if frm == to or not kinds:
+            return
+        bucket = edge_kinds.setdefault((frm, to), [])
+        for kind in kinds:
+            if kind not in bucket:
+                bucket.append(kind)
+
+    def output_refs(defn) -> tuple[list[str], dict[str, str]]:
+        """(steps feeding outputs, {output name: local step id})."""
+        from runtime.workflows import references
+
+        refs: list[str] = []
+        by_output: dict[str, str] = {}
+        for name, binding in defn.outputs.items():
+            try:
+                ref = references.parse_reference(
+                    references.single_expression(binding.from_expr, "output")
+                )
+            except Exception:  # pylint: disable=broad-exception-caught
+                continue
+            if ref.kind == "step":
+                by_output[name] = ref.step_id
+                if ref.step_id not in refs:
+                    refs.append(ref.step_id)
+        return refs, by_output
+
+    def build(defn, rows, prefix: str, level: int, ancestors: tuple[str, ...]):
+        """Register *defn*'s steps under *prefix*; return (entries, exits, reps)."""
+        rows_by_id = {row["id"]: row for row in rows}
+        known = set(rows_by_id)
+        deps_by_id = dependencies(defn)
+        reps: dict[str, dict[str, Any]] = {}
+
+        for step in defn.steps:
+            row = rows_by_id.get(step.id, {})
+            card = row.get("card") or {}
+            qid = f"{prefix}{step.id}"
+            node = {
+                **row,
+                "id": qid,
+                "label": step.id,
+                "parent": prefix.rstrip("/"),
+                "parent_label": prefix.rstrip("/").rsplit("/", 1)[-1],
+                "depth": level,
+                "title": (row.get("gate") or {}).get("title") or card.get("title") or row.get("target") or step.id,
+                "status": card.get("status"),
+                "scope_key": card.get("scope_key", ""),
+                "can_expand": False,
+                "deps": [],
+                "dep_chips": [],
+            }
+            nodes[qid] = node
+            sub = _load_workflow_target(row) if step.kind == "workflow" else None
+            if sub is not None and sub.id not in ancestors:
+                node["can_expand"] = True
+                if level >= max_depth:
+                    sub = None
+            else:
+                sub = None
+            if sub is not None:
+                group_meta[qid] = {
+                    "id": qid,
+                    "label": step.id,
+                    "title": sub.title or sub.id,
+                    "target": sub.id,
+                    "depth": level,
                 }
-            )
+                sub_rows = definition_steps(sub, roots=roots)
+                entries, exits, _sub_reps = build(sub, sub_rows, f"{qid}/", level + 1, (*ancestors, sub.id))
+                reps[step.id] = {"entries": entries, "exits": exits, "expanded": True}
+                removed.add(qid)
+            else:
+                reps[step.id] = {"entries": [qid], "exits": [qid], "expanded": False}
+
+        for step in defn.steps:
+            rep = reps[step.id]
+            for dep_id in sorted(deps_by_id.get(step.id, set()) & known):
+                kinds = _edge_kinds(defn, step, dep_id)
+                for src in reps[dep_id]["exits"]:
+                    for dst in rep["entries"]:
+                        add_edge(src, dst, kinds)
+
+        entries_all = [
+            entry
+            for step in defn.steps
+            if not (deps_by_id.get(step.id, set()) & known)
+            for entry in reps[step.id]["entries"]
+        ]
+        out_refs, _by_output = output_refs(defn)
+        exit_steps = [sid for sid in out_refs if sid in known]
+        if not exit_steps:
+            depended_on = set().union(*(deps_by_id.get(s.id, set()) for s in defn.steps)) if defn.steps else set()
+            exit_steps = [s.id for s in defn.steps if s.id not in depended_on]
+        exits_all = [exit_ for sid in exit_steps for exit_ in reps[sid]["exits"]]
+        return entries_all, exits_all, reps
+
+    _entries, _exits, root_reps = build(
+        definition,
+        step_rows if step_rows is not None else definition_steps(definition, roots=roots),
+        "",
+        1,
+        (definition.id,) if definition.id else (),
+    )
+
+    final = [node for qid, node in nodes.items() if qid not in removed]
+    final_ids = {node["id"] for node in final}
+    edges: list[dict[str, Any]] = []
+    incoming: dict[str, list[str]] = {node["id"]: [] for node in final}
+    for (frm, to), kinds in edge_kinds.items():
+        if frm not in final_ids or to not in final_ids:
+            continue
+        edges.append(
+            {
+                "from": frm,
+                "to": to,
+                "from_label": nodes[frm]["label"],
+                "to_label": nodes[to]["label"],
+                "kinds": kinds,
+                "kind": next((kind for kind in _EDGE_PRIORITY if kind in kinds), "needs"),
+            }
+        )
+        incoming[to].append(frm)
+    for node in final:
+        node["deps"] = list(incoming[node["id"]])
+        node["dep_chips"] = [
+            {"id": src, "label": nodes[src]["label"], "kinds": edge_kinds.get((src, node["id"]), [])}
+            for src in incoming[node["id"]]
+        ]
+
+    # Longest-path layering over the flattened edges.
+    layer_of: dict[str, int] = {}
+
+    def layer(qid: str, trail: frozenset) -> int:
+        if qid in layer_of:
+            return layer_of[qid]
+        if qid in trail:  # cycle (validation normally rejects these)
+            return 0
+        preds = [p for p in incoming.get(qid, []) if p not in trail]
+        value = 1 + max((layer(p, trail | {qid}) for p in preds), default=-1)
+        layer_of[qid] = value
+        return value
+
+    layers_map: dict[int, list[dict[str, Any]]] = {}
+    for node in final:
+        layers_map.setdefault(layer(node["id"], frozenset()), []).append(node)
+    layers = [layers_map[index] for index in sorted(layers_map)]
 
     from runtime.workflows import references
 
     outputs: list[dict[str, Any]] = []
     for name, binding in definition.outputs.items():
-        entry: dict[str, Any] = {"name": name, "type": binding.type, "from_step": "", "from_input": ""}
+        entry: dict[str, Any] = {
+            "name": name,
+            "type": binding.type,
+            "from_step": "",
+            "from_steps": [],
+            "from_input": "",
+        }
         try:
             ref = references.parse_reference(references.single_expression(binding.from_expr, "output"))
         except Exception:  # pylint: disable=broad-exception-caught
             ref = None
-        if ref is not None and ref.kind == "step":
-            entry["from_step"] = ref.step_id
+        if ref is not None and ref.kind == "step" and ref.step_id in root_reps:
+            exits = root_reps[ref.step_id]["exits"]
+            entry["from_steps"] = exits
+            entry["from_step"] = exits[0] if exits else ref.step_id
         elif ref is not None and ref.kind == "input":
             entry["from_input"] = ref.name
         outputs.append(entry)
 
+    # One box per expanded sub-workflow step, outermost first; node_ids are
+    # all flattened descendants (the page script draws the bounding box).
+    groups = [
+        {**meta, "node_ids": [node["id"] for node in final if node["id"].startswith(f"{meta['id']}/")]}
+        for meta in sorted(group_meta.values(), key=lambda item: item["depth"])
+    ]
+    groups = [group for group in groups if group["node_ids"]]
+
     return {
-        "layers": [[nodes[sid] for sid in layer] for layer in graph_layers(definition)],
+        "layers": layers,
         "edges": edges,
         "outputs": outputs,
-        "nodes": [nodes[step.id] for step in definition.steps],
+        "nodes": final,
+        "groups": groups,
+        "depth": max_depth,
     }
 
-
-def definition_layers(definition, roots=None) -> tuple[list[list[dict[str, Any]]], list[dict[str, Any]]]:
+def definition_layers(definition, roots=None, depth: int = 1) -> tuple[list[list[dict[str, Any]]], list[dict[str, Any]]]:
     """Static graph of a workflow definition (no run status), layers + step specs."""
-    graph = definition_graph(definition, roots=roots)
+    graph = definition_graph(definition, roots=roots, depth=depth)
     steps = [
         {
             "id": item["id"],

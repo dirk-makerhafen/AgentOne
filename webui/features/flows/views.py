@@ -158,10 +158,19 @@ def _render_definition(request, info, *, source: str, error: str = ""):
         definition.id = info.id
     except Exception:  # pylint: disable=broad-exception-caught
         definition = None
+    raw_depth = request.GET.get("depth", "1")
+    if raw_depth == "all":
+        graph_depth, graph_depth_label = 99, "all"
+    else:
+        try:
+            graph_depth = max(1, int(raw_depth))
+        except (TypeError, ValueError):
+            graph_depth = 1
+        graph_depth_label = str(graph_depth)
     if definition is not None:
         roots = catalog.search_roots(database=True)
         steps = presenters.definition_steps(definition, roots)
-        graph = presenters.definition_graph(definition, roots, step_rows=steps)
+        graph = presenters.definition_graph(definition, roots, step_rows=steps, depth=graph_depth)
         body = presenters.definition_body(definition)
     mode = request.GET.get("mode", "")
     start_mode = "view"
@@ -183,6 +192,10 @@ def _render_definition(request, info, *, source: str, error: str = ""):
         "body": body,
         "steps": steps,
         "graph": graph,
+        "graph_depth_options": [
+            {"value": value, "label": label, "active": value == graph_depth_label}
+            for value, label in (("1", "1"), ("2", "2"), ("3", "3"), ("all", "All"))
+        ],
         "recent_runs": [
             presenters.run_summary(row, summaries.get(row.pk, {}), False) for row in recent
         ],

@@ -478,6 +478,102 @@ steps:
         self.assertNotIn("{# Static workflow graph", body)
         self.assertNotIn("{% comment %}", body)
 
+    def _define_nested_workflows(self):
+        self.write_definition(
+            "demo/leaf",
+            "task",
+            "type: script\ntitle: Leaf\ninputs:\n  word:\n    type: str\n    description: word\n    required: false\noutput:\n  type: str\n  description: text",
+            "printf 'leaf\\n'",
+        )
+        self.write_definition(
+            "demo/mid",
+            "workflow",
+            """type: workflow
+outputs:
+  text:
+    type: str
+    description: text
+    from: "{{ steps.inner2.output }}"
+""",
+            """```yaml
+steps:
+  - id: inner
+    task: demo/leaf
+  - id: inner2
+    task: demo/leaf
+    needs: [inner]
+    inputs:
+      word: "{{ steps.inner.output }}"
+```
+""",
+        )
+        self.write_definition(
+            "demo/top",
+            "workflow",
+            """type: workflow
+outputs:
+  text:
+    type: str
+    description: text
+    from: "{{ steps.last.output }}"
+""",
+            """```yaml
+steps:
+  - id: first
+    task: demo/leaf
+  - id: mid
+    workflow: demo/mid
+    needs: [first]
+  - id: last
+    task: demo/leaf
+    needs: [mid]
+    inputs:
+      word: "{{ steps.mid.outputs.text }}"
+```
+""",
+        )
+
+    def test_definition_graph_depth_one_keeps_subworkflows_collapsed(self):
+        self._define_nested_workflows()
+
+        body = self.client.get(
+            reverse("webui:flow_definition", args=["demo/top"]),
+            {"mode": "graph", "depth": "1"},
+        ).content.decode()
+
+        self.assertIn('data-node-id="mid"', body)
+        self.assertIn("sub-workflow", body)
+        self.assertNotIn('data-node-id="mid/inner"', body)
+        self.assertIn('aria-current="true">1<', body)
+        # Nothing expanded at depth 1, so no group boxes.
+        self.assertIn('id="flow-definition-graph-groups" type="application/json">[]<', body)
+
+    def test_definition_graph_depth_two_expands_subworkflows(self):
+        self._define_nested_workflows()
+
+        body = self.client.get(
+            reverse("webui:flow_definition", args=["demo/top"]),
+            {"mode": "graph", "depth": "2"},
+        ).content.decode()
+
+        self.assertNotIn('data-node-id="mid"', body)
+        self.assertIn('data-node-id="mid/inner"', body)
+        self.assertIn('data-node-id="mid/inner2"', body)
+        self.assertIn("in mid", body)
+        # Entry inheritance, internal edge, and exit rewiring.
+        self.assertIn('"from": "first"', body)
+        self.assertIn('"to": "mid/inner"', body)
+        self.assertIn('"from": "mid/inner"', body)
+        self.assertIn('"to": "mid/inner2"', body)
+        self.assertIn('"from": "mid/inner2"', body)
+        self.assertIn('"to": "last"', body)
+        self.assertIn('aria-current="true">2<', body)
+        # Group box data for the expanded sub-workflow.
+        self.assertIn('id="flow-definition-graph-groups"', body)
+        self.assertIn('"label": "mid"', body)
+        self.assertIn('"target": "demo/mid"', body)
+        self.assertIn('"mid/inner2"', body)
+
     def test_task_definition_has_no_graph_mode(self):
         self.define_record()
 
