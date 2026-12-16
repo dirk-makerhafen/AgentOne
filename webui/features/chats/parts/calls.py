@@ -85,6 +85,12 @@ _HINT_KEYS = {
     "spawn_subtask": ("prompt",),
     "start_subsession": ("sessionname", "agentname"),
     "map": ("target",),
+    # Workflow plumbing: the step id / parsed task says what this row was
+    # for; the raw args otherwise surface noise (tdv pks, workspace paths).
+    "workflow_run": ("task",),
+    "workflow_step": ("step",),
+    "workflow_parse": ("task",),
+    "workflow_collect": (),
 }
 _DEFAULT_HINT_KEYS = (
     "path",
@@ -300,7 +306,17 @@ def _hint_value(value: Any) -> str:
             text += f" (+{len(value) - 3})"
         return _collapse(text)
     if isinstance(value, dict):
-        for key in ("path", "name", "pattern", "query", "command", "text", "content"):
+        for key in (
+            "path",
+            "name",
+            "pattern",
+            "query",
+            "command",
+            "text",
+            "content",
+            "id",
+            "target",
+        ):
             if key in value:
                 return _hint_value(value[key])
         # An unrecognised dict is payload, not a summary.  Showing its raw
@@ -328,10 +344,23 @@ def call_hint(call: Any) -> str:
         if hint:
             return hint
     for key, value in args.items():
-        if key in ("_type", "pk", "guardrail_reason"):
+        # Reserved workflow plumbing and bare numbers (limits, counts) read
+        # as noise on every row — e.g. the repeated workspace path or the
+        # ``limit=500`` of a finder task.  The full arguments are one click
+        # away in the call detail.
+        if key in (
+            "_type",
+            "pk",
+            "guardrail_reason",
+            "workspace_root",
+            "step_tdvs",
+            "scope",
+            "refs",
+            "inputs",
+        ) or key.startswith("__"):
             continue
         hint = _hint_value(value)
-        if hint:
+        if hint and not hint.isdigit():
             return hint
     return ""
 
@@ -879,6 +908,20 @@ def _prefix(ancestor_last: list[bool], is_last: bool) -> str:
     return prefix + ("└─ " if is_last else "├─ ")
 
 
+def _short_segment(text: str) -> str:
+    """Last path segment of a slash path, for glanceable row labels.
+
+    ``buchhaltung/00_eingang/neue_dateien_zuordnen/eine_datei_verarbeiten``
+    reads as ``eine_datei_verarbeiten`` in the row; the full id stays in the
+    title tooltip.  Strings with spaces (sentences, ``agent · type``) and
+    plain names pass through unchanged.
+    """
+    text = str(text or "")
+    if "/" in text and " " not in text:
+        return text.rstrip("/").rsplit("/", 1)[-1] or text
+    return text
+
+
 def _flow_row(
     call: Any,
     depth: int,
@@ -888,16 +931,21 @@ def _flow_row(
     returned: bool = False,
     executing: bool = False,
 ) -> dict[str, Any]:
+    name = call_name(call)
+    hint = call_hint(call)
     return {
         "kind": "call",
         "pk": call.pk,
         "call": call,
         "depth": depth,
         "prefix": _prefix(ancestor_last, is_last),
-        "name": call_name(call),
+        "name": name,
+        "short_name": _short_segment(name),
         "icon": "↩" if returned else call_icon(call),
         "call_kind": call_kind(call),
-        "hint": call_hint(call),
+        "hint": _short_segment(hint),
+        "hint_full": hint,
+        "error_text": "",
         "returned": returned,
         "status": str(getattr(call, "status", "") or ""),
         "status_detail": str(getattr(call, "status_detail", "") or ""),
@@ -928,9 +976,12 @@ def _subsession_flow_row(
         "depth": depth,
         "prefix": _prefix(ancestor_last, is_last),
         "name": (info or {}).get("name") or f"Session #{getattr(call, 'session_id', '?')}",
+        "short_name": (info or {}).get("name") or f"Session #{getattr(call, 'session_id', '?')}",
         "icon": "⇢",
         "call_kind": "subsession",
         "hint": " · ".join(part for part in (agent, (info or {}).get("type", "")) if part),
+        "hint_full": " · ".join(part for part in (agent, (info or {}).get("type", "")) if part),
+        "error_text": "",
         "returned": False,
         "status": str(getattr(call, "status", "") or ""),
         "status_detail": str(getattr(call, "status_detail", "") or ""),
@@ -945,11 +996,212 @@ def _subsession_flow_row(
     }
 
 
+#: Fixed expansion depth for the sub-call flow: how many nesting levels of
+#: sub-workflows/sub-tasks below the card's root call are walked and shown.
+#: 12 covers nested workflow trees (workflow → step → workflow → … → prompt
+#: leaf is already ~8 calls deep); the node cap still bounds the walk.
+DEFAULT_SUBCALL_DEPTH = 12
+
+
+def _run_error_text(result_json: Any, *, concrete_only: bool = False) -> str:
+    """One-line error carried by a run result, or ``""`` when it has none.
+
+    With ``concrete_only``, the generic ``failed steps: …`` fallback (a
+    collect result naming its failed steps but carrying no error itself)
+    is suppressed so a real leaf error can win over it.
+    """
+    if isinstance(result_json, str):
+        try:
+            result_json = json.loads(result_json)
+        except (TypeError, ValueError):
+            return _collapse(result_json.splitlines()[0] if result_json else "")
+    if not isinstance(result_json, dict):
+        return ""
+    for key in ("exception", "error", "__workflow_fail__", "message"):
+        value = result_json.get(key)
+        if value:
+            return _collapse(str(value).splitlines()[0])
+    nested = result_json.get("result")
+    if isinstance(nested, dict):
+        text = _run_error_text(nested, concrete_only=concrete_only)
+        if text:
+            return text
+    # Workflow collect/parse results nest the real error under step
+    # results (top-level ``error`` is often None, ``failed_steps`` names
+    # the culprits).  Search recursively for the first concrete error.
+    text = _find_nested_error(result_json, depth=5)
+    if text:
+        return text
+    if concrete_only:
+        return ""
+    failed_steps = result_json.get("failed_steps")
+    if isinstance(failed_steps, list) and failed_steps:
+        names = [
+            str(s.get("id") or s.get("task") or s) if isinstance(s, dict) else str(s)
+            for s in failed_steps
+        ]
+        return _collapse("failed steps: " + ", ".join(names))
+    return ""
+
+
+def _find_nested_error(value: Any, *, depth: int) -> str:
+    """First concrete error string nested anywhere in a result payload."""
+    if depth < 0:
+        return ""
+    if isinstance(value, dict):
+        for key in ("exception", "error", "__workflow_fail__"):
+            item = value.get(key)
+            if item:
+                return _collapse(str(item).splitlines()[0])
+        for item in value.values():
+            text = _find_nested_error(item, depth=depth - 1)
+            if text:
+                return text
+    elif isinstance(value, (list, tuple)):
+        for item in value:
+            text = _find_nested_error(item, depth=depth - 1)
+            if text:
+                return text
+    return ""
+
+
+def _attach_error_text(rows: list[dict[str, Any]], root: Any = None) -> None:
+    """Fill ``error_text`` on failed rows from their latest erroring run.
+
+    One batched query for the whole flow (failed rows only): newest run
+    first, first run that actually carries an error wins — a call's latest
+    run may be a result-reference run with no error of its own.
+    """
+    failed_pks = [
+        row["pk"]
+        for row in rows
+        if row.get("kind") == "call"
+        and row.get("pk")
+        and "FAILURE" in str(row.get("status_detail") or "")
+    ]
+    if not failed_pks:
+        return
+    try:
+        runs = (
+            AgentTaskRun.objects.filter(agent_task_call_id__in=failed_pks)
+            .order_by("-pk")
+            .values_list("agent_task_call_id", "result_json")
+        )
+        errors: dict[int, str] = {}
+        for call_pk, result_json in runs:
+            if call_pk in errors:
+                continue
+            text = _run_error_text(result_json, concrete_only=True)
+            if text:
+                errors[call_pk] = text
+    except Exception:  # pylint: disable=broad-exception-caught
+        return
+    for row in rows:
+        if row.get("pk") in errors:
+            row["error_text"] = errors[row["pk"]]
+    # A failed workflow/step call's own run usually holds only a reference
+    # to its collect call — the error lives in the failing leaf below it.
+    # Propagate the first descendant error upwards (rows are depth-first
+    # pre-order, so reversed order settles children before parents).
+    children: dict[int, list[dict[str, Any]]] = {}
+    for row in rows:
+        run = getattr(row.get("call"), "parent_taskrun", None)
+        parent_pk = getattr(run, "agent_task_call_id", None)
+        if parent_pk:
+            children.setdefault(parent_pk, []).append(row)
+    for row in reversed(rows):
+        if row.get("error_text") or row.get("kind") != "call":
+            continue
+        for child in children.get(row.get("pk") or -1, []):
+            if child.get("error_text"):
+                row["error_text"] = child["error_text"]
+                break
+    _attach_error_text_from_tree(rows, root)
+
+
+def _attach_error_text_from_tree(rows: list[dict[str, Any]], root: Any) -> None:
+    """Fill still-empty failed rows from error-bearing runs in the tree.
+
+    On huge trees the flow's oldest-first fetch cap can leave a failed
+    row's subtree out of ``rows`` entirely (its leaf is never fetched),
+    so in-rows propagation finds nothing.  One batched sweep over the
+    newest error-bearing runs under the same session root, then assign
+    each error to its nearest failed ancestors that are visible rows.
+    Never raises; bounded scans.
+    """
+    if root is None:
+        return
+    by_pk: dict[int, dict[str, Any]] = {}
+    for row in rows:
+        if row.get("kind") == "call" and row.get("pk") and row["pk"] not in by_pk:
+            by_pk[row["pk"]] = row
+    empty = {
+        pk
+        for pk, row in by_pk.items()
+        if not row.get("error_text") and "FAILURE" in str(row.get("status_detail") or "")
+    }
+    if not empty:
+        return
+    root_task_id = getattr(root, "session_root_task_id", None) or getattr(root, "pk", None)
+    try:
+        runs = (
+            AgentTaskRun.objects.filter(
+                agent_task_call__session_root_task_id=root_task_id,
+                agent_task_call__status_detail__contains="FAILURE",
+            )
+            .order_by("-pk")
+            .values_list("agent_task_call_id", "result_json")[:800]
+        )
+        leaf_errors: dict[int, str] = {}
+        fallback_errors: dict[int, str] = {}
+        for call_pk, result_json in runs:
+            if call_pk in leaf_errors or call_pk in fallback_errors:
+                continue
+            text = _run_error_text(result_json, concrete_only=True)
+            if text:
+                leaf_errors[call_pk] = text
+            else:
+                text = _run_error_text(result_json)
+                if text:
+                    fallback_errors[call_pk] = text
+            if len(leaf_errors) + len(fallback_errors) >= 300:
+                break
+        if not leaf_errors and not fallback_errors:
+            return
+        wanted = {**fallback_errors, **leaf_errors}
+        leaves = {
+            call.pk: call
+            for call in AgentTaskCall.objects.filter(pk__in=wanted).only(
+                "pk", "parent_taskrun"
+            )
+        }
+    except Exception:  # pylint: disable=broad-exception-caught
+        return
+    # Concrete leaf errors first (all leaves), generic fallbacks only for
+    # rows still empty afterwards.
+    for source in (leaf_errors, fallback_errors):
+        for leaf_pk, text in source.items():
+            leaf = leaves.get(leaf_pk)
+            if leaf is None:
+                continue
+            try:
+                ancestors = leaf.get_ancestor_call_pks()
+            except Exception:  # pylint: disable=broad-exception-caught
+                continue
+            for ancestor_pk in ancestors:
+                row = by_pk.get(ancestor_pk)
+                if row is not None and ancestor_pk in empty:
+                    row["error_text"] = text
+                    empty.discard(ancestor_pk)
+            if not empty:
+                return
+
+
 def build_subcall_flow(
     call: Any,
     *,
     full: bool = False,
-    max_depth: int = 12,
+    max_depth: int = DEFAULT_SUBCALL_DEPTH,
     max_nodes: int = 400,
     max_rows: int = 300,
 ) -> dict[str, Any]:
@@ -960,9 +1212,10 @@ def build_subcall_flow(
     that links to the child chat instead of dumping that session's internal
     ``process_turn`` pipeline into the parent card.  Framework plumbing in the
     same session is counted and hidden unless *full* is set (attention states
-    — retrying/failed/halted — always stay visible).  The default depth of 12
-    covers nested workflow trees (workflow → step → workflow → … → prompt
-    leaf is already ~8 calls deep); the node cap still bounds the walk.
+    — retrying/failed/halted — always stay visible).  The walk expands
+    :data:`DEFAULT_SUBCALL_DEPTH` nesting levels, enough for nested
+    workflow trees; header counts use the same depth so they stay
+    comparable to the summary chip.
     """
     graph, children = _fetch_graph([call], max_depth=max_depth, max_nodes=max_nodes)
     returned = _returned_map(graph.values())
@@ -1084,6 +1337,8 @@ def build_subcall_flow(
         node["prefix"] = ""
         running.append(node)
 
+    _attach_error_text([*rows, *running], root=call)
+
     counts = subcall_counts(call)
     counts["hidden_framework"] = hidden_framework
     counts["truncated"] = bool(counts.get("truncated") or flow_truncated)
@@ -1110,7 +1365,7 @@ def subcall_counts(call: Any) -> dict[str, Any]:
     actually in flight.
     """
     try:
-        counts = call.count_subcalls(max_depth=12, max_nodes=500) or {}
+        counts = call.count_subcalls(max_depth=DEFAULT_SUBCALL_DEPTH, max_nodes=500) or {}
     except Exception:  # pylint: disable=broad-exception-caught
         counts = {}
     active = int(counts.get("active", 0) or 0)

@@ -26,11 +26,15 @@ hidden unless the user asks for the full flow. {% endcomment %}
         <div class="webui-flow-now-title">{% if counts.retrying %}Running / retrying now{% else %}Running now{% endif %}</div>
         {% for node in running %}
         <div class="webui-flow-step is-{{ node.status_class }} is-executing is-{{ node.call_kind }}"
-             title="#{{ node.pk }} · {{ node.status_detail }}{% if node.duration %} · {{ node.duration }}{% endif %}">
+             title="#{{ node.pk }} · {{ node.name }} · {{ node.status_detail }}{% if node.duration %} · {{ node.duration }}{% endif %}">
             <span class="webui-flow-dot" aria-hidden="true"></span>
             <span class="webui-flow-icon" aria-hidden="true">{{ node.icon }}</span>
-            <span class="webui-flow-name">{{ node.name }}</span>
+            <a class="webui-flow-name webui-flow-link" href="{{ node.href }}"
+               {% if node.session and node.session.pk == call.session_id %}hx-get="{{ node.href }}?full=1&amp;back=1&amp;session={{ call.session_id }}" hx-target="#chat-panel-body" hx-swap="innerHTML"{% endif %}
+               title="Open call #{{ node.pk }} details — arguments, result, errors">{{ node.short_name|default:node.name }}</a>
+            {% if node.hint %}<span class="webui-flow-hint" title="{{ node.hint_full|default:node.hint }}">{{ node.hint }}</span>{% endif %}
             <span class="webui-flow-status">{{ node.status_text }}</span>
+            {% if node.error_text %}<span class="webui-flow-error" title="{{ node.error_text }}">{{ node.error_text }}</span>{% endif %}
             <span class="webui-flow-meta">
                 {% if node.started %}<span class="webui-flow-clock">{{ node.started }}</span>{% endif %}
                 {% if node.duration %}<span class="webui-flow-time">{{ node.duration }}</span>{% endif %}
@@ -49,12 +53,15 @@ hidden unless the user asks for the full flow. {% endcomment %}
             <span class="webui-flow-icon" aria-hidden="true">{{ node.icon }}</span>
             {% if node.kind == "subsession" %}
             <a class="webui-flow-name webui-flow-link" href="{{ node.href|default:'#' }}"
-               title="Open the subsession chat{% if node.hint %} · {{ node.hint }}{% endif %}">{{ node.name }}</a>
+               title="Open the subsession chat{% if node.hint %} · {{ node.hint }}{% endif %}">{{ node.short_name|default:node.name }}</a>
             {% else %}
-            <span class="webui-flow-name">{{ node.name }}</span>
+            <a class="webui-flow-name webui-flow-link" href="{{ node.href }}"
+               {% if node.session and node.session.pk == call.session_id %}hx-get="{{ node.href }}?full=1&amp;back=1&amp;session={{ call.session_id }}" hx-target="#chat-panel-body" hx-swap="innerHTML"{% endif %}
+               title="{{ node.name }} — open call #{{ node.pk }} details (arguments, result, errors)">{{ node.short_name|default:node.name }}</a>
             {% endif %}
-            {% if node.hint %}<span class="webui-flow-hint" title="{{ node.hint }}">{{ node.hint }}</span>{% endif %}
+            {% if node.hint %}<span class="webui-flow-hint" title="{{ node.hint_full|default:node.hint }}">{{ node.hint }}</span>{% endif %}
             <span class="webui-flow-status">{{ node.status_text }}</span>
+            {% if node.error_text %}<span class="webui-flow-error" title="{{ node.error_text }}">{{ node.error_text }}</span>{% endif %}
             <span class="webui-flow-meta">
                 {% if node.started %}<span class="webui-flow-clock">{{ node.started }}</span>{% endif %}
                 {% if node.duration %}<span class="webui-flow-time">{{ node.duration }}</span>{% endif %}

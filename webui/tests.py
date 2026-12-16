@@ -911,7 +911,9 @@ def _session_with_version(name="card-session"):
     return session, session_version
 
 
-def _task_call(session, session_version, *, detail, name="some_task", args=None):
+def _task_call(
+    session, session_version, *, detail, name="some_task", args=None, parent_taskrun=None
+):
     from server.models.enums.task_enums import TaskCallStatus, TaskCallStatusDetail
     from server.models.tasks.agent_task_call import AgentTaskCall
     from server.models.tasks.task_definition import TaskDefinition
@@ -921,6 +923,7 @@ def _task_call(session, session_version, *, detail, name="some_task", args=None)
         session=session,
         session_version=session_version,
         task_definition=definition,
+        parent_taskrun=parent_taskrun,
         status=TaskCallStatus.WAITING,
         status_detail=detail,
         carguments_json=args or {},
@@ -971,6 +974,157 @@ def test_subcall_flow_is_depth_first_and_chronological():
     assert [row["pk"] for row in rows] == [11, 13, 12]
     assert [row["prefix"] for row in rows] == ["├─ ", "│  └─ ", "└─ "]
     assert [row["status_text"] for row in rows] == ["running"] * 3
+
+
+@pytest.mark.django_db
+def test_subcall_flow_expands_sub_workflows_up_to_depth():
+    """``max_depth`` caps how many nesting levels the flow expands.
+
+    A workflow → step → workflow chain is several calls deep; depth=2 must
+    stop at the grandchild, the default must reach the leaf.
+    """
+    from server.models.enums.task_enums import TaskCallStatusDetail
+    from server.models.tasks.agent_task_run import AgentTaskRun
+    from webui.features.chats.parts.calls import build_subcall_flow
+
+    session, version = _session_with_version("flow-depth")
+
+    def run_for(call):
+        return AgentTaskRun.objects.create(
+            agent_task_call=call,
+            session=session,
+            session_version=version,
+            requires_approval=False,
+            max_subtask_errors=0,
+            max_subtask_error_rate=0,
+            limit_subtask_parallel_runs=0,
+            limit_per_instance_parallel_runs=1,
+        )
+
+    detail = TaskCallStatusDetail.WAITING_SUBTASKS_OR_HOOKS
+    root = _task_call(session, version, detail=detail, name="root_wf")
+    level1 = _task_call(
+        session, version, detail=detail, name="wf_step", parent_taskrun=run_for(root)
+    )
+    level2 = _task_call(
+        session, version, detail=detail, name="nested_wf", parent_taskrun=run_for(level1)
+    )
+    level3 = _task_call(
+        session, version, detail=detail, name="leaf_task", parent_taskrun=run_for(level2)
+    )
+
+    shallow = build_subcall_flow(root, max_depth=2)
+    assert [node["pk"] for node in shallow["nodes"]] == [level1.pk, level2.pk]
+
+    deep = build_subcall_flow(root)
+    assert [node["pk"] for node in deep["nodes"]] == [level1.pk, level2.pk, level3.pk]
+
+
+def test_flow_row_labels_are_short_and_hints_drop_noise():
+    """Rows show the last path segment; hints skip workspace/limit noise."""
+    from types import SimpleNamespace
+
+    from webui.features.chats.parts.calls import _short_segment, call_hint
+
+    assert _short_segment("buchhaltung/00_eingang/x/eine_datei_verarbeiten") == (
+        "eine_datei_verarbeiten"
+    )
+    assert _short_segment("timeline/2021/04/22/foo-Bar.md") == "foo-Bar.md"
+    assert _short_segment("workflow_step") == "workflow_step"
+    assert _short_segment("Agent · Chat") == "Agent · Chat"
+
+    def fake_call(name, args):
+        return SimpleNamespace(
+            carguments_json=args,
+            task_definition=SimpleNamespace(name=name),
+            task_definition_version=None,
+        )
+
+    step_call = fake_call(
+        "workflow_step",
+        {
+            "step": {"id": "markieren", "target": "buchhaltung/00_eingang/markieren"},
+            "workspace_root": "/Users/Dirk/makerhafen/wiki",
+            "inputs": {},
+        },
+    )
+    assert call_hint(step_call) == "markieren"
+
+    finder = fake_call(
+        "finder",
+        {"limit": 500, "workspace_root": "/Users/Dirk/makerhafen/wiki", "__run__": 7},
+    )
+    assert call_hint(finder) == ""
+
+
+def test_run_error_text_extracts_one_line_errors():
+    from webui.features.chats.parts.calls import _run_error_text
+
+    assert _run_error_text({"exception": "boom\nTraceback ..."}) == "boom"
+    assert _run_error_text('{"error": "parse failed"}') == "parse failed"
+    assert _run_error_text({"__workflow_fail__": "step broke"}) == "step broke"
+    assert _run_error_text({"result": {"error": "nested bad"}}) == "nested bad"
+    assert _run_error_text({"_type": "AgentTaskCall", "pk": 1}) == ""
+    assert _run_error_text(None) == ""
+
+
+@pytest.mark.django_db
+def test_subcall_flow_rows_link_to_details_and_show_inline_errors():
+    """A failed row is clickable (call detail) and carries its error inline."""
+    from django.template.loader import render_to_string
+
+    from server.models.enums.task_enums import TaskCallStatusDetail
+    from server.models.tasks.agent_task_run import AgentTaskRun
+    from webui.features.chats.parts.thread import build_call_subcalls
+
+    session, version = _session_with_version("flow-detail")
+
+    def run_for(call, result_json=None):
+        return AgentTaskRun.objects.create(
+            agent_task_call=call,
+            session=session,
+            session_version=version,
+            requires_approval=False,
+            max_subtask_errors=0,
+            max_subtask_error_rate=0,
+            limit_subtask_parallel_runs=0,
+            limit_per_instance_parallel_runs=1,
+            result_json=result_json or {},
+        )
+
+    root = _task_call(
+        session, version, detail=TaskCallStatusDetail.WAITING_SUBTASKS_OR_HOOKS,
+        name="buchhaltung/00_eingang",
+    )
+    mid = _task_call(
+        session, version, detail=TaskCallStatusDetail.ENDED_FAILURE_EXCEPTION,
+        name="buchhaltung/00_eingang/neue_dateien_zuordnen",
+        parent_taskrun=run_for(root),
+    )
+    leaf = _task_call(
+        session, version, detail=TaskCallStatusDetail.ENDED_FAILURE_EXCEPTION,
+        name="buchhaltung/00_eingang/neue_dateien_zuordnen/eine_datei_verarbeiten",
+        args={"file": "timeline/2021/04/22/20210422-Amazon-Bestellung.md"},
+        parent_taskrun=run_for(mid),
+    )
+    run_for(leaf, result_json={"exception": "call_llm_direct() exploded"})
+
+    context = build_call_subcalls(root, full=True)
+    (node,) = [n for n in context["nodes"] if n["pk"] == leaf.pk]
+    # The failed parent workflow carries the leaf's error upwards.
+    (mid_node,) = [n for n in context["nodes"] if n["pk"] == mid.pk]
+    assert mid_node["error_text"] == "call_llm_direct() exploded"
+    assert node["short_name"] == "eine_datei_verarbeiten"
+    assert node["name"].startswith("buchhaltung/00_eingang/")
+    assert node["hint"] == "20210422-Amazon-Bestellung.md"
+    assert node["hint_full"] == "timeline/2021/04/22/20210422-Amazon-Bestellung.md"
+    assert node["error_text"] == "call_llm_direct() exploded"
+
+    html = render_to_string("chats/parts/tool_subcalls.html", context)
+    assert f"/app/call/{leaf.pk}/detail?full=1" in html
+    assert "chat-panel-body" in html
+    assert "call_llm_direct() exploded" in html
+    assert "eine_datei_verarbeiten" in html
 
 
 @pytest.mark.django_db
