@@ -17,6 +17,8 @@ action and the returned thread fragment re-renders the new state.
 from __future__ import annotations
 
 import json
+import threading
+import time
 from typing import Any
 
 from django.utils import timezone
@@ -32,6 +34,86 @@ from server.models.tasks.agent_task_call import AgentTaskCall
 
 #: How many pending calls a card lists before collapsing the rest into a count.
 CARD_LIMIT = 8
+
+#: The rate-limit card's alternative providers/models are catalog-derived
+#: display data. Computing them costs one full catalog reconstruction pass
+#: (~10k model instances, seconds of CPU — see catalog_snapshot), so cache
+#: the rendered lists per (model, local_only) for a minute; the live
+#: key/cooldown section of the card stays uncached and reads the DB.
+_ALTERNATIVES_TTL_SECONDS = 60.0
+_alternatives_cache: dict[tuple[int, bool], tuple[float, list[dict], list[dict]]] = {}
+_alternatives_lock = threading.Lock()
+
+
+def _alternatives_for(aimodel, local_only: bool, now) -> tuple[list[dict], list[dict]]:
+    """Alternative-provider/model lists for the rate-limit card (cached)."""
+    cache_key = (aimodel.pk, bool(local_only))
+    with _alternatives_lock:
+        hit = _alternatives_cache.get(cache_key)
+        if hit and time.monotonic() < hit[0]:
+            return [dict(p) for p in hit[1]], [dict(m) for m in hit[2]]
+
+    from runtime.routing.catalog_snapshot import catalog_offerings
+    from runtime.session.aimodel_picker import (
+        available_aimodels,
+        model_groups,
+        selectable_aimodels,
+        sibling_aimodels,
+    )
+
+    # One catalog reconstruction shared by both lookups (was three).
+    offerings = catalog_offerings()
+    rows = selectable_aimodels(available_aimodels(offerings))
+
+    providers: list[dict] = []
+    seen_providers: set[int] = set()
+    for sibling in sibling_aimodels(aimodel, aimodels=rows):
+        if local_only and getattr(sibling, "is_cloud", True):
+            continue
+        sibling_provider = getattr(sibling, "api_provider", None)
+        if sibling_provider is None or sibling_provider.pk in seen_providers:
+            continue
+        seen_providers.add(sibling_provider.pk)
+        enabled = list(sibling_provider.api_keys.filter(enabled=True))
+        keys_text = f"{len(enabled)} key" + ("s" if len(enabled) != 1 else "")
+        if any(k.rate_limit_until and k.rate_limit_until > now for k in enabled):
+            keys_text += " · cooling"
+        providers.append(
+            {
+                "pk": sibling_provider.pk,
+                "name": sibling_provider.name,
+                "keys_text": keys_text,
+            }
+        )
+
+    models: list[dict] = []
+    for group in model_groups(local_only=local_only, selectable=rows, offerings=offerings):
+        if group.name == aimodel.name:
+            continue
+        members = [
+            member for member in group.members
+            if not local_only or not getattr(member, "is_cloud", True)
+        ]
+        provider_count = len({member.api_provider_id for member in members})
+        plural = "s" if provider_count != 1 else ""
+        models.append(
+            {
+                "name": group.name,
+                "providers_text": f"{provider_count} provider{plural}",
+            }
+        )
+        if len(models) >= 6:
+            break
+
+    with _alternatives_lock:
+        if len(_alternatives_cache) > 64:
+            _alternatives_cache.clear()
+        _alternatives_cache[cache_key] = (
+            time.monotonic() + _ALTERNATIVES_TTL_SECONDS,
+            providers,
+            models,
+        )
+    return [dict(p) for p in providers], [dict(m) for m in models]
 
 
 def _task_name(call: AgentTaskCall) -> str:
@@ -285,53 +367,11 @@ def _ratelimit_info(session_model, calls: list[AgentTaskCall]) -> dict[str, Any]
                 }
             )
 
-    # Alternative providers serving the same model.
+    # Alternative providers/models (one catalog pass, briefly cached).
     try:
-        from runtime.session.aimodel_picker import sibling_aimodels
-
-        seen_providers: set[int] = set()
-        for sibling in sibling_aimodels(aimodel):
-            if info["route_local_only"] and getattr(sibling, "is_cloud", True):
-                continue
-            sibling_provider = getattr(sibling, "api_provider", None)
-            if sibling_provider is None or sibling_provider.pk in seen_providers:
-                continue
-            seen_providers.add(sibling_provider.pk)
-            enabled = list(sibling_provider.api_keys.filter(enabled=True))
-            keys_text = f"{len(enabled)} key" + ("s" if len(enabled) != 1 else "")
-            if any(k.rate_limit_until and k.rate_limit_until > now for k in enabled):
-                keys_text += " · cooling"
-            info["providers"].append(
-                {
-                    "pk": sibling_provider.pk,
-                    "name": sibling_provider.name,
-                    "keys_text": keys_text,
-                }
-            )
-    except Exception:  # pylint: disable=broad-exception-caught
-        pass
-
-    # Other models entirely.
-    try:
-        from runtime.session.aimodel_picker import model_groups
-
-        for group in model_groups(local_only=info["route_local_only"]):
-            if group.name == aimodel.name:
-                continue
-            members = [
-                member for member in group.members
-                if not info["route_local_only"] or not getattr(member, "is_cloud", True)
-            ]
-            provider_count = len({member.api_provider_id for member in members})
-            plural = "s" if provider_count != 1 else ""
-            info["models"].append(
-                {
-                    "name": group.name,
-                    "providers_text": f"{provider_count} provider{plural}",
-                }
-            )
-            if len(info["models"]) >= 6:
-                break
+        info["providers"], info["models"] = _alternatives_for(
+            aimodel, info["route_local_only"], now
+        )
     except Exception:  # pylint: disable=broad-exception-caught
         pass
 

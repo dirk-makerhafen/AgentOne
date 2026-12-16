@@ -57,7 +57,7 @@ class ModelGroupList(list):
     """Ordered group list that UI views can weak-reference (plain lists can't)."""
 
 
-def available_aimodels() -> List[AiModel]:
+def available_aimodels(offerings: List[AiModel] | None = None) -> List[AiModel]:
     """Return usable model rows — enabled, served by a provider that either
     has an enabled API key or a ``default_api_key`` — deduplicated to one row
     per (provider, name).
@@ -67,11 +67,14 @@ def available_aimodels() -> List[AiModel]:
     ``default_api_key`` flag are configuration facts, so the snapshot's
     short TTL / version bumps keep this current without a catalog scan.
     """
-    from runtime.routing.catalog_snapshot import catalog_offerings
+    if offerings is None:
+        from runtime.routing.catalog_snapshot import catalog_offerings
+
+        offerings = catalog_offerings()
 
     seen = set()
     result: List[AiModel] = []
-    for model in catalog_offerings():
+    for model in offerings:
         provider = model.api_provider
         if not getattr(provider, "default_api_key", "") and not any(
             key.enabled for key in provider.api_keys.all()
@@ -109,6 +112,7 @@ def model_groups(
     min_tier: str = "",
     search: str = "",
     selectable: List[AiModel] | None = None,  # pylint: disable=too-many-arguments
+    offerings: List[AiModel] | None = None,
 ) -> ModelGroupList:
     """Return model groups ordered by name, optionally filtered.
 
@@ -135,7 +139,9 @@ def model_groups(
     # The snapshot holds every enabled offering (keyless providers and
     # health-blocked rows included), which is exactly the member set the
     # dropdown renders dimmed; ``usable_names`` above gates on selectable.
-    for model in catalog_offerings():
+    # ``offerings`` lets callers that already reconstructed the catalog once
+    # (e.g. the chat rate-limit card) share that pass instead of rebuilding.
+    for model in offerings if offerings is not None else catalog_offerings():
         members = by_name.setdefault(model.name, [])
         if model.api_provider_id not in {m.api_provider_id for m in members}:
             members.append(model)
@@ -171,16 +177,20 @@ def model_groups(
     return ModelGroupList(groups)
 
 
-def sibling_aimodels(model: AiModel, *, exclude: List[int] | None = None) -> List[AiModel]:
+def sibling_aimodels(
+    model: AiModel, *, exclude: List[int] | None = None, aimodels: List[AiModel] | None = None
+) -> List[AiModel]:
     """Return the other usable rows serving the same canonical name as *model*,
     ordered by ascending live load (least-loaded first).
 
     ``exclude`` may carry pks of rows already tried so a failed sibling is not
-    retried in the same fallback pass.
+    retried in the same fallback pass. ``aimodels`` carries precomputed
+    selectable rows so callers sharing one catalog pass need not rescan.
     """
     exclude_pks = {int(pk) for pk in (exclude or ())}
     exclude_pks.add(model.pk)
-    members = [m for m in selectable_aimodels() if m.name == model.name and m.pk not in exclude_pks]
+    rows = aimodels if aimodels is not None else selectable_aimodels()
+    members = [m for m in rows if m.name == model.name and m.pk not in exclude_pks]
     return sorted(members, key=_member_load)
 
 
