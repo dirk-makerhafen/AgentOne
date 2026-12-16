@@ -37,6 +37,15 @@
     // reach it, so they see no disruption at all.
     var HIDDEN_GRACE_MS = 15000;
 
+    // Minimum interval between dispatches of the same event key. The first
+    // event after an idle gap goes out immediately (leading edge); further
+    // events for the key inside the window are coalesced into one trailing
+    // dispatch carrying the latest payload. During publish storms (e.g. a
+    // workflow fanning out hundreds of calls) this caps each component's
+    // refetch rate instead of letting htmx fire overlapping requests the
+    // server cannot abort — aborted builds still burn full render CPU.
+    var COALESCE_MS = 500;
+
     // EventSource's readyState constants: CONNECTING=0, OPEN=1, CLOSED=2.
     // During an internal reconnect we stay at 0, like a native EventSource,
     // so sse.js does not open a second socket alongside the retrying one.
@@ -54,6 +63,8 @@
         this._dropped = Object.create(null);
         this._paused = false;     // gating active (hidden > HIDDEN_GRACE_MS)
         this._pauseTimer = null;  // pending gating activation
+        this._lastDelivered = Object.create(null); // key -> last dispatch time
+        this._pending = Object.create(null);       // key -> {data, timer}
         var self = this;
         this._onVisibility = function () {
             if (document.hidden) {
@@ -149,7 +160,37 @@
             this._dropped[name] = data;
             return;
         }
-        this._deliver(name, data);
+        var now = Date.now();
+        var elapsed = now - (this._lastDelivered[name] || 0);
+        if (elapsed >= COALESCE_MS) {
+            // Leading edge. Clear any coalesced remainder: this payload is
+            // newer, and the trailing timer would only re-deliver stale news.
+            var pending = this._pending[name];
+            if (pending) {
+                window.clearTimeout(pending.timer);
+                delete this._pending[name];
+            }
+            this._lastDelivered[name] = now;
+            this._deliver(name, data);
+            return;
+        }
+        // Inside the cooldown: record (latest wins) and ensure exactly one
+        // trailing dispatch at the end of the window.
+        var entry = this._pending[name];
+        if (!entry) {
+            entry = this._pending[name] = { data: data, timer: null };
+            var self = this;
+            entry.timer = window.setTimeout(function () {
+                var p = self._pending[name];
+                if (!p) return;
+                delete self._pending[name];
+                // Re-enter _dispatch so hidden-gating and the cooldown
+                // check apply exactly as for a live frame.
+                self._dispatch(name, p.data);
+            }, COALESCE_MS - elapsed);
+        } else {
+            entry.data = data;
+        }
     };
 
     WsEventSource.prototype._deliver = function (name, data) {
@@ -164,7 +205,16 @@
         var dropped = this._dropped;
         this._dropped = Object.create(null);
         var self = this;
+        var now = Date.now();
         Object.keys(dropped).forEach(function (name) {
+            // The replay supersedes any coalesced pending payload for the
+            // key; restart its cooldown from the replay.
+            var pending = self._pending[name];
+            if (pending) {
+                window.clearTimeout(pending.timer);
+                delete self._pending[name];
+            }
+            self._lastDelivered[name] = now;
             self._deliver(name, dropped[name]);
         });
     };
@@ -192,6 +242,10 @@
             this._pauseTimer = null;
         }
         this._paused = false;
+        Object.keys(this._pending).forEach(function (name) {
+            window.clearTimeout(this._pending[name].timer);
+        }, this);
+        this._pending = Object.create(null);
         if (this._retryTimer) {
             window.clearTimeout(this._retryTimer);
             this._retryTimer = null;
