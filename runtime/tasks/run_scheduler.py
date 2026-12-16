@@ -32,7 +32,7 @@ class RunScheduler:
         - ``WAITING_RESULTTASKS`` → wait for result references.
         - ``FAILURE`` / ``SUCCESS`` → delegate to :class:`CallScheduler`.
         """
-        print("task_run_id", taskrun_id)
+        #print("task_run_id", taskrun_id)
         if not TaskRunStateMachine.start(taskrun_id):
             return
         taskrun = AgentTaskRun.objects.get(pk=taskrun_id)
