@@ -641,9 +641,22 @@ class Command(BaseCommand):
                     self.stdout.write(f"Terminating {name} (PID: {proc.pid})...")
                     proc.terminate()
 
-            # Wait for all processes to terminate
+            # Wait for all processes to terminate — with kill escalation.
+            # Daphne can hang indefinitely in shutdown with cancelled
+            # requests still pending ("took too long to shut down"); a bare
+            # wait() then blocks this supervisor forever, and killing the
+            # terminal instead orphans the half-dead children (PPID 1),
+            # each still holding sockets/connections. Give them a grace
+            # period, then SIGKILL whatever ignores SIGTERM.
             for name, proc in processes.items():
-                proc.wait()
+                try:
+                    proc.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    self.stdout.write(self.style.ERROR(
+                        f"{name} (PID: {proc.pid}) did not stop after SIGTERM; killing it."
+                    ))
+                    proc.kill()
+                    proc.wait()
                 self.stdout.write(f"{name} stopped.")
 
             self.stdout.write(self.style.SUCCESS("All server components shut down."))

@@ -31,8 +31,37 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from django.conf import settings
 from django.contrib.auth.views import redirect_to_login
+from config.database import close_request_connections
 from django.http import HttpResponse
 from django.utils import timezone
+
+
+class CloseOldConnectionsMiddleware:
+    """Release this thread's DB connection(s) when the request ends — always.
+
+    Sync middleware runs inside a ``sync_to_async`` worker thread. When
+    Daphne cancels the ASGI task (htmx swap aborting an in-flight component
+    request, client disconnect), the async side is gone but the sync thread
+    still unwinds normally through here, so this ``finally`` is the one place
+    guaranteed to run. Django's ASGI handler only sends ``request_started``;
+    the ``request_finished`` connection close that WSGI relies on never fires
+    for a cancelled task, which leaked one MariaDB connection per cancelled
+    request until error 1040 (2026-12-16). With ``CONN_MAX_AGE=0`` (see
+    ``config.database.apply_connection_defaults``) this closes the
+    connection at the end of every request in this thread.
+    """
+
+    sync_capable = True
+    async_capable = False
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        try:
+            return self.get_response(request)
+        finally:
+            close_request_connections()
 
 
 class ObservationMiddleware:

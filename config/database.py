@@ -37,6 +37,75 @@ def sqlite_options() -> dict:
     return options
 
 
+def apply_connection_defaults(databases: dict) -> None:
+    """Pin connection lifetime/health for ASGI thread reuse.
+
+    Daphne (Channels/ASGI) reuses sync threads through ``sync_to_async`` and
+    htmx swaps/cancellations routinely abandon a request mid-flight. With a
+    long ``CONN_MAX_AGE`` an abandoned thread keeps its connection open
+    indefinitely (observed 2026-12-16: 57 leaked ``Sleep`` connections, then
+    MariaDB error 1040 "Too many connections" at the default 151 cap).
+    ``CONN_MAX_AGE=0`` makes the ``close_old_connections()`` calls in the
+    webui middleware / Celery task signals close the connection at the end of
+    every unit of work in that thread, so a cancelled request cannot strand
+    one; the reconnect cost is a local socket connect. Health checks cover
+    the remaining long-lived threads (Celery prefork children, the browser
+    daemon) whose connections may outlive the server-side ``wait_timeout``.
+    Explicit values in ``settings_local.py`` still win (``setdefault``).
+
+    MySQL connections additionally get a 120 s *session* idle timeout via
+    ``init_command`` so a connection stranded in a leaked ASGI executor
+    thread (see the sweep in ``config/asgi.py``) is reaped by the server
+    within two minutes instead of the 8 h MariaDB default. Session-scoped
+    on purpose: the global ``wait_timeout`` also governs other apps sharing
+    this MariaDB server.
+    """
+    for config in databases.values():
+        config.setdefault("CONN_MAX_AGE", 0)
+        config.setdefault("CONN_HEALTH_CHECKS", True)
+        if str(config.get("ENGINE", "")).endswith("mysql"):
+            options = config.setdefault("OPTIONS", {})
+            init_command = str(options.get("init_command", "") or "")
+            if "wait_timeout" not in init_command and ";" not in init_command:
+                # Single multi-variable SET (multi-statements are rejected
+                # without CLIENT_MULTI_STATEMENTS).
+                suffix = "wait_timeout=120, interactive_timeout=120"
+                if init_command.strip():
+                    options["init_command"] = f"{init_command.strip()}, {suffix}"
+                else:
+                    options["init_command"] = f"SET SESSION {suffix}"
+
+
+def close_request_connections() -> None:
+    """Close this thread's connections that are safe to drop after a request.
+
+    Like ``django.db.close_old_connections`` (with ``CONN_MAX_AGE=0`` that
+    means: every connection), but never touches a connection inside an
+    atomic block. Production requests have exited any ``transaction.atomic``
+    by the time this runs; pytest-django's per-test transaction (and any
+    other outer transaction spanning requests) must survive the request
+    boundary. Leftover atomic-block connections are still reaped by the
+    server-side ``wait_timeout``.
+    """
+    from django.db import connections  # pylint: disable=import-outside-toplevel
+
+    for conn in connections.all(initialized_only=True):
+        if conn.in_atomic_block:
+            continue
+        # Best-effort only: this runs in a middleware ``finally``, so it must
+        # never raise into an otherwise-valid response. A dead connection
+        # makes the autocommit probe inside close_if_unusable_or_obsolete()
+        # raise OperationalError (and Django's SimpleTestCase blocks DB
+        # access outright) — drop the socket directly in that case.
+        try:
+            conn.close_if_unusable_or_obsolete()
+        except Exception:  # pylint: disable=broad-except
+            try:
+                conn.close()
+            except Exception:  # pylint: disable=broad-except
+                pass
+
+
 def apply_sqlite_defaults(databases: dict) -> None:
     """Merge the SQLite tuning into a ``DATABASES`` mapping in place.
 

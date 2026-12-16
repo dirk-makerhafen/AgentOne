@@ -5,7 +5,7 @@ import sys
 import warnings
 from pathlib import Path
 
-from .database import apply_sqlite_defaults, sqlite_options
+from .database import apply_connection_defaults, apply_sqlite_defaults, sqlite_options
 
 
 # mysqlclient needs a C toolchain on Windows; PyMySQL is installed there and
@@ -159,6 +159,11 @@ CELERY_BEAT_SCHEDULE = {
 }
 
 MIDDLEWARE = (
+    # Outermost sync middleware: its finally runs in the sync thread even when
+    # Daphne cancels the ASGI task (client disconnect / killed instance), so
+    # it is where the request's DB connection gets released. See
+    # webui.middleware.CloseOldConnectionsMiddleware.
+    'webui.middleware.CloseOldConnectionsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware', # Add WhiteNoise here
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -376,6 +381,7 @@ except ImportError:
 # carry ENGINE/NAME.  Re-apply the SQLite tuning so upgrading fixes those
 # installs too; explicit OPTIONS still win.
 apply_sqlite_defaults(DATABASES)
+apply_connection_defaults(DATABASES)
 
 if not SECRET_KEY:
     SECRET_KEY = _persistent_secret_key("django_secret_key")
