@@ -51,7 +51,14 @@ from django.utils import timezone
 
 
 _TICK_LOCK_KEY = "agentone:tick-scheduler-lock"
-_TICK_LOCK_SECONDS = 9
+_TICK_LOCK_SECONDS = 30
+_TICK_LOCK_RENEW_SECONDS = 10.0
+
+#: Max WAITING_QUEUE calls one tick attempts to release (oldest first;
+#: the remainder waits for the next tick). Bounds the release pass — and
+#: with it the whole tick body — when hundreds of calls are parked, e.g.
+#: behind a workflow map fan-out.
+_RELEASE_QUEUE_PER_TICK = 60
 
 
 @shared_task(name="tasks.tick_scheduler")
@@ -62,26 +69,46 @@ def tick_scheduler() -> None:
     processor raising on every tick) must never starve the release passes
     behind it.
 
-    A cache lease (~9s, token-checked on release) keeps ticks from
-    overlapping: if a tick overruns its 10s beat, the next enqueue is
-    dropped instead of running the same scans concurrently and doubling
-    the load that caused the overrun.  Fail-open on cache errors.
+    A cache lease (token-checked, renewed by a heartbeat thread while the
+    body runs) keeps ticks from overlapping: if a tick overruns its 10s
+    beat, the next enqueue is dropped instead of running the same scans
+    concurrently and doubling the load that caused the overrun.  The
+    renewal matters: a fixed short lease expires mid-body under load, and
+    each subsequent beat then starts another overlapping body until every
+    worker is clogged with ticks.  Fail-open on cache errors.
     """
+    import threading
     import uuid
 
     token = uuid.uuid4().hex
     lock_r = None
+    stop_renewal = threading.Event()
+    renewer = None
     try:
         from django.core.cache import cache
 
         lock_r = cache
         if not cache.add(_TICK_LOCK_KEY, token, _TICK_LOCK_SECONDS):
             return
+
+        def _renew_lease() -> None:
+            while not stop_renewal.wait(_TICK_LOCK_RENEW_SECONDS):
+                try:
+                    if lock_r.get(_TICK_LOCK_KEY) == token:
+                        lock_r.touch(_TICK_LOCK_KEY, _TICK_LOCK_SECONDS)
+                except Exception:  # pylint: disable=broad-exception-caught
+                    return
+
+        renewer = threading.Thread(target=_renew_lease, daemon=True, name="tick-lease-renewer")
+        renewer.start()
     except Exception:  # pylint: disable=broad-exception-caught
         lock_r = None
     try:
         _tick_scheduler_body()
     finally:
+        stop_renewal.set()
+        if renewer is not None:
+            renewer.join(timeout=1)
         if lock_r is not None:
             try:
                 if lock_r.get(_TICK_LOCK_KEY) == token:
@@ -267,6 +294,12 @@ def _release_queued_calls() -> None:
     )
     if not calls:
         return
+
+    # Bound the pass (oldest/highest-priority first): under a workflow
+    # fan-out hundreds of calls can be parked here, and attempting every
+    # one — each a contended pick_up lock — stretches the tick body past
+    # its lease and piles bodies up.  Remainder retries next tick.
+    calls = calls[:_RELEASE_QUEUE_PER_TICK]
 
     # Batch the per-call probes for the whole scan: paused sessions,
     # dangling arg refs, and session-FIFO blocking each cost one query
