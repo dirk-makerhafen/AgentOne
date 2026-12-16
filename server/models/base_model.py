@@ -1,15 +1,39 @@
 """Abstract base model with dirty-field tracking and observability."""
 from __future__ import annotations
 
-from datetime import datetime
+from copy import deepcopy
+from datetime import date, datetime, time, timedelta
+from decimal import Decimal
+from enum import Enum
 from typing import Any
+from uuid import UUID
 
 from dirtyfields import DirtyFieldsMixin
 from dirtyfields.dirtyfields import reset_state
+from django.core.exceptions import ValidationError
+from django.core.files import File
 from django.db import models
+from django.db.models.expressions import BaseExpression, Combinable
 from django.utils import timezone
 
 from server.models.observables import ObservableMixin
+
+#: Types whose values can be shared between an instance and its
+#: ``_original_state`` snapshot: they cannot be mutated in place, so a copy
+#: buys nothing.  Anything else (dict/list/set from JSON fields, FieldFile
+#: leftovers, custom mutable types) is deep-copied exactly as dirtyfields
+#: does.
+_IMMUTABLE_STATE_TYPES = (
+    str, bytes, int, float, bool, type(None),
+    datetime, date, time, timedelta, Decimal, UUID, Enum,
+)
+
+
+def _copy_state_value(value: Any) -> Any:
+    """Snapshot one field value for dirty tracking, copying only mutables."""
+    if isinstance(value, _IMMUTABLE_STATE_TYPES):
+        return value
+    return deepcopy(value)
 
 
 class BaseModel(ObservableMixin, DirtyFieldsMixin, models.Model):
@@ -21,6 +45,42 @@ class BaseModel(ObservableMixin, DirtyFieldsMixin, models.Model):
 
     class Meta:
         abstract = True
+
+    def _as_dict(self, check_relationship, include_primary_key=True):
+        """Capture field state like ``DirtyFieldsMixin._as_dict``, cheaply.
+
+        Mirrors dirtyfields' implementation (re-verify after upgrading the
+        package) but shares immutable scalar values instead of deepcopying
+        every one: on large result sets the per-instance deepcopy dominated
+        model-loading cost while only mutable containers need the copy.
+        """
+        all_field: dict[str, Any] = {}
+        deferred_fields = self.get_deferred_fields()
+        for field in self._meta.concrete_fields:
+            field_names_to_check = [field.name, field.get_attname()]
+            if self.FIELDS_TO_CHECK and not any(
+                name in self.FIELDS_TO_CHECK for name in field_names_to_check
+            ):
+                continue
+            if field.primary_key and not include_primary_key:
+                continue
+            if field.remote_field and not check_relationship:
+                continue
+            if field.get_attname() in deferred_fields:
+                continue
+            field_value = getattr(self, field.attname)
+            if isinstance(field_value, File):
+                field_value = field_value.name
+            if isinstance(field_value, (BaseExpression, Combinable)):
+                continue
+            try:
+                field_value = field.to_python(field_value)
+            except ValidationError:
+                pass
+            if isinstance(field_value, memoryview):
+                field_value = bytes(field_value)
+            all_field[field.name] = _copy_state_value(field_value)
+        return all_field
 
     def save(self, *args: Any, **kwargs: Any) -> Any:
         """Save the model, tracking dirty fields for partial updates.
