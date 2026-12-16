@@ -174,6 +174,81 @@
         else delete fragmentEtags[path];
     });
 
+    // ── SSE refetch suppression ──
+    // Component wrappers and SSE fragments use hx-sync="this:replace": a
+    // trigger arriving mid-request aborts the in-flight request client-side,
+    // but the sync WSGI worker still renders it to completion — the socket
+    // is gone, the CPU work is not.  During publish storms most builds
+    // become aborted zombies saturating the server.  Suppress ``sse:*``
+    // triggers for an element while its request is in flight (or inside the
+    // htmx delay window before issuance) and replay the latest suppressed
+    // trigger once the request completes.  Keyed by element id so the replay
+    // lands on the post-swap replacement node; elements without an id keep
+    // the native replace behavior.
+    var sseInFlight = Object.create(null);  // id -> request count
+    var sseInFlightSince = Object.create(null); // id -> first request time
+    var sseArmedAt = Object.create(null);   // id -> last passed trigger time
+    var sseDirty = Object.create(null);     // id -> suppressed trigger name
+    var SSE_ARM_WINDOW_MS = 300;
+    var SSE_INFLIGHT_MAX_MS = 30000;
+
+    function sseElementBusy(id) {
+        if ((sseInFlight[id] || 0) > 0) {
+            // Safety: a wedged request must not suppress refreshes forever.
+            if (Date.now() - (sseInFlightSince[id] || 0) < SSE_INFLIGHT_MAX_MS) return true;
+            delete sseInFlight[id];
+            delete sseInFlightSince[id];
+        }
+        var armedAt = sseArmedAt[id] || 0;
+        return armedAt > 0 && (Date.now() - armedAt) < SSE_ARM_WINDOW_MS;
+    }
+
+    var htmxTrigger = window.htmx && htmx.trigger;
+    if (htmxTrigger) {
+        htmx.trigger = function (elt, name, detail) {
+            if (typeof name === 'string' && name.indexOf('sse:') === 0
+                && elt && elt.id && elt.isConnected !== false) {
+                if (sseElementBusy(elt.id)) {
+                    sseDirty[elt.id] = name;
+                    return false;
+                }
+                sseArmedAt[elt.id] = Date.now();
+            }
+            return htmxTrigger.apply(this, arguments);
+        };
+    }
+
+    document.addEventListener('htmx:beforeRequest', function (evt) {
+        var elt = evt.detail && evt.detail.elt;
+        if (!elt || !elt.id) return;
+        if (!sseInFlight[elt.id]) sseInFlightSince[elt.id] = Date.now();
+        sseInFlight[elt.id] = (sseInFlight[elt.id] || 0) + 1;
+    });
+
+    document.addEventListener('htmx:afterRequest', function (evt) {
+        var elt = evt.detail && evt.detail.elt;
+        if (!elt) return;
+        // The beforeSwap guard below hides the target id during outerHTML
+        // swaps; afterRequest may run while it is hidden.
+        var id = elt.id || elt._hxOrigId;
+        if (!id) return;
+        if (sseInFlight[id]) {
+            sseInFlight[id] = Math.max(0, sseInFlight[id] - 1);
+            if (!sseInFlight[id]) delete sseInFlightSince[id];
+        }
+        delete sseArmedAt[id];
+        var triggerName = sseDirty[id];
+        if (!triggerName) return;
+        delete sseDirty[id];
+        // Defer past the swap (the old node is replaced and its id briefly
+        // hidden), then replay on whichever node carries the id now.  The
+        // wrapper's htmx delay re-applies inside htmx as usual.
+        window.setTimeout(function () {
+            var current = document.getElementById(id);
+            if (current && window.htmx) htmx.trigger(current, triggerName);
+        }, 250);
+    });
+
     function autoGrow(el) {
         if (!el) return;
         el.style.height = '';
