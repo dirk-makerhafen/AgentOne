@@ -177,6 +177,47 @@ class WorkerlessActiveRunTest(RecoveryFixture):
         self.assertEqual(call.status_detail, TaskCallStatusDetail.ACTIVE_RUNNING)
 
 
+class QueuedRunRedispatchTest(RecoveryFixture):
+    """Startup cleanup re-dispatches QUEUED/NEW runs regardless of age.
+
+    Regression: run 3575265 (call 3084737) was queued at 02:43Z, the server
+    restarted at 02:50Z, and the startup pass skipped it because the
+    deprecated recovery cutoff only re-dispatches runs idle >15 minutes —
+    leaving the workflow hanging until the broker visibility timeout.
+    At startup there is no live worker, so every NEW/QUEUED run is orphaned.
+    """
+
+    def test_redispatches_fresh_queued_run(self):
+        from runtime.tasks.run_scheduler import RunScheduler
+        from server.tasks.startup_cleanup import _redispatch_queued_runs
+
+        call = self._call(TaskCallStatusDetail.ACTIVE_QUEUED)
+        run = self._run(call, status=TaskRunStatus.QUEUED, age_min=1)
+        with mock.patch("server.tasks.task_dispatcher.celery_delay") as delay:
+            _redispatch_queued_runs()
+        delay.assert_called_once_with(RunScheduler._apply_async, run.pk)
+
+    def test_dispatches_fresh_new_run(self):
+        from server.tasks.startup_cleanup import _redispatch_queued_runs
+
+        call = self._call(TaskCallStatusDetail.ACTIVE_QUEUED)
+        run = self._run(call, status=TaskRunStatus.NEW, age_min=1)
+        with mock.patch("server.models.tasks.agent_task_run.celery_delay") as delay:
+            _redispatch_queued_runs()
+        run.refresh_from_db()
+        self.assertEqual(run.status, TaskRunStatus.QUEUED)
+        delay.assert_called_once()
+
+    def test_leaves_terminal_runs_alone(self):
+        from server.tasks.startup_cleanup import _redispatch_queued_runs
+
+        call = self._call(TaskCallStatusDetail.ACTIVE_QUEUED)
+        self._run(call, status=TaskRunStatus.SUCCESS, age_min=1)
+        with mock.patch("server.tasks.task_dispatcher.celery_delay") as delay:
+            _redispatch_queued_runs()
+        delay.assert_not_called()
+
+
 class StaleQueryLivenessTest(RecoveryFixture):
     def test_skips_query_with_live_response(self):
         """Old ACTIVE query + recent ACTIVE response = healthy long stream."""

@@ -42,6 +42,7 @@ def startup_cleanup() -> None:
         _clear_stale_compaction_flags,
         _fail_ancient_parked_calls,
         _recover_stuck_calls,
+        _redispatch_queued_runs,
         _resolve_stuck_waiting_runs,
         _recover_stale_queries_startup,
         _release_queued_calls,
@@ -51,6 +52,51 @@ def startup_cleanup() -> None:
             pass_()
         except Exception as e:
             print(f"[startup-cleanup] error in {pass_.__name__}: {e}")
+
+
+def _redispatch_queued_runs() -> None:
+    """Re-dispatch every NEW/QUEUED run — at startup all of them are orphaned.
+
+    ``server run`` invokes startup cleanup synchronously before any worker
+    starts, so no live process can hold these runs' Celery messages: a
+    ``QUEUED`` run's message died with the previous worker (it stays in the
+    broker's unacked set until the visibility timeout), and a ``NEW`` run
+    died between ``AgentTaskRun.create()`` and ``apply_async()``.
+
+    Unlike the deprecated recovery pass, which only re-dispatches runs idle
+    for >15 minutes (a grace period for a *live* system), startup needs no
+    age cutoff — and re-dispatch-while-queued is harmless anyway: the
+    ``QUEUED → ACTIVE`` / ``ACTIVE_QUEUED → ACTIVE_RUNNING`` paired
+    transition admits exactly one executor, duplicates no-op.
+
+    Runs after ``_recover_stuck_calls`` so its cancelled-root handling
+    (fail the runs, force-end the call) has already terminalised the calls
+    that must never start again.
+    """
+    from runtime.tasks.run_scheduler import RunScheduler
+    from server.models.enums.task_enums import TaskRunStatus
+    from server.models.tasks.agent_task_run import AgentTaskRun
+    from server.tasks.task_dispatcher import celery_delay
+
+    # NEW: never dispatched — apply_async flips NEW → QUEUED and enqueues.
+    for run in AgentTaskRun.objects.filter(
+        status=TaskRunStatus.NEW
+    ).order_by("pk"):
+        try:
+            run.apply_async()
+            print(f"[startup-cleanup] dispatched NEW run {run.pk} of call {run.agent_task_call_id}")
+        except Exception as e:  # pylint: disable=broad-exception-caught
+            print(f"[startup-cleanup] error dispatching NEW run {run.pk}: {e}")
+
+    # QUEUED: dispatched once, but the message was lost with the old worker.
+    for run in AgentTaskRun.objects.filter(
+        status=TaskRunStatus.QUEUED
+    ).order_by("pk"):
+        try:
+            celery_delay(RunScheduler._apply_async, run.pk)
+            print(f"[startup-cleanup] re-dispatched orphaned QUEUED run {run.pk} of call {run.agent_task_call_id}")
+        except Exception as e:  # pylint: disable=broad-exception-caught
+            print(f"[startup-cleanup] error re-dispatching QUEUED run {run.pk}: {e}")
 
 
 def _clear_stale_compaction_flags() -> None:
