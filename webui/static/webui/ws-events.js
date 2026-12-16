@@ -32,6 +32,11 @@
         return parsed.href;
     }
 
+    // How long a tab may stay hidden before its events stop being
+    // dispatched (see _dispatch). Short switches back and forth never
+    // reach it, so they see no disruption at all.
+    var HIDDEN_GRACE_MS = 15000;
+
     // EventSource's readyState constants: CONNECTING=0, OPEN=1, CLOSED=2.
     // During an internal reconnect we stay at 0, like a native EventSource,
     // so sse.js does not open a second socket alongside the retrying one.
@@ -43,6 +48,34 @@
         this._listeners = Object.create(null);
         this._retry = 0;
         this._closed = false;
+        // Events that arrived while the tab was hidden past the grace
+        // period, keyed by event name (latest payload wins). Replayed once,
+        // deduplicated, on return — see _dispatch.
+        this._dropped = Object.create(null);
+        this._paused = false;     // gating active (hidden > HIDDEN_GRACE_MS)
+        this._pauseTimer = null;  // pending gating activation
+        var self = this;
+        this._onVisibility = function () {
+            if (document.hidden) {
+                if (!self._paused && !self._pauseTimer) {
+                    self._pauseTimer = window.setTimeout(function () {
+                        self._pauseTimer = null;
+                        if (document.hidden) self._paused = true;
+                    }, HIDDEN_GRACE_MS);
+                }
+            } else {
+                if (self._pauseTimer) {
+                    window.clearTimeout(self._pauseTimer);
+                    self._pauseTimer = null;
+                }
+                self._paused = false;
+                self._flushDropped();
+            }
+        };
+        // visibilitychange covers tab/window switches; pageshow covers
+        // bfcache restores, which may not fire it cleanly.
+        document.addEventListener('visibilitychange', this._onVisibility);
+        window.addEventListener('pageshow', this._onVisibility);
         this._connect();
     }
 
@@ -104,10 +137,36 @@
     };
 
     WsEventSource.prototype._dispatch = function (name, data) {
+        // Tabs hidden past the grace period: rendering components nobody
+        // can see is the main cost of leaving many tabs open (browsers
+        // throttle timers, not WebSocket callbacks or htmx fetches). Record
+        // the key instead of dispatching; _flushDropped replays each
+        // distinct key once when visible again, so only components whose
+        // inputs changed refetch. The socket, server watch set and
+        // heartbeat stay untouched, and tabs hidden for less than the
+        // grace period dispatch normally throughout.
+        if (document.hidden && this._paused) {
+            this._dropped[name] = data;
+            return;
+        }
+        this._deliver(name, data);
+    };
+
+    WsEventSource.prototype._deliver = function (name, data) {
         var listeners = this._listeners[name];
         if (!listeners || !listeners.length) return;
         var event = new MessageEvent(name, { data: String(data) });
         listeners.slice().forEach(function (fn) { fn(event); });
+    };
+
+    WsEventSource.prototype._flushDropped = function () {
+        if (this._closed) return;
+        var dropped = this._dropped;
+        this._dropped = Object.create(null);
+        var self = this;
+        Object.keys(dropped).forEach(function (name) {
+            self._deliver(name, dropped[name]);
+        });
     };
 
     WsEventSource.prototype.addEventListener = function (name, fn) {
@@ -126,6 +185,13 @@
         if (this._closed) return;
         this._closed = true;
         this.readyState = 2;
+        document.removeEventListener('visibilitychange', this._onVisibility);
+        window.removeEventListener('pageshow', this._onVisibility);
+        if (this._pauseTimer) {
+            window.clearTimeout(this._pauseTimer);
+            this._pauseTimer = null;
+        }
+        this._paused = false;
         if (this._retryTimer) {
             window.clearTimeout(this._retryTimer);
             this._retryTimer = null;
