@@ -995,8 +995,8 @@ class CallScheduler:
     def approve_taskcall(task_call_id: int) -> None:
         """Approve a halted call and start a new task run."""
         if not TaskCallStateMachine.approve(task_call_id):
-            print(" # was not queued, maybe some race condition")
-            return  # was not queued, maybe some race condition
+            print(f"# approve ignored for TaskCallId {task_call_id}: not HALTED_APPROVAL (already transitioned)")
+            return
         CallScheduler.start_new_taskrun(task_call_id)
 
     @staticmethod
@@ -1334,7 +1334,10 @@ class CallScheduler:
         the caller after the admission-control transaction commits.
         """
         if not TaskCallStateMachine.pick_up(task_call_id):
-            print(f" # TaksCallId {task_call_id} was not queued, maybe some race condition")
+            # Expected under concurrent dispatch (tick release vs drain vs
+            # recovery): another dispatcher owns the call now — or it
+            # already ended. Not an error, so no print (it spammed stdout
+            # whenever ticks overlapped on a slow DB).
             return None
 
         taskcall = AgentTaskCall.objects.get(pk=task_call_id)

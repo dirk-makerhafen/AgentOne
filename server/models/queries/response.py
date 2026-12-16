@@ -65,6 +65,10 @@ class Response(BaseModel):
             # Rate-limit window aggregates filter (aimodel, status,
             # created_at) over the full history — without this they scan.
             models.Index(fields=["aimodel", "status", "created_at"], name="resp_aimodel_status_created"),
+            # Per-API-key window aggregates have no aimodel prefix to drive
+            # the composite above; (status, created_at) lets them range-scan
+            # only the current window's rows (see usage_windows.py).
+            models.Index(fields=["status", "created_at"], name="resp_status_created"),
         ]
 
     def observable_keys(self, previous=None):

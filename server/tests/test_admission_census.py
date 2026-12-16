@@ -180,9 +180,10 @@ class WindowStatsTest(TestCase):
         )
         self.assertEqual(grouped[self.key_a.pk]["rpm"], 1)
         self.assertEqual(grouped[self.key_a.pk]["rpd"], 2)
-        # Key B's only success is 2 days old: present with zero windows.
-        self.assertEqual(grouped[self.key_b.pk]["rpm"], 0)
-        self.assertEqual(grouped[self.key_b.pk]["tpd"], 0)
+        # Key B's only success is 2 days old: outside every window, so the
+        # lower-bound filter excludes the group entirely. Callers treat
+        # absence as zero windows (EMPTY_WINDOW_STATS).
+        self.assertNotIn(self.key_b.pk, grouped)
 
     def test_provider_all_keys_batching_preserves_reasons(self):
         self.provider.limit_request_per_minute = 1

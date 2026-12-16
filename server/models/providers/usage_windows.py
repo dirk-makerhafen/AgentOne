@@ -12,6 +12,13 @@ every API key of a provider in a single grouped query.
 Callers pass a queryset already scoped to the tier (provider / offering /
 key); ``status="SUCCESS"`` is applied here so every caller counts exactly
 what the old per-window helpers counted.
+
+Both entry points also bound ``created_at`` below by the earliest window
+threshold: rows older than that contribute zero to *every* window (the
+minute/hour/day thresholds are all >= that bound), so the bound changes no
+result while letting the optimizer range-scan only recent rows instead of
+the tier's entire history — on the live DB that took per-check aggregates
+from ~0.6-0.8 s scans of ~270k rows to ~1k-row index ranges.
 """
 from __future__ import annotations
 
@@ -53,11 +60,17 @@ def _coerce(row) -> dict[str, int]:
     return {name: int(row.get(name) or 0) for name in WINDOWS}
 
 
+def _lower_bound(now):
+    """Earliest ``created_at`` any window can count (hour vs day-midnight)."""
+    thresholds = _thresholds(now)
+    return min(thresholds["today"], thresholds["hour"])
+
+
 def window_stats(queryset, now=None) -> dict[str, int]:
     """All six usage windows for *queryset* in one aggregate query."""
     now = now or timezone.now()
     row = (
-        queryset.filter(status="SUCCESS")
+        queryset.filter(status="SUCCESS", created_at__gte=_lower_bound(now))
         .aggregate(**_aggregates(now))
     )
     return _coerce(row)
@@ -68,12 +81,12 @@ def grouped_window_stats(queryset, group_field, now=None) -> dict:
 
     *group_field* is a FK attname usable in ``values()`` (e.g.
     ``"query__apikey_id"``).  Groups with successes only outside every
-    window appear with zero values; groups with no successful responses at
-    all are absent — callers treat absence as zeros.
+    window are absent (the lower-bound filter excludes them) — callers
+    treat absence as zeros.
     """
     now = now or timezone.now()
     rows = (
-        queryset.filter(status="SUCCESS")
+        queryset.filter(status="SUCCESS", created_at__gte=_lower_bound(now))
         .values(group_field)
         .annotate(**_aggregates(now))
     )
