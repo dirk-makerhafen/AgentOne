@@ -53,12 +53,14 @@ def apply_connection_defaults(databases: dict) -> None:
     daemon) whose connections may outlive the server-side ``wait_timeout``.
     Explicit values in ``settings_local.py`` still win (``setdefault``).
 
-    MySQL connections additionally get a 120 s *session* idle timeout via
-    ``init_command`` so a connection stranded in a leaked ASGI executor
-    thread (see the sweep in ``config/asgi.py``) is reaped by the server
-    within two minutes instead of the 8 h MariaDB default. Session-scoped
+    MySQL connections additionally get a 600 s *session* idle timeout via
+    ``init_command`` so a connection stranded in a pooled ASGI thread is
+    reaped by the server instead of the 8 h MariaDB default. Session-scoped
     on purpose: the global ``wait_timeout`` also governs other apps sharing
-    this MariaDB server.
+    this MariaDB server. (It was 120 s until 2026-12-16 later that day: with
+    the bounded shared ASGI pool in ``config/asgi.py`` capping connections
+    per process, 120 s mostly bought stale-connection ``2006`` errors on
+    pooled-thread reuse; 600 s matches the server global.)
     """
     for config in databases.values():
         config.setdefault("CONN_MAX_AGE", 0)
@@ -69,7 +71,7 @@ def apply_connection_defaults(databases: dict) -> None:
             if "wait_timeout" not in init_command and ";" not in init_command:
                 # Single multi-variable SET (multi-statements are rejected
                 # without CLIENT_MULTI_STATEMENTS).
-                suffix = "wait_timeout=120, interactive_timeout=120"
+                suffix = "wait_timeout=600, interactive_timeout=600"
                 if init_command.strip():
                     options["init_command"] = f"{init_command.strip()}, {suffix}"
                 else:

@@ -31,6 +31,9 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from django.conf import settings
 from django.contrib.auth.views import redirect_to_login
+from django.db import connections
+from django.db.utils import OperationalError
+
 from config.database import close_request_connections
 from django.http import HttpResponse
 from django.utils import timezone
@@ -57,9 +60,40 @@ class CloseOldConnectionsMiddleware:
     def __init__(self, get_response):
         self.get_response = get_response
 
+    @staticmethod
+    def _is_stale_connection_error(exc: OperationalError) -> bool:
+        """MariaDB closed this pooled thread's idle connection server-side
+        (``wait_timeout``) and the next query hits a dead socket."""
+        message = str(exc)
+        return (
+            "Server has gone away" in message
+            or "Lost connection" in message
+            or "(2006" in message
+            or "(2013" in message
+        )
+
     def __call__(self, request):
         try:
-            return self.get_response(request)
+            try:
+                return self.get_response(request)
+            except OperationalError as exc:
+                # A pooled thread may reuse a connection the server reaped
+                # while idle (>session wait_timeout); Django's health check
+                # does not re-ping because health_check_done stays set on
+                # the pooled thread. For idempotent methods only, drop this
+                # thread's connections and retry once on a fresh one. Never
+                # retry inside an atomic block (transaction state is gone).
+                if (
+                    request.method not in ("GET", "HEAD")
+                    or not self._is_stale_connection_error(exc)
+                    or any(
+                        conn.in_atomic_block
+                        for conn in connections.all(initialized_only=True)
+                    )
+                ):
+                    raise
+                close_request_connections()
+                return self.get_response(request)
         finally:
             close_request_connections()
 
