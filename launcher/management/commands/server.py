@@ -573,6 +573,10 @@ class Command(BaseCommand):
         #    dedicated ASGI listeners (plain 8003, TLS 8004); ws-events.js maps
         #    the page scheme to those ports. It is thin (Redis pub/sub -> send)
         #    with app-level heartbeats, so no Daphne ping/size flags are needed.
+        #    They use Granian's 'asginl' interface (ASGI without Lifespan):
+        #    config.asgi does its setup at import time and registers no
+        #    lifespan handler, so the plain 'asgi' interface only produced a
+        #    startup warning ("ASGI Lifespan errored...") per listener.
         # Ports 8002 (HTTP) and LISTEN_PORT (HTTPS) are unchanged for users.
         tls_key = self._ensure_pkcs8_key()
         # Use -m with the resolved interpreter so no child can accidentally
@@ -594,8 +598,8 @@ class Command(BaseCommand):
         commands = {
             "web":      _granian('wsgi', 8002, 'config.wsgi:application', workers=2, blocking_threads=16),
             "web_tls":  _granian('wsgi', listen_port, 'config.wsgi:application', workers=2, blocking_threads=16, ssl=True),
-            "ws":       _granian('asgi', 8003, 'config.asgi:application'),
-            "ws_tls":   _granian('asgi', 8004, 'config.asgi:application', ssl=True),
+            "ws":       _granian('asginl', 8003, 'config.asgi:application'),
+            "ws_tls":   _granian('asginl', 8004, 'config.asgi:application', ssl=True),
 
             "celery_worker": self._celery_worker_command(log_level, settings),
             "celery_beat":   [python, '-m', 'celery', '-A', 'config', 'beat', '-l', log_level],
