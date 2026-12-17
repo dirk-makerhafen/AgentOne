@@ -81,6 +81,7 @@ class StepView:
     needs: list[str]
     is_map: bool
     as_name: str | None
+    run_id: int | None = None
     items: list[ItemView] = field(default_factory=list)
     result: dict[str, Any] | None = None
     error: str | None = None
@@ -283,11 +284,13 @@ def _steps(root, children: dict[int, list]) -> list[StepView]:
             needs=[],
             is_map=is_map,
             as_name=spec.get("as"),
+            run_id=wrapper.pk,
             started_at=wrapper.created_at,
             ended_at=wrapper.ended_at,
         )
         if kind == "gate":
             if bodies:
+                view.run_id = bodies[0].pk
                 view.gate = _gate_view(bodies[0])
         else:
             for index, body in enumerate(bodies):
@@ -303,6 +306,7 @@ def _steps(root, children: dict[int, list]) -> list[StepView]:
                         )
                     )
                 elif view.result is None:
+                    view.run_id = body.pk
                     view.result = item_result
                     view.error = _error_of(item_result, body, children)
                     view.child_session_pk = _child_session(body, children)
@@ -377,6 +381,22 @@ def _layers(definition, steps: list[StepView]) -> list[list[str]]:
     return [[step.id] for step in steps]
 
 
+_INTERNAL_ARG_KEYS = frozenset({*RESERVED_ARGUMENTS, "step_tdvs"})
+
+
+def _public_inputs(value: Any) -> Any:
+    """Drop internal engine arguments from shown call inputs (recursively)."""
+    if isinstance(value, dict):
+        return {
+            key: _public_inputs(item)
+            for key, item in value.items()
+            if key not in _INTERNAL_ARG_KEYS
+        }
+    if isinstance(value, list):
+        return [_public_inputs(item) for item in value]
+    return value
+
+
 def load_run(root_pk: int) -> RunView | None:
     """Everything the run inspector shows, or ``None`` when the run is gone."""
     observed = FlowObservables().run_calls(root_pk).rows
@@ -415,7 +435,7 @@ def load_run(root_pk: int) -> RunView | None:
         session_pk=root.session_id,
         created_at=root.created_at,
         ended_at=root.ended_at,
-        inputs={k: v for k, v in (root.carguments_json or {}).items() if k not in RESERVED_ARGUMENTS},
+        inputs=_public_inputs(root.carguments_json or {}),
         steps=steps,
         layers=layers,
         result=result,

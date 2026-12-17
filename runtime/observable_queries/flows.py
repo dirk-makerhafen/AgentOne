@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from runtime.observable_keys import row_key
 from runtime.observable_queries.base import ObservableBase, ObservableList, ObservableValue
+from runtime.observable_queries.observer import subscribe
 
 RUN_KEYS = ("AgentTaskCall", "SessionModel")
 
@@ -18,6 +19,25 @@ def _run_modes() -> tuple[str, str]:
     from server.models.enums.task_enums import TaskExecutionMode
 
     return (str(TaskExecutionMode.WORKFLOW), str(TaskExecutionMode.WORKFLOW_TASK))
+
+
+def _subtree(rows: list, root_pk: int) -> list:
+    """Rows of *rows* that are *root_pk* or one of its descendants."""
+    if not any(row.pk == root_pk for row in rows):
+        return []
+    by_parent: dict[int, list] = {}
+    for row in rows:
+        parent = getattr(getattr(row, "parent_taskrun", None), "agent_task_call_id", None)
+        if parent is not None:
+            by_parent.setdefault(parent, []).append(row)
+    keep = {root_pk}
+    stack = [root_pk]
+    while stack:
+        for child in by_parent.get(stack.pop(), []):
+            if child.pk not in keep:
+                keep.add(child.pk)
+                stack.append(child.pk)
+    return [row for row in rows if row.pk in keep]
 
 
 class FlowObservables(ObservableBase):
@@ -102,29 +122,43 @@ class FlowObservables(ObservableBase):
         return self._value(compute, "AgentTaskCall")
 
     def run_calls(self, root_pk: int) -> ObservableList:
-        """Every call of one run tree (the root plus its session descendants).
+        """Every call below *root_pk* (the call itself plus its descendants).
 
-        The run's session id is read first so the tab also watches the session
-        row (pause/resume) before the tree query runs.
+        *root_pk* may be a run root or any call within a run tree (for
+        example a workflow step's body call).  Descendants share the run's
+        ``session_root_task_id``, so the whole session tree is read and then
+        narrowed to the subtree rooted at *root_pk*.
         """
+        from django.db.models import Q
+
         from server.models.sessions.session import SessionModel
         from server.models.tasks.agent_task_call import AgentTaskCall
 
         model = self._model()
-        session_id = (
-            model.objects.filter(pk=root_pk).values_list("session_id", flat=True).first()
+        target = (
+            model.objects.filter(pk=root_pk)
+            .values_list("session_id", "session_root_task_id")
+            .first()
         )
+        session_id = target[0] if target else None
+        tree_root = (target[1] if target and target[1] else root_pk)
         keys = [row_key(model, root_pk)]
         if session_id is not None:
             keys.append(row_key(SessionModel, session_id))
-        return self._list(
-            AgentTaskCall.objects.filter(session_root_task_id=root_pk)
+        subscribe(keys)
+        rows = list(
+            AgentTaskCall.objects.filter(
+                Q(session_root_task_id=tree_root) | Q(pk=tree_root)
+            )
             .select_related("task_definition", "task_definition_version", "parent_taskrun", "session")
-            .order_by("created_at", "pk"),
-            *keys,
+            .order_by("created_at", "pk")
         )
+        if tree_root != root_pk:
+            rows = _subtree(rows, root_pk)
+        return ObservableList(model, tuple(rows), tuple(keys))
 
     def run_root(self, root_pk: int) -> ObservableList:
+
         """The root call of one run (with the definition and its session)."""
         model = self._model()
         session_id = (
