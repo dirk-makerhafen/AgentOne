@@ -111,7 +111,7 @@ def thread_fragment(request, session_id: int):
     around = _int_param(request.GET.get("around"))
     context = session_context(session_model, limit=limit, around=around)
     if request.GET.get("full") == "1":
-        return render(request, "chats/parts/thread.html", context)
+        return render(request, "chats/parts/thread_full.html", context)
     return render(request, "chats/parts/thread_inner.html", context)
 
 

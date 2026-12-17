@@ -55,7 +55,9 @@
     <div class="webui-entity-assistant-chat">
         {# The same components the full chat view uses: one rendering path and #}
         {# one SSE refresh contract (Message/Query/Response.session) here too. #}
-        {% component "chat-thread" assistant_session.pk %}
+        <div id="thread" class="messages">
+            {% component "chat-thread" assistant_session.pk %}
+        </div>
         {% component "chat-composer" assistant_session.pk from_assistant="1" %}
     </div>
     {% else %}

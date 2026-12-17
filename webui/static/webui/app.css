@@ -161,7 +161,7 @@ a.session-item:hover { color: var(--text); }
 @keyframes webui-pulse { 50% { opacity: .55; } }
 
 /* Thread ---------------------------------------------------------------- */
-#thread { scroll-behavior: auto; }
+#thread { scroll-behavior: auto; overflow-anchor: none; scrollbar-gutter: stable; }
 
 /* Defensive: keep user bubbles right-aligned even if wrapper/layout shifts. */
 .msg-row[data-role="user"] { margin-left: auto; }

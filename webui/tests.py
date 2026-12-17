@@ -1228,7 +1228,8 @@ def test_placeholder_client_contract_avoids_duplicate_load_and_stale_etag():
     assert "if (!initialized) {" in js
     assert "var isComponentPlaceholder" in js
     assert "var isUnrenderedDetailPlaceholder" in js
-    assert "if (!etag && !isComponentPlaceholder && !isUnrenderedDetailPlaceholder) {" in js
+    assert "var isSelfRefresh" in js
+    assert "if (!etag && isSelfRefresh && !isComponentPlaceholder && !isUnrenderedDetailPlaceholder) {" in js
     assert "evt.detail.headers['X-AgentOne-ETag'] = '1'" in js
 
 
@@ -1328,7 +1329,7 @@ def test_queue_card_renders_and_cancel_removes_call(client):
 
 @pytest.mark.django_db
 def test_composer_footer_swap_targets_itself_not_thread(client):
-    """The footer sits inside the composer form, which sets ``hx-target="#thread"``.
+    """The footer sits inside the composer form, which sets ``hx-target="#thread-inner"``.
 
     ``hx-target`` is inherited, so an SSE refresh without its own target would
     replace the whole thread with the footer markup and make the chat disappear.
@@ -1347,7 +1348,7 @@ def test_composer_footer_swap_targets_itself_not_thread(client):
     assert page.status_code == 200
     page_content = page.content.decode()
     assert 'class="composer-box webui-composer"' in page_content
-    assert 'hx-target="#thread"' in page_content
+    assert 'hx-target="#thread-inner"' in page_content
     assert 'hx-target="this"' in page_content
     # The clear-on-success check must key off this send's own error marker, not
     # any historical error card in the conversation.
@@ -1463,6 +1464,38 @@ def test_turn_approval_resets_counters_and_dispatches(client):
     runtime.reset_turn_count.assert_called_once()
     runtime.reset_unattended_turn_count.assert_called_once()
     task.delay.assert_called_once()
+
+
+@pytest.mark.django_db
+def test_chat_thread_scroll_container_stays_outside_the_swapped_component(client):
+    """SSE thread refetches must not replace #thread itself.
+
+    The scroll container is stable across swaps; the chat-thread component only
+    replaces the rows inside it.  That keeps scrollTop, momentum and the user's
+    wheel/touch gesture alive while one controller anchors the viewport.
+    """
+    from server.models.message import Message
+
+    session, version = _session_with_version("stable-thread")
+    Message.objects.create(session=session, session_version=version, role="user")
+
+    page = client.get(reverse("webui:chat", args=[session.pk]))
+    assert page.status_code == 200
+    body = page.content.decode()
+    thread_pos = body.find('<div id="thread" class="messages">')
+    component_pos = body.find('data-component="chat-thread"')
+    assert thread_pos != -1
+    assert component_pos > thread_pos
+
+    component = client.get(
+        reverse("webui:component", args=["chat-thread", session.pk]),
+        {"render": "htmx"},
+    )
+    component_body = component.content.decode()
+    assert component.status_code == 200
+    assert 'data-component="chat-thread"' in component_body
+    assert 'id="thread-inner"' in component_body
+    assert 'id="thread"' not in component_body
 
 
 @pytest.mark.django_db
@@ -1883,7 +1916,7 @@ def test_entity_assistant_launch_creates_scoped_chat(client, monkeypatch):
     # The panel uses the same chat components as the main chat view.
     assert b'data-component="chat-thread"' in embedded.content
     assert b'data-component="chat-composer"' in embedded.content
-    assert b'hx-target="#thread"' in embedded.content
+    assert b'hx-target="#thread-inner"' in embedded.content
     assert b"sse:Message.session:" in embedded.content
 
 

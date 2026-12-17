@@ -282,29 +282,33 @@
 
     function threadWrapper() {
         var el = threadEl();
-        return el ? el.closest('[data-component="chat-thread"]') : null;
+        if (!el) return null;
+        return el.querySelector('[data-component="chat-thread"]')
+            || el.closest('[data-component="chat-thread"]');
     }
 
     function chatThreadComponent(el) {
         if (!el || !el.closest) return null;
+        if (el.matches && el.matches('[data-component="chat-thread"]')) return el;
         return el.closest('[data-component="chat-thread"]');
     }
 
-    function isThreadSwap(evt) {
-        if (!evt || !evt.detail) return false;
-        var target = evt.detail.target;
+    function isThreadAreaTarget(target) {
         if (!target) return false;
         if (target.matches && target.matches('[data-component="chat-thread"]')) return true;
-        var el = threadEl();
-        if (target === el) return true;
-        var wrapper = threadWrapper();
-        return !!(wrapper && target === wrapper);
+        var thread = threadEl();
+        if (!thread) return false;
+        return target === thread || thread.contains(target);
     }
 
     function isThreadAreaSwap(evt) {
-        if (!evt || !evt.detail || !evt.detail.target) return false;
-        var target = evt.detail.target;
-        return isThreadSwap(evt) || !!chatThreadComponent(target);
+        if (!evt || !evt.detail) return false;
+        var detail = evt.detail;
+        return isThreadAreaTarget(detail.target)
+            || isThreadAreaTarget(detail.elt)
+            || !!chatThreadComponent(detail.target)
+            || !!chatThreadComponent(detail.elt)
+            || isThreadAreaTarget(evt.target);
     }
 
     function isOlderPaging(evt) {
@@ -315,21 +319,299 @@
             || (target && target.closest && target.closest('.webui-load-older')));
     }
 
-    function nearBottom(el) {
-        if (!el) return true;
-        return el.scrollHeight - el.scrollTop - el.clientHeight < 200;
+    // ── Chat scroll controller ───────────────────────────────────────────
+    // #thread is the stable scroll container; the chat-thread component now
+    // swaps its children, not the scroller itself.  One controller owns all
+    // scroll changes so overlapping SSE swaps can never fight the reader:
+    //   * follow mode sticks to the bottom as content grows;
+    //   * reading mode anchors the topmost visible row and keeps its exact
+    //     viewport offset across swaps and late layout changes;
+    //   * user wheel/touch/scroll intent always wins (hysteresis at bottom).
+    var FOLLOW_BOTTOM_PX = 24;
+    var threadScrollStates = new WeakMap();
+    var boundThreads = new WeakSet();
+
+    function threadState(thread) {
+        var state = threadScrollStates.get(thread);
+        if (!state) {
+            state = {
+                follow: true,
+                anchorKey: '',
+                anchorOffset: 0,
+                lastTop: thread ? thread.scrollTop : 0,
+                programmaticTop: null,
+                observedInner: null,
+                observer: null,
+                anchorFrame: 0
+            };
+            if (thread) threadScrollStates.set(thread, state);
+        }
+        return state;
     }
 
-    function scrollToBottom(el) {
-        if (el) el.scrollTop = el.scrollHeight;
+    function followSuppressed() {
+        return !!pendingAround || Date.now() < aroundHoldUntil;
     }
 
-    function scheduleScrollToBottom() {
-        requestAnimationFrame(function () {
-            if (pendingAround || Date.now() < aroundHoldUntil) return;
-            scrollToBottom(threadEl());
+    function bottomDistance(thread) {
+        return thread.scrollHeight - thread.scrollTop - thread.clientHeight;
+    }
+
+    function isNearThreadBottom(thread) {
+        return !thread || bottomDistance(thread) <= FOLLOW_BOTTOM_PX;
+    }
+
+    function setThreadScrollTop(thread, top) {
+        if (!thread) return;
+        var max = Math.max(0, thread.scrollHeight - thread.clientHeight);
+        var target = Math.max(0, Math.min(top, max));
+        var state = threadState(thread);
+        if (Math.abs(thread.scrollTop - target) < 0.5) {
+            state.programmaticTop = null;
+            return;
+        }
+        state.programmaticTop = target;
+        thread.scrollTop = target;
+    }
+
+    function scrollThreadToBottom(thread) {
+        if (thread) setThreadScrollTop(thread, thread.scrollHeight);
+    }
+
+    function stopFollowing(thread) {
+        var state = threadState(thread);
+        if (state.follow) state.anchorKey = '';
+        state.follow = false;
+    }
+
+    function anchorKeyFor(node) {
+        if (!node || node.nodeType !== 1) return '';
+        if (node.id && node.getAttribute('data-component')) return 'c:' + node.id;
+        if (node.matches) {
+            if (node.matches('.msg-row[data-pk]')) {
+                return 'm:' + (node.getAttribute('data-role') || '') + ':' + node.getAttribute('data-pk');
+            }
+            if (node.matches('.webui-pending')) return 'pending';
+            if (node.matches('.webui-load-older')) return 'older';
+            if (node.matches('#bottom-sentinel')) return 'sentinel';
+        }
+        return '';
+    }
+
+    function findAnchorNode(thread, key) {
+        if (!thread || !key) return null;
+        if (key.indexOf('c:') === 0) {
+            var byId = document.getElementById(key.slice(2));
+            return byId && thread.contains(byId) ? byId : null;
+        }
+        if (key === 'sentinel') return thread.querySelector('#bottom-sentinel');
+        if (key === 'older') return thread.querySelector('.webui-load-older');
+        if (key === 'pending') return thread.querySelector('.webui-pending');
+        if (key.indexOf('m:') === 0) {
+            var parts = key.split(':');
+            if (parts.length < 3) return null;
+            return thread.querySelector(
+                '.msg-row[data-role="' + parts[1] + '"][data-pk="' + parts[2] + '"]'
+            );
+        }
+        return null;
+    }
+
+    function currentAnchor(thread) {
+        var inner = thread.querySelector('#thread-inner') || thread;
+        var viewportTop = thread.getBoundingClientRect().top;
+        var nodes = inner.children;
+        for (var i = 0; i < nodes.length; i += 1) {
+            var node = nodes[i];
+            if (!node || node.nodeType !== 1) continue;
+            var key = anchorKeyFor(node);
+            if (!key) continue;
+            var rect = node.getBoundingClientRect();
+            if (rect.height <= 0) continue;
+            if (rect.bottom > viewportTop + 1) {
+                return { key: key, offset: rect.top - viewportTop };
+            }
+        }
+        return null;
+    }
+
+    function rememberAnchor(thread) {
+        var state = threadState(thread);
+        if (state.follow) return;
+        var anchor = currentAnchor(thread);
+        if (!anchor) return;
+        state.anchorKey = anchor.key;
+        state.anchorOffset = anchor.offset;
+    }
+
+    function scheduleRememberAnchor(thread) {
+        var state = threadState(thread);
+        if (state.anchorFrame) return;
+        state.anchorFrame = requestAnimationFrame(function () {
+            state.anchorFrame = 0;
+            if (thread.isConnected) rememberAnchor(thread);
         });
     }
+
+    function captureThreadScroll(thread, olderPaging) {
+        var state = threadState(thread);
+        var selection = window.getSelection ? String(window.getSelection()) : '';
+        var following = state.follow && !followSuppressed();
+        if (selection) {
+            // Never yank a reader who is selecting text.
+            following = false;
+            state.follow = false;
+        }
+        var capture = {
+            thread: thread,
+            scrollTop: thread.scrollTop,
+            scrollHeight: thread.scrollHeight,
+            clientHeight: thread.clientHeight,
+            follow: following,
+            olderPaging: !!olderPaging,
+            anchorKey: '',
+            anchorOffset: 0
+        };
+        if (!capture.olderPaging && !capture.follow) {
+            var anchor = currentAnchor(thread);
+            if (anchor) {
+                capture.anchorKey = anchor.key;
+                capture.anchorOffset = anchor.offset;
+            }
+        }
+        return capture;
+    }
+
+    function restoreThreadScroll(capture) {
+        var thread = capture && capture.thread;
+        if (!thread || !thread.isConnected) return;
+        var state = threadState(thread);
+        restoreOpenCards(thread, false);
+        if (capture.olderPaging) {
+            var delta = thread.scrollHeight - capture.scrollHeight;
+            var seam = thread.querySelector('.webui-load-older-seam');
+            var reveal = seam ? seam.offsetHeight + 10 : 0;
+            setThreadScrollTop(
+                thread,
+                Math.max(0, (capture.scrollTop || 0) + Math.max(delta, 0) - reveal)
+            );
+            rememberAnchor(thread);
+        } else if (capture.follow && !followSuppressed()) {
+            scrollThreadToBottom(thread);
+            state.follow = true;
+        } else {
+            var restored = false;
+            if (capture.anchorKey) {
+                var anchor = findAnchorNode(thread, capture.anchorKey);
+                if (anchor) {
+                    var offset = anchor.getBoundingClientRect().top
+                        - thread.getBoundingClientRect().top;
+                    setThreadScrollTop(
+                        thread,
+                        thread.scrollTop + (offset - capture.anchorOffset)
+                    );
+                    restored = true;
+                }
+            }
+            if (!restored) setThreadScrollTop(thread, capture.scrollTop);
+            if (!state.follow) rememberAnchor(thread);
+        }
+        observeThreadInner(thread);
+    }
+
+    function handleThreadLayoutChange(thread) {
+        var state = threadState(thread);
+        if (state.follow && !followSuppressed()) {
+            scrollThreadToBottom(thread);
+            return;
+        }
+        if (pendingAround) return;
+        if (!state.anchorKey) {
+            if (!state.follow) rememberAnchor(thread);
+            return;
+        }
+        var anchor = findAnchorNode(thread, state.anchorKey);
+        if (!anchor) {
+            rememberAnchor(thread);
+            return;
+        }
+        var offset = anchor.getBoundingClientRect().top - thread.getBoundingClientRect().top;
+        var delta = offset - state.anchorOffset;
+        if (Math.abs(delta) > 0.5) {
+            setThreadScrollTop(thread, thread.scrollTop + delta);
+        }
+    }
+
+    function observeThreadInner(thread) {
+        if (!window.ResizeObserver) return;
+        var state = threadState(thread);
+        var inner = thread.querySelector('#thread-inner') || thread;
+        if (state.observer && state.observedInner === inner) return;
+        if (state.observer) state.observer.disconnect();
+        state.observedInner = inner;
+        state.observer = new ResizeObserver(function () {
+            if (thread.isConnected) handleThreadLayoutChange(thread);
+        });
+        state.observer.observe(inner);
+    }
+
+    function bindThreadScroller(thread) {
+        if (!thread) return;
+        observeThreadInner(thread);
+        if (boundThreads.has(thread)) return;
+        boundThreads.add(thread);
+        thread.addEventListener('scroll', function () {
+            var state = threadState(thread);
+            var top = thread.scrollTop;
+            if (state.programmaticTop !== null
+                && Math.abs(top - state.programmaticTop) < 1) {
+                // Scroll event caused by our own restore/pin, not user intent.
+                state.programmaticTop = null;
+                state.lastTop = top;
+                if (!state.follow) scheduleRememberAnchor(thread);
+                return;
+            }
+            state.programmaticTop = null;
+            var movingUp = top < state.lastTop - 0.5;
+            var distance = bottomDistance(thread);
+            if (movingUp && distance > 0.5) state.follow = false;
+            else state.follow = distance <= FOLLOW_BOTTOM_PX;
+            state.anchorKey = '';
+            state.lastTop = top;
+            if (!state.follow) scheduleRememberAnchor(thread);
+        }, { passive: true });
+    }
+
+    document.addEventListener('wheel', function (evt) {
+        if (!evt.target || !evt.target.closest) return;
+        var thread = evt.target.closest('#thread');
+        if (thread && evt.deltaY < 0) stopFollowing(thread);
+    }, { passive: true });
+
+    var touchStartY = null;
+    document.addEventListener('touchstart', function (evt) {
+        touchStartY = evt.touches && evt.touches[0] ? evt.touches[0].clientY : null;
+    }, { passive: true });
+    document.addEventListener('touchmove', function (evt) {
+        if (touchStartY === null || !evt.target || !evt.target.closest) return;
+        var thread = evt.target.closest('#thread');
+        if (!thread || !evt.touches || !evt.touches[0]) return;
+        // Dragging the finger down scrolls the content up -> stop following.
+        if (evt.touches[0].clientY > touchStartY + 2) {
+            stopFollowing(thread);
+        }
+        touchStartY = evt.touches[0].clientY;
+    }, { passive: true });
+
+    // Expanding a card is a reading action: stop pinning the bottom so late
+    // detail loads preserve the card's position instead of dragging the view.
+    document.addEventListener('click', function (evt) {
+        if (!evt.target || !evt.target.closest) return;
+        var summary = evt.target.closest('details[data-open-key] > summary');
+        if (!summary) return;
+        var thread = summary.closest('#thread');
+        if (thread) stopFollowing(thread);
+    });
 
     document.addEventListener('input', function (evt) {
         if (evt.target && evt.target.matches && evt.target.matches('.composer-chat-message')) {
@@ -353,10 +635,6 @@
         if (form.requestSubmit) form.requestSubmit();
         else form.submit();
     });
-
-    // Remember whether the reader was at the bottom *before* a thread swap so
-    // an SSE refresh never yanks them away from history they scrolled back to.
-    var wasNearBottom = true;
 
     // A ?around= jump takes precedence over the generic "follow the bottom"
     // behaviour: placeholder-loaded threads can settle before *and* after the
@@ -399,6 +677,27 @@
             target.id = target._hxOrigId;
         }
     }
+
+    // Capture the reader's intent and visible row *before* htmx replaces any
+    // thread-area content.  Registered before the preserve workaround below
+    // so the target's row id is still intact.
+    var activeThreadSwapCapture = null;
+    document.addEventListener('htmx:beforeSwap', function (evt) {
+        var detail = evt.detail || {};
+        var target = detail.target;
+        if (!target || detail.shouldSwap === false) return;
+        if (target.isConnected === false) return;
+        var thread = null;
+        if (target.closest) thread = target.closest('#thread');
+        if (!thread && target.id === 'thread') thread = target;
+        if (!thread) return;
+        var capture = captureThreadScroll(thread, isOlderPaging(evt));
+        activeThreadSwapCapture = capture;
+        target._agentoneThreadCapture = capture;
+        if (detail.elt && detail.elt !== target) {
+            detail.elt._agentoneThreadCapture = capture;
+        }
+    });
 
     document.addEventListener('htmx:beforeSwap', function (evt) {
         var detail = evt.detail || {};
@@ -489,6 +788,7 @@
     // Cards the user never touched keep the server-rendered default.
     var openedThreadCards = new Set();
     var closedThreadCards = new Set();
+    var pendingCardLoads = [];
 
     document.addEventListener('toggle', function (evt) {
         var card = evt.target;
@@ -506,7 +806,7 @@
         }
     }, true);
 
-    function restoreOpenCards(el) {
+    function restoreOpenCards(el, triggerNow) {
         if (!el) return;
         try {
             el.querySelectorAll('details[data-open-key]').forEach(function (card) {
@@ -519,13 +819,27 @@
                 if (card.open === shouldOpen) return;
                 card.open = shouldOpen;
                 if (shouldOpen && card.hasAttribute('hx-get')) {
-                    htmx.trigger(card, 'toggle');
+                    // Apply open state synchronously in afterSwap (before the
+                    // scroll offset is measured), but issue htmx's lazy load
+                    // only after htmx settled the swap.
+                    if (triggerNow) htmx.trigger(card, 'toggle');
+                    else pendingCardLoads.push(card);
                 }
             });
         } catch (e) {
             // Never let a card-restore failure take down the thread swap.
             if (window.console && console.error) console.error('restoreOpenCards failed:', e);
         }
+    }
+
+    function flushPendingCardLoads() {
+        var cards = pendingCardLoads;
+        pendingCardLoads = [];
+        if (!window.htmx) return;
+        cards.forEach(function (card) {
+            if (!card.isConnected || !card.open || !card.hasAttribute('hx-get')) return;
+            try { htmx.trigger(card, 'toggle'); } catch (err) { /* ignore */ }
+        });
     }
 
     document.addEventListener('htmx:beforeSwap', function (evt) {
@@ -535,30 +849,19 @@
         }
     });
 
-    document.addEventListener('htmx:beforeRequest', function (evt) {
-        var el = threadEl();
-        if (!el) return;
-        var trigger = evt.detail && evt.detail.elt;
-        var wrapper = threadWrapper();
-        var inThread = trigger === el || trigger === wrapper
-            || (trigger && el.contains(trigger))
-            || (wrapper && trigger && wrapper.contains(trigger))
-            || !!(trigger && chatThreadComponent(trigger));
-        if (inThread) {
-            // Never yank a reader who is selecting text or has scrolled up.
-            var selection = window.getSelection ? String(window.getSelection()) : '';
-            wasNearBottom = !selection && nearBottom(el);
-        }
-    });
-
     document.addEventListener('htmx:afterSwap', function (evt) {
-        if (!isThreadAreaSwap(evt)) return;
-        var el = threadEl();
-        // Older-page requests keep the reader anchored at the seam; the
-        // dedicated preservation block below adjusts the scroll offset.
-        if (el && wasNearBottom && !isOlderPaging(evt)) {
-            scheduleScrollToBottom();
+        var detail = evt.detail || {};
+        var target = detail.target;
+        var elt = detail.elt;
+        var capture = (target && target._agentoneThreadCapture)
+            || (elt && elt._agentoneThreadCapture)
+            || (isThreadAreaSwap(evt) ? activeThreadSwapCapture : null);
+        if (target) delete target._agentoneThreadCapture;
+        if (elt && elt !== target) delete elt._agentoneThreadCapture;
+        if (capture && capture === activeThreadSwapCapture) {
+            activeThreadSwapCapture = null;
         }
+        if (capture) restoreThreadScroll(capture);
     });
 
     // Restore only after htmx finished settling: requests triggered from
@@ -628,11 +931,7 @@
     document.addEventListener('htmx:afterSettle', function (evt) {
         if (isThreadAreaSwap(evt)) {
             var el = threadEl();
-            if (el) restoreOpenCards(el);
-            // Placeholder-loaded thread (e.g. boosted nav) appears after settle;
-            // ensure we land at the bottom on first render when appropriate.
-            // Older-page swaps keep their seam anchor instead.
-            if (el && wasNearBottom && !isOlderPaging(evt)) scheduleScrollToBottom();
+            if (el) restoreOpenCards(el, false);
             // After a self-swap (incl. outerHTML), evt.target can be the detached
             // node; scan the live thread/wrapper too so placeholders actually load.
             ensureComponentPlaceholders(el || threadWrapper() || document);
@@ -646,6 +945,7 @@
         // live document so newly inserted placeholders (e.g. thread children after a
         // reset/refetch) get their load requests.
         ensureComponentPlaceholders(document);
+        flushPendingCardLoads();
     });
 
     document.addEventListener('htmx:sseError', function () {
@@ -657,7 +957,24 @@
     });
 
     document.addEventListener('DOMContentLoaded', function () {
-        scrollToBottom(threadEl());
+        var thread = threadEl();
+        if (thread) {
+            bindThreadScroller(thread);
+            var state = threadState(thread);
+            var hasAround;
+            try {
+                hasAround = new URLSearchParams(window.location.search).get('around');
+            } catch (err) {
+                hasAround = null;
+            }
+            if (hasAround) {
+                // restoreAroundScroll() below owns the initial jump.
+                state.follow = false;
+            } else {
+                state.follow = true;
+                scrollThreadToBottom(thread);
+            }
+        }
         markActiveRows();
         ensureComponentPlaceholders(document);
         var ta = document.querySelector('.composer-chat-message');
@@ -1631,6 +1948,7 @@
                 if (target && thread) {
                     var top = target.getBoundingClientRect().top
                         - thread.getBoundingClientRect().top + thread.scrollTop;
+                    stopFollowing(thread);
                     thread.scrollTo({ top: top, behavior: 'smooth' });
                     return;
                 }
@@ -1650,11 +1968,14 @@
         if (!thread || !target) return false;
         var top = target.getBoundingClientRect().top
             - thread.getBoundingClientRect().top + thread.scrollTop;
-        thread.scrollTop = top;
+        var state = threadState(thread);
+        state.follow = false;
+        setThreadScrollTop(thread, top);
         pendingAround = null;
         // A later settle can queue another bottom-scroll; keep suppressing it
         // until this navigation has fully settled.
         aroundHoldUntil = Date.now() + 2500;
+        rememberAnchor(thread);
         return true;
     }
 
@@ -1759,9 +2080,18 @@
         // leak into it.
         openedThreadCards.clear();
         closedThreadCards.clear();
+        pendingCardLoads = [];
         pendingAround = null;
         aroundHoldUntil = 0;
-        scrollToBottom(threadEl());
+        var thread = threadEl();
+        if (thread) {
+            bindThreadScroller(thread);
+            var state = threadState(thread);
+            state.follow = true;
+            state.anchorKey = '';
+            state.anchorOffset = 0;
+            scrollThreadToBottom(thread);
+        }
         var detail = evt && evt.detail || {};
         var pathInfo = detail.pathInfo || {};
         restoreAroundScroll(pathInfo.requestPath || pathInfo.finalRequestPath);
@@ -2304,56 +2634,6 @@
                 if (positions[i].atBottom) els[i].scrollTop = els[i].scrollHeight;
                 else els[i].scrollTop = positions[i].top;
             }
-        }, 0);
-    });
-})();
-
-// Preserve #thread scroll position across htmx swaps of the chat-thread
-// component.  The component is replaced wholesale on new messages, which would
-// otherwise reset the scroll container to the top.
-(function () {
-    'use strict';
-    var saved = null;
-    var savedHeight = 0;
-    var wasAtBottom = false;
-    var olderPaging = false;
-    function threadEl() {
-        return document.querySelector("[data-component='chat-thread'] #thread")
-            || document.querySelector('#thread');
-    }
-    document.addEventListener('htmx:beforeSwap', function (evt) {
-        var elt = evt && evt.detail && evt.detail.elt;
-        olderPaging = !!(elt && elt.closest && elt.closest('.webui-load-older'));
-        var el = threadEl();
-        if (el) {
-            saved = el.scrollTop;
-            savedHeight = el.scrollHeight;
-            wasAtBottom = (el.scrollHeight - el.scrollTop - el.clientHeight) < 40;
-        }
-    });
-    document.addEventListener('htmx:afterSwap', function () {
-        window.setTimeout(function () {
-            var el = threadEl();
-            if (el) {
-                if (olderPaging) {
-                    // A page of history was inserted above the seam.  Move the
-                    // scroll offset down by exactly the inserted height so the
-                    // content that was on screen before stays put, then pull it
-                    // back a little so the faded seam is visible at the top.
-                    var delta = el.scrollHeight - savedHeight;
-                    var seam = el.querySelector('.webui-load-older-seam');
-                    var reveal = seam ? seam.offsetHeight + 10 : 0;
-                    el.scrollTop = Math.max(0, (saved || 0) + Math.max(delta, 0) - reveal);
-                } else if (wasAtBottom) {
-                    el.scrollTop = el.scrollHeight;
-                } else if (saved !== null) {
-                    el.scrollTop = saved;
-                }
-            }
-            saved = null;
-            savedHeight = 0;
-            wasAtBottom = false;
-            olderPaging = false;
         }, 0);
     });
 })();

@@ -6,7 +6,9 @@
 {% component "chat-header" session.pk %}
 <div class="webui-chat-body{% if panel_tab %} panel-open{% endif %}" id="chat-body">
     <div class="webui-chat-column">
-        {% component "chat-thread" session.pk around=request.GET.around %}
+        <div id="thread" class="messages">
+            {% component "chat-thread" session.pk around=request.GET.around %}
+        </div>
         {% component "chat-toc" session.pk %}
         {% component "chat-composer" session.pk %}
     </div>
