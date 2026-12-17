@@ -3499,7 +3499,7 @@ main.main.showing-logs > #mainLogs{display:flex;}
 .main-view-title{font-size:18px;font-weight:600;letter-spacing:-.01em;color:var(--text);line-height:1.3;flex:1 1 auto;min-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .main-view-actions{display:flex;align-items:center;gap:4px;flex-shrink:0;}
 .main-view-body{flex:1;min-height:0;overflow-y:auto;padding:24px 32px;}
-.main-view-content{max-width:960px;margin:0 auto;width:100%;}
+.main-view-content{/*max-width:960px;*/margin:0 auto;width:100%;}
 .main-view-empty{
   flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:12px;padding:40px 24px;color:var(--muted);text-align:center;
@@ -4742,20 +4742,28 @@ textarea.ws-current-input{resize:vertical;line-height:1.5;}
 .flow-edge-marker-map{fill:var(--info);}
 .flow-edge-marker-when{fill:var(--warning);}
 .flow-edge-marker-needs{fill:var(--muted);}
-.flow-definition-graph-layers{overflow:visible;}
-.flow-definition-graph-layer{flex:1 1 0;min-width:148px;justify-content:center;}
+.flow-definition-graph-layers{overflow:visible;width:max-content;min-width:100%;}
+.flow-definition-graph-layer{flex:1 1 210px;min-width:210px;justify-content:center;}
 .flow-definition-graph .flow-arrow{flex:0 0 18px;text-align:center;}
-.flow-graph-node{min-width:0;width:100%;}
+.flow-graph-node{min-width:190px;width:100%;}
 .flow-graph-node>*{min-width:0;}
-.flow-graph-node-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.flow-graph-node-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 .flow-graph-node-gate{border-style:dashed;}
 .flow-graph-node-missing{border-color:var(--error);}
-.flow-graph-node-title{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;}
+.flow-graph-node-title{font-size:12px;line-height:1.35;color:var(--muted);}
 .flow-graph-node-state{font-weight:650;}
 .flow-graph-node-state-ok{color:var(--success);}
 .flow-graph-node-state-error{color:var(--error);}
 .flow-graph-node-state-warning{color:var(--warning);}
 .flow-graph-node-flags,.flow-graph-node-deps{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;}
+.flow-graph-flag-needs{border-color:color-mix(in srgb,var(--warning) 55%,transparent);background:color-mix(in srgb,var(--warning) 12%,transparent);color:var(--text);font-weight:650;}
+.flow-graph-node-io{display:flex;flex-wrap:nowrap;gap:10px;margin-top:8px;padding-top:6px;border-top:1px solid var(--border-subtle);}
+.flow-graph-node-io-side{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.flow-graph-node-io-inputs{flex:1 1 auto;align-items:flex-start;}
+.flow-graph-node-io-outputs{flex:0 1 auto;align-items:flex-end;}
+.flow-graph-node-io .flow-graph-flag{max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+.flow-graph-node-options{display:flex;flex-direction:column;gap:3px;margin-top:5px;align-items:flex-start;}
+.flow-graph-node-options .flow-graph-flag{border-color:color-mix(in srgb,var(--info) 45%,transparent);background:color-mix(in srgb,var(--info) 10%,transparent);color:var(--text);max-width:100%;overflow:hidden;text-overflow:ellipsis;}
 .flow-graph-flag,.flow-graph-dep{font-size:10px;font-weight:600;line-height:1.5;padding:1px 6px;border-radius:999px;background:var(--surface);border:1px solid var(--border-subtle);color:var(--muted);white-space:nowrap;}
 .flow-graph-flag-when{border-color:var(--warning);color:var(--warning);}
 .flow-graph-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;color:var(--muted);padding:2px 0 8px;}
