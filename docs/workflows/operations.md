@@ -227,9 +227,17 @@ call (auto-await) or use `call.get_result()`.
 Two LLM-facing tools share the engine:
 
 - `workflow(action=..., ...)` is the unified management tool:
-  `list`, `start`, `stop`, `show`, `result`, `validate` and `settings`
-  (see the tool docstring for arguments). It refuses to start a definition that
-  already has an active run, and reads results only from ended runs.
+  `list`, `start`, `stop`, `show`, `result`, `validate`,
+  `set_workflow_root` and `get_workflow_root` (see the tool docstring for
+  arguments). It refuses to start a definition that already has an active run,
+  and reads results only from ended runs. `start` runs the definition in the
+  **calling session** (like `workflow_run`), so the run uses that session's
+  model, routing policy, workspace and settings instead of a fresh
+  `WORKFLOW_RUN` session. It also delivers a completion notice to the calling
+  session: the internal `workflow_notify` task depends on the run's root call
+  and posts a `SYSTEM_NOTICE` once the run ends, including when it is stopped.
+  Delivery steers by default (the notice joins a live turn's history); an idle
+  session gets a parked `process_turn` instead.
 - `workflow_run(task=..., **inputs)` starts a definition and returns its call,
   so auto-await resolves the run in the same turn.
 
@@ -344,6 +352,7 @@ Helper tasks (global, internal, not LLM-callable except `workflow_run`):
   workflow_parse.py     # coerce a body result into declared outputs
   workflow_collect.py   # workflow outputs, failed_steps, step_counts
   workflow_gate.py      # HALTED_APPROVAL -> decision/comment
+  workflow_notify.py    # post a completion notice into the calling session
 ```
 
 Core touch points:

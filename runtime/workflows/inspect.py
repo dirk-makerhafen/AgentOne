@@ -132,12 +132,108 @@ def _result_json(call) -> dict[str, Any] | None:
     return value if isinstance(value, dict) and "ok" in value else None
 
 
-def _error_of(result: dict[str, Any] | None, call) -> str | None:
+def _error_of(result: dict[str, Any] | None, call, children: dict | None = None) -> str | None:
+    if status_of(call) != "failed":
+        return None
     if result and result.get("error"):
         return str(result["error"])
-    if status_of(call) == "failed":
-        return "failed"
+    return call_error(call, children=children) or "failed"
+
+
+def call_error(call, *, children: dict | None = None, max_visits: int = 500) -> str | None:
+    """Best-effort real error text for a failed call and its subtree.
+
+    A failing call often only stores a reference to the call it was waiting
+    on, and the actual exception sits further down (a child call's
+    ``result_json`` or a failed ``Response.error_message`` in a delegated
+    session).  Follow result references *and* the call's descendants, collect
+    the sessions they touch, and return the first concrete error instead of
+    the unhelpful ``"failed"``.
+    """
+    from server.models.queries.response import Response, ResponseStatus
+    from server.models.tasks.agent_task_call import AgentTaskCall
+
+    seen: set[int] = set()
+    sessions: list[int] = []
+    visits = 0
+    queue = [call]
+
+    def enqueue_session(session_pk: int) -> None:
+        sessions.append(session_pk)
+        queue.extend(
+            AgentTaskCall.objects.filter(session_id=session_pk).order_by("pk")[:100]
+        )
+
+    while queue and visits < max_visits:
+        current = queue.pop(0)
+        if current is None or current.pk in seen:
+            continue
+        seen.add(current.pk)
+        visits += 1
+        if current.session_id:
+            sessions.append(current.session_id)
+        arguments = current.carguments_json if isinstance(current.carguments_json, dict) else {}
+        child_session = arguments.get("child_session_pk")
+        if child_session:
+            enqueue_session(int(child_session))
+        try:
+            value = current.taskcall_result_run.result_json
+        except AttributeError:
+            value = None
+        found = _error_in(value)
+        if found:
+            return found
+        for ref in _reference_pks(value):
+            child = AgentTaskCall.objects.filter(pk=ref).first()
+            if child is not None:
+                queue.append(child)
+        queue.extend((children or {}).get(current.pk, []))
+
+    for session_pk in dict.fromkeys(sessions):
+        response = (
+            Response.objects.filter(session_id=session_pk, status=ResponseStatus.FAILURE)
+            .exclude(error_message="")
+            .order_by("-pk")
+            .first()
+        )
+        if response is not None and response.error_message:
+            kind = response.error_type or "error"
+            return f"{kind}: {response.error_message}"
     return None
+
+
+def _error_in(value: Any) -> str | None:
+    """First ``exception``/``error`` string inside a result value."""
+    if isinstance(value, dict):
+        for key in ("exception", "error"):
+            item = value.get(key)
+            if item:
+                return item if isinstance(item, str) else str(item)
+        for item in value.values():
+            found = _error_in(item)
+            if found:
+                return found
+    elif isinstance(value, list):
+        for item in value:
+            found = _error_in(item)
+            if found:
+                return found
+    return None
+
+
+def _reference_pks(value: Any) -> list[int]:
+    """AgentTaskCall pks referenced by a serialised result."""
+    found: list[int] = []
+    if isinstance(value, dict):
+        if value.get("_type") == "AgentTaskCall" and isinstance(value.get("pk"), int):
+            found.append(value["pk"])
+        else:
+            for item in value.values():
+                found.extend(_reference_pks(item))
+    elif isinstance(value, list):
+        for item in value:
+            found.extend(_reference_pks(item))
+    return found
 
 
 def _gate_view(call) -> GateView:
@@ -203,17 +299,24 @@ def _steps(root, children: dict[int, list]) -> list[StepView]:
                             index=index,
                             status=status_of(body),
                             result=item_result,
-                            error=_error_of(item_result, body),
+                            error=_error_of(item_result, body, children),
                         )
                     )
                 elif view.result is None:
                     view.result = item_result
-                    view.error = _error_of(item_result, body)
+                    view.error = _error_of(item_result, body, children)
                     view.child_session_pk = _child_session(body, children)
             if is_map:
                 view.result = _map_result(view.items)
                 if view.items and any(item.status == "failed" for item in view.items):
                     view.status = "failed"
+                errors = [
+                    f"item {item.index}: {item.error}"
+                    for item in view.items
+                    if item.error
+                ]
+                if errors:
+                    view.error = "; ".join(errors[:3])
                 if not bodies and view.status == "done":
                     view.result = {"ok": True, "outputs": {"result": []}}
         steps.append(view)

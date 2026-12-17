@@ -10,7 +10,11 @@ Actions
     Top-level definitions (like the Flows UI), or every definition below a
     given path when one is passed.
 ``start``
-    Start a run.  Refuses when the definition already has an active run.
+    Start a run in the calling session (like ``workflow_run``), so the run
+    uses this session's model, routing, workspace and settings.  Refuses when
+    the definition already has an active run.  A completion notice is steered
+    into the calling session when the run ends (success, failure or stop); an
+    idle session gets a fresh turn instead.
 ``stop``
     Stop the active run(s) of a definition, or one explicit ``run_id``.
 ``show``
@@ -181,7 +185,7 @@ def _list_under(roots: list[Any], prefix: str) -> list[dict]:
 # ---------------------------------------------------------------------------
 
 def _start_action(session: Session, definition: str, inputs: dict[str, Any]) -> tuple[bool, dict]:
-    from runtime.workflows import runs
+    from runtime.workflows.dispatch import invoke_task
 
     info = _find_info(session, definition)
     canonical = info.id
@@ -192,20 +196,47 @@ def _start_action(session: Session, definition: str, inputs: dict[str, Any]) -> 
             "active_runs": [_call_row(call) for call in active],
         }
 
+    # Run in the calling session, exactly like ``workflow_run``: the run then
+    # uses this session's model/routing policy, workspace and settings instead
+    # of a fresh WORKFLOW_RUN session with its own (possibly empty) model.
     target = _start_target(session, canonical)
-    call = runs.start_run(
-        target,
-        inputs,
-        workspace=getattr(session, "workspace", None),
-        project=_project_of(session),
-    )
+    call = invoke_task(target, session=session, **inputs)
+    notice = _schedule_notification(session, canonical, call)
     return True, {
         "definition": canonical,
         "path": str(info.folder),
         "run_id": call.pk,
-        "session_id": call.session_id,
         "status": "started",
+        "notification_call_id": notice.pk if notice is not None else None,
     }
+
+
+def _schedule_notification(session: Session, definition: str, root_call: Any):
+    """Queue a completion notice in the caller session, tied to *root_call*.
+
+    The notice call takes the workflow root as an argument reference, so it
+    runs only after the run ends (``__on_ref_failure__: wait`` keeps it alive
+    for failed/stopped runs too).  Returns ``None`` when the internal task is
+    not registered.
+    """
+    from runtime.workflows import dispatch, registry
+
+    tdv = registry.internal_task_version("workflow_notify")
+    if tdv is None:
+        return None
+    return dispatch.dispatch_pinned(
+        tdv,
+        session=session,
+        task_id=f"workflow_notify:{root_call.pk}",
+        inputs={
+            "workflow": definition,
+            "run_id": root_call.pk,
+            "result": root_call,
+            "__on_ref_failure__": "wait",
+            "start_turn": True,
+        },
+        reuse_ended=False,
+    )
 
 
 def _start_target(session: Session, definition: str) -> str:
@@ -220,6 +251,7 @@ def _start_target(session: Session, definition: str) -> str:
 
 def _stop_action(session: Session, definition: str, run_id: int) -> tuple[bool, dict]:
     from server.models.enums.task_enums import TaskCallStatus
+    from server.models.tasks.agent_task_call import AgentTaskCall
     from runtime.workflows import runs
 
     if run_id:
@@ -243,8 +275,39 @@ def _stop_action(session: Session, definition: str, run_id: int) -> tuple[bool, 
     for root in targets:
         if root.status == TaskCallStatus.ENDED:
             continue
-        cancelled = runs.stop_run(root)
-        stopped.append({"run_id": root.pk, "cancelled_calls": cancelled})
+        if root.session_id == session.model.pk:
+            # The run lives in the calling session (the unified tool's start
+            # path).  Stopping the whole session would kill the caller's turn,
+            # so end the run root first (reads as stopped, not failed) and then
+            # cancel only its descendants.
+            from django.utils import timezone
+
+            from server.models.enums.task_enums import TaskCallStatusDetail
+            from runtime.tasks.call_scheduler import CallScheduler
+            from runtime.workflows import runs as run_helpers
+
+            in_tree = AgentTaskCall.objects.filter(
+                session_root_task_id=root.pk
+            ).exclude(status=TaskCallStatus.ENDED).count()
+            AgentTaskCall.atomic_update_by_pk(
+                root.pk,
+                expect={
+                    "status__in": [
+                        TaskCallStatus.NEW,
+                        TaskCallStatus.WAITING,
+                        TaskCallStatus.ACTIVE,
+                    ]
+                },
+                status=TaskCallStatus.ENDED,
+                status_detail=TaskCallStatusDetail.ENDED_STOPPED,
+                ended_at=timezone.now(),
+            )
+            CallScheduler.cancel_root_tasktree(root.pk)
+            run_helpers._release_argument_dependents(root.pk)  # pylint: disable=protected-access
+            stopped.append({"run_id": root.pk, "cancelled_calls": in_tree})
+        else:
+            cancelled = runs.stop_run(root)
+            stopped.append({"run_id": root.pk, "cancelled_calls": cancelled})
     if not stopped:
         return False, {"error": "nothing to stop: the run(s) already ended"}
     return True, {"stopped": stopped}
@@ -319,7 +382,6 @@ def _result_action(session: Session, definition: str, run_id: int) -> tuple[bool
     return True, {
         "run_id": root.pk,
         "definition": root.task_definition.name,
-        "session_id": root.session_id,
         "status": view.status if view is not None else str(root.status_detail),
         "ok": bool(payload.get("ok")),
         "outputs": payload.get("outputs"),
@@ -594,7 +656,6 @@ def _call_row(call: Any) -> dict:
     return {
         "run_id": call.pk,
         "definition": call.task_definition.name if call.task_definition_id else "",
-        "session_id": call.session_id,
         "status": detail_status(call.status_detail),
         "status_detail": str(call.status_detail),
         "active": call.status != TaskCallStatus.ENDED,
@@ -618,7 +679,6 @@ def _run_detail(view: Any) -> dict:
         "description": view.description,
         "status": view.status,
         "paused": view.paused,
-        "session_id": view.session_pk,
         "created_at": _text(view.created_at),
         "ended_at": _text(view.ended_at),
         "inputs": view.inputs,
@@ -691,13 +751,6 @@ def _merge_inputs(inputs: Any, extra: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("inputs must be an object or a JSON object string")
     merged.update(extra)
     return merged
-
-
-def _project_of(session: Session):
-    try:
-        return session.get_project()
-    except Exception:  # pylint: disable=broad-exception-caught
-        return None
 
 
 def _is_definition_folder(folder: Path) -> bool:

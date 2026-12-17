@@ -35,5 +35,10 @@ tasks:
     function: workflow_gate
     bound: True
     max_retries: 0
+  - name: workflow_notify
+    file: workflow_notify.py
+    function: workflow_notify
+    bound: True
+    max_retries: 0
 ---
 Internal workflow engine helpers.

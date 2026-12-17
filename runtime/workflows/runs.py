@@ -131,7 +131,37 @@ def stop_run(root_call) -> int:
     stopped = 0
     for model in sessions:
         stopped += model.get_runtime().stop_generation()
+    _release_argument_dependents(root_call.pk)
     return stopped
+
+
+def _release_argument_dependents(call_pk: int) -> None:
+    """Wake calls whose arguments referenced a run that was stopped directly.
+
+    ``stop_run`` ends the root with an atomic update instead of the normal
+    ``_on_taskcall_ended`` path, so dependents (e.g. the completion notice of
+    the unified workflow tool) would otherwise stay ``WAITING_DEPENDENCY``
+    forever.  Policy ``wait`` callers ignore the failure and run normally.
+    """
+    from server.models.enums.task_enums import TaskCallStatusDetail
+    from server.models.tasks.agent_task_call import AgentTaskCall
+    from runtime.tasks.call_scheduler import CallScheduler
+
+    dependent_ids = AgentTaskCall.objects.filter(
+        taskcall_arg_references__pk=call_pk,
+        status_detail=TaskCallStatusDetail.WAITING_DEPENDENCY,
+    ).values_list("pk", flat=True)
+    if not dependent_ids:
+        return
+    from server.tasks.task_dispatcher import celery_delay
+
+    for dependent_id in dependent_ids:
+        celery_delay(
+            CallScheduler.on_arg_reference_task_ended,
+            dependent_id,
+            0,
+            TaskCallStatusDetail.ENDED_STOPPED,
+        )
 
 
 def rerun(root_call):
