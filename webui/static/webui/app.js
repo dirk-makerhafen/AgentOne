@@ -218,20 +218,7 @@
         };
     }
 
-    document.addEventListener('htmx:beforeRequest', function (evt) {
-        var elt = evt.detail && evt.detail.elt;
-        if (!elt || !elt.id) return;
-        if (!sseInFlight[elt.id]) sseInFlightSince[elt.id] = Date.now();
-        sseInFlight[elt.id] = (sseInFlight[elt.id] || 0) + 1;
-    });
-
-    document.addEventListener('htmx:afterRequest', function (evt) {
-        var elt = evt.detail && evt.detail.elt;
-        if (!elt) return;
-        // The beforeSwap guard below hides the target id during outerHTML
-        // swaps; afterRequest may run while it is hidden.
-        var id = elt.id || elt._hxOrigId;
-        if (!id) return;
+    function sseRelease(id) {
         if (sseInFlight[id]) {
             sseInFlight[id] = Math.max(0, sseInFlight[id] - 1);
             if (!sseInFlight[id]) delete sseInFlightSince[id];
@@ -247,6 +234,39 @@
             var current = document.getElementById(id);
             if (current && window.htmx) htmx.trigger(current, triggerName);
         }, 250);
+    }
+
+    document.addEventListener('htmx:beforeRequest', function (evt) {
+        var detail = evt.detail || {};
+        var elt = detail.elt;
+        if (!elt || !elt.id) return;
+        // A request cancelled by the detached-target guard below never fires
+        // afterRequest; counting it would suppress the element for
+        // SSE_INFLIGHT_MAX_MS.  That guard prevents it right after this
+        // listener runs, so mirror its condition here.
+        var target = detail.target;
+        if (target && target.isConnected === false) {
+            delete sseArmedAt[elt.id];
+            return;
+        }
+        var id = elt.id;
+        if (!sseInFlight[id]) sseInFlightSince[id] = Date.now();
+        sseInFlight[id] = (sseInFlight[id] || 0) + 1;
+        // htmx dispatches the completion event on the requesting element
+        // itself.  After an outerHTML self-refresh that node has already been
+        // swapped out and detached, so a document listener only sees htmx's
+        // follow-up event re-fired on the nearest connected ancestor -- whose
+        // detail.elt is that ancestor, not the element the counter is keyed
+        // by.  Listening there leaked the in-flight count on every 200
+        // refresh, silencing the element until SSE_INFLIGHT_MAX_MS expired.
+        // Listen on the element directly and ignore afterRequest events
+        // bubbling up from controls nested inside it.
+        var done = function (afterEvt) {
+            if (afterEvt && afterEvt.target && afterEvt.target !== elt) return;
+            elt.removeEventListener('htmx:afterRequest', done);
+            sseRelease(id);
+        };
+        elt.addEventListener('htmx:afterRequest', done);
     });
 
     function autoGrow(el) {
