@@ -322,6 +322,9 @@ def definition_graph(
                 "can_expand": False,
                 "deps": [],
                 "dep_chips": [],
+                "input_rows": [],
+                "output_rows": [],
+                "needs_title": "",
             }
             nodes[qid] = node
             sub = _load_workflow_target(row) if step.kind == "workflow" else None
@@ -348,6 +351,32 @@ def definition_graph(
 
         for step in defn.steps:
             rep = reps[step.id]
+            # IO columns for the node: explicit needs (rendered as one special
+            # entry above the data inputs), the step's input bindings with
+            # their source steps, and the target's declared outputs.
+            node = nodes[f"{prefix}{step.id}"]
+            row_card = (rows_by_id.get(step.id) or {}).get("card") or {}
+            card_outputs = row_card.get("outputs") or []
+            if step.kind == "gate":
+                card_outputs = [
+                    {"name": "decision", "type": "str"},
+                    {"name": "comment", "type": "str"},
+                ]
+            node["output_rows"] = [
+                {"name": str(out.get("name") or ""), "type": str(out.get("type") or "")}
+                for out in card_outputs
+                if out.get("name")
+            ]
+            node["input_rows"] = [
+                {
+                    "name": name,
+                    "value": text_of(value, 200),
+                    "from_label": ", ".join(sorted(_referenced_steps(value))),
+                    "from_title": ", ".join(f"{prefix}{ref}" for ref in sorted(_referenced_steps(value))),
+                }
+                for name, value in step.inputs.items()
+            ]
+            node["needs_title"] = ", ".join(f"{prefix}{need}" for need in step.needs)
             for dep_id in sorted(deps_by_id.get(step.id, set()) & known):
                 kinds = _edge_kinds(defn, step, dep_id)
                 for src in reps[dep_id]["exits"]:

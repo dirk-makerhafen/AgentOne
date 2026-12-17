@@ -502,6 +502,8 @@ steps:
   - id: inner2
     task: demo/leaf
     needs: [inner]
+    retry:
+      attempts: 2
     inputs:
       word: "{{ steps.inner.output }}"
 ```
@@ -542,7 +544,7 @@ steps:
         ).content.decode()
 
         self.assertIn('data-node-id="mid"', body)
-        self.assertIn("sub-workflow", body)
+        self.assertNotIn(">sub-workflow<", body)
         self.assertNotIn('data-node-id="mid/inner"', body)
         self.assertIn('aria-current="true">1<', body)
         # Nothing expanded at depth 1, so no group boxes.
@@ -573,6 +575,30 @@ steps:
         self.assertIn('"label": "mid"', body)
         self.assertIn('"target": "demo/mid"', body)
         self.assertIn('"mid/inner2"', body)
+        # IO as flag pills, inputs left (needs first, specially coloured)
+        # and outputs right; no per-dep chips.
+        self.assertIn('class="flow-graph-flag flow-graph-flag-needs"', body)
+        self.assertIn("needs: mid", body)
+        # Input pills show only the name; the binding (source step) is in the tooltip.
+        self.assertIn(">word<", body)
+        self.assertIn("steps.inner.output", body)
+        self.assertNotIn("word ← inner", body)
+        self.assertIn(">→ result<", body)
+        self.assertIn('flow-graph-node-io-inputs', body)
+        self.assertIn('flow-graph-node-io-outputs', body)
+        self.assertLess(
+            body.index('flow-graph-node-io-inputs'),
+            body.index('flow-graph-node-io-outputs'),
+        )
+        self.assertNotIn('class="flow-graph-dep"', body)
+        # Options (map/when/retry/…) sit above the IO flags, in their own
+        # stacked container below the target — not mixed into inputs/outputs.
+        self.assertIn('flow-graph-node-options', body)
+        self.assertIn("retry ×2", body)
+        options_at = body.index('flow-graph-node-options')
+        retry_at = body.index("retry ×2")
+        self.assertLess(options_at, retry_at)
+        self.assertLess(retry_at, body.index('flow-graph-node-io-inputs', retry_at))
 
     def test_task_definition_has_no_graph_mode(self):
         self.define_record()
