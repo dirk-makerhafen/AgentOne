@@ -11,6 +11,8 @@ resolved back through the task-call argument machinery.
 """
 from __future__ import annotations
 
+import csv
+import io
 import json
 from typing import Any, Iterable
 
@@ -19,6 +21,12 @@ LIST_TYPES = ("list[path]", "list[str]")
 ALL_TYPES = SCALAR_TYPES + LIST_TYPES + ("none",)
 #: ``none`` only makes sense for the single ``output`` form.
 OUTPUT_TYPES = SCALAR_TYPES + LIST_TYPES
+
+#: How raw result text is mapped onto the declared outputs (``parser:``).
+#: ``auto``/``json`` keep the historical behaviour (single output parsed by
+#: its type, named outputs as a JSON object); ``lines`` and ``csv`` map
+#: positional text onto named outputs without requiring JSON.
+PARSER_FORMATS = ("auto", "json", "lines", "csv")
 
 _LIST_ITEM_TYPES = {"list[path]": "path", "list[str]": "str"}
 
@@ -146,28 +154,72 @@ def coerce(value: Any, type_name: str) -> Any:
     return [coerce(item, element) for item in value]
 
 
-def parse_single(text: str, type_name: str) -> Any:
+def _spec_parts(spec: Any) -> tuple[str, tuple[str, ...]]:
+    """Normalise an output spec to ``(type, allowed values)``.
+
+    Accepts the historical plain type string, a ``(type, values)`` tuple, or
+    the ``{"type": ..., "values": [...]}`` payload the engine passes to the
+    parse stage.
+    """
+    if spec is None:
+        return "", ()
+    if isinstance(spec, str):
+        return spec, ()
+    if isinstance(spec, dict):
+        raw_values = spec.get("values") or ()
+        return str(spec.get("type") or ""), tuple(str(value) for value in raw_values)
+    if isinstance(spec, (list, tuple)) and spec:
+        raw_values = spec[1] if len(spec) > 1 else ()
+        return str(spec[0]), tuple(str(value) for value in (raw_values or ()))
+    return str(spec), ()
+
+
+def _check_values(value: Any, values: tuple[str, ...], where: str) -> Any:
+    """Validate *value* against an declared ``values:`` enum.
+
+    Matching is case-insensitive and the canonical declared spelling is
+    returned, so ``Erledigt`` parses to the declared ``erledigt``.
+    """
+    if not values:
+        return value
+    if isinstance(value, list):
+        return [_check_values(item, values, where) for item in value]
+    text = value if isinstance(value, str) else str(value)
+    for allowed in values:
+        if text.casefold() == allowed.casefold():
+            return allowed
+    raise TypeMismatch(
+        f"{where}: expected one of {', '.join(values)}, got {text!r}"
+    )
+
+
+def parse_single(text: str, type_name: str, values: tuple[str, ...] = ()) -> Any:
     """Parse raw stdout/LLM text into the single declared output type."""
     if type_name == "none":
         return None
     if type_name == "str":
-        return strip_code_fence(text).strip()
-    if type_name == "path":
-        return strip_code_fence(text).strip()
-    if type_name == "json":
-        return parse_json(text)
-    if type_name == "int":
-        return coerce(strip_code_fence(text), "int")
-    if type_name == "bool":
-        return coerce(strip_code_fence(text), "bool")
-    # list[...] — a JSON array wins, otherwise one trimmed line per item.
-    cleaned = strip_code_fence(text)
-    if cleaned.startswith("["):
-        return coerce(parse_json(cleaned), type_name)
-    return coerce(_line_items(text), type_name)
+        result: Any = strip_code_fence(text).strip()
+    elif type_name == "path":
+        result = strip_code_fence(text).strip()
+    elif type_name == "json":
+        result = parse_json(text)
+    elif type_name == "int":
+        result = coerce(strip_code_fence(text), "int")
+    elif type_name == "bool":
+        result = coerce(strip_code_fence(text), "bool")
+    elif type_name in LIST_TYPES:
+        # list[...] — a JSON array wins, otherwise one trimmed line per item.
+        cleaned = strip_code_fence(text)
+        if cleaned.startswith("["):
+            result = coerce(parse_json(cleaned), type_name)
+        else:
+            result = coerce(_line_items(text), type_name)
+    else:
+        raise TypeMismatch(f"unknown type {type_name!r}")
+    return _check_values(result, values, "output")
 
 
-def parse_named(text: str, outputs: dict[str, str]) -> dict[str, Any]:
+def parse_named(text: str, outputs: dict[str, Any]) -> dict[str, Any]:
     """Parse raw text into the declared named outputs.
 
     The text must be a JSON object with exactly the declared keys; ``json``
@@ -182,7 +234,153 @@ def parse_named(text: str, outputs: dict[str, str]) -> dict[str, Any]:
         raise TypeMismatch(f"missing output key(s): {', '.join(sorted(missing))}")
     if extra:
         raise TypeMismatch(f"unexpected output key(s): {', '.join(sorted(extra))}")
-    return {name: coerce(data[name], type_name) for name, type_name in outputs.items()}
+    result: dict[str, Any] = {}
+    for name, raw_spec in outputs.items():
+        type_name, values = _spec_parts(raw_spec)
+        result[name] = _check_values(coerce(data[name], type_name), values, name)
+    return result
+
+
+def _clean_line(line: str) -> str:
+    return line.strip().strip("`").strip()
+
+
+def parse_lines(text: str, outputs: dict[str, Any]) -> dict[str, Any]:
+    """Map positional lines onto the named outputs, in declaration order.
+
+    Every scalar output consumes exactly one line; a list output (only
+    allowed last) consumes all remaining lines, possibly none. Blank lines
+    and one surrounding code fence are normalised away first, and each
+    line is trimmed of surrounding whitespace/backticks.
+    """
+    specs = [(name, _spec_parts(raw)) for name, raw in outputs.items()]
+    if not specs:
+        raise TypeMismatch("lines parser: no named outputs declared")
+    for name, (type_name, _values) in specs[:-1]:
+        if type_name in LIST_TYPES:
+            raise TypeMismatch(
+                f"lines parser: list output {name!r} must be the last output"
+            )
+    last_name, (last_type, _last_values) = specs[-1]
+    last_is_list = last_type in LIST_TYPES
+    scalar_count = len(specs) - 1 if last_is_list else len(specs)
+    lines = [
+        cleaned
+        for cleaned in (_clean_line(line) for line in strip_code_fence(text).splitlines())
+        if cleaned
+    ]
+    if len(lines) < scalar_count:
+        expected = ", ".join(name for name, _spec in specs[:scalar_count])
+        raise TypeMismatch(
+            f"lines parser: expected at least {scalar_count} line(s) "
+            f"({expected}), got {len(lines)}"
+        )
+    if not last_is_list and len(lines) != len(specs):
+        expected = ", ".join(name for name, _spec in specs)
+        raise TypeMismatch(
+            f"lines parser: expected exactly {len(specs)} line(s) "
+            f"({expected}), got {len(lines)}"
+        )
+    result: dict[str, Any] = {}
+    for index, (name, (type_name, values)) in enumerate(specs[:scalar_count]):
+        where = f"line {index + 1} ({name})"
+        try:
+            value = parse_single(lines[index], type_name)
+        except TypeMismatch as exc:
+            raise TypeMismatch(f"{where}: {exc}") from exc
+        result[name] = _check_values(value, values, where)
+    if last_is_list:
+        element_type = item_type(last_type) or "str"
+        items: list[Any] = []
+        for offset, line in enumerate(lines[scalar_count:]):
+            where = f"line {scalar_count + offset + 1} ({last_name})"
+            try:
+                item = parse_single(line, element_type)
+            except TypeMismatch as exc:
+                raise TypeMismatch(f"{where}: {exc}") from exc
+            items.append(_check_values(item, _last_values, where))
+        result[last_name] = items
+    return result
+
+
+def parse_csv(text: str, outputs: dict[str, Any]) -> dict[str, Any]:
+    """Map one CSV row onto the named outputs, in declaration order.
+
+    Quoting is honoured (a quoted field may contain commas or newlines);
+    exactly one non-empty row with exactly one field per output is required.
+    List outputs are not supported — use ``lines`` or ``json`` for those.
+    """
+    specs = [(name, _spec_parts(raw)) for name, raw in outputs.items()]
+    if not specs:
+        raise TypeMismatch("csv parser: no named outputs declared")
+    for name, (type_name, _values) in specs:
+        if type_name in LIST_TYPES:
+            raise TypeMismatch(
+                f"csv parser: list output {name!r} is not supported "
+                "(use lines or json)"
+            )
+    cleaned = strip_code_fence(text)
+    rows = [
+        row
+        for row in csv.reader(io.StringIO(cleaned))
+        if any(cell.strip() for cell in row)
+    ]
+    if not rows:
+        raise TypeMismatch("csv parser: expected one row, got none")
+    if len(rows) > 1:
+        raise TypeMismatch(
+            f"csv parser: expected exactly one row, got {len(rows)}"
+        )
+    fields = [_clean_line(field) for field in rows[0]]
+    if len(fields) != len(specs):
+        expected = ", ".join(name for name, _spec in specs)
+        raise TypeMismatch(
+            f"csv parser: expected {len(specs)} field(s) ({expected}), "
+            f"got {len(fields)}: {fields!r}"
+        )
+    result: dict[str, Any] = {}
+    for index, (name, (type_name, values)) in enumerate(specs):
+        where = f"field {index + 1} ({name})"
+        try:
+            value = parse_single(fields[index], type_name)
+        except TypeMismatch as exc:
+            raise TypeMismatch(f"{where}: {exc}") from exc
+        result[name] = _check_values(value, values, where)
+    return result
+
+
+def parse_declared(
+    text: str,
+    *,
+    parser: str = "auto",
+    output: Any = None,
+    outputs: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Parse *text* into the declared outputs using *parser* format.
+
+    ``auto`` and ``json`` keep the historical mapping (named outputs as a
+    JSON object, a single output parsed by its type); ``lines`` and ``csv``
+    map positional text onto the named outputs.
+    """
+    fmt = (parser or "auto").strip().lower()
+    if fmt not in PARSER_FORMATS:
+        raise TypeMismatch(
+            f"unknown output parser {fmt!r} (expected auto, json, lines, csv)"
+        )
+    if fmt in ("lines", "csv"):
+        if output is not None:
+            raise TypeMismatch(
+                f"parser {fmt!r} requires named 'outputs', not a single 'output'"
+            )
+        if not outputs:
+            raise TypeMismatch(f"parser {fmt!r} requires named 'outputs'")
+        return parse_lines(text, outputs) if fmt == "lines" else parse_csv(text, outputs)
+    if outputs:
+        return parse_named(text, outputs)
+    if output is not None:
+        type_name, values = _spec_parts(output)
+        return {"result": parse_single(text, type_name, values)}
+    return {}
 
 
 # ---------------------------------------------------------------------------

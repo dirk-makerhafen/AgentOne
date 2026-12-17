@@ -224,6 +224,42 @@ steps:
             {"succeeded": 3, "failed": 0, "skipped": 0, "cancelled": 0},
         )
 
+    def test_registration_resyncs_stale_time_limit(self):
+        """A TDV minted under the old engine default (300/1800) is resynced
+        to the definition's timeout (default 0) on re-register, because the
+        version commit only hashes the definition files."""
+        self.write_definition(
+            "demo/timed",
+            "task",
+            """
+type: script
+output:
+  type: str
+  description: greeting
+""",
+            'printf "hi\\n"',
+        )
+        call = self.run_definition("demo/timed")
+        tdv_pk = call.task_definition_version_id
+        limit = TaskDefinitionVersion.objects.filter(pk=tdv_pk).values_list(
+            "time_limit", flat=True
+        ).first()
+        self.assertEqual(limit, 0)
+
+        # Simulate a version minted when the default was still 1800.
+        TaskDefinitionVersion.objects.get(pk=tdv_pk).atomic_update(time_limit=1800)
+        limit = TaskDefinitionVersion.objects.filter(pk=tdv_pk).values_list(
+            "time_limit", flat=True
+        ).first()
+        self.assertEqual(limit, 1800)
+
+        second = self.run_definition("demo/timed")
+        self.assertEqual(second.task_definition_version_id, tdv_pk)
+        limit = TaskDefinitionVersion.objects.filter(pk=tdv_pk).values_list(
+            "time_limit", flat=True
+        ).first()
+        self.assertEqual(limit, 0)
+
     def test_map_items_share_one_instance_so_concurrency_applies(self):
         self.write_find()
         self.write_create()

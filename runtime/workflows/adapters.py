@@ -128,7 +128,10 @@ def run_script(
         env["WORKSPACE_ROOT"] = Path(workspace_root).as_posix()
         env["TASK_DIR"] = Path(folder).as_posix()
         env["TASK_ID"] = task.id
-        limit = int(timeout or task.timeout or 0) or None
+        # An explicitly resolved 0 (no timeout) must not fall back to the
+        # task's own timeout; only an unset (None) one does.
+        effective = timeout if timeout is not None else task.timeout
+        limit = int(effective or 0) or None
         try:
             completed = subprocess.run(
                 command,

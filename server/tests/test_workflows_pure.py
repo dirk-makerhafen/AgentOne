@@ -743,6 +743,182 @@ def test_parse_named_requires_exact_keys():
         types.parse_named('{"summary": "a.md", "issues": []} ', {"summary": "path"})
 
 
+def test_parse_lines_maps_positional_outputs():
+    outputs = {
+        "status": {"type": "str", "values": ["erledigt", "klaeren"]},
+        "reason": "str",
+        "files": "list[path]",
+    }
+    text = "erledigt\nNeue Bankverbindung ergänzt.\na/b.md\nc/d.md\n"
+    assert types.parse_lines(text, outputs) == {
+        "status": "erledigt",
+        "reason": "Neue Bankverbindung ergänzt.",
+        "files": ["a/b.md", "c/d.md"],
+    }
+    # The trailing list may be empty; fences/backticks are normalised away.
+    fenced = "```text\n`klaeren`\n`Nachweis fehlt.`\n```"
+    assert types.parse_lines(fenced, outputs) == {
+        "status": "klaeren",
+        "reason": "Nachweis fehlt.",
+        "files": [],
+    }
+
+
+def test_parse_lines_enum_is_canonical_and_checked():
+    outputs = {"status": {"type": "str", "values": ["erledigt"]}}
+    assert types.parse_lines("Erledigt", outputs) == {"status": "erledigt"}
+    with pytest.raises(types.TypeMismatch, match="expected one of erledigt"):
+        types.parse_lines("done", outputs)
+    with pytest.raises(types.TypeMismatch, match="expected exactly 1 line"):
+        types.parse_lines("erledigt\nextra", outputs)
+
+
+def test_parse_csv_maps_one_row():
+    outputs = {"name": "str", "count": "int", "ok": "bool"}
+    assert types.parse_csv('"Bank, Deposit", 3, true', outputs) == {
+        "name": "Bank, Deposit",
+        "count": 3,
+        "ok": True,
+    }
+    with pytest.raises(types.TypeMismatch, match="expected 3 field"):
+        types.parse_csv("a, 3", outputs)
+    with pytest.raises(types.TypeMismatch, match="exactly one row"):
+        types.parse_csv("a, 3, true\nb, 1, false", outputs)
+    with pytest.raises(types.TypeMismatch, match="not supported"):
+        types.parse_csv("a", {"items": "list[str]"})
+
+
+def test_parse_declared_dispatches_by_parser():
+    named = {"status": "str", "files": "list[path]"}
+    assert types.parse_declared("klaeren\n", parser="lines", outputs=named) == {
+        "status": "klaeren",
+        "files": [],
+    }
+    assert types.parse_declared('{"status": "x", "files": []}', outputs=named) == {
+        "status": "x",
+        "files": [],
+    }
+    # Plain type strings keep working (historical workflow_parse payloads).
+    assert types.parse_declared("a\nb", output="list[path]") == {"result": ["a", "b"]}
+    with pytest.raises(types.TypeMismatch, match="requires named"):
+        types.parse_declared("a", parser="lines", output="str")
+    with pytest.raises(types.TypeMismatch, match="unknown output parser"):
+        types.parse_declared("a", parser="yaml")
+
+
+def test_parser_and_values_in_task_frontmatter(tmp_path):
+    definition = make_task(
+        tmp_path,
+        "demo/lines_task",
+        """
+type: agent
+parser: lines
+outputs:
+  status:
+    type: str
+    values: [erledigt, klaeren]
+  reason:
+    type: str
+  files:
+    type: list[path]
+""",
+    )
+    assert definition.parser == "lines"
+    assert definition.outputs["status"].values == ("erledigt", "klaeren")
+    assert definition.outputs["status"].payload() == {
+        "type": "str",
+        "values": ["erledigt", "klaeren"],
+    }
+    validate.validate_task(definition)
+
+
+def test_parser_and_values_validation_rejects_bad_shapes(tmp_path):
+    lines_with_single = make_task(
+        tmp_path,
+        "demo/bad_lines",
+        """
+type: prompt
+parser: lines
+output:
+  type: str
+""",
+    )
+    with pytest.raises(WorkflowValidationError, match="requires named"):
+        validate.validate_task(lines_with_single)
+
+    list_not_last = make_task(
+        tmp_path,
+        "demo/bad_list",
+        """
+type: prompt
+parser: lines
+outputs:
+  files:
+    type: list[path]
+  status:
+    type: str
+""",
+    )
+    with pytest.raises(WorkflowValidationError, match="to be the last output"):
+        validate.validate_task(list_not_last)
+
+    enum_on_int = make_task(
+        tmp_path,
+        "demo/bad_enum",
+        """
+type: prompt
+outputs:
+  count:
+    type: int
+    values: [1, 2]
+""",
+    )
+    with pytest.raises(WorkflowValidationError, match="only valid for"):
+        validate.validate_task(enum_on_int)
+
+    unknown_parser = make_task(
+        tmp_path,
+        "demo/bad_parser",
+        """
+type: script
+parser: yaml
+output:
+  type: str
+""",
+        body="echo hi",
+    )
+    with pytest.raises(WorkflowValidationError, match="unknown parser"):
+        validate.validate_task(unknown_parser)
+
+
+def test_timeout_defaults_to_zero_no_timeout(tmp_path):
+    for task_type in ("prompt", "agent", "script"):
+        definition = make_task(
+            tmp_path,
+            f"demo/timeout_{task_type}",
+            f"type: {task_type}\noutput:\n  type: str",
+            body="echo hi" if task_type == "script" else "Do it.",
+        )
+        assert definition.timeout == 0
+        validate.validate_task(definition)
+
+    explicit = make_task(
+        tmp_path,
+        "demo/timeout_explicit",
+        "type: prompt\ntimeout: 0\noutput:\n  type: str",
+    )
+    assert explicit.timeout == 0
+    validate.validate_task(explicit)
+
+    negative = make_task(
+        tmp_path,
+        "demo/timeout_negative",
+        "type: prompt\ntimeout: -5\noutput:\n  type: str",
+    )
+    with pytest.raises(WorkflowValidationError, match=">= 0"):
+        validate.validate_task(negative)
+
+
 def test_code_fence_only_stripped_once():
     text = "```json\n```json\n{}\n```\n```"
     with pytest.raises(types.TypeMismatch):

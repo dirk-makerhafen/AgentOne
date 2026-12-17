@@ -291,7 +291,7 @@ class AgentTaskCall(ImmutableModelMixin, BaseModel):
             dont_start_before=dont_start_before if dont_start_before else None,
             dont_start_after=dont_start_after if dont_start_after else None,
             requires_approval=requires_approval if requires_approval is not None else task_instance.requires_approval,
-            time_limit=time_limit if time_limit else task_instance.time_limit,
+            time_limit=time_limit if time_limit is not None else task_instance.time_limit,
             max_subtask_errors=max_subtask_errors if max_subtask_errors else task_instance.max_subtask_errors,
             max_subtask_error_rate=max_subtask_error_rate if max_subtask_error_rate else task_instance.max_subtask_error_rate,
             limit_subtask_parallel_runs=limit_subtask_parallel_runs

@@ -37,6 +37,12 @@ class OutputSpec:
 
     type: str
     description: str = ""
+    #: Allowed values (``values:``) for str/path outputs; empty = any value.
+    values: tuple[str, ...] = ()
+
+    def payload(self) -> dict[str, Any]:
+        """JSON-safe spec handed to the ``workflow_parse`` stage."""
+        return {"type": self.type, "values": list(self.values)}
 
 
 @dataclass(frozen=True)
@@ -97,8 +103,12 @@ class TaskDef:
     inputs: dict[str, InputSpec] = field(default_factory=dict)
     output: OutputSpec | None = None
     outputs: dict[str, OutputSpec] = field(default_factory=dict)
+    #: How the raw result text maps onto the outputs (``parser:``):
+    #: ``auto`` (default), ``json``, ``lines`` or ``csv``.
+    parser: str = "auto"
     body: str = ""
-    timeout: int = 300
+    #: Seconds; 0 = no timeout (the default for every task type).
+    timeout: int = 0
     cwd: str = "workspace"
     shell: str = "bash"
     model: str = "default"

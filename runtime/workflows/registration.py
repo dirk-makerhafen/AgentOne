@@ -186,10 +186,20 @@ def register(definition: Definition, scope: ScopeRef) -> TaskDefinitionVersion:
     if task_definition.group_name != group_name:
         task_definition.atomic_update(group_name=group_name)
 
+    expected_time_limit = (
+        getattr(definition, "timeout", None) if definition.kind == "task" else None
+    )
     existing = TaskDefinitionVersion.objects.filter(
         task_definition=task_definition, commit=commit
     ).first()
     if existing is not None:
+        if existing.time_limit != expected_time_limit:
+            # Engine-side defaults can change without the definition files
+            # changing (the commit is their tree hash), e.g. the timeout
+            # default. Resync instead of enforcing the stale limit on
+            # every future run of this version; already-created runs carry
+            # their own time_limit copy and are unaffected.
+            existing.atomic_update(time_limit=expected_time_limit)
         if task_definition.latest_task_version_id != existing.pk:
             task_definition.atomic_update(latest_task_version=existing)
         return existing
@@ -203,7 +213,7 @@ def register(definition: Definition, scope: ScopeRef) -> TaskDefinitionVersion:
         bound=False,
         path=Path(definition.file).resolve().as_posix(),
         commit=commit,
-        time_limit=getattr(definition, "timeout", None) if definition.kind == "task" else None,
+        time_limit=expected_time_limit,
         max_retries=0,
         retry_delay=0,
         max_subtask_errors=0,

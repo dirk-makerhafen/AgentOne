@@ -17,9 +17,10 @@ Obsidian metadata is safe. Unknown **step** fields are a validation error.
 | `title` | string | `""` | all | UI name |
 | `description` | string | `""` | all | one sentence, UI |
 | `inputs` | map | `{}` | all | see §4 |
-| `output` | map | none | all | single unnamed output; `{type, description}` |
-| `outputs` | map | `{}` | all | named outputs; mutually exclusive with `output` |
-| `timeout` | int ≥ 1 | 300 (agent 1800) | all | seconds |
+| `output` | map | none | all | single unnamed output; `{type, description, values?}` |
+| `outputs` | map | `{}` | all | named outputs; mutually exclusive with `output`; each entry `{type, description, values?}` |
+| `parser` | string | `auto` | all | result mapping: `auto` \| `json` \| `lines` \| `csv` (see §6) |
+| `timeout` | int ≥ 0 | `0` (no timeout) | all | seconds; `0` disables the limit |
 | `cwd` | string | `workspace` | `script` | `workspace` \| `task` |
 | `shell` | string | `bash` | `script` | `bash` \| `zsh` \| `sh` \| `python3` |
 | `model` | string | `default` | `prompt`, `agent` | v1 accepts only `default` (= run session's model + routing) |
@@ -84,7 +85,7 @@ Exactly one of `task`, `workflow`, `gate`.
 | `when` | string | unset | one `{{ }}` boolean expression |
 | `retry` | map | `{attempts: 1, delay: 0}` | `{attempts, delay}` |
 | `on_error` | string | `fail` | `fail` \| `continue` |
-| `timeout` | int ≥ 1 | task's timeout | seconds; per item on `map` |
+| `timeout` | int ≥ 0 | task's timeout | seconds; per item on `map`; `0` removes the task's limit for this step |
 
 Kind restrictions:
 
@@ -207,6 +208,13 @@ Type compatibility for a reference feeding an input:
   keys.
 - With `output` and a list type, a JSON array wins; otherwise one trimmed line
   per item.
+- `parser: lines` maps positional lines onto named outputs in declaration
+  order (scalars: one line each; a trailing list: all remaining lines);
+  `parser: csv` maps one CSV row onto named outputs. Both require named
+  `outputs`; without `parser` (or with `auto`/`json`) the JSON rules above
+  apply.
+- `values: [...]` on an output restricts `str`/`path`/`list[*]` results to
+  that enum (case-insensitive match, canonical value returned).
 
 ---
 

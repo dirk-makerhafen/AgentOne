@@ -83,7 +83,7 @@ output:
   description: Path of the created timeline entry
 
 # optional:
-timeout: 300            # seconds; default 300, 1800 for agent
+timeout: 300            # seconds; default 0 = no timeout
 # cwd: workspace        # script only: workspace (default) | task
 # shell: bash           # script only: bash (default) | zsh | sh | python3
 # model: default        # prompt/agent only; v1 accepts only "default"
@@ -102,9 +102,10 @@ Body: prompt, instruction or script.
 | `inputs` | no | all | map of inputs; absent = none |
 | `output` | no | all | one unnamed output; absent = `none` |
 | `outputs` | no | all | several named outputs; alternative to `output` |
+| `parser` | no | all | how raw result text maps onto the outputs: `auto` (default), `json`, `lines`, `csv` — see §6 |
 | `title` | no | all | short name in the UI |
 | `description` | no | all | one sentence for the UI |
-| `timeout` | no | all | seconds; default 300, 1800 for `agent` |
+| `timeout` | no | all | seconds; default `0` = no timeout (an explicit value, e.g. `300`, re-enables it) |
 | `cwd` | no | `script` | `workspace` (default) or `task` |
 | `shell` | no | `script` | `bash` (default), `zsh`, `sh`, `python3` |
 | `model` | no | `prompt`/`agent` | v1 accepts only `default` (= the run session's model and routing policy) |
@@ -271,6 +272,42 @@ With `outputs`, JSON always wins; line lists only exist for a single output.
 One surrounding triple-backtick code fence (with an optional language tag) and
 surrounding blank lines are removed. That is **normalisation, not repair**:
 missing keys, broken JSON or extra prose still fail the task.
+
+### The `parser:` field
+
+`parser` (default `auto`) picks how the raw text is mapped onto the declared
+outputs. `auto` and `json` behave as described above. The other two map
+positional text onto **named** outputs — for agents/prompts that naturally
+answer in lines (status token, one-sentence reason, then one item per line)
+instead of JSON:
+
+```yaml
+outputs:
+  status:
+    type: str
+    values: [erledigt, nicht_relevant, duplikat, klaeren]
+  reason:
+    type: str
+  files:
+    type: list[path]
+parser: lines
+```
+
+| Parser | Mapping | Rules |
+|---|---|---|
+| `lines` | one output per line, in declaration order | every scalar consumes exactly one line; a list output (only allowed last) consumes all remaining lines, possibly none; with no list the line count must match exactly |
+| `csv` | one CSV row, one field per output | exactly one row and exactly one field per output; quoting is honoured; list outputs are not supported |
+
+`lines` and `csv` require named `outputs` (a single `output` is an error).
+Each line/field is trimmed of surrounding whitespace and backticks and then
+parsed by its declared type (`int`, `bool`, `json` included).
+
+An output may declare `values:` — an enum of allowed strings for
+`str`/`path`/`list[str]`/`list[path]` outputs. Matching is case-insensitive
+and the canonical declared spelling is returned; anything else fails the
+task with `expected one of ...`. This validates the *shape* of the answer;
+domain rules (does the named file exist? is the status consistent with the
+file list?) stay in a downstream script, as before.
 
 For `prompt` and `agent`, end the body with an explicit return instruction:
 
@@ -507,7 +544,11 @@ Checked before dispatch (`validate_task`):
 - defaults coerce to their declared type,
 - at most one of `output`/`outputs`,
 - output types are known; named outputs use a real type,
-- `timeout` is an integer ≥ 1,
+- `parser` is `auto`/`json`/`lines`/`csv` and fits the outputs (`lines`/`csv`
+  need named outputs; a list must be last for `lines` and is rejected for
+  `csv`),
+- `values:` enums are non-empty, unique, and only on textual outputs,
+- `timeout` is an integer ≥ 0 (`0` = no timeout),
 - `script`: `shell` and `cwd` are valid; `model`/`tools`/`max_steps` are not set,
 - `prompt`/`agent`: `shell` and `cwd` are not set; `tools` is not set on
   `prompt`; `model` is `default`; `max_steps` ≥ 1,

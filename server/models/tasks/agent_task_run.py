@@ -236,7 +236,7 @@ class AgentTaskRun(ImmutableModelMixin, BaseModel):
             requires_approval=requires_approval
             if requires_approval is not None
             else task_definition_version.requires_approval,
-            time_limit=time_limit if time_limit else task_definition_version.time_limit,
+            time_limit=time_limit if time_limit is not None else task_definition_version.time_limit,
             max_subtask_errors=max_subtask_errors
             if max_subtask_errors
             else task_definition_version.max_subtask_errors,

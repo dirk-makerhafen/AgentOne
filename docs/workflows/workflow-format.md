@@ -259,7 +259,7 @@ Every entry in `steps` has exactly one kind: `task`, `workflow` or `gate`.
 | `when` | no | boolean expression |
 | `retry` | no | `{attempts, delay}` |
 | `on_error` | no | `fail` (default) / `continue` |
-| `timeout` | no | seconds; overrides the task's timeout |
+| `timeout` | no | seconds; overrides the task's timeout (`0` = no timeout) |
 
 `task`, `workflow` and `gate` are mutually exclusive. Unknown fields are a
 validation error.
@@ -439,7 +439,8 @@ and only supports `retry` and `on_error`. A step overrides it: a step-level
 
 `timeout` on a step overrides the target task's timeout; on `map` it applies
 per item. It is the only place a workflow can give a step more (or less) time
-than its `task.md` default.
+than its `task.md` default — including `0`, which removes the task's limit
+for this step entirely.
 
 ---
 
@@ -604,7 +605,7 @@ Before dispatch the runner checks:
 - the graph is acyclic,
 - `map` has `as` and expects a list,
 - `concurrency` is an integer ≥ 1 and only set with `map`,
-- `timeout` is an integer ≥ 1,
+- `timeout` is an integer ≥ 0 (`0` = no timeout),
 - `when` is a boolean expression and excludes the map element,
 - every workflow output's `from` is valid and type-compatible,
 - every `task`/`workflow` id resolves; passed inputs exist and match types,
@@ -639,7 +640,7 @@ At run time:
 | `map` without `as` | error before dispatch |
 | `when` not boolean | error before dispatch |
 | `on_error: continue` on `map` | error before dispatch |
-| `timeout` not an integer ≥ 1 | error before dispatch |
+| `timeout` not an integer ≥ 0 | error before dispatch |
 | `retry`/`on_error`/`map`/`timeout` on a gate | error before dispatch |
 | missing required input | error before dispatch |
 | script exit ≠ 0 | body fails; wrapper/parse applies policy |

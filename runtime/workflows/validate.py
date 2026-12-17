@@ -18,7 +18,7 @@ from runtime.workflows.definitions import (
     WorkflowDef,
 )
 from runtime.workflows.errors import DefinitionError, WorkflowValidationError
-from runtime.workflows.types import OUTPUT_TYPES, coerce_input, is_known
+from runtime.workflows.types import PARSER_FORMATS, OUTPUT_TYPES, coerce_input, is_known
 
 _ID_SEGMENT_RE = re.compile(r"^[a-z0-9][a-z0-9_]*$")
 _NAME_RE = re.compile(r"^[a-z][a-z0-9_]*$")
@@ -40,6 +40,7 @@ TASK_FRONTMATTER = frozenset(
         "inputs",
         "output",
         "outputs",
+        "parser",
         "timeout",
         "cwd",
         "shell",
@@ -116,6 +117,9 @@ def validate_task(definition: TaskDef) -> None:
         raise WorkflowValidationError(
             f"{definition.file}: unknown output type {definition.output.type!r}"
         )
+    if definition.output is not None:
+        _validate_output_values(definition.file, "output", definition.output.type,
+                                definition.output.values)
     for name, spec in definition.outputs.items():
         if not _NAME_RE.match(name):
             raise WorkflowValidationError(f"{definition.file}: invalid output name {name!r}")
@@ -124,9 +128,13 @@ def validate_task(definition: TaskDef) -> None:
                 f"{definition.file}: output {name!r} has invalid type {spec.type!r} "
                 "(named outputs need a real type, not none)"
             )
+        _validate_output_values(definition.file, name, spec.type, spec.values)
+    _validate_parser(definition)
 
-    if not isinstance(definition.timeout, int) or definition.timeout < 1:
-        raise WorkflowValidationError(f"{definition.file}: timeout must be an integer >= 1")
+    if not isinstance(definition.timeout, int) or definition.timeout < 0:
+        raise WorkflowValidationError(
+            f"{definition.file}: timeout must be an integer >= 0 (0 = no timeout)"
+        )
 
     if definition.type == "script":
         if definition.cwd not in _CWDS:
@@ -162,6 +170,62 @@ def validate_task(definition: TaskDef) -> None:
             f"{definition.file}: model must be 'default' in v1 (got {definition.model!r})"
         )
     _validate_task_placeholders(definition)
+
+
+def _validate_output_values(path: Any, name: str, type_name: str,
+                            values: tuple[str, ...]) -> None:
+    """Check one ``values:`` enum: textual types only, non-empty, unique."""
+    if not values:
+        return
+    if type_name not in ("str", "path", "list[str]", "list[path]"):
+        raise WorkflowValidationError(
+            f"{path}: output {name!r} 'values' is only valid for "
+            f"str/path/list outputs (got {type_name!r})"
+        )
+    seen: set[str] = set()
+    for value in values:
+        if not value:
+            raise WorkflowValidationError(
+                f"{path}: output {name!r} 'values' must not contain empty entries"
+            )
+        if value.casefold() in seen:
+            raise WorkflowValidationError(
+                f"{path}: output {name!r} 'values' contains duplicate {value!r}"
+            )
+        seen.add(value.casefold())
+
+
+def _validate_parser(definition: TaskDef) -> None:
+    """Check the ``parser:`` format against the declared outputs."""
+    path = definition.file
+    fmt = definition.parser
+    if fmt not in PARSER_FORMATS:
+        raise WorkflowValidationError(
+            f"{path}: unknown parser {fmt!r} "
+            f"(expected one of {', '.join(PARSER_FORMATS)})"
+        )
+    if fmt not in ("lines", "csv"):
+        return
+    if definition.single_output or not definition.outputs:
+        raise WorkflowValidationError(
+            f"{path}: parser {fmt!r} requires named 'outputs', "
+            "not a single 'output'"
+        )
+    items = list(definition.outputs.items())
+    if fmt == "lines":
+        for name, spec in items[:-1]:
+            if spec.type in _LIST_TYPES:
+                raise WorkflowValidationError(
+                    f"{path}: parser 'lines' requires the list output "
+                    f"{name!r} to be the last output"
+                )
+    else:  # csv
+        for name, spec in items:
+            if spec.type in _LIST_TYPES:
+                raise WorkflowValidationError(
+                    f"{path}: parser 'csv' does not support list output "
+                    f"{name!r} (use lines or json)"
+                )
 
 
 def _validate_task_placeholders(definition: TaskDef) -> None:
@@ -355,8 +419,10 @@ def _validate_inputs(
 
 
 def _validate_timeout(path: Any, timeout: int | None) -> None:
-    if timeout is not None and (not isinstance(timeout, int) or timeout < 1):
-        raise WorkflowValidationError(f"{path}: timeout must be an integer >= 1")
+    if timeout is not None and (not isinstance(timeout, int) or timeout < 0):
+        raise WorkflowValidationError(
+            f"{path}: timeout must be an integer >= 0 (0 = no timeout)"
+        )
 
 
 def _validate_step_shape(definition: WorkflowDef, step: StepDef) -> None:

@@ -102,8 +102,9 @@ def parse_task_file(path: Path, definition_id: str) -> TaskDef:
         inputs=inputs,
         output=output,
         outputs=outputs,
+        parser=str(meta.get("parser") or "auto").strip().lower(),
         body=body,
-        timeout=_int_or(meta.get("timeout"), 1800 if task_type == "agent" else 300),
+        timeout=_int_or(meta.get("timeout"), 0),
         cwd=str(meta.get("cwd") or "workspace"),
         shell=str(meta.get("shell") or "bash"),
         model=str(meta.get("model") or "default"),
@@ -214,6 +215,7 @@ def parse_outputs(meta: dict[str, Any], path: Path) -> tuple[OutputSpec | None, 
             OutputSpec(
                 type=str(raw.get("type") or ""),
                 description=str(raw.get("description") or ""),
+                values=_output_values(raw, path, "output"),
             ),
             {},
         )
@@ -232,9 +234,22 @@ def parse_outputs(meta: dict[str, Any], path: Path) -> tuple[OutputSpec | None, 
             specs[str(name)] = OutputSpec(
                 type=str(spec.get("type") or ""),
                 description=str(spec.get("description") or ""),
+                values=_output_values(spec, path, str(name)),
             )
         return None, specs
     return None, {}
+
+
+def _output_values(spec: dict[str, Any], path: Path, name: str) -> tuple[str, ...]:
+    """Parse the optional ``values:`` enum of one output declaration."""
+    raw = spec.get("values")
+    if raw is None:
+        return ()
+    if not isinstance(raw, (list, tuple)):
+        raise WorkflowValidationError(
+            f"{path}: output {name!r} 'values' must be a list"
+        )
+    return tuple(str(value).strip() for value in raw)
 
 
 def parse_workflow_outputs(raw: Any, path: Path) -> dict[str, OutputBinding]:

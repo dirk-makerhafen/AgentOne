@@ -125,7 +125,8 @@ shapes the text; to skip a step entirely use `when` in the workflow.
 | `inputs` | no | map; every entry has `type` and usually `description` |
 | `output` | no | one unnamed output: `{type, description}` |
 | `outputs` | no | several named outputs: `{name: {type, description}}` |
-| `timeout` | no | seconds; default 300 (1800 for `agent`) |
+| `parser` | no | result mapping: `auto` (default) / `json` / `lines` / `csv`. `lines`+`csv` map positional text onto named outputs (no JSON needed); an output may add `values: [...]` as a string enum |
+| `timeout` | no | seconds; default `0` = no timeout |
 | `shell`, `cwd` | script only | `bash`/`zsh`/`sh`/`python3`; `workspace`/`task` |
 | `model` | prompt/agent | only `default` (run session's model) |
 | `tools` | agent | omit = inherit tools; `[]` = no tools |
@@ -209,7 +210,7 @@ steps:
 | `when` | boolean `{{ }}` expression; false skips the step |
 | `retry` | `{attempts, delay}`; attempts includes the first try |
 | `on_error` | `fail` (default) or `continue` |
-| `timeout` | seconds, overrides the task timeout |
+| `timeout` | seconds, overrides the task timeout (`0` = no timeout) |
 
 Workflows can put `defaults: {retry, on_error}` in the same YAML block.
 

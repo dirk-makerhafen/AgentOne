@@ -22,15 +22,16 @@ from runtime.workflows.results import (
     raw_text,
     session_end_reason,
 )
-from runtime.workflows.types import TypeMismatch, parse_named, parse_single
+from runtime.workflows.types import TypeMismatch, parse_declared
 
 
 def workflow_parse(
     _session: Session,
     task: str,
     type: str,
-    output: str | None = None,
-    outputs: dict[str, str] | None = None,
+    output: Any = None,
+    outputs: dict[str, Any] | None = None,
+    parser: str = "auto",
     source: Any = None,
     raw: Any = None,
     ok: bool = True,
@@ -99,14 +100,10 @@ def workflow_parse(
         )
         return fail_payload(result, result.error or "empty result")
 
-    named = dict(outputs or {})
     try:
-        if named:
-            values = parse_named(text, named)
-        elif output:
-            values = {"result": parse_single(text, output)}
-        else:
-            values = {}
+        values = parse_declared(
+            text, parser=parser, output=output, outputs=dict(outputs or {})
+        )
     except (TypeMismatch, ValueError) as exc:
         result = TaskResult.failed(
             task=task,
