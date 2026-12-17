@@ -14,6 +14,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import re
 from typing import Any, Iterable
 
 SCALAR_TYPES = ("str", "path", "int", "bool", "json")
@@ -22,11 +23,12 @@ ALL_TYPES = SCALAR_TYPES + LIST_TYPES + ("none",)
 #: ``none`` only makes sense for the single ``output`` form.
 OUTPUT_TYPES = SCALAR_TYPES + LIST_TYPES
 
-#: How raw result text is mapped onto the declared outputs (``parser:``).
+#: How raw result text maps onto the declared outputs (``parser:``).
 #: ``auto``/``json`` keep the historical behaviour (single output parsed by
 #: its type, named outputs as a JSON object); ``lines`` and ``csv`` map
-#: positional text onto named outputs without requiring JSON.
-PARSER_FORMATS = ("auto", "json", "lines", "csv")
+#: positional text onto named outputs without requiring JSON, and ``kv``
+#: maps ``key: value`` lines by key name.
+PARSER_FORMATS = ("auto", "json", "lines", "csv", "kv")
 
 _LIST_ITEM_TYPES = {"list[path]": "path", "list[str]": "str"}
 
@@ -349,6 +351,76 @@ def parse_csv(text: str, outputs: dict[str, Any]) -> dict[str, Any]:
     return result
 
 
+_KV_LINE_RE = re.compile(r"^([A-Za-z][A-Za-z0-9_]*)\s*[:=]\s*(.*)$")
+
+
+def _clean_kv_value(value: str) -> str:
+    text = value.strip()
+    if len(text) >= 2 and text[0] == text[-1] and text[0] in ("`", '"', "'"):
+        text = text[1:-1].strip()
+    return text
+
+
+def parse_kv(text: str, outputs: dict[str, Any]) -> dict[str, Any]:
+    """Map ``key: value`` lines onto the named outputs, matched by key name.
+
+    `key: value` is canonical; `key=value` is accepted as well (the key is
+    anchored, so a value may itself contain ``:`` or ``=``). Keys match
+    case-insensitively and may appear in any order. Every declared key must
+    appear exactly once — its value may be empty — and unknown keys, lines
+    without a separator, or duplicates fail. List outputs are not supported
+    (use ``lines`` or ``json`` for those).
+    """
+    specs = [(name, _spec_parts(raw)) for name, raw in outputs.items()]
+    if not specs:
+        raise TypeMismatch("kv parser: no named outputs declared")
+    for name, (type_name, _values) in specs:
+        if type_name in LIST_TYPES:
+            raise TypeMismatch(
+                f"kv parser: list output {name!r} is not supported "
+                "(use lines or json)"
+            )
+    declared = {name.casefold(): name for name, _spec in specs}
+    expected = ", ".join(name for name, _spec in specs)
+    values_by_name: dict[str, str] = {}
+    for offset, raw_line in enumerate(strip_code_fence(text).splitlines()):
+        line = raw_line.strip()
+        if not line:
+            continue
+        match = _KV_LINE_RE.match(line)
+        if match is None:
+            raise TypeMismatch(
+                f"kv parser line {offset + 1}: expected 'key: value', got {line!r}"
+            )
+        key_raw, value = match.groups()
+        key = declared.get(key_raw.casefold())
+        if key is None:
+            raise TypeMismatch(
+                f"kv parser line {offset + 1}: unknown key {key_raw!r} "
+                f"(expected one of: {expected})"
+            )
+        if key in values_by_name:
+            raise TypeMismatch(
+                f"kv parser line {offset + 1}: duplicate key {key_raw!r}"
+            )
+        values_by_name[key] = _clean_kv_value(value)
+    missing = [name for name, _spec in specs if name not in values_by_name]
+    if missing:
+        raise TypeMismatch(
+            f"kv parser: missing key(s): {', '.join(missing)} "
+            f"(expected one line per key: {expected})"
+        )
+    result: dict[str, Any] = {}
+    for name, (type_name, values) in specs:
+        where = f"key {name}"
+        try:
+            value = parse_single(values_by_name[name], type_name)
+        except TypeMismatch as exc:
+            raise TypeMismatch(f"{where}: {exc}") from exc
+        result[name] = _check_values(value, values, where)
+    return result
+
+
 def _describe_spec(name: str, type_name: str, values: tuple[str, ...]) -> str:
     text = f"{name} ({type_name})"
     if values:
@@ -384,6 +456,14 @@ def describe_declared(
     if fmt == "csv" and specs:
         fields = ", ".join(_describe_spec(name, t, v) for name, (t, v) in specs)
         return f"One CSV row with {len(specs)} field(s): {fields}"
+    if fmt == "kv" and specs:
+        lines = [
+            "- " + _describe_spec(name, t, v) for name, (t, v) in specs
+        ]
+        return (
+            "'key: value' lines ('key=value' also accepted), one per key, "
+            "exactly these keys (values may be empty):\n" + "\n".join(lines)
+        )
     if specs:
         keys = ", ".join(_describe_spec(name, t, v) for name, (t, v) in specs)
         return (
@@ -412,21 +492,27 @@ def parse_declared(
 
     ``auto`` and ``json`` keep the historical mapping (named outputs as a
     JSON object, a single output parsed by its type); ``lines`` and ``csv``
-    map positional text onto the named outputs.
+    map positional text onto the named outputs, ``kv`` maps ``key: value``
+    lines by key name.
     """
     fmt = (parser or "auto").strip().lower()
     if fmt not in PARSER_FORMATS:
         raise TypeMismatch(
-            f"unknown output parser {fmt!r} (expected auto, json, lines, csv)"
+            f"unknown output parser {fmt!r} "
+            f"(expected {', '.join(PARSER_FORMATS)})"
         )
-    if fmt in ("lines", "csv"):
+    if fmt in ("lines", "csv", "kv"):
         if output is not None:
             raise TypeMismatch(
                 f"parser {fmt!r} requires named 'outputs', not a single 'output'"
             )
         if not outputs:
             raise TypeMismatch(f"parser {fmt!r} requires named 'outputs'")
-        return parse_lines(text, outputs) if fmt == "lines" else parse_csv(text, outputs)
+        if fmt == "lines":
+            return parse_lines(text, outputs)
+        if fmt == "csv":
+            return parse_csv(text, outputs)
+        return parse_kv(text, outputs)
     if outputs:
         return parse_named(text, outputs)
     if output is not None:

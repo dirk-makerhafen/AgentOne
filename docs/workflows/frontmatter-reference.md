@@ -19,7 +19,7 @@ Obsidian metadata is safe. Unknown **step** fields are a validation error.
 | `inputs` | map | `{}` | all | see §4 |
 | `output` | map | none | all | single unnamed output; `{type, description, values?}` |
 | `outputs` | map | `{}` | all | named outputs; mutually exclusive with `output`; each entry `{type, description, values?}` |
-| `parser` | string | `auto` | all | result mapping: `auto` \| `json` \| `lines` \| `csv` (see §6) |
+| `parser` | string | `auto` | all | result mapping: `auto` \| `json` \| `lines` \| `csv` \| `kv` (see §6) |
 | `corrections` | int ≥ 0 | `0` | `agent` only | attempts to have the same child session correct an unparsable reply; `> 0` on other types is an error |
 | `timeout` | int ≥ 0 | `0` (no timeout) | all | seconds; `0` disables the limit |
 | `cwd` | string | `workspace` | `script` | `workspace` \| `task` |
@@ -211,9 +211,10 @@ Type compatibility for a reference feeding an input:
   per item.
 - `parser: lines` maps positional lines onto named outputs in declaration
   order (scalars: one line each; a trailing list: all remaining lines);
-  `parser: csv` maps one CSV row onto named outputs. Both require named
-  `outputs`; without `parser` (or with `auto`/`json`) the JSON rules above
-  apply.
+  `parser: csv` maps one CSV row onto named outputs; `parser: kv` maps
+  `key: value` (or `key=value`) lines by key name — every declared key
+  exactly once, values may be empty. All three require named `outputs`;
+  without `parser` (or with `auto`/`json`) the JSON rules above apply.
 - `values: [...]` on an output restricts `str`/`path`/`list[*]` results to
   that enum (case-insensitive match, canonical value returned).
 - `corrections: N` (agent tasks only): an unparsable agent reply is sent back

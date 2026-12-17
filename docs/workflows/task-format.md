@@ -102,7 +102,7 @@ Body: prompt, instruction or script.
 | `inputs` | no | all | map of inputs; absent = none |
 | `output` | no | all | one unnamed output; absent = `none` |
 | `outputs` | no | all | several named outputs; alternative to `output` |
-| `parser` | no | all | how raw result text maps onto the outputs: `auto` (default), `json`, `lines`, `csv` — see §6 |
+| `parser` | no | all | how raw result text maps onto the outputs: `auto` (default), `json`, `lines`, `csv`, `kv` — see §6 |
 | `corrections` | no | `agent` only | correction attempts after an unparsable result, sent to the same child session; default `0` — see §6 |
 | `title` | no | all | short name in the UI |
 | `description` | no | all | one sentence for the UI |
@@ -298,8 +298,9 @@ parser: lines
 |---|---|---|
 | `lines` | one output per line, in declaration order | every scalar consumes exactly one line; a list output (only allowed last) consumes all remaining lines, possibly none; with no list the line count must match exactly |
 | `csv` | one CSV row, one field per output | exactly one row and exactly one field per output; quoting is honoured; list outputs are not supported |
+| `kv` | `key: value` lines, matched by key name | `key=value` also accepted; keys are case-insensitive and order-free; every declared key must appear exactly once (value may be empty); unknown/duplicate keys fail; list outputs are not supported |
 
-`lines` and `csv` require named `outputs` (a single `output` is an error).
+`lines`, `csv` and `kv` require named `outputs` (a single `output` is an error).
 Each line/field is trimmed of surrounding whitespace and backticks and then
 parsed by its declared type (`int`, `bool`, `json` included).
 
@@ -578,9 +579,9 @@ Checked before dispatch (`validate_task`):
 - defaults coerce to their declared type,
 - at most one of `output`/`outputs`,
 - output types are known; named outputs use a real type,
-- `parser` is `auto`/`json`/`lines`/`csv` and fits the outputs (`lines`/`csv`
-  need named outputs; a list must be last for `lines` and is rejected for
-  `csv`),
+- `parser` is `auto`/`json`/`lines`/`csv`/`kv` and fits the outputs
+  (`lines`/`csv`/`kv` need named outputs; a list must be last for `lines` and
+  is rejected for `csv`/`kv`),
 - `values:` enums are non-empty, unique, and only on textual outputs,
 - `corrections` is an integer ≥ 0 and only set (> 0) on `agent` tasks,
 - `timeout` is an integer ≥ 0 (`0` = no timeout),

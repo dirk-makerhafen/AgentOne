@@ -104,7 +104,7 @@ class TaskDef:
     output: OutputSpec | None = None
     outputs: dict[str, OutputSpec] = field(default_factory=dict)
     #: How the raw result text maps onto the outputs (``parser:``):
-    #: ``auto`` (default), ``json``, ``lines`` or ``csv``.
+    #: ``auto`` (default), ``json``, ``lines``, ``csv`` or ``kv``.
     parser: str = "auto"
     #: Agent-only correction attempts after an unparsable result, each sent
     #: to the same child session (``corrections:`` frontmatter).

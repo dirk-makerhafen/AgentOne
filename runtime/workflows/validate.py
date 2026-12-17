@@ -214,7 +214,7 @@ def _validate_parser(definition: TaskDef) -> None:
             f"{path}: unknown parser {fmt!r} "
             f"(expected one of {', '.join(PARSER_FORMATS)})"
         )
-    if fmt not in ("lines", "csv"):
+    if fmt not in ("lines", "csv", "kv"):
         return
     if definition.single_output or not definition.outputs:
         raise WorkflowValidationError(
@@ -229,11 +229,11 @@ def _validate_parser(definition: TaskDef) -> None:
                     f"{path}: parser 'lines' requires the list output "
                     f"{name!r} to be the last output"
                 )
-    else:  # csv
+    else:  # csv / kv: scalar fields only
         for name, spec in items:
             if spec.type in _LIST_TYPES:
                 raise WorkflowValidationError(
-                    f"{path}: parser 'csv' does not support list output "
+                    f"{path}: parser {fmt!r} does not support list output "
                     f"{name!r} (use lines or json)"
                 )
 

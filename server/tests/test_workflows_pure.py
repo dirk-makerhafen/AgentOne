@@ -876,6 +876,20 @@ outputs:
     with pytest.raises(WorkflowValidationError, match="only valid for"):
         validate.validate_task(enum_on_int)
 
+    kv_with_list = make_task(
+        tmp_path,
+        "demo/bad_kv_list",
+        """
+type: prompt
+parser: kv
+outputs:
+  items:
+    type: list[str]
+""",
+    )
+    with pytest.raises(WorkflowValidationError, match="does not support list output"):
+        validate.validate_task(kv_with_list)
+
     unknown_parser = make_task(
         tmp_path,
         "demo/bad_parser",
@@ -919,6 +933,53 @@ def test_timeout_defaults_to_zero_no_timeout(tmp_path):
         validate.validate_task(negative)
 
 
+def test_parse_kv_maps_by_key_name():
+    outputs = {
+        "status": {"type": "str", "values": ["beleg_entwurf", "klaeren"]},
+        "belegart": "str",
+        "datum": "str",
+        "partner": "str",
+    }
+    text = (
+        "status: beleg_entwurf\nbelegart: eingangsbeleg\n"
+        "datum: 2026-01-02\npartner: Hamburger Sparkasse\n"
+    )
+    assert types.parse_kv(text, outputs) == {
+        "status": "beleg_entwurf",
+        "belegart": "eingangsbeleg",
+        "datum": "2026-01-02",
+        "partner": "Hamburger Sparkasse",
+    }
+    # `=` separator, any order, case-insensitive keys, empty values allowed.
+    mixed = "PARTNER=\ndatum: 2026-01-02\nstatus=klaeren\nBelegart: "
+    assert types.parse_kv(mixed, outputs) == {
+        "status": "klaeren",
+        "belegart": "",
+        "datum": "2026-01-02",
+        "partner": "",
+    }
+    # A value may itself contain `:` or `=`.
+    with_colon = (
+        "status: beleg_entwurf\nbelegart = sonstiges\ndatum: 2026-01-02\n"
+        "partner: ACME: GmbH = Berlin"
+    )
+    assert types.parse_kv(with_colon, outputs)["partner"] == "ACME: GmbH = Berlin"
+
+
+def test_parse_kv_rejects_shape_errors():
+    outputs = {"status": "str", "partner": "str"}
+    with pytest.raises(types.TypeMismatch, match="unknown key"):
+        types.parse_kv("status: klaeren\npartsner: ACME", outputs)
+    with pytest.raises(types.TypeMismatch, match="missing key"):
+        types.parse_kv("status: klaeren", outputs)
+    with pytest.raises(types.TypeMismatch, match="duplicate key"):
+        types.parse_kv("status: klaeren\nStatus: klaeren\npartner: x", outputs)
+    with pytest.raises(types.TypeMismatch, match="expected 'key: value'"):
+        types.parse_kv("klaeren\npartner: x\nstatus: klaeren", outputs)
+    with pytest.raises(types.TypeMismatch, match="not supported"):
+        types.parse_kv("items: a", {"items": "list[str]"})
+
+
 def test_describe_declared_formats():
     outputs = {
         "status": {"type": "str", "values": ["erledigt", "klaeren"]},
@@ -933,6 +994,13 @@ def test_describe_declared_formats():
     assert types.describe_declared(
         "csv", outputs={"name": "str", "count": "int"}
     ) == "One CSV row with 2 field(s): name (str), count (int)"
+    assert types.describe_declared("kv", outputs=outputs) == (
+        "'key: value' lines ('key=value' also accepted), one per key, "
+        "exactly these keys (values may be empty):\n"
+        "- status (str): one of erledigt, klaeren\n"
+        "- reason (str)\n"
+        "- files (list[path])"
+    )
     assert "JSON object with exactly these keys" in types.describe_declared(
         "json", outputs=outputs
     )

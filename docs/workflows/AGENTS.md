@@ -125,7 +125,7 @@ shapes the text; to skip a step entirely use `when` in the workflow.
 | `inputs` | no | map; every entry has `type` and usually `description` |
 | `output` | no | one unnamed output: `{type, description}` |
 | `outputs` | no | several named outputs: `{name: {type, description}}` |
-| `parser` | no | result mapping: `auto` (default) / `json` / `lines` / `csv`. `lines`+`csv` map positional text onto named outputs (no JSON needed); an output may add `values: [...]` as a string enum |
+| `parser` | no | result mapping: `auto` (default) / `json` / `lines` / `csv` / `kv`. `lines`+`csv` map positional text onto named outputs, `kv` maps `key: value` lines by key name (no JSON needed); an output may add `values: [...]` as a string enum |
 | `corrections` | no | agent only; default `0`. Attempts to have the same child session correct an unparsable reply before failing (error on prompt/script) |
 | `timeout` | no | seconds; default `0` = no timeout |
 | `shell`, `cwd` | script only | `bash`/`zsh`/`sh`/`python3`; `workspace`/`task` |
