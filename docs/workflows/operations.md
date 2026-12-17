@@ -222,14 +222,22 @@ Re-invocation semantics:
 The facade never blocks. If you need the value inside another task, return the
 call (auto-await) or use `call.get_result()`.
 
-### Agent tool
+### Agent tools
 
-`workflow_run(task=..., **inputs)` is the only LLM-facing tool. It passes the
-session through to `invoke_task`; it has no policy of its own. The tool is
-allowlisted per agent in the manifest. `invoke_task` itself is never resolved
-through `session.get_task` / `session.get_tool` — the definition is the
-authorization boundary. Guardrails (filesystem, shell, approvals) still run per
-call because calls go through the normal scheduler.
+Two LLM-facing tools share the engine:
+
+- `workflow(action=..., ...)` is the unified management tool:
+  `list`, `start`, `stop`, `show`, `result`, `validate` and `settings`
+  (see the tool docstring for arguments). It refuses to start a definition that
+  already has an active run, and reads results only from ended runs.
+- `workflow_run(task=..., **inputs)` starts a definition and returns its call,
+  so auto-await resolves the run in the same turn.
+
+`workflow_run` passes the session through to `invoke_task`; it has no policy of
+its own. The tools are allowlisted per agent in the manifest. `invoke_task`
+itself is never resolved through `session.get_task` / `session.get_tool` — the
+definition is the authorization boundary. Guardrails (filesystem, shell,
+approvals) still run per call because calls go through the normal scheduler.
 
 ---
 
@@ -330,7 +338,8 @@ Helper tasks (global, internal, not LLM-callable except `workflow_run`):
 ```text
 .agentone/scripts/workflows/
   scripts.md
-  workflow_run.py       # the agent tool facade
+  workflow.py           # unified agent tool: list/start/stop/show/result/validate/settings
+  workflow_run.py       # the run-only agent tool facade
   workflow_step.py      # when, upstream-skip, dispatch, map
   workflow_parse.py     # coerce a body result into declared outputs
   workflow_collect.py   # workflow outputs, failed_steps, step_counts
@@ -378,6 +387,7 @@ venv/bin/python -m pytest server/tests/test_workflows_execution.py -v
 venv/bin/python -m pytest server/tests/test_workflows_catalog.py -v
 venv/bin/python -m pytest server/tests/test_workflows_runs.py -v
 venv/bin/python -m pytest server/tests/test_workflows_views.py -v
+venv/bin/python -m pytest server/tests/test_workflows_tool.py -v
 ```
 
 The suites cover parsing and validation, the compiler/ATC tree, skip

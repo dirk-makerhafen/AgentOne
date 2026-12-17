@@ -148,7 +148,7 @@ Three entry points, same engine:
 | From | How |
 |---|---|
 | Flows UI | `/app/flows` → definition → **Run**, or start a run from the list |
-| An agent | the `workflow_run` tool: `workflow_run(task="timeline/ingest_raw_files", limit=10)` |
+| An agent | the `workflow_run` tool: `workflow_run(task="timeline/ingest_raw_files", limit=10)`, or the unified `workflow` tool for list/start/stop/show/result/validate/settings |
 | Python | `invoke_task("timeline/ingest_raw_files", session=session, limit=10)` |
 
 `invoke_task` never blocks. It returns an `AgentTaskCall`; the UI, auto-await or
@@ -168,8 +168,9 @@ Three entry points, same engine:
    in prose.
 5. **Validate offline**:
    `venv/bin/python manage.py workflow validate <id>`.
-6. **Run it** from the Flows UI or with `workflow_run`, then inspect the run
-   page: status, graph, steps, map items, gate cards and outputs.
+6. **Run it** from the Flows UI, with `workflow_run`, or with
+   `workflow(action="start", ...)`, then inspect the run page: status, graph,
+   steps, map items, gate cards and outputs.
 7. **Iterate safely.** Saving an edit creates a new definition version; runs
    already in flight keep their snapshot.
 

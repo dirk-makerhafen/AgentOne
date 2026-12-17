@@ -259,3 +259,11 @@ Start it from the **Flows** UI (`/app/flows`), or with the `workflow_run` tool:
 ```text
 workflow_run(task="timeline/ingest_raw_files", limit=10)
 ```
+
+The unified `workflow` tool covers the rest: `workflow(action="list")`,
+`workflow(action="list", source="timeline")`,
+`workflow(action="start", source="timeline/ingest_raw_files", inputs={"limit": 10})`,
+`workflow(action="show", source=..., run_id=...)`,
+`workflow(action="result", ...)`, `workflow(action="stop", ...)`,
+`workflow(action="validate", ...)`, `workflow(action="set_workflow_root",
+directory=...)` and `workflow(action="get_workflow_root")`.

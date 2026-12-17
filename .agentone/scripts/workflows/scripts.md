@@ -6,6 +6,11 @@ tools:
     file: workflow_run.py
     function: workflow_run
     bound: True
+  # Unified workflow tool: list/start/stop/show/result/validate/settings.
+  - name: workflow
+    file: workflow.py
+    function: workflow
+    bound: True
 
 tasks:
   # Internal compiler/runtime helpers. Not LLM-callable; the workflow engine
