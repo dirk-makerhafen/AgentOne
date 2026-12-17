@@ -2020,12 +2020,19 @@ class Session:
         message dispatched on top would fire a second LLM query mid-tool-call.
         Parked ``WAITING_QUEUE`` entries count as pending work as well, so a
         new message cannot jump ahead of an older parked one (FIFO).
+
+        Background waiters are excluded: a call that only waits on argument
+        dependencies in another session (subagent result ingestion, workflow
+        completion notice) is an async delivery hook, not a live turn.  The
+        chat must stay usable while that workflow/subagent keeps running.
         """
         from server.models.tasks.agent_task_call import AgentTaskCall
         from server.models.enums.task_enums import TaskCallStatus
-        return AgentTaskCall.objects.filter(
+        from runtime.tasks.call_scheduler import CallScheduler
+        calls = AgentTaskCall.objects.filter(
             session=self.model,
-        ).exclude(status=TaskCallStatus.ENDED).exists()
+        ).exclude(status=TaskCallStatus.ENDED)
+        return CallScheduler.exclude_background_waiters(calls).exists()
 
     def get_messages(self) -> Any:
         """Return all messages for this session."""

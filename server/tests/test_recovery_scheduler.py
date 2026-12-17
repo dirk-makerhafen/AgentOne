@@ -504,6 +504,50 @@ class SessionFifoTest(RecoveryFixture):
         call.refresh_from_db()
         return call
 
+    def _background_waiter(self):
+        """A call in this session waiting on a call in another session."""
+        other = SessionModel.objects.create(name="bg-run-session")
+        other_sv = SessionVersionModel.objects.create(
+            session=other, agent=self.agent, pinned_agent_version=self.av
+        )
+        SessionModel.objects.filter(pk=other.pk).update(latest_session_version=other_sv)
+        other_ti = TaskInstance.objects.create(
+            session=other,
+            session_version=other_sv,
+            task_definition_version=self.tdv,
+            requires_approval=False,
+            max_subtask_errors=0,
+            max_subtask_error_rate=0,
+            limit_subtask_parallel_runs=0,
+            limit_per_instance_parallel_runs=0,
+            max_retries=0,
+            retry_delay=0,
+            retry_requires_approval=False,
+        )
+        external = AgentTaskCall.objects.create(
+            session=other,
+            session_version=other_sv,
+            task_instance=other_ti,
+            task_definition=self.tdv.task_definition,
+            task_definition_version=self.tdv,
+            requires_approval=False,
+            max_subtask_errors=0,
+            max_subtask_error_rate=0,
+            limit_subtask_parallel_runs=0,
+            limit_per_instance_parallel_runs=0,
+            max_retries=0,
+            retry_delay=0,
+            retry_requires_approval=False,
+            status=TaskCallStatus.ACTIVE,
+            status_detail=TaskCallStatusDetail.ACTIVE_RUNNING,
+        )
+        waiter = self._call(
+            TaskCallStatusDetail.WAITING_DEPENDENCY,
+            status=TaskCallStatus.WAITING,
+        )
+        waiter.taskcall_arg_references.add(external)
+        return waiter, external
+
     def test_blocked_while_turn_live(self):
         from runtime.tasks.call_scheduler import CallScheduler
 
@@ -590,6 +634,53 @@ class SessionFifoTest(RecoveryFixture):
             status=TaskCallStatus.WAITING,
         )
         self.assertTrue(runtime._has_active_call())
+
+    def test_background_waiter_does_not_mark_session_busy(self):
+        # A workflow_notify / ingest_subagent_result call waiting on a call
+        # in another session is an async delivery hook, not a live turn.
+        from runtime.session.session import Session
+
+        runtime = Session(session_model=self.session)
+        self._background_waiter()
+        self.assertFalse(runtime._has_active_call())
+        self.assertFalse(runtime.is_busy())
+
+    def test_background_waiter_does_not_block_parked_ingest(self):
+        from runtime.tasks.call_scheduler import CallScheduler
+
+        self._background_waiter()
+        parked = self._ingest_call(
+            TaskCallStatusDetail.WAITING_QUEUE,
+            status=TaskCallStatus.WAITING,
+        )
+        self.assertFalse(CallScheduler._session_queue_blocked(parked))
+
+    def test_same_session_dependency_still_blocks(self):
+        # A chain step waiting on a same-session call is live turn work and
+        # must keep blocking even if the referenced call has already ended.
+        from runtime.session.session import Session
+
+        reference = self._call(
+            TaskCallStatusDetail.ENDED_SUCCESS, status=TaskCallStatus.ENDED
+        )
+        waiter = self._call(
+            TaskCallStatusDetail.WAITING_DEPENDENCY, status=TaskCallStatus.WAITING
+        )
+        waiter.taskcall_arg_references.add(reference)
+        self.assertTrue(Session(session_model=self.session)._has_active_call())
+
+    def test_merge_strategy_dispatches_despite_background_waiter(self):
+        from unittest.mock import MagicMock
+
+        from runtime.session.session import Session
+
+        runtime = Session(session_model=self.session)
+        runtime.set_scheduler_strategy("merge")
+        self._background_waiter()
+        fake_task = MagicMock()
+        with mock.patch.object(Session, "get_task", return_value=fake_task):
+            runtime.add_user_message("hello while workflow runs")
+        fake_task.delay.assert_called_once()
 
     def test_tick_leaves_parked_ingest_alone_while_turn_live(self):
         from server.tasks.tick_scheduler import _release_queued_calls

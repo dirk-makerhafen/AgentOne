@@ -235,9 +235,11 @@ def _queue_blocked_call_ids(calls: Any, task_names_by_id: dict) -> set[int]:
 
     session_ids = {call.session_id for call in ingest_calls} - {None}
     live_sessions = set(
-        AgentTaskCall.objects.filter(session_id__in=session_ids)
-        .exclude(status=TaskCallStatus.ENDED)
-        .exclude(status_detail=TaskCallStatusDetail.WAITING_QUEUE)
+        CallScheduler.exclude_background_waiters(
+            AgentTaskCall.objects.filter(session_id__in=session_ids)
+            .exclude(status=TaskCallStatus.ENDED)
+            .exclude(status_detail=TaskCallStatusDetail.WAITING_QUEUE)
+        )
         .values_list("session_id", flat=True)
         .distinct()
     )

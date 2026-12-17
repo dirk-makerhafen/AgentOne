@@ -2116,13 +2116,50 @@ class CallScheduler:
     )
 
     @staticmethod
+    def background_waiter_qs():
+        """Calls that only wait on argument dependencies in another session.
+
+        Internal delivery/notification calls (subagent result ingestion,
+        workflow completion notices) live in the caller's session, but their
+        only dependency is a call in another session (the child subagent or
+        the workflow run session).  They must not make the caller's chat look
+        busy or block new user turns while that background work runs.
+
+        Chain steps waiting on a same-session dependency still count as live
+        work; calls with no argument references are not classified here.
+        """
+        from django.db.models import Exists, OuterRef
+
+        referenced = AgentTaskCall.objects.filter(
+            rev_taskcall_arg_references__pk=OuterRef("pk")
+        )
+        same_session_ref = referenced.filter(session_id=OuterRef("session_id"))
+        return (
+            AgentTaskCall.objects.filter(
+                status_detail=TaskCallStatusDetail.WAITING_DEPENDENCY
+            )
+            .annotate(
+                _has_arg_ref=Exists(referenced),
+                _has_same_session_arg_ref=Exists(same_session_ref),
+            )
+            .filter(_has_arg_ref=True, _has_same_session_arg_ref=False)
+            .values("pk")
+        )
+
+    @staticmethod
+    def exclude_background_waiters(queryset):
+        """Drop background waiters (see :meth:`background_waiter_qs`)."""
+        return queryset.exclude(pk__in=CallScheduler.background_waiter_qs())
+
+    @staticmethod
     def _session_queue_blocked(call: AgentTaskCall) -> bool:
         """True when a parked ingest-family call must keep waiting.
 
         Blocked when the session has (a) any other live work — a turn call
         or a still-running tool/subagent call from a previous turn (whose
         ``process_turn`` may already have ended), excluding calls parked at
-        ``WAITING_QUEUE`` themselves — or (b) an older parked ingest-family
+        ``WAITING_QUEUE`` themselves and background waiters whose dependency
+        lives in another session — or (b) an older parked ingest-family
         call (a previous message still waiting for its turn — FIFO).  The
         session drain in ``_on_taskcall_ended`` releases the head of the
         line when work ends; the tick retries admission for the head.
@@ -2144,7 +2181,7 @@ class CallScheduler:
             .exclude(status=TaskCallStatus.ENDED)
             .exclude(pk=call.pk)
         )
-        if others.exclude(
+        if CallScheduler.exclude_background_waiters(others).exclude(
             status_detail=TaskCallStatusDetail.WAITING_QUEUE
         ).exists():
             return True
