@@ -325,6 +325,17 @@ class InstallRepo:
         if not self._git_available():
             return
 
+        # Cheap no-op check first: a clean tree means there is nothing to add
+        # or commit, and the add/rev-parse/diff-index trio is three subprocesses.
+        status = subprocess.run(
+            ["git", "status", "--porcelain"],
+            cwd=self.repo_path,
+            capture_output=True,
+            text=True,
+        )
+        if status.returncode == 0 and not status.stdout.strip():
+            return
+
         subprocess.run(
             ["git", "add", "-A"],
             cwd=self.repo_path,

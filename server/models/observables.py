@@ -25,10 +25,12 @@ fan-out.
 """
 from __future__ import annotations
 
+import contextvars
 import json
 import logging
 import re
-from typing import Any
+from contextlib import contextmanager
+from typing import Any, Iterator
 
 import redis
 from django.conf import settings
@@ -57,6 +59,33 @@ WATCH_TTL = 60
 KEYS_TTL = 300
 
 _client: redis.Redis | None = None
+
+#: When set, model writes do not publish live-UI events.  Bulk loaders
+#: (``reload_all``) use this so thousands of row upserts do not each pay for a
+#: Redis fan-out; they publish one aggregate event and bump the catalog
+#: version once when they are done.
+_SUPPRESS_EVENTS: contextvars.ContextVar[bool] = contextvars.ContextVar(
+    "agentone_suppress_observable_events", default=False
+)
+
+
+@contextmanager
+def suppress_observable_events() -> Iterator[None]:
+    """Silence live-UI publishing for writes inside the block.
+
+    Scoped per context (contextvar), so concurrent workers and threads keep
+    publishing normally.
+    """
+    token = _SUPPRESS_EVENTS.set(True)
+    try:
+        yield
+    finally:
+        _SUPPRESS_EVENTS.reset(token)
+
+
+def observable_events_suppressed() -> bool:
+    """Whether the current context asked model writes to stay quiet."""
+    return _SUPPRESS_EVENTS.get()
 
 
 def get_redis() -> redis.Redis:
@@ -279,23 +308,18 @@ def _fan_out(keys: list[str], envelope: dict[str, Any]) -> None:
         r = get_redis()
         # Bump the global and per-key sequences first: a tab that refetches on
         # this event (or a component ETag check racing it) must always observe
-        # a sequence newer than the render it is revalidating.
+        # a sequence newer than the render it is revalidating.  The subscriber
+        # probe rides in the same pipeline: the common headless case (tasks
+        # running with no tab open) publishes constantly and listens never, so
+        # one round-trip instead of two matters more than the extra EXISTS.
         with r.pipeline() as pipe:
             pipe.incr(SEQ_KEY)
             for key in keys:
                 pipe.incr(KEYSEQ_PREFIX + key)
                 pipe.expire(KEYSEQ_PREFIX + key, KEYSEQ_TTL)
-            pipe.execute()
-
-        # Fast path: one pipelined EXISTS sweep.  The common headless case
-        # (tasks running with no tab open) publishes constantly and listens
-        # never — when no key has subscribers, skip the SMEMBERS round-trip
-        # (and its empty-set payloads) entirely.  EXISTS is also the cheap
-        # probe for the bare model key the other keys imply subscribers for.
-        with r.pipeline() as pipe:
-            for key in keys:
                 pipe.exists(KEYS_PREFIX + key)
-            watched = [key for key, has in zip(keys, pipe.execute()) if has]
+            # results: [seq, key0 incr, key0 expire, key0 exists, key1 ...]
+            watched = [key for key, has in zip(keys, pipe.execute()[3::3]) if has]
         if not watched:
             return
 
@@ -393,6 +417,8 @@ class ObservableMixin:
         previous: dict[str, Any] | None = None,
         data: dict[str, Any] | None = None,
     ) -> None:
+        if _SUPPRESS_EVENTS.get():
+            return
         from runtime.observable_keys import observable_keys  # keep imports flat
 
         # Catalog writes also bust the routing/composer snapshot version

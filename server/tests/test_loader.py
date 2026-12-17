@@ -1031,6 +1031,19 @@ class ReloadErrorSummaryTest(SimpleTestCase):
         self.assertIn("/repo/.agentone/providers/broken.md", summary)
         self.assertIn("Errors (1)", summary)
 
+    def test_only_changed_items_are_listed(self):
+        from registry.management.commands.reload_all import _format_detailed_summary
+
+        details = [
+            {"type": "model", "name": "Example/unchanged-model", "action": "up to date"},
+            {"type": "model", "name": "Example/changed-model", "action": "updated"},
+            {"type": "model", "name": "Example/new-model", "action": "created"},
+        ]
+        summary = _format_detailed_summary(details, [])
+        self.assertNotIn("Example/unchanged-model", summary)
+        self.assertIn("~ Example/changed-model", summary)
+        self.assertIn("+ Example/new-model", summary)
+
 
 class ReloadWorkspaceWarningTest(TestCase):
     """Standalone workspaces load normally instead of emitting a false warning."""

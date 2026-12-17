@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Any
 
 from django.db import transaction
+from django.utils import timezone
 
 from registry.catalog.free import free_markers
 from registry.catalog.normalize import GENERATED_BY
@@ -33,6 +34,8 @@ from registry.loader.load_providers import (
     _modalities_to_flags,
 )
 from registry.loader.load_reporting import record_load_issue
+from runtime.routing.catalog_snapshot import bump_catalog_version
+from server.models.observables import publish_model_event, suppress_observable_events
 from server.models.providers.ai_model import AiModel as RawModel
 from server.models.providers.ai_model_offering import AiModelOffering
 from server.models.providers.api_provider import ApiProvider
@@ -358,13 +361,112 @@ def _upsert_provider(slug: str, record: dict[str, Any], details: list) -> ApiPro
     return provider
 
 
+def _apply_defaults(instance, defaults: dict[str, Any], update_fields: set[str]) -> bool:
+    """Apply *defaults* to *instance*, recording which fields actually changed.
+
+    Relation fields are compared through their attname so a diff never costs
+    a lazy foreign-key fetch.
+    """
+    changed = False
+    meta = instance._meta
+    for name, value in defaults.items():
+        field = meta.get_field(name)
+        if field.is_relation:
+            current = getattr(instance, field.attname)
+            target = getattr(value, "pk", value)
+            if current != target:
+                setattr(instance, field.attname, target)
+                changed = True
+                update_fields.add(field.name)
+        elif getattr(instance, name) != value:
+            setattr(instance, name, value)
+            changed = True
+            update_fields.add(name)
+    return changed
+
+
+def _flush_rows(
+    model,
+    creates: list[tuple[Any, str, Path | None, str]],
+    updates: list[tuple[Any, str, Path | None, str]],
+    update_fields: set[str],
+    details: list,
+) -> None:  # pylint: disable=too-many-locals
+    """Bulk-insert/update rows, isolating failures per row.
+
+    Each row is ``(instance, context, path, entry)``.  A failed bulk statement
+    falls back to row-by-row saves so one bad record is reported with its file
+    instead of aborting the whole catalog.
+    """
+    if creates or updates:
+        try:
+            with transaction.atomic():
+                if creates:
+                    model.objects.bulk_create([row[0] for row in creates])
+                if updates:
+                    now = timezone.now()
+                    fields = sorted(update_fields | {"updated_at"})
+                    for row in updates:
+                        # bulk_update goes through QuerySet.update(), which
+                        # does not run auto_now pre_save hooks.
+                        row[0].updated_at = now
+                    model.objects.bulk_update([row[0] for row in updates], fields)
+            return
+        except Exception as e:  # pylint: disable=broad-exception-caught
+            logger.warning(
+                "Bulk write of %s failed, retrying row by row: %s",
+                model.__name__, e,
+            )
+
+    for is_new, rows in ((True, creates), (False, updates)):
+        for obj, context, path, entry in rows:
+            try:
+                with transaction.atomic():
+                    if is_new:
+                        # A rolled-back bulk insert may still have left a
+                        # primary key on the in-memory object; force an INSERT.
+                        obj.pk = None
+                        obj._state.adding = True  # pylint: disable=protected-access
+                        obj.save()
+                    else:
+                        obj.save(update_fields=sorted(update_fields | {"updated_at"}))
+            except Exception as e:  # pylint: disable=broad-exception-caught
+                record_load_issue(
+                    details, context, path=path, entry=entry, exc=e, type_="model",
+                )
+
+
+def _publish_catalog_reload(instance) -> None:
+    """Invalidate the catalog once after a bulk load instead of per row.
+
+    Bumps the routing/composer snapshot version and publishes one aggregate
+    event for the list-level keys (bare model names and root lists).  Row-level
+    subscribers refresh on their next navigation; the per-row publish storm a
+    full catalog reload used to create is what made it slow.
+    """
+    try:
+        bump_catalog_version()
+    except Exception:  # pylint: disable=broad-exception-caught
+        logger.debug("Could not bump catalog version", exc_info=True)
+    if instance is None:
+        return
+    keys = [
+        "ApiProvider", "AiModel", "AiModelOffering",
+        "ApiProvider.root", "AiModel.root", "AiModelOffering.root",
+    ]
+    try:
+        publish_model_event(keys, instance, "update", data={"bulk": True})
+    except Exception:  # pylint: disable=broad-exception-caught
+        logger.debug("Could not publish bulk catalog event", exc_info=True)
+
+
 def load_providers_json(
     providers_dir: Path,
     free_dir: Path | None = None,
     details: list[dict[str, str]] | None = None,
     disable_missing: bool = False,
 ) -> int:
-    # pylint: disable=too-many-locals,too-many-branches,too-many-statements
+    # pylint: disable=too-many-locals,too-many-branches,too-many-statements,too-many-nested-blocks
     """Upsert providers, raw models and offerings from the generated JSON dataset.
 
     ``providers_dir`` is ``<root>/.agentone/providers``.  ``free_dir`` is the
@@ -415,46 +517,90 @@ def load_providers_json(
     free_verdicts = _load_free_verdicts(free_dir)
 
     # 2. Upsert the provider-independent raw model catalog (one row per slug).
+    #    Batched: fetch what exists, diff in memory, then one bulk write.
+    raw_slugs = sorted(set(common_cards) | set(model_records))
+    existing_raw = {
+        raw.slug: raw for raw in RawModel.objects.filter(slug__in=raw_slugs)
+    }
     raw_models: dict[str, RawModel] = {}
-    for slug in sorted(set(common_cards) | set(model_records)):
+    raw_creates: list[tuple[Any, str, Path | None, str]] = []
+    raw_updates: list[tuple[Any, str, Path | None, str]] = []
+    raw_update_fields: set[str] = set()
+    for slug in raw_slugs:
         records = model_records.get(slug) or []
         card = common_cards.get(slug)
+        origin = (model_record_paths.get(slug) or [providers_dir])[0]
         try:
-            with transaction.atomic():
-                defaults = _model_defaults(([card] if card else []) + records)
-                raw, _ = RawModel.objects.update_or_create(slug=slug, defaults=defaults)
-                changed = [f for f, v in defaults.items() if getattr(raw, f) != v]
-                if changed:
-                    raw.save(update_fields=changed)
+            defaults = _model_defaults(([card] if card else []) + records)
         except Exception as e:  # pylint: disable=broad-exception-caught
             record_load_issue(
                 details, f"Raw model {slug}",
-                path=(model_record_paths.get(slug) or [providers_dir])[0],
-                entry=slug, exc=e, type_="model",
+                path=origin, entry=slug, exc=e, type_="model",
             )
             continue
+        raw = existing_raw.get(slug)
+        if raw is None:
+            raw = RawModel(slug=slug)
+            _apply_defaults(raw, defaults, raw_update_fields)
+            raw_creates.append((raw, f"Raw model {slug}", origin, slug))
+        elif _apply_defaults(raw, defaults, raw_update_fields):
+            raw_updates.append((raw, f"Raw model {slug}", origin, slug))
         raw_models[slug] = raw
+
+    with suppress_observable_events():
+        _flush_rows(RawModel, raw_creates, raw_updates, raw_update_fields, details)
+    # MySQL does not return generated ids from bulk inserts; re-read them so
+    # the offerings below can point at their raw model.
+    unresolved = [row[0].slug for row in raw_creates if row[0].pk is None]
+    if unresolved:
+        for raw in RawModel.objects.filter(slug__in=unresolved):
+            raw_models[raw.slug] = raw
+    event_instance = next((row[0] for row in raw_updates), None) or next(
+        (row[0] for row in raw_creates if row[0].pk is not None), None
+    )
 
     # 3. Upsert providers and their offerings.
     seen_providers: set[str] = set()
     seen_offerings: set[tuple[int, str]] = set()
     count = 0
-    for provider_slug, provider_record in sorted(by_provider.items()):  # pylint: disable=too-many-nested-blocks
-        try:
-            with transaction.atomic():
+    provider_map: dict[str, ApiProvider] = {}
+    with suppress_observable_events():
+        for provider_slug, provider_record in sorted(by_provider.items()):
+            try:
                 provider = _upsert_provider(provider_slug, provider_record, details)
-        except Exception as e:  # pylint: disable=broad-exception-caught
-            record_load_issue(
-                details, f"Provider {provider_slug}",
-                path=providers_dir / provider_slug / f"{provider_slug}.json",
-                entry=provider_slug, exc=e, type_="provider",
-            )
-            continue
-        if provider is None:
-            continue
-        seen_providers.add(provider_slug)
-        count += 1
+            except Exception as e:  # pylint: disable=broad-exception-caught
+                record_load_issue(
+                    details, f"Provider {provider_slug}",
+                    path=providers_dir / provider_slug / f"{provider_slug}.json",
+                    entry=provider_slug, exc=e, type_="provider",
+                )
+                continue
+            if provider is None:
+                continue
+            provider_map[provider_slug] = provider
+            seen_providers.add(provider_slug)
+            count += 1
+            event_instance = event_instance or provider
 
+    # Existing offerings for every loaded provider, keyed by identity: both
+    # the changed-field diff and the "keep curated free state" fallback read
+    # from here instead of issuing one SELECT per offering.
+    existing_offerings: dict[tuple[int, str], AiModelOffering] = {}
+    if provider_map:
+        for offering in AiModelOffering.objects.filter(
+            api_provider_id__in=[p.pk for p in provider_map.values()]
+        ).order_by("pk"):
+            existing_offerings.setdefault(
+                (offering.api_provider_id, offering.provider_model_id), offering
+            )
+
+    offering_creates: list[tuple[Any, str, Path | None, str]] = []
+    offering_updates: list[tuple[Any, str, Path | None, str]] = []
+    offering_update_fields: set[str] = set()
+    name_pairs: list[tuple[AiModelOffering, RawModel]] = []
+
+    for provider_slug in sorted(provider_map):
+        provider = provider_map[provider_slug]
         for path in sorted((providers_dir / provider_slug).glob("*.json")):
             if path.stem == provider_slug:
                 continue
@@ -463,7 +609,7 @@ def load_providers_json(
                 continue
             slug = _model_slug(record)
             raw = raw_models.get(slug)
-            if raw is None:
+            if raw is None or raw.pk is None:
                 continue
             ids = _provider_model_ids(record)
             if not ids:
@@ -471,18 +617,17 @@ def load_providers_json(
                                 "action": "skipped (no model id)"})
                 continue
             for provider_model_id in ids:
+                offering_key = (provider.pk, provider_model_id)
                 try:
+                    offering = existing_offerings.get(offering_key)
                     verdict = free_verdicts.get((provider_slug, provider_model_id)) or {}
                     free_fields = _free_evidence(record, verdict, provider_model_id)
                     if free_fields is None:
                         # No verdict and no explicit free signal: keep a curated
                         # value from a previous load instead of wiping it.
-                        previous = AiModelOffering.objects.filter(
-                            api_provider=provider, provider_model_id=provider_model_id
-                        ).first()
                         free_fields = (
-                            (previous.is_free, previous.conditions, previous.free_verified)
-                            if previous else (False, "", "")
+                            (offering.is_free, offering.conditions, offering.free_verified)
+                            if offering is not None else (False, "", "")
                         )
                     is_free, conditions, free_verified = free_fields
                     if len(conditions) > _CONDITIONS_MAX_LENGTH:
@@ -536,58 +681,115 @@ def load_providers_json(
                     if output:
                         defaults["max_output_tokens_override"] = output
 
-                    with transaction.atomic():
-                        offering, created = AiModelOffering.objects.update_or_create(
+                    if offering is None:
+                        offering = AiModelOffering(
                             api_provider=provider,
                             provider_model_id=provider_model_id,
-                            defaults=defaults,
+                            model=raw,
                         )
-                        changed = [f for f, v in defaults.items() if getattr(offering, f) != v]
-                        if changed:
-                            offering.save(update_fields=changed)
+                        _apply_defaults(offering, defaults, offering_update_fields)
+                        offering_creates.append((
+                            offering,
+                            f"Model offering {provider_slug}/{provider_model_id}",
+                            path, provider_model_id,
+                        ))
+                        action = "created"
+                    elif _apply_defaults(offering, defaults, offering_update_fields):
+                        offering_updates.append((
+                            offering,
+                            f"Model offering {provider_slug}/{provider_model_id}",
+                            path, provider_model_id,
+                        ))
+                        action = "updated"
+                    else:
+                        action = "up to date"
+                    if offering.name and raw.name != offering.name:
+                        name_pairs.append((offering, raw))
                 except Exception as e:  # pylint: disable=broad-exception-caught
                     record_load_issue(
                         details, f"Model offering {provider_slug}/{provider_model_id}",
                         path=path, entry=provider_model_id, exc=e, type_="model",
                     )
                     continue
-                seen_offerings.add((provider.pk, provider_model_id))
+                seen_offerings.add(offering_key)
                 details.append({
                     "type": "model",
                     "name": f"{provider.name}/{provider_model_id}",
-                    "action": "created" if created else ("updated" if changed else "up to date"),
+                    "action": action,
                 })
+
+    # AiModelOffering.save() keeps the raw model's display name in sync with
+    # the offering; bulk writes bypass save(), so apply the same rule by hand.
+    raw_name_updates: list[tuple[Any, str, Path | None, str]] = []
+    named: set[int] = set()
+    for offering, raw in name_pairs:
+        if id(raw) in named:
+            continue
+        named.add(id(raw))
+        raw.name = offering.name
+        raw_name_updates.append((raw, f"Raw model {raw.slug}", None, raw.slug))
+
+    with suppress_observable_events():
+        if raw_name_updates:
+            _flush_rows(RawModel, [], raw_name_updates, {"name"}, details)
+        _flush_rows(
+            AiModelOffering, offering_creates, offering_updates,
+            offering_update_fields, details,
+        )
+    if event_instance is None:
+        first_offering = offering_updates or offering_creates
+        if first_offering:
+            event_instance = first_offering[0][0]
 
     # Curated favourites live next to the catalog (``.agentone/models/``) and
     # are reapplied here so a catalog refresh cannot lose the dev-curated
     # shortlist.  User stars (``favorite_origin="user"``) are never touched.
-    try:
-        from registry.catalog.favorites import apply_curated_favorites  # pylint: disable=import-outside-toplevel
+    with suppress_observable_events():
+        try:
+            from registry.catalog.favorites import apply_curated_favorites  # pylint: disable=import-outside-toplevel
 
-        apply_curated_favorites(providers_dir.parent)
-    except Exception:  # pylint: disable=broad-exception-caught
-        # Favourites are a convenience; never fail a catalog load over them.
-        details.append({"type": "model", "name": "favorites",
-                        "action": "skipped (favorites file could not be applied)"})
+            apply_curated_favorites(providers_dir.parent)
+        except Exception:  # pylint: disable=broad-exception-caught
+            # Favourites are a convenience; never fail a catalog load over them.
+            details.append({"type": "model", "name": "favorites",
+                            "action": "skipped (favorites file could not be applied)"})
 
-    if disable_missing:
-        stale_providers = ApiProvider.objects.exclude(slug__in=list(seen_providers)).filter(
-            enabled=True, is_local=False, is_custom=False, api_keys__isnull=True,
-        )
-        for provider in stale_providers:
-            provider.enabled = False
-            provider.save(update_fields=["enabled"])
-            details.append({"type": "provider", "name": provider.name,
-                            "action": "disabled (no JSON file)"})
-        for offering in AiModelOffering.objects.filter(
-            enabled=True, is_cloud=True, api_provider__is_custom=False,
-        ):
-            if (offering.api_provider_id, offering.provider_model_id) in seen_offerings:
-                continue
-            offering.enabled = False
-            offering.save(update_fields=["enabled"])
-            details.append({"type": "model",
-                            "name": f"{offering.api_provider.name}/{offering.provider_model_id}",
-                            "action": "disabled (no JSON record)"})
+        if disable_missing:
+            stale_providers = list(
+                ApiProvider.objects.exclude(slug__in=list(seen_providers)).filter(
+                    enabled=True, is_local=False, is_custom=False, api_keys__isnull=True,
+                )
+            )
+            if stale_providers:
+                ApiProvider.objects.filter(
+                    pk__in=[p.pk for p in stale_providers]
+                ).update(enabled=False, updated_at=timezone.now())
+                for provider in stale_providers:
+                    details.append({"type": "provider", "name": provider.name,
+                                    "action": "disabled (no JSON file)"})
+                event_instance = event_instance or stale_providers[0]
 
+            stale_offerings = [
+                (pk, provider_model_id, provider_id, provider_name)
+                for pk, provider_model_id, provider_id, provider_name in AiModelOffering.objects.filter(
+                    enabled=True, is_cloud=True, api_provider__is_custom=False,
+                ).values_list(
+                    "pk", "provider_model_id", "api_provider_id", "api_provider__name"
+                )
+                if (provider_id, provider_model_id) not in seen_offerings
+            ]
+            if stale_offerings:
+                AiModelOffering.objects.filter(
+                    pk__in=[row[0] for row in stale_offerings]
+                ).update(enabled=False, updated_at=timezone.now())
+                for _pk, provider_model_id, _provider_id, provider_name in stale_offerings:
+                    details.append({"type": "model",
+                                    "name": f"{provider_name}/{provider_model_id}",
+                                    "action": "disabled (no JSON record)"})
+                if event_instance is None:
+                    event_instance = AiModelOffering.objects.filter(
+                        pk=stale_offerings[0][0]
+                    ).first()
+
+    _publish_catalog_reload(event_instance)
     return count

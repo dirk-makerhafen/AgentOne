@@ -263,6 +263,15 @@ class ProviderJsonLoaderTest(TestCase):
         self.assertEqual(offering.conditions, "Curated free tier")
         self.assertEqual(offering.free_verified, "2026-01-01")
 
+    def test_second_load_with_disable_missing_is_a_noop(self):
+        _write_json(self.providers / "example" / "example.json", _provider("example"))
+        _write_json(self.providers / "example" / "test-model.json", _model("example", "test-model"))
+        self._load(disable_missing=True)
+        _, details = self._load(disable_missing=True)
+        actions = [d.get("action", "") for d in details]
+        self.assertNotIn("updated", actions)
+        self.assertFalse([a for a in actions if a.startswith("disabled")])
+
     def test_multiple_provider_model_ids_create_multiple_offerings(self):
         _write_json(self.providers / "example" / "example.json", _provider("example"))
         _write_json(
@@ -321,6 +330,7 @@ class ProviderJsonLoaderTest(TestCase):
         self.assertTrue(offering.enabled)
 
     def test_oversized_conditions_truncated_with_warning(self):
+        max_length = AiModelOffering._meta.get_field("conditions").max_length
         _write_json(self.providers / "example" / "example.json", _provider("example"))
         _write_json(self.providers / "example" / "test-model.json", _model("example", "test-model"))
         _write_json(
@@ -333,14 +343,14 @@ class ProviderJsonLoaderTest(TestCase):
                     "provider_model_id": "test-model",
                     "verdict": "free",
                     "verified": "2026-11-24",
-                    "conditions": "x" * 600,
+                    "conditions": "x" * (max_length + 88),
                 }],
             },
         )
         _, details = self._load()
         offering = AiModelOffering.objects.get(provider_model_id="test-model")
         self.assertTrue(offering.is_free)
-        self.assertEqual(len(offering.conditions), 512)
+        self.assertEqual(len(offering.conditions), max_length)
         warnings = [d for d in details if d.get("action") == "warning"]
         self.assertEqual(len(warnings), 1)
         self.assertIn("test-model.json", warnings[0]["path"])
@@ -355,14 +365,18 @@ class ProviderJsonLoaderTest(TestCase):
             self.providers / "example" / "good-model.json",
             _model("example", "good-model"),
         )
-        original = AiModelOffering.objects.update_or_create
+        original = AiModelOffering.save
 
-        def flaky(*args, **kwargs):
-            if kwargs.get("provider_model_id") == "bad-model":
+        def flaky(offering, *args, **kwargs):
+            if offering.provider_model_id == "bad-model":
                 raise ValueError("simulated DB failure")
-            return original(*args, **kwargs)
+            return original(offering, *args, **kwargs)
 
-        with mock.patch.object(AiModelOffering.objects, "update_or_create", side_effect=flaky):
+        # Force the bulk write to fail so the row-by-row fallback (which is the
+        # path that isolates a single bad record) runs with one bad offering.
+        with mock.patch.object(
+            AiModelOffering.objects, "bulk_create", side_effect=RuntimeError("bulk failed")
+        ), mock.patch.object(AiModelOffering, "save", autospec=True, side_effect=flaky):
             _, details = self._load()
         # The good offering still loaded; the bad one is reported with its file.
         self.assertTrue(AiModelOffering.objects.filter(provider_model_id="good-model").exists())

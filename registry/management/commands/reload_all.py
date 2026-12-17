@@ -524,14 +524,11 @@ def _format_detailed_summary(
         status_str = f" ({', '.join(parts)})" if parts else ""
 
         lines.append(f"  {label}: {c}{status_str}")
+        # Only changed items are listed; an "up to date" row adds nothing but
+        # noise (a full catalog reload has thousands of them).
         for item in created + updated:
             action_prefix = "+" if item["action"] == "created" else "~"
             lines.append(f"    {action_prefix} {item['name']}")
-        if uptodate and len(uptodate) <= 10:
-            for item in uptodate:
-                lines.append(f"      {item['name']}")
-        elif uptodate:
-            lines.append(f"      ({len(uptodate)} up to date)")
 
     if total_items > 0:
         lines.append("")
