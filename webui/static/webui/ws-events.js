@@ -44,7 +44,7 @@
     // workflow fanning out hundreds of calls) this caps each component's
     // refetch rate instead of letting htmx fire overlapping requests the
     // server cannot abort — aborted builds still burn full render CPU.
-    var COALESCE_MS = 500;
+    var COALESCE_MS = 300;
 
     // EventSource's readyState constants: CONNECTING=0, OPEN=1, CLOSED=2.
     // During an internal reconnect we stay at 0, like a native EventSource,
