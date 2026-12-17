@@ -59,6 +59,7 @@ def run_task(run: Any, tdv: Any, folder: Path, kwargs: dict[str, Any]) -> Any:
         "output": definition.output.payload() if definition.output is not None else None,
         "outputs": {name: spec.payload() for name, spec in definition.outputs.items()},
         "parser": definition.parser,
+        "corrections": definition.corrections,
         "stdout": "",
         "stderr": "",
         # Scope parse-call reuse to this body execution (script stdout

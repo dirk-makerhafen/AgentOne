@@ -103,6 +103,7 @@ def parse_task_file(path: Path, definition_id: str) -> TaskDef:
         output=output,
         outputs=outputs,
         parser=str(meta.get("parser") or "auto").strip().lower(),
+        corrections=_int_or(meta.get("corrections"), 0),
         body=body,
         timeout=_int_or(meta.get("timeout"), 0),
         cwd=str(meta.get("cwd") or "workspace"),

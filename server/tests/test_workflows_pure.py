@@ -919,6 +919,56 @@ def test_timeout_defaults_to_zero_no_timeout(tmp_path):
         validate.validate_task(negative)
 
 
+def test_describe_declared_formats():
+    outputs = {
+        "status": {"type": "str", "values": ["erledigt", "klaeren"]},
+        "reason": "str",
+        "files": "list[path]",
+    }
+    assert types.describe_declared("lines", outputs=outputs) == (
+        "Line 1: status (str): one of erledigt, klaeren\n"
+        "Line 2: reason (str)\n"
+        "Lines 3+: files (list[path]): one item per line (zero or more lines)"
+    )
+    assert types.describe_declared(
+        "csv", outputs={"name": "str", "count": "int"}
+    ) == "One CSV row with 2 field(s): name (str), count (int)"
+    assert "JSON object with exactly these keys" in types.describe_declared(
+        "json", outputs=outputs
+    )
+    assert types.describe_declared(
+        "auto", output={"type": "list[path]"}
+    ) == "A single list[path] value: a JSON array or one item per line"
+
+
+def test_corrections_field_validation(tmp_path):
+    agent = make_task(
+        tmp_path,
+        "demo/correctable",
+        "type: agent\ncorrections: 2\noutput:\n  type: str",
+    )
+    assert agent.corrections == 2
+    validate.validate_task(agent)
+
+    for task_type, body in (("prompt", "Do it."), ("script", "echo hi")):
+        definition = make_task(
+            tmp_path,
+            f"demo/corrections_{task_type}",
+            f"type: {task_type}\ncorrections: 1\noutput:\n  type: str",
+            body=body,
+        )
+        with pytest.raises(WorkflowValidationError, match="only valid for agent"):
+            validate.validate_task(definition)
+
+    negative = make_task(
+        tmp_path,
+        "demo/corrections_negative",
+        "type: agent\ncorrections: -1\noutput:\n  type: str",
+    )
+    with pytest.raises(WorkflowValidationError, match=">= 0"):
+        validate.validate_task(negative)
+
+
 def test_code_fence_only_stripped_once():
     text = "```json\n```json\n{}\n```\n```"
     with pytest.raises(types.TypeMismatch):

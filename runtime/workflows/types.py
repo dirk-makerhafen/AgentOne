@@ -349,6 +349,58 @@ def parse_csv(text: str, outputs: dict[str, Any]) -> dict[str, Any]:
     return result
 
 
+def _describe_spec(name: str, type_name: str, values: tuple[str, ...]) -> str:
+    text = f"{name} ({type_name})"
+    if values:
+        text += f": one of {', '.join(values)}"
+    return text
+
+
+def describe_declared(
+    parser: str = "auto",
+    output: Any = None,
+    outputs: dict[str, Any] | None = None,
+) -> str:
+    """Human-readable expected-format description of the declared outputs.
+
+    Used in agent correction messages so the model learns the exact shape
+    the parser expects, from the same spec that validates it.
+    """
+    fmt = (parser or "auto").strip().lower()
+    specs = [(name, _spec_parts(raw)) for name, raw in (outputs or {}).items()]
+    if fmt == "lines" and specs:
+        lines: list[str] = []
+        has_trailing_list = specs[-1][1][0] in LIST_TYPES
+        scalars = specs[:-1] if has_trailing_list else specs
+        for index, (name, (type_name, values)) in enumerate(scalars):
+            lines.append(f"Line {index + 1}: {_describe_spec(name, type_name, values)}")
+        if has_trailing_list:
+            name, (type_name, _values) = specs[-1]
+            lines.append(
+                f"Lines {len(scalars) + 1}+: {name} ({type_name}): "
+                "one item per line (zero or more lines)"
+            )
+        return "\n".join(lines)
+    if fmt == "csv" and specs:
+        fields = ", ".join(_describe_spec(name, t, v) for name, (t, v) in specs)
+        return f"One CSV row with {len(specs)} field(s): {fields}"
+    if specs:
+        keys = ", ".join(_describe_spec(name, t, v) for name, (t, v) in specs)
+        return (
+            "A single JSON object with exactly these keys (no other keys, "
+            f"no extra prose): {keys}"
+        )
+    if output is not None:
+        type_name, values = _spec_parts(output)
+        text = f"A single {type_name} value"
+        if type_name in LIST_TYPES:
+            text += ": a JSON array or one item per line"
+        if values:
+            text += f": one of {', '.join(values)}"
+        return text
+    return "Any text (no declared output)"
+
+
 def parse_declared(
     text: str,
     *,

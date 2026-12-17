@@ -319,7 +319,8 @@ exits non-zero when any definition fails.
 - a dedicated gate card (gates reuse the question card),
 - `assignee`, roles and deadlines,
 - a version-pinning UI (definitions are frozen per run anyway),
-- automatic repair of invalid JSON output.
+- result correction for `prompt`/`script` tasks (`corrections:` is agent-only;
+  those repeat via step `retry`).
 
 These extend the same model without changing the format.
 

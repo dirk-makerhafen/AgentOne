@@ -41,6 +41,7 @@ TASK_FRONTMATTER = frozenset(
         "output",
         "outputs",
         "parser",
+        "corrections",
         "timeout",
         "cwd",
         "shell",
@@ -130,6 +131,15 @@ def validate_task(definition: TaskDef) -> None:
             )
         _validate_output_values(definition.file, name, spec.type, spec.values)
     _validate_parser(definition)
+    if definition.corrections < 0:
+        raise WorkflowValidationError(
+            f"{definition.file}: corrections must be an integer >= 0"
+        )
+    if definition.corrections and definition.type != "agent":
+        raise WorkflowValidationError(
+            f"{definition.file}: 'corrections' is only valid for agent tasks "
+            f"(got {definition.type!r}); prompt/script tasks repeat via step retry"
+        )
 
     if not isinstance(definition.timeout, int) or definition.timeout < 0:
         raise WorkflowValidationError(

@@ -157,6 +157,143 @@ output:
         )
 
 
+class AgentCorrectionTests(WorkflowExecutionFixture):
+    """workflow_parse asks the same agent session to correct an unparsable
+    final_result (``corrections:`` on agent tasks) and re-parses its reply."""
+
+    OUTPUTS = {
+        "status": {"type": "str", "values": ["erledigt", "klaeren"]},
+        "reason": "str",
+        "files": "list[path]",
+    }
+
+    def _load_parse(self):
+        import importlib.util
+
+        path = HELPER_SCRIPTS / "workflow_parse.py"
+        spec = importlib.util.spec_from_file_location("_wf_parse_correction", path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def _child_with_answer(self, text):
+        from server.models.content import GenericContent
+        from server.models.enums.message_enums import (
+            MessageContentType,
+            MessagePartType,
+            MessageRole,
+        )
+        from server.models.message import Message, MessagePart
+
+        child = SessionModel.objects.create(name=f"wf-child-{self._testMethodName}")
+        child_sv = SessionVersionModel.objects.create(
+            session=child,
+            agent=self.agent,
+            pinned_agent_version=self.agent_version,
+            version_number=1,
+        )
+        SessionModel.objects.filter(pk=child.pk).update(
+            latest_session_version=child_sv
+        )
+
+        def answer(reply):
+            message = Message.objects.create(
+                session=child,
+                session_version=child_sv,
+                role=MessageRole.ASSISTANT,
+            )
+            MessagePart.objects.create(
+                message=message,
+                type=MessagePartType.MESSAGE,
+                content=GenericContent.from_text(reply),
+                content_type=MessageContentType.TEXT,
+            )
+            return message
+
+        return child, answer
+
+    def test_correction_round_trip_in_same_child_session(self):
+        parse_mod = self._load_parse()
+        child, answer = self._child_with_answer(
+            "done\nGrund.\nbuchhaltung/01_Stammdaten/x.md"
+        )
+        bad_message = answer("done\nGrund.\nbuchhaltung/01_Stammdaten/x.md")
+
+        # No corrections left: the parse failure stands as before.
+        payload = parse_mod.workflow_parse(
+            None, task="demo/x", type="agent", parser="lines",
+            outputs=self.OUTPUTS, source={}, child_session_pk=child.pk,
+            corrections=0,
+        )
+        self.assertFalse(payload["ok"])
+        self.assertIn("expected one of erledigt, klaeren", payload["error"])
+
+        sent = {}
+
+        class FakeRuntime:
+            def add_user_message(self, text):
+                sent["text"] = text
+                answer("erledigt\nGrund.\nbuchhaltung/01_Stammdaten/x.md")
+                return "correction-call"
+
+        captured = {}
+
+        def fake_dispatch_helper(name, *, session, task_id, inputs):
+            captured["name"] = name
+            captured["inputs"] = inputs
+            return "parse2-call"
+
+        with mock.patch.object(
+            SessionModel, "get_runtime", lambda _self: FakeRuntime()
+        ), mock.patch.object(
+            parse_mod.workflow_steps, "dispatch_helper", fake_dispatch_helper
+        ):
+            result = parse_mod.workflow_parse(
+                None, task="demo/x", type="agent", parser="lines",
+                outputs=self.OUTPUTS, source={}, child_session_pk=child.pk,
+                corrections=1,
+            )
+
+        self.assertEqual(result, "parse2-call")
+        self.assertIn("expected one of erledigt, klaeren", sent["text"])
+        self.assertIn("Do not repeat file writes", sent["text"])
+        self.assertIn("Line 1: status (str)", sent["text"])
+        inputs = captured["inputs"]
+        self.assertEqual(inputs["source"], "correction-call")
+        self.assertEqual(inputs["corrections"], 0)
+        self.assertEqual(inputs["attempt"], 1)
+        self.assertEqual(inputs["min_message_pk"], bad_message.pk)
+        self.assertEqual(inputs["child_session_pk"], child.pk)
+
+        # The follow-up parse reads the child's new answer and succeeds.
+        payload = parse_mod.workflow_parse(
+            None, task="demo/x", type="agent", parser="lines",
+            outputs=self.OUTPUTS, source="correction-call",
+            child_session_pk=child.pk, corrections=0, attempt=1,
+            min_message_pk=bad_message.pk,
+        )
+        self.assertTrue(payload["ok"], payload)
+        self.assertEqual(
+            payload["outputs"],
+            {
+                "status": "erledigt",
+                "reason": "Grund.",
+                "files": ["buchhaltung/01_Stammdaten/x.md"],
+            },
+        )
+
+        # A follow-up parse whose child produced no new message fails with
+        # the guard message instead of re-reading the corrected answer.
+        payload = parse_mod.workflow_parse(
+            None, task="demo/x", type="agent", parser="lines",
+            outputs=self.OUTPUTS, source="correction-call",
+            child_session_pk=child.pk, corrections=0, attempt=1,
+            min_message_pk=10**9,
+        )
+        self.assertFalse(payload["ok"])
+        self.assertIn("produced no new answer", payload["error"])
+
+
 class ScriptWorkflowTests(WorkflowExecutionFixture):
     def test_find_map_report_end_to_end(self):
         self.write_find()

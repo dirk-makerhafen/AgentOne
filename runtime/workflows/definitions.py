@@ -106,6 +106,9 @@ class TaskDef:
     #: How the raw result text maps onto the outputs (``parser:``):
     #: ``auto`` (default), ``json``, ``lines`` or ``csv``.
     parser: str = "auto"
+    #: Agent-only correction attempts after an unparsable result, each sent
+    #: to the same child session (``corrections:`` frontmatter).
+    corrections: int = 0
     body: str = ""
     #: Seconds; 0 = no timeout (the default for every task type).
     timeout: int = 0

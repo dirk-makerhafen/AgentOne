@@ -103,6 +103,7 @@ Body: prompt, instruction or script.
 | `output` | no | all | one unnamed output; absent = `none` |
 | `outputs` | no | all | several named outputs; alternative to `output` |
 | `parser` | no | all | how raw result text maps onto the outputs: `auto` (default), `json`, `lines`, `csv` — see §6 |
+| `corrections` | no | `agent` only | correction attempts after an unparsable result, sent to the same child session; default `0` — see §6 |
 | `title` | no | all | short name in the UI |
 | `description` | no | all | one sentence for the UI |
 | `timeout` | no | all | seconds; default `0` = no timeout (an explicit value, e.g. `300`, re-enables it) |
@@ -308,6 +309,39 @@ and the canonical declared spelling is returned; anything else fails the
 task with `expected one of ...`. This validates the *shape* of the answer;
 domain rules (does the named file exist? is the status consistent with the
 file list?) stay in a downstream script, as before.
+
+### Correcting unparsable agent results (`corrections:`)
+
+For `agent` tasks, `corrections: N` lets the engine ask the **same child
+session** to fix an unparsable reply instead of failing (or blindly
+re-running the whole body via step `retry`): the parse stage sends the child
+the parse error, its previous answer and a generated format description, and
+the child replies again with `final_result`; the follow-up is parsed again.
+Each attempt consumes one correction; when they run out, the task fails with
+the last parse error as usual. Only parse/shape errors trigger this — an
+empty result, `max_turns_reached` or a failed body still fail immediately.
+
+```yaml
+type: agent
+corrections: 1
+outputs:
+  status:
+    type: str
+    values: [erledigt, nicht_relevant, duplikat, klaeren]
+  reason:
+    type: str
+  files:
+    type: list[path]
+parser: lines
+```
+
+The correction message tells the agent not to repeat file writes or other
+changes it already made — only the reply text should change. That is an
+instruction, not a guarantee: only enable `corrections` on tasks whose side
+effects are idempotent or where re-doing them is harmless. `prompt` and
+`script` tasks have no correction loop (a prompt is a single cheap call and
+simply repeats via step `retry`); setting `corrections > 0` there is a
+validation error.
 
 For `prompt` and `agent`, end the body with an explicit return instruction:
 
@@ -548,6 +582,7 @@ Checked before dispatch (`validate_task`):
   need named outputs; a list must be last for `lines` and is rejected for
   `csv`),
 - `values:` enums are non-empty, unique, and only on textual outputs,
+- `corrections` is an integer ≥ 0 and only set (> 0) on `agent` tasks,
 - `timeout` is an integer ≥ 0 (`0` = no timeout),
 - `script`: `shell` and `cwd` are valid; `model`/`tools`/`max_steps` are not set,
 - `prompt`/`agent`: `shell` and `cwd` are not set; `tools` is not set on

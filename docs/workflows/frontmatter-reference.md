@@ -20,6 +20,7 @@ Obsidian metadata is safe. Unknown **step** fields are a validation error.
 | `output` | map | none | all | single unnamed output; `{type, description, values?}` |
 | `outputs` | map | `{}` | all | named outputs; mutually exclusive with `output`; each entry `{type, description, values?}` |
 | `parser` | string | `auto` | all | result mapping: `auto` \| `json` \| `lines` \| `csv` (see §6) |
+| `corrections` | int ≥ 0 | `0` | `agent` only | attempts to have the same child session correct an unparsable reply; `> 0` on other types is an error |
 | `timeout` | int ≥ 0 | `0` (no timeout) | all | seconds; `0` disables the limit |
 | `cwd` | string | `workspace` | `script` | `workspace` \| `task` |
 | `shell` | string | `bash` | `script` | `bash` \| `zsh` \| `sh` \| `python3` |
@@ -215,6 +216,9 @@ Type compatibility for a reference feeding an input:
   apply.
 - `values: [...]` on an output restricts `str`/`path`/`list[*]` results to
   that enum (case-insensitive match, canonical value returned).
+- `corrections: N` (agent tasks only): an unparsable agent reply is sent back
+  to the same child session with the parse error and the expected format;
+  that reply is parsed again, up to N times, before the task fails.
 
 ---
 
