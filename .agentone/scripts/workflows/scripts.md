@@ -11,7 +11,12 @@ tools:
     file: workflow.py
     function: workflow
     bound: True
-
+command:
+  - name: workflow
+    file: workflow.py
+    function: workflow
+    bound: True
+    
 tasks:
   # Internal compiler/runtime helpers. Not LLM-callable; the workflow engine
   # creates these calls directly from a pinned definition version.

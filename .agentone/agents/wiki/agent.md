@@ -13,7 +13,7 @@ toolCallSyntax: default
 schedulerStrategy: queue
 priority: 99
 tools: [+, core.*, filesystem-read.*, filesystem-write.*, todo.*, subagents.*, web.*, execution.*, workitems.*, update_timeline, update_timeline_daily, update_timeline_monthly, update_entities, update_ingress, process_ingress, workflows.*]
-commands: [+, ping, auto_title, todo.*, ingest_next, sync_applemail, wiki_lint]
+commands: [+, ping, auto_title, todo.*, ingest_next, sync_applemail, wiki_lint, workflows.*]
 tasks: [+, core.*, compact.*, find_unlinked_raw, update_timeline_item, update_timeline_day, process_summary, double_check_summary, write_day_index, write_month_index, write_entity, finalize_ingress_item,update_timeline_month_item, workflows.*]
 
 maxRetries: 2

@@ -196,11 +196,22 @@ def _start_action(session: Session, definition: str, inputs: dict[str, Any]) -> 
             "active_runs": [_call_row(call) for call in active],
         }
 
-    # Run in the calling session, exactly like ``workflow_run``: the run then
-    # uses this session's model/routing policy, workspace and settings instead
-    # of a fresh WORKFLOW_RUN session with its own (possibly empty) model.
+    # Run in its own WORKFLOW_RUN session: no parent session link or chat
+    # context, but the caller's model/routing settings and workspace are
+    # copied so the run behaves like the chat that started it.  Being its own
+    # session root call is what makes show/result/stop and the Flows UI find it.
+    from runtime.context_manager import ContextTracker
+
     target = _start_target(session, canonical)
-    call = invoke_task(target, session=session, **inputs)
+    run_session = _new_run_session(session, canonical)
+    try:
+        # Do not attach the run root to the calling tool call's taskrun:
+        # the run is a top-level call in its own session.
+        with ContextTracker(None):
+            call = invoke_task(target, session=run_session, **inputs)
+    except Exception:
+        run_session.model.delete()
+        raise
     notice = _schedule_notification(session, canonical, call)
     return True, {
         "definition": canonical,
@@ -209,6 +220,47 @@ def _start_action(session: Session, definition: str, inputs: dict[str, Any]) -> 
         "status": "started",
         "notification_call_id": notice.pk if notice is not None else None,
     }
+
+
+def _new_run_session(session: Session, definition: str):
+    """Create a fresh ``WORKFLOW_RUN`` session without the caller's context.
+
+    No ``parent_session``/``parent_session_version`` link and no history anchor:
+    the run only gets a snapshot of the caller's session settings (model,
+    routing, ...) and workspace.  It is its own session root.
+    """
+    import uuid
+
+    from runtime.session.session import Session
+    from server.models.enums.session_enums import SessionType
+
+    agent_version = session.agent.get_version_model()
+    parent_version = session.get_version_model()
+    parent_settings = getattr(parent_version, "session_settings", None)
+    settings = (
+        agent_version.clone_settings(parent_settings)
+        if parent_settings is not None
+        else None
+    )
+    session_version = agent_version.get_or_create_session(
+        name=f"flow:{definition}:{uuid.uuid4().hex[:8]}",
+        description=f"Workflow run of {definition}",
+        display_name=f"Run · {definition}",
+        workspace=getattr(session, "workspace", None),
+        session_type=SessionType.WORKFLOW_RUN,
+        group_key="workflow:run",
+        settings=settings,
+    )
+    child = Session(
+        session_model=session_version.session, pinned_session_version=session_version
+    )
+    workspace = getattr(session, "workspace", None)
+    project = getattr(session.model, "parent_project", None) or getattr(
+        workspace, "parent_project", None
+    )
+    if project is not None and child.model.parent_project_id != project.pk:
+        child.model.atomic_update(parent_project=project)
+    return child
 
 
 def _schedule_notification(session: Session, definition: str, root_call: Any):
@@ -334,7 +386,7 @@ def _show_action(session: Session, definition: str, run_id: int) -> tuple[bool, 
     return True, {
         "definition": _summary(info),
         "path": str(info.folder),
-        "source": catalog.read_source(info.folder),
+        #"source": catalog.read_source(info.folder),
         "last_runs": [_call_row(call) for call in _runs_of(info.id, limit=10)],
     }
 
@@ -593,9 +645,9 @@ def _summary(info: Any) -> dict:
         "type": info.type,
         "title": info.title,
         "description": info.description,
-        "scope": info.scope,
-        "scope_key": info.scope_key,
-        "scope_label": info.scope_label,
+        #"scope": info.scope, # not needed
+        #"scope_key": info.scope_key,
+        #"scope_label": info.scope_label,
         "path": str(info.folder),
         "step_count": info.step_count,
         "error": info.error,
@@ -616,6 +668,7 @@ def _run_modes() -> tuple[str, str]:
 
 
 def _run_queryset():
+    """Workflow run roots: top-level calls in their own run session."""
     from server.models.tasks.agent_task_call import AgentTaskCall
 
     return AgentTaskCall.objects.filter(
@@ -671,7 +724,7 @@ def _load_run(run_id: int):
 
 
 def _run_detail(view: Any) -> dict:
-    return {
+    row = {
         "run_id": view.pk,
         "definition": view.definition_id,
         "kind": view.kind,
@@ -687,39 +740,47 @@ def _run_detail(view: Any) -> dict:
         "total": view.total,
         "layers": view.layers,
         "result_ok": (view.result or {}).get("ok") if isinstance(view.result, dict) else None,
-        "result_error": (view.result or {}).get("error") if isinstance(view.result, dict) else None,
         "steps": [_step_row(step) for step in view.steps],
     }
+    if isinstance(view.result, dict) and view.result.get("error"):
+        row["result_error"] = view.result["error"]
+    return row
 
 
 def _step_row(step: Any) -> dict:
     row = {
         "id": step.id,
+        "run_id": step.run_id,
         "kind": step.kind,
         "target": step.target,
         "status": step.status,
-        "when": step.when,
-        "needs": list(step.needs),
-        "map": step.is_map,
-        "as": step.as_name,
-        "error": step.error,
-        "child_session_id": step.child_session_pk,
         "started_at": _text(step.started_at),
-        "ended_at": _text(step.ended_at),
     }
+    if step.ended_at is not None:
+        row["ended_at"] = _text(step.ended_at)
+    if step.when:
+        row["when"] = step.when
+    if step.needs:
+        row["needs"] = list(step.needs)
+    if step.is_map:
+        row["map"] = True
+    if step.as_name:
+        row["as"] = step.as_name
+    if step.error:
+        row["error"] = step.error
     if step.is_map:
         row["items"] = [
             {
-                "call_id": item.pk,
+                "run_id": item.pk,
                 "index": item.index,
                 "status": item.status,
-                "error": item.error,
+                **({"error": item.error} if item.error else {}),
             }
             for item in step.items
         ]
     if step.gate is not None:
         row["gate"] = {
-            "call_id": step.gate.call_pk,
+            "run_id": step.gate.call_pk,
             "status": step.gate.status,
             "question": step.gate.question,
             "options": step.gate.options,
