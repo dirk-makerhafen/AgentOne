@@ -5,13 +5,33 @@ by model name, ignoring vendor prefixes and provider annotations. An empty
 `rank` cell means the leaderboard has no entry for
 that model: research it and fill in an exact integer or an estimate such as
 `~120`, then run `venv/bin/python manage.py sync_model_ranks --import` to
-write the table back into `.agentone/models/<slug>.json` (or legacy provider
-records when no common card exists).
+write the table back into `.agentone/models/<slug>.json` (or legacy
+provider records when no common card exists).
 
 Do not edit other columns. Ranks are re-applied on every `--refresh`.
 
 | model_id | rank |
 |---|---|
+| qwen3-5-0-8b | 720 |
+| gemma3-12b |  |
+| infinite-small |  |
+| qwen3-vl-235b |  |
+| gemma3-27b |  |
+| granite3-3-2b |  |
+| nemotron-3-nano-30b | ~360 |
+| qwen3-5-397b |  |
+| 46-flash |  |
+| qwen3-coder-480b |  |
+| gemma3-4b |  |
+| cogito-2-1-671b |  |
+| deepseek-v3-1-671b |  |
+| ministral-3-8b |  |
+| rnj-1-8b |  |
+| abliterated-model |  |
+| abliterated-model-large |  |
+| abliterated-model-large-flash |  |
+| abliteration-abliterated-model-large |  |
+| abliteration-abliterated-model-large-flash |  |
 | duo-chat-gpt-5-2 | 58 |
 | duo-chat-gpt-5-2-codex | 172 |
 | duo-chat-gpt-5-3-codex | 133 |
@@ -25,47 +45,181 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | duo-chat-sonnet-4-6 | 74 |
 | agents-a1 | ~320 |
 | agnes-2-5-flash | ~250 |
-| agnes-3-0-flash | ~180 |
+| agnes-2-5-pro |  |
 | agnes-image-2-0-flash | ~400 |
 | agnes-image-2-1-flash | ~360 |
+| agnes-2-5-pro-alpha |  |
+| agnes-3-0-flash | ~180 |
+| ahm-phi-3-5-mini |  |
+| ahm-phi-3-5-moe |  |
+| ahm-phi-3-5-vision |  |
+| ahm-phi-3-medium |  |
+| ahm-phi-3-small |  |
+| ai-synthetic-video-detector |  |
+| aihub-phi-4 |  |
+| aihub-phi-4-mini |  |
+| aihub-phi-4-multimodal |  |
+| aihubmix-auto |  |
+| aihubmix-codestral |  |
+| aihubmix-cohere-command-r |  |
+| aihubmix-command-r |  |
+| aihubmix-command-r-plus |  |
+| aihubmix-glm-latest-free |  |
+| aihubmix-gpt-chat-latest |  |
+| aihubmix-jamba-1-5-large |  |
+| aihubmix-llama-3-1-405b |  |
+| aihubmix-llama-3-1-70b |  |
+| aihubmix-llama-3-2-11b-vision |  |
+| aihubmix-llama-3-2-90b-vision |  |
+| aihubmix-llama-3-70b |  |
+| aihubmix-mistral-large |  |
+| aihubmix-mistral-medium |  |
+| aihubmix-phi-4-mini |  |
+| aihubmix-router |  |
 | aion-2-0 | ~230 |
 | aion-3-0 | ~180 |
 | aion-3-0-mini | ~270 |
+| aion-3-5 |  |
+| aion-3-5-mini |  |
 | aion-1-0 | ~280 |
 | aion-1-0-mini | ~380 |
+| aion-labs-aion-3-0 |  |
+| aion-labs-aion-3-0-mini |  |
+| aion-labs-aion-3-5 |  |
+| aion-labs-aion-3-5-mini |  |
 | aion-rp-llama-3-1-8b | ~540 |
+| wan2-6-i2v |  |
+| wan2-6-r2v-flash |  |
+| wan2-6-t2v |  |
+| wan2-6-i2v-flash |  |
+| alicloud-glm-5 |  |
+| alicloud-kimi-k2 |  |
+| alicloud-minimax-m2-5 |  |
+| all-minilm |  |
+| all-minilm-l12 |  |
+| all-minilm-l6 |  |
+| all-mpnet-base |  |
+| ergo |  |
+| ergo-1-0 |  |
+| amazon-ergo-1-0 |  |
+| ampersand |  |
 | angelic-eclipse-12b | ~480 |
+| antangelmed |  |
+| anthropic-opus-4-6 |  |
+| antigravity |  |
+| apex |  |
+| aplomb-1 |  |
+| apple-stt |  |
+| apple-tts |  |
+| apus-openjev-v1-4b |  |
+| apus-openjev-v1-9b |  |
+| arctic-embed-l |  |
+| arctic-text2sql-r1-7b |  |
+| arrow-2 |  |
+| arrow-2-telos |  |
+| arrow-2-5 |  |
+| arrow-2-5-telos |  |
+| artemis-31b |  |
+| assistant-pepe-32b |  |
+| astrlink-guard |  |
 | atria-dawn | ~350 |
-| auto | ~300 |
+| fastrouter-auto |  |
+| kilo-auto |  |
 | tc-code | ~330 |
+| auto-code |  |
+| kilo-auto-efficient |  |
+| dreamprompting-auto |  |
+| openrouter-auto |  |
+| openrouter-auto-beta |  |
 | autoglm-phone-9b | ~480 |
 | autoglm-phone-9b-multilingual | ~490 |
+| autotrust-jev-27b |  |
 | c4ai-aya-expanse-32b | 611 |
 | c4ai-aya-vision-32b | ~600 |
+| aya-expanse-8b | 339 |
+| azure-deepseek |  |
+| azure-deepseek-v3-2-speciale |  |
+| bai-qwen3-vl-235b-a22b |  |
 | baichuan4-air | ~430 |
 | baichuan4 | ~380 |
 | baichuan-m2 | ~250 |
+| z-image-base |  |
+| bazaarlink-auto |  |
+| beam |  |
+| beam-1-0-501b-a23b | 114 |
+| beam-contributor |  |
+| beam-1-0 |  |
+| behemoth-128b |  |
 | behemoth-x-123b | ~300 |
-| bge-multilingual-gemma2 | ~640 |
+| bespoke-minicheck-7b |  |
+| bespoke-nimble-9b |  |
+| bge-large-en |  |
 | bge-m3 | ~600 |
+| bge-base-en |  |
+| bge-en-icl |  |
+| bge-large |  |
+| bge-m3-multi |  |
+| bge-reranker-v2-m3 |  |
 | big-pickle |  |
+| blur-background |  |
 | bodybuilder | ~420 |
+| bonsai-2-27b |  |
+| bonsai-2-2b |  |
+| bonsai-2-4b |  |
+| bonsai-2-9b |  |
+| bria-3-2 |  |
+| bria-3-2-vector |  |
+| c1 |  |
+| cartesia-ink-whisper |  |
+| cc-deepseek |  |
+| cc-doubao-seed-code |  |
+| cc-ernie-4-5-300b-a47b |  |
+| cc-glm-4-6 |  |
+| cc-glm-4-7 |  |
+| cc-glm-5 |  |
+| cc-glm-5-1 |  |
+| cc-k2-6-code |  |
+| cc-kimi-dev-72b |  |
+| cc-kimi-for-coding |  |
+| cc-kimi-k2 |  |
+| cc-minimax-m2 |  |
+| cc-minimax-m2-1 |  |
+| cc-minimax-m2-5 |  |
+| cc-minimax-m2-5-highspeed |  |
+| cc-minimax-m2-7 |  |
+| cc-minimax-m2-7-highspeed |  |
+| cc-minimax-m3 |  |
 | cerebras-gpt-111m-instruction-gguf | ~750 |
+| cerebras-llama-3-3-70b |  |
 | ch-at | ~450 |
+| openai-chat-latest |  |
+| chatglm |  |
+| chatglm-lite |  |
+| chatglm-pro |  |
+| chatglm-std |  |
 | chatterbox | ~450 |
+| chatterbox-multilingual |  |
 | chroma | ~500 |
 | claude-3-5-haiku | 454 |
 | claude-3-5-sonnet | 187 |
 | claude-3-7-sonnet | 238 |
-| claude-sonnet-4 | 223 |
+| claude-3-7-sonnet-thinking-32768 | 251 |
 | claude-4-0-opus | 193 |
 | claude-4-0-sonnet | 223 |
 | claude-4-1-opus | 152 |
 | claude-4-5-haiku | 218 |
 | claude-4-5-opus | 67 |
 | claude-4-5-sonnet | 104 |
+| claude-fable-5 | 16 |
+| claude-fable-5-1 | 6 |
+| claude-fable-5-2 | 23 |
+| claude-fable |  |
 | claude-haiku-4-5 | 218 |
-| claude-4-opus |  |
+| claude-haiku-5-5 | 167 |
+| claude-haiku |  |
+| claude-mythos-5 |  |
+| claude-mythos-5-1 |  |
+| claude-mythos-5-2 |  |
 | claude-opus-4-1 | 152 |
 | claude-opus-41 |  |
 | claude-opus-4-5 | 67 |
@@ -74,18 +228,88 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | claude-opus-4-6 | 35 |
 | claude-opus4-6 | 35 |
 | claude-opus-4-6-think | ~40 |
+| claude-opus-4-7 | 17 |
+| claude-opus-4-8 | 45 |
+| claude-opus-5 | 8 |
+| claude-opus-5-5 | 5 |
+| claude-opus |  |
 | claude-sonnet-4-5 | 104 |
 | claude-sonnet-45 | 104 |
 | claude-4-6-sonnet | 74 |
 | claude-sonnet-4-6 | 74 |
 | claude-sonnet-4-6-think | ~80 |
+| claude-sonnet-5 | 81 |
+| claude-sonnet-5-5 | 37 |
+| claude-sonnet |  |
+| claude-2 |  |
+| claude-2-0 |  |
+| claude-2-1 |  |
+| claude-3-haiku | 332 |
+| claude-3-opus | 300 |
+| claude-3-sonnet | 322 |
+| claude-4-6-opus |  |
 | claude-code | ~120 |
+| claude-fable-5-1-es-cc |  |
+| claude-fable-5-es-cc |  |
+| claude-haiku-4 |  |
+| claude-haiku-4-5-20251001-cc | 170 |
+| claude-haiku-4-5-20251001-r |  |
+| claude-haiku-4-5-ap-northeast-1 |  |
+| claude-haiku-5 |  |
+| claude-haiku-5-5-ap-northeast-1 |  |
+| claude-haiku-5-5-ap-northeast-3 |  |
+| claude-haiku-5-5-ap-southeast-2 |  |
+| claude-instant-1 |  |
+| claude-instant-1-2 |  |
 | claude-opus-4 | 193 |
+| claude-opus-4-5-think |  |
+| claude-opus-4-6-cc |  |
+| claude-opus-4-6-r |  |
+| claude-opus-4-7-cc |  |
+| claude-opus-4-7-r |  |
+| claude-opus-4-7-think |  |
+| claude-opus-4-8-ap-northeast-1 |  |
+| claude-opus-4-8-ap-northeast-3 |  |
+| claude-opus-4-8-ap-southeast-2 |  |
+| claude-opus-4-8-cc |  |
+| claude-opus-4-8-r |  |
+| claude-opus-4-8-think |  |
+| claude-opus-5-5-ap-northeast-1 |  |
+| claude-opus-5-5-ap-northeast-3 |  |
+| claude-opus-5-5-ap-southeast-2 |  |
+| claude-opus-5-5-es-cc |  |
+| claude-opus-5-ap-south-1 |  |
+| claude-opus-5-ap-southeast-2 |  |
+| claude-opus4-7 |  |
+| claude-opus4-8 |  |
+| claude-sonnet-4 | 223 |
+| claude-sonnet-4-5-think |  |
+| claude-sonnet-4-6-ap-northeast-1 |  |
+| claude-sonnet-4-6-cc |  |
+| claude-sonnet-4-6-r |  |
+| claude-sonnet-5-5-ap-southeast-2 |  |
+| claude-sonnet-5-ap-south-1 |  |
+| claude-sonnet-5-ap-southeast-2 |  |
+| claw-high |  |
+| claw-low |  |
+| claw-medium |  |
+| clef |  |
+| clef-omni |  |
+| clef-2 |  |
+| clef-27b |  |
+| clef-flash |  |
+| clip-vit-b-32 |  |
+| clip-vit-b-32-multilingual |  |
+| cloudflare-glm-5-2 |  |
 | coda | ~350 |
+| code-davinci-edit-001 |  |
+| code-saver |  |
 | codellama-7b-instruct-solidity | ~620 |
 | coder-large | ~460 |
 | codestral | ~330 |
+| codex-mini |  |
 | coding-minimax-m2-1 | 157 |
+| coding-glm-4-5-air |  |
 | coding-glm-4-6 | 174 |
 | coding-glm-4-7 |  |
 | coding-glm-5-1 | 117 |
@@ -95,50 +319,133 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | coding-glm-5-4 | ~42 |
 | coding-glm-5 | 111 |
 | coding-kimi-k3 | 24 |
+| coding-kimi-k3-1-pro |  |
+| coding-kimi-k3-1-pro-highspeed |  |
 | coding-minimax-m2 | 232 |
 | coding-minimax-m2-5 | 170 |
+| coding-minimax-m2-5-highspeed |  |
 | coding-minimax-m2-7 | 171 |
+| coding-minimax-m2-7-highspeed |  |
 | coding-minimax-m3 | 106 |
+| coding-minimax-m3-1-flash |  |
+| coding-qwen4-max |  |
+| coding-router |  |
+| coding-xiaomi-mimo-v2-6-flash |  |
+| coding-xiaomi-mimo-v2-6-pro |  |
 | cogito-v2-1-671b | ~200 |
-| cogito-2-1 | ~210 |
 | cogview-3-flash | ~390 |
+| cogview4-6b |  |
+| command-a | 500 |
+| cohere-transcribe-2-0 |  |
+| comfyui |  |
+| command |  |
 | command-a-translate | ~520 |
 | command-a-vision | ~530 |
 | command-a-plus | 322 |
 | command-r | 627 |
+| command-r7b-arabic | ~640 |
+| command-light |  |
+| command-light-nightly |  |
+| command-nightly |  |
 | command-r-plus | 653 |
 | command-r7b | ~600 |
-| command-r7b-arabic | ~640 |
-| command-a | 500 |
 | compound | ~320 |
 | compound-mini | ~400 |
+| computer-use |  |
 | conatus | ~350 |
 | corethink | ~330 |
+| cosmos-reason2-8b |  |
+| cosyvoice3 |  |
+| coze-2-2 |  |
+| csm-1b |  |
+| cyber |  |
+| cyberheabsy |  |
+| cydonia-24b | ~500 |
+| cydonia-24b-v4zg-q4-k-m |  |
+| d1-3b |  |
+| d3 |  |
+| d3-2b |  |
+| d3-4b |  |
+| d3-flash |  |
+| daisyrose-27b |  |
+| dark-beast-krea2 |  |
+| davinci |  |
+| davinci-002 |  |
+| debug-vesper-26b-a4b-nocturne-i1-q4-k-m-hb16 |  |
+| pplx-decider |  |
+| decision-1 |  |
+| decision-1-francecentral |  |
+| decision-1-swedencentral |  |
+| deep-ai-search |  |
+| deepcoder-14b |  |
 | aura-1 | ~300 |
 | aura-2-en | ~600 |
 | aura-2-es | ~610 |
 | nova-3 | ~120 |
+| deepgram-nova-3 |  |
 | deephermes-3-mistral-24b | ~450 |
+| deepinfra-gemma-4-26b-a4b-it |  |
+| deepinfra-llama-3-1-8b-instant |  |
+| deepinfra-llama-3-3-70b-instant |  |
+| deepinfra-llama-4-maverick-17b-128e |  |
+| deepinfra-llama-4-scout-17b-16e |  |
+| deepinfra-nvidia-nemotron-3-nano-30b-a3b2 |  |
+| deepseek-chat |  |
+| deepseek-flash |  |
 | deepseek-math | ~600 |
 | deepseek-ocr | ~600 |
+| deepseek-pro |  |
 | deepseek-r1 | 241 |
 | deepseek-r1-distill-llama-70b | 329 |
 | deepseek-r1t-chimera | ~200 |
 | deepseek-r1t2-chimera | ~185 |
 | deepseek-reasoner | 163 |
 | deepseek-tng-r1t2-chimera | ~185 |
+| deepseek-chat-v3-0324 |  |
+| deepseek-v3-0324 | 190 |
+| deepseek-v3-1 | 123 |
 | deepseek-v3p1 | 321 |
 | deepseek-v3-1-nex-n1 | ~325 |
 | deepseek-v3-1-terminus | 321 |
-| deepseek | 154 |
+| deepseek-v3-2 | 107 |
 | deepseek-v3p2 | 166 |
 | deepseek-v3-2-speciale | 166 |
-| deepseek-v4-flash | 102 |
 | deepseek-v4-flash-0731free | ~105 |
+| deepseek-v4-flash | 102 |
+| deepseek-v4-flash-vision |  |
 | deepseek-v4-pro | 46 |
 | deepseek-v4-1-flash | 37 |
+| deepseek-v4-1-flash-1017-ultrafast |  |
+| deepseek-v4-1-flash-uncensored |  |
+| deepseek-v4-1-flash-ultra |  |
+| deepseek-v4-1-flash-cyber |  |
+| deepseek-v4-1-flash-ultrafast |  |
+| deepseek-coder-1-3b |  |
+| deepseek-coder-v2 | 334 |
+| deepseek-latest |  |
+| deepseek-llm-67b | 374 |
 | deepseek-ocr-2 | ~580 |
+| deepseek-prover-v2-671b |  |
+| deepseek-r1-14b |  |
+| deepseek-r1-8b |  |
+| deepseek-r1-distill-llama-8b |  |
+| deepseek-r1-distill-qwen-1-5b |  |
 | deepseek-r1-distill-qwen-14b | 409 |
+| deepseek-r1-distill-qwen-7b |  |
+| deepseek-r1-zero |  |
+| deepseek-v2 |  |
+| deepseek-v2-5 | 263 |
+| deepseek-v2-lite-chat-q4-k-m |  |
+| deepseek-v3 | 235 |
+| deepseek-chat-v3-1 |  |
+| deepseek-v4-1-flash-0910-uncensored |  |
+| deepseek-v4-1-flash-1017-abliterated-lossless-csf |  |
+| deepseek-v4-1-flash-1017-uncensored |  |
+| deepseek-v4-1-flash-1214-uncensored |  |
+| deepseek-v4-pro-0813-el |  |
+| deepseek-v4-pro-e |  |
+| deepseek-v4-pro-qwen3-5-9b-uncensored-heretic |  |
+| deepseek-v4-pro-t |  |
 | deepseek-vl2 | 615 |
 | auto-small | ~400 |
 | devstral | 554 |
@@ -147,57 +454,169 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | devstral-small | 536 |
 | labs-devstral-small | 536 |
 | devstral-small-2-24b | ~470 |
-| devstral-2 | ~450 |
-| devstral-small-2 | ~480 |
-| diffusiongemma-26b-a4b-it | 390 |
+| diffusiongemma-26b-a4b-it-jev |  |
+| dolphin3-8b |  |
 | dots-3-note | ~400 |
 | dots-ocr | ~550 |
+| dots3-note-prev |  |
 | doubao-1-5-pro | ~280 |
 | doubao-1-5-thinking-pro | ~250 |
 | doubao-1-5-vision-pro | ~290 |
-| doubao-seed-1-6 | ~240 |
-| doubao-seed-1-6-flash | ~280 |
 | doubao-seed-1-8 | 168 |
 | doubao-seed-2-0-code | ~170 |
 | doubao-seed-2-0-lite | 188 |
 | doubao-seed-2-0-mini | 254 |
 | doubao-seed-2-0-pro | ~130 |
+| doubao-1-5-lite |  |
+| doubao-1-5-thinking-vision-pro |  |
+| doubao-lite |  |
+| doubao-pro |  |
+| doubao-seed-1-6 | ~240 |
+| doubao-seed-1-6-flash | ~280 |
+| doubao-seed-1-6-lite |  |
 | doubao-seed-1-6-vision | ~260 |
+| doubao-seed-2-1-lite |  |
+| doubao-seed-2-1-pro |  |
+| doubao-seed-2-1 |  |
+| doubao-seed-2-2 |  |
+| doubao-seed-asr-2-0 |  |
+| doubao-seed-character |  |
 | doubao-seed-code | ~280 |
+| doubao-seed-evolving |  |
+| doubao-seed-tts-3-0 |  |
+| doubao-seedance-2-0 |  |
+| doubao-seedance-2-5 |  |
+| doubao-seedance-2-5-flash |  |
+| dreamina-3-1 |  |
 | sana | ~550 |
+| dreamshaper-8 |  |
+| drex-max |  |
+| ds-v4-1-flash |  |
+| ds-v4-flash-0731-el |  |
+| duckdb-nsql-7b |  |
+| duix-avatar |  |
+| e2ee-deepseek-v4-1-flash |  |
+| e2ee-gemma-4-26b-a4b-uncensored-p |  |
+| e2ee-glm-5-3-flash |  |
+| e2ee-glm-5-3-p |  |
+| e2ee-kimi-k3-1-pro-p |  |
+| e2ee-qwen-2-5-7b-p |  |
+| e2ee-qwen3-6-35b-a3b |  |
+| e2ee-qwen3-8-27b |  |
+| e2ee-qwen3-vl-30b-a3b-p |  |
+| e5-base |  |
+| e5-large |  |
+| ea-29b-a4b |  |
+| music |  |
+| eleven-v3-conversational |  |
+| eleven |  |
 | elevenlabs-music | ~600 |
 | hunyuan-ocr | ~560 |
 | qwen-2-audio-7b | ~520 |
+| cohere-embed-v5 |  |
+| cohere-embed-v5-pro |  |
+| embed-qa-4 |  |
+| embeddinggemma |  |
+| embeddinggemma-2 |  |
+| ember-1 |  |
+| erase-foreground |  |
 | ernie-4-5-300b-a47b | ~730 |
 | ernie-4-5-300b-a47b-paddle | ~735 |
 | ernie-4-5-vl-28b-a3b | ~620 |
 | ernie-4-5-vl-424b-a47b | ~600 |
 | ernie-5-0 | 121 |
-| ernie-x1-1 | ~290 |
-| ernie-4-5-21b-a3b | ~700 |
+| ernie-5-1 | 39 |
 | ernie-5-5-flash | 55 |
+| ernie-x1-1 | ~290 |
+| ernie-4-5 |  |
+| ernie-4-5-0-3b |  |
+| ernie-4-5-0-3b-pt |  |
+| ernie-4-5-21b-a3b-pt |  |
+| ernie-4-5-21b-a3b-pt-q4-k-m |  |
+| ernie-4-5-300b-a47b-pt |  |
+| ernie-4-5-turbo-vl |  |
+| ernie-4-5-vl-28b-a3b-pt |  |
+| ernie-4-5-21b-a3b | ~700 |
+| ernie-light-dt-1-0-intl |  |
+| ernie-x1 |  |
 | eva-llama-3-33-70b | ~330 |
 | eva-qwen2-5-32b | ~380 |
 | eva-qwen2-5-72b | ~300 |
+| exa-answer |  |
+| exa-search |  |
+| exaone-deep-7-8b |  |
+| expand |  |
+| extract |  |
+| scaledown-extract-1 |  |
+| falcon3-1b |  |
+| falcon3-3b |  |
+| falcon3-7b |  |
+| faster-whisper-base |  |
+| faster-whisper-large |  |
+| faster-whisper-medium |  |
+| faster-whisper-small |  |
+| faster-whisper-tiny |  |
+| fibo-2-0 |  |
+| fibo-2-0-edit |  |
+| fibo-edit |  |
+| fibo-edit-1-5 |  |
 | flint | ~420 |
+| flux-pro |  |
+| flux-pro-canny |  |
+| flux-pro-depth |  |
+| flux-pro-ultra |  |
+| flux-pro-2-0 |  |
+| flux-3-klein |  |
+| flux-3-max |  |
+| flux31-image |  |
+| flux-2 |  |
+| flux-2-flash |  |
+| flux-2-klein-4b-base |  |
+| flux-2-klein-9b-base |  |
+| flux-3-image-klein |  |
+| flux-krea |  |
+| flux-1-dev |  |
+| flux-kontext |  |
+| flux-kontext-edit |  |
+| flux-1-kontext-dev |  |
+| flux-1-kontext-max |  |
+| flux-1-kontext-pro |  |
+| flux-1-krea-dev |  |
 | flux-1-schnell | ~500 |
+| flux-1-1-pro |  |
+| flux2 |  |
 | flux-2-klein-9b | ~470 |
+| flux2-pro |  |
 | flux-2-dev | ~460 |
 | flux-2-flex | ~450 |
 | flux-2-klein-4b | ~500 |
+| flux-2-klein-base-4b |  |
 | flux-2-max | ~430 |
 | flux-2-pro | ~440 |
+| flux-3-video |  |
 | forgotten-safeword-22b | ~500 |
+| openrouter-free |  |
+| neural-tts |  |
+| fugu-max |  |
+| fugu-ultra |  |
+| fugu-ultra-v1-0-el |  |
+| fugu-ultra-v1-1-el |  |
+| fun-asr-nano |  |
+| functiongemma |  |
+| fusion |  |
+| g4-meromero-26b-a4b-it-uncensored-heretic |  |
 | gelab-zero-4b | ~650 |
 | gemini-2-0-flash | 249 |
 | gemini-2-0-flash-001 | 470 |
 | gemini-2-0-flash-lite | 327 |
 | gemini-2-0-flash-lite-001 | 327 |
+| gemini-2-5-computer-use |  |
 | gemini-2-5-flash | 214 |
+| flash-image-2-5 |  |
+| gemini-2-5-flash-native-audio |  |
 | gemini-2-5-flash-preview-tts | ~300 |
 | gemini-3-flash | 92 |
 | gemini-3-pro | 68 |
-| gemini-3-pro-image | ~150 |
 | gemini-3-pro-preview-search | ~75 |
 | gemini-3-0-flash | 92 |
 | gemini-3-0-pro-image | ~150 |
@@ -207,6 +626,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | gemini-3-1-pro-preview-customtools | ~50 |
 | gemini-3-5-flash | 69 |
 | gemini-3-5-flash-lite | 246 |
+| gemini-3-5-transcribe |  |
 | gemini-3-6-flash | 93 |
 | gemini-3-7-flash | 78 |
 | gemini-3-8-flash | 43 |
@@ -214,63 +634,161 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | gemini-3-8-flash-lite-tts | ~150 |
 | gemini-3-8-live | ~110 |
 | gemini-3-8-live-extended | ~105 |
+| gemini-4-argon | 3 |
+| gemini-4-carbon | 2 |
+| gemini-4-hydrogen | 7 |
+| gemini-4-neon | 4 |
+| gemini-carbon |  |
+| gemini-decision-2 |  |
+| gemini-decision-1 |  |
+| gemini-embedding-001 |  |
 | gemini-embedding-2 | ~550 |
 | gemini-flash | ~100 |
 | gemini-flash-lite | ~230 |
+| gemini-hydrogen |  |
 | gemini-live-2-5-flash |  |
 | gemini-live-2-5-flash-preview-native-audio |  |
+| gemini-neon |  |
+| gemini-omni-1-1-flash |  |
+| gemini-omni-1-2-flash |  |
+| gemini-omni-flash |  |
 | gemini-pro | 667 |
 | gemini-robotics-er-2 | ~400 |
-| gemini-2-5-flash-image | ~280 |
+| gemini-transcribe-1 |  |
+| gemini-2-5-flash-image-europe-southwest1 |  |
+| gemini-2-5-flash-preview-05-20-nothink | 154 |
+| gemini-2-5-flash-preview-05-20-search |  |
+| gemini-2-5-pro-preview-03-25-search |  |
+| gemini-2-5-pro-preview-05-06-search |  |
+| gemini-2-5-pro-preview-06-05-search |  |
+| gemini-2-5-pro-search |  |
+| gemini-2-5-flash-image-as |  |
 | gemini-2-5-flash-lite | 422 |
 | gemini-2-5-flash-nothink |  |
+| gemini-2-5-flash-tts |  |
 | gemini-2-5-pro | 125 |
+| gemini-2-5-pro-tts |  |
+| gemini-3-1-flash-lite-nothink |  |
+| gemini-3-1-pro-preview-high |  |
+| gemini-3-1-pro-preview-low |  |
+| gemini-3-1-pro-preview-search |  |
+| gemini-3-5-flash-asia-northeast1 |  |
+| gemini-3-6-flash-high | 27 |
+| gemini-3-flash-lite |  |
+| gemini-3-flash-preview-search |  |
+| gemini-3-pro-image-as |  |
+| gemini-3-1-flash-image-as |  |
+| gemini-3-1-flash-lite-bs |  |
+| gemini-3-1-flash-lite-image-as |  |
+| gemini-3-1-flash-live |  |
 | gemini-3-1-pro | 47 |
+| gemini-3-1-pro-preview-bs |  |
+| gemini-3-7-flash-bs |  |
+| gemini-3-8-flash-bs |  |
+| gemini-4-argon-bs |  |
+| gemini-4-carbon-bs |  |
+| gemini-4-hydrogen-bs |  |
+| gemini-4-neon-bs |  |
 | gemini-deep-research | ~130 |
-| gemma-2-27b-it | 464 |
+| gemini-exp-1114 |  |
+| gemini-exp-1121 |  |
+| gemini-exp-1206 |  |
+| gemini-nano-banana-2-1-as |  |
+| gemini-pro-vision |  |
 | gemma-2-9b-it | 545 |
-| gemma-2b-it | 737 |
-| gemma-3-12b-it | 421 |
-| gemma-3-1b-it | 726 |
-| gemma-3-27b-big-tiger | ~380 |
 | gemma-3-27b-it | 377 |
+| gemma-3-27b-big-tiger | ~380 |
 | gemma-3-27b-nidum-uncensored | ~390 |
 | gemma-3-27b-arliai-rpmax | ~380 |
 | gemma-3-4b-it | 580 |
 | gemma-3n-e2b-it | 704 |
 | gemma-3n-e4b-it | 589 |
 | gemma-4-26b | 198 |
-| gemma-4-26b-a4b-it-chimerax | ~200 |
-| gemma-4-26b-a4b-it-darksoul | ~205 |
-| gemma-4-26b-a4b-it-luminous | ~200 |
+| gemma4-26b | 198 |
 | gemma-4-26b-a4b-it-meromero | ~205 |
-| gemma-4-26b-a4b-it-moonlight | ~200 |
-| gemma-4-26b-a4b-it-musica | ~205 |
 | gemma-4-26b-a4b-it | 198 |
-| gemma-4-31b-it-heretic | ~150 |
-| gemma-4-31b-it | 139 |
+| gemma-4-31b-it-ultra |  |
+| debug-gemma-4-e2b-queen-it-qat-q4-0-unquantized-i1-q4-k-m |  |
 | gemma-4-e4b-uncensored-hauhaucs-aggressive | ~360 |
 | free-gemma-4-e4b | ~350 |
 | sea-lion-27b | ~390 |
 | gemma-sea-lion-v4-27b-it | ~390 |
+| gemma-2-27b-it | 464 |
+| gemma-3-1b-it | 726 |
+| gemma-3-27b |  |
+| gemma-3-4b-it-q4-k-m |  |
+| gemma-4-12b-it |  |
+| gemma-4-26b-a4b | 94 |
+| gemma-4-26b-a4b-el |  |
+| gemma-4-26b-a4b-it-chimerax | ~200 |
+| gemma-4-26b-a4b-it-chimeraxheretic |  |
+| gemma-4-26b-a4b-it-cybersecurity |  |
+| gemma-4-26b-a4b-it-darksoul | ~205 |
+| gemma-4-26b-a4b-it-luminous | ~200 |
+| gemma-4-26b-a4b-it-moonlight | ~200 |
+| gemma-4-26b-a4b-it-musica | ~205 |
+| gemma-4-26b-a4b-it-opusdistill |  |
+| gemma-4-26b-a4b-it-shadowsiren |  |
+| gemma-4-26b-a4b-it-ud-q4-k-m |  |
+| gemma-4-26b-a4b-meromero |  |
+| gemma-4-26b-a4b-uncensored |  |
+| gemma-4-26b-uncensored |  |
+| gemma-4-31b | 75 |
+| gemma-4-31b-it | 139 |
+| gemma-4-31b-agares |  |
 | gemma-4-31b-animus | ~160 |
 | gemma-4-31b-artemis-31b | ~165 |
+| gemma-4-31b-assguard |  |
 | gemma-4-31b-aura-large | ~150 |
+| gemma-4-31b-claude-4-6-opus-reasoning-distilled |  |
 | gemma-4-31b-claude-opus-distill | ~145 |
 | gemma-4-31b-cognitive-unshackled | ~170 |
+| gemma-4-31b-dark-gemistry |  |
+| gemma-4-31b-darkidol |  |
+| gemma-4-31b-fabled |  |
+| gemma-4-31b-garnetv2 |  |
+| gemma-4-31b-gembrain-uncensored-heretic |  |
+| gemma-4-31b-gembrain-x-core |  |
 | gemma-4-31b-gutenberg | ~175 |
 | gemma-4-31b-isometry-rp | ~180 |
+| gemma-4-31b-it-darkidol |  |
+| gemma-4-31b-it-fabled |  |
+| gemma-4-31b-it-garnet |  |
+| gemma-4-31b-it-gembrain |  |
+| gemma-4-31b-it-gemsicle |  |
+| gemma-4-31b-it-heretic | ~150 |
+| gemma-4-31b-it-isometry |  |
+| gemma-4-31b-it-novelist |  |
+| gemma-4-31b-it-nvfp4 |  |
+| gemma-4-31b-it-scarlet |  |
+| gemma-4-31b-k1 |  |
 | gemma-4-31b-meromero | ~175 |
 | gemma-4-31b-novelist | ~180 |
 | gemma-4-31b-pantheon-reasoning-1-1 | ~155 |
+| gemma-4-31b-queen |  |
+| gemma-4-31b-sdft-heretic-rp |  |
 | gemma-4-31b-solar-dawn | ~175 |
 | gemma-4-31b-sprinkle-vanilla | ~180 |
 | gemma-4-31b-styletune | ~185 |
+| gemma-4-31b-vercel |  |
 | gemma-4-31b-versipellis | ~180 |
+| gemma-4-e2b-it-q4-k-m |  |
+| gemma-4-e4b-it |  |
+| gemma-4-e4b-it-q4-k-m |  |
 | gemma-4-e4b-uncensored-hauhaucs-aggressive-q4-k-m | ~365 |
-| gemma3 | ~380 |
-| gemma4-26b | 198 |
+| gemma-4-uncensored |  |
+| gemma-7b-it | 397 |
+| gemma-3-12b-it | 421 |
+| gemma3-1b |  |
+| gemma4-12b |  |
+| gemma4-31b |  |
+| gemma4-31b-splituntied |  |
+| gemma4-e2b |  |
+| gemma4-e4b |  |
 | giga-potato | ~680 |
+| glimpse |  |
+| glimpse-1-0 |  |
+| gliner2-pii |  |
 | glm-4-32b | ~440 |
 | glm-4-1v-thinking-flash | ~450 |
 | glm-4-1v-thinking-flashx | ~455 |
@@ -289,8 +807,19 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | glm-4-7-flash | 279 |
 | olafangensan-glm-4-7-flash-heretic | ~285 |
 | glm-5-1 | 117 |
+| glm-5-2 | 79 |
 | glm-5-3 | 45 |
+| glm-5-3-flash | 50 |
+| glm-5-3-flash-z-ai |  |
+| glm-5-3-flashx-legal |  |
+| glm-flash |  |
+| z-ai-glm-latest |  |
+| glm-3 |  |
+| glm-4 | 317 |
+| glm-4-1v-9b |  |
 | glm-4-9b | ~560 |
+| glm-4-flash |  |
+| glm-4-plus | 238 |
 | glm-4-5 | 156 |
 | glm-4-5-airx | ~205 |
 | glm-4-5-flash | ~215 |
@@ -303,36 +832,141 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | glm4-7 |  |
 | glm-4-7-flashx | ~285 |
 | glm-4-7-n | ~260 |
+| glm-4v |  |
+| glm-4v-plus |  |
 | glm-5 | 111 |
-| glm-5-2 | 79 |
-| glm-5-3-flash | 50 |
+| glm-5-3-el |  |
+| glm-5-3-flash-apex |  |
+| glm-5-3-flash-cybersecurity |  |
+| glm-5-3-flash-el |  |
+| glm-5-3-flash-ud-q2-k-xl |  |
+| glm-5-3-flash-uncensored |  |
+| glm-5-3-flash-uncensored-roleplay |  |
+| glm-5-3-uncensored |  |
+| glm-5-flash |  |
+| glm-5-3-flashx |  |
+| glm-5-3-prime |  |
+| glm-5-4 |  |
 | glm-5v | 250 |
+| glm-asr |  |
+| glm-image |  |
+| glm-ocr |  |
+| glm-tts |  |
 | glm-z1-32b | ~400 |
 | glm-z1-9b | ~520 |
+| glm-zero |  |
 | glm5 | 111 |
 | glyph-cluster | ~400 |
 | goliath-120b | ~650 |
 | gpt-4-1 | 325 |
-| gpt-4-1-mini | 439 |
+| gpt-astra |  |
 | gpt-audio | ~400 |
 | gpt-audio-mini | ~450 |
+| gpt-chat-latest |  |
+| gpt-image2 |  |
+| gpt-image2-edit |  |
+| gpt-image25 |  |
+| gpt-image25-edit |  |
+| gpt-image-2-5-flare |  |
+| gpt-image-2-5-flare-oai |  |
+| gpt-image-2-5-sunburst |  |
+| gpt-image-2-5-sunburst-oai |  |
+| gpt-image26 |  |
+| gpt-live-transcribe |  |
+| gpt-luna |  |
+| gpt-mini |  |
+| gpt-oss-120b | 219 |
 | gpt-oss-120b-high-throughput | ~225 |
 | gpt-oss-20b | 303 |
+| gpt-oss-safeguard-120b |  |
 | gpt-oss-safeguard-20b | ~400 |
+| gpt-realtime |  |
+| gpt-realtime-1-5 |  |
+| gpt-realtime-2-1 |  |
+| gpt-realtime-2-1-mini |  |
+| gpt-realtime-mini |  |
+| gpt-realtime-whisper |  |
+| gpt-sol |  |
+| gpt-terra |  |
+| gpt-transcribe |  |
+| gpt-3-5 | 363 |
 | gpt-4 | 320 |
+| gpt-4-1-mini | 439 |
 | gpt-4-1-nano | 542 |
 | gpt-4o | 380 |
+| gpt-4o-extended |  |
 | gpt-4o-audio | ~390 |
-| gpt-4o-mini | 440 |
 | gpt-4o-mini-tts | ~300 |
 | gpt-4o-search | ~385 |
+| gpt-4o-mini | 440 |
+| gpt-4o-mini-audio |  |
+| gpt-4o-mini-search |  |
+| gpt-4o-zh |  |
 | gpt-5 | 94 |
 | gpt-5-image | ~230 |
 | gpt-5-image-mini | ~280 |
+| gpt-5-1-eastus2 |  |
+| gpt-5-1-francecentral |  |
+| gpt-5-1-swedencentral |  |
+| gpt-5-2-codex-eastus2 |  |
+| gpt-5-2-eastus2 |  |
+| gpt-5-2-high | 136 |
+| gpt-5-2-low |  |
+| gpt-5-3-codex-eastus2 |  |
+| gpt-5-4-eastus2 |  |
+| gpt-5-4-francecentral |  |
+| gpt-5-4-germanywestcentral |  |
+| gpt-5-4-high | 38 |
+| gpt-5-4-low |  |
+| gpt-5-4-mini-eastus2 |  |
+| gpt-5-4-swedencentral |  |
+| gpt-5-4-westeurope |  |
+| gpt-5-5-eastus2 |  |
+| gpt-5-5-swedencentral |  |
+| gpt-5-6-cyber |  |
+| gpt-5-6-luna-eastus2 |  |
+| gpt-5-6-luna-francecentral |  |
+| gpt-5-6-luna-germanywestcentral |  |
+| gpt-5-6-luna-polandcentral |  |
+| gpt-5-6-luna-swedencentral |  |
+| gpt-5-6-luna-westeurope |  |
+| gpt-5-6-sol-disc |  |
+| gpt-5-6-sol-eastus2 |  |
+| gpt-5-6-sol-francecentral |  |
+| gpt-5-6-sol-germanywestcentral |  |
+| gpt-5-6-sol-japaneast |  |
+| gpt-5-6-sol-koreacentral |  |
+| gpt-5-6-sol-polandcentral |  |
+| gpt-5-6-sol-swedencentral |  |
+| gpt-5-6-sol-westeurope |  |
+| gpt-5-6-terra-eastus2 |  |
+| gpt-5-6-terra-francecentral |  |
+| gpt-5-6-terra-germanywestcentral |  |
+| gpt-5-6-terra-polandcentral |  |
+| gpt-5-6-terra-swedencentral |  |
+| gpt-5-6-terra-westeurope |  |
 | gpt-5-codex | 299 |
+| gpt-5-eastus2 |  |
+| gpt-5-francecentral |  |
+| gpt-5-germanywestcentral |  |
+| gpt-5-luna |  |
 | gpt-5-mini | 236 |
+| gpt-5-mini-eastus2 |  |
+| gpt-5-mini-francecentral |  |
+| gpt-5-mini-germanywestcentral |  |
+| gpt-5-mini-swedencentral |  |
+| gpt-5-mini-westeurope |  |
 | gpt-5-nano | 355 |
+| gpt-5-nano-eastus2 |  |
+| gpt-5-nano-francecentral |  |
+| gpt-5-nano-germanywestcentral |  |
+| gpt-5-nano-swedencentral |  |
+| gpt-5-nano-westeurope |  |
 | gpt-5-pro | ~70 |
+| gpt-5-sol |  |
+| gpt-5-swedencentral |  |
+| gpt-5-terra |  |
+| gpt-5-westeurope |  |
 | gpt-5-1 | 84 |
 | gpt-5-1-codex | 141 |
 | gpt-5-1-codex-mini | 682 |
@@ -352,17 +986,141 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | gpt-5-3-instant | 405 |
 | gpt-5-4 | 56 |
 | gpt-54 | 56 |
+| gpt-5-4-image-2 |  |
 | gpt-5-4-mini | 155 |
 | gpt-5-4-nano | 251 |
-| gpt-5-4-pro | 56 |
 | gpt-54-pro | 56 |
+| gpt-5-4-pro | 56 |
+| gpt-5-5 | 34 |
+| gpt-5-5-pro |  |
 | gpt-5-6-luna | 162 |
+| gpt-5-6-luna-pro |  |
+| gpt-5-6-sol | 49 |
+| gpt-5-6-sol-pro |  |
+| gpt-5-6-terra | 60 |
+| gpt-5-6-terra-pro |  |
+| gpt-5-6-sol-es |  |
+| gpt-5-6-terra-es |  |
+| gpt-54-mini |  |
+| gpt-55 |  |
+| gpt-55-pro |  |
+| gpt-56-luna |  |
+| gpt-56-luna-pro |  |
+| gpt-56-sol |  |
+| gpt-56-sol-pro |  |
+| gpt-56-terra |  |
+| gpt-56-terra-pro |  |
+| gpt-6 |  |
+| gpt-6-astra | 74 |
 | gpt-6-luna | 202 |
+| gpt-6-luna-decision |  |
+| gpt-6-luna-decisions |  |
+| gpt-6-sol | 166 |
+| gpt-6-1-sol-eastus2 |  |
+| gpt-6-1-sol-francecentral |  |
+| gpt-6-1-sol-germanywestcentral |  |
+| gpt-6-1-sol-healthcare |  |
+| gpt-6-1-sol-polandcentral |  |
+| gpt-6-1-sol-swedencentral |  |
+| gpt-6-1-sol-westeurope |  |
+| gpt-6-1-terra-eastus |  |
+| gpt-6-1-terra-francecentral |  |
+| gpt-6-1-terra-germanywestcentral |  |
+| gpt-6-1-terra-polandcentral |  |
+| gpt-6-1-terra-swedencentral |  |
+| gpt-6-1-terra-westeurope |  |
+| gpt-6-2-astra-eastus |  |
+| gpt-6-2-astra-francecentral |  |
+| gpt-6-2-astra-germanywestcentral |  |
+| gpt-6-2-astra-healthcare |  |
+| gpt-6-2-astra-polandcentral |  |
+| gpt-6-2-astra-swedencentral |  |
+| gpt-6-2-astra-westeurope |  |
+| gpt-6-2-sol-eastus |  |
+| gpt-6-2-sol-francecentral |  |
+| gpt-6-2-sol-germanywestcentral |  |
+| gpt-6-2-sol-healthcare |  |
+| gpt-6-2-sol-polandcentral |  |
+| gpt-6-2-sol-swedencentral |  |
+| gpt-6-2-sol-westeurope |  |
+| gpt-6-3-astra-eastus2 |  |
+| gpt-6-3-astra-germanywestcentral |  |
+| gpt-6-3-astra-polandcentral |  |
+| gpt-6-3-astra-swedencentral |  |
+| gpt-6-3-astra-westeurope |  |
+| gpt-6-astra-eastus2 |  |
+| gpt-6-astra-es |  |
+| gpt-6-astra-healthcare |  |
+| gpt-6-astra-pro |  |
+| gpt-6-luna-eastus2 |  |
+| gpt-6-luna-francecentral |  |
+| gpt-6-luna-germanywestcentral |  |
+| gpt-6-luna-polandcentral |  |
+| gpt-6-luna-pro |  |
+| gpt-6-luna-swedencentral |  |
+| gpt-6-luna-westeurope |  |
+| gpt-6-sol-eastus2 |  |
+| gpt-6-sol-francecentral |  |
+| gpt-6-sol-germanywestcentral |  |
+| gpt-6-sol-polandcentral |  |
+| gpt-6-sol-pro |  |
+| gpt-6-sol-swedencentral |  |
+| gpt-6-sol-westeurope |  |
+| gpt-6-terra |  |
+| gpt-6-1-sol | 66 |
+| gpt-6-1-terra | 112 |
+| gpt-6-1-sol-pro |  |
+| gpt-6-1-terra-pro |  |
+| gpt-6-2-astra | 157 |
+| gpt-6-2-sol | 141 |
+| gpt-6-2-astra-es |  |
+| gpt-6-2-astra-pro |  |
+| gpt-6-2-sol-es |  |
+| gpt-6-2-sol-pro |  |
+| gpt-6-3-astra | 1 |
+| gpt-61-sol |  |
+| gpt-61-sol-ultrafast |  |
+| gpt-61-terra |  |
+| gpt-62-astra |  |
+| gpt-62-astra-pro |  |
+| gpt-62-sol |  |
+| gpt-62-sol-pro |  |
+| gpt-63-astra |  |
+| gpt-audio-1-5 |  |
 | gpt-image-1-mini | ~300 |
 | gpt-image-1-5 | ~220 |
-| gpt-oss-120b | 219 |
-| gpt-oss | ~260 |
-| granite3-3 | ~500 |
+| gpt-image-2 |  |
+| gpt-image-2-5 |  |
+| gpt-image-2-6 |  |
+| gpt-image-2-oai |  |
+| gpt-image-2-6-flare |  |
+| gpt-image-2-6-flare-oai |  |
+| gpt-image-2-6-sunburst |  |
+| gpt-image-2-6-sunburst-oai |  |
+| gpt-latest |  |
+| gpt-live-1 |  |
+| gpt-live-1-1 |  |
+| gpt-oss-120b-ultra |  |
+| gpt-oss-120b-q4-k-m |  |
+| gpt-oss-120b-t |  |
+| gpt-oss-20b-q4-k-m |  |
+| gpt-oss-20b-t |  |
+| gpt-oss-safeguard |  |
+| gpt-oss-safeguard-120b-ap-northeast-1 |  |
+| gpt-oss-safeguard-120b-ap-south-1 |  |
+| gpt-oss-safeguard-120b-ap-southeast-2 |  |
+| gptzero |  |
+| granite-4-2-8b | 248 |
+| granite-4-0-h-small-q4-k-m |  |
+| granite-embedding |  |
+| granite3-1-moe-1b |  |
+| granite3-1-moe-3b |  |
+| granite3-2-vision-2b |  |
+| granite3-3-8b |  |
+| granite3-guardian-2b |  |
+| granite4-1-guardian-8b |  |
+| granite4-2-3b |  |
+| granite4-2-8b |  |
 | grayline-qwen3-8b | ~355 |
 | grok-3 | 118 |
 | grok-4 | 153 |
@@ -370,92 +1128,253 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | grok-41 | 248 |
 | grok-4-2 | ~140 |
 | grok-4-2-fast-non | ~200 |
-| grok-4-20-0309-non | ~180 |
 | grok-4-20 | 180 |
 | grok-4-20-beta-0309-non | 474 |
 | grok-4-20-beta | 474 |
 | grok-4-20-multi-agent-beta | ~190 |
 | grok-4-20-non | 180 |
+| grok-4-3 | 169 |
+| grok-4-5 | 63 |
+| grok-4-6 | 99 |
+| grok-4-7 | 165 |
+| grok-build-0-1 |  |
 | grok-code | ~390 |
 | grok-code-fast-1 | 394 |
+| grok-code-fast-1-optimized |  |
+| grok-imagine-video |  |
 | grok-imagine-image | ~300 |
+| grok-imagine-image2 |  |
+| grok-imagine-image-2-0 |  |
 | grok-imagine-image-pro | ~270 |
+| grok-imagine-image-quality |  |
+| grok-imagine-video-1-5 |  |
+| grok-imagine-video-1-5-lite |  |
+| x-ai-grok-latest |  |
+| grok-stt-1-0 |  |
+| grok-voice-3-0 |  |
+| grok-voice-stt-1-0 |  |
+| grok-voice-transcribe-2-0 |  |
+| grok-voice-tts-1-0 |  |
+| grok-2 | 256 |
+| grok-2-vision |  |
+| grok-3-mini | 196 |
 | grok-4-1-fast-non | 248 |
 | grok-4-fast-non | 366 |
+| grok-4-20-0309-non | ~180 |
 | grok-4-20-multi-agent | 184 |
+| grok-imagine-image-2 |  |
+| grok-imgn-video-1-5 |  |
+| grok-vision |  |
+| gte-base |  |
+| gte-large |  |
+| guardian-1-decider |  |
+| guardian-decider |  |
+| gui-plus |  |
+| hailuo-02 |  |
+| hailuo-02-pro |  |
+| hailuo-02-standard |  |
+| hailuo-music |  |
 | halloumi-8b | ~520 |
+| happyhorse-1-0 |  |
+| happyhorse-1-1 |  |
+| happyhorse-1-0-el |  |
+| happywan |  |
+| happywan-prime |  |
 | healer-alpha | ~600 |
+| hemmingway-1 |  |
+| hemmingway-1-5 |  |
 | hermes-3-llama-3-1-70b | 458 |
 | hermes-3-llama-3-1-405b | ~300 |
 | hermes-4-14b | ~320 |
 | hermes-4-70b | ~270 |
 | hermes-4-3-36b | ~250 |
 | hermes-4-405b | ~230 |
+| hermes-high |  |
+| hermes-low |  |
+| hermes-medium |  |
+| hermes3-8b |  |
 | hunter-alpha | ~620 |
 | hunyuan-a13b | ~240 |
+| hunyuan-image |  |
 | hunyuan-mt-7b | ~500 |
+| hunyuan-a13b-instruct-q4-k-m |  |
+| hunyuan-image-3 |  |
 | hunyuan-t1 | 381 |
 | hunyuan-turbos | 426 |
-| hy4-flash | 234 |
+| hy-image |  |
+| hy-mt1-5-7b |  |
+| hy-mt2-plus |  |
+| hy-mt2-1-8b |  |
+| hy-mt2-30b-a3b |  |
+| hy-mt2-7b |  |
+| hy-mt3-7b |  |
+| hy3 | 118 |
 | hy4 | 41 |
+| hy4-flash | 234 |
 | granite-4-0-h-micro | ~620 |
-| iceman | ~650 |
 | iceman-contributor | ~660 |
+| iceman | ~650 |
+| ideogram |  |
+| ideogram-3-0 |  |
+| ideogram45 |  |
+| ideogram46 |  |
+| ideogram-character |  |
+| idol |  |
 | imagen-4 | ~300 |
 | impish-bloodmoon-12b | ~520 |
 | impish-llama-4b | ~620 |
+| inclusionai-ling-flash-2-0-q4-k-m |  |
+| inclusionai-ling-mini-2-0-q4-k-m |  |
+| indextts-2 |  |
 | indictrans2-en-indic-1b | ~700 |
 | inflection-3-pi | ~330 |
 | inflection-3-productivity | ~320 |
+| inkling | 77 |
+| inkling-2-mini | 221 |
+| inkling-2-small | 161 |
+| inkling-small | 143 |
 | intellect-3 | 465 |
+| interfaze |  |
+| intern-decision-4b |  |
+| intern-s1 |  |
+| intern-s1-mini |  |
 | intern-s2 | ~220 |
 | internvl3-78b | ~300 |
+| internvl3-5-241b-a28b |  |
+| ip-location |  |
 | ising-calibration-1-5-31b | ~600 |
 | jamba-large | ~400 |
 | jamba-large-1-7 | ~370 |
 | jamba-mini | ~500 |
 | jamba-mini-1-7 | ~620 |
+| janus-pro-7b |  |
 | jev-1-13 | ~500 |
-| k2-6-code | ~90 |
+| jev-1-13-0 |  |
+| jev-1-14 |  |
+| jev-1-14-0 |  |
+| jev-1-16-0 |  |
+| jev |  |
+| jev-router |  |
+| jina-deepsearch |  |
+| jina-embeddings |  |
+| juice-1 |  |
 | k2-think | ~105 |
+| kandinsky-imagesr-2-0 |  |
 | kat-coder-air | ~220 |
 | kat-coder-exp-72b | ~150 |
 | kat-coder-pro | ~65 |
 | kat-coder | ~110 |
 | kat-dev | ~125 |
-| balanced | ~350 |
-| free | ~500 |
-| frontier | ~90 |
-| small | ~600 |
+| kilo-auto-balanced |  |
+| kilo-auto-free |  |
+| kilo-auto-frontier |  |
+| kilo-auto-small |  |
 | kimi-k2 | 108 |
 | k2p5 |  |
 | kimi-k2-5 | 114 |
 | kimi-k2-5-nvfp4 |  |
 | kimi-k2p5 |  |
-| kimi-k3-nvidia-direct | ~26 |
-| kimi-for-coding | ~100 |
+| kimi-k2-6 | 50 |
+| kimi-k2-7-code |  |
+| kimi-k2-7-code-highspeed |  |
+| kimi-k2-8 |  |
 | kimi-k3 | 24 |
+| kimi-k3-nvidia-direct | ~26 |
+| kimi-k3-1-pro | 46 |
+| kimi-k3-1-pro-cyber |  |
+| kimi-k3-1-pro-highspeed |  |
+| kimi-k3-1-pro-prime |  |
+| kimi-latest |  |
+| kimi-pro |  |
+| kimi-dev-72b |  |
+| kimi-k3-1-pro-obliterated |  |
+| kimi-k3-1-pro-uncensored |  |
+| kimi-k3-1-pro-uncensored-non-zdr |  |
+| kimi-k3-el |  |
+| kimi-k3-fast-api |  |
+| kimi-thinking |  |
+| kinfra-text-embedding-0-6b |  |
+| kinfra-text-embedding-4b |  |
+| kling-v2-5-turbo-pro |  |
 | kling | ~400 |
+| kling-v3-motion-control |  |
+| kling-v3-omni-video |  |
+| kling-v3-video |  |
+| kling-v3-0-omni |  |
+| kling-avatar |  |
+| kling-lip-sync |  |
+| kling-o1 |  |
+| kling-v3-omni |  |
+| kling-v3-0-pro |  |
+| kling-video-o1 |  |
+| kling-2-5-turbo-pro |  |
+| kling-2-5-turbo-std |  |
+| kling-2-6-pro |  |
+| kling-3-0 |  |
+| kling-3-0-omni |  |
+| kling-4-0 |  |
+| kling-4-0-flash |  |
+| kling-avatar-pro |  |
+| kling-o3 |  |
+| kling-omni |  |
+| kling-v3-motion-ctrl |  |
+| kling-v3-pro |  |
+| kling-v3-standard-image-to-video |  |
 | kokoro | ~650 |
-| l3-lunaris-8b | ~650 |
+| kokoro-tts |  |
+| kokoro-82m-v1-0-onnx |  |
+| kokoro-hd |  |
+| kolibri-1 |  |
+| l3-70b-euryale |  |
 | l3-8b-stheno-v3-2-q5-k-m | ~655 |
+| l3-8b-stheno | ~655 |
+| l3-1-70b-euryale |  |
 | l3-3-70b-loki | ~320 |
+| l3-3-70b-euryale |  |
+| l3-3-ms-nevoria-70b |  |
 | laguna-xs-2-1 | 352 |
 | laguna-s-2-1 | 146 |
+| syn-large-text |  |
+| syn-large |  |
+| laya |  |
+| laya-multilingual |  |
+| learnlm-1-5-pro |  |
+| legalone-8b |  |
 | lfm-2-5-2-6b | 398 |
 | lfm-2-2-6b | ~410 |
 | lfm-2-24b-a2b | ~290 |
+| lfm2-5-24b-a2b |  |
+| lfm2-5-24b-a2b-ud-q4-k-xl |  |
+| lfm2-5-8b-a1b-ud-q4-k-xl |  |
 | lfm2-8b-a1b | ~380 |
+| lfm2-8b-a1b-q4-k-m |  |
 | lfm-2-5-1-2b | ~640 |
+| lfm-2-5-24b-a2b |  |
+| lfm3 |  |
 | lfm-3-1-7b | ~350 |
-| ling-1t |  |
+| lfm3-1-7b |  |
+| lfm3-vl |  |
+| lightonocr-2-1b |  |
+| ling-3-0-flash |  |
+| ling-3-0-flash-fin |  |
 | ling-3-0-flash-sante | ~180 |
 | ling-3-0-flash-vl | ~200 |
+| ling-3-1-flash |  |
+| ling-3-2-air |  |
+| ling-3-2-flash |  |
+| ling-1t |  |
+| ling-2-6-flash |  |
+| ling-3-0-tiny-q4-k-m |  |
 | ling-flash-2-0 | 463 |
 | ling-mini-2-0 | ~350 |
+| lingsante-3-1-air-vl |  |
+| linkup-deep-search |  |
+| linkup-standard |  |
+| llada-image |  |
+| llada2-1-flash |  |
 | llama-3-70b | ~320 |
+| l3-lunaris-8b | ~650 |
 | l3-euryale-70b | ~330 |
-| l3-8b-stheno | ~655 |
 | l3-super-nova-rp-8b | ~660 |
 | llama-3-1-405b | 165 |
 | llama-3-1-70b | 302 |
@@ -465,7 +1384,6 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | llama-3-1-8b | 525 |
 | llama-3-1-8b-lexi-uncensored | ~545 |
 | l3-1-euryale-70b | ~330 |
-| llama-3-1-nemoguard-8b-content-safety | ~600 |
 | llama-3-1-nemoguard-8b-topic-control | ~610 |
 | llama-3-1-nemotron-safety-guard-8b | ~590 |
 | llama-3-2-11b-vision | ~600 |
@@ -473,8 +1391,8 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | unsloth-llama-3-2-1b-gguf | 717 |
 | llama-3-2-3b | 593 |
 | llama-3-2-90b-vision | ~300 |
-| llama3-3-70b | 317 |
 | llama-3-3-70b | 317 |
+| llama3-3-70b | 317 |
 | llama-3-3-70b-magnum-v4-se-cirrus-x1-slerp | ~330 |
 | llama-3-3-70b-miraifanfare | ~330 |
 | llama-3-3-70b-progenitor | ~330 |
@@ -483,33 +1401,118 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | llama-4-scout | 401 |
 | llama-4-scout-17b-16e | 555 |
 | llama-guard-3-8b | ~610 |
+| llama-guard-4-12b |  |
+| llama-nemotron-embed-vl-1b |  |
 | llama-prompt-guard-2 | ~670 |
+| llama-3-1-70b-versatile |  |
+| llama-3-2-1b-instruct-q4-k-m |  |
 | llama-3-2-3b-instruct-q4-k-m | 593 |
+| llama-3-2-nemoretriever-1b-vlm-embed |  |
+| llama-3-2-nv-embedqa-1b |  |
+| llama-3-lumimaid-8b |  |
+| llama-guard-3-1b-q8-0 |  |
+| llama-guard3-1b |  |
+| llama-guard3-8b |  |
 | llama-instant | ~400 |
+| llama2-70b-4096 |  |
+| llama2-70b-40960 |  |
+| llama2-7b-2048 |  |
+| llama3-1-8b |  |
+| llama3-2 |  |
+| llama3-2-1b |  |
+| llama3-70b-8192 |  |
+| llama3-70b-8192-33 |  |
+| llama3-8b |  |
+| llama3-8b-8192 |  |
+| llama3-8b-8192-33 |  |
+| llama3-groq-70b-8192-tool-use |  |
+| llama3-groq-8b-8192-tool-use |  |
 | llemma-7b | ~650 |
+| logfare-auto |  |
+| longcat-2-5 |  |
 | longcat-flash | 119 |
+| longcat-2-0 |  |
 | longcat-flash-lite | 311 |
+| longcat-image |  |
+| longcat-image-edit |  |
+| ltx-2 |  |
+| ltx-2-3 |  |
+| ltx-2-3-pro |  |
+| ltx-2-5 |  |
+| ltx-2-5-pro |  |
+| ltx-2-pro |  |
 | lucid-origin | ~350 |
 | lucidnova-rf1-100b | ~300 |
 | lucidquery-nexus-coder | ~350 |
+| lucidquery-agi-01-frontier |  |
+| lucidquery-agi-01-swift |  |
+| luma-ray-3-2 |  |
+| lyria-002 |  |
+| lyria-3-clip |  |
+| lyria-3-pro |  |
+| lyria-3-5 |  |
+| lyria-4 |  |
+| lyria-3 |  |
+| macaron-v1-tall |  |
+| macaron-v1-venti |  |
 | maestro | ~400 |
-| ctx | ~450 |
+| ctx-65536-magidonia-24b-heretic |  |
 | magistral-small | 448 |
+| magnific |  |
 | magnum-v4-72b | ~330 |
+| mai-thinking-1 |  |
+| mai-ui-8b |  |
+| mammoth-1 |  |
 | manta-flash-1-0 | ~450 |
 | manta-mini-1-0 | ~600 |
 | manta-pro-1-0 | ~350 |
+| manus |  |
+| medgemma-4b |  |
 | mercury | 548 |
 | mercury-2 | 275 |
+| mercury-2-5 |  |
+| mercury-3 |  |
 | mercury-coder | ~330 |
+| mercury-decide |  |
 | mercury-edit | ~550 |
+| mercury-3-vercel |  |
+| meshy |  |
+| meta-muse-image |  |
+| meta-muse-image2 |  |
+| midm-k-3-0-pro |  |
 | mai-ds-r1 | 241 |
+| microsoft-decision-1 |  |
+| midjourney |  |
 | mimo-v2-flash | 169 |
+| mimo-v2-6-pro | 15 |
+| mimo-v2-6-pro-ultraspeed |  |
+| mimo-v2-5-tts-voicedesign |  |
+| mimo-v2-6-9b |  |
+| mimo-v2-6-flash-el |  |
+| mimo-v2-6-flash-rl |  |
+| mimo-v2-6-flash-uncensored |  |
+| mimo-v2-6-pro-el |  |
+| mimo-v2-6-pro-rl |  |
+| mimo-v2-6-pro-ultraspeed-el |  |
 | mimo-v2-omni | 259 |
 | mimo-v2-pro | 130 |
+| mimo | 103 |
+| mimo-v2-5-asr |  |
+| mimo-v2-5-pro | 43 |
+| mimo-v2-5-tts |  |
 | mimo-v2-6-flash | 144 |
 | mimo-v2-6-flash-mopd | ~150 |
+| mineru2-5-pro |  |
+| ming-image-0-1-design |  |
+| ming-image-0-1-design-layer |  |
 | mini-magnum-12b | ~480 |
+| minicpm-v-8b |  |
+| minimax-h3 |  |
+| minimax-h3-image |  |
+| minimax-h3-image-highspeed |  |
+| minimax-h3-max |  |
+| minimax-hailuo-2-3 |  |
+| minimax-m1 | 258 |
 | minimax-m2-her | ~240 |
 | minimax-m21 | 157 |
 | minimax-m2-1-lightning | ~165 |
@@ -518,7 +1521,11 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | minimax-m27 | 171 |
 | minimax-m3 | 106 |
 | minimax-m3-1-flash | 80 |
-| minimax-m1 | 258 |
+| minimax-h3-el |  |
+| minimax-h3-highspeed |  |
+| minimax-h3-lite |  |
+| minimax-h3-max-image-to-video |  |
+| minimax-latest |  |
 | minimax-m2 | 232 |
 | minimax-m2-1 | 157 |
 | minimax-m2p1 | 157 |
@@ -528,12 +1535,17 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | minimax-m2-5-highspeed | ~180 |
 | minimax-m2-7 | 171 |
 | minimax-m2-7-highspeed | ~180 |
+| minimax-m3-1-flash-e |  |
+| minimax-m3-flash |  |
+| minimax-m3-t |  |
+| minimax-m4 | 67 |
+| minimax-m4-highspeed |  |
+| minimax-text-01 |  |
 | ministral-14b | 247 |
 | ministral-3-14b | ~240 |
 | ministral-3-3b | ~400 |
 | ministral-3b | 406 |
 | ministral-8b | 332 |
-| ministral-3 | ~250 |
 | mirothinker-v1-5-235b | ~250 |
 | mistv3 | ~450 |
 | mistral-7b-instruct-v0-2 | 697 |
@@ -541,6 +1553,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | mistral-code-fim | ~400 |
 | mistral-large | 415 |
 | mistral-large-3-675b | 310 |
+| mistral-large-4-0 |  |
 | mistral-medium-3 | 444 |
 | mistral-medium | 619 |
 | mistral-medium-3-1 | 300 |
@@ -552,111 +1565,255 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | mistral-small | 292 |
 | mistral-small-creative | ~300 |
 | mistral-7b | 734 |
+| mistral-code-agent |  |
 | mistral-large-3 | 310 |
 | mistral-large-4 | 140 |
 | mistral-large-4-1t-a52b | ~150 |
+| mistral-small-4 |  |
+| mistral-small-4-119b |  |
 | mistral-tiny | ~650 |
 | mixtral-8x22b | 652 |
 | mixtral-8x7b | 666 |
 | mm-poly-8b | ~580 |
+| mm-minimax-m2-7-highspeed |  |
+| mn-violet-lotus-12b |  |
 | mn-violet-lotus-12b-q8-0 | ~530 |
+| moark-search |  |
 | molmo-2-8b | 535 |
 | moondream3 | ~650 |
 | moondream3-1-9b-a2b | ~570 |
+| moondream-1-8b |  |
+| moonlight-16b-a3b |  |
+| morph-v3 |  |
+| morph-v3-large |  |
+| morph |  |
+| moss-video-and-audio |  |
+| motif-3 |  |
 | ms3-2-24b-magnum-diamond | ~390 |
+| multi-qa-mpnet-base-dot |  |
 | multilingual-e5-large | ~630 |
+| muse-ember | 40 |
+| muse-ember-1-0 |  |
 | muse-ember-1-1 | ~160 |
 | muse-glimmer-30b | 145 |
+| muse-image-1-0 |  |
+| muse-image-2-0 |  |
+| muse-spark-1-1 | 26 |
+| muse-spark-1-2 | 20 |
+| muse-spark-1-2-contributor |  |
+| muse-spark-1-3 | 14 |
+| muse-spark-1-3-contributor |  |
+| muse-spark-open |  |
+| muse-video-2-0 |  |
+| muse-voice-transcribe-1-0 |  |
+| muse-wonder-1-0 |  |
+| muse-glimmer-30b-el |  |
+| muse-spark-open-816b-a42b |  |
+| muse-wonder | 9 |
+| mxbai-embed-large |  |
 | melotts | ~680 |
 | mythomax-l2-13b | ~640 |
 | mytho-max-l2-13b | ~640 |
-| gemini-3-1-flash-image | ~240 |
+| nano-banana2 |  |
+| gemini-3-1-flash-lite-image |  |
+| gemini-nano-banana-2-1 |  |
+| nano-banana21 |  |
+| gemini-nano-banana-3 |  |
+| nano-banana3 |  |
+| nano-banana3-upscale |  |
+| nano-banana-lite |  |
+| gemini-3-pro-image | ~150 |
+| gemini-2-5-flash-image | ~280 |
 | nano-banana | ~260 |
+| gemini-3-1-flash-image | ~240 |
+| nano-banana-2 |  |
+| nano-banana-2-1 |  |
+| nano-banana-2-lite |  |
+| nano-banana-3 |  |
+| gemini-2-5-flash-image-edit |  |
 | nano-banana-pro | ~110 |
+| gemini-3-pro-image-edit |  |
+| nano-gpt-help |  |
+| nb-whisper-large |  |
 | nemotron-3-nano-omni-30b-a3b | ~370 |
 | nemotron-120b-a12b | ~270 |
 | nemotron-3-120b-a12b | ~270 |
 | nemotron-3-super-120b-a12b | 266 |
 | nemotron-sea-lion-v4-8-120b-a12b | ~300 |
+| nemotron-3-ultra-550b |  |
 | nemotron-3-ultra-550b-a55b | 132 |
 | nemotron-3-5-bolt-e4b | ~390 |
-| nemotron-3-5-content-safety | ~620 |
-| nemotron-3-5-lightning-30b-a3b | 367 |
+| nemotron-3-5-embed-8b |  |
 | nemotron-3-5-lightning | ~365 |
-| nemotron-3-5-super-vl-120b-a12b | 164 |
+| nemotron-3-5-lightning-30b-a3b | 367 |
 | nemotron-3-5-super-vl | ~170 |
+| nemotron-content-safety-3-5 |  |
 | nemotron-nano-12b-v2-vl | ~430 |
-| nemotron-parse-2-0 | ~600 |
-| nemotron-3-nano-30b | ~360 |
-| nemotron-3-nano-30b-a3b | 356 |
+| nemotron-2-nano |  |
+| nemotron-3-5-asr-streaming-multilingual-0-6b |  |
+| nemotron-3-5-content-safety | ~620 |
+| nemotron-3-5-decision-8b |  |
+| nemotron-3-5-embed-1b |  |
+| nemotron-3-5-super-vl-120b-a12b | 164 |
+| nemotron-3-lightning |  |
 | nemotron-3-nano | ~370 |
+| nemotron-3-nano-30b-a3b | 356 |
 | nemotron-3-super | ~270 |
 | nemotron-3-super-120b | ~270 |
+| nemotron-3-super-vl |  |
+| nemotron-3-ultra |  |
 | nemotron-3-ultra-550b-a55b0 | ~135 |
+| nemotron-3-ultra-nvfp4 |  |
+| nemotron-lightning-3-5-30b-a3b |  |
 | nemotron-nano-v2-12b |  |
+| nemotron3-nano-30b |  |
+| nemotron3-omni-30b |  |
+| neohorse-jev-4b |  |
 | nex-n2-5-mini | ~440 |
 | nex-n2-5-pro | ~260 |
+| nimble-9b |  |
+| nomic-embed-text |  |
+| nomic-embed-text-v1-5-q4-k-m |  |
+| nomic-embed-text-v2-moe |  |
+| nonescape |  |
 | north-mini-code-1-0 | 348 |
 | north-mini-code | ~350 |
-| nova-2-lite | 217 |
 | nova-2-pro | 149 |
 | nova-lite | 336 |
 | nova-micro | 449 |
 | nova-premier | ~330 |
+| nova-2-lite | 217 |
+| nova-lite-2 |  |
+| nova-pro |  |
+| nuextract-3-8b |  |
+| nv-embedqa-mistral-7b |  |
+| nvclip |  |
 | nemotron-nano-9b | 305 |
 | llama-3-3-nemotron-super-49b | 285 |
 | llama-3-1-nemotron-ultra-253b | 280 |
-| nvr-tts-en-us | ~530 |
+| nvr-tts-en |  |
 | nvr-tts-de-de | ~560 |
 | nvr-tts-it-it | ~560 |
 | nvr-tts-es-es | ~560 |
+| nvidia-llama-3-1-nemotron-70b |  |
+| nvidia-llama-3-3-nemotron-super-49b |  |
 | o1 | 227 |
+| o1-mini | 249 |
 | o1-pro | 288 |
 | o3 | 161 |
 | o3-mini-high | 494 |
+| o3-pro | ~120 |
 | o3-deep-research | ~150 |
 | o3-mini | 271 |
-| o3-pro | ~120 |
 | o4-mini-high | ~160 |
 | o4-mini | 181 |
 | o4-mini-deep-research | ~175 |
+| obliteratus-kimi-k3-1-pro |  |
+| olala-v1-0-mini-7a1b |  |
+| olala-v1-0-summarise |  |
+| olala-v1-0-translate |  |
 | olmo-2-0325-32b | 668 |
 | olmo-3-32b-think | 521 |
 | olmo-3-7b | ~640 |
 | olmo-3-7b-think | ~630 |
 | olmo-3-1-32b | 516 |
 | olmo-3-1-32b-think | 567 |
+| olmo2-7b |  |
+| olmocr2-7b-q8 |  |
+| olmoe-7b-colibri |  |
 | ms3-2-the-omega-directive-24b-unslop | ~410 |
+| omnihuman |  |
 | open-mistral-nemo | 572 |
 | openreasoning-nemotron-32b | ~400 |
+| orcacyber-ergo-1-0 |  |
+| orcacyber-flash |  |
+| orcacyber-flash-1-0 |  |
+| orcacyber-glm-5-3 |  |
+| orcacyber-glm-5-3-flash |  |
+| orcacyber-hy4 |  |
+| orcacyber-hy4-flash |  |
+| orcacyber-inkling-2-mini |  |
+| orcacyber-k3-1-pro |  |
+| orcacyber-ling-3-2-flash |  |
+| orcacyber-mimo-flash |  |
+| orcacyber-minimax-m3-1-flash |  |
+| orcacyber-qwen3-8-flash-next |  |
+| orcacyber-qwen4-35b-a3b |  |
+| orcacyber-step-5 |  |
+| orcacyber-ultra-1-0 |  |
+| orcacyber-zero-1-0 |  |
+| orcacyber-zero-1-5 |  |
+| orion-26b-a4b |  |
+| orion-plus |  |
+| orion-plus-27-1 |  |
+| orion-pro |  |
 | orpheus-arabic-saudi | ~690 |
 | orpheus-v1-english | ~670 |
+| ousia-1 |  |
+| p-image |  |
+| p-image-2 |  |
+| p-video |  |
 | paddleocr-vl | ~580 |
 | paddleocr-vl-1-5 | ~570 |
+| palmyra-x5 |  |
 | pangu-pro-moe | ~300 |
+| parakeet-tdt-0-6b-v3-onnx |  |
+| paraphrase-minilm-l6 |  |
+| paraphrase-multilingual |  |
+| parasail-qwen3-235b-a22b |  |
+| pareto-code |  |
 | particle-1 | 257 |
+| pearl-gemma-4-31b |  |
+| perceptron-mk1 |  |
+| perceptron-mk1-5 |  |
+| perplexity-search |  |
 | sonar-deep-research |  |
+| perplexity-adv-deep-research |  |
+| perplexity-pro-search |  |
 | microsoft-phi-4 | 425 |
-| phi-4 | 425 |
 | phi-4-mini | 550 |
 | phi-4-multimodal | 592 |
+| phi-4 | 425 |
+| phi3-mini |  |
+| phi4-14b |  |
+| phi4-mini-3-8b |  |
+| phi4-mini-reasoning-3-8b |  |
 | phoenix-1-0 | ~350 |
 | phonellm-mini-alpha-2 | ~730 |
+| pianissimo |  |
+| pika-v1-5-effects |  |
 | smart-turn | ~720 |
+| piper-en-gb-alan-medium |  |
+| piper-en-gb-cori-high |  |
+| piper-en-us-lessac-high |  |
+| piper-en-us-ryan-high |  |
 | pixtral-12b | 585 |
 | pixtral-large | 301 |
+| pixverse |  |
+| pixverse-6-t2v |  |
+| pixverse-t2v |  |
+| pixverse-t2v-hd |  |
+| pixverse-v6-max |  |
 | plamo-embedding-1b | ~700 |
 | plugsky-lite | ~480 |
 | plugsky-micro | ~580 |
+| pokee-isaac |  |
+| pplx-decider-v1-27b |  |
 | pythia-70m-deduped-f16-gguf | ~750 |
+| qvq-72b |  |
 | qwen2-5-vl-72b | 362 |
 | qwen2-5-vl-7b | 527 |
 | qwen-3-235b-a22b |  |
 | qwen3-coder-480b-a35b | ~305 |
 | qwen3-next-80b | ~230 |
 | qwen-3-5-9b | 291 |
-| qwen3-5-9b | 291 |
 | qwen-image | ~400 |
+| qwen-image-2-1-pro |  |
+| qwen-image-2-1 |  |
+| qwen-image-3 |  |
+| qwen-image-3-0 |  |
+| qwen-image-3-0-pro |  |
+| qwen-image-3-pro |  |
 | qwen-image-edit-max | ~380 |
 | qwen-image-edit-plus | ~420 |
 | qwen-image-max | ~390 |
@@ -664,18 +1821,81 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | qwen-max | 450 |
 | qwen-mt-plus | ~500 |
 | qwen-plus | 505 |
-| qwen-sea-lion-v4-32b-it | ~350 |
 | qwen-sea-lion-v4-5-27b-it | ~250 |
 | qwen-vl-plus | ~280 |
 | qwen-vl-max | ~210 |
+| qwen-3-2-4t |  |
+| qwen-3-27b |  |
+| qwen-3-30b |  |
+| qwen-3-32b |  |
+| qwen-3-35b |  |
+| qwen-3-397b |  |
+| qwen-3-6-plus |  |
+| qwen-3-7-max |  |
+| qwen-3-7-plus |  |
+| qwen-3-8-2-4t-a95b |  |
+| qwen-3-8-27b |  |
+| qwen-3-8-flash |  |
+| qwen-3-8-max |  |
+| qwen-3-9b |  |
+| qwen-3-coder-next |  |
+| qwen-3-guard-0-6b |  |
+| qwen-3-guard-8b |  |
+| qwen-3-vl-235b |  |
+| qwen-4-35b |  |
+| qwen-4-35b-a3b |  |
+| qwen-4-max |  |
+| qwen-audio-3-0-tts |  |
+| qwen-audio-3-1-jev |  |
+| qwen-audio-3-1-understanding |  |
+| qwen-audio-3-0-tts-flash |  |
+| qwen-audio-3-0-tts-plus |  |
+| qwen-audio-3-1-asr-flash |  |
+| qwen-audio-3-1-tts-flash |  |
+| qwen-audio-3-1-tts-next |  |
+| qwen-audio-3-1-tts-plus |  |
+| qwen-edit |  |
 | qwen-flash | ~220 |
-| qwen | ~700 |
+| qwen-image-2 |  |
+| qwen-image-2-0 |  |
+| qwen-image-2-0-pro |  |
+| qwen-image-2-1-viggle |  |
+| qwen-image-2-pro |  |
+| qwen-image-3-0-el |  |
+| qwen-image-edit |  |
+| qwen-long |  |
+| qwen-max-longcontext |  |
+| qwen-mt-flash |  |
+| qwen-mt-lite |  |
+| qwen-sea-lion-v4-32b-it | ~350 |
+| qwen-turbo |  |
+| qwen-turbo-2024-11-01 |  |
+| qwen-turbo-2025-04-28 |  |
+| qwen1-5-moe-a2-7b-chat-q4-k-m |  |
+| qwen2-1-5b |  |
+| qwen2-5-0-5b |  |
+| qwen2-5-0-5b-instruct-q4-k-m |  |
+| qwen2-5-1-5b |  |
+| qwen2-5-1-5b-instruct-q4-k-m |  |
+| qwen2-5-3b-instruct-q4-k-m |  |
+| qwen2-5-7b-instruct-q4-k-m |  |
+| qwen2-5-coder-0-5b |  |
+| qwen2-5-coder-1-5b |  |
+| qwen2-5-coder-14b |  |
+| qwen2-5-coder-3b | ~590 |
+| qwen2-5-coder-7b |  |
+| qwen2-5-math-1-5b |  |
+| qwen2-5-vl-3b-instruct-q4-k-m |  |
+| qwen2-57b-a14b |  |
+| qwen2-72b | 330 |
+| qwen2-7b |  |
+| qwen2-vl-72b |  |
+| qwen2-vl-7b |  |
 | qwen-2-5-72b | 282 |
 | qwen2-5-72b | 282 |
 | qwen-2-5-7b | 466 |
 | qwen-2-5-coder-32b | 457 |
 | qwen2-5-coder-32b | 457 |
-| qwen2-5-coder-3b | ~590 |
 | qwen2-5-vl-32b | 414 |
 | qwen2-5-14b | ~390 |
 | qwen2-5-32b | ~330 |
@@ -686,6 +1906,7 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | qwen3-32b | 245 |
 | qwen3-4b |  |
 | qwen3-8b | ~350 |
+| qwen3-asr-flash |  |
 | qwen3-coder | 306 |
 | qwen3-coder-30b |  |
 | qwen3-coder-30-a3b | ~355 |
@@ -694,143 +1915,390 @@ Do not edit other columns. Ranks are re-applied on every `--refresh`.
 | qwen3-coder-next | ~280 |
 | qwen3-coder-plus | ~250 |
 | qwen3-embedding-0-6b | ~700 |
+| qwen3-embedding-4b |  |
 | qwen3-embedding-8b | ~620 |
 | qwen3-max | 176 |
+| qwen3-next-80b-a3b | 225 |
 | qwen3-omni-flash | ~320 |
+| qwen3-rerank |  |
 | qwen3-tts | ~400 |
 | qwen3-vl-235b-a22b | 201 |
 | qwen3-vl-30b-a3b | 318 |
 | qwen3-vl-32b | 210 |
 | qwen3-vl-8b | 359 |
+| qwen3-vl-embedding |  |
 | qwen3-vl-flash | ~330 |
-| qwen3-235b-a22b | 167 |
-| qwen3-4b-nymphaea-rp-i1-q4-k-s | ~420 |
-| qwen3-next-80b-a3b | 225 |
-| qwen3-next | ~230 |
-| qwen3-omni-30b-a3b-captioner | ~430 |
-| qwen3-omni-30b-a3b | ~300 |
-| qwen3-vl-embedding-8b | ~470 |
-| qwen3-vl-plus | ~175 |
 | qwen3-vl | ~200 |
-| qwen3-5-0-8b | 720 |
-| qwen3-5-35b-a3b | 186 |
-| qwen35-397b-a17b | 83 |
-| qwen3-5-397b-a17b | 83 |
-| qwen3-5-flash | 389 |
+| qwen3-vl-rerank |  |
+| qwen3-0-6b |  |
+| qwen3-1-7b |  |
+| qwen3-235b-a22b | 167 |
+| qwen3-30b-a3b-instruct-2507-q4-k-m |  |
+| qwen3-4b-instruct-2507-q4-k-m |  |
+| qwen3-4b-nymphaea-rp-i1-q4-k-s | ~420 |
+| qwen3-5-0-8b-q4-k-m |  |
+| qwen3-5-122b-a10b-q4-k-m |  |
+| qwen3-5-2b-q4-k-m |  |
+| qwen3-5-4b-el |  |
+| qwen3-5-4b-q4-k-m |  |
+| qwen3-5-9b-el |  |
+| qwen3-5-9b-q4-k-m |  |
+| qwen3-5-flash-el |  |
+| qwen3-5-ocr |  |
 | qwen3-5-omni-flash | ~310 |
 | qwen3-5-omni-plus | ~250 |
+| qwen3-5-plus-el |  |
+| qwen3-6-35b-a3b-q4-k-m |  |
+| qwen3-6-35b-a3b-ud-q4-k-m |  |
+| qwen3-6-max | 199 |
+| qwen3-6-plus-t |  |
+| qwen3-7-flash-el |  |
+| qwen3-7-max-el |  |
+| qwen3-7-max-t |  |
+| qwen3-8 |  |
+| qwen3-8-27b-antislop |  |
+| qwen3-8-27b-cybersecurity |  |
+| qwen3-8-27b-darkidol |  |
+| qwen3-8-27b-el |  |
+| qwen3-8-27b-fable |  |
+| qwen3-8-27b-fimi |  |
+| qwen3-8-27b-kimiko |  |
+| qwen3-8-27b-kiwen |  |
+| qwen3-8-27b-novelist |  |
+| qwen3-8-27b-queen |  |
+| qwen3-8-27b-swift | ~105 |
+| qwen3-8-27b-synthia |  |
+| qwen3-8-27b-uncensored |  |
+| qwen3-8-flash-el |  |
+| qwen3-8-max-0902-el |  |
+| qwen3-8-max-el |  |
+| qwen3-8b-q4-k-m |  |
+| qwen3-asr-0-6b |  |
+| qwen3-asr-1-7b |  |
+| qwen3-coder-30b-a3b-instruct-q4-k-m |  |
+| qwen3-coder-next-q4-k-m |  |
+| qwen3-embedding-0-6b-q8-0 |  |
+| qwen3-next-80b-a3b-instruct-q4-k-m |  |
+| qwen3-omni-30b-a3b-captioner | ~430 |
+| qwen3-omni-30b-a3b | ~300 |
+| qwen3-tts-12hz-0-6b-customvoice |  |
+| qwen3-tts-voicedesign |  |
+| qwen3-vl-embedding-8b | ~470 |
+| qwen3-vl-plus | ~175 |
+| qwen3-vl-2b |  |
+| qwen3-vl-4b |  |
+| qwen35-397b-a17b | 83 |
+| qwen3-5-397b-a17b | 83 |
+| qwen3-5-9b | 291 |
+| qwen3-5-flash | 389 |
 | qwen3-5-plus | ~115 |
 | qwen3-5-122b-a10b | 126 |
 | qwen3-5-27b | 127 |
+| qwen3-5-2b |  |
+| qwen3-5-35b-a3b | 186 |
 | qwen3-5-4b |  |
-| qwen3-5 | ~90 |
 | qwen3-6-27b | 116 |
 | qwen3-6-35b-a3b | 179 |
-| qwen3-6-max | 199 |
+| qwen3-6-flash |  |
 | qwen3-6-plus | 75 |
 | qwen3-7-flash | ~45 |
 | qwen3-7-max | 23 |
 | qwen3-7-plus | 53 |
+| qwen3-8-2-4t-a95b |  |
+| qwen3-8-27b | 85 |
 | qwen3-8-flash | 31 |
 | qwen3-8-max | 16 |
+| qwen3-8-max-prime |  |
 | qwen3-8-omni-flash | ~180 |
-| qwen3-8-27b | 85 |
 | qwen3-8-27b-arliai | ~105 |
 | qwen3-8-27b-grug-27b | ~110 |
 | qwen3-8-27b-heimdallr | ~115 |
 | qwen3-8-27b-omnimerge | ~100 |
 | qwen3-8-27b-qwopus3-8-flash | ~100 |
 | qwen3-8-27b-serenity | ~115 |
-| qwen3-8-27b-swift | ~105 |
 | qwen3-8-flash-next | 49 |
 | qwen3guard-gen-0-6b | ~710 |
 | qwen3guard-gen-8b | ~560 |
+| qwen3guard-0-6b |  |
+| qwen3guard-gen-4b |  |
+| qwen4 |  |
+| qwen4-35b-a3b |  |
+| qwen4-max |  |
+| qwen4-35b-a3b-ud-iq4-xs |  |
+| qwen4-35b-a3b-unc |  |
+| qwen4-35b-a3b-uncensored |  |
+| qwen4-max-el |  |
+| qwen4-uncensored-roleplay |  |
 | qwq-32b | 391 |
 | deepseek-r1-distill-qwen-32b | 368 |
+| reader-lm-1-5b |  |
+| realtime-tts-2 |  |
 | realvisxl-5-0 | ~560 |
+| reax-1 |  |
+| recraft |  |
+| recraft-svg |  |
+| recraft-v4-1-flash |  |
+| recraft-vectorize |  |
 | reflection-beam-1-0-501b-a23b | 60 |
+| reka-edge |  |
+| reka-flash-3 |  |
 | relace-apply-3 | ~480 |
 | relace-search | ~530 |
 | remm-slerp-l2-13b | ~490 |
+| remove-background |  |
+| remove-background-guided |  |
 | ring-1t |  |
+| ring-2-6-1t |  |
 | ring-flash-2-0 | 497 |
+| ring-mini-2-0-q4-k-m |  |
+| ripple-65b |  |
 | riva-translate-4b | ~610 |
 | riverflow | ~430 |
 | riverflow-v2-max | ~400 |
 | riverflow-v2-standard | ~450 |
 | rnj-1 | ~500 |
 | rocinante-12b | ~550 |
+| rocinante-xl-16b |  |
+| rodin |  |
+| route-llm-code |  |
+| route-llm-code-low |  |
+| runway-gen-4-5 |  |
+| s1 |  |
+| s1-pro |  |
+| saaras |  |
 | mistral-saba | ~400 |
+| sakana-namazu |  |
+| sam3 |  |
+| sapphira-l3-3-70b-0-1 |  |
 | sarvam-105b | 192 |
+| schematron-v2-small |  |
+| schematron-v2 |  |
+| scribe |  |
+| scribe-v3-live |  |
 | sea-guard | ~660 |
-| seaglass-alpha | ~220 |
 | seed-1-6 | ~220 |
 | seed-1-6-flash | ~280 |
 | seed-1-8 | 168 |
+| seed-2-0-code |  |
+| seed-2-0-pro |  |
+| seed-2-1 |  |
 | seed-2-0-lite | 188 |
 | seed-2-0-mini | 254 |
 | seed-oss-36b | ~290 |
+| seedance-1-5-pro |  |
+| seedance-2 |  |
+| seedance-2-mini |  |
+| seedance-2-0 |  |
+| seedance-2-0-mini |  |
+| dreamina-seedance-2-5 |  |
+| seedance-2-5 |  |
+| seedance-2-5-flash |  |
+| seedance-1-0-lite-i2v |  |
+| seedance-1-0-lite-t2v |  |
+| seedance-1-0-pro |  |
+| seedance-2-0-fast-el |  |
+| seedance-2-0-pro-el |  |
+| seedance-2-5-el |  |
+| seededit-3-0 |  |
 | seedream-4-0 | ~340 |
+| seedream |  |
 | seedream-4-5 | ~300 |
+| seedream5-lite |  |
+| seedream5-pro |  |
+| seedream-5-0-flash |  |
+| seedream-5-0-lite |  |
+| seedream-5-lite |  |
+| seedream-5-0-pro |  |
+| seedream-5-5 |  |
+| seedream55 |  |
+| seedream-4 |  |
+| seedream-5-0-lite-el |  |
+| seedream-5-5-el |  |
+| semif-openjev-4b |  |
+| sensenova-6-8-flash |  |
 | sensenova-6-8-flash-lite | ~340 |
+| sensenova-6-9-flash |  |
+| sf-kimi-k2 |  |
+| shieldgemma-2b |  |
+| shieldgemma-9b |  |
 | shisa-v2-llama3-3-70b | ~400 |
 | simba-3-0 | ~500 |
 | simba-3-2 | ~470 |
-| skyfall-31b | ~510 |
+| sinong1-0-32b |  |
 | skyfall-36b | ~500 |
+| skyfall-31b | ~510 |
 | r1v4-lite | ~480 |
+| syn-small-text |  |
+| syn-small |  |
+| smart |  |
+| smaug-flash |  |
+| smollm2 |  |
+| smollm2-1-7b |  |
+| smolvlm2-2-2b-instruct-q4-k-m |  |
+| snowflake-arctic-embed |  |
+| snowflake-arctic-embed2 |  |
+| solar-mini-4-5 |  |
 | solar-pro-3 | ~230 |
+| solar-pro4 |  |
+| solar-pro-4-contributor |  |
 | solar-pro3 |  |
+| solaria-3 |  |
 | sonar | ~540 |
 | sonar-pro | ~440 |
 | sonar-pro-search | ~450 |
 | sonar-reasoning-pro | ~390 |
+| sonic-3 |  |
+| sonic-3-5 |  |
+| sonic-3-6 |  |
 | sora-2 | ~350 |
 | sora-2-pro | ~310 |
 | simba-3-5 | ~450 |
 | spotlight | ~500 |
+| sqlcoder-7b |  |
+| ssfm |  |
+| stable-audio-2-0 |  |
+| stable-audio-2-5 |  |
+| starcoder2-15b |  |
+| starcoder2-3b |  |
 | step-3-5-flash | 109 |
+| step-3-7-flash |  |
 | step-5 | 228 |
+| step-2 |  |
 | step-3 | 478 |
+| step-3-7-flash-el |  |
+| step-5-preview-el |  |
+| step3 |  |
 | subq-savant-1-4 | ~600 |
-| router | ~600 |
+| summarize |  |
+| scaledown-summarize-1 |  |
+| svi-2-0-pro |  |
+| switchpoint-router |  |
+| switchyard |  |
+| synth-2-5-flash |  |
+| synth-2-5-pro |  |
 | hunyuan-2-0 | ~120 |
-| cydonia-24b | ~500 |
+| ternary-bonsai-2-27b |  |
+| ternary-bonsai-2-9b |  |
+| text-embedding-3-large |  |
+| text-embedding-3-small |  |
+| text-ada-001 |  |
+| text-babbage-001 |  |
+| text-curie-001 |  |
+| text-davinci-002 |  |
+| text-davinci-003 |  |
+| text-davinci-edit-001 |  |
+| text2vec-base-chinese |  |
 | magidonia-24b | ~500 |
 | thea-rp-3b-25r | ~660 |
 | thedrummer-behemoth-128b-v3-q4-k-m | ~390 |
 | tiny-aya-earth | ~700 |
 | tiny-aya-fire | ~700 |
-| tiny-aya-global | ~690 |
+| tiny-aya |  |
 | tiny-aya-water | ~705 |
 | tng-r1t-chimera | ~450 |
+| toast-1 |  |
 | tongyi-deepresearch-30b-a3b | ~300 |
+| tongyi-intent-detect |  |
+| tongyi-xiaomi-analysis-flash |  |
+| tongyi-xiaomi-analysis-pro |  |
 | toolcall | ~600 |
+| translategemma-12b |  |
+| translategemma-4b |  |
 | trinity-large | 491 |
 | trinity-mini | ~600 |
 | typhoon-v2-5-30b-a3b | ~330 |
 | ui-tars-1-5-7b | ~440 |
+| ultramarine-1-flash |  |
 | dolphin-mistral-24b-venice-edition | ~475 |
+| unlimited-ocr-2 |  |
+| unlimited-svg |  |
 | unmoderated-gpt | ~400 |
 | unslopnemo-12b | ~580 |
 | v0-1-0-md | ~450 |
 | v0-1-5-lg | ~400 |
 | v0-1-5-md | ~430 |
+| v1 |  |
+| v1-128k-vision |  |
+| v1-32k-vision |  |
+| v1-8k-vision |  |
+| v6 |  |
+| vaaya-best |  |
+| vaaya-cheap |  |
+| vaaya-free |  |
+| vaaya-mid |  |
+| vajrav1 |  |
+| veed-fabric-1-0 |  |
 | venice-uncensored-role-play | ~500 |
+| venice-uncensored-1-2 |  |
+| veo |  |
+| veo3 |  |
+| veo-3-0-audio |  |
+| veo-3-0-fast-audio |  |
 | veo-3-1-generate | ~350 |
 | veo-3-1-fast-generate | ~400 |
+| veo-3-1-lite |  |
 | veo-3 | ~370 |
+| veo-3-vfast |  |
 | veo-3-1 | ~360 |
+| veo-3-1-fast-i2v |  |
+| veo-3-1-i2v |  |
 | vibevoice | ~480 |
+| vidu |  |
+| viduq2 |  |
+| viduq2-pro |  |
+| viduq3 |  |
+| viduq3-pro |  |
 | virtuoso-large | ~500 |
+| voxcpm2 |  |
+| voxtral-mini-transcribe-3 |  |
 | voxtral-mini-tts-3-0 | ~420 |
 | voxtral-small-24b | ~400 |
 | voxtral-small | ~420 |
+| voxtral-small-transcribe-3 |  |
+| voxtral-tts-3 |  |
+| voxtral-mini-3b |  |
 | voyage-4 | ~550 |
 | voyage-4-large | ~530 |
 | voyage-4-lite | ~620 |
+| voyage-code-4 |  |
+| wan-2-6-t2v |  |
+| wan27 |  |
+| wan-2-7-image |  |
+| wan-2-7-image-pro |  |
+| wan |  |
+| wan-3-0-video |  |
+| wan-3-0-video-prime |  |
+| wan-2-5 |  |
+| wan-2-6 |  |
+| wan-2-7 |  |
+| wan-3-0 |  |
+| wan-animate |  |
+| wan2-2-t2v-a14b |  |
+| wan2-7 |  |
+| wan2-7-image |  |
+| wan2-7-image-pro |  |
+| wan2-6-r2v |  |
+| wan3-0-video |  |
+| wan3-0-video-prime |  |
 | morph-warp-grep | ~500 |
 | weaver | ~550 |
+| web-search |  |
+| wemm-embedding-2b |  |
+| wemm-embedding-4b |  |
+| wemm-embedding-9b |  |
+| whisper-large |  |
+| whisper-base |  |
+| whisper-large-v3 |  |
+| whisper-medium |  |
+| whisper-small |  |
+| whisper-tiny |  |
+| whisper-v3-large-t |  |
+| wizardcoder-python-34b |  |
 | xiaomi-mimo-v2-6-flash | 144 |
 | xiaomi-mimo-v2-6-pro | ~125 |
+| xing4-0-29b-a4b |  |
+| xing4-0-29b-intent |  |
+| xing4-1 |  |
+| xlam-2-8b-fc-r |  |
 | z-image | ~400 |
+| z-image-lightning |  |
