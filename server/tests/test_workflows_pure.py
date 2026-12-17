@@ -704,6 +704,8 @@ def test_expression_comparison_and_logic():
     )
     assert result is True
     assert expressions.evaluate("not (inputs.limit < 5)", env.get) is True
+    assert expressions.evaluate("1 < inputs.limit <= 5", env.get) is True
+    assert expressions.evaluate("1 < inputs.limit < 5", env.get) is False
 
 
 def test_expression_rejects_calls_and_arithmetic():
@@ -713,9 +715,39 @@ def test_expression_rejects_calls_and_arithmetic():
         expressions.evaluate("1 + 2", lambda expr: 1)
 
 
-def test_expression_requires_boolean():
-    with pytest.raises(expressions.ExpressionError):
-        expressions.evaluate("'text'", lambda expr: "text")
+def test_expression_uses_python_truthiness():
+    assert expressions.evaluate("'text'", lambda expr: "text") is True
+    assert expressions.evaluate("''", lambda expr: "") is False
+    assert expressions.evaluate("inputs.note", lambda expr: {}.get(expr)) is False
+    assert expressions.evaluate("inputs.note", lambda expr: "yes") is True
+    assert expressions.evaluate("inputs.items", lambda expr: []) is False
+    assert expressions.evaluate("inputs.items", lambda expr: [1]) is True
+    assert expressions.evaluate("inputs.meta", lambda expr: {}) is False
+    assert expressions.evaluate("inputs.meta", lambda expr: {"a": 1}) is True
+    assert expressions.evaluate("inputs.count", lambda expr: 0) is False
+    assert expressions.evaluate("inputs.count", lambda expr: 3) is True
+    assert expressions.evaluate("null", lambda expr: None) is False
+
+
+def test_expression_logic_short_circuits_and_returns_operands():
+    calls: list[str] = []
+
+    def resolve(path: str):
+        calls.append(path)
+        return {"inputs.a": "first", "inputs.b": "", "inputs.c": "last"}[path]
+
+    assert expressions.evaluate("inputs.a or inputs.b", resolve) is True
+    assert calls == ["inputs.a"]
+    calls.clear()
+    assert expressions.evaluate("inputs.b and inputs.a", resolve) is False
+    assert calls == ["inputs.b"]
+    calls.clear()
+    assert expressions.evaluate("(inputs.a or inputs.c) == 'first'", resolve) is True
+    assert calls == ["inputs.a"]
+    calls.clear()
+    assert expressions.evaluate("(inputs.b or inputs.c) == 'last'", resolve) is True
+    assert calls == ["inputs.b", "inputs.c"]
+    assert expressions.evaluate("not inputs.b and inputs.c", resolve) is True
 
 
 # ---------------------------------------------------------------------------

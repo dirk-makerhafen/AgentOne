@@ -596,6 +596,55 @@ steps:
         ]
         self.assertEqual(len(skipped), 2)
 
+    def test_when_uses_python_truthiness(self):
+        self.write_definition(
+            "demo/maybe",
+            "task",
+            """
+type: script
+output:
+  type: str
+  description: text
+""",
+            "printf 'ran\\n'",
+        )
+        self.write_definition(
+            "demo/conditional",
+            "workflow",
+            """
+type: workflow
+inputs:
+  note:
+    type: str
+    description: optional note
+outputs:
+  text:
+    type: str
+    description: text
+    from: "{{ steps.maybe.output }}"
+""",
+            """
+```yaml
+steps:
+  - id: maybe
+    task: demo/maybe
+    when: "{{ inputs.note }}"
+```
+""",
+        )
+
+        skipped = self.run_definition("demo/conditional", note="")
+        skipped_result = self.result_of(skipped)
+        self.assertTrue(skipped_result["ok"], skipped_result)
+        self.assertIsNone(skipped_result["outputs"]["text"])
+        self.assertEqual(skipped_result["step_counts"]["skipped"], 1)
+
+        ran = self.run_definition("demo/conditional", note="x")
+        ran_result = self.result_of(ran)
+        self.assertTrue(ran_result["ok"], ran_result)
+        self.assertEqual(ran_result["outputs"]["text"], "ran")
+        self.assertEqual(ran_result["step_counts"]["succeeded"], 1)
+
     def test_on_error_continue_keeps_run_green(self):
         self.write_definition(
             "demo/boom",

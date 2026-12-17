@@ -83,7 +83,7 @@ Exactly one of `task`, `workflow`, `gate`.
 | `as` | string | — | required with `map`; element name |
 | `concurrency` | int ≥ 1 | 1 | only with `map` |
 | `needs` | list of ids | `[]` | ordering edge, no data |
-| `when` | string | unset | one `{{ }}` boolean expression |
+| `when` | string | unset | one `{{ }}` truthiness expression |
 | `retry` | map | `{attempts: 1, delay: 0}` | `{attempts, delay}` |
 | `on_error` | string | `fail` | `fail` \| `continue` |
 | `timeout` | int ≥ 0 | task's timeout | seconds; per item on `map`; `0` removes the task's limit for this step |

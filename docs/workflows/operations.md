@@ -285,7 +285,7 @@ targets from the same `workflows/` tree.
 | `map expects a list, ... is str` | `map` must point at `steps.<id>.output(s)` that produces a list. |
 | `... expects path but ... produces list[path]` | add a `map` step to fan out, or pass the list to a list input. |
 | `'when' ... unknown reference` | `when` may only use known step/input/reserved paths. |
-| `expression evaluates to str, expected bool` | `when` must be a boolean expression (use a comparison). |
+| `unsupported token near ...` | `when` only supports references, comparisons, `and`/`or`/`not`, parentheses and literals. |
 | `'on_error: continue' is not allowed on map` | move tolerance into the task (`outputs: {ok, error}`). |
 | `gate ... needs at least one action` | add `actions`. |
 | `gate ... needs a title or instructions` | add one of them. |

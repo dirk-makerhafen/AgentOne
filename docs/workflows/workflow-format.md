@@ -185,17 +185,20 @@ texts). Non-text inputs must receive a single reference or a literal.
 
 ### Expressions in `when`
 
-Only `when` understands comparisons. Its value is a `{{ ... }}` expression that
-must evaluate to a boolean:
+Only `when` understands comparisons. Its value is a `{{ ... }}` expression
+evaluated like Python: the result is tested for truthiness (an empty string,
+`0`, `null`, an empty list/dict are false; everything else is true). `and`
+and `or` short-circuit and return one of their operands:
 
 ```yaml
 when: "{{ steps.check.outputs.status == 'ok' }}"
+when: "{{ inputs.beleg_file }}"
 ```
 
 Allowed:
 
 - references as above,
-- `==`, `!=`, `<`, `<=`, `>`, `>=`,
+- `==`, `!=`, `<`, `<=`, `>`, `>=` (including chained comparisons),
 - `and`, `or`, `not` and parentheses,
 - literals: strings, numbers, `true`, `false`, `null`.
 
@@ -256,7 +259,7 @@ Every entry in `steps` has exactly one kind: `task`, `workflow` or `gate`.
 | `as` | with `map` | name of the element |
 | `concurrency` | no | `map` only; integer ≥ 1, default 1 |
 | `needs` | no | list of step ids (ordering without data) |
-| `when` | no | boolean expression |
+| `when` | no | truthiness expression (Python semantics) |
 | `retry` | no | `{attempts, delay}` |
 | `on_error` | no | `fail` (default) / `continue` |
 | `timeout` | no | seconds; overrides the task's timeout (`0` = no timeout) |
@@ -384,7 +387,10 @@ Pure data flow would not create the edge.
 ```
 
 - `when` is evaluated in the step wrapper.
-- False → the step ends `skipped` without dispatching the body.
+- The expression is tested with Python truthiness (non-empty strings,
+  non-zero numbers, non-empty lists/dicts and `true` are true; empty
+  strings/collections, `0`, `null` and `false` are false).
+- Falsey → the step ends `skipped` without dispatching the body.
 - Its outputs are `null`; dependent steps skip as well.
 - A dependent whose reference ends `skipped` ends `skipped` without executing.
 - A dependent whose reference **failed** ends `cancelled`.
@@ -606,7 +612,7 @@ Before dispatch the runner checks:
 - `map` has `as` and expects a list,
 - `concurrency` is an integer ≥ 1 and only set with `map`,
 - `timeout` is an integer ≥ 0 (`0` = no timeout),
-- `when` is a boolean expression and excludes the map element,
+- `when` is a valid expression and excludes the map element,
 - every workflow output's `from` is valid and type-compatible,
 - every `task`/`workflow` id resolves; passed inputs exist and match types,
 - `on_error: continue` is not on a `map` step,
@@ -638,7 +644,7 @@ At run time:
 | unknown step input or type mismatch | error before dispatch |
 | cycle in the graph | error before dispatch |
 | `map` without `as` | error before dispatch |
-| `when` not boolean | error before dispatch |
+| `when` falsey | `skipped` |
 | `on_error: continue` on `map` | error before dispatch |
 | `timeout` not an integer ≥ 0 | error before dispatch |
 | `retry`/`on_error`/`map`/`timeout` on a gate | error before dispatch |

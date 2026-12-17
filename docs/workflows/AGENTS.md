@@ -208,7 +208,7 @@ steps:
 | `map` + `as` | run once per list element |
 | `concurrency` | max parallel map items, default 1 |
 | `needs` | ordering edge without passing data |
-| `when` | boolean `{{ }}` expression; false skips the step |
+| `when` | truthy `{{ }}` expression (Python semantics); falsey skips the step |
 | `retry` | `{attempts, delay}`; attempts includes the first try |
 | `on_error` | `fail` (default) or `continue` |
 | `timeout` | seconds, overrides the task timeout (`0` = no timeout) |
