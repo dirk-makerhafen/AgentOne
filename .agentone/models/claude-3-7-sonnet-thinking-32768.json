@@ -9,6 +9,8 @@
   "catalog_updated_at": "2026-12-12T17:03:11Z",
   "context_window": 200000,
   "last_updated": "2025-07-15",
+  "leaderboard_id": "claude-3-7-sonnet-thinking-32k-20250219",
+  "leaderboard_rank": 251,
   "max_output_tokens": 64000,
   "modalities": {
     "input": [

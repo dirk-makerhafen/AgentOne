@@ -27,6 +27,8 @@
   "description": "GPT-6 Sol from OpenAI is a flagship model for complex reasoning, coding and agentic work, with a 1M context window.",
   "developer": "OpenAI",
   "knowledge_cutoff": "2026-04-20",
+  "leaderboard_id": "gpt-6-sol-max",
+  "leaderboard_rank": 166,
   "max_output_tokens": 128000,
   "name": "GPT-6 Sol",
   "release_date": "2026-09-23",

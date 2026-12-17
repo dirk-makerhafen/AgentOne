@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "voxtral-mini-transcribe-3",
+  "provider": "opencode-zen",
+  "provider_model_id": "voxtral-mini-transcribe-3",
+  "provider_model_ids": [
+    "voxtral-mini-transcribe-3"
+  ],
+  "sources": [
+    {
+      "provider": "opencode-zen",
+      "raw_id": "voxtral-mini-transcribe-3",
+      "source": "provider-models-api"
+    }
+  ]
+}

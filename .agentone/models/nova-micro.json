@@ -14,6 +14,7 @@
   "context_window": 128000,
   "description": "Amazon Nova Micro 1.0 is a text-only model that delivers the lowest latency responses in the Amazon Nova family of models at a very low cost. With a context length...",
   "last_updated": "2026-03-15",
+  "leaderboard_id": "amazon-nova-micro-1-0",
   "leaderboard_rank": 449,
   "max_output_tokens": 5120,
   "modalities": {

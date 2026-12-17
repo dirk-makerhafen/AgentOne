@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "doubao-seed-2-2",
+  "provider": "zenmux",
+  "provider_model_id": "bytedance/doubao-seed-2.2-turbo",
+  "provider_model_ids": [
+    "bytedance/doubao-seed-2.2-turbo"
+  ],
+  "sources": [
+    {
+      "provider": "zenmux",
+      "raw_id": "bytedance/doubao-seed-2.2-turbo",
+      "source": "provider-models-api"
+    }
+  ]
+}

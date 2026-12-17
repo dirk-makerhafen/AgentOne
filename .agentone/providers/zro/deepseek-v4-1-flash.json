@@ -1,0 +1,68 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_enabled": true,
+  "catalog_quirks": [
+    {
+      "body": "Shared daily free DeepSeek usage; resets daily; numeric allowance unpublished. Normal chat, streaming, tool calling and JSON mode tested November 12, 2026 with a Free account and no prepaid balance. Requires app v0.16.27 or newer. The API nominal usage.cost is not a separate cash grant or proof of a cash debit. Reported identity is provider asserted, not independent weight attestation. https://zro.moonmath.ai/pricing",
+      "severity": "info",
+      "slug": "nov12-zro-deepseek-v4-1-flash",
+      "title": "Shared renewable free access"
+    }
+  ],
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "generated_from": "free-candidates",
+  "model": "deepseek-v4-1-flash",
+  "provider": "zro",
+  "provider_model_ids": [
+    "deepseek-v4.1-flash"
+  ],
+  "quota_label": "Shared daily free DeepSeek usage; resets daily; numeric allowance unpublished",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": 1000000,
+        "displayName": "DeepSeek V4.1 Flash (Zro)",
+        "enabled": true,
+        "intelligenceRank": 50,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "modelId": "deepseek-v4.1-flash",
+        "monthlyTokenBudget": "Shared daily free DeepSeek usage; resets daily; numeric allowance unpublished",
+        "platform": "zro",
+        "premiumSince": "2026-11-12T13:25:44.788Z",
+        "quirks": [
+          {
+            "body": "Shared daily free DeepSeek usage; resets daily; numeric allowance unpublished. Normal chat, streaming, tool calling and JSON mode tested November 12, 2026 with a Free account and no prepaid balance. Requires app v0.16.27 or newer. The API nominal usage.cost is not a separate cash grant or proof of a cash debit. Reported identity is provider asserted, not independent weight attestation. https://zro.moonmath.ai/pricing",
+            "severity": "info",
+            "slug": "nov12-zro-deepseek-v4-1-flash",
+            "title": "Shared renewable free access"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "Shared daily free DeepSeek usage; resets daily; numeric allowance unpublished. Normal chat, streaming, tool calling and JSON mode tested November 12, 2026 with a Free account and no prepaid balance. Requires app v0.16.27 or newer. The API nominal usage.cost is not a separate cash grant or proof of a cash debit. Reported identity is provider asserted, not independent weight attestation. https://zro.moonmath.ai/pricing",
+            "severity": "info",
+            "slug": "nov12-zro-deepseek-v4-1-flash",
+            "title": "Shared renewable free access"
+          }
+        ],
+        "sizeLabel": "Gateway",
+        "speedRank": 10,
+        "supportsTools": true,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "zro",
+      "raw_id": "deepseek-v4.1-flash",
+      "source": "freellmapi-catalog"
+    }
+  ]
+}

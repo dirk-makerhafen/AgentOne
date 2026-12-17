@@ -1,0 +1,27 @@
+{
+  "_generated_by": "registry.catalog",
+  "candidate_count": 1,
+  "candidates": [
+    {
+      "limits": {
+        "rpm": 10
+      },
+      "model": "neural-tts",
+      "model_name": "FreeTTS Neural TTS",
+      "provider_model_id": "neural-tts"
+    }
+  ],
+  "generated_from": "free-reviews",
+  "name": "freetts",
+  "provider": "freetts",
+  "reviewed_count": 0,
+  "schema_version": 1,
+  "sources": [
+    "awesome-free-llm-apis",
+    "freellmapi-catalog",
+    "opencode-live-models",
+    "opencode-models-api",
+    "provider-docs",
+    "provider-models-api"
+  ]
+}

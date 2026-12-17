@@ -43,7 +43,7 @@
     "top_k": true,
     "top_p": true
   },
-  "catalog_updated_at": "2026-12-12T17:44:52Z",
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
   "context_window": 1048576,
   "cost": {
     "text": {
@@ -58,7 +58,7 @@
       }
     }
   },
-  "created": 1797097474,
+  "created": 1797491073,
   "generated_from": "free-candidates",
   "limit": {
     "context": 1048576,
@@ -129,7 +129,7 @@
             }
           }
         },
-        "created": 1797097470,
+        "created": 1797491069,
         "description": "NVIDIA vision-language reasoning model for text, image, and video understanding and agentic tool use",
         "family": "nemotron-super-free",
         "id": "nemotron-3.5-super-vl-free",
@@ -213,7 +213,7 @@
             }
           }
         },
-        "created": 1797097474,
+        "created": 1797491073,
         "description": "NVIDIA vision-language reasoning model for text, image, and video understanding and agentic tool use",
         "family": "nemotron-super-free",
         "id": "nemotron-3.5-super-vl-free",

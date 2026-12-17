@@ -27,7 +27,7 @@
     "top_k": false,
     "top_p": false
   },
-  "catalog_updated_at": "2026-12-12T17:44:52Z",
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
   "cost": {
     "text": {
       "input": {
@@ -38,7 +38,7 @@
       }
     }
   },
-  "created": 1797097474,
+  "created": 1797491073,
   "generated_from": "free-candidates",
   "limit": {
     "context": 64000
@@ -87,7 +87,7 @@
             }
           }
         },
-        "created": 1797097470,
+        "created": 1797491069,
         "description": "System One model for fast, typed probabilistic decisions over text or structured state",
         "family": "jev-free",
         "id": "jev-1.13-free",
@@ -150,7 +150,7 @@
             }
           }
         },
-        "created": 1797097474,
+        "created": 1797491073,
         "description": "System One model for fast, typed probabilistic decisions over text or structured state",
         "family": "jev-free",
         "id": "jev-1.13-free",

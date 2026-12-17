@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Orion 26B A4B v1.1 (koboldcpp) (AI Horde)",
+    "koboldcpp/Orion-26B-A4B-v1.1",
+    "orion-26b-a4b"
+  ],
+  "catalog_intelligence_rank": 160,
+  "catalog_size_label": "Community",
+  "catalog_speed_rank": 180,
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "generated_from": "free-candidates",
+  "name": "Orion 26B A4B v1.1 (koboldcpp) (AI Horde)",
+  "slug": "orion-26b-a4b",
+  "source_names": [
+    "freellmapi-catalog"
+  ],
+  "tool_call": false,
+  "variants": [
+    "koboldcpp/Orion-26B-A4B-v1.1"
+  ]
+}

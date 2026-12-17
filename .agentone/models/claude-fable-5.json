@@ -19,6 +19,8 @@
   "description": "Claude Fable 5 from Anthropic is the next-generation Claude model, delivering major advances in coding, reasoning, and agentic tasks. It excels in tasks requiring long, complex reasoning chains, but is also expensive.",
   "developer": "Anthropic",
   "knowledge_cutoff": "2026-01-01",
+  "leaderboard_id": "claude-fable-5-high",
+  "leaderboard_rank": 16,
   "max_output_tokens": 128000,
   "name": "Claude Fable 5",
   "release_date": "2026-06-09",

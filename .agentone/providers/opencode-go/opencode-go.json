@@ -5,12 +5,12 @@
     "opencode-go"
   ],
   "api_base": "https://opencode.ai/zen/go/v1",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "doc": "https://opencode.ai/docs/zen",
   "env": [
     "OPENCODE_API_KEY"
   ],
-  "model_count": 38,
+  "model_count": 37,
   "name": "OpenCode Go",
   "npm": "@ai-sdk/openai-compatible",
   "slug": "opencode-go",

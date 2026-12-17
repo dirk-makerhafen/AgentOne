@@ -13,6 +13,7 @@
   "catalog_updated_at": "2026-12-12T16:22:22Z",
   "context_window": 131072,
   "description": "Muse Glimmer is a 30B multimodal agentic model distilled from Muse Spark, combining reasoning, tool use and failure recovery in a model that runs locally on consumer hardware.",
+  "leaderboard_rank": 145,
   "max_output_tokens": 131072,
   "name": "Meta: Muse Glimmer 30B",
   "release_date": "2026-08-09",

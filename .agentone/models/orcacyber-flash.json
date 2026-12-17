@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "orca/orcacyber-flash-1214",
+    "orcacyber-flash",
+    "orcacyber-flash-1214"
+  ],
+  "canonical_id": "orca/orcacyber-flash-1214",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "release_date": "2026-12-14",
+  "slug": "orcacyber-flash",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "orcacyber-flash-1214"
+  ]
+}

@@ -4,6 +4,7 @@
     "gemma-3-1b-it"
   ],
   "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "leaderboard_rank": 726,
   "slug": "gemma-3-1b-it",
   "source_names": [
     "provider-models-api"

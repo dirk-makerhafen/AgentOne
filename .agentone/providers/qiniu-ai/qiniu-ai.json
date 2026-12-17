@@ -6,13 +6,13 @@
   ],
   "api_base": "https://api.qnaigc.com/v1",
   "api_key_url": "https://portal.qiniu.com/ai-inference/api-key",
-  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "description": "Qiniu Cloud AI inference platform providing access to 70+ mainstream open-source and proprietary models (DeepSeek, GLM, Kimi, GPT-5, Claude, etc.) via an OpenAI-compatible API. New users receive 3 million free tokens upon registration.",
   "doc": "https://apidocs.qnaigc.com/",
   "env": [
     "QINIU_API_KEY"
   ],
-  "model_count": 118,
+  "model_count": 119,
   "name": "Qiniu",
   "npm": "@ai-sdk/openai-compatible",
   "research_sources": [

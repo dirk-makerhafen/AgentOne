@@ -1,13 +1,17 @@
 {
   "_generated_by": "registry.catalog",
   "aliases": [
-    "abliteration-abliterated-model-large-flash"
+    "abliteration-abliterated-model-large-flash",
+    "abliteration-abliterated-model-large-flash-v2"
   ],
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "context_window": 1000000,
-  "release_date": "2026-10-23",
+  "release_date": "2026-12-16",
   "slug": "abliteration-abliterated-model-large-flash",
   "source_names": [
     "provider-models-api"
+  ],
+  "variants": [
+    "abliteration-abliterated-model-large-flash-v2"
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Arrow 2.5",
+    "arrow-2-5",
+    "quiverai/arrow-2.5"
+  ],
+  "canonical_id": "quiverai/arrow-2.5",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "context_window": 131072,
+  "description": "Preview SVG generation model from QuiverAI that generates, edits, vectorizes and animates SVGs, including icon generation and editing, from text, image or SVG input.",
+  "max_output_tokens": 65536,
+  "name": "Arrow 2.5",
+  "release_date": "2026-12-15",
+  "slug": "arrow-2-5",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

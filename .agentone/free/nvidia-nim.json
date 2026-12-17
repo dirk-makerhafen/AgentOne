@@ -9,7 +9,7 @@
     "value": "https://integrate.api.nvidia.com/v1",
     "verified": "2026-12-06"
   },
-  "candidate_count": 33,
+  "candidate_count": 25,
   "candidates": [
     {
       "model": "deepseek-v3-1-terminus",
@@ -25,19 +25,6 @@
       "model": "devstral-2-123b",
       "model_name": "Devstral-2-123B-Instruct-2512",
       "provider_model_id": "mistralai/devstral-2-123b-instruct-2512",
-      "source_ids": [
-        "models-live"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-12-06"
-    },
-    {
-      "limits": {
-        "rpm": 40
-      },
-      "model": "diffusiongemma-26b-a4b-it",
-      "model_name": "DiffusionGemma 26B A4B IT (NV)",
-      "provider_model_id": "google/diffusiongemma-26b-a4b-it",
       "source_ids": [
         "models-live"
       ],
@@ -92,19 +79,6 @@
       "verified": "2026-12-06"
     },
     {
-      "limits": {
-        "rpm": 40
-      },
-      "model": "gpt-oss-20b",
-      "model_name": "GPT-OSS 20B (NV)",
-      "provider_model_id": "openai/gpt-oss-20b",
-      "source_ids": [
-        "models-live"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-12-06"
-    },
-    {
       "conditions": "NVIDIA Developer Program hosted NIM inference; free NVIDIA account + API key required; trial service governed by NVIDIA API Trial Terms of Service (evaluation/prototyping, not production); rate-limited (varies by model).",
       "limits": {
         "rpm": 40
@@ -149,19 +123,6 @@
       "verified": "2026-12-06"
     },
     {
-      "limits": {
-        "rpm": 40
-      },
-      "model": "llama-3-1-nemoguard-8b-content-safety",
-      "model_name": "Llama 3.1 NemoGuard 8B Content Safety (NVIDIA NIM)",
-      "provider_model_id": "nvidia/llama-3.1-nemoguard-8b-content-safety",
-      "source_ids": [
-        "models-live"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-12-06"
-    },
-    {
       "conditions": "NVIDIA Developer Program hosted NIM inference; free NVIDIA account + API key required; trial service governed by NVIDIA API Trial Terms of Service (evaluation/prototyping, not production); rate-limited (varies by model).",
       "limits": {
         "rpm": 40
@@ -193,19 +154,6 @@
         "build-discover"
       ],
       "verdict": "free",
-      "verified": "2026-12-06"
-    },
-    {
-      "limits": {
-        "rpm": 40
-      },
-      "model": "llama-3-2-90b-vision",
-      "model_name": "Llama 3.2 90B Vision (NV)",
-      "provider_model_id": "meta/llama-3.2-90b-vision-instruct",
-      "source_ids": [
-        "models-live"
-      ],
-      "verdict": "rejected",
       "verified": "2026-12-06"
     },
     {
@@ -264,41 +212,10 @@
     },
     {
       "conditions": "NVIDIA Developer Program hosted NIM inference; free NVIDIA account + API key required; trial service governed by NVIDIA API Trial Terms of Service (evaluation/prototyping, not production); rate-limited (varies by model).",
-      "model": "mistral-large-4-1t-a52b",
-      "model_name": "mistralai/mistral-large-4-1t-a52b",
-      "notes": "Exact provider_model_id present in public /v1/models response; build page states trial service governed by NVIDIA API Trial Terms of Service and evaluation/prototyping use.",
-      "provider_model_id": "mistralai/mistral-large-4-1t-a52b",
-      "source_ids": [
-        "quickstart",
-        "models-live",
-        "mistral-large-4-page"
-      ],
-      "verdict": "free",
-      "verified": "2026-12-06"
-    },
-    {
-      "conditions": "NVIDIA Developer Program hosted NIM inference; free NVIDIA account + API key required; trial service governed by NVIDIA API Trial Terms of Service (evaluation/prototyping, not production); rate-limited (varies by model).",
       "model": "nemotron-3-5-bolt-e4b",
       "model_name": "Nemotron 3.5 Bolt E4B",
       "notes": "Exact provider_model_id present in public /v1/models response at review time.",
       "provider_model_id": "nvidia/nemotron-3.5-bolt-e4b",
-      "source_ids": [
-        "quickstart",
-        "models-live",
-        "build-discover"
-      ],
-      "verdict": "free",
-      "verified": "2026-12-06"
-    },
-    {
-      "conditions": "NVIDIA Developer Program hosted NIM inference; free NVIDIA account + API key required; trial service governed by NVIDIA API Trial Terms of Service (evaluation/prototyping, not production); rate-limited (varies by model).",
-      "limits": {
-        "rpm": 40
-      },
-      "model": "nemotron-3-5-content-safety",
-      "model_name": "Nemotron 3.5 Content Safety (NV)",
-      "notes": "Exact provider_model_id present in public /v1/models response at review time.",
-      "provider_model_id": "nvidia/nemotron-3.5-content-safety",
       "source_ids": [
         "quickstart",
         "models-live",
@@ -342,19 +259,6 @@
       "verified": "2026-12-06"
     },
     {
-      "limits": {
-        "rpm": 40
-      },
-      "model": "nemotron-3-super-120b-a12b",
-      "model_name": "Nemotron 3 Super 120B (NV)",
-      "provider_model_id": "nvidia/nemotron-3-super-120b-a12b",
-      "source_ids": [
-        "models-live"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-12-06"
-    },
-    {
       "conditions": "NVIDIA Developer Program hosted NIM inference; free NVIDIA account + API key required; trial service governed by NVIDIA API Trial Terms of Service (evaluation/prototyping, not production); rate-limited (varies by model).",
       "limits": {
         "rpm": 40
@@ -369,19 +273,6 @@
         "build-discover"
       ],
       "verdict": "free",
-      "verified": "2026-12-06"
-    },
-    {
-      "limits": {
-        "rpm": 40
-      },
-      "model": "nemotron-parse-2-0",
-      "model_name": "Nemotron Parse 2.0 (NVIDIA NIM)",
-      "provider_model_id": "nvidia/nemotron-parse-2.0",
-      "source_ids": [
-        "models-live"
-      ],
-      "verdict": "rejected",
       "verified": "2026-12-06"
     },
     {
@@ -482,7 +373,7 @@
     }
   ],
   "reviewed_at": "2026-12-06",
-  "reviewed_count": 33,
+  "reviewed_count": 25,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -493,7 +384,7 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 14,
-    "rejected": 19
+    "free": 12,
+    "rejected": 13
   }
 }

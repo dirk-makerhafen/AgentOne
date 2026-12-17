@@ -16,6 +16,8 @@
   "context_window": 65536,
   "description": "Inkling 2 Small is Thinking Machines Lab's second-generation open-weights model, a 594B-parameter mixture-of-experts (17B active) that reasons across text and images, served with a 65,536 token context window. Supports tools and streaming.",
   "knowledge_cutoff": "2026-01-01",
+  "leaderboard_id": "inkling-2-small",
+  "leaderboard_rank": 161,
   "max_output_tokens": 32768,
   "name": "Tinker Inkling 2 Small",
   "release_date": "2026-11-13",

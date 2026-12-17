@@ -1,18 +1,18 @@
 {
   "_generated_by": "registry.catalog",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "context_window": 524288,
   "model": "deepseek-v4-1-flash",
-  "name": "DeepSeek V4.1 Flash 10/17",
+  "name": "DeepSeek V4.1 Flash 12/14",
   "provider": "synthetic",
-  "provider_model_id": "hf:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "provider_model_id": "hf:deepseek-ai/DeepSeek-V4.1-Flash-1214",
   "provider_model_ids": [
-    "hf:deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    "hf:deepseek-ai/DeepSeek-V4.1-Flash-1214"
   ],
   "sources": [
     {
       "provider": "synthetic",
-      "raw_id": "hf:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "raw_id": "hf:deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "source": "provider-models-api"
     }
   ]

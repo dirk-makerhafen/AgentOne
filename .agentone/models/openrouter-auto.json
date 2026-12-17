@@ -8,9 +8,9 @@
   ],
   "attachment": true,
   "canonical_id": "openrouter/auto",
-  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "context_window": 2000000,
-  "description": "Auto is OpenRouter’s flagship model router, built for general-purpose usage. It adapts to each request, choosing cost-optimal models and adjusting reasoning effort. It balances task difficulty, benchmark results, live prices,...",
+  "description": "Auto is OpenRouter’s flagship model router, built for general-purpose usage. Each request bills at the routed model's rate (API pricing shows -1). It adapts to each request, choosing cost-optimal models...",
   "last_updated": "2026-03-15",
   "max_output_tokens": 32768,
   "modalities": {

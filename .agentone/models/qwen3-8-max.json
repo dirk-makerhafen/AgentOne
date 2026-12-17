@@ -32,6 +32,8 @@
   "developer": "Alibaba Qwen",
   "knowledge_cutoff": "2025-07-01",
   "last_updated": "2026-08-03",
+  "leaderboard_id": "qwen3-8-max",
+  "leaderboard_rank": 16,
   "max_output_tokens": 131072,
   "name": "Qwen3.8 Max",
   "release_date": "2026-10-20",

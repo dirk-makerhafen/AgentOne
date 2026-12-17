@@ -8,6 +8,8 @@
   ],
   "catalog_updated_at": "2026-12-12T16:22:22Z",
   "developer": "Anthropic",
+  "leaderboard_id": "claude-3-haiku-20240307",
+  "leaderboard_rank": 332,
   "slug": "claude-3-haiku",
   "source_names": [
     "provider-models-api"

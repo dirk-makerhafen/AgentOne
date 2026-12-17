@@ -28,7 +28,6 @@
   "family": "grok",
   "knowledge_cutoff": "2025-09-01",
   "last_updated": "2026-03-15",
-  "leaderboard_id": "grok-4-20-multi-agent-beta-0309",
   "leaderboard_rank": 184,
   "max_output_tokens": 32768,
   "modalities": {

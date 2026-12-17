@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "ergo",
+  "provider": "cortecs",
+  "provider_model_id": "ergo",
+  "provider_model_ids": [
+    "ergo",
+    "ergo:latest"
+  ],
+  "sources": [
+    {
+      "provider": "cortecs",
+      "raw_id": "ergo",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "cortecs",
+      "raw_id": "ergo:latest",
+      "source": "provider-models-api"
+    }
+  ]
+}

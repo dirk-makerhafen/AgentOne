@@ -1,26 +1,186 @@
 {
   "_generated_by": "registry.catalog",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
-  "context_window": 1048576,
-  "max_output_tokens": 262144,
-  "model": "glm-5-3",
-  "name": "Z.ai: GLM 5.3 Fast",
-  "provider": "kilo-code",
-  "provider_model_id": "z-ai/glm-5.3-fast",
-  "provider_model_ids": [
-    "z-ai/glm-5.3-fast",
-    "z-ai/glm-5.3"
+  "api_bases": [
+    "https://api.kilo.ai/api/gateway",
+    "https://api.kilo.ai/api/gateway/v1/models"
   ],
+  "architecture": {
+    "input_modalities": [
+      "text"
+    ],
+    "modality": "text->text",
+    "output_modalities": [
+      "text"
+    ],
+    "tokenizer": "Other"
+  },
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "context_length": 1048576,
+  "created": 1787086655,
+  "generated_from": "free-candidates",
+  "inference_provider_ids": [
+    "decart"
+  ],
+  "isFree": true,
+  "mayTrainOnYourPrompts": true,
+  "model": "glm-5-3",
+  "opencode": {
+    "reasoning_options": [
+      {
+        "type": "effort",
+        "values": [
+          "low",
+          "high",
+          "max"
+        ]
+      }
+    ],
+    "variants": {
+      "high": {
+        "reasoning": {
+          "effort": "high",
+          "enabled": true
+        }
+      },
+      "low": {
+        "reasoning": {
+          "effort": "low",
+          "enabled": true
+        }
+      },
+      "max": {
+        "reasoning": {
+          "effort": "max",
+          "enabled": true
+        }
+      }
+    }
+  },
+  "pricing": {
+    "completion": "0",
+    "prompt": "0"
+  },
+  "provider": "kilo-code",
+  "provider_model_ids": [
+    "z-ai/glm-5.3:free"
+  ],
+  "raw": {
+    "provider-models-api": [
+      {
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "context_length": 1048576,
+        "created": 1787086655,
+        "description": "GLM-5.3 is a large-scale reasoning model from Z.ai, built for complex software engineering and long-horizon agent tasks. It supports text input and output with a 1M-token context window, and improves...",
+        "expiration_date": null,
+        "id": "z-ai/glm-5.3:free",
+        "inference_provider_ids": [
+          "decart"
+        ],
+        "isFree": true,
+        "mayTrainOnYourPrompts": true,
+        "name": "Z.ai: GLM 5.3 (free)",
+        "opencode": {
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ],
+          "variants": {
+            "high": {
+              "reasoning": {
+                "effort": "high",
+                "enabled": true
+              }
+            },
+            "low": {
+              "reasoning": {
+                "effort": "low",
+                "enabled": true
+              }
+            },
+            "max": {
+              "reasoning": {
+                "effort": "max",
+                "enabled": true
+              }
+            }
+          }
+        },
+        "per_request_limits": null,
+        "pricing": {
+          "completion": "0",
+          "prompt": "0"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_p"
+        ],
+        "top_provider": {
+          "context_length": 1048576,
+          "is_moderated": false,
+          "max_completion_tokens": 943718
+        }
+      }
+    ]
+  },
   "sources": [
     {
       "provider": "kilo-code",
-      "raw_id": "z-ai/glm-5.3",
-      "source": "provider-models-api"
-    },
-    {
-      "provider": "kilo-code",
-      "raw_id": "z-ai/glm-5.3-fast",
+      "raw_id": "z-ai/glm-5.3:free",
       "source": "provider-models-api"
     }
-  ]
+  ],
+  "supported_parameters": [
+    "frequency_penalty",
+    "include_reasoning",
+    "max_tokens",
+    "min_p",
+    "presence_penalty",
+    "reasoning",
+    "reasoning_effort",
+    "repetition_penalty",
+    "response_format",
+    "seed",
+    "stop",
+    "structured_outputs",
+    "temperature",
+    "tool_choice",
+    "tools",
+    "top_k",
+    "top_p"
+  ],
+  "top_provider": {
+    "context_length": 1048576,
+    "is_moderated": false,
+    "max_completion_tokens": 943718
+  }
 }

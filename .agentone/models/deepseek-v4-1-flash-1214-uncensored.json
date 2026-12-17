@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "dealignai/deepseek-v4.1-flash-1214-uncensored",
+    "dealignai/deepseek-v4.1-flash-1214-uncensored:thinking",
+    "deepseek-v4-1-flash-1214-uncensored",
+    "deepseek/deepseek-v4.1-flash-1214-uncensored",
+    "deepseek/deepseek-v4.1-flash-1214-uncensored:thinking",
+    "openuncensored/deepseek-v4.1-flash-1214-uncensored",
+    "openuncensored/deepseek-v4.1-flash-1214-uncensored:thinking"
+  ],
+  "canonical_id": "deepseek/deepseek-v4.1-flash-1214-uncensored",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "release_date": "2026-12-15",
+  "slug": "deepseek-v4-1-flash-1214-uncensored",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

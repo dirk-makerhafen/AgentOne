@@ -12,23 +12,6 @@
   "candidate_count": 13,
   "candidates": [
     {
-      "conditions": "Free plan; Google sign-in account + free API key; no card required, no trial, nothing expires; shared rolling-24h allowance (see top-level limits); requests served with your own provider key are not counted. Default failover routing across live upstream free tiers.",
-      "limits": {
-        "rpd": 5000,
-        "rpm": 100,
-        "tpd": 500000
-      },
-      "model": "auto",
-      "model_name": "Auto route (DreamPrompting)",
-      "provider_model_id": "auto",
-      "source_ids": [
-        "dreamprompting-pricing",
-        "dreamprompting-api-docs"
-      ],
-      "verdict": "free",
-      "verified": "2026-12-10"
-    },
-    {
       "conditions": "Free plan; Google sign-in account + free API key; no card required, no trial, nothing expires; shared rolling-24h allowance (see top-level limits); requests served with your own provider key are not counted.",
       "limits": {
         "rpd": 5000,
@@ -82,6 +65,16 @@
       ],
       "verdict": "free",
       "verified": "2026-12-10"
+    },
+    {
+      "limits": {
+        "rpd": 5000,
+        "rpm": 100,
+        "tpd": 500000
+      },
+      "model": "dreamprompting-auto",
+      "model_name": "Auto route (DreamPrompting)",
+      "provider_model_id": "auto"
     },
     {
       "conditions": "Free plan; Google sign-in account + free API key; no card required, no trial, nothing expires; shared rolling-24h allowance (see top-level limits); requests served with your own provider key are not counted. Listed live / free tier on the official models page.",
@@ -275,7 +268,7 @@
     }
   ],
   "reviewed_at": "2026-12-10",
-  "reviewed_count": 13,
+  "reviewed_count": 12,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -286,6 +279,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 13
+    "free": 12
   }
 }

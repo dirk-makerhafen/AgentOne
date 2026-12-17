@@ -14,6 +14,7 @@
   "context_window": 300000,
   "description": "Amazon Nova Lite 1.0 is a very low-cost multimodal model from Amazon that focused on fast processing of image, video, and text inputs to generate text output. Amazon Nova Lite...",
   "last_updated": "2026-03-15",
+  "leaderboard_id": "amazon-nova-lite-1-0",
   "leaderboard_rank": 336,
   "max_output_tokens": 5120,
   "modalities": {

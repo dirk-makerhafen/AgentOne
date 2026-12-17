@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "fugu-max",
+  "name": "SakanaAI: Fugu Max v2.0",
+  "provider": "zenmux",
+  "provider_model_id": "sakana/fugu-max-v2",
+  "provider_model_ids": [
+    "sakana/fugu-max-v2"
+  ],
+  "sources": [
+    {
+      "provider": "zenmux",
+      "raw_id": "sakana/fugu-max-v2",
+      "source": "provider-models-api"
+    }
+  ]
+}

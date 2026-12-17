@@ -11,7 +11,7 @@
     "value": "https://blockrun.ai/api/v1",
     "verified": "2026-12-10"
   },
-  "candidate_count": 4,
+  "candidate_count": 2,
   "candidates": [
     {
       "conditions": "Free billing_mode ($0 input / $0 output in live catalog and pricing); no account, API key, wallet or payment required; unauthenticated POST to https://blockrun.ai/api/v1/chat/completions",
@@ -26,31 +26,6 @@
         "rate-limits"
       ],
       "verdict": "free",
-      "verified": "2026-12-10"
-    },
-    {
-      "model": "llama-3-2-11b-vision",
-      "model_name": "Llama 3.2 11B Vision (BlockRun)",
-      "provider_model_id": "nvidia/llama-3.2-11b-vision",
-      "source_ids": [
-        "free-retired",
-        "models-catalog",
-        "pricing"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-12-10"
-    },
-    {
-      "model": "muse-glimmer-30b",
-      "model_name": "Muse Glimmer 30B (BlockRun)",
-      "provider_model_id": "nvidia/muse-glimmer-30b",
-      "source_ids": [
-        "free-retired",
-        "models-docs",
-        "models-catalog",
-        "pricing"
-      ],
-      "verdict": "rejected",
       "verified": "2026-12-10"
     },
     {
@@ -133,7 +108,7 @@
     }
   ],
   "reviewed_at": "2026-12-10",
-  "reviewed_count": 4,
+  "reviewed_count": 2,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -144,7 +119,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 2,
-    "rejected": 2
+    "free": 2
   }
 }

@@ -38,7 +38,7 @@
     ]
   },
   "catalog_enabled": true,
-  "catalog_updated_at": "2026-12-12T17:44:52Z",
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
   "model": "gemini-robotics-er-2",
   "premium_since": "2026-08-05T15:29:52.000Z",
   "provider": "google-gemini",

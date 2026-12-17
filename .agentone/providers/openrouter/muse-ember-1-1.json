@@ -1,151 +1,17 @@
 {
   "_generated_by": "registry.catalog",
-  "api_bases": [
-    "https://openrouter.ai/api/v1/models"
-  ],
-  "architecture": {
-    "input_modalities": [
-      "text",
-      "image",
-      "video",
-      "file",
-      "audio"
-    ],
-    "instruct_type": null,
-    "modality": "text+image+file+audio+video->text",
-    "output_modalities": [
-      "text"
-    ],
-    "tokenizer": "Other"
-  },
-  "canonical_slug": "meta/muse-ember-1.1-20261208",
-  "catalog_updated_at": "2026-12-12T17:44:52Z",
-  "context_length": 1048576,
-  "created": 1796741635,
-  "endpoints": [
-    "/api/v1/chat/completions",
-    "/api/v1/completions",
-    "/api/v1/messages",
-    "/api/v1/responses"
-  ],
-  "generated_from": "free-candidates",
-  "is_open_weight": false,
-  "links": {
-    "details": "/api/v1/models/meta/muse-ember-1.1-20261208/endpoints"
-  },
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "model": "muse-ember-1-1",
-  "pricing": {
-    "completion": "0",
-    "prompt": "0"
-  },
   "provider": "openrouter",
+  "provider_model_id": "meta/muse-ember-1.1",
   "provider_model_ids": [
-    "meta/muse-ember-1.1:free"
+    "meta/muse-ember-1.1"
   ],
-  "raw": {
-    "provider-models-api": [
-      {
-        "architecture": {
-          "input_modalities": [
-            "text",
-            "image",
-            "video",
-            "file",
-            "audio"
-          ],
-          "instruct_type": null,
-          "modality": "text+image+file+audio+video->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "Other"
-        },
-        "canonical_slug": "meta/muse-ember-1.1-20261208",
-        "context_length": 1048576,
-        "created": 1796741635,
-        "default_parameters": {},
-        "description": "Muse Ember 1.1 is a lightweight execution model from Meta and the successor to [Muse Ember](/meta/muse-ember). It is suited for high-volume coding and agent work, such as coding subtasks, document...",
-        "endpoints": [
-          "/api/v1/chat/completions",
-          "/api/v1/completions",
-          "/api/v1/messages",
-          "/api/v1/responses"
-        ],
-        "expiration_date": null,
-        "hugging_face_id": null,
-        "id": "meta/muse-ember-1.1:free",
-        "is_open_weight": false,
-        "knowledge_cutoff": null,
-        "links": {
-          "details": "/api/v1/models/meta/muse-ember-1.1-20261208/endpoints"
-        },
-        "name": "Meta: Muse Ember 1.1 (free)",
-        "per_request_limits": null,
-        "pricing": {
-          "completion": "0",
-          "prompt": "0"
-        },
-        "reasoning": {
-          "default_effort": "max",
-          "mandatory": true,
-          "supported_efforts": [
-            "max",
-            "xhigh",
-            "high",
-            "medium",
-            "low",
-            "minimal"
-          ]
-        },
-        "supported_parameters": [
-          "include_reasoning",
-          "max_tokens",
-          "reasoning",
-          "reasoning_effort",
-          "repetition_penalty",
-          "response_format",
-          "seed",
-          "structured_outputs",
-          "temperature",
-          "tool_choice",
-          "tools",
-          "top_k",
-          "top_p"
-        ],
-        "supported_voices": null,
-        "top_provider": {
-          "context_length": 1048576,
-          "is_moderated": false,
-          "max_completion_tokens": 524288
-        }
-      }
-    ]
-  },
   "sources": [
     {
       "provider": "openrouter",
-      "raw_id": "meta/muse-ember-1.1:free",
+      "raw_id": "meta/muse-ember-1.1",
       "source": "provider-models-api"
     }
-  ],
-  "supported_parameters": [
-    "include_reasoning",
-    "max_tokens",
-    "reasoning",
-    "reasoning_effort",
-    "repetition_penalty",
-    "response_format",
-    "seed",
-    "structured_outputs",
-    "temperature",
-    "tool_choice",
-    "tools",
-    "top_k",
-    "top_p"
-  ],
-  "top_provider": {
-    "context_length": 1048576,
-    "is_moderated": false,
-    "max_completion_tokens": 524288
-  }
+  ]
 }

@@ -1,0 +1,21 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Meshy: Meshy 7.1",
+    "meshy",
+    "meshy-v7-1",
+    "meshy/meshy-v7.1"
+  ],
+  "canonical_id": "meshy/meshy-v7.1",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "description": "Meshy 7.1 generates textured 3D models from a text prompt, one image or up to four images, with optional rigging and animation.",
+  "name": "Meshy: Meshy 7.1",
+  "release_date": "2026-12-03",
+  "slug": "meshy",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "meshy-v7-1"
+  ]
+}

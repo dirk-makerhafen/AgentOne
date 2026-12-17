@@ -22,7 +22,6 @@
   "context_window": 1048576,
   "description": "Gemini 3.6 Flash",
   "knowledge_cutoff": "2026-03-01",
-  "leaderboard_id": "gemini-3-6-flash-high",
   "leaderboard_rank": 93,
   "max_output_tokens": 65536,
   "modalities": {

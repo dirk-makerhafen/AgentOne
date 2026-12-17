@@ -7,9 +7,9 @@
     "openrouter/auto-beta"
   ],
   "canonical_id": "openrouter/auto-beta",
-  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "context_window": 2000000,
-  "description": "The experimental version of our Auto Router where we test new improvements. Use it to get the latest and greatest version of our general purpose auto router, but expect beta...",
+  "description": "The experimental version of our Auto Router where we test new improvements. Each request bills at the routed model's rate (API pricing shows -1). Use it to get the latest...",
   "max_output_tokens": 128000,
   "name": "OpenRouter Auto Router (Beta)",
   "release_date": "2026-07-17",

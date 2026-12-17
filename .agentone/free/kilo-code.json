@@ -10,21 +10,8 @@
     "value": "https://ai-gateway.kilo.ai/api/v1",
     "verified": "2026-12-10"
   },
-  "candidate_count": 23,
+  "candidate_count": 24,
   "candidates": [
-    {
-      "model": "auto",
-      "model_name": "Kilo: Auto",
-      "provider_model_id": "kilo/auto",
-      "source_ids": [
-        "kilo-api-models",
-        "kilo-legacy-api-models",
-        "kilo-models-providers",
-        "kilo-authentication"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-12-10"
-    },
     {
       "model": "bodybuilder",
       "model_name": "Body Builder (beta)",
@@ -65,37 +52,6 @@
       "verified": "2026-12-10"
     },
     {
-      "conditions": "No credits required; auto-router dynamically routes to available free models. Anonymous access allowed for free models, subject to the per-IP rate limit in top-level limits. OpenAI-compatible endpoint lists this ID as isFree with zero pricing.",
-      "limits": {
-        "rph_ip": 200
-      },
-      "model": "free",
-      "model_name": "Kilo Auto Free",
-      "notes": "Auto Free may route to providers that log prompts and outputs; do not submit personal or confidential data.",
-      "provider_model_id": "kilo-auto/free",
-      "source_ids": [
-        "kilo-authentication",
-        "kilo-gateway-docs",
-        "kilo-models-providers",
-        "kilo-api-models"
-      ],
-      "verdict": "free",
-      "verified": "2026-12-10"
-    },
-    {
-      "conditions": "Anonymous access allowed for free models with no account, API key, or payment required; :free models have zero cost and are not billed, subject to the per-IP rate limit in top-level limits.",
-      "model": "gemma-4-31b-it",
-      "model_name": "gemma-4-31b-it",
-      "provider_model_id": "google/gemma-4-31b-it:free",
-      "source_ids": [
-        "kilo-authentication",
-        "kilo-gateway-docs",
-        "kilo-api-models"
-      ],
-      "verdict": "free",
-      "verified": "2026-12-10"
-    },
-    {
       "model": "giga-potato",
       "model_name": "Giga Potato (free)",
       "provider_model_id": "giga-potato",
@@ -106,6 +62,11 @@
       ],
       "verdict": "rejected",
       "verified": "2026-12-10"
+    },
+    {
+      "model": "glm-5-3",
+      "model_name": "glm-5-3",
+      "provider_model_id": "z-ai/glm-5.3:free"
     },
     {
       "conditions": "Anonymous access allowed for free models with no account, API key, or payment required; the official models endpoint lists this exact ID as isFree with zero prompt/completion pricing, subject to the per-IP rate limit in top-level limits.",
@@ -125,18 +86,9 @@
       "verified": "2026-12-10"
     },
     {
-      "model": "grok-code-fast-1",
-      "model_name": "xAI: Grok Code Fast 1",
-      "provider_model_id": "x-ai/grok-code-fast-1",
-      "source_ids": [
-        "kilo-api-models",
-        "kilo-legacy-api-models",
-        "kilo-models-providers",
-        "kilo-models-catalog",
-        "kilo-gateway-docs"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-12-10"
+      "model": "grok-code-fast-1-optimized",
+      "model_name": "xAI: Grok Code Fast 1 Optimized (experimental, free)",
+      "provider_model_id": "x-ai/grok-code-fast-1:optimized:free"
     },
     {
       "model": "healer-alpha",
@@ -165,17 +117,12 @@
       "verified": "2026-12-10"
     },
     {
-      "conditions": "Anonymous access allowed for free models with no account, API key, or payment required; :free models have zero cost and are not billed, subject to the per-IP rate limit in top-level limits.",
-      "model": "lfm-3-1-7b",
-      "model_name": "LFM3 1.7B (Kilo)",
-      "provider_model_id": "liquid/lfm-3-1.7b:free",
-      "source_ids": [
-        "kilo-authentication",
-        "kilo-gateway-docs",
-        "kilo-api-models"
-      ],
-      "verdict": "free",
-      "verified": "2026-12-10"
+      "limits": {
+        "rph_ip": 200
+      },
+      "model": "kilo-auto-free",
+      "model_name": "Kilo Auto Free",
+      "provider_model_id": "kilo-auto/free"
     },
     {
       "conditions": "Exact ID is listed in the official models endpoint with non-zero prompt/completion pricing and isFree=false; paid Kilo balance is required (balance is checked before proxying and HTTP 402 is returned when insufficient). No zero-price :free variant of this exact ID is listed.",
@@ -200,19 +147,6 @@
         "kilo-models-providers"
       ],
       "verdict": "rejected",
-      "verified": "2026-12-10"
-    },
-    {
-      "conditions": "Anonymous access allowed for free models with no account, API key, or payment required; :free models have zero cost and are not billed, subject to the per-IP rate limit in top-level limits.",
-      "model": "muse-ember-1-1",
-      "model_name": "muse-ember-1-1",
-      "provider_model_id": "meta/muse-ember-1.1:free",
-      "source_ids": [
-        "kilo-authentication",
-        "kilo-gateway-docs",
-        "kilo-api-models"
-      ],
-      "verdict": "free",
       "verified": "2026-12-10"
     },
     {
@@ -294,6 +228,24 @@
       "verified": "2026-12-10"
     },
     {
+      "model": "openrouter-auto",
+      "model_name": "Auto Router",
+      "provider_model_id": "openrouter/auto"
+    },
+    {
+      "limits": {
+        "rph_ip": 200
+      },
+      "model": "openrouter-free",
+      "model_name": "Free Models Router",
+      "provider_model_id": "openrouter/free"
+    },
+    {
+      "model": "solar-mini-4-5",
+      "model_name": "solar-mini-4-5",
+      "provider_model_id": "upstage/solar-mini-4-5-free"
+    },
+    {
       "model": "step-3-5-flash",
       "model_name": "StepFun: Step 3.5 Flash",
       "provider_model_id": "stepfun/step-3.5-flash",
@@ -307,18 +259,9 @@
       "verified": "2026-12-10"
     },
     {
-      "conditions": "Anonymous access allowed for free models with no account, API key, or payment required; :free models have zero cost and are not billed, subject to the per-IP rate limit in top-level limits.",
       "model": "toolcall",
       "model_name": "toolcall",
-      "notes": "Catalog describes this as a constrained tool-calling model that returns tool calls rather than ordinary prose.",
-      "provider_model_id": "scaledown/toolcall:free",
-      "source_ids": [
-        "kilo-authentication",
-        "kilo-gateway-docs",
-        "kilo-api-models"
-      ],
-      "verdict": "free",
-      "verified": "2026-12-10"
+      "provider_model_id": "scaledown/toolcall-fast:free"
     },
     {
       "model": "trinity-large",
@@ -331,6 +274,11 @@
       ],
       "verdict": "rejected",
       "verified": "2026-12-10"
+    },
+    {
+      "model": "z-ai-glm-latest",
+      "model_name": "z-ai-glm-latest",
+      "provider_model_id": "~z-ai/glm-latest:free"
     }
   ],
   "generated_from": "free-reviews",
@@ -384,7 +332,7 @@
     }
   ],
   "reviewed_at": "2026-12-10",
-  "reviewed_count": 23,
+  "reviewed_count": 16,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -395,8 +343,8 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 11,
+    "free": 6,
     "payment_gated": 1,
-    "rejected": 11
+    "rejected": 9
   }
 }

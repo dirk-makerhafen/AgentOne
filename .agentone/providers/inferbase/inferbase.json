@@ -4,11 +4,11 @@
     "inferbase"
   ],
   "api_key_url": "https://inferbase.ai/dashboard",
-  "catalog_updated_at": "2026-12-12T17:44:52Z",
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
   "description": "Inferbase is an OpenAI- and Anthropic-compatible AI gateway with a free plan of 5,000 requests per month and no credit card required. Managed inference is free within daily limits (100 requests and $0.50 of model usage per day) for models priced up to $2.00 per 1M output tokens; other managed models, images, speech, transcription, and video require purchased credit. It also routes requests across managed models and your own provider keys.",
   "doc": "https://inferbase.ai/docs/api",
   "generated_from": "free-candidates",
-  "model_count": 35,
+  "model_count": 36,
   "name": "inferbase",
   "research_sources": [
     "https://inferbase.ai/pricing",
@@ -56,6 +56,11 @@
     },
     {
       "provider": "inferbase",
+      "raw_id": "google-gemma-3-27b-it:fp8",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "inferbase",
       "raw_id": "google-gemma-3-4b-it",
       "source": "freellmapi-catalog"
     },
@@ -66,12 +71,42 @@
     },
     {
       "provider": "inferbase",
+      "raw_id": "google-gemma-4-26b-a4b-it:fp8",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "inferbase",
+      "raw_id": "google-gemma-4-31b-it:fp8",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "inferbase",
+      "raw_id": "google-gemma-4-31b-it:turbo",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "inferbase",
       "raw_id": "meta-llama-3-1-8b-instruct",
       "source": "freellmapi-catalog"
     },
     {
       "provider": "inferbase",
+      "raw_id": "meta-llama-3-1-8b-instruct:turbo",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "inferbase",
       "raw_id": "meta-llama-3-3-70b-instruct",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "inferbase",
+      "raw_id": "meta-llama-3-3-70b-instruct:turbo",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "inferbase",
+      "raw_id": "meta-llama-4-scout-17b-16e-instruct",
       "source": "freellmapi-catalog"
     },
     {
@@ -161,12 +196,22 @@
     },
     {
       "provider": "inferbase",
+      "raw_id": "qwen3-5-35b-a3b:fp8",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "inferbase",
       "raw_id": "qwen3-5-9b",
       "source": "freellmapi-catalog"
     },
     {
       "provider": "inferbase",
       "raw_id": "qwen3-6-35b-a3b",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "inferbase",
+      "raw_id": "qwen3-6-35b-a3b:fp8",
       "source": "freellmapi-catalog"
     },
     {

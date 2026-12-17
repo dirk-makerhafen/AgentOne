@@ -1,0 +1,21 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ByteDance: Doubao-Seed-2.2-Turbo",
+    "bytedance/doubao-seed-2.2-turbo",
+    "doubao-seed-2-2",
+    "doubao-seed-2-2-turbo"
+  ],
+  "canonical_id": "bytedance/doubao-seed-2.2-turbo",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "context_window": 1048576,
+  "name": "ByteDance: Doubao-Seed-2.2-Turbo",
+  "release_date": "2026-12-16",
+  "slug": "doubao-seed-2-2",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "doubao-seed-2-2-turbo"
+  ]
+}

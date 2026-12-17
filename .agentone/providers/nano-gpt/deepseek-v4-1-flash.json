@@ -1,13 +1,19 @@
 {
   "_generated_by": "registry.catalog",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "model": "deepseek-v4-1-flash",
   "provider": "nano-gpt",
-  "provider_model_id": "deepseek/deepseek-v4.1-flash-1017-abliterated",
+  "provider_model_id": "deepseek/deepseek-v4.1-flash-1214",
   "provider_model_ids": [
+    "deepseek/deepseek-v4.1-flash-1214",
+    "deepseek/deepseek-v4.1-flash-1214:thinking",
+    "TEE/deepseek-v4.1-flash-1214",
+    "TEE/deepseek-v4.1-flash-1214:thinking",
+    "deepseek/deepseek-v4.1-flash-1214-abliterated",
+    "lyber/deepseek-v4.1-flash-1214-abliterated",
+    "lyber/deepseek-v4.1-flash-1214-abliterated:thinking",
     "deepseek/deepseek-v4.1-flash-1017-abliterated",
     "deepseek/deepseek-v4.1-flash-1017-abliterated:thinking",
-    "lyber/deepseek-v4.1-flash-1017-abliterated",
     "deepseek/deepseek-v4.1-flash-1017",
     "deepseek/deepseek-v4.1-flash-1017:thinking",
     "deepseek/deepseek-v4.1-flash-abliterated",
@@ -20,6 +26,16 @@
     {
       "provider": "nano-gpt",
       "raw_id": "TEE/deepseek-v4.1-flash",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "TEE/deepseek-v4.1-flash-1214",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "TEE/deepseek-v4.1-flash-1214:thinking",
       "source": "provider-models-api"
     },
     {
@@ -54,6 +70,21 @@
     },
     {
       "provider": "nano-gpt",
+      "raw_id": "deepseek/deepseek-v4.1-flash-1214",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "deepseek/deepseek-v4.1-flash-1214-abliterated",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "deepseek/deepseek-v4.1-flash-1214:thinking",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
       "raw_id": "deepseek/deepseek-v4.1-flash-abliterated",
       "source": "provider-models-api"
     },
@@ -64,7 +95,12 @@
     },
     {
       "provider": "nano-gpt",
-      "raw_id": "lyber/deepseek-v4.1-flash-1017-abliterated",
+      "raw_id": "lyber/deepseek-v4.1-flash-1214-abliterated",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "lyber/deepseek-v4.1-flash-1214-abliterated:thinking",
       "source": "provider-models-api"
     }
   ]

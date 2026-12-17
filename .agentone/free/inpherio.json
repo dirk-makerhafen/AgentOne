@@ -9,43 +9,34 @@
     "value": "https://inpherio.co.uk/v1",
     "verified": "2026-12-06"
   },
-  "candidate_count": 2,
+  "candidate_count": 3,
   "candidates": [
     {
-      "conditions": "Free* model; verified-email account + API key; no card; 15 calls/hour for this model; free replies capped at 300 tokens; one free request at a time",
       "limits": {
         "rpd": 100,
         "rph": 15
       },
-      "model": "granite3-3",
+      "model": "granite3-3-2b",
       "model_name": "granite3.3:2b",
-      "notes": "Free status and per-model limit can change; the 100 calls/day cap is shared across free models.",
-      "provider_model_id": "granite3.3:2b",
-      "source_ids": [
-        "granite",
-        "free-models",
-        "free-terms"
-      ],
-      "verdict": "free",
-      "verified": "2026-12-06"
+      "provider_model_id": "granite3.3:2b"
     },
     {
-      "conditions": "Free* model; verified-email account + API key; no card; 30 calls/hour for this model; free replies capped at 1000 tokens; one free request at a time",
       "limits": {
         "rpd": 100,
         "rph": 30
       },
-      "model": "qwen3-5",
+      "model": "qwen3-5-0-8b",
+      "model_name": "qwen3.5:0.8b",
+      "provider_model_id": "qwen3.5:0.8b"
+    },
+    {
+      "limits": {
+        "rpd": 100,
+        "rph": 30
+      },
+      "model": "qwen3-5-2b",
       "model_name": "qwen3.5:2b",
-      "notes": "Text + vision + reasoning model; the 100 calls/day cap is shared across free models.",
-      "provider_model_id": "qwen3.5:2b",
-      "source_ids": [
-        "qwen",
-        "free-models",
-        "free-terms"
-      ],
-      "verdict": "free",
-      "verified": "2026-12-06"
+      "provider_model_id": "qwen3.5:2b"
     }
   ],
   "generated_from": "free-reviews",
@@ -87,7 +78,7 @@
     }
   ],
   "reviewed_at": "2026-12-06",
-  "reviewed_count": 2,
+  "reviewed_count": 0,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -96,8 +87,5 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ],
-  "verdicts": {
-    "free": 2
-  }
+  ]
 }

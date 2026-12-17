@@ -3,7 +3,7 @@
   "api_bases": [
     "https://vaaya.ai/api/llm/v1/models"
   ],
-  "catalog_updated_at": "2026-12-12T17:44:52Z",
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
   "created": 1796860800,
   "generated_from": "free-candidates",
   "model": "vaaya-free",

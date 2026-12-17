@@ -10,7 +10,7 @@
     "value": "https://api.electronhub.ai/v1",
     "verified": "2026-12-10"
   },
-  "candidate_count": 86,
+  "candidate_count": 89,
   "candidates": [
     {
       "conditions": "Freemium model: listed in live /v1/models with premium_model:false, ultimate_model:false and positive pricing, but no :free suffix, so it deducts credits rather than Neutrinos; Free plan (account + API key, no card) renews $0.25/week of credits usable here, after which a paid credit balance or plan is required",
@@ -56,6 +56,11 @@
       ],
       "verdict": "payment_gated",
       "verified": "2026-12-10"
+    },
+    {
+      "model": "flux-2-klein-base-4b",
+      "model_name": "FLUX.2 Klein Base 4B (ElectronHub)",
+      "provider_model_id": "flux-2-klein-base-4b"
     },
     {
       "conditions": "Freemium model: listed in live /v1/models with premium_model:false, ultimate_model:false and positive pricing, but no :free suffix, so it deducts credits rather than Neutrinos; Free plan (account + API key, no card) renews $0.25/week of credits usable here, after which a paid credit balance or plan is required",
@@ -775,6 +780,11 @@
       "verified": "2026-12-10"
     },
     {
+      "model": "kokoro-tts",
+      "model_name": "Kokoro TTS (electronhub)",
+      "provider_model_id": "kokoro-tts"
+    },
+    {
       "conditions": "Freemium model: listed in live /v1/models with premium_model:false, ultimate_model:false and positive pricing, but no :free suffix, so it deducts credits rather than Neutrinos; Free plan (account + API key, no card) renews $0.25/week of credits usable here, after which a paid credit balance or plan is required",
       "gate": "Paid credit balance/plan credits required beyond the Free plan's $0.25/week allowance; not a :free (Neutrino) model",
       "model": "l3-lunaris-8b",
@@ -1121,6 +1131,11 @@
       ],
       "verdict": "payment_gated",
       "verified": "2026-12-10"
+    },
+    {
+      "model": "qwen-image",
+      "model_name": "Qwen Image 2512 (ElectronHub)",
+      "provider_model_id": "qwen-image-2512"
     },
     {
       "conditions": "Freemium model: listed in live /v1/models with premium_model:false, ultimate_model:false and positive pricing, but no :free suffix, so it deducts credits rather than Neutrinos; Free plan (account + API key, no card) renews $0.25/week of credits usable here, after which a paid credit balance or plan is required",

@@ -1,8 +1,8 @@
 {
   "_generated_by": "registry.catalog",
-  "catalog_updated_at": "2026-12-12T17:03:11Z",
-  "context_window": 163840,
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "model": "deepseek-v3-2",
+  "name": "DeepSeek V3.2",
   "provider": "runcrate",
   "provider_model_id": "deepseek-ai/DeepSeek-V3.2",
   "provider_model_ids": [

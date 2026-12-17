@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "candidate_count": 1,
+  "candidates": [
+    {
+      "model": "ssfm",
+      "model_name": "SSFM 2.1 (Typecast)",
+      "provider_model_id": "ssfm-v21"
+    }
+  ],
+  "generated_from": "free-reviews",
+  "name": "typecast",
+  "provider": "typecast",
+  "reviewed_count": 0,
+  "schema_version": 1,
+  "sources": [
+    "awesome-free-llm-apis",
+    "freellmapi-catalog",
+    "opencode-live-models",
+    "opencode-models-api",
+    "provider-docs",
+    "provider-models-api"
+  ]
+}

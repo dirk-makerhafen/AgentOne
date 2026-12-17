@@ -6,6 +6,8 @@
   ],
   "catalog_updated_at": "2026-12-12T16:22:22Z",
   "developer": "xAI",
+  "leaderboard_id": "grok-2-2024-08-13",
+  "leaderboard_rank": 256,
   "slug": "grok-2",
   "source_names": [
     "provider-models-api"

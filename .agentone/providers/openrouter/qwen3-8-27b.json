@@ -1,8 +1,8 @@
 {
   "_generated_by": "registry.catalog",
-  "catalog_updated_at": "2026-12-12T17:44:13Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "context_window": 1024000,
-  "max_output_tokens": 235929,
+  "max_output_tokens": 131072,
   "model": "qwen3-8-27b",
   "name": "Qwen: Qwen3.8 27B",
   "provider": "openrouter",

@@ -35,6 +35,8 @@
   "description": "Claude Sonnet 5 from Anthropic is a balanced AI model, offering excellent performance in coding, reasoning, and general tasks with improved efficiency. It provides a strong balance between capability and cost, making it ideal for most use cases.",
   "developer": "Anthropic",
   "knowledge_cutoff": "2025-08-01",
+  "leaderboard_id": "claude-sonnet-5-high",
+  "leaderboard_rank": 81,
   "max_output_tokens": 64000,
   "name": "Claude Sonnet 5",
   "release_date": "2026-07-02",

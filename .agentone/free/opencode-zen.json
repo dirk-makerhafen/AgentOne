@@ -10,7 +10,7 @@
     "value": "https://opencode.ai/inference/openai/v1",
     "verified": "2026-12-10"
   },
-  "candidate_count": 19,
+  "candidate_count": 18,
   "candidates": [
     {
       "conditions": "Free via the OpenCode client only (api_key \"public\" in OpenCode; docs state free-tier chat models require OpenCode, other clients need paid models or Go); free for a limited time; stealth model, team collecting feedback to improve the model; during the free period collected data may be used to improve the model",
@@ -27,7 +27,7 @@
     {
       "conditions": "Free via the OpenCode client only (api_key \"public\" in OpenCode; docs state free-tier chat models require OpenCode, other clients need paid models or Go); free for a limited time; provider follows a zero-retention policy and does not use data for model training",
       "model": "deepseek-v4-1-flash",
-      "model_name": "DeepSeek V4.1 Flash Free",
+      "model_name": "DeepSeek V4.1 Flash 1214 Free",
       "provider_model_id": "deepseek-v4.1-flash-free",
       "source_ids": [
         "zen-docs",
@@ -204,18 +204,6 @@
       "verified": "2026-12-10"
     },
     {
-      "conditions": "Free via the OpenCode client only (api_key \"public\" in OpenCode; docs state free-tier chat models require OpenCode, other clients need paid models or Go); free for a limited time; stealth model, team collecting feedback to improve the model; during the free period collected data is retained and used to improve the model",
-      "model": "seaglass-alpha",
-      "model_name": "Seaglass Alpha Free",
-      "provider_model_id": "seaglass-alpha-free",
-      "source_ids": [
-        "zen-docs",
-        "zen-models-api"
-      ],
-      "verdict": "free",
-      "verified": "2026-12-10"
-    },
-    {
       "conditions": "Free via the OpenCode client only (api_key \"public\" in OpenCode; docs state free-tier chat models require OpenCode, other clients need paid models or Go); free for a limited time; has its own daily request limit (no numeric limit published); provider does not use data for model training, but requests are retained and may be reviewed by the provider to detect misuse",
       "model": "subq-savant-1-4",
       "model_name": "SubQ Savant 1.4 Free",
@@ -264,7 +252,7 @@
     }
   ],
   "reviewed_at": "2026-12-10",
-  "reviewed_count": 19,
+  "reviewed_count": 18,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -275,7 +263,7 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 12,
+    "free": 11,
     "payment_gated": 1,
     "rejected": 6
   }

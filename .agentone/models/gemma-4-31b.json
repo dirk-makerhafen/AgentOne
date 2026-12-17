@@ -7,12 +7,14 @@
     "google/gemma-4-31B-turbo-TEE"
   ],
   "canonical_id": "google/gemma-4-31B-turbo-TEE",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "context_window": 131072,
   "description": "Gemma 4 31B IT is a multimodal instruction-tuned model from Google DeepMind designed for strong reasoning, coding, and vision-language tasks.",
   "developer": "Google",
+  "leaderboard_id": "gemma-4-31b",
+  "leaderboard_rank": 75,
   "max_output_tokens": 262000,
-  "release_date": "2026-12-12",
+  "release_date": "2026-12-17",
   "slug": "gemma-4-31b",
   "source_names": [
     "provider-models-api"

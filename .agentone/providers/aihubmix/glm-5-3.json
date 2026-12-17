@@ -1,16 +1,32 @@
 {
   "_generated_by": "registry.catalog",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
-  "model": "glm-5-3",
-  "provider": "aihubmix",
-  "provider_model_id": "glm-5.3",
-  "provider_model_ids": [
-    "glm-5.3"
+  "api_bases": [
+    "https://aihubmix.com/v1/models"
   ],
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "created": 1626777600,
+  "generated_from": "free-candidates",
+  "model": "glm-5-3",
+  "object": "model",
+  "owned_by": "Z.AI",
+  "provider": "aihubmix",
+  "provider_model_ids": [
+    "glm-5.3-free"
+  ],
+  "raw": {
+    "provider-models-api": [
+      {
+        "created": 1626777600,
+        "id": "glm-5.3-free",
+        "object": "model",
+        "owned_by": "Z.AI"
+      }
+    ]
+  },
   "sources": [
     {
       "provider": "aihubmix",
-      "raw_id": "glm-5.3",
+      "raw_id": "glm-5.3-free",
       "source": "provider-models-api"
     }
   ]

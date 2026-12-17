@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Cydonia-24B-v4zg-Q4_K_M (aihorde)",
+    "cydonia-24b-v4zg-q4-k-m",
+    "koboldcpp/Cydonia-24B-v4zg-Q4_K_M"
+  ],
+  "catalog_intelligence_rank": 160,
+  "catalog_size_label": "Community",
+  "catalog_speed_rank": 180,
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "context_window": 12288,
+  "generated_from": "free-candidates",
+  "name": "Cydonia-24B-v4zg-Q4_K_M (aihorde)",
+  "slug": "cydonia-24b-v4zg-q4-k-m",
+  "source_names": [
+    "freellmapi-catalog"
+  ],
+  "tool_call": false,
+  "variants": [
+    "koboldcpp/Cydonia-24B-v4zg-Q4_K_M"
+  ]
+}

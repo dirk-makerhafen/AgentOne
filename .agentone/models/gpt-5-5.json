@@ -22,6 +22,8 @@
   "developer": "OpenAI",
   "knowledge_cutoff": "2025-08-31",
   "last_updated": "2026-04-23",
+  "leaderboard_id": "gpt-5-5-high",
+  "leaderboard_rank": 34,
   "max_output_tokens": 128000,
   "name": "GPT-5.5",
   "release_date": "2026-04-24",

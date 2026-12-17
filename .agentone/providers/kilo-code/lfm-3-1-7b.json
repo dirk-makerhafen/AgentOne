@@ -196,35 +196,19 @@
       "liquid/lfm-3-1.7b:free"
     ]
   },
-  "catalog_enabled": true,
-  "catalog_quirks": [
-    {
-      "body": "Routes anonymously — the catalog ships a keyless sentinel row and calls work with no account or key.",
-      "severity": "info",
-      "slug": "keyless-anonymous",
-      "title": "No API key required"
-    },
-    {
-      "body": "Keyless zero-price route; shared capacity and rate limits. Normal and streaming text tests passed November 8, 2026. Tools, vision and long-context capability are not independently tested and remain disabled. Provider-reported identity is not independent weight verification. Free-route prompts/outputs may be retained or used by the upstream; review data terms. https://kilo.ai/docs/gateway/usage-and-billing",
-      "severity": "info",
-      "slug": "nov08-kilo-liquid-lfm-3-1-7b-free",
-      "title": "Shared renewable free allowance"
-    }
-  ],
-  "catalog_updated_at": "2026-12-12T17:44:52Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "model": "lfm-3-1-7b",
-  "premium_since": "2026-11-08T12:22:28.505Z",
+  "name": "LiquidAI: LFM3-1.7B",
   "provider": "kilo-code",
-  "provider_model_id": "liquid/lfm-3-1.7b:free",
+  "provider_model_id": "liquid/lfm-3-1.7b",
   "provider_model_ids": [
-    "liquid/lfm-3-1.7b:free"
+    "liquid/lfm-3-1.7b"
   ],
-  "quota_label": "Keyless zero-price route; shared capacity and rate limits",
   "sources": [
     {
-      "provider": "kilo",
-      "raw_id": "liquid/lfm-3-1.7b:free",
-      "source": "freellmapi-catalog"
+      "provider": "kilo-code",
+      "raw_id": "liquid/lfm-3-1.7b",
+      "source": "provider-models-api"
     }
   ]
 }

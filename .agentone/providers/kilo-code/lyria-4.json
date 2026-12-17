@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "lyria-4",
+  "name": "Google: Lyria 4",
+  "provider": "kilo-code",
+  "provider_model_id": "google/lyria-4",
+  "provider_model_ids": [
+    "google/lyria-4"
+  ],
+  "sources": [
+    {
+      "provider": "kilo-code",
+      "raw_id": "google/lyria-4",
+      "source": "provider-models-api"
+    }
+  ]
+}

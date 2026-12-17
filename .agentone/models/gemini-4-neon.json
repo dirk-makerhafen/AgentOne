@@ -26,6 +26,8 @@
   "developer": "Google",
   "knowledge_cutoff": "2026-03-01",
   "last_updated": "2026-11-18",
+  "leaderboard_id": "gemini-4-neon",
+  "leaderboard_rank": 4,
   "max_output_tokens": 65536,
   "name": "Gemini 4 Neon",
   "release_date": "2026-11-19",

@@ -1,15 +1,15 @@
 {
   "_generated_by": "registry.catalog",
   "aliases": [
-    "DeepSeek V4.1 Flash 10/17",
+    "DeepSeek V4.1 Flash 12/14",
     "infinite-small",
     "infinite:small:vision"
   ],
-  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "context_window": 524288,
-  "description": "An efficient near-Fable model with vision.",
-  "name": "DeepSeek V4.1 Flash 10/17",
-  "release_date": "2026-10-17",
+  "description": "An efficient reasoning model with vision and a 512K context window.",
+  "name": "DeepSeek V4.1 Flash 12/14",
+  "release_date": "2026-12-14",
   "slug": "infinite-small",
   "source_names": [
     "provider-models-api"

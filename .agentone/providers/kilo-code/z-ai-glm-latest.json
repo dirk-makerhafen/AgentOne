@@ -1,17 +1,276 @@
 {
   "_generated_by": "registry.catalog",
-  "catalog_updated_at": "2026-12-12T17:03:11Z",
-  "model": "z-ai-glm-latest",
-  "provider": "kilo-code",
-  "provider_model_id": "~z-ai/glm-latest",
-  "provider_model_ids": [
-    "~z-ai/glm-latest"
+  "alias_target": "z-ai/glm-5.3",
+  "api_bases": [
+    "https://api.kilo.ai/api/gateway",
+    "https://api.kilo.ai/api/gateway/v1/models"
   ],
+  "architecture": {
+    "input_modalities": [
+      "text"
+    ],
+    "modality": "text->text",
+    "output_modalities": [
+      "text"
+    ],
+    "tokenizer": "Router"
+  },
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "context_length": 1048576,
+  "created": 1787151053,
+  "generated_from": "free-candidates",
+  "inference_provider_ids": [
+    "akashml",
+    "alibaba",
+    "amazon-bedrock",
+    "baseten",
+    "cloudflare",
+    "cohere",
+    "coreweave",
+    "crusoe",
+    "decart",
+    "deepinfra",
+    "digitalocean",
+    "doubleword",
+    "featherless",
+    "fireworks",
+    "friendli",
+    "inceptron",
+    "inference-net",
+    "ionstream",
+    "makora",
+    "mistral",
+    "modal",
+    "modelrun",
+    "morph",
+    "nebius",
+    "nex-agi",
+    "novita",
+    "parasail",
+    "pearl-research",
+    "piris",
+    "reka",
+    "relace",
+    "runinfra",
+    "runware",
+    "sail-research",
+    "sambanova",
+    "scx-ai",
+    "siliconflow",
+    "streamlake",
+    "telnyx",
+    "tencent",
+    "tenstorrent",
+    "together",
+    "wafer",
+    "z-ai"
+  ],
+  "isFree": false,
+  "mayTrainOnYourPrompts": false,
+  "model": "z-ai-glm-latest",
+  "opencode": {
+    "reasoning_options": [
+      {
+        "type": "effort",
+        "values": [
+          "low",
+          "high",
+          "max"
+        ]
+      }
+    ],
+    "variants": {
+      "high": {
+        "reasoning": {
+          "effort": "high",
+          "enabled": true
+        }
+      },
+      "low": {
+        "reasoning": {
+          "effort": "low",
+          "enabled": true
+        }
+      },
+      "max": {
+        "reasoning": {
+          "effort": "max",
+          "enabled": true
+        }
+      }
+    }
+  },
+  "pricing": {
+    "completion": "0.000004400000",
+    "input_cache_read": "0.000000260000",
+    "prompt": "0.000001400000"
+  },
+  "provider": "kilo-code",
+  "provider_model_ids": [
+    "~z-ai/glm-latest:free"
+  ],
+  "raw": {
+    "provider-models-api": [
+      {
+        "alias_target": "z-ai/glm-5.3",
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Router"
+        },
+        "context_length": 1048576,
+        "created": 1787151053,
+        "description": "This model always redirects to the latest GLM model from Z.ai.\n\nThis alias currently points to Z.ai: GLM 5.3 (`z-ai/glm-5.3`).",
+        "expiration_date": null,
+        "id": "~z-ai/glm-latest:free",
+        "inference_provider_ids": [
+          "akashml",
+          "alibaba",
+          "amazon-bedrock",
+          "baseten",
+          "cloudflare",
+          "cohere",
+          "coreweave",
+          "crusoe",
+          "decart",
+          "deepinfra",
+          "digitalocean",
+          "doubleword",
+          "featherless",
+          "fireworks",
+          "friendli",
+          "inceptron",
+          "inference-net",
+          "ionstream",
+          "makora",
+          "mistral",
+          "modal",
+          "modelrun",
+          "morph",
+          "nebius",
+          "nex-agi",
+          "novita",
+          "parasail",
+          "pearl-research",
+          "piris",
+          "reka",
+          "relace",
+          "runinfra",
+          "runware",
+          "sail-research",
+          "sambanova",
+          "scx-ai",
+          "siliconflow",
+          "streamlake",
+          "telnyx",
+          "tencent",
+          "tenstorrent",
+          "together",
+          "wafer",
+          "z-ai"
+        ],
+        "isFree": false,
+        "mayTrainOnYourPrompts": false,
+        "name": "Z.ai: GLM Latest (free)",
+        "opencode": {
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ],
+          "variants": {
+            "high": {
+              "reasoning": {
+                "effort": "high",
+                "enabled": true
+              }
+            },
+            "low": {
+              "reasoning": {
+                "effort": "low",
+                "enabled": true
+              }
+            },
+            "max": {
+              "reasoning": {
+                "effort": "max",
+                "enabled": true
+              }
+            }
+          }
+        },
+        "per_request_limits": null,
+        "pricing": {
+          "completion": "0.000004400000",
+          "input_cache_read": "0.000000260000",
+          "prompt": "0.000001400000"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_p"
+        ],
+        "top_provider": {
+          "context_length": 1048576,
+          "is_moderated": false,
+          "max_completion_tokens": 943718
+        }
+      }
+    ]
+  },
   "sources": [
     {
       "provider": "kilo-code",
-      "raw_id": "~z-ai/glm-latest",
+      "raw_id": "~z-ai/glm-latest:free",
       "source": "provider-models-api"
     }
-  ]
+  ],
+  "supported_parameters": [
+    "frequency_penalty",
+    "include_reasoning",
+    "max_tokens",
+    "min_p",
+    "presence_penalty",
+    "reasoning",
+    "reasoning_effort",
+    "repetition_penalty",
+    "response_format",
+    "seed",
+    "stop",
+    "structured_outputs",
+    "temperature",
+    "tool_choice",
+    "tools",
+    "top_k",
+    "top_p"
+  ],
+  "top_provider": {
+    "context_length": 1048576,
+    "is_moderated": false,
+    "max_completion_tokens": 943718
+  }
 }

@@ -14,6 +14,7 @@
   "context_window": 1000000,
   "description": "Qwen3.8 Omni Flash is an omni-modal reasoning model from Alibaba, the first Qwen model built around agentic capabilities with native audio-video understanding. It is suited for audio-video analysis and summarization,...",
   "last_updated": "2026-09-17",
+  "leaderboard_rank_estimated": "~180",
   "max_output_tokens": 131072,
   "name": "Qwen: Qwen3.8 Omni Flash",
   "release_date": "2026-09-21",

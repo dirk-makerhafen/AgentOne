@@ -13,21 +13,6 @@
   "candidate_count": 8,
   "candidates": [
     {
-      "limits": {
-        "rpm": 5
-      },
-      "model": "flint",
-      "model_name": "Flint v1.0 (Kenari Free)",
-      "provider_model_id": "flint-v1-0:free",
-      "source_ids": [
-        "kenari-pricing",
-        "kenari-models-endpoint",
-        "kenari-model-changes"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-12-10"
-    },
-    {
       "conditions": "New account + API key; zero balance allowed, no top-up or subscription required; :free id costs Rp 0 under the shared new-account free limits (50/day, 5/min)",
       "limits": {
         "rpm": 5
@@ -73,6 +58,14 @@
       ],
       "verdict": "free",
       "verified": "2026-12-10"
+    },
+    {
+      "limits": {
+        "rpm": 5
+      },
+      "model": "lfm-3-1-7b",
+      "model_name": "LFM3 1.7B (kenari)",
+      "provider_model_id": "lfm-3-1-7b:free"
     },
     {
       "conditions": "New account + API key; zero balance allowed, no top-up or subscription required; :free id costs Rp 0 under the shared new-account free limits (50/day, 5/min)",
@@ -186,7 +179,7 @@
     }
   ],
   "reviewed_at": "2026-12-10",
-  "reviewed_count": 8,
+  "reviewed_count": 7,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -197,7 +190,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 7,
-    "rejected": 1
+    "free": 7
   }
 }

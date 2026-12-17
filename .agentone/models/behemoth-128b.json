@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "TheDrummer/Behemoth-128B-v3 (aihorde)",
+    "aphrodite/TheDrummer/Behemoth-128B-v3",
+    "behemoth-128b"
+  ],
+  "catalog_intelligence_rank": 160,
+  "catalog_size_label": "Community",
+  "catalog_speed_rank": 180,
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "context_window": 16384,
+  "generated_from": "free-candidates",
+  "name": "TheDrummer/Behemoth-128B-v3 (aihorde)",
+  "slug": "behemoth-128b",
+  "source_names": [
+    "freellmapi-catalog"
+  ],
+  "tool_call": false,
+  "variants": [
+    "aphrodite/TheDrummer/Behemoth-128B-v3"
+  ]
+}

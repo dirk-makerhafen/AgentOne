@@ -1,0 +1,25 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Eleven v4 Turbo",
+    "ElevenLabs: Eleven v4 Turbo",
+    "eleven",
+    "eleven-v4",
+    "eleven-v4-turbo",
+    "elevenlabs/eleven-v4-turbo"
+  ],
+  "canonical_id": "elevenlabs/eleven-v4-turbo",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "context_window": 10000,
+  "description": "Eleven v4 Turbo is the real-time variant of Eleven v4, released September 28, 2026 alongside it. It keeps v4's expressive audio tags and high-fidelity voice cloning across 90+ languages at a median latency of about 100 ms (excluding application and network time), and is ElevenLabs' recommended model for voice agents and interactive characters that need the most expressive real-time delivery. It is documented for the Text to Dialogue WebSocket rather than the Text to Speech WebSocket. Billed per input character at half the price of Eleven v4.",
+  "max_output_tokens": 4096,
+  "name": "ElevenLabs: Eleven v4 Turbo",
+  "release_date": "2026-09-28",
+  "slug": "eleven",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "eleven-v4-turbo"
+  ]
+}

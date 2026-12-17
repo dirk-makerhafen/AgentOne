@@ -2,12 +2,11 @@
   "_generated_by": "registry.catalog",
   "aliases": [
     "FLUX.1 Dev",
-    "black-forest-labs/FLUX-1-dev",
     "black-forest-labs/FLUX.1-dev",
     "flux-1-dev"
   ],
-  "canonical_id": "black-forest-labs/FLUX-1-dev",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "canonical_id": "black-forest-labs/FLUX.1-dev",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "name": "FLUX.1 Dev",
   "release_date": "2026-04-12",
   "slug": "flux-1-dev",

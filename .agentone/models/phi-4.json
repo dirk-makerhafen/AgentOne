@@ -6,6 +6,8 @@
   ],
   "canonical_id": "microsoft/phi-4",
   "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "leaderboard_id": "phi-4",
+  "leaderboard_rank": 425,
   "slug": "phi-4",
   "source_names": [
     "provider-models-api"

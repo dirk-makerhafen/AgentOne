@@ -2,6 +2,7 @@
   "_generated_by": "registry.catalog",
   "aliases": [
     "Gemini 4 Hydrogen",
+    "Gemini 4 Hydrogen (google)",
     "Gemini-4-Hydrogen",
     "Google: Gemini 4 Hydrogen",
     "Google: Gemini 4 Hydrogen (batch)",
@@ -18,19 +19,26 @@
     "vertex/gemini-4-hydrogen@us"
   ],
   "canonical_id": "google/gemini-4-hydrogen",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "catalog_intelligence_rank": 100,
+  "catalog_size_label": "Gateway",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "context_window": 1048576,
   "description": "Gemini 4 Hydrogen",
   "developer": "Google",
   "knowledge_cutoff": "2025-01-01",
   "last_updated": "2026-11-12",
+  "leaderboard_id": "gemini-4-hydrogen",
+  "leaderboard_rank": 7,
   "max_output_tokens": 65536,
-  "name": "Gemini 4 Hydrogen",
+  "name": "Gemini 4 Hydrogen (google)",
   "release_date": "2026-11-13",
   "slug": "gemini-4-hydrogen",
   "source_names": [
+    "freellmapi-catalog",
     "provider-models-api"
   ],
+  "tool_call": false,
   "variants": [
     "gemini-4-hydrogen-eu",
     "gemini-4-hydrogen-us"

@@ -1,0 +1,28 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "SSFM 2.1 (Typecast)",
+    "SSFM 3.0 (Typecast)",
+    "SSFM 3.1 (Typecast)",
+    "ssfm",
+    "ssfm-v21",
+    "ssfm-v30",
+    "ssfm-v31"
+  ],
+  "catalog_intelligence_rank": 220,
+  "catalog_size_label": "TTS",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "generated_from": "free-candidates",
+  "name": "SSFM 2.1 (Typecast)",
+  "slug": "ssfm",
+  "source_names": [
+    "freellmapi-catalog"
+  ],
+  "tool_call": false,
+  "variants": [
+    "ssfm-v21",
+    "ssfm-v30",
+    "ssfm-v31"
+  ]
+}

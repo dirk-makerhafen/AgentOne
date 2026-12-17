@@ -13,7 +13,6 @@
   "description": "OpenAI's o4-mini delivers fast, cost-efficient reasoning with exceptional performance for its size, particularly excelling in math (best-performing on AIME benchmarks), coding, and visual tasks.",
   "family": "o",
   "last_updated": "2026-01",
-  "leaderboard_id": "o4-mini-2025-04-16",
   "leaderboard_rank": 181,
   "max_output_tokens": 100000,
   "modalities": {

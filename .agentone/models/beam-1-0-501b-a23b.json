@@ -14,6 +14,8 @@
   "context_window": 1048576,
   "description": "Beam 1.0 is Reflection's open-weight reasoning model for coding and long-horizon agent work, a sparse Mixture-of-Experts model with 501B total and 23B active parameters and a 1M-token context window.",
   "knowledge_cutoff": "2026-06-30",
+  "leaderboard_id": "beam-1-0-501b-a23b",
+  "leaderboard_rank": 114,
   "max_output_tokens": 131072,
   "name": "Reflection: Beam 1.0 501B A23B",
   "release_date": "2026-10-16",

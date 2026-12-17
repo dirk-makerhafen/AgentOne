@@ -33,6 +33,8 @@
   },
   "knowledge_cutoff": "2025-08",
   "last_updated": "2025-08-25",
+  "leaderboard_id": "deepseek-v3-1",
+  "leaderboard_rank": 123,
   "max_output_tokens": 131000,
   "modalities": {
     "input": [

@@ -12,6 +12,8 @@
   "context_window": 1048576,
   "description": "Muse Spark 1.3 is Meta's natively multimodal reasoning model with a 1M token context window and text, image, video, audio, and PDF inputs, tuned for long-running agentic, multi-agent, and coding workflows; it needs roughly 20% fewer tool calls and 25% fewer tokens than Muse Spark 1.2, with native tool use and parallel tool calling.",
   "knowledge_cutoff": "2026-01-01",
+  "leaderboard_id": "muse-spark-1-3-max",
+  "leaderboard_rank": 14,
   "max_output_tokens": 131072,
   "name": "Muse Spark 1.3",
   "release_date": "2026-09-02",

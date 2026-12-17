@@ -1,20 +1,16 @@
 {
   "_generated_by": "registry.catalog",
   "aliases": [
-    "Doubao Seed 1.6",
-    "Doubao Seed 1.6 Thinking",
     "Doubao-Seed 1.6",
     "Doubao-Seed 1.6 Thinking",
     "doubao-seed-1-6",
-    "doubao-seed-1-6-250615",
     "doubao-seed-1-6-thinking",
-    "doubao-seed-1-6-thinking-250615",
     "doubao-seed-1-6-thinking-250715",
     "doubao-seed-1.6",
     "doubao-seed-1.6-thinking"
   ],
   "attachment": true,
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "context_window": 256000,
   "last_updated": "2025-07-15",
   "leaderboard_rank_estimated": "~240",
@@ -41,9 +37,7 @@
   "temperature": true,
   "tool_call": true,
   "variants": [
-    "doubao-seed-1-6-250615",
     "doubao-seed-1-6-thinking",
-    "doubao-seed-1-6-thinking-250615",
     "doubao-seed-1-6-thinking-250715"
   ]
 }

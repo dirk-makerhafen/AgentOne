@@ -1,15 +1,15 @@
 {
   "_generated_by": "registry.catalog",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "context_window": 262144,
   "model": "jev",
-  "name": "Jev",
+  "name": "Jev Preview",
   "provider": "llmgateway",
-  "provider_model_id": "jev",
+  "provider_model_id": "jev-preview",
   "provider_model_ids": [
+    "jev-preview",
     "jev",
-    "jev-latest",
-    "jev-preview"
+    "jev-latest"
   ],
   "sources": [
     {

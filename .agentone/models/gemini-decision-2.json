@@ -1,0 +1,21 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Gemini Decision 2",
+    "Google: Gemini Decision 2",
+    "gemini-decision-2",
+    "google/gemini-decision-2"
+  ],
+  "canonical_id": "google/gemini-decision-2",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "context_window": 262144,
+  "description": "Gemini Decision 2 is Google's second-generation model for the Decisions API (POST /v1beta/decisions). It evaluates typed questions over shared input (text, JSON, images, audio, video, and PDF documents) and returns calibrated probabilities instead of generated text, so output token usage is always 0. Each request carries shared `input` plus a map of up to 1,000 questions, each a yes/no (noul), choice, or score question, and returns one typed answer per question with a confidence value. Questions run in parallel against the shared input in one forward pass. Google reports a score of 79 on the Artificial Analysis Decision Index (13 points above Gemini Decision 1) and end-to-end API latency of 120 to 170 ms, with the largest gains in multi-step reasoning, 256K-token long-context tasks, rubric scoring, multilingual understanding, and multimodal tasks. The context window is 262,144 tokens. To migrate from Gemini Decision 1, change the model identifier to gemini-decision-2. Charged per input token, output is free, and shared input is billed once per request.",
+  "last_updated": "2026-12-15",
+  "max_output_tokens": 4096,
+  "name": "Google: Gemini Decision 2",
+  "release_date": "2026-12-15",
+  "slug": "gemini-decision-2",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

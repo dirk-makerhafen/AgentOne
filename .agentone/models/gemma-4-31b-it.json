@@ -36,7 +36,6 @@
   "description": "Gemma 4 31B IT",
   "developer": "Google",
   "knowledge_cutoff": "2025-01-01",
-  "leaderboard_id": "gemma-4-31b",
   "leaderboard_rank": 139,
   "max_output_tokens": 16384,
   "modalities": {

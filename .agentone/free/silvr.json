@@ -1,0 +1,54 @@
+{
+  "_generated_by": "registry.catalog",
+  "candidate_count": 7,
+  "candidates": [
+    {
+      "model": "deepseek-flash",
+      "model_name": "DeepSeek Flash (provider alias) (SilvR AI)",
+      "provider_model_id": "deepseek-flash"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "model_name": "DeepSeek V4 Pro (SilvR AI)",
+      "provider_model_id": "deepseek-v4-pro"
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "model_name": "Gemini 4 Hydrogen (SilvR AI)",
+      "provider_model_id": "gemini-4-hydrogen"
+    },
+    {
+      "model": "glm-5-3",
+      "model_name": "GLM 5.3 (SilvR AI)",
+      "provider_model_id": "glm-5-3"
+    },
+    {
+      "model": "gpt-oss-120b",
+      "model_name": "GPT-OSS 120B (SilvR AI)",
+      "provider_model_id": "gpt-oss-120b"
+    },
+    {
+      "model": "gpt-oss-20b",
+      "model_name": "GPT-OSS 20B (SilvR AI)",
+      "provider_model_id": "gpt-oss-20b"
+    },
+    {
+      "model": "qwen3-8-27b",
+      "model_name": "Qwen3.8 27B (SilvR AI)",
+      "provider_model_id": "qwen3-8-27b"
+    }
+  ],
+  "generated_from": "free-reviews",
+  "name": "silvr",
+  "provider": "silvr",
+  "reviewed_count": 0,
+  "schema_version": 1,
+  "sources": [
+    "awesome-free-llm-apis",
+    "freellmapi-catalog",
+    "opencode-live-models",
+    "opencode-models-api",
+    "provider-docs",
+    "provider-models-api"
+  ]
+}

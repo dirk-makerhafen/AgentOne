@@ -17,6 +17,8 @@
   "context_window": 500000,
   "description": "Grok 4.6, the latest frontier multimodal model from xAI with a 500K context window built for coding, agentic tasks, and knowledge work. Reasoning is disabled.",
   "knowledge_cutoff": "2026-02-01",
+  "leaderboard_id": "grok-4-6-high",
+  "leaderboard_rank": 99,
   "max_output_tokens": 32768,
   "name": "Grok 4.6",
   "release_date": "2026-08-12",

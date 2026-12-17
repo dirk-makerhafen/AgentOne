@@ -11,6 +11,8 @@
   "catalog_updated_at": "2026-12-12T16:22:22Z",
   "context_window": 1048576,
   "description": "Muse Spark 1.1 is Meta's first paid agentic reasoning model, accepting text, image, video, and PDF input and returning text, with a 1,048,576-token context window and 131,072 max output tokens. It thinks before it answers with reasoning tokens billed as output, actively manages and compacts its own context on long-running workflows, and exposes native tool calling, structured output, parallel tool calling, and built-in web search grounding with inline citations via the Responses API.",
+  "leaderboard_id": "muse-spark-1-1",
+  "leaderboard_rank": 26,
   "max_output_tokens": 131072,
   "name": "Meta: Muse Spark 1.1",
   "release_date": "2025-06-25",

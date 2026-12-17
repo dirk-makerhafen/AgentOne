@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "qwen4-35b-a3b-unc",
+  "provider": "nano-gpt",
+  "provider_model_id": "heabsy/qwen4-35b-a3b-unc-fast",
+  "provider_model_ids": [
+    "heabsy/qwen4-35b-a3b-unc-fast"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "heabsy/qwen4-35b-a3b-unc-fast",
+      "source": "provider-models-api"
+    }
+  ]
+}

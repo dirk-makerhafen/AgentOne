@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "happywan",
+  "provider": "moark",
+  "provider_model_id": "HappyWan",
+  "provider_model_ids": [
+    "HappyWan"
+  ],
+  "sources": [
+    {
+      "provider": "moark",
+      "raw_id": "HappyWan",
+      "source": "provider-models-api"
+    }
+  ]
+}

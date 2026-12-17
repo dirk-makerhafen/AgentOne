@@ -1,0 +1,28 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "cartesia"
+  ],
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "generated_from": "free-candidates",
+  "model_count": 3,
+  "name": "cartesia",
+  "slug": "cartesia",
+  "sources": [
+    {
+      "provider": "cartesia",
+      "raw_id": "sonic-3",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "cartesia",
+      "raw_id": "sonic-3.5",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "cartesia",
+      "raw_id": "sonic-3.6",
+      "source": "freellmapi-catalog"
+    }
+  ]
+}

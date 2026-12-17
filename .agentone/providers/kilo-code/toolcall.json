@@ -14,9 +14,9 @@
     ],
     "tokenizer": "Other"
   },
-  "catalog_updated_at": "2026-12-12T17:44:52Z",
-  "context_length": 1000000,
-  "created": 1796133865,
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "context_length": 100000,
+  "created": 1797356898,
   "generated_from": "free-candidates",
   "inference_provider_ids": [
     "scaledown"
@@ -31,10 +31,50 @@
   },
   "provider": "kilo-code",
   "provider_model_ids": [
+    "scaledown/toolcall-fast:free",
     "scaledown/toolcall:free"
   ],
   "raw": {
     "provider-models-api": [
+      {
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "context_length": 100000,
+        "created": 1797356898,
+        "description": "Toolcall-Fast is the same Constrained Decoding Model (CDM) as ScaleDown Toolcall, with input capped at 100k tokens so it responds with lower latency. It is constrained to the tools you...",
+        "expiration_date": null,
+        "id": "scaledown/toolcall-fast:free",
+        "inference_provider_ids": [
+          "scaledown"
+        ],
+        "isFree": true,
+        "mayTrainOnYourPrompts": true,
+        "name": "ScaleDown: Toolcall Fast (free)",
+        "opencode": {},
+        "per_request_limits": null,
+        "pricing": {
+          "completion": "0",
+          "discount": 0,
+          "prompt": "0"
+        },
+        "supported_parameters": [
+          "tool_choice",
+          "tools"
+        ],
+        "top_provider": {
+          "context_length": 100000,
+          "is_moderated": false,
+          "max_completion_tokens": 90000
+        }
+      },
       {
         "architecture": {
           "input_modalities": [
@@ -79,6 +119,11 @@
   "sources": [
     {
       "provider": "kilo-code",
+      "raw_id": "scaledown/toolcall-fast:free",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "kilo-code",
       "raw_id": "scaledown/toolcall:free",
       "source": "provider-models-api"
     }
@@ -88,8 +133,8 @@
     "tools"
   ],
   "top_provider": {
-    "context_length": 1000000,
+    "context_length": 100000,
     "is_moderated": false,
-    "max_completion_tokens": 900000
+    "max_completion_tokens": 90000
   }
 }

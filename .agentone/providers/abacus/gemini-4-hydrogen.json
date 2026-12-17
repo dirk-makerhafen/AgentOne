@@ -1,7 +1,8 @@
 {
   "_generated_by": "registry.catalog",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "model": "gemini-4-hydrogen",
+  "name": "Gemini 4 Hydrogen",
   "provider": "abacus",
   "provider_model_id": "gemini-4-hydrogen",
   "provider_model_ids": [

@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "MagicPath: Juice 1",
+    "juice-1",
+    "juice/juice-1"
+  ],
+  "canonical_id": "juice/juice-1",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "context_window": 32000,
+  "description": "Juice 1 is a design model from MagicPath. Given a prompt describing a page, and optionally up to four reference images such as screenshots or logos, it returns one complete...",
+  "max_output_tokens": 28800,
+  "name": "MagicPath: Juice 1",
+  "release_date": "2026-12-15",
+  "slug": "juice-1",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

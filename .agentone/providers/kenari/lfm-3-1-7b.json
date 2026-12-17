@@ -1,0 +1,68 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_enabled": true,
+  "catalog_quirks": [
+    {
+      "body": "50 successful free requests/day shared; 5 RPM; no top-up. Normal and streaming completion with exact reported model ID tested November 12, 2026. Tools and vision are not enabled without live capability tests. Reported identity is provider asserted, not independent weight attestation. https://kenari.id/en/docs/free-models",
+      "severity": "info",
+      "slug": "nov12-kenari-lfm-3-1-7b-free",
+      "title": "Shared renewable free access"
+    }
+  ],
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "generated_from": "free-candidates",
+  "model": "lfm-3-1-7b",
+  "provider": "kenari",
+  "provider_model_ids": [
+    "lfm-3-1-7b:free"
+  ],
+  "quota_label": "50 successful free requests/day shared; 5 RPM; no top-up",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": 262144,
+        "displayName": "LFM3 1.7B (kenari)",
+        "enabled": true,
+        "intelligenceRank": 100,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "modelId": "lfm-3-1-7b:free",
+        "monthlyTokenBudget": "50 successful free requests/day shared; 5 RPM; no top-up",
+        "platform": "kenari",
+        "premiumSince": "2026-11-12T13:25:44.788Z",
+        "quirks": [
+          {
+            "body": "50 successful free requests/day shared; 5 RPM; no top-up. Normal and streaming completion with exact reported model ID tested November 12, 2026. Tools and vision are not enabled without live capability tests. Reported identity is provider asserted, not independent weight attestation. https://kenari.id/en/docs/free-models",
+            "severity": "info",
+            "slug": "nov12-kenari-lfm-3-1-7b-free",
+            "title": "Shared renewable free access"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "50 successful free requests/day shared; 5 RPM; no top-up. Normal and streaming completion with exact reported model ID tested November 12, 2026. Tools and vision are not enabled without live capability tests. Reported identity is provider asserted, not independent weight attestation. https://kenari.id/en/docs/free-models",
+            "severity": "info",
+            "slug": "nov12-kenari-lfm-3-1-7b-free",
+            "title": "Shared renewable free access"
+          }
+        ],
+        "sizeLabel": "Gateway",
+        "speedRank": 10,
+        "supportsTools": false,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "kenari",
+      "raw_id": "lfm-3-1-7b:free",
+      "source": "freellmapi-catalog"
+    }
+  ]
+}

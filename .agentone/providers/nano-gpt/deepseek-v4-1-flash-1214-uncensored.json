@@ -1,0 +1,47 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "deepseek-v4-1-flash-1214-uncensored",
+  "provider": "nano-gpt",
+  "provider_model_id": "deepseek/deepseek-v4.1-flash-1214-uncensored",
+  "provider_model_ids": [
+    "deepseek/deepseek-v4.1-flash-1214-uncensored",
+    "deepseek/deepseek-v4.1-flash-1214-uncensored:thinking",
+    "openuncensored/deepseek-v4.1-flash-1214-uncensored",
+    "openuncensored/deepseek-v4.1-flash-1214-uncensored:thinking",
+    "dealignai/deepseek-v4.1-flash-1214-uncensored",
+    "dealignai/deepseek-v4.1-flash-1214-uncensored:thinking"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "dealignai/deepseek-v4.1-flash-1214-uncensored",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "dealignai/deepseek-v4.1-flash-1214-uncensored:thinking",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "deepseek/deepseek-v4.1-flash-1214-uncensored",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "deepseek/deepseek-v4.1-flash-1214-uncensored:thinking",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "openuncensored/deepseek-v4.1-flash-1214-uncensored",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "nano-gpt",
+      "raw_id": "openuncensored/deepseek-v4.1-flash-1214-uncensored:thinking",
+      "source": "provider-models-api"
+    }
+  ]
+}

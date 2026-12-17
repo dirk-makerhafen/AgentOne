@@ -21,6 +21,8 @@
   "developer": "Anthropic",
   "knowledge_cutoff": "2026-01-01",
   "last_updated": "2026-09-01",
+  "leaderboard_id": "claude-fable-5-1-max",
+  "leaderboard_rank": 6,
   "max_output_tokens": 128000,
   "name": "Claude Fable 5.1",
   "release_date": "2026-09-01",

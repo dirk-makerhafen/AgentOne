@@ -1,0 +1,158 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_enabled": true,
+  "catalog_quirks": [
+    {
+      "body": "15,000 credits/month shared; non-commercial output and attribution required. Live tested November 14, 2026. Requires app v0.16.29 or newer. WAV output only through the adapter. Voice names are parameters, not additional model rows. Standard OpenAI voice names map to a tested native voice. https://typecast.ai/pricing/api/",
+      "severity": "warning",
+      "slug": "nov14-typecast-ssfm-v21",
+      "title": "Free-plan usage conditions"
+    }
+  ],
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "generated_from": "free-candidates",
+  "model": "ssfm",
+  "provider": "typecast",
+  "provider_model_ids": [
+    "ssfm-v21",
+    "ssfm-v30",
+    "ssfm-v31"
+  ],
+  "quota_label": "15,000 credits/month shared; non-commercial output and attribution required",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": null,
+        "displayName": "SSFM 2.1 (Typecast)",
+        "enabled": true,
+        "intelligenceRank": 220,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "mediaNote": "15,000 credits/month shared; non-commercial output and attribution required. Live tested November 14, 2026. Requires app v0.16.29 or newer. WAV output only through the adapter. Voice names are parameters, not additional model rows. Standard OpenAI voice names map to a tested native voice. https://typecast.ai/pricing/api/",
+        "modality": "audio",
+        "modelId": "ssfm-v21",
+        "monthlyTokenBudget": "15,000 credits/month shared; non-commercial output and attribution required",
+        "platform": "typecast",
+        "premiumSince": "2026-11-14T10:41:18.307Z",
+        "quirks": [
+          {
+            "body": "15,000 credits/month shared; non-commercial output and attribution required. Live tested November 14, 2026. Requires app v0.16.29 or newer. WAV output only through the adapter. Voice names are parameters, not additional model rows. Standard OpenAI voice names map to a tested native voice. https://typecast.ai/pricing/api/",
+            "severity": "warning",
+            "slug": "nov14-typecast-ssfm-v21",
+            "title": "Free-plan usage conditions"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "15,000 credits/month shared; non-commercial output and attribution required. Live tested November 14, 2026. Requires app v0.16.29 or newer. WAV output only through the adapter. Voice names are parameters, not additional model rows. Standard OpenAI voice names map to a tested native voice. https://typecast.ai/pricing/api/",
+            "severity": "warning",
+            "slug": "nov14-typecast-ssfm-v21",
+            "title": "Free-plan usage conditions"
+          }
+        ],
+        "sizeLabel": "TTS",
+        "speedRank": 10,
+        "supportsTools": false,
+        "supportsVision": false
+      },
+      {
+        "contextWindow": null,
+        "displayName": "SSFM 3.0 (Typecast)",
+        "enabled": true,
+        "intelligenceRank": 220,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "mediaNote": "15,000 credits/month shared; non-commercial output and attribution required. Live tested November 14, 2026. Requires app v0.16.29 or newer. WAV output only through the adapter. Voice names are parameters, not additional model rows. Standard OpenAI voice names map to a tested native voice. https://typecast.ai/pricing/api/",
+        "modality": "audio",
+        "modelId": "ssfm-v30",
+        "monthlyTokenBudget": "15,000 credits/month shared; non-commercial output and attribution required",
+        "platform": "typecast",
+        "premiumSince": "2026-11-14T10:41:18.307Z",
+        "quirks": [
+          {
+            "body": "15,000 credits/month shared; non-commercial output and attribution required. Live tested November 14, 2026. Requires app v0.16.29 or newer. WAV output only through the adapter. Voice names are parameters, not additional model rows. Standard OpenAI voice names map to a tested native voice. https://typecast.ai/pricing/api/",
+            "severity": "warning",
+            "slug": "nov14-typecast-ssfm-v30",
+            "title": "Free-plan usage conditions"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "15,000 credits/month shared; non-commercial output and attribution required. Live tested November 14, 2026. Requires app v0.16.29 or newer. WAV output only through the adapter. Voice names are parameters, not additional model rows. Standard OpenAI voice names map to a tested native voice. https://typecast.ai/pricing/api/",
+            "severity": "warning",
+            "slug": "nov14-typecast-ssfm-v30",
+            "title": "Free-plan usage conditions"
+          }
+        ],
+        "sizeLabel": "TTS",
+        "speedRank": 10,
+        "supportsTools": false,
+        "supportsVision": false
+      },
+      {
+        "contextWindow": null,
+        "displayName": "SSFM 3.1 (Typecast)",
+        "enabled": true,
+        "intelligenceRank": 220,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "mediaNote": "15,000 credits/month shared; non-commercial output and attribution required. Live tested November 14, 2026. Requires app v0.16.29 or newer. WAV output only through the adapter. Voice names are parameters, not additional model rows. Standard OpenAI voice names map to a tested native voice. https://typecast.ai/pricing/api/",
+        "modality": "audio",
+        "modelId": "ssfm-v31",
+        "monthlyTokenBudget": "15,000 credits/month shared; non-commercial output and attribution required",
+        "platform": "typecast",
+        "premiumSince": "2026-11-14T10:41:18.307Z",
+        "quirks": [
+          {
+            "body": "15,000 credits/month shared; non-commercial output and attribution required. Live tested November 14, 2026. Requires app v0.16.29 or newer. WAV output only through the adapter. Voice names are parameters, not additional model rows. Standard OpenAI voice names map to a tested native voice. https://typecast.ai/pricing/api/",
+            "severity": "warning",
+            "slug": "nov14-typecast-ssfm-v31",
+            "title": "Free-plan usage conditions"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "15,000 credits/month shared; non-commercial output and attribution required. Live tested November 14, 2026. Requires app v0.16.29 or newer. WAV output only through the adapter. Voice names are parameters, not additional model rows. Standard OpenAI voice names map to a tested native voice. https://typecast.ai/pricing/api/",
+            "severity": "warning",
+            "slug": "nov14-typecast-ssfm-v31",
+            "title": "Free-plan usage conditions"
+          }
+        ],
+        "sizeLabel": "TTS",
+        "speedRank": 10,
+        "supportsTools": false,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "typecast",
+      "raw_id": "ssfm-v21",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "typecast",
+      "raw_id": "ssfm-v30",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "typecast",
+      "raw_id": "ssfm-v31",
+      "source": "freellmapi-catalog"
+    }
+  ]
+}

@@ -9,7 +9,7 @@
     "value": "https://api.groq.com/openai/v1",
     "verified": "2026-12-10"
   },
-  "candidate_count": 8,
+  "candidate_count": 9,
   "candidates": [
     {
       "model": "compound",
@@ -113,6 +113,11 @@
       ],
       "verdict": "free",
       "verified": "2026-12-10"
+    },
+    {
+      "model": "orpheus-arabic-saudi",
+      "model_name": "Orpheus Arabic Saudi",
+      "provider_model_id": "canopylabs/orpheus-arabic-saudi"
     },
     {
       "conditions": "Free Plan: listed in the Free Plan limits table on the Groq rate-limits page; account + API key required. Free-tier limits for this model: 10 RPM, 100 RPD, 1200 TPM, 3600 TPD. Rate limits apply at the organization level.",

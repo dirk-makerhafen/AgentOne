@@ -1,0 +1,34 @@
+{
+  "_generated_by": "registry.catalog",
+  "candidate_count": 3,
+  "candidates": [
+    {
+      "model": "sonic-3",
+      "model_name": "Sonic 3 (Cartesia)",
+      "provider_model_id": "sonic-3"
+    },
+    {
+      "model": "sonic-3-5",
+      "model_name": "Sonic 3.5 (Cartesia)",
+      "provider_model_id": "sonic-3.5"
+    },
+    {
+      "model": "sonic-3-6",
+      "model_name": "Sonic 3.6 (Cartesia)",
+      "provider_model_id": "sonic-3.6"
+    }
+  ],
+  "generated_from": "free-reviews",
+  "name": "cartesia",
+  "provider": "cartesia",
+  "reviewed_count": 0,
+  "schema_version": 1,
+  "sources": [
+    "awesome-free-llm-apis",
+    "freellmapi-catalog",
+    "opencode-live-models",
+    "opencode-models-api",
+    "provider-docs",
+    "provider-models-api"
+  ]
+}

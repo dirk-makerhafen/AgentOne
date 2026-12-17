@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "gpt-6-3-astra-germanywestcentral",
+  "provider": "requesty",
+  "provider_model_id": "azure/gpt-6.3-astra@germanywestcentral",
+  "provider_model_ids": [
+    "azure/gpt-6.3-astra@germanywestcentral"
+  ],
+  "sources": [
+    {
+      "provider": "requesty",
+      "raw_id": "azure/gpt-6.3-astra@germanywestcentral",
+      "source": "provider-models-api"
+    }
+  ]
+}

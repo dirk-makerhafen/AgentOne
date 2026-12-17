@@ -9,7 +9,7 @@
     "value": "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1",
     "verified": "2026-12-10"
   },
-  "candidate_count": 30,
+  "candidate_count": 28,
   "candidates": [
     {
       "conditions": "Workers Free plan; Cloudflare account + API token required; within shared free allocation of 10,000 Neurons/day at no charge (resets daily 00:00 UTC); exceeding allocation requires Workers Paid plan",
@@ -96,17 +96,6 @@
       "verified": "2026-12-10"
     },
     {
-      "model": "gemma-2b-it",
-      "model_name": "Gemma 2B IT LoRA (CF)",
-      "provider_model_id": "@cf/google/gemma-2b-it-lora",
-      "source_ids": [
-        "models",
-        "gemma-2b-it-lora"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-12-10"
-    },
-    {
       "conditions": "Workers Free plan; Cloudflare account + API token required; within shared free allocation of 10,000 Neurons/day at no charge (resets daily 00:00 UTC); exceeding allocation requires Workers Paid plan",
       "model": "gemma-4-26b-a4b-it",
       "model_name": "Gemma 4 26B-A4B it (CF)",
@@ -188,17 +177,6 @@
         "models"
       ],
       "verdict": "free",
-      "verified": "2026-12-10"
-    },
-    {
-      "model": "llama-3-2-3b",
-      "model_name": "Llama 3.2 3B (CF)",
-      "provider_model_id": "@cf/meta/llama-3.2-3b-instruct",
-      "source_ids": [
-        "models",
-        "llama-3.2-3b-instruct"
-      ],
-      "verdict": "rejected",
       "verified": "2026-12-10"
     },
     {
@@ -412,7 +390,7 @@
     }
   ],
   "reviewed_at": "2026-12-10",
-  "reviewed_count": 30,
+  "reviewed_count": 28,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -424,6 +402,6 @@
   ],
   "verdicts": {
     "free": 27,
-    "rejected": 3
+    "rejected": 1
   }
 }

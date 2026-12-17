@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "qwen-audio-3-1-tts-plus",
+  "provider": "zenmux",
+  "provider_model_id": "qwen/qwen-audio-3.1-tts-plus",
+  "provider_model_ids": [
+    "qwen/qwen-audio-3.1-tts-plus"
+  ],
+  "sources": [
+    {
+      "provider": "zenmux",
+      "raw_id": "qwen/qwen-audio-3.1-tts-plus",
+      "source": "provider-models-api"
+    }
+  ]
+}

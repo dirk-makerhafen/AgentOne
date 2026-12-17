@@ -16,6 +16,8 @@
   "context_window": 163840,
   "family": "deepseek",
   "last_updated": "2025-11-25",
+  "leaderboard_id": "deepseek-v3-0324",
+  "leaderboard_rank": 190,
   "max_output_tokens": 163840,
   "modalities": {
     "input": [

@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "openai/whisper-large-v3-turbo:free",
+    "whisper-large-v3",
+    "whisper-large-v3-turbo"
+  ],
+  "canonical_id": "openai/whisper-large-v3-turbo:free",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "developer": "OpenAI",
+  "slug": "whisper-large-v3",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "whisper-large-v3-turbo"
+  ]
+}

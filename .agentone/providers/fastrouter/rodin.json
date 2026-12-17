@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "rodin",
+  "provider": "fastrouter",
+  "provider_model_id": "hyper3d/rodin-v2.5-fast",
+  "provider_model_ids": [
+    "hyper3d/rodin-v2.5-fast"
+  ],
+  "sources": [
+    {
+      "provider": "fastrouter",
+      "raw_id": "hyper3d/rodin-v2.5-fast",
+      "source": "provider-models-api"
+    }
+  ]
+}

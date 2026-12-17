@@ -7,12 +7,13 @@
     "melious/clef",
     "sference/clef"
   ],
-  "canonical_id": "sference/clef",
-  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "canonical_id": "cloudflare/clef",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "context_window": 65536,
-  "description": "Clef is a 27B multimodal decision model that turns a state and a schema of typed questions into decisions. It reads the state as text, JSON, images, or video, and returns a probability for every allowed option of every question.",
+  "description": "Clef is Cloudflare's open-weight 27B multimodal decision model, a fine-tune of Qwen3.8-27B released October 1, 2026 under Apache 2.0. Given a state (text, JSON, or up to four images) and typed questions (yes/no, multiple choice, or ordinal score), it returns a calibrated probability for every allowed option of every question in a single forward pass, with no text generation. It answers up to 64 typed questions per request, is compatible with the TypeSafe Jev System One API, and does not explain its decisions. Images are read before the state, and the whole request body must stay under 13 MiB. It is served on DeepInfra at /v1/decisions (also /v1/systemone and /typesafe/v1/systemone). Charged per input token, output is free.",
+  "max_output_tokens": 4096,
   "name": "Cloudflare: Clef",
-  "release_date": "2026-10-05",
+  "release_date": "2026-10-01",
   "slug": "clef",
   "source_names": [
     "provider-models-api"

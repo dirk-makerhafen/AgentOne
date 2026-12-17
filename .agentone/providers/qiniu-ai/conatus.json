@@ -3,7 +3,7 @@
   "api_bases": [
     "https://api.qnaigc.com/v1/models"
   ],
-  "catalog_updated_at": "2026-12-12T17:44:52Z",
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
   "context_length": 1000000,
   "created": 1792800000,
   "generated_from": "free-candidates",

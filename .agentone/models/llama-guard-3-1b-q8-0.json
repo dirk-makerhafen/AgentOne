@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Llama-Guard-3-1B-Q8_0",
+    "llama-guard-3-1b-q8-0"
+  ],
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "context_window": 8192,
+  "slug": "llama-guard-3-1b-q8-0",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

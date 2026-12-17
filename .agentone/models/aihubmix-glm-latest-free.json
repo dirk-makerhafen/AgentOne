@@ -1,0 +1,12 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "aihubmix-glm-latest-free",
+    "glm-latest-free"
+  ],
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "slug": "aihubmix-glm-latest-free",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "doubao-seed-2-2",
+  "provider": "aihubmix",
+  "provider_model_id": "doubao-seed-2-2-turbo",
+  "provider_model_ids": [
+    "doubao-seed-2-2-turbo"
+  ],
+  "sources": [
+    {
+      "provider": "aihubmix",
+      "raw_id": "doubao-seed-2-2-turbo",
+      "source": "provider-models-api"
+    }
+  ]
+}

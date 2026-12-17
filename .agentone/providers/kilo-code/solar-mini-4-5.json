@@ -1,17 +1,199 @@
 {
   "_generated_by": "registry.catalog",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
-  "model": "solar-mini-4-5",
-  "provider": "kilo-code",
-  "provider_model_id": "upstage/solar-mini-4-5",
-  "provider_model_ids": [
-    "upstage/solar-mini-4-5"
+  "api_bases": [
+    "https://api.kilo.ai/api/gateway",
+    "https://api.kilo.ai/api/gateway/v1/models"
   ],
+  "architecture": {
+    "input_modalities": [
+      "text"
+    ],
+    "instruct_type": null,
+    "modality": "text->text",
+    "output_modalities": [
+      "text"
+    ],
+    "tokenizer": "Other"
+  },
+  "canonical_slug": "upstage/solar-mini-4-5-free",
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "context_length": 524288,
+  "created": 1756238927,
+  "generated_from": "free-candidates",
+  "inference_provider_ids": [
+    "upstage"
+  ],
+  "isCustomLlm": true,
+  "isFree": true,
+  "mayTrainOnYourPrompts": true,
+  "model": "solar-mini-4-5",
+  "opencode": {
+    "ai_sdk_provider": "openrouter",
+    "reasoning_options": [
+      {
+        "type": "effort",
+        "values": [
+          "none",
+          "low",
+          "medium",
+          "high"
+        ]
+      }
+    ],
+    "variants": {
+      "high": {
+        "reasoning": {
+          "effort": "high",
+          "enabled": true
+        }
+      },
+      "low": {
+        "reasoning": {
+          "effort": "low",
+          "enabled": true
+        }
+      },
+      "medium": {
+        "reasoning": {
+          "effort": "medium",
+          "enabled": true
+        }
+      },
+      "none": {
+        "reasoning": {
+          "effort": "none",
+          "enabled": false
+        }
+      }
+    }
+  },
+  "preferredIndex": 2,
+  "pricing": {
+    "completion": "0",
+    "image": "0",
+    "input_cache_read": "0",
+    "input_cache_write": "0",
+    "internal_reasoning": "0",
+    "prompt": "0",
+    "request": "0",
+    "web_search": "0"
+  },
+  "provider": "kilo-code",
+  "provider_model_ids": [
+    "upstage/solar-mini-4-5-free"
+  ],
+  "raw": {
+    "provider-models-api": [
+      {
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": null,
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "canonical_slug": "upstage/solar-mini-4-5-free",
+        "context_length": 524288,
+        "created": 1756238927,
+        "default_parameters": {},
+        "description": "Solar Mini 4.5 is Upstage's compact mixture-of-experts language model (34B total, 3B active parameters) with a 524K context window, provided free of charge by Upstage.",
+        "hugging_face_id": "",
+        "id": "upstage/solar-mini-4-5-free",
+        "inference_provider_ids": [
+          "upstage"
+        ],
+        "isCustomLlm": true,
+        "isFree": true,
+        "mayTrainOnYourPrompts": true,
+        "name": "Upstage: Solar Mini 4.5 (free)",
+        "opencode": {
+          "ai_sdk_provider": "openrouter",
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          ],
+          "variants": {
+            "high": {
+              "reasoning": {
+                "effort": "high",
+                "enabled": true
+              }
+            },
+            "low": {
+              "reasoning": {
+                "effort": "low",
+                "enabled": true
+              }
+            },
+            "medium": {
+              "reasoning": {
+                "effort": "medium",
+                "enabled": true
+              }
+            },
+            "none": {
+              "reasoning": {
+                "effort": "none",
+                "enabled": false
+              }
+            }
+          }
+        },
+        "per_request_limits": null,
+        "preferredIndex": 2,
+        "pricing": {
+          "completion": "0",
+          "image": "0",
+          "input_cache_read": "0",
+          "input_cache_write": "0",
+          "internal_reasoning": "0",
+          "prompt": "0",
+          "request": "0",
+          "web_search": "0"
+        },
+        "supported_parameters": [
+          "max_tokens",
+          "temperature",
+          "tools",
+          "reasoning",
+          "include_reasoning"
+        ],
+        "top_provider": {
+          "context_length": 524288,
+          "is_moderated": false,
+          "max_completion_tokens": 131072
+        }
+      }
+    ]
+  },
   "sources": [
     {
       "provider": "kilo-code",
-      "raw_id": "upstage/solar-mini-4-5",
+      "raw_id": "upstage/solar-mini-4-5-free",
       "source": "provider-models-api"
     }
-  ]
+  ],
+  "supported_parameters": [
+    "max_tokens",
+    "temperature",
+    "tools",
+    "reasoning",
+    "include_reasoning"
+  ],
+  "top_provider": {
+    "context_length": 524288,
+    "is_moderated": false,
+    "max_completion_tokens": 131072
+  }
 }

@@ -1,0 +1,90 @@
+{
+  "_generated_by": "registry.catalog",
+  "api_bases": [
+    "https://api.electronhub.ai/v1"
+  ],
+  "catalog_enabled": true,
+  "catalog_quirks": [
+    {
+      "body": "$0.25/week shared Free wallet. Shared provider allowance, not a separate grant for each model. Live tested November 16, 2026. Requires app v0.16.31 or newer. Generated and decoded a 1024x1024 image. Inline base64 output only; no provider asset URLs are fetched. https://docs.electronhub.ai/billing/credits",
+      "severity": "info",
+      "slug": "nov16-electronhub-flux-2-klein-base-4b",
+      "title": "Shared renewable free allowance"
+    }
+  ],
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "generated_from": "free-candidates",
+  "model": "flux-2-klein-base-4b",
+  "provider": "electronhub",
+  "provider_model_ids": [
+    "flux-2-klein-base-4b"
+  ],
+  "quota_label": "$0.25/week shared Free wallet",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": null,
+        "displayName": "FLUX.2 Klein Base 4B (ElectronHub)",
+        "enabled": true,
+        "intelligenceRank": 220,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "mediaNote": "$0.25/week shared Free wallet. Shared provider allowance, not a separate grant for each model. Live tested November 16, 2026. Requires app v0.16.31 or newer. Generated and decoded a 1024x1024 image. Inline base64 output only; no provider asset URLs are fetched. https://docs.electronhub.ai/billing/credits",
+        "modality": "image",
+        "modelId": "flux-2-klein-base-4b",
+        "monthlyTokenBudget": "$0.25/week shared Free wallet",
+        "platform": "electronhub",
+        "premiumSince": "2026-11-16T10:35:06.385Z",
+        "quirks": [
+          {
+            "body": "$0.25/week shared Free wallet. Shared provider allowance, not a separate grant for each model. Live tested November 16, 2026. Requires app v0.16.31 or newer. Generated and decoded a 1024x1024 image. Inline base64 output only; no provider asset URLs are fetched. https://docs.electronhub.ai/billing/credits",
+            "severity": "info",
+            "slug": "nov16-electronhub-flux-2-klein-base-4b",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "ElectronHub Free renews $0.25 each week (Sunday 21:00 UTC), shared across eligible non-premium models; unused weekly credit does not roll over. These are credit-backed routes, not the separate daily :free aliases. Paid top-ups are optional and not included in this allowance. Text inference was tested; other capability flags come from the provider roster.",
+            "severity": "info",
+            "slug": "electronhub-shared-weekly-credit",
+            "title": "Shared weekly free credits"
+          },
+          {
+            "body": "ElectronHub's zero-credit \":free\" aliases answered 403 \"To prevent abuse and high traffic on free models, phone verification is required\" on September 18, 2026. The ordinary ids this catalog carries are NOT affected and were re-tested working the same day, so the :free aliases are simply not worth adding. ElectronHub's recurring grant is $0.25 credited every Sunday at 21:00 UTC plus a separate daily Neutrino allowance.",
+            "severity": "info",
+            "slug": "electronhub-free-suffix-needs-phone",
+            "title": "The :free aliases need phone verification"
+          },
+          {
+            "body": "$0.25/week shared Free wallet. Shared provider allowance, not a separate grant for each model. Live tested November 16, 2026. Requires app v0.16.31 or newer. Generated and decoded a 1024x1024 image. Inline base64 output only; no provider asset URLs are fetched. https://docs.electronhub.ai/billing/credits",
+            "severity": "info",
+            "slug": "nov16-electronhub-flux-2-klein-base-4b",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "sizeLabel": "Image",
+        "speedRank": 20,
+        "supportsTools": false,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "electronhub",
+      "raw_id": "flux-2-klein-base-4b",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
+      "raw_id": "https://docs.electronhub.ai/guides/openai-sdks",
+      "source": "provider-docs"
+    }
+  ]
+}

@@ -1,16 +1,22 @@
 {
   "_generated_by": "registry.catalog",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "model": "recraft-v4-1-flash",
   "provider": "llmgateway",
-  "provider_model_id": "recraft-v4.1-flash",
+  "provider_model_id": "recraft-v4.1-flash-v2",
   "provider_model_ids": [
+    "recraft-v4.1-flash-v2",
     "recraft-v4.1-flash"
   ],
   "sources": [
     {
       "provider": "llmgateway",
       "raw_id": "recraft-v4.1-flash",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "llmgateway",
+      "raw_id": "recraft-v4.1-flash-v2",
       "source": "provider-models-api"
     }
   ]

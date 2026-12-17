@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Guardian 1 Decider",
+    "guardian-1-decider"
+  ],
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "context_window": 262144,
+  "description": "Perplexity's decision model for cybersecurity. Reads logs, agent sessions or untrusted content, including images, and returns calibrated yes/no, choice and score answers with probabilities instead of generated text. Served via the /v1/decisions endpoint.",
+  "name": "Guardian 1 Decider",
+  "release_date": "2026-12-15",
+  "slug": "guardian-1-decider",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

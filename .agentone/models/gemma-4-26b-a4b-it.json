@@ -34,7 +34,6 @@
   "context_window": 262144,
   "description": "Gemma 4 26B A4B IT",
   "developer": "Google",
-  "leaderboard_id": "gemma-4-26b-a4b",
   "leaderboard_rank": 198,
   "max_output_tokens": 235929,
   "modalities": {

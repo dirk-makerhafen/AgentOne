@@ -10,26 +10,23 @@
     "value": "https://api.inferbase.ai/v1",
     "verified": "2026-12-10"
   },
-  "candidate_count": 34,
+  "candidate_count": 36,
   "candidates": [
     {
       "limits": {
         "requests_per_month": 5000
       },
-      "model": "deepseek",
+      "model": "deepseek-v3-1",
       "model_name": "DeepSeek V3.1 FP4 (Inferbase)",
-      "provider_model_id": "deepseek-v3-1:fp4",
-      "source_ids": [
-        "pricing",
-        "billing",
-        "model-catalog",
-        "api-models",
-        "catalog-api",
-        "catalog-api-detail",
-        "compare-api"
-      ],
-      "verdict": "needs_followup",
-      "verified": "2026-12-10"
+      "provider_model_id": "deepseek-v3-1:fp4"
+    },
+    {
+      "limits": {
+        "requests_per_month": 5000
+      },
+      "model": "deepseek-v3-2",
+      "model_name": "DeepSeek V3.2 FP4 (Inferbase)",
+      "provider_model_id": "deepseek-v3-2:fp4"
     },
     {
       "limits": {
@@ -125,6 +122,14 @@
       ],
       "verdict": "needs_followup",
       "verified": "2026-12-10"
+    },
+    {
+      "limits": {
+        "requests_per_month": 5000
+      },
+      "model": "gemma-4-31b-it",
+      "model_name": "Gemma 4 31B IT (fp8) (inferbase)",
+      "provider_model_id": "google-gemma-4-31b-it:fp8"
     },
     {
       "limits": {
@@ -264,8 +269,8 @@
         "requests_per_month": 5000
       },
       "model": "llama-4-scout-17b-16e",
-      "model_name": "Llama 4 Scout 17B 16E Instruct (fp8) (Inferbase)",
-      "provider_model_id": "meta-llama-4-scout-17b-16e-instruct:fp8",
+      "model_name": "Llama 4 Scout 17B 16E Instruct (inferbase)",
+      "provider_model_id": "meta-llama-4-scout-17b-16e-instruct",
       "source_ids": [
         "pricing",
         "billing",
@@ -726,7 +731,7 @@
     }
   ],
   "reviewed_at": "2026-12-10",
-  "reviewed_count": 34,
+  "reviewed_count": 33,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -737,6 +742,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "needs_followup": 34
+    "needs_followup": 33
   }
 }

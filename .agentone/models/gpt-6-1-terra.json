@@ -26,6 +26,8 @@
   "description": "GPT-6.1 Terra from OpenAI is a cost-efficient mid-tier model for everyday reasoning, coding and agentic work, with a 1M context window.",
   "developer": "OpenAI",
   "knowledge_cutoff": "2026-06-01",
+  "leaderboard_id": "gpt-6-1-terra-max",
+  "leaderboard_rank": 112,
   "max_output_tokens": 128000,
   "name": "GPT-6.1 Terra",
   "release_date": "2026-09-27",

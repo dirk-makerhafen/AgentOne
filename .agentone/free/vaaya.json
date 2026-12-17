@@ -1,0 +1,75 @@
+{
+  "_generated_by": "registry.catalog",
+  "candidate_count": 8,
+  "candidates": [
+    {
+      "limits": {
+        "rpm": 30,
+        "tpd": 200000
+      },
+      "model": "deepseek-v4-flash",
+      "model_name": "deepseek/deepseek-v4-flash:free",
+      "provider_model_id": "deepseek/deepseek-v4-flash:free"
+    },
+    {
+      "limits": {
+        "rpm": 30,
+        "tpd": 200000
+      },
+      "model": "gemma-4-26b-a4b-it",
+      "model_name": "google/gemma-4-26b-a4b-it:free",
+      "provider_model_id": "google/gemma-4-26b-a4b-it:free"
+    },
+    {
+      "limits": {
+        "rpm": 30,
+        "tpd": 200000
+      },
+      "model": "gpt-oss-120b",
+      "model_name": "openai/gpt-oss-120b:free",
+      "provider_model_id": "openai/gpt-oss-120b:free"
+    },
+    {
+      "limits": {
+        "rpm": 30,
+        "tpd": 200000
+      },
+      "model": "gpt-oss-20b",
+      "model_name": "openai/gpt-oss-20b:free",
+      "provider_model_id": "openai/gpt-oss-20b:free"
+    },
+    {
+      "model": "kokoro",
+      "model_name": "kokoro",
+      "provider_model_id": "hexgrad/kokoro-82m:free"
+    },
+    {
+      "model": "openrouter-free",
+      "model_name": "openrouter-free",
+      "provider_model_id": "openrouter/free"
+    },
+    {
+      "model": "vaaya-free",
+      "model_name": "vaaya-free",
+      "provider_model_id": "vaaya/free"
+    },
+    {
+      "model": "whisper-large-v3",
+      "model_name": "whisper-large-v3",
+      "provider_model_id": "openai/whisper-large-v3-turbo:free"
+    }
+  ],
+  "generated_from": "free-reviews",
+  "name": "Vaaya",
+  "provider": "vaaya",
+  "reviewed_count": 0,
+  "schema_version": 1,
+  "sources": [
+    "awesome-free-llm-apis",
+    "freellmapi-catalog",
+    "opencode-live-models",
+    "opencode-models-api",
+    "provider-docs",
+    "provider-models-api"
+  ]
+}

@@ -29,6 +29,8 @@
   "developer": "OpenAI",
   "knowledge_cutoff": "2026-04-30",
   "last_updated": "2026-09-04",
+  "leaderboard_id": "gpt-6-astra-max",
+  "leaderboard_rank": 74,
   "max_output_tokens": 128000,
   "name": "GPT-6 Astra",
   "release_date": "2026-10-19",

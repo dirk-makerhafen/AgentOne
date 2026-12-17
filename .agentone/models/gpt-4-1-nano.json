@@ -3,12 +3,11 @@
   "aliases": [
     "OpenAI: GPT-4.1 Nano",
     "gpt-4-1-nano",
-    "gpt-4.1-nano",
     "openai/gpt-4.1-nano"
   ],
   "attachment": true,
   "canonical_id": "openai/gpt-4.1-nano",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "context_window": 1047576,
   "description": "For tasks that demand low latency, GPT‑4.1 nano is the fastest and cheapest model in the GPT-4.1 series. It delivers exceptional performance at a small size with its 1 million...",
   "last_updated": "2026-03-15",

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "obliteratus-kimi-k3-1-pro",
+  "provider": "venice",
+  "provider_model_id": "obliteratus-kimi-k3-1-pro",
+  "provider_model_ids": [
+    "obliteratus-kimi-k3-1-pro"
+  ],
+  "sources": [
+    {
+      "provider": "venice",
+      "raw_id": "obliteratus-kimi-k3-1-pro",
+      "source": "provider-models-api"
+    }
+  ]
+}

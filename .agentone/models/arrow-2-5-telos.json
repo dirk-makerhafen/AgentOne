@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Arrow 2.5 Telos",
+    "arrow-2-5-telos",
+    "quiverai/arrow-2.5-telos"
+  ],
+  "canonical_id": "quiverai/arrow-2.5-telos",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "context_window": 131072,
+  "description": "Higher-refinement variant of QuiverAI's preview Arrow 2.5 SVG generation model, generating, editing, vectorizing and animating SVGs, including icon generation and editing, from text, image or SVG input.",
+  "max_output_tokens": 125000,
+  "name": "Arrow 2.5 Telos",
+  "release_date": "2026-12-15",
+  "slug": "arrow-2-5-telos",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

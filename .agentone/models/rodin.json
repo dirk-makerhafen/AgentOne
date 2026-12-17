@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Hyper3D: Rodin 2.5 Fast",
+    "hyper3d/rodin-v2.5-fast",
+    "rodin",
+    "rodin-v2-5",
+    "rodin-v2-5-fast"
+  ],
+  "canonical_id": "hyper3d/rodin-v2.5-fast",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "description": "Rodin Gen-2.5 Fast by Hyper3D generates low-poly 3D models from up to five images for quick prototyping.",
+  "name": "Hyper3D: Rodin 2.5 Fast",
+  "release_date": "2026-12-03",
+  "slug": "rodin",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "rodin-v2-5-fast"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "_generated_by": "registry.catalog",
+  "api_bases": [
+    "https://vaaya.ai/api/llm/v1/models"
+  ],
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "created": 1796860800,
+  "generated_from": "free-candidates",
+  "model": "kokoro",
+  "object": "model",
+  "owned_by": "hexgrad",
+  "provider": "vaaya",
+  "provider_model_ids": [
+    "hexgrad/kokoro-82m:free"
+  ],
+  "raw": {
+    "provider-models-api": [
+      {
+        "created": 1796860800,
+        "id": "hexgrad/kokoro-82m:free",
+        "object": "model",
+        "owned_by": "hexgrad"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "provider": "vaaya",
+      "raw_id": "hexgrad/kokoro-82m:free",
+      "source": "provider-models-api"
+    }
+  ]
+}

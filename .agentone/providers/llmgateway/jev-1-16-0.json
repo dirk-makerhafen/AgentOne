@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "jev-1-16-0",
+  "provider": "llmgateway",
+  "provider_model_id": "jev-1.16.0",
+  "provider_model_ids": [
+    "jev-1.16.0"
+  ],
+  "sources": [
+    {
+      "provider": "llmgateway",
+      "raw_id": "jev-1.16.0",
+      "source": "provider-models-api"
+    }
+  ]
+}

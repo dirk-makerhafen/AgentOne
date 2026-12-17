@@ -14,23 +14,13 @@
   "candidate_count": 3,
   "candidates": [
     {
-      "conditions": "Free account + sk-bl- API key (Authorization: Bearer); no credit card, no prepaid balance/top-up and no minimum credit required. auto:free uses the server-configured free routing table (14 task tiers with primary plus fallbacks) and calls within the shared free quota cost $0 / no credits deducted. No-credit accounts: 10 RPM and 60 weighted units/day shared across all free models, reset 00:00 UTC, weighted by input length (short prompts cost 1 unit); credited accounts get 20 RPM / 120 units/day but credit is not a precondition. auto:free additionally enforces a parallel per-IP cap. Over quota without balance returns 429; funded accounts may switch to paid auto unless paid fallback is disabled (X-Free-Fallback: false).",
       "limits": {
         "rpd": 50,
         "rpm": 10
       },
-      "model": "auto",
+      "model": "bazaarlink-auto",
       "model_name": "BazaarLink Auto (free router)",
-      "notes": "Public GET /v1/models (HTTP 200, 2026-12-10) lists exact id auto:free, name 'Auto Router (free)', description 'Automatically routes to a free model. Always free, rate-limited.', pricing prompt 0 / completion 0. Resolved model is returned in the response body and X-Auto-Resolved-Model header and must not be hard-coded. Docs live auto:free table (2026-12-10) uses deepseek/deepseek-flash-free and deepseek/deepseek-v4-flash-0731free among enabled tiers; vision/image/video tiers were disabled. Top-level rpm/rpd are intentionally omitted: the quota is tiered by credit balance and measured in weighted units, not raw requests, so a single canonical rpm/rpd value would be misleading; concurrency 2 is the only unconditional numeric free-tier limit documented.",
-      "provider_model_id": "auto:free",
-      "source_ids": [
-        "free-page",
-        "docs",
-        "models-api",
-        "skill"
-      ],
-      "verdict": "free",
-      "verified": "2026-12-10"
+      "provider_model_id": "auto:free"
     },
     {
       "conditions": "Free account + sk-bl- API key (Authorization: Bearer); no credit card, no prepaid balance/top-up and no minimum credit required. Rate-limited standing free quota, shared across all free models: no-credit accounts 10 RPM and 60 weighted units/day, credited accounts 20 RPM / 120 units/day, reset 00:00 UTC, weighted by input length. Over quota without balance returns 429; with balance requests may continue at the paid listed rate unless X-Free-Fallback: false is sent.",
@@ -108,7 +98,7 @@
     }
   ],
   "reviewed_at": "2026-12-10",
-  "reviewed_count": 3,
+  "reviewed_count": 2,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -119,6 +109,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 3
+    "free": 2
   }
 }

@@ -1,17 +1,164 @@
 {
   "_generated_by": "registry.catalog",
-  "catalog_updated_at": "2026-12-12T17:03:11Z",
-  "model": "z-ai-glm-latest",
-  "provider": "openrouter",
-  "provider_model_id": "~z-ai/glm-latest",
-  "provider_model_ids": [
-    "~z-ai/glm-latest"
+  "alias_target": {
+    "name": "Z.ai: GLM 5.3",
+    "slug": "z-ai/glm-5.3"
+  },
+  "api_bases": [
+    "https://openrouter.ai/api/v1/models"
   ],
+  "architecture": {
+    "input_modalities": [
+      "text"
+    ],
+    "instruct_type": null,
+    "modality": "text->text",
+    "output_modalities": [
+      "text"
+    ],
+    "tokenizer": "Router"
+  },
+  "canonical_slug": "~z-ai/glm-latest",
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "context_length": 1048576,
+  "created": 1787151053,
+  "default_parameters": {
+    "temperature": 1,
+    "top_p": 0.95
+  },
+  "endpoints": [
+    "/api/v1/chat/completions",
+    "/api/v1/completions",
+    "/api/v1/messages",
+    "/api/v1/responses"
+  ],
+  "generated_from": "free-candidates",
+  "is_open_weight": false,
+  "links": {
+    "details": "/api/v1/models/~z-ai/glm-latest/endpoints"
+  },
+  "model": "z-ai-glm-latest",
+  "pricing": {
+    "completion": "0",
+    "prompt": "0"
+  },
+  "provider": "openrouter",
+  "provider_model_ids": [
+    "~z-ai/glm-latest:free"
+  ],
+  "raw": {
+    "provider-models-api": [
+      {
+        "alias_target": {
+          "name": "Z.ai: GLM 5.3",
+          "slug": "z-ai/glm-5.3"
+        },
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": null,
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Router"
+        },
+        "canonical_slug": "~z-ai/glm-latest",
+        "context_length": 1048576,
+        "created": 1787151053,
+        "default_parameters": {
+          "temperature": 1,
+          "top_p": 0.95
+        },
+        "description": "This model always redirects to the latest GLM model from Z.ai.",
+        "endpoints": [
+          "/api/v1/chat/completions",
+          "/api/v1/completions",
+          "/api/v1/messages",
+          "/api/v1/responses"
+        ],
+        "expiration_date": null,
+        "hugging_face_id": null,
+        "id": "~z-ai/glm-latest:free",
+        "is_open_weight": false,
+        "knowledge_cutoff": null,
+        "links": {
+          "details": "/api/v1/models/~z-ai/glm-latest/endpoints"
+        },
+        "name": "Z.ai: GLM Latest (free)",
+        "per_request_limits": null,
+        "pricing": {
+          "completion": "0",
+          "prompt": "0"
+        },
+        "reasoning": {
+          "default_effort": "max",
+          "default_enabled": true,
+          "mandatory": true,
+          "supported_efforts": [
+            "max",
+            "high",
+            "low"
+          ]
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_p"
+        ],
+        "supported_voices": null,
+        "top_provider": {
+          "context_length": 1048576,
+          "is_moderated": false,
+          "max_completion_tokens": 943718
+        }
+      }
+    ]
+  },
   "sources": [
     {
       "provider": "openrouter",
-      "raw_id": "~z-ai/glm-latest",
+      "raw_id": "~z-ai/glm-latest:free",
       "source": "provider-models-api"
     }
-  ]
+  ],
+  "supported_parameters": [
+    "frequency_penalty",
+    "include_reasoning",
+    "max_tokens",
+    "min_p",
+    "presence_penalty",
+    "reasoning",
+    "reasoning_effort",
+    "repetition_penalty",
+    "response_format",
+    "seed",
+    "stop",
+    "structured_outputs",
+    "temperature",
+    "tool_choice",
+    "tools",
+    "top_k",
+    "top_p"
+  ],
+  "top_provider": {
+    "context_length": 1048576,
+    "is_moderated": false,
+    "max_completion_tokens": 943718
+  }
 }

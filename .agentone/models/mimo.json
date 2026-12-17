@@ -6,14 +6,14 @@
     "deepinfra/XiaomiMiMo/MiMo-V2.5",
     "deepinfra/XiaomiMiMo/MiMo-V2.5:flex",
     "mimo",
-    "mimo-v2-5",
-    "xiaomi/mimo-v2.5",
-    "xiaomi/mimo-v2.5:thinking"
+    "mimo-v2-5"
   ],
   "canonical_id": "XiaomiMiMo/MiMo-V2.5",
-  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "context_window": 1048576,
   "description": "Xiaomi's natively omnimodal model accepting text, image, audio, and video inputs with a 1M context window for agentic and long-horizon reasoning",
+  "leaderboard_id": "mimo-v2-5",
+  "leaderboard_rank": 103,
   "name": "MiMo-V2.5",
   "release_date": "2026-04-24",
   "slug": "mimo",

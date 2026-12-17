@@ -70,7 +70,7 @@
       "gemini-3-flash-preview"
     ]
   },
-  "catalog_updated_at": "2026-12-12T17:44:52Z",
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
   "context_window": 1048576,
   "cost": {
     "cache_read": 0.05,

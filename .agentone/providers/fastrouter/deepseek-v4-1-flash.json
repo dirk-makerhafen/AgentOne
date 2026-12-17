@@ -1,12 +1,13 @@
 {
   "_generated_by": "registry.catalog",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "max_output_tokens": 131072,
   "model": "deepseek-v4-1-flash",
-  "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+  "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
   "provider": "fastrouter",
-  "provider_model_id": "deepseek/deepseek-v4.1-flash-1017",
+  "provider_model_id": "deepseek/deepseek-v4.1-flash-1214",
   "provider_model_ids": [
+    "deepseek/deepseek-v4.1-flash-1214",
     "deepseek/deepseek-v4.1-flash-1017",
     "deepseek/deepseek-v4.1-flash-abliterated",
     "deepseek/deepseek-v4.1-flash"
@@ -20,6 +21,11 @@
     {
       "provider": "fastrouter",
       "raw_id": "deepseek/deepseek-v4.1-flash-1017",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "fastrouter",
+      "raw_id": "deepseek/deepseek-v4.1-flash-1214",
       "source": "provider-models-api"
     },
     {

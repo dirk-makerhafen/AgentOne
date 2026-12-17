@@ -52,7 +52,7 @@
       "title": "Free plan caps this model at 0 requests per minute"
     }
   ],
-  "catalog_updated_at": "2026-12-12T17:44:52Z",
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
   "model": "mistral-code",
   "name": "Mistral Code",
   "provider": "mistral",

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "qwen4-35b-a3b",
+  "provider": "nvidia-nim",
+  "provider_model_id": "qwen/qwen4-35b-a3b",
+  "provider_model_ids": [
+    "qwen/qwen4-35b-a3b"
+  ],
+  "sources": [
+    {
+      "provider": "nvidia-nim",
+      "raw_id": "qwen/qwen4-35b-a3b",
+      "source": "provider-models-api"
+    }
+  ]
+}

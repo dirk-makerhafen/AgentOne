@@ -69,8 +69,8 @@
       "title": "Shared renewable free allowance"
     }
   ],
-  "catalog_updated_at": "2026-12-12T17:03:11Z",
-  "catalog_version": "2026.12.11.e9d0e7",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "catalog_version": "2026.12.16.d205b7",
   "category": "inference_provider",
   "country": "US",
   "description": "OpenAI-compatible aggregator exposing hundreds of models under one API; includes :free variants with account-wide daily caps (50 requests/day, or 1000 after a lifetime purchase of at least 10 credits) and 20 RPM. Paid usage is billed per token at upstream provider prices plus a 5.5% fee on credit purchases.",
@@ -81,7 +81,7 @@
   "flag": "🇺🇸",
   "footnote_ref": 4,
   "litellm_prefix": "openrouter",
-  "model_count": 299,
+  "model_count": 300,
   "name": "OpenRouter",
   "npm": "@openrouter/ai-sdk-provider",
   "research_sources": [

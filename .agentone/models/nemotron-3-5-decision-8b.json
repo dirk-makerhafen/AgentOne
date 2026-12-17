@@ -1,0 +1,13 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "nemotron-3-5-decision-8b",
+    "nvidia/nemotron-3.5-decision-8b"
+  ],
+  "canonical_id": "nvidia/nemotron-3.5-decision-8b",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "slug": "nemotron-3-5-decision-8b",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

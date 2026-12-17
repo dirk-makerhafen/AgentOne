@@ -10,7 +10,7 @@
     "value": "https://opencode.ai/inference/go/openai/v1",
     "verified": "2026-12-10"
   },
-  "candidate_count": 3,
+  "candidate_count": 2,
   "candidates": [
     {
       "conditions": "Token price $0 ('Free for a limited time', unlimited allowance on the Go pricing page), but only callable via the opencode-go endpoint with a Go API key: Go $10/month, Go Plus $40/month or Go Teams $20/member/month subscription plus billing details required; keys on workspaces without an active Go subscription return 403 'OpenCode Go subscription required'. The separate Zen free lane lists a different ID, iceman-free, under the opencode provider, not opencode-go.",
@@ -22,21 +22,6 @@
       "source_ids": [
         "go-docs",
         "go-console",
-        "go-models-endpoint",
-        "zen-docs"
-      ],
-      "verdict": "payment_gated",
-      "verified": "2026-12-10"
-    },
-    {
-      "conditions": "Token price $0 ('Free for a limited time') on the Go lane, but only callable via the opencode-go endpoint with a Go API key: Go $10/month, Go Plus $40/month or Go Teams $20/member/month subscription plus billing details required; keys on workspaces without an active Go subscription return 403 'OpenCode Go subscription required'. Availability is limited to regions permitted by Meta's Geographic Use Policy. The same model ID is also free on the separate Zen/Console lane (opencode provider, requires the OpenCode client), which is not this provider.",
-      "gate": "OpenCode Go subscription required",
-      "model": "muse-ember-1-1",
-      "model_name": "muse-ember-1-1",
-      "notes": "Served on the Go lane (models endpoint: cost 0, monthly_usage null, limited_regions=true, 30-day retention, no training). Not listed in the console/go included-models table fetched 2026-12-10, but present in the live Go models endpoint and Go docs privacy/limits sections. Payment-gated rather than free because task 03 excludes models free only under a paid subscription, and rather than rejected because the model is live behind that gate.",
-      "provider_model_id": "muse-ember-1.1-free",
-      "source_ids": [
-        "go-docs",
         "go-models-endpoint",
         "zen-docs"
       ],
@@ -90,7 +75,7 @@
     }
   ],
   "reviewed_at": "2026-12-10",
-  "reviewed_count": 3,
+  "reviewed_count": 2,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -101,6 +86,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "payment_gated": 3
+    "payment_gated": 2
   }
 }

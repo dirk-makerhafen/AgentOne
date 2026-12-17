@@ -30,6 +30,8 @@
   "description": "Claude Opus 4.7 from Anthropic is a highly capable AI model, focused on advanced coding, reasoning, and agentic tasks, with improved performance in multi-file code refactoring, debugging, and detail-oriented reasoning. It excels in tasks requiring long, complex reasoning chains, but is also expensive.",
   "developer": "Anthropic",
   "knowledge_cutoff": "2026-01-01",
+  "leaderboard_id": "claude-opus-4-7-high",
+  "leaderboard_rank": 17,
   "max_output_tokens": 128000,
   "name": "Claude Opus 4.7",
   "release_date": "2026-04-16",

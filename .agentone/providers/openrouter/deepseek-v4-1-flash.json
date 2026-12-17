@@ -1,12 +1,14 @@
 {
   "_generated_by": "registry.catalog",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
-  "max_output_tokens": 384000,
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "max_output_tokens": 393216,
   "model": "deepseek-v4-1-flash",
-  "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+  "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
   "provider": "openrouter",
-  "provider_model_id": "deepseek/deepseek-v4.1-flash-1017",
+  "provider_model_id": "deepseek/deepseek-v4.1-flash-1214",
   "provider_model_ids": [
+    "deepseek/deepseek-v4.1-flash-1214",
+    "deepseek/deepseek-v4.1-flash-1214:batch",
     "deepseek/deepseek-v4.1-flash-1017",
     "deepseek/deepseek-v4.1-flash-1017:batch",
     "deepseek/deepseek-v4.1-flash-1017:tee",
@@ -32,6 +34,16 @@
     {
       "provider": "openrouter",
       "raw_id": "deepseek/deepseek-v4.1-flash-1017:tee",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "openrouter",
+      "raw_id": "deepseek/deepseek-v4.1-flash-1214",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "openrouter",
+      "raw_id": "deepseek/deepseek-v4.1-flash-1214:batch",
       "source": "provider-models-api"
     },
     {

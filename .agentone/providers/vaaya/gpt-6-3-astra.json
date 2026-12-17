@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "gpt-6-3-astra",
+  "provider": "vaaya",
+  "provider_model_id": "openai/gpt-6.3-astra",
+  "provider_model_ids": [
+    "openai/gpt-6.3-astra"
+  ],
+  "sources": [
+    {
+      "provider": "vaaya",
+      "raw_id": "openai/gpt-6.3-astra",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,13 +1,12 @@
 {
   "_generated_by": "registry.catalog",
-  "catalog_updated_at": "2026-12-12T17:03:11Z",
-  "context_window": 163840,
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "cost": {
     "input": 0.27,
     "output": 0.41
   },
-  "max_output_tokens": 65536,
   "model": "deepseek-v3-2",
+  "name": "DeepSeek V3.2",
   "provider": "helicone",
   "provider_model_id": "deepseek-v3.2",
   "provider_model_ids": [

@@ -1,0 +1,29 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "music",
+  "provider": "fastrouter",
+  "provider_model_id": "elevenlabs/music-v2-5",
+  "provider_model_ids": [
+    "elevenlabs/music-v2-5",
+    "elevenlabs/music-v2",
+    "elevenlabs/music-v1"
+  ],
+  "sources": [
+    {
+      "provider": "fastrouter",
+      "raw_id": "elevenlabs/music-v1",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "fastrouter",
+      "raw_id": "elevenlabs/music-v2",
+      "source": "provider-models-api"
+    },
+    {
+      "provider": "fastrouter",
+      "raw_id": "elevenlabs/music-v2-5",
+      "source": "provider-models-api"
+    }
+  ]
+}

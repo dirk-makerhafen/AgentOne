@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "meshy",
+  "provider": "fastrouter",
+  "provider_model_id": "meshy/meshy-v7.1",
+  "provider_model_ids": [
+    "meshy/meshy-v7.1"
+  ],
+  "sources": [
+    {
+      "provider": "fastrouter",
+      "raw_id": "meshy/meshy-v7.1",
+      "source": "provider-models-api"
+    }
+  ]
+}

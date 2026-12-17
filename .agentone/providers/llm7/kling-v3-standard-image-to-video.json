@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "kling-v3-standard-image-to-video",
+  "provider": "llm7",
+  "provider_model_id": "kling-v3-standard-image-to-video",
+  "provider_model_ids": [
+    "kling-v3-standard-image-to-video"
+  ],
+  "sources": [
+    {
+      "provider": "llm7",
+      "raw_id": "kling-v3-standard-image-to-video",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ElevenLabs: Eleven v3 Conversational",
+    "eleven-v3-conversational",
+    "elevenlabs/eleven-v3-conversational"
+  ],
+  "canonical_id": "elevenlabs/eleven-v3-conversational",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "context_window": 5000,
+  "description": "Eleven v3 Conversational is the low-latency, real-time variant of Eleven v3, tuned for conversational voice agents, with expressive audio tags and 70+ languages. ElevenLabs lists its latency at about 165 ms (other pages say about 280 ms), excluding application and network time. It is documented for the Text to Dialogue WebSocket and was added to the agent text-to-speech models on February 9, 2026. Billed per input character at half the price of Eleven v3.",
+  "max_output_tokens": 4096,
+  "name": "ElevenLabs: Eleven v3 Conversational",
+  "release_date": "2026-02-09",
+  "slug": "eleven-v3-conversational",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

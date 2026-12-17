@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "FLUX.2 Klein Base 4B (ElectronHub)",
+    "flux-2-klein-base-4b"
+  ],
+  "catalog_intelligence_rank": 220,
+  "catalog_size_label": "Image",
+  "catalog_speed_rank": 20,
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "generated_from": "free-candidates",
+  "name": "FLUX.2 Klein Base 4B (ElectronHub)",
+  "slug": "flux-2-klein-base-4b",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-docs"
+  ],
+  "tool_call": false
+}

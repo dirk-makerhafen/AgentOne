@@ -1,8 +1,7 @@
 {
   "_generated_by": "registry.catalog",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "model": "beam-contributor",
-  "name": "Beam Contributor",
   "provider": "opencode-go",
   "provider_model_id": "beam-contributor",
   "provider_model_ids": [

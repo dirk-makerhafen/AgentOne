@@ -1,0 +1,70 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_enabled": true,
+  "catalog_quirks": [
+    {
+      "body": "10 shared free-model calls/day; video separately capped at five/day. Shared provider allowance, not a separate grant for each model. Live tested November 16, 2026. Requires app v0.16.31 or newer. Normal and streaming text tested; tools and vision are not advertised without separate capability tests. Provider-reported identity is not independent weight attestation. https://www.aiapi-pro.com/free/index.html",
+      "severity": "info",
+      "slug": "nov16-novai-glm-4-7-flash",
+      "title": "Shared renewable free allowance"
+    }
+  ],
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "context_window": 202000,
+  "generated_from": "free-candidates",
+  "model": "glm-4-7-flash",
+  "name": "GLM 4.7 Flash (NovAI)",
+  "provider": "novai",
+  "provider_model_ids": [
+    "glm-4.7-flash"
+  ],
+  "quota_label": "10 shared free-model calls/day; video separately capped at five/day",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": 202000,
+        "displayName": "GLM 4.7 Flash (NovAI)",
+        "enabled": true,
+        "intelligenceRank": 77,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "modelId": "glm-4.7-flash",
+        "monthlyTokenBudget": "10 shared free-model calls/day; video separately capped at five/day",
+        "platform": "novai",
+        "premiumSince": "2026-11-16T10:35:06.385Z",
+        "quirks": [
+          {
+            "body": "10 shared free-model calls/day; video separately capped at five/day. Shared provider allowance, not a separate grant for each model. Live tested November 16, 2026. Requires app v0.16.31 or newer. Normal and streaming text tested; tools and vision are not advertised without separate capability tests. Provider-reported identity is not independent weight attestation. https://www.aiapi-pro.com/free/index.html",
+            "severity": "info",
+            "slug": "nov16-novai-glm-4-7-flash",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "10 shared free-model calls/day; video separately capped at five/day. Shared provider allowance, not a separate grant for each model. Live tested November 16, 2026. Requires app v0.16.31 or newer. Normal and streaming text tested; tools and vision are not advertised without separate capability tests. Provider-reported identity is not independent weight attestation. https://www.aiapi-pro.com/free/index.html",
+            "severity": "info",
+            "slug": "nov16-novai-glm-4-7-flash",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "sizeLabel": "Large",
+        "speedRank": 11,
+        "supportsTools": false,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "novai",
+      "raw_id": "glm-4.7-flash",
+      "source": "freellmapi-catalog"
+    }
+  ]
+}

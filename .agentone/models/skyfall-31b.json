@@ -10,6 +10,7 @@
   "catalog_updated_at": "2026-12-12T16:22:22Z",
   "context_window": 65536,
   "description": "TheDrummer's 31B roleplay finetune of an upscaled Magistral Small: punchy narration, game-master and multi-character scenes, and it pushes back on god-modding. 64K context.",
+  "leaderboard_rank_estimated": "~510",
   "max_output_tokens": 16384,
   "name": "Skyfall-31B-v4.2",
   "release_date": "2026-11-25",

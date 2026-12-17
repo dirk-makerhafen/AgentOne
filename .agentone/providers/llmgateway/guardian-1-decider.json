@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "guardian-1-decider",
+  "provider": "llmgateway",
+  "provider_model_id": "guardian-1-decider",
+  "provider_model_ids": [
+    "guardian-1-decider"
+  ],
+  "sources": [
+    {
+      "provider": "llmgateway",
+      "raw_id": "guardian-1-decider",
+      "source": "provider-models-api"
+    }
+  ]
+}

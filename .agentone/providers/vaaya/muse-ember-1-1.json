@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "muse-ember-1-1",
+  "provider": "vaaya",
+  "provider_model_id": "meta/muse-ember-1.1",
+  "provider_model_ids": [
+    "meta/muse-ember-1.1"
+  ],
+  "sources": [
+    {
+      "provider": "vaaya",
+      "raw_id": "meta/muse-ember-1.1",
+      "source": "provider-models-api"
+    }
+  ]
+}

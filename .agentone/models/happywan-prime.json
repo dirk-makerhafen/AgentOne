@@ -3,11 +3,12 @@
   "aliases": [
     "Alibaba: HappyWan-Prime",
     "HappyWan Prime",
+    "HappyWan-Prime",
     "alibaba/happywan-prime",
     "happywan-prime"
   ],
   "canonical_id": "alibaba/happywan-prime",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "context_window": 20000,
   "description": "Fast version of Alibaba's all-in-one HappyWan video model for text-to-video, first/last-frame image-to-video, and reference-image video generation up to 45 seconds with optional synchronized audio.",
   "name": "HappyWan Prime",

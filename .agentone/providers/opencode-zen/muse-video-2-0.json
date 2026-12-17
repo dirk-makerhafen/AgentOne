@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "muse-video-2-0",
+  "provider": "opencode-zen",
+  "provider_model_id": "muse-video-2.0",
+  "provider_model_ids": [
+    "muse-video-2.0"
+  ],
+  "sources": [
+    {
+      "provider": "opencode-zen",
+      "raw_id": "muse-video-2.0",
+      "source": "provider-models-api"
+    }
+  ]
+}

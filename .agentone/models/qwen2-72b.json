@@ -8,6 +8,8 @@
   "canonical_id": "Qwen/Qwen2-72B-Instruct",
   "catalog_updated_at": "2026-12-12T16:22:22Z",
   "developer": "Alibaba Qwen",
+  "leaderboard_id": "qwen2-72b-instruct",
+  "leaderboard_rank": 330,
   "slug": "qwen2-72b",
   "source_names": [
     "provider-models-api"

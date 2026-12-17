@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "mimo-v2-5-tts",
+  "provider": "zenmux",
+  "provider_model_id": "xiaomi/mimo-v2.5-tts",
+  "provider_model_ids": [
+    "xiaomi/mimo-v2.5-tts"
+  ],
+  "sources": [
+    {
+      "provider": "zenmux",
+      "raw_id": "xiaomi/mimo-v2.5-tts",
+      "source": "provider-models-api"
+    }
+  ]
+}

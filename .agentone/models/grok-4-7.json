@@ -18,6 +18,8 @@
   "description": "Grok 4.7, the latest frontier multimodal reasoning model from xAI with a 500K context window built for coding, agentic tasks, and knowledge work. Reasoning is always on at the default effort.",
   "knowledge_cutoff": "2026-05-01",
   "last_updated": "2026-09-21",
+  "leaderboard_id": "grok-4-7",
+  "leaderboard_rank": 165,
   "max_output_tokens": 32768,
   "name": "Grok 4.7",
   "release_date": "2026-09-21",

@@ -1,0 +1,98 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_enabled": true,
+  "catalog_quirks": [
+    {
+      "body": "Ongoing community-provided free API; volunteer capacity, not monthly credits. Non-streaming completion and exact reported model ID tested November 12, 2026. The existing adapter emulates streaming. This is a community fine-tune/worker route, not a new foundation model; worker availability and queue delays vary. Reported identity is provider asserted, not independent weight attestation. https://aihorde.net/",
+      "severity": "warning",
+      "slug": "nov12-aihorde-koboldcpp-Llama-3-Lumimaid-8B-v0-1",
+      "title": "Volunteer-worker free route; availability varies"
+    }
+  ],
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "generated_from": "free-candidates",
+  "model": "llama-3-lumimaid-8b",
+  "provider": "ai-horde",
+  "provider_model_ids": [
+    "koboldcpp/Llama-3-Lumimaid-8B-v0.1"
+  ],
+  "quota_label": "Ongoing community-provided free API; volunteer capacity, not monthly credits",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": 8192,
+        "displayName": "Llama-3-Lumimaid-8B-v0.1 (aihorde)",
+        "enabled": true,
+        "intelligenceRank": 160,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "modelId": "koboldcpp/Llama-3-Lumimaid-8B-v0.1",
+        "monthlyTokenBudget": "Ongoing community-provided free API; volunteer capacity, not monthly credits",
+        "platform": "aihorde",
+        "premiumSince": "2026-11-12T13:25:44.788Z",
+        "quirks": [
+          {
+            "body": "Ongoing community-provided free API; volunteer capacity, not monthly credits. Non-streaming completion and exact reported model ID tested November 12, 2026. The existing adapter emulates streaming. This is a community fine-tune/worker route, not a new foundation model; worker availability and queue delays vary. Reported identity is provider asserted, not independent weight attestation. https://aihorde.net/",
+            "severity": "warning",
+            "slug": "nov12-aihorde-koboldcpp-Llama-3-Lumimaid-8B-v0-1",
+            "title": "Volunteer-worker free route; availability varies"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "AI Horde routes to volunteer-run workers through a priority queue, so latency is seconds to minutes, not the sub-second of hosted providers. The anonymous key 0000000000 runs at the lowest priority; register a free key at aihorde.net for higher priority. The provider uses a 120s timeout.",
+            "severity": "warning",
+            "slug": "aihorde-anon-slow",
+            "title": "Free volunteer queue, slow"
+          },
+          {
+            "body": "AI Horde's OpenAI-compatible proxy does not support function/tool calling. The provider drops tools, tool_choice and parallel_tool_calls so a tool-using request still completes as plain chat instead of failing.",
+            "severity": "info",
+            "slug": "aihorde-no-tools",
+            "title": "No tool calling"
+          },
+          {
+            "body": "The proxy returns usage as {\"kudos\": N} with no token counts, and rejects max_tokens below 16 and a non-array stop. The AIHordeProvider normalizes the request (floors max_tokens, wraps stop) and synthesizes prompt/completion token estimates so analytics and savings math aren't zero.",
+            "severity": "info",
+            "slug": "aihorde-usage-estimated",
+            "title": "Usage is kudos; tokens estimated"
+          },
+          {
+            "body": "Model availability changes as volunteer workers come and go, so a listed model can be temporarily unserved. The effective context window is set by the worker (often 4-8K), not the model's native maximum.",
+            "severity": "info",
+            "slug": "aihorde-roster-rotates",
+            "title": "Roster + context depend on online workers"
+          },
+          {
+            "body": "Output quality varies by worker and quantization, and some workers append template or instruction text after the answer. Best treated as free fallback capacity, not a primary model.",
+            "severity": "warning",
+            "slug": "aihorde-quality-uneven",
+            "title": "Uneven quality"
+          },
+          {
+            "body": "Ongoing community-provided free API; volunteer capacity, not monthly credits. Non-streaming completion and exact reported model ID tested November 12, 2026. The existing adapter emulates streaming. This is a community fine-tune/worker route, not a new foundation model; worker availability and queue delays vary. Reported identity is provider asserted, not independent weight attestation. https://aihorde.net/",
+            "severity": "warning",
+            "slug": "nov12-aihorde-koboldcpp-Llama-3-Lumimaid-8B-v0-1",
+            "title": "Volunteer-worker free route; availability varies"
+          }
+        ],
+        "sizeLabel": "Community",
+        "speedRank": 180,
+        "supportsTools": false,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "aihorde",
+      "raw_id": "koboldcpp/Llama-3-Lumimaid-8B-v0.1",
+      "source": "freellmapi-catalog"
+    }
+  ]
+}

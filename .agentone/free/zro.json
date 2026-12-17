@@ -1,0 +1,24 @@
+{
+  "_generated_by": "registry.catalog",
+  "candidate_count": 1,
+  "candidates": [
+    {
+      "model": "deepseek-v4-1-flash",
+      "model_name": "DeepSeek V4.1 Flash (Zro)",
+      "provider_model_id": "deepseek-v4.1-flash"
+    }
+  ],
+  "generated_from": "free-reviews",
+  "name": "zro",
+  "provider": "zro",
+  "reviewed_count": 0,
+  "schema_version": 1,
+  "sources": [
+    "awesome-free-llm-apis",
+    "freellmapi-catalog",
+    "opencode-live-models",
+    "opencode-models-api",
+    "provider-docs",
+    "provider-models-api"
+  ]
+}

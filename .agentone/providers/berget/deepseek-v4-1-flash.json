@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "deepseek-v4-1-flash",
+  "name": "DeepSeek-V4.1-Flash-1214",
+  "provider": "berget",
+  "provider_model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "provider_model_ids": [
+    "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+  ],
+  "sources": [
+    {
+      "provider": "berget",
+      "raw_id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "source": "provider-models-api"
+    }
+  ]
+}

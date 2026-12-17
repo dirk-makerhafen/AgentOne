@@ -23,6 +23,8 @@
   "developer": "Google",
   "knowledge_cutoff": "2025-01-01",
   "last_updated": "2026-11-10",
+  "leaderboard_id": "gemini-4-carbon-high",
+  "leaderboard_rank": 2,
   "max_output_tokens": 65536,
   "name": "Gemini 4 Carbon",
   "release_date": "2026-11-11",

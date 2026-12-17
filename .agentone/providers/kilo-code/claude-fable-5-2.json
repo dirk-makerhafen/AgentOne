@@ -1,23 +1,17 @@
 {
   "_generated_by": "registry.catalog",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "model": "claude-fable-5-2",
   "name": "Anthropic: Claude Fable 5.2 ($$$$)",
   "provider": "kilo-code",
   "provider_model_id": "anthropic/claude-fable-5.2",
   "provider_model_ids": [
-    "anthropic/claude-fable-5.2",
-    "anthropic/claude-fable-5.2-fast"
+    "anthropic/claude-fable-5.2"
   ],
   "sources": [
     {
       "provider": "kilo-code",
       "raw_id": "anthropic/claude-fable-5.2",
-      "source": "provider-models-api"
-    },
-    {
-      "provider": "kilo-code",
-      "raw_id": "anthropic/claude-fable-5.2-fast",
       "source": "provider-models-api"
     }
   ]

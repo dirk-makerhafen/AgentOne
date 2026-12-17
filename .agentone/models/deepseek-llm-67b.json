@@ -8,6 +8,8 @@
   "canonical_id": "deepseek-ai/deepseek-llm-67b-chat",
   "catalog_updated_at": "2026-12-12T16:22:22Z",
   "developer": "DeepSeek",
+  "leaderboard_id": "deepseek-llm-67b-chat",
+  "leaderboard_rank": 374,
   "slug": "deepseek-llm-67b",
   "source_names": [
     "provider-models-api"

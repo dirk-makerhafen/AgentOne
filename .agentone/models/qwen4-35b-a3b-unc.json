@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "heabsy/qwen4-35b-a3b-unc-fast",
+    "qwen4-35b-a3b-unc",
+    "qwen4-35b-a3b-unc-fast"
+  ],
+  "canonical_id": "heabsy/qwen4-35b-a3b-unc-fast",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "release_date": "2026-12-07",
+  "slug": "qwen4-35b-a3b-unc",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "qwen4-35b-a3b-unc-fast"
+  ]
+}

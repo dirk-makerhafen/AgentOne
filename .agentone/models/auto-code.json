@@ -7,9 +7,9 @@
     "openrouter/auto-code"
   ],
   "canonical_id": "openrouter/auto-code",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "context_window": 2000000,
-  "description": "Auto Code is OpenRouter’s router built specifically for coding agents and harnesses. It uses the same routing engine as the [Auto Router](https://openrouter.ai/openrouter/auto), with every request treated as part of an...",
+  "description": "Auto Code is OpenRouter’s router built specifically for coding agents and harnesses. Each request bills at the routed model's rate (API pricing shows -1). It uses the same routing engine...",
   "max_output_tokens": 128000,
   "name": "OpenRouter Auto Code",
   "release_date": "2026-11-05",

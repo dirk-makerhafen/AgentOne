@@ -16,6 +16,7 @@
   "description": "Nova 2 Lite is a fast, cost-effective reasoning model for everyday workloads that can process text, images, and videos to generate text. Nova 2 Lite demonstrates standout capabilities in processing...",
   "family": "nova-lite",
   "last_updated": "2026-03-15",
+  "leaderboard_id": "amazon-nova-2-lite",
   "leaderboard_rank": 217,
   "max_output_tokens": 65535,
   "modalities": {

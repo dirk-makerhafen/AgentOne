@@ -12,6 +12,8 @@
     "gpt-3.5-turbo-instruct"
   ],
   "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "leaderboard_id": "gpt-3-5-turbo-0125",
+  "leaderboard_rank": 363,
   "slug": "gpt-3-5",
   "source_names": [
     "provider-models-api"

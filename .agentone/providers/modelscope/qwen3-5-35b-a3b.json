@@ -22,7 +22,7 @@
       "Qwen/Qwen3.5-35B-A3B"
     ]
   },
-  "catalog_updated_at": "2026-12-12T17:44:52Z",
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
   "context_label": "256K",
   "context_window": 256000,
   "max_output_label": "—",

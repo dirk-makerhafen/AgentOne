@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "kimi-k3-1-pro-obliterated",
+  "provider": "nano-gpt",
+  "provider_model_id": "obliteratus/kimi-k3.1-pro-obliterated",
+  "provider_model_ids": [
+    "obliteratus/kimi-k3.1-pro-obliterated"
+  ],
+  "sources": [
+    {
+      "provider": "nano-gpt",
+      "raw_id": "obliteratus/kimi-k3.1-pro-obliterated",
+      "source": "provider-models-api"
+    }
+  ]
+}

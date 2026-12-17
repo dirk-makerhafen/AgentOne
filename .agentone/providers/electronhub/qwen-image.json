@@ -1,0 +1,91 @@
+{
+  "_generated_by": "registry.catalog",
+  "api_bases": [
+    "https://api.electronhub.ai/v1"
+  ],
+  "catalog_enabled": true,
+  "catalog_quirks": [
+    {
+      "body": "$0.25/week shared Free wallet. Shared allowance, not an additional grant per model. Live tested November 15, 2026. Requires app v0.16.30 or newer. Image generation returns inline base64; no provider-supplied image URLs are fetched. https://docs.electronhub.ai/billing/credits",
+      "severity": "info",
+      "slug": "nov15-electronhub-qwen-image-2512",
+      "title": "Shared renewable free allowance"
+    }
+  ],
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "generated_from": "free-candidates",
+  "model": "qwen-image",
+  "name": "Qwen Image 2512 (ElectronHub)",
+  "provider": "electronhub",
+  "provider_model_ids": [
+    "qwen-image-2512"
+  ],
+  "quota_label": "$0.25/week shared Free wallet",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": null,
+        "displayName": "Qwen Image 2512 (ElectronHub)",
+        "enabled": true,
+        "intelligenceRank": 220,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "mediaNote": "$0.25/week shared Free wallet. Shared allowance, not an additional grant per model. Live tested November 15, 2026. Requires app v0.16.30 or newer. Image generation returns inline base64; no provider-supplied image URLs are fetched. https://docs.electronhub.ai/billing/credits",
+        "modality": "image",
+        "modelId": "qwen-image-2512",
+        "monthlyTokenBudget": "$0.25/week shared Free wallet",
+        "platform": "electronhub",
+        "premiumSince": "2026-11-15T10:40:35.214Z",
+        "quirks": [
+          {
+            "body": "$0.25/week shared Free wallet. Shared allowance, not an additional grant per model. Live tested November 15, 2026. Requires app v0.16.30 or newer. Image generation returns inline base64; no provider-supplied image URLs are fetched. https://docs.electronhub.ai/billing/credits",
+            "severity": "info",
+            "slug": "nov15-electronhub-qwen-image-2512",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "ElectronHub Free renews $0.25 each week (Sunday 21:00 UTC), shared across eligible non-premium models; unused weekly credit does not roll over. These are credit-backed routes, not the separate daily :free aliases. Paid top-ups are optional and not included in this allowance. Text inference was tested; other capability flags come from the provider roster.",
+            "severity": "info",
+            "slug": "electronhub-shared-weekly-credit",
+            "title": "Shared weekly free credits"
+          },
+          {
+            "body": "ElectronHub's zero-credit \":free\" aliases answered 403 \"To prevent abuse and high traffic on free models, phone verification is required\" on September 18, 2026. The ordinary ids this catalog carries are NOT affected and were re-tested working the same day, so the :free aliases are simply not worth adding. ElectronHub's recurring grant is $0.25 credited every Sunday at 21:00 UTC plus a separate daily Neutrino allowance.",
+            "severity": "info",
+            "slug": "electronhub-free-suffix-needs-phone",
+            "title": "The :free aliases need phone verification"
+          },
+          {
+            "body": "$0.25/week shared Free wallet. Shared allowance, not an additional grant per model. Live tested November 15, 2026. Requires app v0.16.30 or newer. Image generation returns inline base64; no provider-supplied image URLs are fetched. https://docs.electronhub.ai/billing/credits",
+            "severity": "info",
+            "slug": "nov15-electronhub-qwen-image-2512",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "sizeLabel": "Image",
+        "speedRank": 220,
+        "supportsTools": false,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "electronhub",
+      "raw_id": "qwen-image-2512",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "electronhub",
+      "raw_id": "https://docs.electronhub.ai/guides/openai-sdks",
+      "source": "provider-docs"
+    }
+  ]
+}

@@ -10,12 +10,10 @@
     "inclusionai/ling-3.1-flash-1019",
     "ling-3-1-flash",
     "ling-3-1-flash-1019",
-    "ling-3-1-flash-abliterated",
-    "ling-3.1-flash",
-    "lyber/ling-3.1-flash-abliterated"
+    "ling-3.1-flash"
   ],
   "canonical_id": "inclusionai/ling-3.1-flash",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "context_window": 262144,
   "description": "Ling-3.1-flash is an upgraded native hybrid reasoning model (560B total, 25B active) with a 1M-token context window, built for complex real-world tasks.",
   "max_output_tokens": 131072,
@@ -26,7 +24,6 @@
     "provider-models-api"
   ],
   "variants": [
-    "ling-3-1-flash-1019",
-    "ling-3-1-flash-abliterated"
+    "ling-3-1-flash-1019"
   ]
 }

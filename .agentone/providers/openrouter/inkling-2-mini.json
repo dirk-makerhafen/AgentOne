@@ -1,8 +1,8 @@
 {
   "_generated_by": "registry.catalog",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "context_window": 1048576,
-  "max_output_tokens": 65536,
+  "max_output_tokens": 943718,
   "model": "inkling-2-mini",
   "provider": "openrouter",
   "provider_model_id": "thinkingmachines/inkling-2-mini",

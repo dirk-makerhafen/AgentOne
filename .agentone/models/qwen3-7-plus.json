@@ -18,6 +18,8 @@
   "context_window": 1000000,
   "description": "Qwen3.7-Plus is the cost-efficient model in Alibaba's Qwen3.7 series, taking text and image input with a 1M-token context window, hybrid reasoning and tool calling for chat, coding and agent workloads.",
   "last_updated": "2026-06-02",
+  "leaderboard_id": "qwen3-7-plus",
+  "leaderboard_rank": 53,
   "max_output_tokens": 131072,
   "name": "Qwen: Qwen3.7 Plus",
   "release_date": "2026-06-14",

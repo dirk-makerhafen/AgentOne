@@ -6,6 +6,8 @@
   ],
   "catalog_updated_at": "2026-12-12T17:03:11Z",
   "context_window": 8192,
+  "leaderboard_id": "aya-expanse-8b",
+  "leaderboard_rank": 339,
   "slug": "aya-expanse-8b",
   "source_names": [
     "provider-models-api"

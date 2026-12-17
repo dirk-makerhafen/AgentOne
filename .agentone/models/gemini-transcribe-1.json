@@ -4,9 +4,11 @@
     "Gemini Transcribe 1",
     "gemini-transcribe-1"
   ],
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "context_window": 1048576,
   "description": "Gemini Transcribe 1",
+  "last_updated": "2026-12-10",
+  "max_output_tokens": 262144,
   "name": "Gemini Transcribe 1",
   "release_date": "2026-12-10",
   "slug": "gemini-transcribe-1",

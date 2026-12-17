@@ -7,12 +7,10 @@
     "inclusionAI: Ling-3.2-Flash",
     "inclusionai/ling-3.2-flash",
     "ling-3-2-flash",
-    "ling-3-2-flash-abliterated",
-    "ling-3.2-flash",
-    "lyber/ling-3.2-flash-abliterated"
+    "ling-3.2-flash"
   ],
   "canonical_id": "inclusionAI/Ling-3.2-flash",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "context_window": 262144,
   "description": "Ling 3.2 Flash is a hybrid reasoning model from inclusionAI that accepts text and image input, with a 1M-token context window and up to 200 images per request. Thinking can...",
   "max_output_tokens": 235929,
@@ -21,8 +19,5 @@
   "slug": "ling-3-2-flash",
   "source_names": [
     "provider-models-api"
-  ],
-  "variants": [
-    "ling-3-2-flash-abliterated"
   ]
 }

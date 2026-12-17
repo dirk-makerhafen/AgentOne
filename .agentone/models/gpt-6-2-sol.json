@@ -26,6 +26,8 @@
   "developer": "OpenAI",
   "knowledge_cutoff": "2026-06-01",
   "last_updated": "2026-11-17",
+  "leaderboard_id": "gpt-6-2-sol-max",
+  "leaderboard_rank": 141,
   "max_output_tokens": 128000,
   "name": "GPT-6.2 Sol",
   "release_date": "2026-11-19",

@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Sonic 3",
+    "sonic-3"
+  ],
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "description": "Real-time text-to-speech model in 42 languages with volume, speed and emotion controls",
+  "last_updated": "2026-01-12",
+  "name": "Sonic 3",
+  "release_date": "2025-10-27",
+  "slug": "sonic-3",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

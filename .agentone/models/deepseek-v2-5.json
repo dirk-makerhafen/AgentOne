@@ -6,6 +6,8 @@
   ],
   "canonical_id": "deepseek-ai/DeepSeek-V2.5",
   "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "leaderboard_id": "deepseek-v2-5-1210",
+  "leaderboard_rank": 263,
   "slug": "deepseek-v2-5",
   "source_names": [
     "provider-models-api"

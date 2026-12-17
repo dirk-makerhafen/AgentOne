@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "arrow-2-5",
+  "provider": "kilo-code",
+  "provider_model_id": "quiverai/arrow-2.5",
+  "provider_model_ids": [
+    "quiverai/arrow-2.5"
+  ],
+  "sources": [
+    {
+      "provider": "kilo-code",
+      "raw_id": "quiverai/arrow-2.5",
+      "source": "provider-models-api"
+    }
+  ]
+}

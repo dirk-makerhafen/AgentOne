@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "max_output_tokens": 131072,
+  "model": "glm-5-4",
+  "name": "GLM 5.4",
+  "provider": "novita-ai",
+  "provider_model_id": "zai-org/glm-5.4",
+  "provider_model_ids": [
+    "zai-org/glm-5.4"
+  ],
+  "sources": [
+    {
+      "provider": "novita-ai",
+      "raw_id": "zai-org/glm-5.4",
+      "source": "provider-models-api"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "ElevenLabs: Eleven Music v1",
+    "ElevenLabs: Eleven Music v2",
+    "ElevenLabs: Eleven Music v2.5",
+    "elevenlabs/music-v1",
+    "elevenlabs/music-v2",
+    "elevenlabs/music-v2-5",
+    "music",
+    "music-v1",
+    "music-v2",
+    "music-v2-5"
+  ],
+  "canonical_id": "elevenlabs/music-v2-5",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "context_window": 4100,
+  "description": "Eleven Music v2.5 is ElevenLabs' most advanced music model, released September 11, 2026 as the default for prompted and reference generation in ElevenMusic. It improves audio quality, prompt adherence, and instrument realism over v2 while keeping the same workflows: prompt or composition-plan generation, audio reference, and inpainting. It composes songs of 3 seconds to 10 minutes with optional vocals, timestamps, waveform data, finetunes, instrumental-only mode, and C2PA signing. Section durations in a composition plan are always enforced, and output defaults to mp3_48000_192. Eleven Music v2 remains available alongside it.",
+  "max_output_tokens": 4096,
+  "name": "ElevenLabs: Eleven Music v2.5",
+  "release_date": "2026-09-11",
+  "slug": "music",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "music-v1",
+    "music-v2",
+    "music-v2-5"
+  ]
+}

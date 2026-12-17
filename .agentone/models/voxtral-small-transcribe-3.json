@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Voxtral Small Transcribe 3",
+    "voxtral-small-transcribe-3"
+  ],
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "description": "Mistral's flagship speech-to-text model for transcription, diarization and timestamps",
+  "last_updated": "2026-10-20",
+  "name": "Voxtral Small Transcribe 3",
+  "release_date": "2026-10-20",
+  "slug": "voxtral-small-transcribe-3",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

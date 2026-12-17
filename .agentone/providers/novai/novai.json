@@ -4,11 +4,11 @@
     "novai"
   ],
   "api_key_url": "https://aiapi-pro.com/dashboard",
-  "catalog_updated_at": "2026-12-06T22:39:32Z",
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
   "description": "OpenAI-compatible gateway to Chinese models with a standing free tier of five models, including GLM-4.6V Flash and CogView-3 Flash, at 10 free-model calls per day and 5 requests per minute. Free use needs only an email account and API key; no card, deposit or phone number.",
   "doc": "https://www.aiapi-pro.com/docs",
   "generated_from": "free-candidates",
-  "model_count": 3,
+  "model_count": 4,
   "name": "novai",
   "research_sources": [
     "https://www.aiapi-pro.com/free/index.html",
@@ -32,6 +32,11 @@
     {
       "provider": "novai",
       "raw_id": "glm-4.6v-flash",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "novai",
+      "raw_id": "glm-4.7-flash",
       "source": "freellmapi-catalog"
     }
   ],

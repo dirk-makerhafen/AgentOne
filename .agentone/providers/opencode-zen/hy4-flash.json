@@ -36,7 +36,7 @@
     "top_k": true,
     "top_p": true
   },
-  "catalog_updated_at": "2026-12-12T17:44:52Z",
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
   "cost": {
     "text": {
       "input": {
@@ -50,7 +50,7 @@
       }
     }
   },
-  "created": 1797097474,
+  "created": 1797491073,
   "generated_from": "free-candidates",
   "limit": {
     "context": 1048576,
@@ -113,7 +113,7 @@
             }
           }
         },
-        "created": 1797097470,
+        "created": 1797491069,
         "description": "Tencent's lower-cost Hy4 tier for everyday agent and productivity tasks, with image understanding and a 1M-token context window.",
         "family": "hy-flash-free",
         "id": "hy4-flash-free",
@@ -192,7 +192,7 @@
             }
           }
         },
-        "created": 1797097474,
+        "created": 1797491073,
         "description": "Tencent's lower-cost Hy4 tier for everyday agent and productivity tasks, with image understanding and a 1M-token context window.",
         "family": "hy-flash-free",
         "id": "hy4-flash-free",

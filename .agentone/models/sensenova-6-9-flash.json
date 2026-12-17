@@ -1,0 +1,15 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "sensenova-6-9-flash",
+    "sensenova/sensenova-6.9-flash"
+  ],
+  "canonical_id": "sensenova/sensenova-6.9-flash",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "context_window": 1000000,
+  "release_date": "2026-12-09",
+  "slug": "sensenova-6-9-flash",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

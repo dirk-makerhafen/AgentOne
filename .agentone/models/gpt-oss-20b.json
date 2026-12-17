@@ -3,7 +3,6 @@
   "aliases": [
     "@cf/openai/gpt-oss-20b",
     "GPT OSS 20B",
-    "GPT-OSS 20B (NV)",
     "GPT-OSS 20B TEE",
     "GPT-OSS-20B",
     "OpenAI: GPT OSS 20B",
@@ -25,10 +24,7 @@
   ],
   "attachment": false,
   "canonical_id": "openai/gpt-oss-20b",
-  "catalog_intelligence_rank": 89,
-  "catalog_size_label": "Medium",
-  "catalog_speed_rank": 6,
-  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "context_window": 131072,
   "description": "GPT-OSS-20B is a lightweight, efficient open-weight model optimized for low-latency, on-device, and edge deployments. With 21 billion parameters and a similar MoE structure as its larger sibling, it supports 128K token contexts while running comfortably on 16GB consumer hardware. It matches or beats o3-mini on standard tasks and excels in coding, math, and health-related reasoning. ",
   "developer": "OpenAI",
@@ -56,7 +52,6 @@
   "slug": "gpt-oss-20b",
   "source_names": [
     "awesome-free-llm-apis",
-    "freellmapi-catalog",
     "opencode-models-api",
     "provider-models-api"
   ],

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "azure/gpt-6.3-astra@germanywestcentral",
+    "gpt-6-3-astra-germanywestcentral"
+  ],
+  "canonical_id": "azure/gpt-6.3-astra@germanywestcentral",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "context_window": 1050000,
+  "description": "GPT-6.3 Astra is OpenAI's flagship reasoning model for complex coding, visual design, and professional work.",
+  "max_output_tokens": 128000,
+  "release_date": "2026-12-11",
+  "slug": "gpt-6-3-astra-germanywestcentral",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

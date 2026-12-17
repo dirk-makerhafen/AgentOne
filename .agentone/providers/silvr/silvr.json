@@ -1,0 +1,48 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "silvr"
+  ],
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "generated_from": "free-candidates",
+  "model_count": 7,
+  "name": "silvr",
+  "slug": "silvr",
+  "sources": [
+    {
+      "provider": "silvr",
+      "raw_id": "deepseek-flash",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "silvr",
+      "raw_id": "deepseek-v4-pro",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "silvr",
+      "raw_id": "gemini-4-hydrogen",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "silvr",
+      "raw_id": "glm-5-3",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "silvr",
+      "raw_id": "gpt-oss-120b",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "silvr",
+      "raw_id": "gpt-oss-20b",
+      "source": "freellmapi-catalog"
+    },
+    {
+      "provider": "silvr",
+      "raw_id": "qwen3-8-27b",
+      "source": "freellmapi-catalog"
+    }
+  ]
+}

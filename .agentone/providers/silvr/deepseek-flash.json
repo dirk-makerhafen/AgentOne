@@ -1,0 +1,68 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_enabled": true,
+  "catalog_quirks": [
+    {
+      "body": "$3.50/day shared account allowance. Shared provider allowance, not a separate grant for each model. Live tested November 16, 2026. Normal and streaming text tested; tools and vision are not advertised without separate capability tests. Provider-reported identity is not independent weight attestation. This is the listed DeepSeek Flash alias; a separate unlisted DeepSeek V4.1 alias is not added. https://silvrai.net/free",
+      "severity": "info",
+      "slug": "nov16-silvr-deepseek-flash",
+      "title": "Shared renewable free allowance"
+    }
+  ],
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "generated_from": "free-candidates",
+  "model": "deepseek-flash",
+  "provider": "silvr",
+  "provider_model_ids": [
+    "deepseek-flash"
+  ],
+  "quota_label": "$3.50/day shared account allowance",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": 1000000,
+        "displayName": "DeepSeek Flash (provider alias) (SilvR AI)",
+        "enabled": true,
+        "intelligenceRank": 220,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "modelId": "deepseek-flash",
+        "monthlyTokenBudget": "$3.50/day shared account allowance",
+        "platform": "silvr",
+        "premiumSince": "2026-11-16T10:35:06.385Z",
+        "quirks": [
+          {
+            "body": "$3.50/day shared account allowance. Shared provider allowance, not a separate grant for each model. Live tested November 16, 2026. Normal and streaming text tested; tools and vision are not advertised without separate capability tests. Provider-reported identity is not independent weight attestation. This is the listed DeepSeek Flash alias; a separate unlisted DeepSeek V4.1 alias is not added. https://silvrai.net/free",
+            "severity": "info",
+            "slug": "nov16-silvr-deepseek-flash",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "$3.50/day shared account allowance. Shared provider allowance, not a separate grant for each model. Live tested November 16, 2026. Normal and streaming text tested; tools and vision are not advertised without separate capability tests. Provider-reported identity is not independent weight attestation. This is the listed DeepSeek Flash alias; a separate unlisted DeepSeek V4.1 alias is not added. https://silvrai.net/free",
+            "severity": "info",
+            "slug": "nov16-silvr-deepseek-flash",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "sizeLabel": "Gateway",
+        "speedRank": 20,
+        "supportsTools": false,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "silvr",
+      "raw_id": "deepseek-flash",
+      "source": "freellmapi-catalog"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_enabled": true,
+  "catalog_quirks": [
+    {
+      "body": "20,000 credits/month shared across TTS and STT; commercial license is on paid Pro. Live tested November 14, 2026. Requires app v0.16.29 or newer. WAV output only through the adapter. Voice names are parameters, not additional model rows. Standard OpenAI voice names map to a tested native voice. https://www.cartesia.ai/pricing",
+      "severity": "warning",
+      "slug": "nov14-cartesia-sonic-3-5",
+      "title": "Free-plan usage conditions"
+    }
+  ],
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "generated_from": "free-candidates",
+  "model": "sonic-3-5",
+  "provider": "cartesia",
+  "provider_model_ids": [
+    "sonic-3.5"
+  ],
+  "quota_label": "20,000 credits/month shared across TTS and STT; commercial license is on paid Pro",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": null,
+        "displayName": "Sonic 3.5 (Cartesia)",
+        "enabled": true,
+        "intelligenceRank": 220,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "mediaNote": "20,000 credits/month shared across TTS and STT; commercial license is on paid Pro. Live tested November 14, 2026. Requires app v0.16.29 or newer. WAV output only through the adapter. Voice names are parameters, not additional model rows. Standard OpenAI voice names map to a tested native voice. https://www.cartesia.ai/pricing",
+        "modality": "audio",
+        "modelId": "sonic-3.5",
+        "monthlyTokenBudget": "20,000 credits/month shared across TTS and STT; commercial license is on paid Pro",
+        "platform": "cartesia",
+        "premiumSince": "2026-11-14T10:41:18.307Z",
+        "quirks": [
+          {
+            "body": "20,000 credits/month shared across TTS and STT; commercial license is on paid Pro. Live tested November 14, 2026. Requires app v0.16.29 or newer. WAV output only through the adapter. Voice names are parameters, not additional model rows. Standard OpenAI voice names map to a tested native voice. https://www.cartesia.ai/pricing",
+            "severity": "warning",
+            "slug": "nov14-cartesia-sonic-3-5",
+            "title": "Free-plan usage conditions"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "20,000 credits/month shared across TTS and STT; commercial license is on paid Pro. Live tested November 14, 2026. Requires app v0.16.29 or newer. WAV output only through the adapter. Voice names are parameters, not additional model rows. Standard OpenAI voice names map to a tested native voice. https://www.cartesia.ai/pricing",
+            "severity": "warning",
+            "slug": "nov14-cartesia-sonic-3-5",
+            "title": "Free-plan usage conditions"
+          }
+        ],
+        "sizeLabel": "TTS",
+        "speedRank": 10,
+        "supportsTools": false,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "cartesia",
+      "raw_id": "sonic-3.5",
+      "source": "freellmapi-catalog"
+    }
+  ]
+}

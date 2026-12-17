@@ -48,7 +48,7 @@
     "top_k": true,
     "top_p": true
   },
-  "catalog_updated_at": "2026-12-12T17:44:52Z",
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
   "context_window": 200000,
   "cost": {
     "text": {
@@ -63,7 +63,7 @@
       }
     }
   },
-  "created": 1797097474,
+  "created": 1797491073,
   "generated_from": "free-candidates",
   "knowledge": "2025-05",
   "limit": {
@@ -72,7 +72,7 @@
   },
   "max_output_tokens": 32000,
   "model": "deepseek-v4-1-flash",
-  "name": "DeepSeek V4.1 Flash Free",
+  "name": "DeepSeek V4.1 Flash 1214 Free",
   "object": "model",
   "owned_by": "opencode",
   "provider": "opencode-zen",
@@ -106,7 +106,7 @@
             }
           }
         },
-        "canonical_id": "deepseek/deepseek-v4.1-flash-1017",
+        "canonical_id": "deepseek/deepseek-v4.1-flash-1214",
         "capabilities": {
           "effort_updates": false,
           "reasoning": {
@@ -140,12 +140,12 @@
             }
           }
         },
-        "created": 1797097470,
-        "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
+        "created": 1797491069,
+        "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
         "family": "deepseek-flash-free",
         "id": "deepseek-v4.1-flash-free",
         "knowledge": "2025-05",
-        "last_updated": "2026-10-17",
+        "last_updated": "2026-12-14",
         "limit": {
           "context": 200000,
           "output": 32000
@@ -162,12 +162,12 @@
             "text"
           ]
         },
-        "name": "DeepSeek V4.1 Flash Free",
+        "name": "DeepSeek V4.1 Flash 1214 Free",
         "object": "model",
         "open_weights": true,
         "owned_by": "opencode",
         "recommended_api": "chat-completions",
-        "release_date": "2026-10-17",
+        "release_date": "2026-12-14",
         "type": "chat"
       }
     ],
@@ -197,7 +197,7 @@
             }
           }
         },
-        "canonical_id": "deepseek/deepseek-v4.1-flash-1017",
+        "canonical_id": "deepseek/deepseek-v4.1-flash-1214",
         "capabilities": {
           "effort_updates": false,
           "reasoning": {
@@ -231,12 +231,12 @@
             }
           }
         },
-        "created": 1797097474,
-        "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
+        "created": 1797491073,
+        "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
         "family": "deepseek-flash-free",
         "id": "deepseek-v4.1-flash-free",
         "knowledge": "2025-05",
-        "last_updated": "2026-10-17",
+        "last_updated": "2026-12-14",
         "limit": {
           "context": 200000,
           "output": 32000
@@ -253,12 +253,12 @@
             "text"
           ]
         },
-        "name": "DeepSeek V4.1 Flash Free",
+        "name": "DeepSeek V4.1 Flash 1214 Free",
         "object": "model",
         "open_weights": true,
         "owned_by": "opencode",
         "recommended_api": "chat-completions",
-        "release_date": "2026-10-17",
+        "release_date": "2026-12-14",
         "type": "chat"
       }
     ]

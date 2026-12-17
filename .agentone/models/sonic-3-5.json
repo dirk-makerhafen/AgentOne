@@ -1,0 +1,22 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Sonic 3.5 (Cartesia)",
+    "sonic-3-5",
+    "sonic-3.5"
+  ],
+  "catalog_intelligence_rank": 220,
+  "catalog_size_label": "TTS",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "generated_from": "free-candidates",
+  "name": "Sonic 3.5 (Cartesia)",
+  "slug": "sonic-3-5",
+  "source_names": [
+    "freellmapi-catalog"
+  ],
+  "tool_call": false,
+  "variants": [
+    "sonic-3.5"
+  ]
+}

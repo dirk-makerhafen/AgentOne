@@ -9,7 +9,7 @@
     "value": "https://aihubmix.com/v1",
     "verified": "2026-12-06"
   },
-  "candidate_count": 43,
+  "candidate_count": 41,
   "candidates": [
     {
       "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
@@ -26,6 +26,11 @@
       ],
       "verdict": "payment_gated",
       "verified": "2026-12-06"
+    },
+    {
+      "model": "aihubmix-glm-latest-free",
+      "model_name": "aihubmix-glm-latest-free",
+      "provider_model_id": "glm-latest-free"
     },
     {
       "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
@@ -144,22 +149,6 @@
       "model": "coding-glm-5-4",
       "model_name": "coding-glm-5-4",
       "provider_model_id": "coding-glm-5.4-free",
-      "source_ids": [
-        "free-models"
-      ],
-      "verdict": "payment_gated",
-      "verified": "2026-12-06"
-    },
-    {
-      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
-      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
-      "limits": {
-        "rpd": 100,
-        "rpm": 10
-      },
-      "model": "coding-kimi-k3",
-      "model_name": "coding-kimi-k3",
-      "provider_model_id": "coding-kimi-k3-free",
       "source_ids": [
         "free-models"
       ],
@@ -343,6 +332,11 @@
       "verified": "2026-12-06"
     },
     {
+      "model": "glm-5-3",
+      "model_name": "glm-5-3",
+      "provider_model_id": "glm-5.3-free"
+    },
+    {
       "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
       "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
       "limits": {
@@ -352,38 +346,6 @@
       "model": "intern-s2",
       "model_name": "intern-s2",
       "provider_model_id": "intern-s2-free",
-      "source_ids": [
-        "free-models"
-      ],
-      "verdict": "payment_gated",
-      "verified": "2026-12-06"
-    },
-    {
-      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
-      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
-      "limits": {
-        "rpd": 50,
-        "rpm": 5
-      },
-      "model": "k2-6-code",
-      "model_name": "k2-6-code",
-      "provider_model_id": "k2.6-code-preview-free",
-      "source_ids": [
-        "free-models"
-      ],
-      "verdict": "payment_gated",
-      "verified": "2026-12-06"
-    },
-    {
-      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
-      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
-      "limits": {
-        "rpd": 100,
-        "rpm": 10
-      },
-      "model": "kimi-for-coding",
-      "model_name": "kimi-for-coding",
-      "provider_model_id": "kimi-for-coding-free",
       "source_ids": [
         "free-models"
       ],
@@ -503,22 +465,6 @@
       ],
       "verdict": "rejected",
       "verified": "2026-12-06"
-    },
-    {
-      "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
-      "gate": "One-time top-up of at least $1 required to unlock permanent daily quotas (10 free trial calls available without payment)",
-      "limits": {
-        "rpd": 100,
-        "rpm": 10
-      },
-      "model": "muse-ember-1-1",
-      "model_name": "muse-ember-1-1",
-      "provider_model_id": "muse-ember-1.1-free",
-      "source_ids": [
-        "free-models"
-      ],
-      "verdict": "payment_gated",
-      "verified": "2026-12-10"
     },
     {
       "conditions": "Free model ($0/M input and output); account + API key; 10 free trial calls total shared across all free models with no expiry, no credit card; permanent daily quotas require a one-time top-up of at least $1",
@@ -708,7 +654,7 @@
     }
   ],
   "reviewed_at": "2026-12-10",
-  "reviewed_count": 43,
+  "reviewed_count": 39,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -720,7 +666,7 @@
   ],
   "verdicts": {
     "needs_followup": 1,
-    "payment_gated": 35,
+    "payment_gated": 31,
     "rejected": 7
   }
 }

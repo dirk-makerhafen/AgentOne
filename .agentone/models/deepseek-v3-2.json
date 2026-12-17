@@ -41,9 +41,9 @@
     "siliconflow/deepseek-v3.2"
   ],
   "attachment": false,
-  "canonical_id": "deepseek-ai/DeepSeek-V3.2",
-  "catalog_updated_at": "2026-12-12T17:03:11Z",
-  "context_window": 128000,
+  "canonical_id": "siliconflow/deepseek-v3.2",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "context_window": 163840,
   "description": "DeepSeek-V3.2 is a large language model designed to harmonize high computational efficiency with strong reasoning and agentic tool-use performance. It introduces DeepSeek Sparse Attention (DSA), a fine-grained sparse attention mechanism...",
   "developer": "DeepSeek",
   "family": "deepseek",
@@ -51,8 +51,10 @@
     "field": "reasoning_content"
   },
   "knowledge_cutoff": "2025-10",
-  "last_updated": "2025-06-15",
-  "max_output_tokens": 8192,
+  "last_updated": "2025-12-03",
+  "leaderboard_id": "deepseek-v3-2-exp-thinking",
+  "leaderboard_rank": 107,
+  "max_output_tokens": 65536,
   "modalities": {
     "input": [
       "text"
@@ -61,10 +63,10 @@
       "text"
     ]
   },
-  "name": "DeepSeek V3.2",
-  "open_weights": true,
+  "name": "siliconflow/deepseek-v3.2",
+  "open_weights": false,
   "reasoning": true,
-  "release_date": "2025-06-15",
+  "release_date": "2025-12-03",
   "slug": "deepseek-v3-2",
   "source_names": [
     "opencode-models-api",

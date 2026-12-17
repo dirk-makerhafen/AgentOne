@@ -9,7 +9,7 @@
     "value": "https://oai.aihorde.net/v1",
     "verified": "2026-12-06"
   },
-  "candidate_count": 28,
+  "candidate_count": 41,
   "candidates": [
     {
       "model": "angelic-eclipse-12b",
@@ -21,6 +21,11 @@
       ],
       "verdict": "rejected",
       "verified": "2026-12-06"
+    },
+    {
+      "model": "behemoth-128b",
+      "model_name": "TheDrummer/Behemoth-128B-v3 (aihorde)",
+      "provider_model_id": "aphrodite/TheDrummer/Behemoth-128B-v3"
     },
     {
       "model": "behemoth-x-123b",
@@ -45,15 +50,9 @@
       "verified": "2026-12-06"
     },
     {
-      "model": "ctx",
+      "model": "ctx-65536-magidonia-24b-heretic",
       "model_name": "[ctx:65536] Magidonia-24B-heretic- (AI Horde)",
-      "provider_model_id": "koboldcpp/[ctx:65536] Magidonia-24B-heretic-",
-      "source_ids": [
-        "models",
-        "status-models"
-      ],
-      "verdict": "rejected",
-      "verified": "2026-12-06"
+      "provider_model_id": "koboldcpp/[ctx:65536] Magidonia-24B-heretic-"
     },
     {
       "model": "cydonia-24b",
@@ -67,6 +66,21 @@
       "verified": "2026-12-06"
     },
     {
+      "model": "cydonia-24b-v4zg-q4-k-m",
+      "model_name": "Cydonia-24B-v4zg-Q4_K_M (aihorde)",
+      "provider_model_id": "koboldcpp/Cydonia-24B-v4zg-Q4_K_M"
+    },
+    {
+      "model": "debug-gemma-4-e2b-queen-it-qat-q4-0-unquantized-i1-q4-k-m",
+      "model_name": "Gemma 4 E2B Queen Q4_K_M (AI Horde)",
+      "provider_model_id": "koboldcpp/debug-gemma-4-E2B-Queen-it-qat-q4_0-unquantized.i1-Q4_K_M"
+    },
+    {
+      "model": "debug-vesper-26b-a4b-nocturne-i1-q4-k-m-hb16",
+      "model_name": "debug-Vesper-26B-A4B-Nocturne.i1-Q4_K_M_hb16 (aihorde)",
+      "provider_model_id": "koboldcpp/debug-Vesper-26B-A4B-Nocturne.i1-Q4_K_M_hb16"
+    },
+    {
       "model": "forgotten-safeword-22b",
       "model_name": "Forgotten-Safeword-22B (AI Horde)",
       "provider_model_id": "koboldcpp/ReadyArt/Forgotten-Safeword-22B",
@@ -76,6 +90,16 @@
       ],
       "verdict": "rejected",
       "verified": "2026-12-06"
+    },
+    {
+      "model": "g4-meromero-26b-a4b-it-uncensored-heretic",
+      "model_name": "G4-MeroMero-26B-A4B-it-uncensored-heretic (aihorde)",
+      "provider_model_id": "koboldcpp/G4-MeroMero-26B-A4B-it-uncensored-heretic"
+    },
+    {
+      "model": "gemma-3-4b-it-q4-k-m",
+      "model_name": "gemma-3-4b-it-Q4_K_M (aihorde)",
+      "provider_model_id": "koboldcpp/gemma-3-4b-it-Q4_K_M"
     },
     {
       "model": "gemma-4-31b-it-heretic",
@@ -88,6 +112,11 @@
       ],
       "verdict": "rejected",
       "verified": "2026-12-06"
+    },
+    {
+      "model": "gemma-4-e4b-it",
+      "model_name": "gemma-4-E4B-it (aihorde)",
+      "provider_model_id": "koboldcpp/gemma-4-E4B-it"
     },
     {
       "model": "gemma-4-e4b-uncensored-hauhaucs-aggressive",
@@ -206,6 +235,11 @@
       "verified": "2026-12-06"
     },
     {
+      "model": "llama-3-lumimaid-8b",
+      "model_name": "Llama-3-Lumimaid-8B-v0.1 (aihorde)",
+      "provider_model_id": "koboldcpp/Llama-3-Lumimaid-8B-v0.1"
+    },
+    {
       "model": "mini-magnum-12b",
       "model_name": "Mini Magnum 12B v1.1 (AI Horde)",
       "provider_model_id": "koboldcpp/mini-magnum-12b-v1.1",
@@ -226,6 +260,11 @@
       ],
       "verdict": "rejected",
       "verified": "2026-12-06"
+    },
+    {
+      "model": "orion-26b-a4b",
+      "model_name": "Orion 26B A4B v1.1 (koboldcpp) (AI Horde)",
+      "provider_model_id": "koboldcpp/Orion-26B-A4B-v1.1"
     },
     {
       "model": "pythia-70m-deduped-f16-gguf",
@@ -250,6 +289,11 @@
       "verified": "2026-12-06"
     },
     {
+      "model": "qwen3-0-6b",
+      "model_name": "Qwen3-0.6B (aihorde)",
+      "provider_model_id": "koboldcpp/Qwen3-0.6B"
+    },
+    {
       "conditions": "Free volunteer network; anonymous sentinel key 0000000000 (or no Authorization) or a free registered account key; no payment method. Anonymous requests get the lowest queue priority. Free per-request output allowance 512-4096 tokens and input allowance 4096-16384 tokens depending on queue load; beyond that the key needs kudos.",
       "model": "qwen3-0-6b-iq4-xs",
       "model_name": "Qwen3 0.6B IQ4 (AI Horde)",
@@ -262,6 +306,16 @@
       ],
       "verdict": "free",
       "verified": "2026-12-06"
+    },
+    {
+      "model": "qwen3-1-7b",
+      "model_name": "Qwen3-1.7B (aihorde)",
+      "provider_model_id": "koboldcpp/Qwen3-1.7B"
+    },
+    {
+      "model": "qwen3-14b",
+      "model_name": "Qwen3 14B (koboldcpp) (aihorde)",
+      "provider_model_id": "koboldcpp/Qwen3-14B"
     },
     {
       "model": "qwen3-4b-nymphaea-rp-i1-q4-k-s",
@@ -284,6 +338,11 @@
       ],
       "verdict": "rejected",
       "verified": "2026-12-06"
+    },
+    {
+      "model": "rocinante-xl-16b",
+      "model_name": "Rocinante XL 16B v1 (AI Horde)",
+      "provider_model_id": "koboldcpp/Rocinante-XL-16B-v1"
     },
     {
       "model": "skyfall-31b",
@@ -377,7 +436,7 @@
     }
   ],
   "reviewed_at": "2026-12-06",
-  "reviewed_count": 28,
+  "reviewed_count": 27,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -389,6 +448,6 @@
   ],
   "verdicts": {
     "free": 3,
-    "rejected": 25
+    "rejected": 24
   }
 }

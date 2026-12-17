@@ -1,0 +1,19 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "context_window": 100000,
+  "model": "eleven",
+  "name": "Eleven v4 Turbo",
+  "provider": "llmgateway",
+  "provider_model_id": "eleven-v4-turbo",
+  "provider_model_ids": [
+    "eleven-v4-turbo"
+  ],
+  "sources": [
+    {
+      "provider": "llmgateway",
+      "raw_id": "eleven-v4-turbo",
+      "source": "provider-models-api"
+    }
+  ]
+}

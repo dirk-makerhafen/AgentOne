@@ -3,20 +3,26 @@
   "aliases": [
     "ScaleDown: Toolcall",
     "ScaleDown: Toolcall (free)",
+    "ScaleDown: Toolcall Fast (free)",
     "scaledown/toolcall",
+    "scaledown/toolcall-fast:free",
     "scaledown/toolcall:free",
-    "toolcall"
+    "toolcall",
+    "toolcall-fast"
   ],
   "canonical_id": "scaledown/toolcall:free",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
-  "context_window": 1000000,
-  "description": "Toolcall is a Constrained Decoding Model (CDM) from ScaleDown. ScaleDown Toolcall is constrained to the tools you supply, so it never generates text or content: it only returns the tool...",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "context_window": 100000,
+  "description": "Toolcall-Fast is the same Constrained Decoding Model (CDM) as ScaleDown Toolcall, with input capped at 100k tokens so it responds with lower latency. It is constrained to the tools you...",
   "leaderboard_rank_estimated": "~600",
-  "max_output_tokens": 900000,
-  "name": "ScaleDown: Toolcall (free)",
-  "release_date": "2026-12-01",
+  "max_output_tokens": 90000,
+  "name": "ScaleDown: Toolcall Fast (free)",
+  "release_date": "2026-12-15",
   "slug": "toolcall",
   "source_names": [
     "provider-models-api"
+  ],
+  "variants": [
+    "toolcall-fast"
   ]
 }

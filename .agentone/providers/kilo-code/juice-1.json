@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "juice-1",
+  "provider": "kilo-code",
+  "provider_model_id": "juice/juice-1",
+  "provider_model_ids": [
+    "juice/juice-1"
+  ],
+  "sources": [
+    {
+      "provider": "kilo-code",
+      "raw_id": "juice/juice-1",
+      "source": "provider-models-api"
+    }
+  ]
+}

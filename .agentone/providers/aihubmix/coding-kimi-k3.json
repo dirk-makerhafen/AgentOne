@@ -1,32 +1,16 @@
 {
   "_generated_by": "registry.catalog",
-  "api_bases": [
-    "https://aihubmix.com/v1/models"
-  ],
-  "catalog_updated_at": "2026-12-12T17:44:52Z",
-  "created": 1626777600,
-  "generated_from": "free-candidates",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "model": "coding-kimi-k3",
-  "object": "model",
-  "owned_by": "Moonshot AI",
   "provider": "aihubmix",
+  "provider_model_id": "coding-kimi-k3",
   "provider_model_ids": [
-    "coding-kimi-k3-free"
+    "coding-kimi-k3"
   ],
-  "raw": {
-    "provider-models-api": [
-      {
-        "created": 1626777600,
-        "id": "coding-kimi-k3-free",
-        "object": "model",
-        "owned_by": "Moonshot AI"
-      }
-    ]
-  },
   "sources": [
     {
       "provider": "aihubmix",
-      "raw_id": "coding-kimi-k3-free",
+      "raw_id": "coding-kimi-k3",
       "source": "provider-models-api"
     }
   ]

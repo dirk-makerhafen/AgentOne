@@ -1,7 +1,6 @@
 {
   "_generated_by": "registry.catalog",
   "aliases": [
-    "LFM3 1.7B (Kilo)",
     "LFM3 1.7B (OpenRouter)",
     "LiquidAI: LFM3-1.7B",
     "LiquidAI: LFM3-1.7B (free)",
@@ -14,12 +13,12 @@
   "catalog_intelligence_rank": 65,
   "catalog_size_label": "1.7B",
   "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "context_window": 262144,
   "description": "A compact 1.7B-parameter text model with a 256K-token context, post-trained for agents, tool calling, and structured outputs. It reasons before it answers. Prompts and outputs may be retained and used...",
   "leaderboard_rank_estimated": "~350",
   "max_output_tokens": 8192,
-  "name": "LFM3 1.7B (Kilo)",
+  "name": "LFM3 1.7B (OpenRouter)",
   "release_date": "2026-11-06",
   "slug": "lfm-3-1-7b",
   "source_names": [

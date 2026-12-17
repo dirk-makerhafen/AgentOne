@@ -1,6 +1,6 @@
 {
   "_generated_by": "registry.catalog",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "context_window": 1048576,
   "max_output_tokens": 1048576,
   "model": "minimax-m3-1-flash",
@@ -9,18 +9,12 @@
   "provider_model_ids": [
     "tensorx/minimax-m3.1-flash",
     "fireworks/minimax-m3.1-flash",
-    "nebius/minimax-m3.1-flash",
     "parasail/minimax-m3.1-flash"
   ],
   "sources": [
     {
       "provider": "requesty",
       "raw_id": "fireworks/minimax-m3.1-flash",
-      "source": "provider-models-api"
-    },
-    {
-      "provider": "requesty",
-      "raw_id": "nebius/minimax-m3.1-flash",
       "source": "provider-models-api"
     },
     {

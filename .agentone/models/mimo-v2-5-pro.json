@@ -13,6 +13,8 @@
   "catalog_updated_at": "2026-12-12T16:22:22Z",
   "context_window": 1048576,
   "description": "MiMo-V2.5-Pro is purpose-built to push the boundaries of complex software engineering and extreme long-horizon tasks. Compared to its predecessor, it achieves a comprehensive leap in general agentic capabilities, advancing the human-AI collaboration paradigm toward true \"autonomous delivery.\" Without human intervention, it stably orchestrates massive workflows requiring up to a thousand tool calls in a single session, not only precisely capturing implicit requirements within ultra-long contexts but also demonstrating exceptional global architectural planning and self-correction discipline. In core agentic scenarios and long-horizon complexities, MiMo-V2.5-Pro is fully equipped to go head-to-head with top-tier global models like Claude Opus 4.6 and GPT-5.4. Backed by this exceptionally high execution confidence and long-term logical consistency, it completely sheds the \"co-pilot\" label, ready to take on truly serious, professional-grade workloads in real-world business environments.",
+  "leaderboard_id": "mimo-v2-5-pro",
+  "leaderboard_rank": 43,
   "max_output_tokens": 131072,
   "name": "XiaomiMiMo/MiMo-V2.5-Pro",
   "release_date": "2026-05-18",

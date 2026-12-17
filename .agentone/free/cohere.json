@@ -205,6 +205,16 @@
       "verified": "2026-12-10"
     },
     {
+      "limits": {
+        "requests_per_month": 1000,
+        "rpd": 33,
+        "rpm": 20
+      },
+      "model": "tiny-aya",
+      "model_name": "Tiny Aya Global",
+      "provider_model_id": "tiny-aya-global"
+    },
+    {
       "conditions": "Free trial API key; Cohere account signup required; trial usage is free; 1,000 API calls/month shared across all endpoints.",
       "limits": {
         "requests_per_month": 1000,
@@ -234,25 +244,6 @@
       "model_name": "Tiny Aya Fire",
       "notes": "No model-specific trial RPM is published for this model in Cohere's rate-limit table.",
       "provider_model_id": "tiny-aya-fire",
-      "source_ids": [
-        "cohere-models",
-        "cohere-pricing",
-        "cohere-rate-limits"
-      ],
-      "verdict": "free",
-      "verified": "2026-12-06"
-    },
-    {
-      "conditions": "Free trial API key; Cohere account signup required; trial usage is free; 1,000 API calls/month shared across all endpoints.",
-      "limits": {
-        "requests_per_month": 1000,
-        "rpd": 33,
-        "rpm": 20
-      },
-      "model": "tiny-aya-global",
-      "model_name": "Tiny Aya Global",
-      "notes": "No model-specific trial RPM is published for this model in Cohere's rate-limit table.",
-      "provider_model_id": "tiny-aya-global",
       "source_ids": [
         "cohere-models",
         "cohere-pricing",
@@ -356,7 +347,7 @@
     }
   ],
   "reviewed_at": "2026-12-10",
-  "reviewed_count": 15,
+  "reviewed_count": 14,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -367,7 +358,7 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 13,
+    "free": 12,
     "rejected": 2
   }
 }

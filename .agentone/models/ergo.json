@@ -7,15 +7,17 @@
     "ergo",
     "ergo-abliterated",
     "ergo-tee",
+    "ergo:latest",
     "hf:Amazon-FMR/Ergo",
     "lyber/ergo-abliterated"
   ],
   "canonical_id": "Amazon-FMR/Ergo-TEE",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "context_window": 1048576,
-  "description": "A medium-sized, Fable-equivalent text model, especially good at coding.",
+  "description": "Amazon's open-weights MoE model (1.1T total, 55B active) with 1M-token context for software engineering and agentic workflows.",
+  "max_output_tokens": 131072,
   "name": "Amazon Ergo",
-  "release_date": "2026-12-12",
+  "release_date": "2026-12-17",
   "slug": "ergo",
   "source_names": [
     "provider-models-api"

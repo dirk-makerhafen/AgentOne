@@ -14,10 +14,10 @@
     ],
     "tokenizer": "Other"
   },
-  "canonical_slug": "scaledown/toolcall-20261201",
-  "catalog_updated_at": "2026-12-12T17:44:52Z",
-  "context_length": 1000000,
-  "created": 1796133865,
+  "canonical_slug": "scaledown/toolcall-fast-20261215",
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "context_length": 100000,
+  "created": 1797356898,
   "endpoints": [
     "/api/v1/chat/completions",
     "/api/v1/completions",
@@ -27,7 +27,7 @@
   "generated_from": "free-candidates",
   "is_open_weight": false,
   "links": {
-    "details": "/api/v1/models/scaledown/toolcall-20261201/endpoints"
+    "details": "/api/v1/models/scaledown/toolcall-fast-20261215/endpoints"
   },
   "model": "toolcall",
   "pricing": {
@@ -36,6 +36,7 @@
   },
   "provider": "openrouter",
   "provider_model_ids": [
+    "scaledown/toolcall-fast:free",
     "scaledown/toolcall:free"
   ],
   "raw": {
@@ -87,10 +88,63 @@
           "is_moderated": false,
           "max_completion_tokens": 900000
         }
+      },
+      {
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": null,
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "canonical_slug": "scaledown/toolcall-fast-20261215",
+        "context_length": 100000,
+        "created": 1797356898,
+        "default_parameters": {},
+        "description": "Toolcall-Fast is the same Constrained Decoding Model (CDM) as ScaleDown Toolcall, with input capped at 100k tokens so it responds with lower latency. It is constrained to the tools you...",
+        "endpoints": [
+          "/api/v1/chat/completions",
+          "/api/v1/completions",
+          "/api/v1/messages",
+          "/api/v1/responses"
+        ],
+        "expiration_date": null,
+        "hugging_face_id": null,
+        "id": "scaledown/toolcall-fast:free",
+        "is_open_weight": false,
+        "knowledge_cutoff": null,
+        "links": {
+          "details": "/api/v1/models/scaledown/toolcall-fast-20261215/endpoints"
+        },
+        "name": "ScaleDown: Toolcall Fast (free)",
+        "per_request_limits": null,
+        "pricing": {
+          "completion": "0",
+          "prompt": "0"
+        },
+        "supported_parameters": [
+          "tool_choice",
+          "tools"
+        ],
+        "supported_voices": null,
+        "top_provider": {
+          "context_length": 100000,
+          "is_moderated": false,
+          "max_completion_tokens": 90000
+        }
       }
     ]
   },
   "sources": [
+    {
+      "provider": "openrouter",
+      "raw_id": "scaledown/toolcall-fast:free",
+      "source": "provider-models-api"
+    },
     {
       "provider": "openrouter",
       "raw_id": "scaledown/toolcall:free",
@@ -102,8 +156,8 @@
     "tools"
   ],
   "top_provider": {
-    "context_length": 1000000,
+    "context_length": 100000,
     "is_moderated": false,
-    "max_completion_tokens": 900000
+    "max_completion_tokens": 90000
   }
 }

@@ -14,29 +14,6 @@
   "candidate_count": 2,
   "candidates": [
     {
-      "conditions": "Free Standard tier: account + API key required (username/password registration with a linked Discord account that remains a member of the Logfare Discord server; one account per person); no credit card, payment, balance or prepayment required. All three access tiers (Standard/Premium/Pro) are free per official docs; logfare/auto is tier 1/standard, so no training opt-in and no data-sale opt-in are required. Standing free tier with fair-use request limits, not one-time signup credit. New accounts use the lower new-account budget for their first 24 hours; the regular Standard account budget is listed under limits. Traffic is logged for internal evaluation datasets (opt-out at /consent without losing Standard access).",
-      "limits": {
-        "concurrency": 3,
-        "rpd": 2500,
-        "rph": 500,
-        "rpm": 20
-      },
-      "model": "auto",
-      "model_name": "Logfare Auto (Logfare)",
-      "notes": "Logfare is an OpenAI-compatible gateway/router that proxies requests to third-party LLM providers (ToS §2), not a single-model host. Per docs 'Auto Routing': logfare/auto picks the best available chat model the caller's key can access and falls through the chain on failure; aliases are 'auto' and 'logfare/random'; private and chat-only models are never in the Auto chain. Live GET /v1/models on 2026-12-10 lists id 'logfare/auto', tier 1/access_tier standard, chat_only false, requires_training_optin false, requires_data_sale_optin false, endpoints chat/completions, messages, responses. Limits shown are the regular Standard account budget from docs 'Request limits' (allowance shared across all unlocked models, keys and apps, not per-model); new accounts (first 24h) get 10 rpm / 200 rph / 500 rpd / concurrency 1, and a shared network/IP budget also applies. No per-model pricing fields are published in /v1/models; the service is free, so there is no token price or balance precondition.",
-      "provider_model_id": "logfare/auto",
-      "source_ids": [
-        "home",
-        "docs",
-        "tos",
-        "register",
-        "models-api",
-        "status-api"
-      ],
-      "verdict": "free",
-      "verified": "2026-12-10"
-    },
-    {
       "model": "gemma-4-26b",
       "model_name": "Gemma 4 26B (Logfare)",
       "notes": "Live GET https://logfare.ai/v1/models on 2026-12-10 returns 10 public models (logfare/auto, 8ball, minimax-m3.1-flash, deepseek-v4.1-flash, deepseek-v3.2, noctis-auto, stealth/psychotic-killer, deepseek-v4.1-flash-jailbreak, deepseek-v4.1-flash-1017, kimi-k3.1-pro); no gemma-4-26b entry, no other gemma* ID and no alias match. Official docs warn 'Model IDs change often, so check /models for what's available right now.' An unauthenticated chat-completions probe returns 401 (API key required) before any model check, so it cannot confirm this ID. There is therefore no official evidence that gemma-4-26b is currently callable for free via the Logfare API; re-check /v1/models before any future reinstatement.",
@@ -47,6 +24,11 @@
       ],
       "verdict": "rejected",
       "verified": "2026-12-10"
+    },
+    {
+      "model": "logfare-auto",
+      "model_name": "Logfare Auto (Logfare)",
+      "provider_model_id": "logfare/auto"
     }
   ],
   "generated_from": "free-reviews",
@@ -91,7 +73,7 @@
     }
   ],
   "reviewed_at": "2026-12-10",
-  "reviewed_count": 2,
+  "reviewed_count": 1,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -102,7 +84,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 1,
     "rejected": 1
   }
 }

@@ -20,10 +20,11 @@
     "ergo-1-0-us-east-2",
     "ergo-1-0-us-west-2",
     "ergo-1.0",
-    "ergo-1.0-abliterated"
+    "ergo-1.0-abliterated",
+    "melious/ergo-1.0"
   ],
   "canonical_id": "amazon/ergo-1.0",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "context_window": 1048576,
   "description": "Amazon Ergo is an open-weight agentic reasoning model built for enterprise agent and software development work. It is a mixture-of-experts transformer with 1.1T total and 55B active parameters. The weights...",
   "max_output_tokens": 131072,

@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "eleven-v3-conversational",
+  "provider": "fastrouter",
+  "provider_model_id": "elevenlabs/eleven-v3-conversational",
+  "provider_model_ids": [
+    "elevenlabs/eleven-v3-conversational"
+  ],
+  "sources": [
+    {
+      "provider": "fastrouter",
+      "raw_id": "elevenlabs/eleven-v3-conversational",
+      "source": "provider-models-api"
+    }
+  ]
+}

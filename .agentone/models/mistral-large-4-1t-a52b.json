@@ -2,21 +2,14 @@
   "_generated_by": "registry.catalog",
   "aliases": [
     "mistral-large-4-1t-a52b",
-    "mistralai/Mistral-Large-4-1T-A52B",
-    "mistralai/mistral-large-4-1t-a52b"
+    "mistralai/Mistral-Large-4-1T-A52B"
   ],
-  "canonical_id": "mistralai/mistral-large-4-1t-a52b",
-  "catalog_intelligence_rank": 50,
-  "catalog_size_label": "—",
-  "catalog_speed_rank": 10,
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "canonical_id": "mistralai/Mistral-Large-4-1T-A52B",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "leaderboard_rank_estimated": "~150",
-  "name": "mistralai/mistral-large-4-1t-a52b",
   "release_date": "2026-09-30",
   "slug": "mistral-large-4-1t-a52b",
   "source_names": [
-    "freellmapi-catalog",
     "provider-models-api"
-  ],
-  "tool_call": false
+  ]
 }

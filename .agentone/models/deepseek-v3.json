@@ -8,17 +8,17 @@
     "deepseek-ai/DeepSeek-V3",
     "deepseek-ai/DeepSeek-V3-0324-TEE",
     "deepseek-v3",
-    "deepseek-v3-0324-tee",
-    "deepseek-v3:latest"
+    "deepseek-v3-0324-tee"
   ],
   "attachment": false,
   "canonical_id": "deepseek-ai/DeepSeek-V3",
-  "catalog_updated_at": "2026-12-12T17:03:11Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "context_window": 163840,
-  "description": "DeepSeek V3.2 is a high-efficiency model designed for strong reasoning and agentic tool-use performance, optimized for long-context and scalable post-training.",
   "developer": "DeepSeek",
   "family": "deepseek",
   "last_updated": "2026-01-10",
+  "leaderboard_id": "deepseek-v3",
+  "leaderboard_rank": 235,
   "max_output_tokens": 65536,
   "modalities": {
     "input": [

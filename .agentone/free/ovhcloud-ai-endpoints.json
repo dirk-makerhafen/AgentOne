@@ -100,21 +100,9 @@
       "verified": "2026-12-06"
     },
     {
-      "conditions": "Anonymous tier: no account, API key, or payment method; 2 requests/min per IP per model. Also priced at $0 per million input characters for authenticated usage.",
-      "limits": {
-        "rpm": 2,
-        "rpm_ip": 2
-      },
-      "model": "nvr-tts-en-us",
+      "model": "nvr-tts-en",
       "model_name": "NVIDIA Riva TTS English (OVH AI Endpoints)",
-      "provider_model_id": "nvr-tts-en-us",
-      "source_ids": [
-        "docs-capabilities",
-        "docs-getting-started",
-        "endpoint-catalog"
-      ],
-      "verdict": "free",
-      "verified": "2026-12-06"
+      "provider_model_id": "nvr-tts-en-us"
     },
     {
       "conditions": "Anonymous tier: no account, API key, or payment method; 2 requests/min per IP per model. Also priced at $0 per million input characters for authenticated usage.",
@@ -310,7 +298,7 @@
     }
   ],
   "reviewed_at": "2026-12-06",
-  "reviewed_count": 15,
+  "reviewed_count": 14,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -321,6 +309,6 @@
     "provider-models-api"
   ],
   "verdicts": {
-    "free": 15
+    "free": 14
   }
 }

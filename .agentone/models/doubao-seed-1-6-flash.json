@@ -1,30 +1,30 @@
 {
   "_generated_by": "registry.catalog",
   "aliases": [
-    "Doubao Seed 1.6 Flash",
     "Doubao-Seed 1.6 Flash",
     "doubao-seed-1-6-flash",
-    "doubao-seed-1-6-flash-250615",
     "doubao-seed-1.6-flash"
   ],
-  "attachment": false,
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "attachment": true,
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "context_window": 256000,
-  "last_updated": "2025-06-15",
+  "last_updated": "2025-08-15",
   "leaderboard_rank_estimated": "~280",
-  "max_output_tokens": 16384,
+  "max_output_tokens": 32000,
   "modalities": {
     "input": [
-      "text"
+      "text",
+      "image",
+      "video"
     ],
     "output": [
       "text"
     ]
   },
-  "name": "Doubao Seed 1.6 Flash",
+  "name": "Doubao-Seed 1.6 Flash",
   "open_weights": false,
-  "reasoning": false,
-  "release_date": "2025-06-15",
+  "reasoning": true,
+  "release_date": "2025-08-15",
   "slug": "doubao-seed-1-6-flash",
   "source_names": [
     "opencode-models-api",
@@ -32,8 +32,5 @@
   ],
   "structured_output": false,
   "temperature": true,
-  "tool_call": false,
-  "variants": [
-    "doubao-seed-1-6-flash-250615"
-  ]
+  "tool_call": true
 }

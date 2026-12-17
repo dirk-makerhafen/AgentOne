@@ -1,13 +1,19 @@
 {
   "_generated_by": "registry.catalog",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
   "model": "gpt-5-6-terra",
   "provider": "llm7",
-  "provider_model_id": "gpt-5.6-terra",
+  "provider_model_id": "codex/gpt-5.6-terra",
   "provider_model_ids": [
+    "codex/gpt-5.6-terra",
     "gpt-5.6-terra"
   ],
   "sources": [
+    {
+      "provider": "llm7",
+      "raw_id": "codex/gpt-5.6-terra",
+      "source": "provider-models-api"
+    },
     {
       "provider": "llm7",
       "raw_id": "gpt-5.6-terra",

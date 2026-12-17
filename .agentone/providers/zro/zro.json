@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "zro"
+  ],
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "generated_from": "free-candidates",
+  "model_count": 1,
+  "name": "zro",
+  "slug": "zro",
+  "sources": [
+    {
+      "provider": "zro",
+      "raw_id": "deepseek-v4.1-flash",
+      "source": "freellmapi-catalog"
+    }
+  ]
+}

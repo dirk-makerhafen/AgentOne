@@ -1,17 +1,26 @@
 {
   "_generated_by": "registry.catalog",
   "aliases": [
+    "Perplexity: Decider V1.2",
     "perplexity-ai/pplx-decider-v1.3",
+    "perplexity/pplx-decider-v1.2",
     "pplx-decider",
+    "pplx-decider-v1-2",
     "pplx-decider-v1-3"
   ],
-  "canonical_id": "perplexity-ai/pplx-decider-v1.3",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "canonical_id": "perplexity/pplx-decider-v1.2",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "context_window": 262144,
+  "description": "pplx-decider-v1.2 is a 27B checkpoint of Perplexity's decision model, built on Qwen3.8-27B and released October 16, 2026 with open weights. It reads text, JSON, and images and returns typed answers with probabilities instead of text: noul (yes/no), choice (up to 255 options), and score (up to 10 ordered levels), for any number of questions about the same state in one request. Perplexity reports a median of 96 ms for one Decision Index request. It has a 262,144-token context window (trained on about 32K and less validated beyond that), supports web grounding, and is served at POST /v1/decisions. It is a previous version: pplx-decider-v1.3 adds locate questions, and v1.2 answers all questions in a request together so each question sees the others. Charged per input token, output is free, with no per-request fee.",
+  "max_output_tokens": 4096,
+  "name": "Perplexity: Decider V1.2",
+  "release_date": "2026-10-16",
   "slug": "pplx-decider",
   "source_names": [
     "provider-models-api"
   ],
   "variants": [
+    "pplx-decider-v1-2",
     "pplx-decider-v1-3"
   ]
 }

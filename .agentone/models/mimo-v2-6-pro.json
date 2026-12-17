@@ -18,6 +18,8 @@
   "context_window": 1048576,
   "description": "MiMo-V2.6-Pro is the flagship of Xiaomi's MiMo-V2.6 series: a sparse MoE model (1.02T total, 42B active), natively omnimodal with a 1M-token context window, built for long-horizon coding and multi-tool agents.",
   "last_updated": "2026-09-22",
+  "leaderboard_id": "mimo-v2-6-pro",
+  "leaderboard_rank": 15,
   "max_output_tokens": 131072,
   "name": "Xiaomi: MiMo V2.6 Pro",
   "release_date": "2026-09-21",

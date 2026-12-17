@@ -1,0 +1,16 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Voxtral TTS 3",
+    "voxtral-tts-3"
+  ],
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "description": "Multilingual text-to-speech model with zero-shot and professional voice cloning and streaming",
+  "last_updated": "2026-10-20",
+  "name": "Voxtral TTS 3",
+  "release_date": "2026-10-20",
+  "slug": "voxtral-tts-3",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

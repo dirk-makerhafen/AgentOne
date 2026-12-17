@@ -1,17 +1,76 @@
 {
   "_generated_by": "registry.catalog",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
+  "candidate_evidence": {
+    "api_bases": [
+      "https://generativelanguage.googleapis.com/v1beta"
+    ],
+    "facts": {
+      "reasoning_vision_hint": false
+    },
+    "raw": {
+      "freellmapi-catalog": [
+        {
+          "contextWindow": null,
+          "displayName": "Gemini 4 Hydrogen (google)",
+          "enabled": true,
+          "intelligenceRank": 100,
+          "limits": {
+            "rpd": null,
+            "rpm": null,
+            "tpd": null,
+            "tpm": null
+          },
+          "modelId": "gemini-4-hydrogen",
+          "monthlyTokenBudget": "Ongoing Gemini Free-tier quota; model-specific account limits, not monthly cash credits",
+          "platform": "google",
+          "premiumSince": "2026-11-13T10:17:23.823Z",
+          "quirks": [
+            {
+              "body": "Ongoing Gemini Free-tier quota; model-specific account limits, not monthly cash credits. Tested November 13, 2026. Only text completion is enabled; tools and vision require separate capability tests. Provider-asserted identity is not independent weight attestation. https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
+              "severity": "info",
+              "slug": "nov13-google-gemini-4-hydrogen",
+              "title": "Shared renewable free allowance"
+            }
+          ],
+          "quirks_resolved": [
+            {
+              "body": "Ongoing Gemini Free-tier quota; model-specific account limits, not monthly cash credits. Tested November 13, 2026. Only text completion is enabled; tools and vision require separate capability tests. Provider-asserted identity is not independent weight attestation. https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
+              "severity": "info",
+              "slug": "nov13-google-gemini-4-hydrogen",
+              "title": "Shared renewable free allowance"
+            }
+          ],
+          "sizeLabel": "Gateway",
+          "speedRank": 10,
+          "supportsTools": false,
+          "supportsVision": false
+        }
+      ]
+    }
+  },
+  "catalog_enabled": true,
+  "catalog_quirks": [
+    {
+      "body": "Ongoing Gemini Free-tier quota; model-specific account limits, not monthly cash credits. Tested November 13, 2026. Only text completion is enabled; tools and vision require separate capability tests. Provider-asserted identity is not independent weight attestation. https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
+      "severity": "info",
+      "slug": "nov13-google-gemini-4-hydrogen",
+      "title": "Shared renewable free allowance"
+    }
+  ],
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
   "model": "gemini-4-hydrogen",
+  "premium_since": "2026-11-13T10:17:23.823Z",
   "provider": "google-gemini",
   "provider_model_id": "gemini-4-hydrogen",
   "provider_model_ids": [
     "gemini-4-hydrogen"
   ],
+  "quota_label": "Ongoing Gemini Free-tier quota; model-specific account limits, not monthly cash credits",
   "sources": [
     {
-      "provider": "google-gemini",
+      "provider": "google",
       "raw_id": "gemini-4-hydrogen",
-      "source": "provider-models-api"
+      "source": "freellmapi-catalog"
     }
   ]
 }

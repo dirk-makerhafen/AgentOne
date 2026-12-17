@@ -1,0 +1,69 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_enabled": true,
+  "catalog_quirks": [
+    {
+      "body": "$3.50/day shared across the provider catalog; no card. Live tested November 14, 2026. Requires app v0.16.29 or newer. Text completion tested; tools and vision are not enabled without separate capability tests. Identity is provider asserted, not independent weight attestation. https://silvrai.net/free",
+      "severity": "info",
+      "slug": "nov14-silvr-glm-5-3",
+      "title": "Shared renewable free allowance"
+    }
+  ],
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "generated_from": "free-candidates",
+  "model": "glm-5-3",
+  "name": "GLM 5.3 (SilvR AI)",
+  "provider": "silvr",
+  "provider_model_ids": [
+    "glm-5-3"
+  ],
+  "quota_label": "$3.50/day shared across the provider catalog; no card",
+  "raw": {
+    "freellmapi-catalog": [
+      {
+        "contextWindow": null,
+        "displayName": "GLM 5.3 (SilvR AI)",
+        "enabled": true,
+        "intelligenceRank": 100,
+        "limits": {
+          "rpd": null,
+          "rpm": null,
+          "tpd": null,
+          "tpm": null
+        },
+        "modelId": "glm-5-3",
+        "monthlyTokenBudget": "$3.50/day shared across the provider catalog; no card",
+        "platform": "silvr",
+        "premiumSince": "2026-11-14T10:41:18.307Z",
+        "quirks": [
+          {
+            "body": "$3.50/day shared across the provider catalog; no card. Live tested November 14, 2026. Requires app v0.16.29 or newer. Text completion tested; tools and vision are not enabled without separate capability tests. Identity is provider asserted, not independent weight attestation. https://silvrai.net/free",
+            "severity": "info",
+            "slug": "nov14-silvr-glm-5-3",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "quirks_resolved": [
+          {
+            "body": "$3.50/day shared across the provider catalog; no card. Live tested November 14, 2026. Requires app v0.16.29 or newer. Text completion tested; tools and vision are not enabled without separate capability tests. Identity is provider asserted, not independent weight attestation. https://silvrai.net/free",
+            "severity": "info",
+            "slug": "nov14-silvr-glm-5-3",
+            "title": "Shared renewable free allowance"
+          }
+        ],
+        "sizeLabel": "Gateway",
+        "speedRank": 10,
+        "supportsTools": false,
+        "supportsVision": false
+      }
+    ]
+  },
+  "reasoning_vision_hint": false,
+  "sources": [
+    {
+      "provider": "silvr",
+      "raw_id": "glm-5-3",
+      "source": "freellmapi-catalog"
+    }
+  ]
+}

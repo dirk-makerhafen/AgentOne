@@ -13,20 +13,9 @@
   "candidate_count": 1,
   "candidates": [
     {
-      "conditions": "Turbo tier, anonymous access: no API key, account or balance required — live POST /v1/chat/completions without Authorization returned HTTP 200 for gpt-oss:20b on 2026-12-10. Access is subject to an undocumented free token allowance: after a few tiny anonymous requests from the probe client, further turbo calls (gpt-oss:20b, gemma4:31b, mistral-Nemo-Instruct-2407) returned HTTP 429 quota_exceeded 'Your free token allowance has been reached' with retry_after ~87319-87395s (~24h), directing users to add funds and use an API key for pay-as-you-go. No RPM/RPD/TPM/TPD or token-allowance amount is published in the official docs or Models API, so none is recorded.",
-      "model": "gpt-oss",
+      "model": "gpt-oss-20b",
       "model_name": "gpt-oss:20b",
-      "notes": "Exact served ID confirmed as 'gpt-oss:20b' (colon before 20b) in the live /v1/models catalog and on the official model page — copied exactly from the candidate. The catalog lists nonzero pay-as-you-go list pricing for this model (input 0.03 / output 0.04 USD per 1M tokens, pricing_mode token) and usage_based_only=false; per the Models API guide, usage_based_only=true would mean only available through paid usage accounting. Free access is therefore evidenced by the live endpoint behavior (anonymous HTTP 200, then an explicit free-allowance quota_exceeded), not by $0 pricing fields — no model in the live catalog is $0/free-tiered. The other turbo models served anonymously until the same allowance was exhausted are gemma4:31b and mistral-Nemo-Instruct-2407. Official docs present authenticated token use from dash.llm7.io as the standard path and do not document the anonymous turbo free allowance or its limits, so this free lane is undocumented and may end or change without notice. Pro-tier gpt-oss:120b is not free anonymously (HTTP 402, funded account/subscription required).",
-      "provider_model_id": "gpt-oss:20b",
-      "source_ids": [
-        "live-models-endpoint",
-        "models-api-guide",
-        "model-page-gpt-oss-20b",
-        "quickstart",
-        "available-models"
-      ],
-      "verdict": "free",
-      "verified": "2026-12-10"
+      "provider_model_id": "gpt-oss:20b"
     }
   ],
   "generated_from": "free-reviews",
@@ -77,7 +66,7 @@
     }
   ],
   "reviewed_at": "2026-12-10",
-  "reviewed_count": 1,
+  "reviewed_count": 0,
   "schema_version": 1,
   "sources": [
     "awesome-free-llm-apis",
@@ -86,8 +75,5 @@
     "opencode-models-api",
     "provider-docs",
     "provider-models-api"
-  ],
-  "verdicts": {
-    "free": 1
-  }
+  ]
 }

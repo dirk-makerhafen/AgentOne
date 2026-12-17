@@ -1,0 +1,23 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Nace.AI: Drex Max v2",
+    "drex-max",
+    "drex-max-v2",
+    "nace-ai/drex-max-v2"
+  ],
+  "canonical_id": "nace-ai/drex-max-v2",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "context_window": 262144,
+  "description": "Drex Max v2 is Nace.AI's latest 27B multimodal decision model, built on Drex Max v1.2 and fine-tuned further for higher accuracy, released December 11, 2026. Given a shared input (text, JSON, or images) and typed questions (binary yes/no, multiple choice, or ordinal score), it evaluates multiple questions in a single forward pass and returns a calibrated probability for every option, with no text generation. It is TypeSafe System One compatible (the same request and response as Drex Max and Jev, so the TypeSafe SDK works by changing its base URL) and has a 262,144-token context window. Text states longer than 8,192 tokens are cut down to the passages most relevant to the questions, and you are billed only for the tokens it reads; requests with images read the full input. DeepInfra reports a score of 77 on the Artificial Analysis Decision Index. Served at /v1/decisions with zero retention. Charged per input token, output is free.",
+  "max_output_tokens": 4096,
+  "name": "Nace.AI: Drex Max v2",
+  "release_date": "2026-12-11",
+  "slug": "drex-max",
+  "source_names": [
+    "provider-models-api"
+  ],
+  "variants": [
+    "drex-max-v2"
+  ]
+}

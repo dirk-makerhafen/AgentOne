@@ -8,7 +8,7 @@
     "value": "https://generativelanguage.googleapis.com/v1beta",
     "verified": "2026-12-10"
   },
-  "candidate_count": 20,
+  "candidate_count": 21,
   "candidates": [
     {
       "limits": {
@@ -258,6 +258,11 @@
       ],
       "verdict": "free",
       "verified": "2026-12-10"
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "model_name": "Gemini 4 Hydrogen (google)",
+      "provider_model_id": "gemini-4-hydrogen"
     },
     {
       "conditions": "Free tier via alias gemini-flash-latest; account + API key via Google AI Studio; no card required. Changelog (2026-01-21): 'gemini-flash-latest switched to gemini-3-flash-preview', and the pricing page lists gemini-3-flash-preview Free Tier input/output as 'Free of charge'",

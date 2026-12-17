@@ -1,7 +1,7 @@
 {
   "_generated_by": "registry.catalog",
-  "catalog_updated_at": "2026-12-12T16:22:22Z",
-  "max_output_tokens": 81920,
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "max_output_tokens": 131072,
   "model": "qwen3-5-35b-a3b",
   "provider": "openrouter",
   "provider_model_id": "qwen/qwen3.5-35b-a3b",

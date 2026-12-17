@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "minimax-m4-highspeed",
+  "provider": "zenmux",
+  "provider_model_id": "minimax/minimax-m4-highspeed",
+  "provider_model_ids": [
+    "minimax/minimax-m4-highspeed"
+  ],
+  "sources": [
+    {
+      "provider": "zenmux",
+      "raw_id": "minimax/minimax-m4-highspeed",
+      "source": "provider-models-api"
+    }
+  ]
+}

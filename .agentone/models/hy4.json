@@ -17,6 +17,7 @@
   "context_window": 1048576,
   "description": "Hy4 is a 770B-parameter Mixture-of-Experts flagship from the Tencent Hy Team (49B active per token) with a 1M-token context window and image understanding. It uses Gated DeepSeek Sparse Attention with IndexCache and improves on Hy4 preview in instruction following, long-context reasoning, long-horizon agentic tasks, computer use, coding and deep research.",
   "last_updated": "2026-11-04",
+  "leaderboard_rank": 41,
   "max_output_tokens": 131072,
   "name": "Tencent: Hy4",
   "release_date": "2026-12-02",

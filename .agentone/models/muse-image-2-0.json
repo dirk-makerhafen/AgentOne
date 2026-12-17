@@ -1,0 +1,18 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Muse Image 2",
+    "Muse Image 2.0",
+    "muse-image-2-0",
+    "muse-image-2.0"
+  ],
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "description": "Meta's most capable image model for generation, editing, and composing up to 10 reference images, with clean lettering and consistent people and products.",
+  "last_updated": "2026-12-16",
+  "name": "Muse Image 2.0",
+  "release_date": "2026-12-16",
+  "slug": "muse-image-2-0",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

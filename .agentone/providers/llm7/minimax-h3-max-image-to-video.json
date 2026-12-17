@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "model": "minimax-h3-max-image-to-video",
+  "provider": "llm7",
+  "provider_model_id": "minimax-h3-max-image-to-video",
+  "provider_model_ids": [
+    "minimax-h3-max-image-to-video"
+  ],
+  "sources": [
+    {
+      "provider": "llm7",
+      "raw_id": "minimax-h3-max-image-to-video",
+      "source": "provider-models-api"
+    }
+  ]
+}

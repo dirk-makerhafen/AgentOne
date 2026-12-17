@@ -1,0 +1,17 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "MiniMax: MiniMax-M4-Highspeed",
+    "minimax-m4-highspeed",
+    "minimax/minimax-m4-highspeed"
+  ],
+  "canonical_id": "minimax/minimax-m4-highspeed",
+  "catalog_updated_at": "2026-12-17T07:04:24Z",
+  "context_window": 1000000,
+  "name": "MiniMax: MiniMax-M4-Highspeed",
+  "release_date": "2026-12-14",
+  "slug": "minimax-m4-highspeed",
+  "source_names": [
+    "provider-models-api"
+  ]
+}

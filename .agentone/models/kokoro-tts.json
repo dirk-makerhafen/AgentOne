@@ -1,0 +1,20 @@
+{
+  "_generated_by": "registry.catalog",
+  "aliases": [
+    "Kokoro TTS (electronhub)",
+    "kokoro-tts"
+  ],
+  "catalog_intelligence_rank": 100,
+  "catalog_size_label": "Audio",
+  "catalog_speed_rank": 10,
+  "catalog_updated_at": "2026-12-17T07:04:37Z",
+  "context_window": 1000,
+  "generated_from": "free-candidates",
+  "name": "Kokoro TTS (electronhub)",
+  "slug": "kokoro-tts",
+  "source_names": [
+    "freellmapi-catalog",
+    "provider-docs"
+  ],
+  "tool_call": false
+}
